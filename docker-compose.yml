@@ -1,0 +1,46 @@
+# TuteClass Backend local stack
+# AI Service is in a separate Git repository — not included here.
+# Later: add an `ai` service from that repo/image in a deployment compose file.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tuteclass-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=TuteClassDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True;"
+      ConnectionStrings__Redis: "redis:6379"
+      AiService__BaseUrl: "http://host.docker.internal:5100"
+      AiService__TimeoutSeconds: "60"
+    depends_on:
+      - sqlserver
+      - redis
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: tuteclass-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Your_password123"
+    ports:
+      - "1433:1433"
+    volumes:
+      - tuteclass-sql-data:/var/opt/mssql
+
+  redis:
+    image: redis:7-alpine
+    container_name: tuteclass-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - tuteclass-redis-data:/data
+
+volumes:
+  tuteclass-sql-data:
+  tuteclass-redis-data:

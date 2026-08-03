@@ -1,0 +1,15 @@
+**/.dockerignore
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/.idea/
+**/.git/
+**/tests/
+**/*.user
+**/*.suo
+**/appsettings.*.local.json
+**/.DS_Store
+**/Thumbs.db
+README.md
+docker-compose*.yml

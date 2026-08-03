@@ -1,0 +1,6 @@
+@src/TuteClass.API/TuteClass.API.http
+@TuteClass.API_HostAddress = http://localhost:5261
+
+### Ping (MediatR sample)
+GET {{TuteClass.API_HostAddress}}/api/health/ping
+Accept: application/json
