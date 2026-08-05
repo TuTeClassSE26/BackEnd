@@ -1,0 +1,44 @@
+﻿using TuteClass.Domain.Common;
+
+namespace TuteClass.Domain.Entities.Classes;
+
+public class ClassEntity : AuditableEntity
+{
+    public Guid ClassId { get; set; } = Guid.NewGuid();
+
+    public Guid TeacherId { get; set; }
+
+    public Guid SubjectId { get; set; }
+
+    public string ClassName { get; set; } = string.Empty;
+
+    public string? Description { get; set; }
+
+    public string FeeType { get; set; } = string.Empty;
+
+    public decimal FeeAmount { get; set; }
+
+    public string Status { get; set; } = string.Empty;
+
+    public TeacherProfile Teacher { get; set; } = null!;
+
+    public Subject Subject { get; set; } = null!;
+
+    public ICollection<ClassStudent> ClassStudents { get; set; } = [];
+
+    public ICollection<ClassInvitation> ClassInvitations { get; set; } = [];
+
+    public ICollection<SchedulePattern> SchedulePatterns { get; set; } = [];
+
+    public ICollection<ClassSession> ClassSessions { get; set; } = [];
+
+    public ICollection<Lesson> Lessons { get; set; } = [];
+
+    public ICollection<Assignment> Assignments { get; set; } = [];
+
+    public ICollection<LearningMaterial> LearningMaterials { get; set; } = [];
+
+    public ICollection<TuitionInvoice> TuitionInvoices { get; set; } = [];
+
+    public ICollection<StudentRiskAlert> StudentRiskAlerts { get; set; } = [];
+}

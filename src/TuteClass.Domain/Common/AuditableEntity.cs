@@ -1,12 +1,11 @@
 namespace TuteClass.Domain.Common;
 
-public abstract class AuditableEntity : BaseEntity
+/// <summary>
+/// Soft-deletable entity with full audit fields (Created/Updated by).
+/// </summary>
+public abstract class AuditableEntity : SoftDeletableEntity
 {
-    public DateTime CreatedAtUtc { get; protected set; } = DateTime.UtcNow;
+    public Guid? CreatedByUserId { get; set; }
 
-    public string? CreatedBy { get; protected set; }
-
-    public DateTime? LastModifiedAtUtc { get; protected set; }
-
-    public string? LastModifiedBy { get; protected set; }
+    public Guid? UpdatedByUserId { get; set; }
 }

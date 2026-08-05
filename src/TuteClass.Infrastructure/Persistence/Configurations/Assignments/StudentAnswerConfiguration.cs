@@ -1,0 +1,24 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using TuteClass.Domain.Entities.Assignments;
+
+namespace TuteClass.Infrastructure.Persistence.Configurations.Assignments;
+
+public class StudentAnswerConfiguration : IEntityTypeConfiguration<StudentAnswer>
+{
+    public void Configure(EntityTypeBuilder<StudentAnswer> builder)
+    {
+        builder.ToTable("StudentAnswers");
+
+        builder.HasKey(a => a.AnswerId);
+
+        builder.Property(a => a.AnswerText);
+        builder.Property(a => a.Score).HasPrecision(5, 2);
+        builder.Property(a => a.Feedback);
+
+        builder.HasIndex(a => new { a.AttemptId, a.QuestionId })
+            .IsUnique()
+            .HasDatabaseName("UX_StudentAnswers_AttemptId_QuestionId")
+            .HasFilter("\"IsDeleted\" = false");
+    }
+}

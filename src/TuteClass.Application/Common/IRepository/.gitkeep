@@ -1,0 +1,2 @@
+# Placeholder for specific repository interfaces (e.g. IClassRepository, IAssignmentRepository).
+# Prefer IApplicationDbContext for simple queries; add a repo only for complex aggregate access.

@@ -1,0 +1,12 @@
+global using TuteClass.Domain.Entities.Ai;
+global using TuteClass.Domain.Entities.Analytics;
+global using TuteClass.Domain.Entities.Assignments;
+global using TuteClass.Domain.Entities.Audit;
+global using TuteClass.Domain.Entities.Classes;
+global using TuteClass.Domain.Entities.Communication;
+global using TuteClass.Domain.Entities.Materials;
+global using TuteClass.Domain.Entities.QuestionBank;
+global using TuteClass.Domain.Entities.Schedules;
+global using TuteClass.Domain.Entities.Subjects;
+global using TuteClass.Domain.Entities.Tuition;
+global using TuteClass.Domain.Entities.Users;

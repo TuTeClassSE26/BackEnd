@@ -1,0 +1,106 @@
+# TuteClass Backend — Vai trò từng tầng / folder
+
+## Dependency rule
+
+API → Application ← Infrastructure  
+Application → Domain  
+Infrastructure → Domain  
+
+Mọi dependency hướng vào trong (Domain không phụ thuộc tầng ngoài).
+
+---
+
+## TuteClass.Domain
+
+Lõi nghiệp vụ: entity, rule, không biết EF/HTTP.
+
+| Folder | Vai trò |
+|---|---|
+| `Common/` | Base dùng chung: soft delete, audit, domain event |
+| `Entities/` | Entity nghiệp vụ, chia module |
+| `Entities/Users/` | Role, User, RefreshToken, Teacher/Student profile |
+| `Entities/Subjects/` | Subject, TeacherSubject, SubjectRequest |
+| `Entities/Classes/` | Class, ClassStudent, ClassInvitation |
+| `Entities/Schedules/` | SchedulePattern, ClassSession, Lesson, Attendance |
+| `Entities/Tuition/` | TuitionInvoice, TuitionPayment |
+| `Entities/Materials/` | LearningMaterial |
+| `Entities/Assignments/` | Assignment (IsExam), questions, submissions, grades… |
+| `Entities/QuestionBank/` | Ngân hàng đề giáo viên |
+| `Entities/Analytics/` | Topic mastery, risk alert |
+| `Entities/Communication/` | Comment, Notification, templates |
+| `Entities/Ai/` | AIRequest, AIUsageLimit (log/quota) |
+| `Entities/Audit/` | ActivityLog |
+| `Enums/` / `ValueObjects/` / `Events/` / `Exceptions/` / `Services/` | Dự phòng (enum, VO, domain event, domain exception, domain service) |
+| `GlobalUsings.cs` | Import nhanh các namespace Entities.* trong Domain |
+
+---
+
+## TuteClass.Application
+
+Use case (CQRS + MediatR). Không chứa EF/SQL.
+
+| Folder | Vai trò |
+|---|---|
+| `Features/` | Use case theo module (Commands/Queries/Handlers/Validators) |
+| `Features/Health/` | Sample Ping — kiểm tra MediatR + API |
+| `Features/Auth`, `Users`, `Classes`, … | Placeholder feature (sẽ viết handler sau) |
+| `Common/Interfaces/` | Port: IApplicationDbContext (UoW), IAiService, ICurrentUser, IFileStorage… |
+| `Common/IRepository/` | Chứa interface repo (IClassRepository…) |
+| `Common/Behaviors/` | Pipeline MediatR (ValidationBehavior…) |
+| `Common/Exceptions/` | Lỗi use case (Validation, NotFound) |
+| `Common/Models/` | Result wrapper dùng chung |
+| `Common/Mappings/` | AutoMapper profiles (khi dùng) |
+| `DependencyInjection.cs` | Đăng ký MediatR, FluentValidation, behaviors |
+| `GlobalUsings.cs` | Import Domain entities (Application được phụ thuộc Domain) |
+
+---
+
+## TuteClass.Infrastructure
+
+Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
+
+| Folder | Vai trò |
+|---|---|
+| `Persistence/` | DbContext (= Unit of Work), migrations, specific repositories |
+| `Persistence/Configurations/{Module}/` | Fluent API map entity ↔ bảng (theo module như Domain) |
+| `Persistence/Repositories/` | Implement repo aggregate phức tạp (ClassRepository…); CRUD đơn dùng DbContext |
+| `Persistence/Interceptors/` | AuditableEntityInterceptor |
+| `Persistence/Migrations/` | EF migrations |
+| `ExternalServices/Ai/` | AiServiceClient gọi AI repo riêng |
+| `ExternalServices/Email/` | Email (sau) |
+| `Identity/` | ASP.NET Identity / JWT wiring (sau) |
+| `Caching/` | Redis (sau) |
+| `FileStorage/` | Cloudinary (sau) |
+| `BackgroundJobs/` | Hangfire (sau) |
+| `Messaging/` | RabbitMQ — publish/consume message (sau) |
+| `Realtime/` | SignalR registration (sau) |
+| `Services/` | Stub: CurrentUser, DateTime, FileStorage |
+| `DependencyInjection.cs` | AddDbContext, HttpClient, repos… |
+| `GlobalUsings.cs` | Import Domain entities |
+
+---
+
+## TuteClass.API
+
+Cổng HTTP: nhận request → gọi Application → trả response. Không chứa business logic.
+
+| Folder / file | Vai trò |
+|---|---|
+| `Controllers/` | Endpoint REST (HealthController, sau này AuthController…) |
+| `Middlewares/` | ExceptionHandlingMiddleware |
+| `Hubs/` | SignalR hubs (sau) |
+| `Program.cs` | Pipeline host: AddApplication, AddInfrastructure |
+| `DependencyInjection.cs` | Swagger, Controllers |
+| `appsettings.json` | Config chung (connection string mẫu) |
+| `appsettings.Development.json` | Config local (gitignore) |
+
+---
+
+## Root repo (ngoài src)
+
+| File / folder | Vai trò |
+|---|---|
+| `Dockerfile` / `docker-compose.yml` | Chạy API + Postgres + Redis |
+| `TECH_STACK.md` | Ghi chú công nghệ |
+| `TuteClass_Database_Design.md` | Thiết kế DB |
+| `tests/` | Test projects (sau) |

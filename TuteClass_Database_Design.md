@@ -1,0 +1,2028 @@
+# TuteClass Database Design Document
+
+## 1. Giới thiệu
+
+TuteClass là hệ thống quản lý lớp học thêm tích hợp AI, phục vụ chính cho giáo viên dạy thêm và học sinh.
+
+**Database:** PostgreSQL 17 + Npgsql (EF Core 8).
+
+Database được thiết kế theo hướng:
+
+- Hỗ trợ quản lý lớp học, lịch học, buổi học, điểm danh, học phí, bài tập/kiểm tra, tài liệu, thông báo.
+- **Bài tập và kiểm tra dùng chung model `Assignments`**, phân biệt bằng cờ `IsExam` (không tách bảng `Tests`).
+- Mỗi giáo viên có **ngân hàng đề (`QuestionBankItems`)** để tái sử dụng cho nhiều lớp.
+- Có bảng `Subjects` để gom dữ liệu theo môn học, phục vụ AI và analytics.
+- Giáo viên dạy nhiều môn qua `TeacherSubjects`; môn mới qua `SubjectRequests` (admin duyệt).
+- Toàn bộ bảng nghiệp vụ dùng soft delete, không xóa cứng dữ liệu.
+
+---
+
+## 2. Quy ước chung
+
+### 2.1 Database & kiểu dữ liệu (PostgreSQL)
+
+| Kiểu cũ (SQL Server) | Kiểu dùng (PostgreSQL) |
+|---|---|
+| `bit` | `boolean` |
+| `uniqueidentifier` | `uuid` |
+| `nvarchar(n)` | `varchar(n)` |
+| `nvarchar(max)` | `text` |
+| `datetime` | `timestamptz` |
+| `GETDATE()` | `NOW()` |
+| Filtered index `WHERE IsDeleted = 0` | Partial index `WHERE "IsDeleted" = false` |
+
+**ASP.NET Core Identity:** bảng `Users` / `Roles` là schema nghiệp vụ. Map bằng custom user store tới Identity, hoặc đồng bộ Id với `AspNetUsers` — MVP không bắt buộc hai bộ bảng user song song.
+
+### 2.2 Soft Delete + Audit
+
+| Field | Type | Description |
+|---|---|---|
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| CreatedByUserId | uuid null | Người tạo (audit) |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+| UpdatedByUserId | uuid null | Người cập nhật (audit) |
+
+```sql
+UPDATE "Classes"
+SET
+    "IsDeleted" = true,
+    "DeletedAt" = NOW(),
+    "DeletedByUserId" = @CurrentUserId
+WHERE "ClassId" = @ClassId;
+```
+
+### 2.3 Unique Index với Soft Delete
+
+Partial index chỉ áp dụng bản ghi còn sống:
+
+```sql
+WHERE "IsDeleted" = false
+```
+
+---
+
+# 3. User & Permission Management
+
+## 3.1 Roles
+
+### Mục đích
+
+Định nghĩa vai trò hệ thống (Admin, Teacher, Student) và phân quyền nghiệp vụ.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| RoleId | int PK | Khóa chính (identity) |
+| RoleName | varchar(50) | Tên role: Admin, Teacher, Student |
+| Description | text null | Mô tả vai trò |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Roles (1) ---- (N) Users
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_Roles_RoleName ON "Roles"("RoleName") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 3.2 Users
+
+### Mục đích
+
+Tài khoản người dùng — đăng nhập Local/Google OAuth, gắn một role và profile giáo viên hoặc học sinh.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| UserId | uuid PK | Khóa chính |
+| RoleId | int FK | Vai trò (`Roles`) |
+| FullName | varchar(255) | Họ tên |
+| Email | varchar(255) | Email đăng nhập |
+| GoogleId | varchar(128) null | Id Google OAuth |
+| Provider | varchar(30) | Local, Google |
+| EmailVerified | boolean | Email đã xác minh |
+| PasswordHash | varchar(512) null | Hash mật khẩu (Local) |
+| Phone | varchar(20) null | Số điện thoại |
+| AvatarUrl | varchar(500) null | URL ảnh đại diện |
+| Status | varchar(30) | Active, Inactive, Banned |
+| LastLoginAt | timestamptz null | Đăng nhập gần nhất |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| CreatedByUserId | uuid null | Audit — người tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+| UpdatedByUserId | uuid null | Audit — người cập nhật |
+
+### Quan hệ
+
+```text
+Roles (1) ---- (N) Users
+Users (1) ---- (N) RefreshTokens
+Users (1) ---- (0..1) TeacherProfiles
+Users (1) ---- (0..1) StudentProfiles
+Users (1) ---- (N) Notifications
+Users (1) ---- (N) AIRequests
+Users (1) ---- (N) AIUsageLimits
+Users (1) ---- (N) Comments
+Users (1) ---- (N) ActivityLogs
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_Users_Email ON "Users"("Email") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Users_RoleId ON "Users"("RoleId") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 3.3 TeacherProfiles
+
+### Mục đích
+
+Hồ sơ mở rộng cho giáo viên — bio, gói VIP, liên kết lớp/môn.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| TeacherId | uuid PK | Khóa chính |
+| UserId | uuid FK | User tương ứng (1-1) |
+| Bio | text null | Giới thiệu |
+| IsVip | boolean | Gói VIP |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Users (1) ---- (1) TeacherProfiles
+TeacherProfiles (1) ---- (N) Classes
+TeacherProfiles (1) ---- (N) TeacherSubjects
+TeacherProfiles (1) ---- (N) SubjectRequests
+TeacherProfiles (1) ---- (N) QuestionBankItems
+TeacherProfiles (1) ---- (N) Assignments
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_TeacherProfiles_UserId ON "TeacherProfiles"("UserId") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 3.4 StudentProfiles
+
+### Mục đích
+
+Hồ sơ học sinh — thông tin cá nhân, phụ huynh, tham gia lớp và nộp/làm bài.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| StudentId | uuid PK | Khóa chính |
+| UserId | uuid FK | User tương ứng (1-1) |
+| DateOfBirth | timestamptz null | Ngày sinh (optional) |
+| SchoolName | varchar(255) null | Trường đang học |
+| ParentName | varchar(255) null | Tên phụ huynh |
+| ParentPhone | varchar(20) null | SĐT phụ huynh |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Users (1) ---- (1) StudentProfiles
+StudentProfiles (1) ---- (N) ClassStudents
+StudentProfiles (1) ---- (N) Attendance
+StudentProfiles (1) ---- (N) AssignmentSubmissions
+StudentProfiles (1) ---- (N) AssignmentAttempts
+StudentProfiles (1) ---- (N) TuitionInvoices
+StudentProfiles (1) ---- (N) StudentTopicPerformance
+StudentProfiles (1) ---- (N) StudentRiskAlerts
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_StudentProfiles_UserId ON "StudentProfiles"("UserId") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 3.5 RefreshTokens
+
+### Mục đích
+
+Lưu refresh token để cấp lại JWT access token mà không bắt đăng nhập lại.
+
+### Chức năng
+
+- Cấp refresh token khi login (Local / Google OAuth).
+- Rotate / revoke khi logout hoặc nghi ngờ lộ token.
+- Hỗ trợ nhiều thiết bị (nhiều token / user).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| RefreshTokenId | uuid PK | Khóa chính |
+| UserId | uuid FK | Chủ sở hữu token |
+| TokenHash | varchar(512) | Hash của refresh token (không lưu plain text) |
+| ExpiresAt | timestamptz | Hết hạn |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| CreatedByIp | varchar(64) null | IP tạo token |
+| RevokedAt | timestamptz null | Thời điểm thu hồi |
+| RevokedByIp | varchar(64) null | IP thu hồi |
+| ReplacedByTokenHash | varchar(512) null | Token mới thay thế (rotation) |
+| IsDeleted | boolean | Xóa mềm (optional; có thể hard-delete token hết hạn bằng job) |
+
+### Quan hệ
+
+```text
+Users (1) ---- (N) RefreshTokens
+```
+
+### Index / Unique
+
+```sql
+CREATE UNIQUE INDEX UX_RefreshTokens_TokenHash
+ON "RefreshTokens"("TokenHash")
+WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_RefreshTokens_UserId_ExpiresAt
+ON "RefreshTokens"("UserId", "ExpiresAt")
+WHERE "IsDeleted" = false AND "RevokedAt" IS NULL;
+```
+
+### Công dụng index
+
+- `UX_RefreshTokens_TokenHash`: tra token khi refresh nhanh, không trùng hash.
+- `IX_RefreshTokens_UserId_ExpiresAt`: liệt kê / dọn token theo user.
+
+---
+
+# 4. Subject Management
+
+## 4.1 Subjects
+
+### Mục đích
+
+Danh mục môn học chuẩn hóa — gom lớp, topic AI, ngân hàng đề theo môn.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| SubjectId | uuid PK | Khóa chính |
+| SubjectName | varchar(255) | Tên hiển thị |
+| NormalizedName | varchar(255) | Tên chuẩn hóa (lowercase, không dấu) |
+| Description | text null | Mô tả môn |
+| Status | varchar(30) | Active, Inactive |
+| CreatedByUserId | uuid null | Admin/user tạo |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Subjects (1) ---- (N) Classes
+Subjects (1) ---- (N) TeacherSubjects
+Subjects (1) ---- (N) Topics
+Subjects (1) ---- (N) SubjectRequests   -- sau khi duyệt
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_Subjects_NormalizedName ON "Subjects"("NormalizedName") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 4.2 TeacherSubjects
+
+### Mục đích
+
+Gán môn giáo viên dạy; đánh dấu môn chính (`IsPrimary`).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| TeacherSubjectId | uuid PK | Khóa chính |
+| TeacherId | uuid FK | Giáo viên (`TeacherProfiles`) |
+| SubjectId | uuid FK | Môn học |
+| IsPrimary | boolean | Môn chính của GV |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+TeacherProfiles (1) ---- (N) TeacherSubjects
+Subjects (1) ---- (N) TeacherSubjects
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_TeacherSubjects_TeacherId_SubjectId
+ON "TeacherSubjects"("TeacherId", "SubjectId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_TeacherSubjects_SubjectId ON "TeacherSubjects"("SubjectId") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 4.3 SubjectRequests
+
+### Mục đích
+
+Giáo viên đề xuất môn mới; admin duyệt Pending → Approved/Rejected.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| SubjectRequestId | uuid PK | Khóa chính |
+| RequestedByTeacherId | uuid FK | GV gửi yêu cầu |
+| SubjectName | varchar(255) | Tên môn đề xuất |
+| NormalizedName | varchar(255) | Tên chuẩn hóa |
+| Description | text null | Lý do / mô tả |
+| Status | varchar(30) | Pending, Approved, Rejected |
+| ReviewedByAdminId | uuid FK null | Admin duyệt (`Users`) |
+| ReviewedAt | timestamptz null | Thời điểm duyệt |
+| ReviewNote | text null | Ghi chú admin |
+| ApprovedSubjectId | uuid FK null | Môn tạo sau duyệt (`Subjects`) |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+TeacherProfiles (1) ---- (N) SubjectRequests
+Users (1) ---- (N) SubjectRequests   -- ReviewedByAdminId
+Subjects (1) ---- (N) SubjectRequests   -- ApprovedSubjectId
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_SubjectRequests_Status ON "SubjectRequests"("Status") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_SubjectRequests_Teacher_NormalizedName_Pending
+ON "SubjectRequests"("RequestedByTeacherId", "NormalizedName")
+WHERE "Status" = 'Pending' AND "IsDeleted" = false;
+```
+
+---
+
+# 5. Class Management
+
+## 5.1 Classes
+
+### Mục đích
+
+Lớp học của giáo viên theo môn — học phí, trạng thái, liên kết bài tập/kiểm tra qua `Assignments` (`IsExam`).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| ClassId | uuid PK | Khóa chính |
+| TeacherId | uuid FK | Giáo viên chủ lớp |
+| SubjectId | uuid FK | Môn học |
+| ClassName | varchar(255) | Tên lớp |
+| Description | text null | Mô tả |
+| FeeType | varchar(30) | PerSession, Monthly |
+| FeeAmount | decimal(12,2) | Mức học phí |
+| Status | varchar(30) | Draft, Active, Completed, Archived |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| CreatedByUserId | uuid null | Audit |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+| UpdatedByUserId | uuid null | Audit |
+
+### Quan hệ
+
+```text
+TeacherProfiles (1) ---- (N) Classes
+Subjects (1) ---- (N) Classes
+Classes (1) ---- (N) ClassStudents
+Classes (1) ---- (N) ClassInvitations
+Classes (1) ---- (N) SchedulePatterns
+Classes (1) ---- (N) ClassSessions
+Classes (1) ---- (N) Lessons
+Classes (1) ---- (N) Assignments          -- IsExam phân biệt bài tập / kiểm tra
+Classes (1) ---- (N) LearningMaterials
+Classes (1) ---- (N) TuitionInvoices
+Classes (1) ---- (N) StudentRiskAlerts
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_Classes_TeacherId_ClassName
+ON "Classes"("TeacherId", "ClassName") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Classes_TeacherId ON "Classes"("TeacherId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Classes_SubjectId ON "Classes"("SubjectId") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 5.2 ClassStudents
+
+### Mục đích
+
+Học sinh tham gia lớp — trạng thái ghi danh, ngày vào lớp.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| ClassStudentId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp |
+| StudentId | uuid FK | Học sinh |
+| JoinedAt | timestamptz | Ngày tham gia |
+| Status | varchar(30) | Active, Left, Removed |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) ClassStudents
+StudentProfiles (1) ---- (N) ClassStudents
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_ClassStudents_ClassId_StudentId
+ON "ClassStudents"("ClassId", "StudentId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ClassStudents_StudentId ON "ClassStudents"("StudentId") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 5.3 ClassInvitations
+
+### Mục đích
+
+Mã/link mời học sinh vào lớp — có hạn và giới hạn lượt dùng.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| InvitationId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp được mời |
+| InviteCode | varchar(20) | Mã ngắn (human-readable) |
+| InviteToken | varchar(128) | Token dài (URL) |
+| MaxUses | int null | Số lượt tối đa (null = không giới hạn) |
+| UsedCount | int | Đã dùng |
+| ExpiresAt | timestamptz null | Hết hạn |
+| IsActive | boolean | Còn hiệu lực |
+| CreatedByUserId | uuid FK | GV tạo mời |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) ClassInvitations
+Users (1) ---- (N) ClassInvitations   -- CreatedByUserId
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_ClassInvitations_InviteCode
+ON "ClassInvitations"("InviteCode") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ClassInvitations_InviteToken
+ON "ClassInvitations"("InviteToken") WHERE "IsDeleted" = false;
+```
+
+---
+
+# 6. Schedule & Lesson Management
+
+## 6.1 SchedulePatterns
+
+### Mục đích
+
+Mẫu lịch lặp theo tuần cho lớp — sinh `ClassSessions` tự động.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| PatternId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp |
+| DaysOfWeek | varchar(20) | Ngày trong tuần (vd: Mon,Wed,Fri) |
+| StartTime | varchar(8) | Giờ bắt đầu (HH:mm:ss) |
+| EndTime | varchar(8) | Giờ kết thúc |
+| StartDate | timestamptz | Ngày bắt đầu áp dụng |
+| EndDate | timestamptz null | Ngày kết thúc (null = không giới hạn) |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) SchedulePatterns
+SchedulePatterns (1) ---- (N) ClassSessions
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_SchedulePatterns_ClassId ON "SchedulePatterns"("ClassId") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 6.2 ClassSessions
+
+### Mục đích
+
+Buổi học cụ thể trên lịch — có thể sinh từ pattern hoặc tạo thủ công.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| SessionId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp |
+| PatternId | uuid FK null | Pattern sinh ra (nullable) |
+| StartDateTime | timestamptz | Bắt đầu buổi |
+| EndDateTime | timestamptz | Kết thúc buổi |
+| Location | varchar(255) null | Địa điểm |
+| MeetingLink | varchar(500) null | Link online |
+| Status | varchar(30) | Scheduled, Completed, Cancelled |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) ClassSessions
+SchedulePatterns (1) ---- (N) ClassSessions
+ClassSessions (1) ---- (N) Lessons
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_ClassSessions_ClassId_StartDateTime
+ON "ClassSessions"("ClassId", "StartDateTime") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ClassSessions_PatternId ON "ClassSessions"("PatternId")
+WHERE "PatternId" IS NOT NULL AND "IsDeleted" = false;
+```
+
+---
+
+## 6.3 Lessons
+
+### Mục đích
+
+Nội dung buổi dạy — gắn session (optional), điểm danh, tài liệu, bài tập.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| LessonId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp |
+| SessionId | uuid FK null | Buổi lịch liên quan (nullable) |
+| Title | varchar(255) | Tiêu đề buổi |
+| LessonDate | timestamptz | Ngày buổi học |
+| ContentSummary | text null | Tóm tắt nội dung |
+| TeacherNote | text null | Ghi chú GV |
+| Status | varchar(30) | Draft, Published, Completed |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) Lessons
+ClassSessions (1) ---- (N) Lessons
+Lessons (1) ---- (N) Attendance
+Lessons (1) ---- (N) LearningMaterials
+Lessons (1) ---- (N) Assignments
+Lessons (1) ---- (N) Comments
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_Lessons_ClassId_LessonDate
+ON "Lessons"("ClassId", "LessonDate") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 6.4 Attendance
+
+### Mục đích
+
+Điểm danh học sinh theo buổi học (`Lesson`).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| AttendanceId | uuid PK | Khóa chính |
+| LessonId | uuid FK | Buổi học |
+| StudentId | uuid FK | Học sinh |
+| Status | varchar(20) | Present, Late, Absent, Excused |
+| Reason | text null | Lý do vắng/muộn |
+| CheckedAt | timestamptz null | Thời điểm điểm danh |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Lessons (1) ---- (N) Attendance
+StudentProfiles (1) ---- (N) Attendance
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_Attendance_LessonId_StudentId
+ON "Attendance"("LessonId", "StudentId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Attendance_StudentId ON "Attendance"("StudentId") WHERE "IsDeleted" = false;
+```
+
+---
+
+# 7. Tuition Management
+
+## 7.1 TuitionInvoices
+
+### Mục đích
+
+Hóa đơn học phí theo lớp — một hóa đơn / học sinh / tháng / năm.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| InvoiceId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp |
+| StudentId | uuid FK | Học sinh |
+| Month | int | Tháng (1–12) |
+| Year | int | Năm |
+| Amount | decimal(12,2) | Số tiền |
+| Status | varchar(30) | Pending, PartiallyPaid, Paid, Overdue, Cancelled |
+| DueDate | timestamptz | Hạn thanh toán |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) TuitionInvoices
+StudentProfiles (1) ---- (N) TuitionInvoices
+TuitionInvoices (1) ---- (N) TuitionPayments
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_TuitionInvoices_ClassId_StudentId_Month_Year
+ON "TuitionInvoices"("ClassId", "StudentId", "Month", "Year") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 7.2 TuitionPayments
+
+### Mục đích
+
+Ghi nhận thanh toán học phí cho hóa đơn — hỗ trợ nhiều lần trả (partial).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| PaymentId | uuid PK | Khóa chính |
+| InvoiceId | uuid FK | Hóa đơn |
+| Amount | decimal(12,2) | Số tiền trả |
+| PaymentMethod | varchar(50) | Cash, BankTransfer, Momo… |
+| PaidAt | timestamptz | Thời điểm thanh toán |
+| Note | text null | Ghi chú |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+TuitionInvoices (1) ---- (N) TuitionPayments
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_TuitionPayments_InvoiceId ON "TuitionPayments"("InvoiceId") WHERE "IsDeleted" = false;
+```
+
+---
+
+# 8. Learning Material Management
+
+## 8.1 LearningMaterials
+
+### Mục đích
+
+Tài liệu học tập theo lớp/buổi — upload file, trích xuất text, AI tóm tắt.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| MaterialId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp |
+| LessonId | uuid FK null | Buổi học (nullable) |
+| Title | varchar(255) | Tiêu đề |
+| FileName | varchar(255) | Tên file gốc |
+| FileUrl | varchar(500) | URL lưu trữ |
+| MaterialType | varchar(50) | PDF, Video, Slide, Document… |
+| ExtractedText | text null | Nội dung trích xuất |
+| AIProcessed | boolean | Đã xử lý AI |
+| Summary | text null | Tóm tắt AI |
+| UploadedByUserId | uuid FK | Người upload |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) LearningMaterials
+Lessons (1) ---- (N) LearningMaterials
+Users (1) ---- (N) LearningMaterials   -- UploadedByUserId
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_LearningMaterials_ClassId ON "LearningMaterials"("ClassId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_LearningMaterials_LessonId ON "LearningMaterials"("LessonId")
+WHERE "LessonId" IS NOT NULL AND "IsDeleted" = false;
+```
+
+---
+
+# 9. Assignment & Exam Management (gộp bài tập + kiểm tra)
+
+> **Quyết định thiết kế:** Không tách bảng `Tests`. Mọi bài giao cho lớp đều là `Assignments`.  
+> Đánh dấu `IsExam = true` khi đó là bài kiểm tra (có thời gian làm bài, câu hỏi chấm điểm, attempt…).  
+> `IsExam = false` → bài tập thường (nộp file / mô tả, có thể kèm câu hỏi tùy chọn).
+
+## 9.1 Assignments
+
+### Mục đích
+
+Lưu bài giáo viên giao cho một lớp (và tùy chọn gắn buổi học) — vừa bài tập, vừa kiểm tra.
+
+### Chức năng
+
+- Tạo bài tập / bài kiểm tra cho lớp hoặc một buổi học.
+- `IsExam`: phân biệt kiểm tra vs bài tập thường.
+- Đính kèm file; AI hỗ trợ sinh đề.
+- Có thể **lấy từ ngân hàng đề** (`SourceBankItemId`) hoặc **lưu vào ngân hàng** khi tạo/sửa.
+- Theo dõi trạng thái Draft / Published / Closed.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| AssignmentId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp được giao |
+| LessonId | uuid FK null | Buổi học liên quan (nullable) |
+| Title | varchar(255) | Tiêu đề |
+| Description | text null | Mô tả / đề bài dạng text |
+| IsExam | boolean | `true` = bài kiểm tra; `false` = bài tập thường |
+| AssignmentType | varchar(50) null | Homework, Project, Reading, Quiz, Midterm, Final… |
+| AllowLateSubmission | boolean | Cho phép nộp trễ (thường dùng khi không phải exam timed) |
+| Rubric | text null | Rubric chấm (text/JSON) |
+| AI_Generated | boolean | Có hỗ trợ AI khi tạo |
+| Deadline | timestamptz null | Hạn |
+| DurationMinutes | int null | Thời gian làm bài (phút) — chủ yếu khi `IsExam = true` |
+| TotalScore | decimal(5,2) null | Tổng điểm tối đa — khi có câu hỏi / exam |
+| CreatedByTeacherId | uuid FK | Giáo viên tạo (`TeacherProfiles`) |
+| SourceBankItemId | uuid FK null | Copy từ item ngân hàng đề (nullable) |
+| Status | varchar(30) | Draft, Published, Closed |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| CreatedByUserId | uuid null | Audit |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+| UpdatedByUserId | uuid null | Audit |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) Assignments
+Lessons (1) ---- (N) Assignments
+TeacherProfiles (1) ---- (N) Assignments
+QuestionBankItems (1) ---- (N) Assignments   -- SourceBankItemId
+
+Assignments (1) ---- (N) AssignmentAttachments
+Assignments (1) ---- (N) AssignmentQuestions
+Assignments (1) ---- (N) AssignmentSubmissions
+Assignments (1) ---- (N) AssignmentAttempts
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_Assignments_ClassId_Deadline
+ON "Assignments"("ClassId", "Deadline")
+WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_Assignments_ClassId_IsExam
+ON "Assignments"("ClassId", "IsExam")
+WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_Assignments_SourceBankItemId
+ON "Assignments"("SourceBankItemId")
+WHERE "SourceBankItemId" IS NOT NULL AND "IsDeleted" = false;
+```
+
+### Ghi chú nghiệp vụ
+
+- Không unique `(ClassId, Title, Deadline)` — giáo viên có thể tạo nhiều bài trùng tên.
+- Khi `IsExam = true`: nên có `DurationMinutes`, `TotalScore`, và/hoặc danh sách `AssignmentQuestions`.
+- Khi `IsExam = false`: thường dùng nộp file qua `AssignmentSubmissions`; câu hỏi là tùy chọn.
+
+---
+
+## 9.2 AssignmentAttachments
+
+### Mục đích
+
+File đính kèm của bài (PDF đề, ảnh, Word…).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| AttachmentId | uuid PK | Khóa chính |
+| AssignmentId | uuid FK | Bài |
+| FileUrl | varchar(500) | URL (Cloudinary…) |
+| FileName | varchar(255) | Tên file |
+| FileType | varchar(50) | Loại file |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Index
+
+```sql
+CREATE INDEX IX_AssignmentAttachments_AssignmentId
+ON "AssignmentAttachments"("AssignmentId")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+## 9.3 AssignmentQuestions
+
+### Mục đích
+
+Câu hỏi thuộc một `Assignment` (đặc biệt khi `IsExam = true`; bài tập thường cũng có thể dùng).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| QuestionId | uuid PK | Khóa chính |
+| AssignmentId | uuid FK | Bài chứa câu hỏi |
+| QuestionType | varchar(30) | MCQ, Essay, TrueFalse, ShortAnswer… |
+| Content | text | Nội dung câu hỏi |
+| Score | decimal(5,2) | Điểm câu |
+| OrderIndex | int | Thứ tự |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Quan hệ
+
+```text
+Assignments (1) ---- (N) AssignmentQuestions
+AssignmentQuestions (1) ---- (N) AssignmentQuestionOptions
+AssignmentQuestions (1) ---- (N) QuestionTopics
+AssignmentQuestions (1) ---- (N) StudentAnswers
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_AssignmentQuestions_AssignmentId_OrderIndex
+ON "AssignmentQuestions"("AssignmentId", "OrderIndex")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+## 9.4 AssignmentQuestionOptions
+
+### Mục đích
+
+Phương án trắc nghiệm cho câu `MCQ` / `TrueFalse`.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| OptionId | uuid PK | Khóa chính |
+| QuestionId | uuid FK | Câu hỏi |
+| Content | text | Nội dung lựa chọn |
+| IsCorrect | boolean | Đáp án đúng |
+| OrderIndex | int null | Thứ tự hiển thị |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Index
+
+```sql
+CREATE INDEX IX_AssignmentQuestionOptions_QuestionId
+ON "AssignmentQuestionOptions"("QuestionId")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+## 9.5 AssignmentSubmissions
+
+### Mục đích
+
+Bài nộp của học sinh (file/text) — dùng cho bài tập thường; với exam cũng có thể lưu file bổ sung nếu cần.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| SubmissionId | uuid PK | Khóa chính |
+| AssignmentId | uuid FK | Bài |
+| StudentId | uuid FK | Học sinh |
+| Content | text null | Bài làm dạng text |
+| FileUrl | varchar(500) null | File nộp |
+| FileName | varchar(255) null | Tên file |
+| Status | varchar(30) | Draft, Submitted, Late, Graded |
+| SubmittedAt | timestamptz null | Thời điểm nộp |
+| AIReview | text null | Nhận xét AI (nếu có) |
+| SimilarityScore | decimal(5,2) null | Điểm tương đồng (nếu bật sau) |
+| TeacherFeedback | text null | Nhận xét GV |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Quan hệ
+
+```text
+Assignments (1) ---- (N) AssignmentSubmissions
+StudentProfiles (1) ---- (N) AssignmentSubmissions
+AssignmentSubmissions (1) ---- (1) Grades
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_AssignmentSubmissions_AssignmentId_StudentId
+ON "AssignmentSubmissions"("AssignmentId", "StudentId")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+## 9.6 AssignmentAttempts
+
+### Mục đích
+
+Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| AttemptId | uuid PK | Khóa chính |
+| AssignmentId | uuid FK | Bài kiểm tra / bài có câu hỏi |
+| StudentId | uuid FK | Học sinh |
+| StartedAt | timestamptz | Bắt đầu |
+| SubmittedAt | timestamptz null | Nộp |
+| Score | decimal(5,2) null | Tổng điểm attempt |
+| Status | varchar(30) | InProgress, Submitted, Graded, Expired |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Quan hệ
+
+```text
+Assignments (1) ---- (N) AssignmentAttempts
+StudentProfiles (1) ---- (N) AssignmentAttempts
+AssignmentAttempts (1) ---- (N) StudentAnswers
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_AssignmentAttempts_AssignmentId_StudentId
+ON "AssignmentAttempts"("AssignmentId", "StudentId")
+WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_AssignmentAttempts_StudentId
+ON "AssignmentAttempts"("StudentId")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+## 9.7 StudentAnswers
+
+### Mục đích
+
+Câu trả lời từng câu trong một attempt.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| AnswerId | uuid PK | Khóa chính |
+| AttemptId | uuid FK | Lượt làm |
+| QuestionId | uuid FK | Câu hỏi (`AssignmentQuestions`) |
+| AnswerText | text null | Trả lời tự luận / short answer |
+| SelectedOptionId | uuid FK null | Lựa chọn MCQ |
+| Score | decimal(5,2) null | Điểm câu |
+| Feedback | text null | Nhận xét |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_StudentAnswers_AttemptId_QuestionId
+ON "StudentAnswers"("AttemptId", "QuestionId")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+## 9.8 Grades
+
+### Mục đích
+
+Điểm chốt gắn với bài nộp (`AssignmentSubmissions`). Với exam, điểm từ attempt có thể đồng bộ vào đây hoặc chấm trực tiếp trên attempt — service quyết định; MVP giữ Grades gắn Submission khi có submission.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| GradeId | uuid PK | Khóa chính |
+| SubmissionId | uuid FK | Bài nộp |
+| Score | decimal(5,2) | Điểm |
+| MaxScore | decimal(5,2) null | Thang điểm |
+| Feedback | text null | Nhận xét |
+| GradedByTeacherId | uuid FK null | Người chấm |
+| GradedAt | timestamptz null | Thời điểm chấm |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_Grades_SubmissionId
+ON "Grades"("SubmissionId")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+# 10. Teacher Question Bank (Ngân hàng đề giáo viên)
+
+> Mỗi giáo viên có ngân hàng đề riêng. Khi tạo bài cho một buổi/lớp, có thể **tick lưu vào ngân hàng** hoặc **chọn từ ngân hàng** để không phải tạo lại cho lớp khác.
+
+## 10.1 QuestionBankItems
+
+### Mục đích
+
+Mẫu đề / bài trong kho của giáo viên (không gắn Class bắt buộc).
+
+### Chức năng
+
+- Lưu theo `TeacherId` (+ optional `SubjectId` để lọc).
+- `IsExamTemplate`: mẫu mang tính kiểm tra hay bài tập.
+- Tạo `Assignment` từ bank = **copy** nội dung (câu hỏi, file) sang lớp mới; `Assignments.SourceBankItemId` trỏ về gốc.
+- Khi tạo/sửa Assignment, nếu chọn “thêm vào ngân hàng” → tạo/cập nhật `QuestionBankItems` (+ questions/attachments).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| BankItemId | uuid PK | Khóa chính |
+| TeacherId | uuid FK | Chủ ngân hàng (`TeacherProfiles`) |
+| SubjectId | uuid FK null | Môn (lọc / gợi ý) |
+| Title | varchar(255) | Tiêu đề mẫu |
+| Description | text null | Mô tả |
+| IsExamTemplate | boolean | Mẫu kiểm tra hay bài tập |
+| AssignmentType | varchar(50) null | Homework, Quiz, Midterm… |
+| Rubric | text null | Rubric mẫu |
+| DurationMinutes | int null | Thời gian gợi ý |
+| TotalScore | decimal(5,2) null | Tổng điểm gợi ý |
+| AI_Generated | boolean | Có nguồn AI |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| CreatedByUserId | uuid null | Audit |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+| UpdatedByUserId | uuid null | Audit |
+
+### Quan hệ
+
+```text
+TeacherProfiles (1) ---- (N) QuestionBankItems
+Subjects (1) ---- (N) QuestionBankItems
+
+QuestionBankItems (1) ---- (N) QuestionBankAttachments
+QuestionBankItems (1) ---- (N) QuestionBankQuestions
+QuestionBankItems (1) ---- (N) Assignments   -- qua SourceBankItemId
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_QuestionBankItems_TeacherId
+ON "QuestionBankItems"("TeacherId")
+WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_QuestionBankItems_TeacherId_SubjectId
+ON "QuestionBankItems"("TeacherId", "SubjectId")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+## 10.2 QuestionBankAttachments
+
+| Field | Type | Description |
+|---|---|---|
+| BankAttachmentId | uuid PK | Khóa chính |
+| BankItemId | uuid FK | Item ngân hàng |
+| FileUrl | varchar(500) | URL file |
+| FileName | varchar(255) | Tên file |
+| FileType | varchar(50) | Loại |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+```sql
+CREATE INDEX IX_QuestionBankAttachments_BankItemId
+ON "QuestionBankAttachments"("BankItemId")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+## 10.3 QuestionBankQuestions
+
+| Field | Type | Description |
+|---|---|---|
+| BankQuestionId | uuid PK | Khóa chính |
+| BankItemId | uuid FK | Item ngân hàng |
+| QuestionType | varchar(30) | MCQ, Essay… |
+| Content | text | Nội dung |
+| Score | decimal(5,2) | Điểm |
+| OrderIndex | int | Thứ tự |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+```sql
+CREATE INDEX IX_QuestionBankQuestions_BankItemId_OrderIndex
+ON "QuestionBankQuestions"("BankItemId", "OrderIndex")
+WHERE "IsDeleted" = false;
+```
+
+---
+
+## 10.4 QuestionBankQuestionOptions
+
+| Field | Type | Description |
+|---|---|---|
+| BankOptionId | uuid PK | Khóa chính |
+| BankQuestionId | uuid FK | Câu trong bank |
+| Content | text | Nội dung lựa chọn |
+| IsCorrect | boolean | Đáp án đúng |
+| OrderIndex | int null | Thứ tự |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+```sql
+CREATE INDEX IX_QuestionBankQuestionOptions_BankQuestionId
+ON "QuestionBankQuestionOptions"("BankQuestionId")
+WHERE "IsDeleted" = false;
+```
+
+### Luồng nghiệp vụ gợi ý
+
+```text
+1) GV tạo Assignment cho lớp/buổi
+   → optional: SaveToBank = true → copy sang QuestionBankItems (+ questions/files)
+
+2) GV mở ngân hàng → chọn item
+   → tạo Assignment mới cho lớp khác (copy), gán SourceBankItemId
+
+3) Sửa item trong bank không tự sửa Assignment đã giao (tránh ảnh hưởng lớp cũ)
+```
+
+---
+
+# 11. Adaptive Learning Analytics
+
+## 11.1 Topics
+
+### Mục đích
+
+Chủ đề kiến thức trong môn — phục vụ phân tích điểm yếu/mạnh học sinh.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| TopicId | uuid PK | Khóa chính |
+| SubjectId | uuid FK | Môn học |
+| TopicName | varchar(255) | Tên chủ đề |
+| Description | text null | Mô tả |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Subjects (1) ---- (N) Topics
+Topics (1) ---- (N) QuestionTopics
+Topics (1) ---- (N) StudentTopicPerformance
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_Topics_SubjectId_TopicName
+ON "Topics"("SubjectId", "TopicName") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 11.2 QuestionTopics
+
+### Mục đích
+
+Gắn câu hỏi bài (`AssignmentQuestions`) với chủ đề — nguồn dữ liệu analytics.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| QuestionTopicId | uuid PK | Khóa chính |
+| QuestionId | uuid FK | Câu hỏi (`AssignmentQuestions`) |
+| TopicId | uuid FK | Chủ đề |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+AssignmentQuestions (1) ---- (N) QuestionTopics
+Topics (1) ---- (N) QuestionTopics
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_QuestionTopics_QuestionId_TopicId
+ON "QuestionTopics"("QuestionId", "TopicId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_QuestionTopics_TopicId ON "QuestionTopics"("TopicId") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 11.3 StudentTopicPerformance
+
+### Mục đích
+
+Tổng hợp năng lực học sinh theo chủ đề — cập nhật từ điểm bài/attempt.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| PerformanceId | uuid PK | Khóa chính |
+| StudentId | uuid FK | Học sinh |
+| TopicId | uuid FK | Chủ đề |
+| AvgScore | decimal(5,2) | Điểm trung bình |
+| WeaknessLevel | int | Mức yếu (0–100 hoặc thang nội bộ) |
+| MasteryLevel | int | Mức thành thạo |
+| UpdatedAt | timestamptz | Lần cập nhật gần nhất |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+
+### Quan hệ
+
+```text
+StudentProfiles (1) ---- (N) StudentTopicPerformance
+Topics (1) ---- (N) StudentTopicPerformance
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_StudentTopicPerformance_StudentId_TopicId
+ON "StudentTopicPerformance"("StudentId", "TopicId") WHERE "IsDeleted" = false;
+```
+
+---
+
+# 12. Student Risk Warning
+
+## 12.1 StudentRiskAlerts
+
+### Mục đích
+
+Cảnh báo rủi ro học sinh (vắng nhiều, điểm thấp, nộp muộn…) theo lớp.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| AlertId | uuid PK | Khóa chính |
+| StudentId | uuid FK | Học sinh |
+| ClassId | uuid FK | Lớp |
+| AlertType | varchar(50) | Absence, LowScore, LateSubmission, Inactivity… |
+| Reason | text | Mô tả / dữ liệu trigger |
+| RiskLevel | varchar(20) | Low, Medium, High |
+| IsResolved | boolean | Đã xử lý |
+| ResolvedAt | timestamptz null | Thời điểm xử lý |
+| ResolvedByUserId | uuid null | Người xử lý |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+StudentProfiles (1) ---- (N) StudentRiskAlerts
+Classes (1) ---- (N) StudentRiskAlerts
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_StudentRiskAlerts_ClassId_IsResolved
+ON "StudentRiskAlerts"("ClassId", "IsResolved") WHERE "IsDeleted" = false;
+CREATE INDEX IX_StudentRiskAlerts_StudentId ON "StudentRiskAlerts"("StudentId") WHERE "IsDeleted" = false;
+```
+
+---
+
+# 13. Communication & Notification
+
+## 13.1 Comments
+
+### Mục đích
+
+Bình luận/thảo luận trên buổi học hoặc bài tập — hỗ trợ reply lồng nhau.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| CommentId | uuid PK | Khóa chính |
+| UserId | uuid FK | Người comment |
+| LessonId | uuid FK null | Buổi học (nullable) |
+| AssignmentId | uuid FK null | Bài tập (nullable) |
+| ParentCommentId | uuid FK null | Comment cha (reply) |
+| Content | text | Nội dung |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Users (1) ---- (N) Comments
+Lessons (1) ---- (N) Comments
+Assignments (1) ---- (N) Comments
+Comments (1) ---- (N) Comments   -- ParentCommentId
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_Comments_LessonId ON "Comments"("LessonId")
+WHERE "LessonId" IS NOT NULL AND "IsDeleted" = false;
+CREATE INDEX IX_Comments_AssignmentId ON "Comments"("AssignmentId")
+WHERE "AssignmentId" IS NOT NULL AND "IsDeleted" = false;
+CREATE INDEX IX_Comments_ParentCommentId ON "Comments"("ParentCommentId")
+WHERE "ParentCommentId" IS NOT NULL AND "IsDeleted" = false;
+```
+
+---
+
+## 13.2 Notifications
+
+### Mục đích
+
+Thông báo in-app cho user — đọc/chưa đọc.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| NotificationId | uuid PK | Khóa chính |
+| UserId | uuid FK | Người nhận |
+| Title | varchar(255) | Tiêu đề |
+| Content | text | Nội dung |
+| Type | varchar(50) | Assignment, Tuition, Alert, System… |
+| IsRead | boolean | Đã đọc |
+| ReadAt | timestamptz null | Thời điểm đọc |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Users (1) ---- (N) Notifications
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_Notifications_UserId_IsRead
+ON "Notifications"("UserId", "IsRead") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 13.3 NotificationTemplates
+
+### Mục đích
+
+Mẫu thông báo/email — tái sử dụng nội dung theo tên.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| TemplateId | uuid PK | Khóa chính |
+| Name | varchar(100) | Tên mẫu (unique) |
+| Subject | varchar(255) | Tiêu đề mẫu |
+| Content | text | Nội dung mẫu (có placeholder) |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+(Độc lập — service render từ template khi gửi Notifications/email)
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_NotificationTemplates_Name
+ON "NotificationTemplates"("Name") WHERE "IsDeleted" = false;
+```
+
+---
+
+# 14. AI Management
+
+## 14.1 AIRequests
+
+### Mục đích
+
+Log mọi lần gọi AI — prompt, response, token, chi phí (audit & billing).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| RequestId | uuid PK | Khóa chính |
+| UserId | uuid FK | User gọi AI |
+| FeatureType | varchar(50) | GenerateAssignment, SummarizeMaterial, ReviewSubmission… |
+| Prompt | text | Prompt gửi |
+| Response | text null | Phản hồi AI |
+| TokenUsed | int | Số token tiêu thụ |
+| Cost | decimal(10,4) null | Chi phí ước tính |
+| CreatedAt | timestamptz | Thời điểm gọi |
+| IsDeleted | boolean | Xóa mềm (optional) |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+
+### Quan hệ
+
+```text
+Users (1) ---- (N) AIRequests
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_AIRequests_UserId_CreatedAt ON "AIRequests"("UserId", "CreatedAt");
+```
+
+---
+
+## 14.2 AIUsageLimits
+
+### Mục đích
+
+Quota token AI theo user/tháng — kiểm soát sử dụng.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| LimitId | uuid PK | Khóa chính |
+| UserId | uuid FK | User |
+| MonthlyTokenLimit | int | Hạn mức token/tháng |
+| UsedTokens | int | Đã dùng trong tháng |
+| Month | int | Tháng (1–12) |
+| Year | int | Năm |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Users (1) ---- (N) AIUsageLimits
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_AIUsageLimits_UserId_Month_Year
+ON "AIUsageLimits"("UserId", "Month", "Year") WHERE "IsDeleted" = false;
+```
+
+---
+
+# 15. Audit Log
+
+## 15.1 ActivityLogs
+
+### Mục đích
+
+Nhật ký hành động hệ thống — không xóa mềm, chỉ ghi append.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| LogId | uuid PK | Khóa chính |
+| UserId | uuid FK null | User thực hiện (null = system) |
+| Action | varchar(100) | Create, Update, Delete, Login… |
+| EntityName | varchar(100) | Tên bảng/entity |
+| EntityId | uuid null | Id bản ghi |
+| Description | text null | Chi tiết bổ sung |
+| CreatedAt | timestamptz | Thời điểm ghi log |
+
+### Quan hệ
+
+```text
+Users (1) ---- (N) ActivityLogs   -- UserId nullable
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_ActivityLogs_UserId_CreatedAt ON "ActivityLogs"("UserId", "CreatedAt");
+CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName", "EntityId");
+```
+# 16. Tổng hợp Index / Unique Index
+
+## 16.1 Unique Index
+
+| Index Name | Table | Columns | Purpose |
+|---|---|---|---|
+| UX_Roles_RoleName | Roles | RoleName | Không trùng tên role |
+| UX_Users_Email | Users | Email | Không trùng email đang hoạt động |
+| UX_RefreshTokens_TokenHash | RefreshTokens | TokenHash | Không trùng hash refresh token |
+| UX_TeacherProfiles_UserId | TeacherProfiles | UserId | 1 user ↔ 1 teacher profile |
+| UX_StudentProfiles_UserId | StudentProfiles | UserId | 1 user ↔ 1 student profile |
+| UX_Subjects_NormalizedName | Subjects | NormalizedName | Không trùng môn đã chuẩn hóa |
+| UX_TeacherSubjects_TeacherId_SubjectId | TeacherSubjects | TeacherId, SubjectId | Không gán trùng môn |
+| UX_SubjectRequests_Teacher_NormalizedName_Pending | SubjectRequests | RequestedByTeacherId, NormalizedName | Không trùng request pending |
+| UX_Classes_TeacherId_ClassName | Classes | TeacherId, ClassName | GV không có 2 lớp trùng tên |
+| UX_ClassStudents_ClassId_StudentId | ClassStudents | ClassId, StudentId | Không thêm HS trùng lớp |
+| UX_ClassInvitations_InviteCode | ClassInvitations | InviteCode | Mã mời unique |
+| UX_ClassInvitations_InviteToken | ClassInvitations | InviteToken | Token mời unique |
+| UX_Attendance_LessonId_StudentId | Attendance | LessonId, StudentId | 1 điểm danh / HS / buổi |
+| UX_TuitionInvoices_ClassId_StudentId_Month_Year | TuitionInvoices | ClassId, StudentId, Month, Year | 1 hóa đơn / tháng |
+| UX_AssignmentSubmissions_AssignmentId_StudentId | AssignmentSubmissions | AssignmentId, StudentId | 1 bài nộp / HS / bài |
+| UX_Grades_SubmissionId | Grades | SubmissionId | 1 điểm / bài nộp |
+| UX_StudentAnswers_AttemptId_QuestionId | StudentAnswers | AttemptId, QuestionId | 1 đáp án / câu / attempt |
+| UX_Topics_SubjectId_TopicName | Topics | SubjectId, TopicName | Không trùng topic trong môn |
+| UX_QuestionTopics_QuestionId_TopicId | QuestionTopics | QuestionId, TopicId | Không map trùng topic |
+| UX_StudentTopicPerformance_StudentId_TopicId | StudentTopicPerformance | StudentId, TopicId | 1 phân tích / HS / topic |
+| UX_NotificationTemplates_Name | NotificationTemplates | Name | Không trùng tên mẫu |
+| UX_AIUsageLimits_UserId_Month_Year | AIUsageLimits | UserId, Month, Year | 1 quota / user / tháng |
+
+## 16.2 Normal Index
+
+| Index Name | Table | Columns | Purpose |
+|---|---|---|---|
+| IX_Users_RoleId | Users | RoleId | Lọc user theo role |
+| IX_RefreshTokens_UserId_ExpiresAt | RefreshTokens | UserId, ExpiresAt | Token theo user |
+| IX_TeacherSubjects_SubjectId | TeacherSubjects | SubjectId | Lọc GV theo môn |
+| IX_SubjectRequests_Status | SubjectRequests | Status | Lọc request |
+| IX_Classes_TeacherId | Classes | TeacherId | Lớp của GV |
+| IX_Classes_SubjectId | Classes | SubjectId | Lớp theo môn |
+| IX_ClassStudents_StudentId | ClassStudents | StudentId | Lớp của HS |
+| IX_SchedulePatterns_ClassId | SchedulePatterns | ClassId | Lịch lặp |
+| IX_ClassSessions_ClassId_StartDateTime | ClassSessions | ClassId, StartDateTime | Buổi theo lớp |
+| IX_ClassSessions_PatternId | ClassSessions | PatternId | Buổi theo pattern |
+| IX_Lessons_ClassId_LessonDate | Lessons | ClassId, LessonDate | Lesson theo lớp |
+| IX_Attendance_StudentId | Attendance | StudentId | Lịch sử điểm danh |
+| IX_TuitionPayments_InvoiceId | TuitionPayments | InvoiceId | Thanh toán theo hóa đơn |
+| IX_LearningMaterials_ClassId | LearningMaterials | ClassId | Tài liệu theo lớp |
+| IX_LearningMaterials_LessonId | LearningMaterials | LessonId | Tài liệu theo buổi |
+| IX_Assignments_ClassId_Deadline | Assignments | ClassId, Deadline | Bài theo lớp/hạn |
+| IX_Assignments_ClassId_IsExam | Assignments | ClassId, IsExam | Lọc bài tập / kiểm tra |
+| IX_Assignments_SourceBankItemId | Assignments | SourceBankItemId | Bài tạo từ bank |
+| IX_AssignmentAttachments_AssignmentId | AssignmentAttachments | AssignmentId | File đính kèm |
+| IX_AssignmentQuestions_AssignmentId_OrderIndex | AssignmentQuestions | AssignmentId, OrderIndex | Câu hỏi theo bài |
+| IX_AssignmentQuestionOptions_QuestionId | AssignmentQuestionOptions | QuestionId | Options theo câu |
+| IX_AssignmentAttempts_AssignmentId_StudentId | AssignmentAttempts | AssignmentId, StudentId | Attempt theo bài+HS |
+| IX_AssignmentAttempts_StudentId | AssignmentAttempts | StudentId | Attempt theo HS |
+| IX_QuestionBankItems_TeacherId | QuestionBankItems | TeacherId | Ngân hàng theo GV |
+| IX_QuestionBankItems_TeacherId_SubjectId | QuestionBankItems | TeacherId, SubjectId | Lọc bank theo môn |
+| IX_QuestionBankAttachments_BankItemId | QuestionBankAttachments | BankItemId | File trong bank |
+| IX_QuestionBankQuestions_BankItemId_OrderIndex | QuestionBankQuestions | BankItemId, OrderIndex | Câu trong bank |
+| IX_QuestionBankQuestionOptions_BankQuestionId | QuestionBankQuestionOptions | BankQuestionId | Options trong bank |
+| IX_QuestionTopics_TopicId | QuestionTopics | TopicId | Câu theo topic |
+| IX_StudentRiskAlerts_ClassId_IsResolved | StudentRiskAlerts | ClassId, IsResolved | Cảnh báo lớp |
+| IX_StudentRiskAlerts_StudentId | StudentRiskAlerts | StudentId | Cảnh báo HS |
+| IX_Comments_LessonId | Comments | LessonId | Comment buổi |
+| IX_Comments_AssignmentId | Comments | AssignmentId | Comment bài |
+| IX_Comments_ParentCommentId | Comments | ParentCommentId | Reply |
+| IX_Notifications_UserId_IsRead | Notifications | UserId, IsRead | Thông báo |
+| IX_AIRequests_UserId_CreatedAt | AIRequests | UserId, CreatedAt | Lịch sử AI |
+| IX_ActivityLogs_UserId_CreatedAt | ActivityLogs | UserId, CreatedAt | Log theo user |
+| IX_ActivityLogs_EntityName_EntityId | ActivityLogs | EntityName, EntityId | Log theo entity |
+
+---
+
+# 17. Script Index đề xuất (PostgreSQL)
+
+```sql
+-- Roles
+CREATE UNIQUE INDEX UX_Roles_RoleName ON "Roles"("RoleName") WHERE "IsDeleted" = false;
+
+-- Users
+CREATE UNIQUE INDEX UX_Users_Email ON "Users"("Email") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Users_RoleId ON "Users"("RoleId") WHERE "IsDeleted" = false;
+
+-- RefreshTokens
+CREATE UNIQUE INDEX UX_RefreshTokens_TokenHash ON "RefreshTokens"("TokenHash") WHERE "IsDeleted" = false;
+CREATE INDEX IX_RefreshTokens_UserId_ExpiresAt ON "RefreshTokens"("UserId", "ExpiresAt")
+WHERE "IsDeleted" = false AND "RevokedAt" IS NULL;
+
+-- Profiles
+CREATE UNIQUE INDEX UX_TeacherProfiles_UserId ON "TeacherProfiles"("UserId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_StudentProfiles_UserId ON "StudentProfiles"("UserId") WHERE "IsDeleted" = false;
+
+-- Subjects
+CREATE UNIQUE INDEX UX_Subjects_NormalizedName ON "Subjects"("NormalizedName") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_TeacherSubjects_TeacherId_SubjectId ON "TeacherSubjects"("TeacherId", "SubjectId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_TeacherSubjects_SubjectId ON "TeacherSubjects"("SubjectId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_SubjectRequests_Status ON "SubjectRequests"("Status") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_SubjectRequests_Teacher_NormalizedName_Pending
+ON "SubjectRequests"("RequestedByTeacherId", "NormalizedName")
+WHERE "Status" = 'Pending' AND "IsDeleted" = false;
+
+-- Classes
+CREATE UNIQUE INDEX UX_Classes_TeacherId_ClassName ON "Classes"("TeacherId", "ClassName") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Classes_TeacherId ON "Classes"("TeacherId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Classes_SubjectId ON "Classes"("SubjectId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ClassStudents_ClassId_StudentId ON "ClassStudents"("ClassId", "StudentId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ClassStudents_StudentId ON "ClassStudents"("StudentId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ClassInvitations_InviteCode ON "ClassInvitations"("InviteCode") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ClassInvitations_InviteToken ON "ClassInvitations"("InviteToken") WHERE "IsDeleted" = false;
+
+-- Schedule / Lessons
+CREATE INDEX IX_SchedulePatterns_ClassId ON "SchedulePatterns"("ClassId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ClassSessions_ClassId_StartDateTime ON "ClassSessions"("ClassId", "StartDateTime") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ClassSessions_PatternId ON "ClassSessions"("PatternId") WHERE "PatternId" IS NOT NULL AND "IsDeleted" = false;
+CREATE INDEX IX_Lessons_ClassId_LessonDate ON "Lessons"("ClassId", "LessonDate") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_Attendance_LessonId_StudentId ON "Attendance"("LessonId", "StudentId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Attendance_StudentId ON "Attendance"("StudentId") WHERE "IsDeleted" = false;
+
+-- Tuition / Materials
+CREATE UNIQUE INDEX UX_TuitionInvoices_ClassId_StudentId_Month_Year
+ON "TuitionInvoices"("ClassId", "StudentId", "Month", "Year") WHERE "IsDeleted" = false;
+CREATE INDEX IX_TuitionPayments_InvoiceId ON "TuitionPayments"("InvoiceId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_LearningMaterials_ClassId ON "LearningMaterials"("ClassId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_LearningMaterials_LessonId ON "LearningMaterials"("LessonId") WHERE "LessonId" IS NOT NULL AND "IsDeleted" = false;
+
+-- Assignments (unified exam/homework)
+CREATE INDEX IX_Assignments_ClassId_Deadline ON "Assignments"("ClassId", "Deadline") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Assignments_ClassId_IsExam ON "Assignments"("ClassId", "IsExam") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Assignments_SourceBankItemId ON "Assignments"("SourceBankItemId")
+WHERE "SourceBankItemId" IS NOT NULL AND "IsDeleted" = false;
+CREATE INDEX IX_AssignmentAttachments_AssignmentId ON "AssignmentAttachments"("AssignmentId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_AssignmentQuestions_AssignmentId_OrderIndex ON "AssignmentQuestions"("AssignmentId", "OrderIndex") WHERE "IsDeleted" = false;
+CREATE INDEX IX_AssignmentQuestionOptions_QuestionId ON "AssignmentQuestionOptions"("QuestionId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_AssignmentSubmissions_AssignmentId_StudentId ON "AssignmentSubmissions"("AssignmentId", "StudentId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_Grades_SubmissionId ON "Grades"("SubmissionId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_AssignmentAttempts_AssignmentId_StudentId ON "AssignmentAttempts"("AssignmentId", "StudentId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_AssignmentAttempts_StudentId ON "AssignmentAttempts"("StudentId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_StudentAnswers_AttemptId_QuestionId ON "StudentAnswers"("AttemptId", "QuestionId") WHERE "IsDeleted" = false;
+
+-- Question bank
+CREATE INDEX IX_QuestionBankItems_TeacherId ON "QuestionBankItems"("TeacherId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_QuestionBankItems_TeacherId_SubjectId ON "QuestionBankItems"("TeacherId", "SubjectId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_QuestionBankAttachments_BankItemId ON "QuestionBankAttachments"("BankItemId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_QuestionBankQuestions_BankItemId_OrderIndex ON "QuestionBankQuestions"("BankItemId", "OrderIndex") WHERE "IsDeleted" = false;
+CREATE INDEX IX_QuestionBankQuestionOptions_BankQuestionId ON "QuestionBankQuestionOptions"("BankQuestionId") WHERE "IsDeleted" = false;
+
+-- Analytics / Risk / Comms / AI / Logs
+CREATE UNIQUE INDEX UX_Topics_SubjectId_TopicName ON "Topics"("SubjectId", "TopicName") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_QuestionTopics_QuestionId_TopicId ON "QuestionTopics"("QuestionId", "TopicId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_QuestionTopics_TopicId ON "QuestionTopics"("TopicId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_StudentTopicPerformance_StudentId_TopicId ON "StudentTopicPerformance"("StudentId", "TopicId");
+CREATE INDEX IX_StudentRiskAlerts_ClassId_IsResolved ON "StudentRiskAlerts"("ClassId", "IsResolved") WHERE "IsDeleted" = false;
+CREATE INDEX IX_StudentRiskAlerts_StudentId ON "StudentRiskAlerts"("StudentId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Comments_LessonId ON "Comments"("LessonId") WHERE "LessonId" IS NOT NULL AND "IsDeleted" = false;
+CREATE INDEX IX_Comments_AssignmentId ON "Comments"("AssignmentId") WHERE "AssignmentId" IS NOT NULL AND "IsDeleted" = false;
+CREATE INDEX IX_Comments_ParentCommentId ON "Comments"("ParentCommentId") WHERE "ParentCommentId" IS NOT NULL AND "IsDeleted" = false;
+CREATE INDEX IX_Notifications_UserId_IsRead ON "Notifications"("UserId", "IsRead") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_NotificationTemplates_Name ON "NotificationTemplates"("Name") WHERE "IsDeleted" = false;
+CREATE INDEX IX_AIRequests_UserId_CreatedAt ON "AIRequests"("UserId", "CreatedAt");
+CREATE UNIQUE INDEX UX_AIUsageLimits_UserId_Month_Year ON "AIUsageLimits"("UserId", "Month", "Year") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ActivityLogs_UserId_CreatedAt ON "ActivityLogs"("UserId", "CreatedAt");
+CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName", "EntityId");
+```
+
+---
+
+# 18. Cấu trúc quan hệ tổng quan
+
+```text
+Roles
+└── Users
+    ├── RefreshTokens
+    ├── TeacherProfiles
+    │   ├── QuestionBankItems
+    │   │   ├── QuestionBankAttachments
+    │   │   └── QuestionBankQuestions
+    │   │       └── QuestionBankQuestionOptions
+    │   ├── Classes
+    │   │   ├── ClassStudents
+    │   │   ├── ClassInvitations
+    │   │   ├── SchedulePatterns
+    │   │   ├── ClassSessions
+    │   │   ├── Lessons
+    │   │   │   ├── Attendance
+    │   │   │   ├── LearningMaterials
+    │   │   │   └── Assignments   -- IsExam phân biệt kiểm tra / bài tập
+    │   │   │       ├── AssignmentAttachments
+    │   │   │       ├── AssignmentQuestions
+    │   │   │       │   ├── AssignmentQuestionOptions
+    │   │   │       │   └── QuestionTopics
+    │   │   │       ├── AssignmentSubmissions
+    │   │   │       │   └── Grades
+    │   │   │       └── AssignmentAttempts
+    │   │   │           └── StudentAnswers
+    │   │   ├── StudentRiskAlerts
+    │   │   └── TuitionInvoices
+    │   │       └── TuitionPayments
+    │   ├── TeacherSubjects
+    │   └── SubjectRequests
+    │
+    ├── StudentProfiles
+    │   ├── ClassStudents
+    │   ├── Attendance
+    │   ├── AssignmentSubmissions
+    │   ├── AssignmentAttempts
+    │   ├── StudentTopicPerformance
+    │   ├── StudentRiskAlerts
+    │   └── TuitionInvoices
+    │
+    ├── Notifications
+    ├── AIRequests
+    ├── AIUsageLimits
+    └── ActivityLogs
+
+Subjects
+├── Classes
+├── Topics
+│   ├── QuestionTopics
+│   └── StudentTopicPerformance
+├── TeacherSubjects
+└── QuestionBankItems
+```
+
+---
+
+# 19. Ghi chú triển khai
+
+## 19.1 Không dùng ON DELETE CASCADE cho dữ liệu nghiệp vụ
+
+Vì soft delete, không cascade delete trên Classes, SchedulePatterns, ClassSessions, Lessons, Attendance, Assignments, QuestionBankItems, TuitionInvoices… — xử lý ở service layer.
+
+## 19.2 Business Logic quan trọng
+
+### Trùng lịch
+
+Không unique `ClassSessions(ClassId, StartDateTime)`. Kiểm tra giao khoảng thời gian của giáo viên trong service.
+
+### Tên bài Assignment
+
+Không unique `(ClassId, Title, Deadline)`.
+
+### IsExam
+
+- `IsExam = false`: bài tập thường (nộp file/text là chính).
+- `IsExam = true`: bài kiểm tra (ưu tiên `DurationMinutes`, câu hỏi, `AssignmentAttempts`).
+
+### Ngân hàng đề
+
+- Bank thuộc `TeacherId`, không thuộc Class.
+- Giao bài từ bank = **copy** sang `Assignments` + gán `SourceBankItemId`.
+- Sửa bank không tự sửa các Assignment đã giao.
+
+### Môn học trùng
+
+Dùng `NormalizedName` + admin duyệt `SubjectRequests`.
+
+### Identity + Refresh Token
+
+- Login Local / Google OAuth → access JWT + lưu `RefreshTokens.TokenHash`.
+- Refresh / logout → rotate hoặc revoke.
+
+---
+
+# 20. MVP Tables
+
+- Roles
+- Users
+- RefreshTokens
+- TeacherProfiles
+- StudentProfiles
+- Subjects
+- TeacherSubjects
+- SubjectRequests
+- Classes
+- ClassStudents
+- ClassInvitations
+- SchedulePatterns
+- ClassSessions
+- Lessons
+- Attendance
+- TuitionInvoices
+- TuitionPayments
+- LearningMaterials
+- Assignments
+- AssignmentAttachments
+- AssignmentQuestions
+- AssignmentQuestionOptions
+- AssignmentSubmissions
+- AssignmentAttempts
+- StudentAnswers
+- Grades
+- QuestionBankItems
+- QuestionBankAttachments
+- QuestionBankQuestions
+- QuestionBankQuestionOptions
+- Topics
+- QuestionTopics
+- StudentTopicPerformance
+- StudentRiskAlerts
+- Comments
+- Notifications
+- NotificationTemplates
+- AIRequests
+- AIUsageLimits
+- ActivityLogs
+
+---
+
+# 21. Phase 2 Tables
+
+- PracticeQuizzes / PracticeQuestions / StudentPracticeHistory (quiz tự luyện của học sinh — khác ngân hàng đề GV)
+- GradeHistories
+- SubmissionAttempts (nộp bài tập thường nhiều lần, nếu cần tách khỏi model hiện tại)

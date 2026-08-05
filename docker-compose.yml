@@ -12,26 +12,34 @@ services:
       - "8080:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=TuteClassDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True;"
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=TuteClassDb;Username=postgres;Password=12345678"
       ConnectionStrings__Redis: "redis:6379"
       AiService__BaseUrl: "http://host.docker.internal:5100"
       AiService__TimeoutSeconds: "60"
     depends_on:
-      - sqlserver
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
-  sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: tuteclass-sqlserver
+  postgres:
+    image: postgres:17.10
+    container_name: tuteclass-postgres
     environment:
-      ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "Your_password123"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345678
+      POSTGRES_DB: TuteClassDb
     ports:
-      - "1433:1433"
+      - "5433:5432"
     volumes:
-      - tuteclass-sql-data:/var/opt/mssql
+      - tuteclass-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d TuteClassDb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   redis:
     image: redis:7-alpine
@@ -42,5 +50,5 @@ services:
       - tuteclass-redis-data:/data
 
 volumes:
-  tuteclass-sql-data:
+  tuteclass-postgres-data:
   tuteclass-redis-data:

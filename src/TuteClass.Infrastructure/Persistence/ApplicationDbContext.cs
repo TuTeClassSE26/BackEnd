@@ -1,0 +1,77 @@
+using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore;
+using TuteClass.Application.Common.Interfaces;
+using TuteClass.Domain.Common;
+using TuteClass.Domain.Entities;
+
+namespace TuteClass.Infrastructure.Persistence;
+
+public class ApplicationDbContext : DbContext, IApplicationDbContext
+{
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options)
+    {
+    }
+
+    public DbSet<Role> Roles => Set<Role>();
+    public DbSet<User> Users => Set<User>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<TeacherProfile> TeacherProfiles => Set<TeacherProfile>();
+    public DbSet<StudentProfile> StudentProfiles => Set<StudentProfile>();
+    public DbSet<Subject> Subjects => Set<Subject>();
+    public DbSet<TeacherSubject> TeacherSubjects => Set<TeacherSubject>();
+    public DbSet<SubjectRequest> SubjectRequests => Set<SubjectRequest>();
+    public DbSet<ClassEntity> Classes => Set<ClassEntity>();
+    public DbSet<ClassStudent> ClassStudents => Set<ClassStudent>();
+    public DbSet<ClassInvitation> ClassInvitations => Set<ClassInvitation>();
+    public DbSet<SchedulePattern> SchedulePatterns => Set<SchedulePattern>();
+    public DbSet<ClassSession> ClassSessions => Set<ClassSession>();
+    public DbSet<Lesson> Lessons => Set<Lesson>();
+    public DbSet<Attendance> Attendances => Set<Attendance>();
+    public DbSet<TuitionInvoice> TuitionInvoices => Set<TuitionInvoice>();
+    public DbSet<TuitionPayment> TuitionPayments => Set<TuitionPayment>();
+    public DbSet<LearningMaterial> LearningMaterials => Set<LearningMaterial>();
+    public DbSet<Assignment> Assignments => Set<Assignment>();
+    public DbSet<AssignmentAttachment> AssignmentAttachments => Set<AssignmentAttachment>();
+    public DbSet<AssignmentQuestion> AssignmentQuestions => Set<AssignmentQuestion>();
+    public DbSet<AssignmentQuestionOption> AssignmentQuestionOptions => Set<AssignmentQuestionOption>();
+    public DbSet<AssignmentSubmission> AssignmentSubmissions => Set<AssignmentSubmission>();
+    public DbSet<AssignmentAttempt> AssignmentAttempts => Set<AssignmentAttempt>();
+    public DbSet<StudentAnswer> StudentAnswers => Set<StudentAnswer>();
+    public DbSet<Grade> Grades => Set<Grade>();
+    public DbSet<QuestionBankItem> QuestionBankItems => Set<QuestionBankItem>();
+    public DbSet<QuestionBankAttachment> QuestionBankAttachments => Set<QuestionBankAttachment>();
+    public DbSet<QuestionBankQuestion> QuestionBankQuestions => Set<QuestionBankQuestion>();
+    public DbSet<QuestionBankQuestionOption> QuestionBankQuestionOptions => Set<QuestionBankQuestionOption>();
+    public DbSet<Topic> Topics => Set<Topic>();
+    public DbSet<QuestionTopic> QuestionTopics => Set<QuestionTopic>();
+    public DbSet<StudentTopicPerformance> StudentTopicPerformances => Set<StudentTopicPerformance>();
+    public DbSet<StudentRiskAlert> StudentRiskAlerts => Set<StudentRiskAlert>();
+    public DbSet<Comment> Comments => Set<Comment>();
+    public DbSet<Notification> Notifications => Set<Notification>();
+    public DbSet<NotificationTemplate> NotificationTemplates => Set<NotificationTemplate>();
+    public DbSet<AIRequest> AIRequests => Set<AIRequest>();
+    public DbSet<AIUsageLimit> AIUsageLimits => Set<AIUsageLimit>();
+    public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            if (typeof(SoftDeletableEntity).IsAssignableFrom(entityType.ClrType))
+            {
+                var parameter = Expression.Parameter(entityType.ClrType, "e");
+                var isDeletedProperty = Expression.Property(parameter, nameof(SoftDeletableEntity.IsDeleted));
+                var filter = Expression.Lambda(
+                    Expression.Not(isDeletedProperty),
+                    parameter);
+
+                modelBuilder.Entity(entityType.ClrType).HasQueryFilter(filter);
+            }
+        }
+
+        base.OnModelCreating(modelBuilder);
+    }
+}
