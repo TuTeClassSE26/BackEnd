@@ -49,22 +49,3 @@ test/DE180995-login-test-case
 [DE180995] docs: update AI audit log
 [DE180995] test: add login test case
 ```
-
-## Workflow gợi ý
-
-1. Checkout `main` (hoặc branch base của team) và pull mới nhất.
-2. Tạo branch theo convention.
-3. Commit theo format `[StudentID] type: ...`.
-4. Push branch và mở Pull Request.
-5. Review / merge theo quy trình nhóm.
-
-```bash
-git checkout main
-git pull
-git checkout -b feature/DE180995-login-page
-# ... code ...
-git add .
-git commit -m "[DE180995] feat: add login page"
-git push -u origin HEAD
-```
-
