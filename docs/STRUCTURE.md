@@ -101,6 +101,6 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 | File / folder | Vai trò |
 |---|---|
 | `Dockerfile` / `docker-compose.yml` | Chạy API + Postgres + Redis |
-| `TECH_STACK.md` | Ghi chú công nghệ |
-| `TuteClass_Database_Design.md` | Thiết kế DB |
-| `tests/` | Test projects (sau) |
+| `docs/` | Tài liệu: TECH_STACK, STRUCTURE, Database Design, Git, Coding Standards |
+| `README.md` | Onboarding nhanh (root) |
+| `tests/` | Unit test — `TuteClass.Application.UnitTests` (xUnit + Moq) |

@@ -6,10 +6,11 @@ Backend API cho nền tảng quản lý lớp học thêm **TuteClass** (TCMS) �
 
 | File | Nội dung |
 |---|---|
-| [TECH_STACK.md](TECH_STACK.md) | Công nghệ và mục đích sử dụng |
-| [STRUCTURE.md](STRUCTURE.md) | Vai trò từng tầng / folder |
-| [TuteClass_Database_Design.md](TuteClass_Database_Design.md) | Thiết kế database |
-| [GIT_WORKFLOW.md](GIT_WORKFLOW.md) | Quy ước branch / commit |
+| [docs/TECH_STACK.md](docs/TECH_STACK.md) | Công nghệ và mục đích sử dụng |
+| [docs/STRUCTURE.md](docs/STRUCTURE.md) | Vai trò từng tầng / folder |
+| [docs/TuteClass_Database_Design.md](docs/TuteClass_Database_Design.md) | Thiết kế database |
+| [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) | Quy ước branch / commit |
+| [docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md) | Quy chuẩn code |
 
 ## Yêu cầu môi trường
 
@@ -34,7 +35,7 @@ BackEnd/
   docker-compose.yml
 ```
 
-Chi tiết folder: xem [STRUCTURE.md](STRUCTURE.md).
+Chi tiết folder: xem [docs/STRUCTURE.md](docs/STRUCTURE.md).
 
 ```text
 API --> Application <-- Infrastructure
@@ -159,7 +160,9 @@ dotnet ef migrations remove --project src/TuteClass.Infrastructure --startup-pro
 
 ## Quy ước nhóm
 
-- Git: xem [GIT_WORKFLOW.md](GIT_WORKFLOW.md) (branch + commit).
+- Git: xem [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) (branch + commit).
+- Code: xem [docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md) (phân tầng, CQRS, logging, unit test).
+- Chạy test: `dotnet test tests/TuteClass.Application.UnitTests`
 - Không commit `appsettings.Development.json` (chứa secret local).
 - Feature mới: CQRS trong `Application/Features/{Module}/Commands|Queries/...`.
 - Persistence: dùng `IApplicationDbContext` (DbContext = Unit of Work). Chỉ thêm repo cụ thể (`IClassRepository`…) khi query/aggregate phức tạp.
