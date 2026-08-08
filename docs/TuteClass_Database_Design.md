@@ -156,7 +156,7 @@ CREATE INDEX IX_Users_RoleId ON "Users"("RoleId") WHERE "IsDeleted" = false;
 
 ### Mục đích
 
-Hồ sơ mở rộng cho giáo viên — bio, gói VIP, liên kết lớp/môn.
+Hồ sơ mở rộng cho giáo viên — bio, gói VIP, thông tin ngân hàng nhận học phí, liên kết lớp/môn.
 
 ### Fields
 
@@ -166,6 +166,9 @@ Hồ sơ mở rộng cho giáo viên — bio, gói VIP, liên kết lớp/môn.
 | UserId | uuid FK | User tương ứng (1-1) |
 | Bio | text null | Giới thiệu |
 | IsVip | boolean | Gói VIP |
+| BankAccountNumber | varchar(50) null | Số tài khoản ngân hàng (STK) |
+| BankName | varchar(100) null | Tên ngân hàng |
+| BankAccountHolderName | varchar(255) null | Tên chủ tài khoản |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
 | DeletedByUserId | uuid null | Người xóa mềm |

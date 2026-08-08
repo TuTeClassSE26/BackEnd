@@ -12,6 +12,12 @@ public class TeacherProfile : SoftDeletableEntity
 
     public bool IsVip { get; set; }
 
+    public string? BankAccountNumber { get; set; }
+
+    public string? BankName { get; set; }
+
+    public string? BankAccountHolderName { get; set; }
+
     public User User { get; set; } = null!;
 
     public ICollection<ClassEntity> Classes { get; set; } = [];

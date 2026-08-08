@@ -44,8 +44,8 @@ Use case (CQRS + MediatR). Không chứa EF/SQL.
 | `Features/` | Use case theo module (Commands/Queries/Handlers/Validators) |
 | `Features/Health/` | Sample Ping — kiểm tra MediatR + API |
 | `Features/Auth`, `Users`, `Classes`, … | Placeholder feature (sẽ viết handler sau) |
-| `Common/Interfaces/` | Port: IApplicationDbContext (UoW), IAiService, ICurrentUser, IFileStorage… |
-| `Common/IRepository/` | Chứa interface repo (IClassRepository…) |
+| `Common/Interfaces/` | Port: `IUnitOfWork`, `IAiService`, `ICurrentUser`, `IFileStorage`, `IPasswordHasher`… |
+| `Common/IRepository/` | Repository interfaces (`IUserRepository`…) — **không** expose EF |
 | `Common/Behaviors/` | Pipeline MediatR (ValidationBehavior…) |
 | `Common/Exceptions/` | Lỗi use case (Validation, NotFound) |
 | `Common/Models/` | Result wrapper dùng chung |
@@ -63,7 +63,7 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 |---|---|
 | `Persistence/` | DbContext (= Unit of Work), migrations, specific repositories |
 | `Persistence/Configurations/{Module}/` | Fluent API map entity ↔ bảng (theo module như Domain) |
-| `Persistence/Repositories/` | Implement repo aggregate phức tạp (ClassRepository…); CRUD đơn dùng DbContext |
+| `Persistence/Repositories/` | Implement `IUserRepository`… — EF `Include`/query chỉ ở đây |
 | `Persistence/Interceptors/` | AuditableEntityInterceptor |
 | `Persistence/Migrations/` | EF migrations |
 | `ExternalServices/Ai/` | AiServiceClient gọi AI repo riêng |
@@ -101,6 +101,6 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 | File / folder | Vai trò |
 |---|---|
 | `Dockerfile` / `docker-compose.yml` | Chạy API + Postgres + Redis |
-| `docs/` | Tài liệu: TECH_STACK, STRUCTURE, Database Design, Git, Coding Standards |
+| `docs/` | Tài liệu: TECH_STACK, STRUCTURE, Database Design, Git, Coding Standards, API_USERS_PROFILE |
 | `README.md` | Onboarding nhanh (root) |
 | `tests/` | Unit test — `TuteClass.Application.UnitTests` (xUnit + Moq) |

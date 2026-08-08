@@ -2,9 +2,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TuteClass.Application.Common.Interfaces;
+using TuteClass.Application.Common.IRepository;
 using TuteClass.Infrastructure.ExternalServices.Ai;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Persistence.Interceptors;
+using TuteClass.Infrastructure.Persistence.Repositories;
 using TuteClass.Infrastructure.Services;
 
 namespace TuteClass.Infrastructure;
@@ -31,6 +33,7 @@ public static class DependencyInjection
         });
 
         services.AddSingleton<IDateTime, SystemDateTime>();
+        services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddScoped<ICurrentUser, CurrentUserStub>();
         services.AddScoped<IFileStorage, FileStorageStub>();
 
@@ -42,9 +45,8 @@ public static class DependencyInjection
             options.AddInterceptors(sp.GetRequiredService<AuditableEntityInterceptor>());
         });
 
-        // DbContext acts as Unit of Work via SaveChangesAsync.
-        // Specific repositories (IClassRepository, …) register here when needed.
-        services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<ApplicationDbContext>());
+        services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ApplicationDbContext>());
+        services.AddScoped<IUserRepository, UserRepository>();
 
         return services;
     }
