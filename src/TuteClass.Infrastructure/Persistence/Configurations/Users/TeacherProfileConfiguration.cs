@@ -13,6 +13,9 @@ public class TeacherProfileConfiguration : IEntityTypeConfiguration<TeacherProfi
         builder.HasKey(t => t.TeacherId);
 
         builder.Property(t => t.Bio);
+        builder.Property(t => t.BankAccountNumber).HasMaxLength(50);
+        builder.Property(t => t.BankName).HasMaxLength(100);
+        builder.Property(t => t.BankAccountHolderName).HasMaxLength(255);
 
         builder.HasIndex(t => t.UserId)
             .IsUnique()

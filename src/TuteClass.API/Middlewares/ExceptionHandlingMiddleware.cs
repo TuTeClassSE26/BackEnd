@@ -30,6 +30,14 @@ public sealed class ExceptionHandlingMiddleware(
                 (int)HttpStatusCode.BadRequest,
                 "Validation failed",
                 validationException.Errors),
+            BadRequestException badRequestException => (
+                (int)HttpStatusCode.BadRequest,
+                badRequestException.Message,
+                (IDictionary<string, string[]>?)null),
+            UnauthorizedException unauthorizedException => (
+                (int)HttpStatusCode.Unauthorized,
+                unauthorizedException.Message,
+                (IDictionary<string, string[]>?)null),
             NotFoundException notFoundException => (
                 (int)HttpStatusCode.NotFound,
                 notFoundException.Message,

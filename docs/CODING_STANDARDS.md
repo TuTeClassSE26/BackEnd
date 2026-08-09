@@ -23,8 +23,8 @@ API --> Application <-- Infrastructure
 | Tầng | Được làm | Không được làm |
 |---|---|---|
 | **Domain** | Entity, enum, domain rule | EF, HTTP, MediatR, ILogger |
-| **Application** | CQRS, Validator, Interface (port), DTO | DbContext trực tiếp, HttpClient |
-| **Infrastructure** | DbContext, repo impl, HttpClient, Identity | Business rule, Controller |
+| **Application** | CQRS, Validator, Interface (port), DTO, `ILogger<T>` | EF Core (`DbSet`, `Include`, `DbContext`), HttpClient |
+| **Infrastructure** | DbContext, **repository impl**, HttpClient, Identity | Business rule, Controller |
 | **API** | Controller, middleware, map request/response | Logic nghiệp vụ, query EF |
 
 Chi tiết folder: [STRUCTURE.md](STRUCTURE.md).
@@ -72,7 +72,7 @@ Base class: `SoftDeletableEntity` (soft delete, audit timestamp, domain events) 
 1. Tạo class trong `Entities/{Module}/`
 2. Cập nhật [TuteClass_Database_Design.md](TuteClass_Database_Design.md)
 3. Tạo EF Configuration + migration ở **Infrastructure**
-4. Thêm `DbSet<>` vào `IApplicationDbContext` (Application)
+4. Thêm method vào **repository interface** tương ứng (`IUserRepository`…) — **không** expose `DbSet` lên Application
 
 ### Domain rule đặt ở đâu?
 
@@ -155,24 +155,29 @@ Ví dụ: `Persistence/Configurations/Classes/ClassEntityConfiguration.cs`.
 
 ### DbContext & Interceptor
 
-- `ApplicationDbContext` implement `IApplicationDbContext`
+- `ApplicationDbContext` implement `IUnitOfWork` (chỉ `SaveChangesAsync`)
 - Soft-delete global query filter đặt ở DbContext
 - `AuditableEntityInterceptor` tự set `CreatedAt`, `UpdatedByUserId` — Handler **không** set tay audit field
+- **EF chỉ nằm ở Infrastructure** — Application không reference package EF
 
 Đăng ký DI trong `Infrastructure/DependencyInjection.cs`:
 
 ```csharp
 services.AddDbContext<ApplicationDbContext>(...);
-services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<ApplicationDbContext>());
+services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ApplicationDbContext>());
+services.AddScoped<IUserRepository, UserRepository>();
 ```
 
-### Repository
+### Repository (bắt buộc để truy cập DB từ Application)
 
-| Trường hợp | Cách làm |
+| Thành phần | Vị trí |
 |---|---|
-| CRUD đơn | Handler dùng `IApplicationDbContext` |
-| Query phức tạp | `IClassRepository` (Application) → `ClassRepository` (Infrastructure) |
+| `IUserRepository`, `IClassRepository`… | `Application/Common/IRepository/` |
+| `UserRepository`, `ClassRepository`… | `Infrastructure/Persistence/Repositories/` |
+| `IUnitOfWork` | `Application/Common/Interfaces/` — commit thay đổi |
 | Generic `IRepository<T>` | **Không dùng** |
+
+Handler **không** `using Microsoft.EntityFrameworkCore`. Mọi `Include` / query EF nằm trong repository impl.
 
 ### External Services
 
@@ -269,13 +274,13 @@ API chỉ đăng ký presentation (Swagger, Controllers, auth policy). Không đ
 
 | Thành phần | Vị trí |
 |---|---|
-| `IApplicationDbContext`, `IAiService`, `ICurrentUser`… | `Application/Common/Interfaces/` |
-| `IClassRepository`… (chỉ khi query phức tạp) | `Application/Common/IRepository/` |
-| `ClassRepository` impl | `Infrastructure/Persistence/Repositories/` |
-| CRUD đơn giản | Dùng `IApplicationDbContext` trong Handler |
+| `IUnitOfWork`, `IAiService`, `ICurrentUser`, `IPasswordHasher`, `IFileStorage`… | `Application/Common/Interfaces/` |
+| `IUserRepository`, `IClassRepository`… | `Application/Common/IRepository/` |
+| Repo impl | `Infrastructure/Persistence/Repositories/` |
 
-Interface đăng ký ở Application; implementation đăng ký ở `Infrastructure/DependencyInjection.cs`.
-Không dùng generic `IRepository<T>`.
+- Interface ở Application; implementation + EF ở Infrastructure.
+- Không dùng generic `IRepository<T>`.
+- Feature mới cần đọc/ghi DB → thêm method vào repo cụ thể (hoặc tạo repo mới), **không** inject DbContext vào Handler.
 
 ## Validation
 
@@ -285,10 +290,12 @@ Không dùng generic `IRepository<T>`.
 
 ## Logging (ILogger)
 
-- Dùng **`ILogger<T>`** mặc định ASP.NET Core (inject qua constructor).
+- Dùng **`ILogger<T>`** (Abstractions) — **được phép trong Application và Infrastructure** (không phải EF).
+- Inject qua constructor (primary constructor OK).
 - **Nên log:** exception, thao tác quan trọng, gọi external service, cảnh báo config thiếu.
 - **Không log:** password, token, secret.
-- Ví dụ: `ExceptionHandlingMiddleware`, `AiServiceClient`.
+- Domain **không** dùng `ILogger`.
+- Ví dụ: Handler `ChangePassword`, `ExceptionHandlingMiddleware`, `AiServiceClient`.
 - Config log level: `src/TuteClass.API/appsettings.json`.
 
 ## Migration
@@ -317,7 +324,7 @@ Chạy toàn bộ test:
 dotnet test tests/TuteClass.Application.UnitTests
 ```
 
-Packages: **xUnit**, **Moq**, **MockQueryable.Moq** (mock `DbSet`), **FluentAssertions**.
+Packages: **xUnit**, **Moq**, **FluentAssertions**.
 
 ### Tổ chức folder (mirror Application)
 
@@ -336,7 +343,7 @@ tests/TuteClass.Application.UnitTests/
     Behaviors/
       ValidationBehaviorTests.cs
   TestHelpers/
-    MockDbContextFactory.cs
+    MockCurrentUser.cs
 ```
 
 **Quy ước:**
@@ -348,24 +355,25 @@ tests/TuteClass.Application.UnitTests/
 
 ### Mock dependencies
 
-Handler thường inject `IApplicationDbContext`, `ICurrentUser`, repo… — mock bằng **Moq**:
+Handler inject `IUserRepository`, `IUnitOfWork`, `ICurrentUser`… — mock bằng **Moq** (không mock `DbSet`/EF):
 
 ```csharp
-var context = MockDbContextFactory.Create();
-context.Setup(x => x.Classes).Returns(MockDbContextFactory.CreateDbSet(classes).Object);
+var users = new Mock<IUserRepository>();
+users.Setup(x => x.GetByIdAsync(userId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
 
-var handler = new CreateClassHandler(context.Object, currentUserMock.Object);
+var uow = new Mock<IUnitOfWork>();
+var handler = new ChangeAvatarCommandHandler(users.Object, uow.Object, currentUser.Object, ...);
 ```
 
-Helper có sẵn: `TestHelpers/MockDbContextFactory.cs`.
+Helper: `TestHelpers/MockCurrentUser.cs`.
 
 ### Test mẫu trong repo
 
 | File | Mục đích |
 |---|---|
 | `Features/Health/Queries/Ping/PingQueryHandlerTests.cs` | Handler đơn giản (template) |
+| `Features/Users/...` | Profile / password / avatar (mock `IUserRepository`) |
 | `Common/Behaviors/ValidationBehaviorTests.cs` | Pipeline validation |
-| `TestHelpers/MockDbContextFactory.cs` | Mock DbContext / DbSet |
 
 ### Nên test / không test
 
@@ -373,7 +381,7 @@ Helper có sẵn: `TestHelpers/MockDbContextFactory.cs`.
 |---|---|
 | Handler (happy path, not found, unauthorized…) | Controller mỏng (chỉ gọi MediatR) |
 | Validator rules | Auto-generated migration |
-| `ValidationBehavior` | EF mapping chi tiết (dùng integration test sau) |
+| `ValidationBehavior` | EF mapping / repository impl (integration test sau) |
 
 Integration test (Infrastructure/API + DB thật) sẽ bổ sung sau — không nằm trong project này.
 
