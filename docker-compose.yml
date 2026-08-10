@@ -16,6 +16,17 @@ services:
       ConnectionStrings__Redis: "redis:6379"
       AiService__BaseUrl: "http://host.docker.internal:5100"
       AiService__TimeoutSeconds: "60"
+      Email__Host: "smtp.gmail.com"
+      Email__Port: "587"
+      Email__Username: "lamle10092004@gmail.com"
+      Email__Password: "efef zvvx lxlz qanl"
+      Email__FromEmail: "lamle10092004@gmail.com"
+      Email__FromName: "TuteClass"
+      Email__UseSsl: "true"
+      AuthLinks__FrontendBaseUrl: "http://localhost:3000"
+      AuthLinks__EmailVerificationPath: "/verify-email"
+      AuthLinks__PasswordResetPath: "/reset-password"
+      GoogleOAuth__ClientId: "658350587308-3b792vv3jop5bttn25312ljsmpt3fh3o.apps.googleusercontent.com"
     depends_on:
       postgres:
         condition: service_healthy

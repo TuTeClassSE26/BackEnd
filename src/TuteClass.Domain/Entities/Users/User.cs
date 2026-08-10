@@ -36,6 +36,8 @@ public class User : AuditableEntity
 
     public ICollection<RefreshToken> RefreshTokens { get; set; } = [];
 
+    public ICollection<UserToken> UserTokens { get; set; } = [];
+
     public ICollection<Notification> Notifications { get; set; } = [];
 
     public ICollection<AIRequest> AIRequests { get; set; } = [];

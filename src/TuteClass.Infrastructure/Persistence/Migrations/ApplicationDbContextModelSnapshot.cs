@@ -22,7 +22,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AIRequest", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.AIRequest", b =>
                 {
                     b.Property<Guid>("AIRequestId")
                         .ValueGeneratedOnAdd()
@@ -61,7 +61,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("AIRequests", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AIUsageLimit", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.AIUsageLimit", b =>
                 {
                     b.Property<Guid>("LimitId")
                         .ValueGeneratedOnAdd()
@@ -107,46 +107,206 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("AIUsageLimits", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ActivityLog", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.QuestionTopic", b =>
                 {
-                    b.Property<Guid>("LogId")
+                    b.Property<Guid>("QuestionTopicId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
-
-                    b.Property<string>("Action")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TopicId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("QuestionTopicId");
+
+                    b.HasIndex("TopicId")
+                        .HasDatabaseName("IX_QuestionTopics_TopicId")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex("QuestionId", "TopicId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_QuestionTopics_QuestionId_TopicId")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("QuestionTopics", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.StudentRiskAlert", b =>
+                {
+                    b.Property<Guid>("AlertId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AlertType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsResolved")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("ResolvedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ResolvedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("RiskLevel")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("AlertId");
+
+                    b.HasIndex("StudentId")
+                        .HasDatabaseName("IX_StudentRiskAlerts_StudentId")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex("ClassId", "IsResolved")
+                        .HasDatabaseName("IX_StudentRiskAlerts_ClassId_IsResolved")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("StudentRiskAlerts", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.StudentTopicPerformance", b =>
+                {
+                    b.Property<Guid>("PerformanceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("AvgScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("MasteryLevel")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TopicId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("WeaknessLevel")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("PerformanceId");
+
+                    b.HasIndex("TopicId");
+
+                    b.HasIndex("StudentId", "TopicId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StudentTopicPerformance_StudentId_TopicId")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("StudentTopicPerformances", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.Topic", b =>
+                {
+                    b.Property<Guid>("TopicId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
-                    b.Property<Guid?>("EntityId")
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("SubjectId")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("EntityName")
+                    b.Property<string>("TopicName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
-                    b.Property<Guid?>("UserId")
-                        .HasColumnType("uuid");
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("LogId");
+                    b.HasKey("TopicId");
 
-                    b.HasIndex("EntityName", "EntityId")
-                        .HasDatabaseName("IX_ActivityLogs_EntityName_EntityId");
+                    b.HasIndex("SubjectId", "TopicName")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Topics_SubjectId_TopicName")
+                        .HasFilter("\"IsDeleted\" = false");
 
-                    b.HasIndex("UserId", "CreatedAt")
-                        .HasDatabaseName("IX_ActivityLogs_UserId_CreatedAt");
-
-                    b.ToTable("ActivityLogs", (string)null);
+                    b.ToTable("Topics", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Assignment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.Assignment", b =>
                 {
                     b.Property<Guid>("AssignmentId")
                         .ValueGeneratedOnAdd()
@@ -246,7 +406,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("Assignments", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentAttachment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentAttachment", b =>
                 {
                     b.Property<Guid>("AttachmentId")
                         .ValueGeneratedOnAdd()
@@ -294,7 +454,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("AssignmentAttachments", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentAttempt", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentAttempt", b =>
                 {
                     b.Property<Guid>("AttemptId")
                         .ValueGeneratedOnAdd()
@@ -349,7 +509,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("AssignmentAttempts", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentQuestion", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", b =>
                 {
                     b.Property<Guid>("QuestionId")
                         .ValueGeneratedOnAdd()
@@ -398,7 +558,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("AssignmentQuestions", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentQuestionOption", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentQuestionOption", b =>
                 {
                     b.Property<Guid>("OptionId")
                         .ValueGeneratedOnAdd()
@@ -441,7 +601,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("AssignmentQuestionOptions", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentSubmission", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentSubmission", b =>
                 {
                     b.Property<Guid>("SubmissionId")
                         .ValueGeneratedOnAdd()
@@ -509,14 +669,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("AssignmentSubmissions", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Attendance", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.Grade", b =>
                 {
-                    b.Property<Guid>("AttendanceId")
+                    b.Property<Guid>("GradeId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("CheckedAt")
-                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -527,39 +684,138 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("DeletedByUserId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Feedback")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("GradedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("GradedByTeacherId")
+                        .HasColumnType("uuid");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<Guid>("LessonId")
-                        .HasColumnType("uuid");
+                    b.Property<decimal?>("MaxScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
 
-                    b.Property<string>("Reason")
-                        .HasColumnType("text");
+                    b.Property<decimal>("Score")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<Guid>("StudentId")
+                    b.Property<Guid>("SubmissionId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("AttendanceId");
+                    b.HasKey("GradeId");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("GradedByTeacherId");
 
-                    b.HasIndex("LessonId", "StudentId")
+                    b.HasIndex("SubmissionId")
                         .IsUnique()
-                        .HasDatabaseName("UX_Attendance_LessonId_StudentId")
+                        .HasDatabaseName("UX_Grades_SubmissionId")
                         .HasFilter("\"IsDeleted\" = false");
 
-                    b.ToTable("Attendance", (string)null);
+                    b.ToTable("Grades", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassEntity", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.StudentAnswer", b =>
+                {
+                    b.Property<Guid>("AnswerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AnswerText")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("AttemptId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Feedback")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal?>("Score")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<Guid?>("SelectedOptionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("AnswerId");
+
+                    b.HasIndex("QuestionId");
+
+                    b.HasIndex("SelectedOptionId");
+
+                    b.HasIndex("AttemptId", "QuestionId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StudentAnswers_AttemptId_QuestionId")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("StudentAnswers", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Audit.ActivityLog", b =>
+                {
+                    b.Property<Guid>("LogId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("EntityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("EntityName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("LogId");
+
+                    b.HasIndex("EntityName", "EntityId")
+                        .HasDatabaseName("IX_ActivityLogs_EntityName_EntityId");
+
+                    b.HasIndex("UserId", "CreatedAt")
+                        .HasDatabaseName("IX_ActivityLogs_UserId_CreatedAt");
+
+                    b.ToTable("ActivityLogs", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassEntity", b =>
                 {
                     b.Property<Guid>("ClassId")
                         .ValueGeneratedOnAdd()
@@ -632,7 +888,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("Classes", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassInvitation", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassInvitation", b =>
                 {
                     b.Property<Guid>("InvitationId")
                         .ValueGeneratedOnAdd()
@@ -700,62 +956,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("ClassInvitations", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassSession", b =>
-                {
-                    b.Property<Guid>("SessionId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("ClassId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("EndDateTime")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Location")
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<string>("MeetingLink")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<Guid?>("PatternId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("StartDateTime")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("SessionId");
-
-                    b.HasIndex("ClassId");
-
-                    b.HasIndex("PatternId");
-
-                    b.ToTable("ClassSessions", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassStudent", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassStudent", b =>
                 {
                     b.Property<Guid>("ClassStudentId")
                         .ValueGeneratedOnAdd()
@@ -802,7 +1003,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("ClassStudents", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Comment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Communication.Comment", b =>
                 {
                     b.Property<Guid>("CommentId")
                         .ValueGeneratedOnAdd()
@@ -858,11 +1059,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("Comments", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Grade", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Communication.Notification", b =>
                 {
-                    b.Property<Guid>("GradeId")
+                    b.Property<Guid>("NotificationId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -873,45 +1078,86 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("DeletedByUserId")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("Feedback")
-                        .HasColumnType("text");
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
 
-                    b.Property<DateTime?>("GradedAt")
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("ReadAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<Guid?>("GradedByTeacherId")
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("NotificationId");
+
+                    b.HasIndex("UserId", "IsRead")
+                        .HasDatabaseName("IX_Notifications_UserId_IsRead")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("Notifications", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Communication.NotificationTemplate", b =>
+                {
+                    b.Property<Guid>("TemplateId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
                         .HasColumnType("uuid");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<decimal?>("MaxScore")
-                        .HasPrecision(5, 2)
-                        .HasColumnType("numeric(5,2)");
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
-                    b.Property<decimal>("Score")
-                        .HasPrecision(5, 2)
-                        .HasColumnType("numeric(5,2)");
-
-                    b.Property<Guid>("SubmissionId")
-                        .HasColumnType("uuid");
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("GradeId");
+                    b.HasKey("TemplateId");
 
-                    b.HasIndex("GradedByTeacherId");
-
-                    b.HasIndex("SubmissionId")
+                    b.HasIndex("Name")
                         .IsUnique()
-                        .HasDatabaseName("UX_Grades_SubmissionId")
+                        .HasDatabaseName("UX_NotificationTemplates_Name")
                         .HasFilter("\"IsDeleted\" = false");
 
-                    b.ToTable("Grades", (string)null);
+                    b.ToTable("NotificationTemplates", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.LearningMaterial", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
                 {
                     b.Property<Guid>("MaterialId")
                         .ValueGeneratedOnAdd()
@@ -980,160 +1226,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("LearningMaterials", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Lesson", b =>
-                {
-                    b.Property<Guid>("LessonId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("ClassId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("ContentSummary")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime>("LessonDate")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("SessionId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.Property<string>("TeacherNote")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("LessonId");
-
-                    b.HasIndex("ClassId");
-
-                    b.HasIndex("SessionId");
-
-                    b.ToTable("Lessons", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.Notification", b =>
-                {
-                    b.Property<Guid>("NotificationId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsRead")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime?>("ReadAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("NotificationId");
-
-                    b.HasIndex("UserId", "IsRead")
-                        .HasDatabaseName("IX_Notifications_UserId_IsRead")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.ToTable("Notifications", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.NotificationTemplate", b =>
-                {
-                    b.Property<Guid>("TemplateId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<string>("Subject")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("TemplateId");
-
-                    b.HasIndex("Name")
-                        .IsUnique()
-                        .HasDatabaseName("UX_NotificationTemplates_Name")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.ToTable("NotificationTemplates", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankAttachment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankAttachment", b =>
                 {
                     b.Property<Guid>("BankAttachmentId")
                         .ValueGeneratedOnAdd()
@@ -1181,7 +1274,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("QuestionBankAttachments", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankItem", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", b =>
                 {
                     b.Property<Guid>("BankItemId")
                         .ValueGeneratedOnAdd()
@@ -1258,7 +1351,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("QuestionBankItems", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankQuestion", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankQuestion", b =>
                 {
                     b.Property<Guid>("BankQuestionId")
                         .ValueGeneratedOnAdd()
@@ -1307,7 +1400,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("QuestionBankQuestions", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankQuestionOption", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankQuestionOption", b =>
                 {
                     b.Property<Guid>("BankOptionId")
                         .ValueGeneratedOnAdd()
@@ -1350,11 +1443,14 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("QuestionBankQuestionOptions", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionTopic", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.Attendance", b =>
                 {
-                    b.Property<Guid>("QuestionTopicId")
+                    b.Property<Guid>("AttendanceId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CheckedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -1368,158 +1464,146 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<Guid>("QuestionId")
+                    b.Property<Guid>("LessonId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("TopicId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("QuestionTopicId");
-
-                    b.HasIndex("TopicId")
-                        .HasDatabaseName("IX_QuestionTopics_TopicId")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.HasIndex("QuestionId", "TopicId")
-                        .IsUnique()
-                        .HasDatabaseName("UX_QuestionTopics_QuestionId_TopicId")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.ToTable("QuestionTopics", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.RefreshToken", b =>
-                {
-                    b.Property<Guid>("RefreshTokenId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("CreatedByIp")
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("ReplacedByTokenHash")
-                        .HasMaxLength(512)
-                        .HasColumnType("character varying(512)");
-
-                    b.Property<DateTime?>("RevokedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("RevokedByIp")
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
-                    b.Property<string>("TokenHash")
-                        .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("character varying(512)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("RefreshTokenId");
-
-                    b.HasIndex("TokenHash")
-                        .IsUnique()
-                        .HasDatabaseName("UX_RefreshTokens_TokenHash")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.HasIndex("UserId", "ExpiresAt")
-                        .HasDatabaseName("IX_RefreshTokens_UserId_ExpiresAt")
-                        .HasFilter("\"IsDeleted\" = false AND \"RevokedAt\" IS NULL");
-
-                    b.ToTable("RefreshTokens", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.Role", b =>
-                {
-                    b.Property<int>("RoleId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("RoleId"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Description")
+                    b.Property<string>("Reason")
                         .HasColumnType("text");
 
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("RoleName")
+                    b.Property<string>("Status")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("RoleId");
+                    b.HasKey("AttendanceId");
 
-                    b.HasIndex("RoleName")
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("LessonId", "StudentId")
                         .IsUnique()
-                        .HasDatabaseName("UX_Roles_RoleName")
+                        .HasDatabaseName("UX_Attendance_LessonId_StudentId")
                         .HasFilter("\"IsDeleted\" = false");
 
-                    b.ToTable("Roles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            RoleId = 1,
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "System administrator",
-                            IsDeleted = false,
-                            RoleName = "Admin"
-                        },
-                        new
-                        {
-                            RoleId = 2,
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Tutoring teacher",
-                            IsDeleted = false,
-                            RoleName = "Teacher"
-                        },
-                        new
-                        {
-                            RoleId = 3,
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Student",
-                            IsDeleted = false,
-                            RoleName = "Student"
-                        });
+                    b.ToTable("Attendance", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.SchedulePattern", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.ClassSession", b =>
+                {
+                    b.Property<Guid>("SessionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("EndDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("MeetingLink")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid?>("PatternId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("StartDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("SessionId");
+
+                    b.HasIndex("ClassId");
+
+                    b.HasIndex("PatternId");
+
+                    b.ToTable("ClassSessions", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.Lesson", b =>
+                {
+                    b.Property<Guid>("LessonId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ContentSummary")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("LessonDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("SessionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("TeacherNote")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("LessonId");
+
+                    b.HasIndex("ClassId");
+
+                    b.HasIndex("SessionId");
+
+                    b.ToTable("Lessons", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.SchedulePattern", b =>
                 {
                     b.Property<Guid>("PatternId")
                         .ValueGeneratedOnAdd()
@@ -1571,226 +1655,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("SchedulePatterns", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.StudentAnswer", b =>
-                {
-                    b.Property<Guid>("AnswerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("AnswerText")
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("AttemptId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Feedback")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<Guid>("QuestionId")
-                        .HasColumnType("uuid");
-
-                    b.Property<decimal?>("Score")
-                        .HasPrecision(5, 2)
-                        .HasColumnType("numeric(5,2)");
-
-                    b.Property<Guid?>("SelectedOptionId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("AnswerId");
-
-                    b.HasIndex("QuestionId");
-
-                    b.HasIndex("SelectedOptionId");
-
-                    b.HasIndex("AttemptId", "QuestionId")
-                        .IsUnique()
-                        .HasDatabaseName("UX_StudentAnswers_AttemptId_QuestionId")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.ToTable("StudentAnswers", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.StudentProfile", b =>
-                {
-                    b.Property<Guid>("StudentId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DateOfBirth")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("ParentName")
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<string>("ParentPhone")
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<string>("SchoolName")
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("StudentId");
-
-                    b.HasIndex("UserId")
-                        .IsUnique()
-                        .HasDatabaseName("UX_StudentProfiles_UserId")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.ToTable("StudentProfiles", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.StudentRiskAlert", b =>
-                {
-                    b.Property<Guid>("AlertId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("AlertType")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<Guid>("ClassId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsResolved")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Reason")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("ResolvedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("ResolvedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("RiskLevel")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<Guid>("StudentId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("AlertId");
-
-                    b.HasIndex("StudentId")
-                        .HasDatabaseName("IX_StudentRiskAlerts_StudentId")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.HasIndex("ClassId", "IsResolved")
-                        .HasDatabaseName("IX_StudentRiskAlerts_ClassId_IsResolved")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.ToTable("StudentRiskAlerts", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.StudentTopicPerformance", b =>
-                {
-                    b.Property<Guid>("PerformanceId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<decimal>("AvgScore")
-                        .HasPrecision(5, 2)
-                        .HasColumnType("numeric(5,2)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("MasteryLevel")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<Guid>("StudentId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("TopicId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("WeaknessLevel")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("PerformanceId");
-
-                    b.HasIndex("TopicId");
-
-                    b.HasIndex("StudentId", "TopicId")
-                        .IsUnique()
-                        .HasDatabaseName("UX_StudentTopicPerformance_StudentId_TopicId")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.ToTable("StudentTopicPerformances", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.Subject", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Subjects.Subject", b =>
                 {
                     b.Property<Guid>("SubjectId")
                         .ValueGeneratedOnAdd()
@@ -1842,7 +1707,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("Subjects", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.SubjectRequest", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Subjects.SubjectRequest", b =>
                 {
                     b.Property<Guid>("SubjectRequestId")
                         .ValueGeneratedOnAdd()
@@ -1914,59 +1779,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("SubjectRequests", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.TeacherProfile", b =>
-                {
-                    b.Property<Guid>("TeacherId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("BankAccountHolderName")
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<string>("BankAccountNumber")
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<string>("BankName")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<string>("Bio")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsVip")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("TeacherId");
-
-                    b.HasIndex("UserId")
-                        .IsUnique()
-                        .HasDatabaseName("UX_TeacherProfiles_UserId")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.ToTable("TeacherProfiles", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.TeacherSubject", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Subjects.TeacherSubject", b =>
                 {
                     b.Property<Guid>("TeacherSubjectId")
                         .ValueGeneratedOnAdd()
@@ -2010,49 +1823,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("TeacherSubjects", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Topic", b =>
-                {
-                    b.Property<Guid>("TopicId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("DeletedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<Guid>("SubjectId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("TopicName")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("TopicId");
-
-                    b.HasIndex("SubjectId", "TopicName")
-                        .IsUnique()
-                        .HasDatabaseName("UX_Topics_SubjectId_TopicName")
-                        .HasFilter("\"IsDeleted\" = false");
-
-                    b.ToTable("Topics", (string)null);
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.TuitionInvoice", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionInvoice", b =>
                 {
                     b.Property<Guid>("InvoiceId")
                         .ValueGeneratedOnAdd()
@@ -2109,7 +1880,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("TuitionInvoices", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.TuitionPayment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionPayment", b =>
                 {
                     b.Property<Guid>("PaymentId")
                         .ValueGeneratedOnAdd()
@@ -2155,7 +1926,236 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("TuitionPayments", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.User", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.RefreshToken", b =>
+                {
+                    b.Property<Guid>("RefreshTokenId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedByIp")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ReplacedByTokenHash")
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("RevokedByIp")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("RefreshTokenId");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique()
+                        .HasDatabaseName("UX_RefreshTokens_TokenHash")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex("UserId", "ExpiresAt")
+                        .HasDatabaseName("IX_RefreshTokens_UserId_ExpiresAt")
+                        .HasFilter("\"IsDeleted\" = false AND \"RevokedAt\" IS NULL");
+
+                    b.ToTable("RefreshTokens", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.Role", b =>
+                {
+                    b.Property<int>("RoleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("RoleId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("RoleName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("RoleId");
+
+                    b.HasIndex("RoleName")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Roles_RoleName")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("Roles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            RoleId = 1,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "System administrator",
+                            IsDeleted = false,
+                            RoleName = "Admin"
+                        },
+                        new
+                        {
+                            RoleId = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tutoring teacher",
+                            IsDeleted = false,
+                            RoleName = "Teacher"
+                        },
+                        new
+                        {
+                            RoleId = 3,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Student",
+                            IsDeleted = false,
+                            RoleName = "Student"
+                        });
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.StudentProfile", b =>
+                {
+                    b.Property<Guid>("StudentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DateOfBirth")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ParentName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("ParentPhone")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("SchoolName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("StudentId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StudentProfiles_UserId")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("StudentProfiles", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.TeacherProfile", b =>
+                {
+                    b.Property<Guid>("TeacherId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("BankAccountHolderName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("BankAccountNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("BankName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Bio")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsVip")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("TeacherId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_TeacherProfiles_UserId")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("TeacherProfiles", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.User", b =>
                 {
                     b.Property<Guid>("UserId")
                         .ValueGeneratedOnAdd()
@@ -2241,9 +2241,79 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AIRequest", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.UserToken", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.User", "User")
+                    b.Property<Guid>("UserTokenId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("TokenType")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UsedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("UserTokenId");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique()
+                        .HasDatabaseName("UX_UserTokens_TokenHash")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex("TokenType", "ExpiresAt")
+                        .HasDatabaseName("IX_UserTokens_TokenType_ExpiresAt")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex("UserId", "TokenType")
+                        .HasDatabaseName("IX_UserTokens_UserId_TokenType")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("UserTokens", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_UserTokens_TokenType", "\"TokenType\" IN ('EmailVerification', 'PasswordReset')");
+                        });
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.AIRequest", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
                         .WithMany("AIRequests")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2252,9 +2322,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AIUsageLimit", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.AIUsageLimit", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.User", "User")
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
                         .WithMany("AIUsageLimits")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2263,36 +2333,94 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ActivityLog", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.QuestionTopic", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.User", "User")
-                        .WithMany("ActivityLogs")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", "Question")
+                        .WithMany("QuestionTopics")
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
-                    b.Navigation("User");
+                    b.HasOne("TuteClass.Domain.Entities.Analytics.Topic", "Topic")
+                        .WithMany("QuestionTopics")
+                        .HasForeignKey("TopicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+
+                    b.Navigation("Topic");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Assignment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.StudentRiskAlert", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.ClassEntity", "Class")
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
+                        .WithMany("StudentRiskAlerts")
+                        .HasForeignKey("ClassId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Users.StudentProfile", "Student")
+                        .WithMany("StudentRiskAlerts")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Class");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.StudentTopicPerformance", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.StudentProfile", "Student")
+                        .WithMany("StudentTopicPerformances")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Analytics.Topic", "Topic")
+                        .WithMany("StudentTopicPerformances")
+                        .HasForeignKey("TopicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+
+                    b.Navigation("Topic");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.Topic", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Subjects.Subject", "Subject")
+                        .WithMany("Topics")
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Subject");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.Assignment", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
                         .WithMany("Assignments")
                         .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.TeacherProfile", "CreatedByTeacher")
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", "CreatedByTeacher")
                         .WithMany("Assignments")
                         .HasForeignKey("CreatedByTeacherId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.Lesson", "Lesson")
+                    b.HasOne("TuteClass.Domain.Entities.Schedules.Lesson", "Lesson")
                         .WithMany("Assignments")
                         .HasForeignKey("LessonId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("TuteClass.Domain.Entities.QuestionBankItem", "SourceBankItem")
+                    b.HasOne("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", "SourceBankItem")
                         .WithMany("SourceAssignments")
                         .HasForeignKey("SourceBankItemId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -2306,9 +2434,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("SourceBankItem");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentAttachment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentAttachment", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Assignment", "Assignment")
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.Assignment", "Assignment")
                         .WithMany("Attachments")
                         .HasForeignKey("AssignmentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2317,15 +2445,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Assignment");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentAttempt", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentAttempt", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Assignment", "Assignment")
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.Assignment", "Assignment")
                         .WithMany("Attempts")
                         .HasForeignKey("AssignmentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.StudentProfile", "Student")
+                    b.HasOne("TuteClass.Domain.Entities.Users.StudentProfile", "Student")
                         .WithMany("AssignmentAttempts")
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2336,9 +2464,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Student");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentQuestion", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Assignment", "Assignment")
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.Assignment", "Assignment")
                         .WithMany("Questions")
                         .HasForeignKey("AssignmentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2347,9 +2475,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Assignment");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentQuestionOption", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentQuestionOption", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.AssignmentQuestion", "Question")
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", "Question")
                         .WithMany("Options")
                         .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2358,15 +2486,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Question");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentSubmission", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentSubmission", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Assignment", "Assignment")
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.Assignment", "Assignment")
                         .WithMany("Submissions")
                         .HasForeignKey("AssignmentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.StudentProfile", "Student")
+                    b.HasOne("TuteClass.Domain.Entities.Users.StudentProfile", "Student")
                         .WithMany("AssignmentSubmissions")
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2377,34 +2505,69 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Student");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Attendance", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.Grade", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Lesson", "Lesson")
-                        .WithMany("Attendances")
-                        .HasForeignKey("LessonId")
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", "GradedByTeacher")
+                        .WithMany("Grades")
+                        .HasForeignKey("GradedByTeacherId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentSubmission", "Submission")
+                        .WithOne("Grade")
+                        .HasForeignKey("TuteClass.Domain.Entities.Assignments.Grade", "SubmissionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.StudentProfile", "Student")
-                        .WithMany("Attendances")
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("GradedByTeacher");
 
-                    b.Navigation("Lesson");
-
-                    b.Navigation("Student");
+                    b.Navigation("Submission");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassEntity", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.StudentAnswer", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Subject", "Subject")
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentAttempt", "Attempt")
+                        .WithMany("StudentAnswers")
+                        .HasForeignKey("AttemptId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", "Question")
+                        .WithMany("StudentAnswers")
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentQuestionOption", "SelectedOption")
+                        .WithMany("SelectedAnswers")
+                        .HasForeignKey("SelectedOptionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Attempt");
+
+                    b.Navigation("Question");
+
+                    b.Navigation("SelectedOption");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Audit.ActivityLog", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
+                        .WithMany("ActivityLogs")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassEntity", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Subjects.Subject", "Subject")
                         .WithMany("Classes")
                         .HasForeignKey("SubjectId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.TeacherProfile", "Teacher")
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", "Teacher")
                         .WithMany("Classes")
                         .HasForeignKey("TeacherId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2415,15 +2578,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Teacher");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassInvitation", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassInvitation", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.ClassEntity", "Class")
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
                         .WithMany("ClassInvitations")
                         .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.User", "CreatedByUser")
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "CreatedByUser")
                         .WithMany("ClassInvitations")
                         .HasForeignKey("CreatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2434,33 +2597,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("CreatedByUser");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassSession", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassStudent", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.ClassEntity", "Class")
-                        .WithMany("ClassSessions")
-                        .HasForeignKey("ClassId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("TuteClass.Domain.Entities.SchedulePattern", "Pattern")
-                        .WithMany("ClassSessions")
-                        .HasForeignKey("PatternId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("Class");
-
-                    b.Navigation("Pattern");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassStudent", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.ClassEntity", "Class")
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
                         .WithMany("ClassStudents")
                         .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.StudentProfile", "Student")
+                    b.HasOne("TuteClass.Domain.Entities.Users.StudentProfile", "Student")
                         .WithMany("ClassStudents")
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2471,24 +2616,24 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Student");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Comment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Communication.Comment", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Assignment", "Assignment")
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.Assignment", "Assignment")
                         .WithMany("Comments")
                         .HasForeignKey("AssignmentId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("TuteClass.Domain.Entities.Lesson", "Lesson")
+                    b.HasOne("TuteClass.Domain.Entities.Schedules.Lesson", "Lesson")
                         .WithMany("Comments")
                         .HasForeignKey("LessonId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("TuteClass.Domain.Entities.Comment", "ParentComment")
+                    b.HasOne("TuteClass.Domain.Entities.Communication.Comment", "ParentComment")
                         .WithMany("Replies")
                         .HasForeignKey("ParentCommentId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("TuteClass.Domain.Entities.User", "User")
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
                         .WithMany("Comments")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2503,38 +2648,31 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Grade", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Communication.Notification", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.TeacherProfile", "GradedByTeacher")
-                        .WithMany("Grades")
-                        .HasForeignKey("GradedByTeacherId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("TuteClass.Domain.Entities.AssignmentSubmission", "Submission")
-                        .WithOne("Grade")
-                        .HasForeignKey("TuteClass.Domain.Entities.Grade", "SubmissionId")
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
+                        .WithMany("Notifications")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("GradedByTeacher");
-
-                    b.Navigation("Submission");
+                    b.Navigation("User");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.LearningMaterial", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.ClassEntity", "Class")
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
                         .WithMany("LearningMaterials")
                         .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.Lesson", "Lesson")
+                    b.HasOne("TuteClass.Domain.Entities.Schedules.Lesson", "Lesson")
                         .WithMany("LearningMaterials")
                         .HasForeignKey("LessonId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("TuteClass.Domain.Entities.User", "UploadedByUser")
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "UploadedByUser")
                         .WithMany("LearningMaterials")
                         .HasForeignKey("UploadedByUserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2547,38 +2685,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("UploadedByUser");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Lesson", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankAttachment", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.ClassEntity", "Class")
-                        .WithMany("Lessons")
-                        .HasForeignKey("ClassId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("TuteClass.Domain.Entities.ClassSession", "Session")
-                        .WithMany("Lessons")
-                        .HasForeignKey("SessionId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("Class");
-
-                    b.Navigation("Session");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.Notification", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.User", "User")
-                        .WithMany("Notifications")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankAttachment", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.QuestionBankItem", "BankItem")
+                    b.HasOne("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", "BankItem")
                         .WithMany("Attachments")
                         .HasForeignKey("BankItemId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2587,14 +2696,14 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("BankItem");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankItem", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Subject", "Subject")
+                    b.HasOne("TuteClass.Domain.Entities.Subjects.Subject", "Subject")
                         .WithMany("QuestionBankItems")
                         .HasForeignKey("SubjectId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("TuteClass.Domain.Entities.TeacherProfile", "Teacher")
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", "Teacher")
                         .WithMany("QuestionBankItems")
                         .HasForeignKey("TeacherId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2605,9 +2714,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Teacher");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankQuestion", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankQuestion", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.QuestionBankItem", "BankItem")
+                    b.HasOne("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", "BankItem")
                         .WithMany("Questions")
                         .HasForeignKey("BankItemId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2616,9 +2725,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("BankItem");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankQuestionOption", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankQuestionOption", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.QuestionBankQuestion", "BankQuestion")
+                    b.HasOne("TuteClass.Domain.Entities.QuestionBank.QuestionBankQuestion", "BankQuestion")
                         .WithMany("Options")
                         .HasForeignKey("BankQuestionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2627,39 +2736,64 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("BankQuestion");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionTopic", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.Attendance", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.AssignmentQuestion", "Question")
-                        .WithMany("QuestionTopics")
-                        .HasForeignKey("QuestionId")
+                    b.HasOne("TuteClass.Domain.Entities.Schedules.Lesson", "Lesson")
+                        .WithMany("Attendances")
+                        .HasForeignKey("LessonId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.Topic", "Topic")
-                        .WithMany("QuestionTopics")
-                        .HasForeignKey("TopicId")
+                    b.HasOne("TuteClass.Domain.Entities.Users.StudentProfile", "Student")
+                        .WithMany("Attendances")
+                        .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Question");
+                    b.Navigation("Lesson");
 
-                    b.Navigation("Topic");
+                    b.Navigation("Student");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.RefreshToken", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.ClassSession", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.User", "User")
-                        .WithMany("RefreshTokens")
-                        .HasForeignKey("UserId")
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
+                        .WithMany("ClassSessions")
+                        .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("User");
+                    b.HasOne("TuteClass.Domain.Entities.Schedules.SchedulePattern", "Pattern")
+                        .WithMany("ClassSessions")
+                        .HasForeignKey("PatternId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Class");
+
+                    b.Navigation("Pattern");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.SchedulePattern", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.Lesson", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.ClassEntity", "Class")
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
+                        .WithMany("Lessons")
+                        .HasForeignKey("ClassId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Schedules.ClassSession", "Session")
+                        .WithMany("Lessons")
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Class");
+
+                    b.Navigation("Session");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.SchedulePattern", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
                         .WithMany("SchedulePatterns")
                         .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2668,95 +2802,20 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Class");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.StudentAnswer", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Subjects.SubjectRequest", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.AssignmentAttempt", "Attempt")
-                        .WithMany("StudentAnswers")
-                        .HasForeignKey("AttemptId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("TuteClass.Domain.Entities.AssignmentQuestion", "Question")
-                        .WithMany("StudentAnswers")
-                        .HasForeignKey("QuestionId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("TuteClass.Domain.Entities.AssignmentQuestionOption", "SelectedOption")
-                        .WithMany("SelectedAnswers")
-                        .HasForeignKey("SelectedOptionId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("Attempt");
-
-                    b.Navigation("Question");
-
-                    b.Navigation("SelectedOption");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.StudentProfile", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.User", "User")
-                        .WithOne("StudentProfile")
-                        .HasForeignKey("TuteClass.Domain.Entities.StudentProfile", "UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.StudentRiskAlert", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.ClassEntity", "Class")
-                        .WithMany("StudentRiskAlerts")
-                        .HasForeignKey("ClassId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("TuteClass.Domain.Entities.StudentProfile", "Student")
-                        .WithMany("StudentRiskAlerts")
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Class");
-
-                    b.Navigation("Student");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.StudentTopicPerformance", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.StudentProfile", "Student")
-                        .WithMany("StudentTopicPerformances")
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("TuteClass.Domain.Entities.Topic", "Topic")
-                        .WithMany("StudentTopicPerformances")
-                        .HasForeignKey("TopicId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Student");
-
-                    b.Navigation("Topic");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.SubjectRequest", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.Subject", "ApprovedSubject")
+                    b.HasOne("TuteClass.Domain.Entities.Subjects.Subject", "ApprovedSubject")
                         .WithMany("ApprovedSubjectRequests")
                         .HasForeignKey("ApprovedSubjectId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("TuteClass.Domain.Entities.TeacherProfile", "RequestedByTeacher")
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", "RequestedByTeacher")
                         .WithMany("SubjectRequests")
                         .HasForeignKey("RequestedByTeacherId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.User", "ReviewedByAdmin")
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "ReviewedByAdmin")
                         .WithMany("ReviewedSubjectRequests")
                         .HasForeignKey("ReviewedByAdminId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -2768,26 +2827,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("ReviewedByAdmin");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.TeacherProfile", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Subjects.TeacherSubject", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.User", "User")
-                        .WithOne("TeacherProfile")
-                        .HasForeignKey("TuteClass.Domain.Entities.TeacherProfile", "UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.TeacherSubject", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.Subject", "Subject")
+                    b.HasOne("TuteClass.Domain.Entities.Subjects.Subject", "Subject")
                         .WithMany("TeacherSubjects")
                         .HasForeignKey("SubjectId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.TeacherProfile", "Teacher")
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", "Teacher")
                         .WithMany("TeacherSubjects")
                         .HasForeignKey("TeacherId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2798,26 +2846,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Teacher");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Topic", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionInvoice", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Subject", "Subject")
-                        .WithMany("Topics")
-                        .HasForeignKey("SubjectId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Subject");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.TuitionInvoice", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.ClassEntity", "Class")
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
                         .WithMany("TuitionInvoices")
                         .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TuteClass.Domain.Entities.StudentProfile", "Student")
+                    b.HasOne("TuteClass.Domain.Entities.Users.StudentProfile", "Student")
                         .WithMany("TuitionInvoices")
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2828,9 +2865,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Student");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.TuitionPayment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionPayment", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.TuitionInvoice", "Invoice")
+                    b.HasOne("TuteClass.Domain.Entities.Tuition.TuitionInvoice", "Invoice")
                         .WithMany("TuitionPayments")
                         .HasForeignKey("InvoiceId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2839,9 +2876,42 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Invoice");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.User", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.RefreshToken", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.Role", "Role")
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
+                        .WithMany("RefreshTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.StudentProfile", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
+                        .WithOne("StudentProfile")
+                        .HasForeignKey("TuteClass.Domain.Entities.Users.StudentProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.TeacherProfile", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
+                        .WithOne("TeacherProfile")
+                        .HasForeignKey("TuteClass.Domain.Entities.Users.TeacherProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.User", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.Role", "Role")
                         .WithMany("Users")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2850,7 +2920,25 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Role");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Assignment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.UserToken", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
+                        .WithMany("UserTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.Topic", b =>
+                {
+                    b.Navigation("QuestionTopics");
+
+                    b.Navigation("StudentTopicPerformances");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.Assignment", b =>
                 {
                     b.Navigation("Attachments");
 
@@ -2863,12 +2951,12 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Submissions");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentAttempt", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentAttempt", b =>
                 {
                     b.Navigation("StudentAnswers");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentQuestion", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", b =>
                 {
                     b.Navigation("Options");
 
@@ -2877,17 +2965,17 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("StudentAnswers");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentQuestionOption", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentQuestionOption", b =>
                 {
                     b.Navigation("SelectedAnswers");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.AssignmentSubmission", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentSubmission", b =>
                 {
                     b.Navigation("Grade");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassEntity", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassEntity", b =>
                 {
                     b.Navigation("Assignments");
 
@@ -2908,17 +2996,31 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("TuitionInvoices");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ClassSession", b =>
-                {
-                    b.Navigation("Lessons");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.Comment", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Communication.Comment", b =>
                 {
                     b.Navigation("Replies");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Lesson", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", b =>
+                {
+                    b.Navigation("Attachments");
+
+                    b.Navigation("Questions");
+
+                    b.Navigation("SourceAssignments");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankQuestion", b =>
+                {
+                    b.Navigation("Options");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.ClassSession", b =>
+                {
+                    b.Navigation("Lessons");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.Lesson", b =>
                 {
                     b.Navigation("Assignments");
 
@@ -2929,31 +3031,35 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("LearningMaterials");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankItem", b =>
-                {
-                    b.Navigation("Attachments");
-
-                    b.Navigation("Questions");
-
-                    b.Navigation("SourceAssignments");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBankQuestion", b =>
-                {
-                    b.Navigation("Options");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.Role", b =>
-                {
-                    b.Navigation("Users");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.SchedulePattern", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.SchedulePattern", b =>
                 {
                     b.Navigation("ClassSessions");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.StudentProfile", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Subjects.Subject", b =>
+                {
+                    b.Navigation("ApprovedSubjectRequests");
+
+                    b.Navigation("Classes");
+
+                    b.Navigation("QuestionBankItems");
+
+                    b.Navigation("TeacherSubjects");
+
+                    b.Navigation("Topics");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionInvoice", b =>
+                {
+                    b.Navigation("TuitionPayments");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.Role", b =>
+                {
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.StudentProfile", b =>
                 {
                     b.Navigation("AssignmentAttempts");
 
@@ -2970,20 +3076,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("TuitionInvoices");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Subject", b =>
-                {
-                    b.Navigation("ApprovedSubjectRequests");
-
-                    b.Navigation("Classes");
-
-                    b.Navigation("QuestionBankItems");
-
-                    b.Navigation("TeacherSubjects");
-
-                    b.Navigation("Topics");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.TeacherProfile", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.TeacherProfile", b =>
                 {
                     b.Navigation("Assignments");
 
@@ -2998,19 +3091,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("TeacherSubjects");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Topic", b =>
-                {
-                    b.Navigation("QuestionTopics");
-
-                    b.Navigation("StudentTopicPerformances");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.TuitionInvoice", b =>
-                {
-                    b.Navigation("TuitionPayments");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.User", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Users.User", b =>
                 {
                     b.Navigation("AIRequests");
 
@@ -3033,6 +3114,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("StudentProfile");
 
                     b.Navigation("TeacherProfile");
+
+                    b.Navigation("UserTokens");
                 });
 #pragma warning restore 612, 618
         }
