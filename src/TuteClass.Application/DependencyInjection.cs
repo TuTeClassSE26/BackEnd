@@ -3,6 +3,8 @@ using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using TuteClass.Application.Common.Behaviors;
+using TuteClass.Application.Common.Interfaces;
+using TuteClass.Application.Features.Auth.Services;
 
 namespace TuteClass.Application;
 
@@ -19,6 +21,7 @@ public static class DependencyInjection
 
         services.AddValidatorsFromAssembly(assembly);
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+        services.AddScoped<IEmailVerificationService, EmailVerificationService>();
 
         return services;
     }

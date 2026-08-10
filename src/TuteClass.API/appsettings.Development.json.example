@@ -12,5 +12,22 @@
   "AiService": {
     "BaseUrl": "http://localhost:5100",
     "TimeoutSeconds": 60
+  },
+  "Email": {
+    "Host": "smtp.example.com",
+    "Port": 587,
+    "Username": "local-smtp-user",
+    "Password": "local-smtp-password",
+    "FromEmail": "no-reply@tuteclass.local",
+    "FromName": "TuteClass",
+    "UseSsl": true
+  },
+  "AuthLinks": {
+    "FrontendBaseUrl": "http://localhost:3000",
+    "EmailVerificationPath": "/verify-email",
+    "PasswordResetPath": "/reset-password"
+  },
+  "GoogleOAuth": {
+    "ClientId": "your-google-client-id.apps.googleusercontent.com"
   }
 }

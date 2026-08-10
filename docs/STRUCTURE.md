@@ -18,7 +18,7 @@ Lõi nghiệp vụ: entity, rule, không biết EF/HTTP.
 |---|---|
 | `Common/` | Base dùng chung: soft delete, audit, domain event |
 | `Entities/` | Entity nghiệp vụ, chia module |
-| `Entities/Users/` | Role, User, RefreshToken, Teacher/Student profile |
+| `Entities/Users/` | Role, User, RefreshToken, UserToken, Teacher/Student profile |
 | `Entities/Subjects/` | Subject, TeacherSubject, SubjectRequest |
 | `Entities/Classes/` | Class, ClassStudent, ClassInvitation |
 | `Entities/Schedules/` | SchedulePattern, ClassSession, Lesson, Attendance |
@@ -91,8 +91,10 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 | `Hubs/` | SignalR hubs (sau) |
 | `Program.cs` | Pipeline host: AddApplication, AddInfrastructure |
 | `DependencyInjection.cs` | Swagger, Controllers |
-| `appsettings.json` | Config chung (connection string mẫu) |
-| `appsettings.Development.json` | Config local (gitignore) |
+| `.env` | Config local chứa secret, API tự load khi chạy local (gitignore) |
+| `.env.example` | Mẫu biến môi trường để copy khi setup |
+| `appsettings.json` | Config chung, không commit nếu chứa secret local |
+| `appsettings.Development.json` | Config local override, gitignore |
 
 ---
 
