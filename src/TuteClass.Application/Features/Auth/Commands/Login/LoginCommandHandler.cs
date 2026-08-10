@@ -24,16 +24,22 @@ public sealed class LoginCommandHandler(
         var user = await userRepository.GetByEmailWithRoleAsync(normalizedEmail, cancellationToken);
         if (user is null || string.IsNullOrEmpty(user.PasswordHash) || !passwordHasher.Verify(request.Password, user.PasswordHash))
         {
+            logger.LogWarning("Login attempt rejected due to invalid credentials");
             throw new UnauthorizedException("Invalid email or password.");
         }
 
         if (!user.Status.Equals("Active", StringComparison.OrdinalIgnoreCase))
         {
+            logger.LogWarning(
+                "Login rejected for {UserId} because account status is {Status}",
+                user.UserId,
+                user.Status);
             throw new UnauthorizedException("Account is inactive or banned.");
         }
 
         if (!user.EmailVerified)
         {
+            logger.LogWarning("Login rejected for {UserId} because email is not verified", user.UserId);
             throw new UnauthorizedException("Email verification is required before login.");
         }
 
@@ -60,7 +66,10 @@ public sealed class LoginCommandHandler(
         await userRepository.AddRefreshTokenAsync(refreshTokenEntity, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        logger.LogInformation("User logged in successfully. UserId: {UserId}, Email: {Email}", user.UserId, user.Email);
+        logger.LogInformation(
+            "User login completed for {UserId} with role {Role}",
+            user.UserId,
+            roleName);
 
         return new AuthResponseDto(
             accessToken.Token,

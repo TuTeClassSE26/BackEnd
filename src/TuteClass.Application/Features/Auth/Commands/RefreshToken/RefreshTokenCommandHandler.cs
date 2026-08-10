@@ -22,23 +22,27 @@ public sealed class RefreshTokenCommandHandler(
         var tokenEntity = await userRepository.GetRefreshTokenByHashAsync(incomingHash, cancellationToken);
         if (tokenEntity is null)
         {
+            logger.LogDebug("Refresh token request rejected");
             throw new UnauthorizedException("Invalid refresh token.");
         }
 
         if (tokenEntity.RevokedAt is not null)
         {
+            logger.LogDebug("Refresh token request rejected");
             throw new UnauthorizedException("Refresh token has been revoked.");
         }
 
         var utcNow = dateTime.UtcNow;
         if (tokenEntity.ExpiresAt <= utcNow)
         {
+            logger.LogDebug("Refresh token request rejected");
             throw new UnauthorizedException("Refresh token has expired.");
         }
 
         var user = tokenEntity.User;
         if (user is null || user.IsDeleted || !user.Status.Equals("Active", StringComparison.OrdinalIgnoreCase))
         {
+            logger.LogWarning("Refresh token request rejected because the user account is inactive or disabled");
             throw new UnauthorizedException("User account is inactive or disabled.");
         }
 
@@ -69,10 +73,11 @@ public sealed class RefreshTokenCommandHandler(
 
         if (!rotationSucceeded)
         {
+            logger.LogWarning("Refresh token rotation rejected because the token was already consumed");
             throw new UnauthorizedException("Refresh token has already been rotated or is no longer active.");
         }
 
-        logger.LogInformation("Refresh token rotated successfully for user {UserId}", user.UserId);
+        logger.LogInformation("Refresh token rotation completed for {UserId}", user.UserId);
 
         return new AuthResponseDto(
             newAccessToken.Token,

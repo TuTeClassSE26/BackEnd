@@ -21,15 +21,21 @@ public sealed class RegisterCommandHandler(
         var existingUser = await userRepository.GetByEmailAsync(normalizedEmail, cancellationToken);
         if (existingUser is not null)
         {
+            logger.LogWarning("User registration rejected because the account already exists");
             throw new ConflictException("An account with this email address already exists.");
         }
 
         var requestedRoleName = string.IsNullOrWhiteSpace(request.Role) ? "Student" : request.Role.Trim();
-        var role = await userRepository.GetRoleByNameAsync(requestedRoleName, cancellationToken)
-            ?? throw new BadRequestException($"Role '{requestedRoleName}' was not found.");
+        var role = await userRepository.GetRoleByNameAsync(requestedRoleName, cancellationToken);
+        if (role is null)
+        {
+            logger.LogWarning("Public registration rejected for unsupported role {Role}", requestedRoleName);
+            throw new BadRequestException($"Role '{requestedRoleName}' was not found.");
+        }
 
         if (role.RoleName.Equals("Admin", StringComparison.OrdinalIgnoreCase))
         {
+            logger.LogWarning("Public registration rejected for unsupported role {Role}", role.RoleName);
             throw new BadRequestException("Self-registration as Admin is not permitted.");
         }
 
@@ -37,6 +43,7 @@ public sealed class RegisterCommandHandler(
         var isTeacher = role.RoleName.Equals("Teacher", StringComparison.OrdinalIgnoreCase);
         if (!isStudent && !isTeacher)
         {
+            logger.LogWarning("Public registration rejected for unsupported role {Role}", role.RoleName);
             throw new BadRequestException("Public registration is available only for Student or Teacher roles.");
         }
 
@@ -68,9 +75,8 @@ public sealed class RegisterCommandHandler(
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "User registered successfully. UserId: {UserId}, Email: {Email}, Role: {RoleName}",
+            "User registration completed for {UserId} with role {Role}",
             user.UserId,
-            user.Email,
             role.RoleName);
 
         return new RegisterResponseDto(

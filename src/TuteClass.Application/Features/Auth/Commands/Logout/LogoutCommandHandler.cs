@@ -25,7 +25,10 @@ public sealed class LogoutCommandHandler(
 
             await unitOfWork.SaveChangesAsync(cancellationToken);
 
-            logger.LogInformation("Refresh token revoked during logout for user {UserId}", tokenEntity.UserId);
+            logger.LogInformation("User logout completed for {UserId}", tokenEntity.UserId);
+            return;
         }
+
+        logger.LogDebug("Logout request completed for an inactive or unknown session");
     }
 }
