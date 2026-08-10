@@ -31,7 +31,7 @@ BackEnd/
     TuteClass.Domain/          # Entities, domain rules
     TuteClass.Application/     # CQRS use cases (MediatR)
     TuteClass.Infrastructure/  # EF Core, external services
-    TuteClass.API/             # Controllers, middleware, host
+    TuteClass.API/             # Controllers, Contracts, middleware, host
   docker-compose.yml
 ```
 

@@ -205,12 +205,25 @@ Cổng HTTP: nhận request → gọi MediatR → trả response. **Mỏng** —
 ```text
 API/
   Controllers/       # REST endpoint theo module
+  Contracts/{Module}/  # Request body HTTP (bind JSON) — không đặt chung file Controller
   Middlewares/       # ExceptionHandlingMiddleware…
   Hubs/              # SignalR (sau)
   Program.cs
   DependencyInjection.cs
   appsettings.json
 ```
+
+### Contracts (request HTTP)
+
+| Quy tắc | Chi tiết |
+|---|---|
+| Vị trí | `API/Contracts/{Module}/` — mirror module (`Users`, `Auth`, `Classes`…) |
+| Mục đích | Shape JSON từ FE (`[FromBody]`, form…) — **presentation layer** |
+| Không nhầm với Application DTO | Response/use case: `Application/Features/{Module}/DTOs/` và Command/Query |
+| Controller map sang MediatR | Request → Command/Query; không validate business rule ở đây |
+| Khi nào bind thẳng Command | Body HTTP trùng 1:1 với Command và không cần tách lớp HTTP |
+
+Ví dụ: `Contracts/Users/UpdateMyProfileRequest.cs` + `Controllers/UsersController.cs`.
 
 ### Controller — pattern chuẩn
 
@@ -393,7 +406,7 @@ Integration test (Infrastructure/API + DB thật) sẽ bổ sung sau — không 
 1. Domain         → Entity (+ rule nếu có)
 2. Infrastructure → Configuration + Migration
 3. Application    → Command/Query/Handler/Validator/DTO
-4. API            → Controller gọi ISender.Send()
+4. API            → Contracts (request HTTP) + Controller gọi ISender.Send()
 ```
 
 Ví dụ **CreateClass**:
@@ -403,4 +416,11 @@ Ví dụ **CreateClass**:
 | Domain | `Entities/Classes/ClassEntity.cs` |
 | Infrastructure | `Configurations/Classes/ClassEntityConfiguration.cs` + migration |
 | Application | `Features/Classes/Commands/CreateClass/*` |
-| API | `Controllers/ClassesController.cs` |
+| API | `Controllers/ClassesController.cs` (hoặc `Contracts/Classes/` nếu tách request) |
+
+Ví dụ **UpdateMyProfile**:
+
+| Tầng | File |
+|---|---|
+| Application | `Features/Users/Commands/UpdateMyProfile/*`, `DTOs/UserProfileDto.cs` |
+| API | `Contracts/Users/UpdateMyProfileRequest.cs`, `Controllers/UsersController.cs` |
