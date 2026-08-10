@@ -41,9 +41,13 @@ project.fragment.lock.json
 artifacts/
 
 # ASP.NET
+**/appsettings.json
 **/appsettings.Development.json
 appsettings.*.local.json
 secrets.json
+.env
+.env.*
+!.env.example
 
 # OS
 .DS_Store

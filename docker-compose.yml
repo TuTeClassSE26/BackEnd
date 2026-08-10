@@ -12,21 +12,21 @@ services:
       - "8080:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=TuteClassDb;Username=postgres;Password=12345678"
-      ConnectionStrings__Redis: "redis:6379"
-      AiService__BaseUrl: "http://host.docker.internal:5100"
-      AiService__TimeoutSeconds: "60"
-      Email__Host: "smtp.gmail.com"
-      Email__Port: "587"
-      Email__Username: "lamle10092004@gmail.com"
-      Email__Password: "efef zvvx lxlz qanl"
-      Email__FromEmail: "lamle10092004@gmail.com"
-      Email__FromName: "TuteClass"
-      Email__UseSsl: "true"
-      AuthLinks__FrontendBaseUrl: "http://localhost:3000"
-      AuthLinks__EmailVerificationPath: "/verify-email"
-      AuthLinks__PasswordResetPath: "/reset-password"
-      GoogleOAuth__ClientId: "658350587308-3b792vv3jop5bttn25312ljsmpt3fh3o.apps.googleusercontent.com"
+      ConnectionStrings__DefaultConnection: "${DOCKER_CONNECTION_STRING}"
+      ConnectionStrings__Redis: "${DOCKER_REDIS_CONNECTION}"
+      AiService__BaseUrl: "${DOCKER_AI_SERVICE_BASE_URL}"
+      AiService__TimeoutSeconds: "${AiService__TimeoutSeconds}"
+      Email__Host: "${Email__Host}"
+      Email__Port: "${Email__Port}"
+      Email__Username: "${Email__Username}"
+      Email__Password: "${Email__Password}"
+      Email__FromEmail: "${Email__FromEmail}"
+      Email__FromName: "${Email__FromName}"
+      Email__UseSsl: "${Email__UseSsl}"
+      AuthLinks__FrontendBaseUrl: "${AuthLinks__FrontendBaseUrl}"
+      AuthLinks__EmailVerificationPath: "${AuthLinks__EmailVerificationPath}"
+      AuthLinks__PasswordResetPath: "${AuthLinks__PasswordResetPath}"
+      GoogleOAuth__ClientId: "${GoogleOAuth__ClientId}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -39,15 +39,15 @@ services:
     image: postgres:17.10
     container_name: tuteclass-postgres
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 12345678
-      POSTGRES_DB: TuteClassDb
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: "${POSTGRES_DB}"
     ports:
       - "5433:5432"
     volumes:
       - tuteclass-postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d TuteClassDb"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10

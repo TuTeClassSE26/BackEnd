@@ -1,7 +1,10 @@
+using TuteClass.API.Configuration;
 using TuteClass.API;
 using TuteClass.API.Middlewares;
 using TuteClass.Application;
 using TuteClass.Infrastructure;
+
+EnvFileLoader.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
