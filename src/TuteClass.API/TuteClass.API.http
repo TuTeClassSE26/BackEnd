@@ -1,6 +1,76 @@
-@src/TuteClass.API/TuteClass.API.http
 @TuteClass.API_HostAddress = http://localhost:5261
+@accessToken = {{login.response.body.$.accessToken}}
+@refreshToken = {{login.response.body.$.refreshToken}}
 
-### Ping (MediatR sample)
+### Ping
 GET {{TuteClass.API_HostAddress}}/api/health/ping
 Accept: application/json
+
+### Login (replace credentials)
+# @name login
+POST {{TuteClass.API_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@test.com",
+  "password": "Password123!"
+}
+
+### Get my profile
+GET {{TuteClass.API_HostAddress}}/api/users/me
+Authorization: Bearer {{accessToken}}
+
+### Update profile (name/phone + student fields)
+PUT {{TuteClass.API_HostAddress}}/api/users/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "fullName": "Nguyen Van A",
+  "phone": "0901234567",
+  "dateOfBirth": null,
+  "schoolName": null,
+  "parentName": null,
+  "parentPhone": null
+}
+
+### Update teacher bank
+PUT {{TuteClass.API_HostAddress}}/api/users/me/bank
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "bankAccountNumber": "0123456789",
+  "bankName": "Vietcombank",
+  "bankAccountHolderName": "NGUYEN VAN A"
+}
+
+### Change avatar (multipart — field name must be "file")
+POST {{TuteClass.API_HostAddress}}/api/users/me/avatar
+Authorization: Bearer {{accessToken}}
+Content-Type: multipart/form-data; boundary=----avatar
+
+------avatar
+Content-Disposition: form-data; name="file"; filename="avatar.png"
+Content-Type: image/png
+
+< ./avatar.png
+------avatar--
+
+### List sessions
+GET {{TuteClass.API_HostAddress}}/api/users/me/sessions
+Authorization: Bearer {{accessToken}}
+X-Refresh-Token: {{refreshToken}}
+
+### Revoke other sessions
+POST {{TuteClass.API_HostAddress}}/api/users/me/sessions/revoke-others
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "currentRefreshToken": "{{refreshToken}}"
+}
+
+### Revoke one session (replace sessionId)
+DELETE {{TuteClass.API_HostAddress}}/api/users/me/sessions/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{accessToken}}

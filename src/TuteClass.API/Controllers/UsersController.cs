@@ -1,29 +1,25 @@
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.API.Contracts.Users;
-using TuteClass.Application.Features.Users.Commands.ChangeAvatar;
-using TuteClass.Application.Features.Users.Commands.ChangePassword;
-using TuteClass.Application.Features.Users.Commands.UpdateMyProfile;
-using TuteClass.Application.Features.Users.DTOs;
-using TuteClass.Application.Features.Users.Queries.GetMyProfile;
+using TuteClass.Application.Services.Users;
+using TuteClass.Application.Services.Users.Models;
 
 namespace TuteClass.API.Controllers;
 
 /// <summary>
-/// Profile APIs. Authentication is enforced via JWT Bearer and <c>ICurrentUser</c>.
+/// Authenticated profile and session management APIs.
 /// </summary>
 [Authorize]
 [ApiController]
 [Route("api/users")]
-public sealed class UsersController(ISender sender) : ControllerBase
+public sealed class UsersController(IUserProfileService userProfileService) : ControllerBase
 {
     [HttpGet("me")]
     [ProducesResponseType(typeof(UserProfileDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<UserProfileDto>> GetMyProfile(CancellationToken cancellationToken)
     {
-        var profile = await sender.Send(new GetMyProfileQuery(), cancellationToken);
+        var profile = await userProfileService.GetMyProfileAsync(cancellationToken);
         return Ok(profile);
     }
 
@@ -35,18 +31,33 @@ public sealed class UsersController(ISender sender) : ControllerBase
         [FromBody] UpdateMyProfileRequest request,
         CancellationToken cancellationToken)
     {
-        var command = new UpdateMyProfileCommand(
+        var input = new UpdateMyProfileInput(
             request.FullName,
             request.Phone,
-            request.BankAccountNumber,
-            request.BankName,
-            request.BankAccountHolderName,
             request.DateOfBirth,
             request.SchoolName,
             request.ParentName,
             request.ParentPhone);
 
-        var profile = await sender.Send(command, cancellationToken);
+        var profile = await userProfileService.UpdateMyProfileAsync(input, cancellationToken);
+        return Ok(profile);
+    }
+
+    [HttpPut("me/bank")]
+    [ProducesResponseType(typeof(UserProfileDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<UserProfileDto>> UpdateTeacherBank(
+        [FromBody] UpdateTeacherBankRequest request,
+        CancellationToken cancellationToken)
+    {
+        var profile = await userProfileService.UpdateTeacherBankAsync(
+            new UpdateTeacherBankInput(
+                request.BankAccountNumber,
+                request.BankName,
+                request.BankAccountHolderName),
+            cancellationToken);
+
         return Ok(profile);
     }
 
@@ -65,8 +76,8 @@ public sealed class UsersController(ISender sender) : ControllerBase
         }
 
         await using var stream = file.OpenReadStream();
-        var result = await sender.Send(
-            new ChangeAvatarCommand(stream, file.FileName, file.ContentType),
+        var result = await userProfileService.ChangeAvatarAsync(
+            new ChangeAvatarInput(stream, file.FileName, file.ContentType),
             cancellationToken);
 
         return Ok(result);
@@ -80,10 +91,43 @@ public sealed class UsersController(ISender sender) : ControllerBase
         [FromBody] ChangePasswordRequest request,
         CancellationToken cancellationToken)
     {
-        await sender.Send(
-            new ChangePasswordCommand(request.CurrentPassword, request.NewPassword),
+        await userProfileService.ChangePasswordAsync(
+            new ChangePasswordInput(request.CurrentPassword, request.NewPassword),
             cancellationToken);
 
+        return NoContent();
+    }
+
+    [HttpGet("me/sessions")]
+    [ProducesResponseType(typeof(IReadOnlyList<UserSessionDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<IReadOnlyList<UserSessionDto>>> GetMySessions(
+        [FromHeader(Name = "X-Refresh-Token")] string? currentRefreshToken,
+        CancellationToken cancellationToken)
+    {
+        var sessions = await userProfileService.GetMySessionsAsync(currentRefreshToken, cancellationToken);
+        return Ok(sessions);
+    }
+
+    [HttpDelete("me/sessions/{sessionId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> RevokeSession(Guid sessionId, CancellationToken cancellationToken)
+    {
+        await userProfileService.RevokeSessionAsync(sessionId, cancellationToken);
+        return NoContent();
+    }
+
+    [HttpPost("me/sessions/revoke-others")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> RevokeOtherSessions(
+        [FromBody] RevokeOtherSessionsRequest request,
+        CancellationToken cancellationToken)
+    {
+        await userProfileService.RevokeOtherSessionsAsync(request.CurrentRefreshToken, cancellationToken);
         return NoContent();
     }
 }
