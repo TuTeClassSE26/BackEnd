@@ -86,7 +86,8 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 
 | Folder / file | Vai trò |
 |---|---|
-| `Controllers/` | Endpoint REST (HealthController, sau này AuthController…) |
+| `Controllers/` | Endpoint REST (HealthController, UsersController, AuthController…) |
+| `Contracts/{Module}/` | Request body HTTP (`UpdateMyProfileRequest`…) — bind JSON, map sang Command/Query |
 | `Middlewares/` | ExceptionHandlingMiddleware |
 | `Hubs/` | SignalR hubs (sau) |
 | `Program.cs` | Pipeline host: AddApplication, AddInfrastructure |
