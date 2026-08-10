@@ -1,6 +1,6 @@
 # Quy chuẩn code — TuteClass Backend
 
-Tài liệu hướng dẫn cách viết code đúng tầng, CQRS, validation, logging và đồng bộ tài liệu.
+Tài liệu hướng dẫn cách viết code đúng tầng, Application Services, validation, logging và đồng bộ tài liệu.
 
 ## Đồng bộ tài liệu (bắt buộc khi PR)
 
@@ -22,8 +22,8 @@ API --> Application <-- Infrastructure
 
 | Tầng | Được làm | Không được làm |
 |---|---|---|
-| **Domain** | Entity, enum, domain rule | EF, HTTP, MediatR, ILogger |
-| **Application** | CQRS, Validator, Interface (port), DTO, `ILogger<T>` | EF Core (`DbSet`, `Include`, `DbContext`), HttpClient |
+| **Domain** | Entity, enum, domain rule | EF, HTTP, ILogger |
+| **Application** | Service, Validator, Interface (port), DTO, `ILogger<T>` | EF Core (`DbSet`, `Include`, `DbContext`), HttpClient |
 | **Infrastructure** | DbContext, **repository impl**, HttpClient, Identity | Business rule, Controller |
 | **API** | Controller, middleware, map request/response | Logic nghiệp vụ, query EF |
 
@@ -64,7 +64,7 @@ Base class: `SoftDeletableEntity` (soft delete, audit timestamp, domain events) 
 | Được | Không được |
 |---|---|
 | Property, navigation, method domain rule | `DbContext`, `IQueryable`, LINQ EF |
-| `AddDomainEvent()` khi có sự kiện nghiệp vụ | `ILogger`, `HttpClient`, MediatR |
+| `AddDomainEvent()` khi có sự kiện nghiệp vụ | `ILogger`, `HttpClient` |
 | Enum / Value Object | FluentValidation (thuộc Application) |
 
 ### Khi thêm entity mới
@@ -79,43 +79,38 @@ Base class: `SoftDeletableEntity` (soft delete, audit timestamp, domain events) 
 | Mức độ | Nơi đặt |
 |---|---|
 | Rule gắn entity | Method trên entity (vd. `EnrollStudent()`) |
-| Rule phức tạp nhiều entity | `Domain/Services/` hoặc Handler (Application) |
+| Rule phức tạp nhiều entity | `Domain/Services/` hoặc Service (Application) |
 | Validate input API | Application Validator (FluentValidation) |
 
 ---
 
 ## TuteClass.Application
 
-Cấu trúc **vertical slice** theo module. Ví dụ feature **Classes**:
+Use case gom theo **Application Service** từng module. Ví dụ module **Users**:
 
 ```text
-Application/Features/Classes/
-  Commands/
-    CreateClass/
-      CreateClassCommand.cs
-      CreateClassHandler.cs
-      CreateClassValidator.cs
-    UpdateClass/
-    DeleteClass/
-  Queries/
-    GetClassById/
-      GetClassByIdQuery.cs
-      GetClassByIdHandler.cs
-    GetAllClasses/
-  DTOs/
-    ClassDto.cs
-    ClassDetailDto.cs
+Application/Services/Users/
+  IUserProfileService.cs
+  UserProfileService.cs
+  Models/
+    UserProfileDto.cs
+    UpdateMyProfileInput.cs
+    ChangeAvatarInput.cs
+    ChangePasswordInput.cs
+  Validators/
+    UpdateMyProfileValidator.cs
+    ChangeAvatarValidator.cs
+    ChangePasswordValidator.cs
 ```
 
 **Quy ước:**
 
-- Mỗi use case = 1 folder con (`CreateClass/`, `GetClassById/`).
-- Command/Query implement `IRequest<TResponse>`.
-- Handler implement `IRequestHandler<TRequest, TResponse>`.
-- Validator kế thừa `AbstractValidator<TCommand>` — đặt **cùng folder** Command/Query (không gom vào `Common/Validators`).
-- Rule dùng chung nhiều use case → tách helper/extension trong `Common/Validation/`.
-- DTO đặt trong `Features/{Module}/DTOs/` — không trả entity ra API.
-- Ví dụ có sẵn: `Features/Health/Queries/Ping/` + `HealthController`.
+- Một module = một (hoặc vài) service interface + implementation.
+- Input/DTO nằm `Services/{Module}/Models/`.
+- Validator kế thừa `AbstractValidator<TInput>` — đặt trong `Services/{Module}/Validators/`.
+- Service gọi `ValidateAndThrowAppAsync` (xem `Common/Validation/`) ở đầu method có input.
+- Không trả entity Domain ra API — chỉ DTO.
+- Ví dụ: `Services/Health/`, `Services/Auth/`, `Services/Users/`.
 
 ---
 
@@ -132,7 +127,7 @@ Infrastructure/
     Configurations/{Module}/   # mirror Domain/Entities
     Interceptors/
     Migrations/
-    Repositories/              # chỉ khi query phức tạp
+  Repositories/                # implement I*Repository (EF query)
   ExternalServices/Ai/
   Services/                    # ICurrentUser, IDateTime, IFileStorage impl
   Identity/, Caching/, Messaging/…  # sau
@@ -157,7 +152,7 @@ Ví dụ: `Persistence/Configurations/Classes/ClassEntityConfiguration.cs`.
 
 - `ApplicationDbContext` implement `IUnitOfWork` (chỉ `SaveChangesAsync`)
 - Soft-delete global query filter đặt ở DbContext
-- `AuditableEntityInterceptor` tự set `CreatedAt`, `UpdatedByUserId` — Handler **không** set tay audit field
+- `AuditableEntityInterceptor` tự set `CreatedAt`, `UpdatedByUserId` — Service **không** set tay audit field
 - **EF chỉ nằm ở Infrastructure** — Application không reference package EF
 
 Đăng ký DI trong `Infrastructure/DependencyInjection.cs`:
@@ -172,12 +167,12 @@ services.AddScoped<IUserRepository, UserRepository>();
 
 | Thành phần | Vị trí |
 |---|---|
-| `IUserRepository`, `IClassRepository`… | `Application/Common/IRepository/` |
-| `UserRepository`, `ClassRepository`… | `Infrastructure/Persistence/Repositories/` |
+| `IUserRepository`, `IClassRepository`… | `Application/IRepository/` |
+| `UserRepository`, `ClassRepository`… | `Infrastructure/Repositories/` |
 | `IUnitOfWork` | `Application/Common/Interfaces/` — commit thay đổi |
 | Generic `IRepository<T>` | **Không dùng** |
 
-Handler **không** `using Microsoft.EntityFrameworkCore`. Mọi `Include` / query EF nằm trong repository impl.
+Service **không** `using Microsoft.EntityFrameworkCore`. Mọi `Include` / query EF nằm trong repository impl.
 
 ### External Services
 
@@ -192,13 +187,13 @@ Handler **không** `using Microsoft.EntityFrameworkCore`. Mọi `Include` / quer
 |---|---|
 | `IDateTime` | `SystemDateTime` |
 | `ICurrentUser` | `CurrentUserStub` → sau: đọc JWT |
-| `IFileStorage` | `FileStorageStub` → sau: Cloudinary |
+| `IFileStorage` | `LocalFileStorage` (wwwroot/uploads) → sau: Cloudinary |
 
 ---
 
 ## TuteClass.API
 
-Cổng HTTP: nhận request → gọi MediatR → trả response. **Mỏng** — không business logic.
+Cổng HTTP: nhận request → gọi Application Service → trả response. **Mỏng** — không business logic.
 
 ### Cấu trúc folder
 
@@ -219,9 +214,8 @@ API/
 |---|---|
 | Vị trí | `API/Contracts/{Module}/` — mirror module (`Users`, `Auth`, `Classes`…) |
 | Mục đích | Shape JSON từ FE (`[FromBody]`, form…) — **presentation layer** |
-| Không nhầm với Application DTO | Response/use case: `Application/Features/{Module}/DTOs/` và Command/Query |
-| Controller map sang MediatR | Request → Command/Query; không validate business rule ở đây |
-| Khi nào bind thẳng Command | Body HTTP trùng 1:1 với Command và không cần tách lớp HTTP |
+| Không nhầm với Application DTO | Response/input: `Application/Services/{Module}/Models/` |
+| Controller map sang Service | Request → Service input; không validate business rule ở đây |
 
 Ví dụ: `Contracts/Users/UpdateMyProfileRequest.cs` + `Controllers/UsersController.cs`.
 
@@ -230,26 +224,21 @@ Ví dụ: `Contracts/Users/UpdateMyProfileRequest.cs` + `Controllers/UsersContro
 | Quy tắc | Chi tiết |
 |---|---|
 | `sealed class` | Không cần kế thừa controller |
-| Inject `ISender` (MediatR) | Không inject `DbContext`, Handler trực tiếp |
+| Inject service interface | `IUserProfileService`, `IAuthService`… — không inject `DbContext` |
 | Route | `api/[controller]` hoặc `api/classes` |
 | Trả DTO/Response từ Application | Không trả entity Domain |
 | `[ProducesResponseType]` | Khai báo status code cho Swagger |
-| `CancellationToken` | Luôn truyền vào `sender.Send(..., ct)` |
-
-Ví dụ: `Controllers/HealthController.cs`.
+| `CancellationToken` | Luôn truyền vào service method |
 
 ```csharp
 [ApiController]
-[Route("api/[controller]")]
-public sealed class ClassesController(ISender sender) : ControllerBase
+[Route("api/users")]
+public sealed class UsersController(IUserProfileService userProfileService) : ControllerBase
 {
-    [HttpPost]
-    [Authorize(Roles = "Teacher")]
-    [ProducesResponseType(typeof(Guid), StatusCodes.Status201Created)]
-    public async Task<ActionResult<Guid>> Create(CreateClassCommand command, CancellationToken ct)
+    [HttpGet("me")]
+    public async Task<ActionResult<UserProfileDto>> GetMyProfile(CancellationToken ct)
     {
-        var id = await sender.Send(command, ct);
-        return CreatedAtAction(nameof(GetById), new { id }, id);
+        return Ok(await userProfileService.GetMyProfileAsync(ct));
     }
 }
 ```
@@ -257,7 +246,7 @@ public sealed class ClassesController(ISender sender) : ControllerBase
 **Không làm trong Controller:**
 
 - Query EF / `_context.Classes.Where(...)`
-- Validate business rule — để Validator + Handler
+- Validate business rule — để Validator + Service
 - Try/catch từng action — dùng `ExceptionHandlingMiddleware`
 
 ### Pipeline (`Program.cs`)
@@ -278,7 +267,7 @@ API chỉ đăng ký presentation (Swagger, Controllers, auth policy). Không đ
 ### Logging ở API
 
 - Middleware: log exception (`LogError`)
-- Controller: hạn chế log — logic quan trọng log ở Handler/Infrastructure
+- Controller: hạn chế log — logic quan trọng log ở Service/Infrastructure
 - Không log body chứa password/token
 
 ---
@@ -288,17 +277,17 @@ API chỉ đăng ký presentation (Swagger, Controllers, auth policy). Không đ
 | Thành phần | Vị trí |
 |---|---|
 | `IUnitOfWork`, `IAiService`, `ICurrentUser`, `IPasswordHasher`, `IFileStorage`… | `Application/Common/Interfaces/` |
-| `IUserRepository`, `IClassRepository`… | `Application/Common/IRepository/` |
-| Repo impl | `Infrastructure/Persistence/Repositories/` |
+| `IUserRepository`, `IClassRepository`… | `Application/IRepository/` |
+| Repo impl | `Infrastructure/Repositories/` |
 
 - Interface ở Application; implementation + EF ở Infrastructure.
 - Không dùng generic `IRepository<T>`.
-- Feature mới cần đọc/ghi DB → thêm method vào repo cụ thể (hoặc tạo repo mới), **không** inject DbContext vào Handler.
+- Feature mới cần đọc/ghi DB → thêm method vào repo cụ thể (hoặc tạo repo mới), **không** inject DbContext vào Service.
 
 ## Validation
 
-- Validator nằm cùng folder Command/Query (vd. `CreateClassValidator.cs`).
-- Pipeline `ValidationBehavior` chạy trước Handler (FluentValidation scan theo assembly).
+- Validator nằm `Services/{Module}/Validators/` (vd. `UpdateMyProfileValidator.cs`).
+- Service gọi `ValidateAndThrowAppAsync` ở đầu method (FluentValidation scan theo assembly khi DI).
 - API **không** validate business rule — chỉ model binding cơ bản nếu cần.
 
 ## Logging (ILogger)
@@ -308,7 +297,7 @@ API chỉ đăng ký presentation (Swagger, Controllers, auth policy). Không đ
 - **Nên log:** exception, thao tác quan trọng, gọi external service, cảnh báo config thiếu.
 - **Không log:** password, token, secret.
 - Domain **không** dùng `ILogger`.
-- Ví dụ: Handler `ChangePassword`, `ExceptionHandlingMiddleware`, `AiServiceClient`.
+- Ví dụ: Service `ChangePassword`, `ExceptionHandlingMiddleware`, `AiServiceClient`.
 - Config log level: `src/TuteClass.API/appsettings.json`.
 
 ## Migration
@@ -329,7 +318,7 @@ API chỉ đăng ký presentation (Swagger, Controllers, auth policy). Không đ
 
 | Project | Vị trí | Test gì |
 |---|---|---|
-| `TuteClass.Application.UnitTests` | `tests/TuteClass.Application.UnitTests/` | Handler, Validator, Behavior |
+| `TuteClass.Application.UnitTests` | `tests/TuteClass.Application.UnitTests/` | Service, Validator |
 
 Chạy toàn bộ test:
 
@@ -343,39 +332,35 @@ Packages: **xUnit**, **Moq**, **FluentAssertions**.
 
 ```text
 tests/TuteClass.Application.UnitTests/
-  Features/
-    Classes/
-      Commands/
-        CreateClass/
-          CreateClassHandlerTests.cs
-          CreateClassValidatorTests.cs
-      Queries/
-        GetClassById/
-          GetClassByIdHandlerTests.cs
-  Common/
-    Behaviors/
-      ValidationBehaviorTests.cs
+  Services/
+    Users/
+      UserProfileServiceTests.cs
+      UserProfileValidatorTests.cs
+    Auth/
+      AuthServiceTests.cs
+    Health/
+      HealthServiceTests.cs
   TestHelpers/
     MockCurrentUser.cs
 ```
 
 **Quy ước:**
 
-- File test: `{ClassName}Tests.cs` (vd. `CreateClassHandlerTests.cs`).
-- Folder mirror `Application/Features/{Module}/Commands|Queries/{UseCase}/`.
-- Feature PR nên có test Handler (+ Validator nếu có).
-- Branch: `test/studentid-test-case-name` — commit: `[DE180995] test: add CreateClass handler tests`.
+- File test: `{ClassName}Tests.cs` (vd. `UserProfileServiceTests.cs`).
+- Folder mirror `Application/Services/{Module}/`.
+- Feature PR nên có test Service (+ Validator nếu có).
+- Branch: `test/studentid-test-case-name` — commit: `[DE180995] test: add UserProfileService tests`.
 
 ### Mock dependencies
 
-Handler inject `IUserRepository`, `IUnitOfWork`, `ICurrentUser`… — mock bằng **Moq** (không mock `DbSet`/EF):
+Service inject `IUserRepository`, `IUnitOfWork`, `ICurrentUser`… — mock bằng **Moq** (không mock `DbSet`/EF):
 
 ```csharp
 var users = new Mock<IUserRepository>();
 users.Setup(x => x.GetByIdAsync(userId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
 
 var uow = new Mock<IUnitOfWork>();
-var handler = new ChangeAvatarCommandHandler(users.Object, uow.Object, currentUser.Object, ...);
+var sut = new UserProfileService(users.Object, uow.Object, currentUser, ...);
 ```
 
 Helper: `TestHelpers/MockCurrentUser.cs`.
@@ -384,17 +369,17 @@ Helper: `TestHelpers/MockCurrentUser.cs`.
 
 | File | Mục đích |
 |---|---|
-| `Features/Health/Queries/Ping/PingQueryHandlerTests.cs` | Handler đơn giản (template) |
-| `Features/Users/...` | Profile / password / avatar (mock `IUserRepository`) |
-| `Common/Behaviors/ValidationBehaviorTests.cs` | Pipeline validation |
+| `Services/Health/HealthServiceTests.cs` | Service đơn giản (template) |
+| `Services/Users/UserProfileServiceTests.cs` | Profile / password / avatar / sessions |
+| `Services/Auth/AuthServiceTests.cs` | Register / login / email flows |
 
 ### Nên test / không test
 
 | Nên test | Không cần unit test |
 |---|---|
-| Handler (happy path, not found, unauthorized…) | Controller mỏng (chỉ gọi MediatR) |
+| Service (happy path, not found, unauthorized…) | Controller mỏng (chỉ gọi Service) |
 | Validator rules | Auto-generated migration |
-| `ValidationBehavior` | EF mapping / repository impl (integration test sau) |
+| | EF mapping / repository impl (integration test sau) |
 
 Integration test (Infrastructure/API + DB thật) sẽ bổ sung sau — không nằm trong project này.
 
@@ -405,22 +390,13 @@ Integration test (Infrastructure/API + DB thật) sẽ bổ sung sau — không 
 ```text
 1. Domain         → Entity (+ rule nếu có)
 2. Infrastructure → Configuration + Migration
-3. Application    → Command/Query/Handler/Validator/DTO
-4. API            → Contracts (request HTTP) + Controller gọi ISender.Send()
+3. Application    → Service + Models + Validators
+4. API            → Contracts (request HTTP) + Controller gọi Service
 ```
-
-Ví dụ **CreateClass**:
-
-| Tầng | File |
-|---|---|
-| Domain | `Entities/Classes/ClassEntity.cs` |
-| Infrastructure | `Configurations/Classes/ClassEntityConfiguration.cs` + migration |
-| Application | `Features/Classes/Commands/CreateClass/*` |
-| API | `Controllers/ClassesController.cs` (hoặc `Contracts/Classes/` nếu tách request) |
 
 Ví dụ **UpdateMyProfile**:
 
 | Tầng | File |
 |---|---|
-| Application | `Features/Users/Commands/UpdateMyProfile/*`, `DTOs/UserProfileDto.cs` |
+| Application | `Services/Users/UserProfileService.cs`, `Models/`, `Validators/` |
 | API | `Contracts/Users/UpdateMyProfileRequest.cs`, `Controllers/UsersController.cs` |

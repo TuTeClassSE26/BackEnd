@@ -1,6 +1,6 @@
 # TuteClass Backend
 
-Backend API cho nền tảng quản lý lớp học thêm **TuteClass** (TCMS) — ASP.NET Core 8, Clean Architecture, CQRS + MediatR, PostgreSQL.
+Backend API cho nền tảng quản lý lớp học thêm **TuteClass** (TCMS) — ASP.NET Core 8, Clean Architecture, Application Services, PostgreSQL.
 
 ## Tài liệu liên quan
 
@@ -30,7 +30,7 @@ BackEnd/
   TuteClass.sln
   src/
     TuteClass.Domain/          # Entities, domain rules
-    TuteClass.Application/     # CQRS use cases (MediatR)
+    TuteClass.Application/     # Application Services, ports, validators
     TuteClass.Infrastructure/  # EF Core, external services
     TuteClass.API/             # Controllers, Contracts, middleware, host
   docker-compose.yml
@@ -172,8 +172,8 @@ dotnet ef migrations remove --project src/TuteClass.Infrastructure --startup-pro
 ## Quy ước nhóm
 
 - Git: xem [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) (branch + commit).
-- Code: xem [docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md) (phân tầng, CQRS, logging, unit test).
+- Code: xem [docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md) (phân tầng, Application Services, logging, unit test).
 - Chạy test: `dotnet test tests/TuteClass.Application.UnitTests`
 - Không commit `.env`, `.env.*`, `appsettings.json`, `appsettings.Development.json` nếu chứa secret local.
-- Feature mới: CQRS trong `Application/Features/{Module}/Commands|Queries/...`.
-- Persistence: dùng `IApplicationDbContext` (DbContext = Unit of Work). Chỉ thêm repo cụ thể (`IClassRepository`…) khi query/aggregate phức tạp.
+- Feature mới: Service trong `Application/Services/{Module}/` (+ Models, Validators).
+- Persistence: dùng `IUnitOfWork` + specific repository (`IUserRepository`…). Không expose `DbSet` lên Application.

@@ -4,8 +4,8 @@
 |---|---|
 | **ASP.NET Core 8 Web API** | Host REST API, middleware pipeline, DI |
 | **Clean Architecture** | Tách Domain / Application / Infrastructure / API |
-| **CQRS + MediatR** | Mỗi use case = Command/Query + Handler |
-| **FluentValidation** | Validate request trước khi vào Handler |
+| **Application Services** | Use case theo module (`IAuthService`, `IUserProfileService`…) |
+| **FluentValidation** | Validate input trong Service trước khi chạy nghiệp vụ |
 | **Global Exception Middleware** | Bắt lỗi tập trung, trả JSON thống nhất |
 | **ILogger** | Ghi log ứng dụng (request, lỗi, nghiệp vụ) |
 | **ASP.NET Core Identity** | Quản lý user, password, role, claim |

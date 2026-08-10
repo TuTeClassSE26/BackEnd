@@ -36,5 +36,10 @@
   },
   "GoogleOAuth": {
     "ClientId": "<REQUIRED>"
+  },
+  "LocalFileStorage": {
+    "RootFolder": "wwwroot/uploads",
+    "RequestPath": "/uploads",
+    "PublicBaseUrl": "http://localhost:5261"
   }
 }

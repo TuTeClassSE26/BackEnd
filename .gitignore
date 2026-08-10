@@ -49,6 +49,6 @@ secrets.json
 .env.*
 !.env.example
 
-# OS
-.DS_Store
-Thumbs.db
+**/wwwroot/uploads/**
+!**/wwwroot/uploads/.gitkeep
+!**/wwwroot/uploads/**/.gitkeep

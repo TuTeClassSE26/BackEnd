@@ -37,21 +37,22 @@ Lõi nghiệp vụ: entity, rule, không biết EF/HTTP.
 
 ## TuteClass.Application
 
-Use case (CQRS + MediatR). Không chứa EF/SQL.
+Use case qua **Application Services** theo module. Không chứa EF/SQL.
 
 | Folder | Vai trò |
 |---|---|
-| `Features/` | Use case theo module (Commands/Queries/Handlers/Validators) |
-| `Features/Health/` | Sample Ping — kiểm tra MediatR + API |
-| `Features/Auth`, `Users`, `Classes`, … | Placeholder feature (sẽ viết handler sau) |
-| `Common/Interfaces/` | Port: `IUnitOfWork`, `IAiService`, `ICurrentUser`, `IFileStorage`, `IPasswordHasher`… |
-| `Common/IRepository/` | Repository interfaces (`IUserRepository`…) — **không** expose EF |
-| `Common/Behaviors/` | Pipeline MediatR (ValidationBehavior…) |
-| `Common/Exceptions/` | Lỗi use case (Validation, NotFound) |
-| `Common/Models/` | Result wrapper dùng chung |
-| `Common/Mappings/` | AutoMapper profiles (khi dùng) |
-| `DependencyInjection.cs` | Đăng ký MediatR, FluentValidation, behaviors |
-| `GlobalUsings.cs` | Import Domain entities (Application được phụ thuộc Domain) |
+| `Services/{Module}/` | `IUserProfileService`, `IAuthService`, `IClassService`… (1 service / module) |
+| `Services/{Module}/Models/` | Input records + response DTO |
+| `Services/{Module}/Validators/` | FluentValidation cho input |
+| `Common/Interfaces/` | Port: `IUnitOfWork`, `ICurrentUser`, `IPasswordHasher`, `IEmailSender`… |
+| `IRepository/` | Repository interfaces — **1 interface / aggregate**, **không** expose EF |
+| `Common/Exceptions/` | Lỗi use case (Validation, NotFound, Unauthorized…) |
+| `Common/Models/` | Model dùng chung port (EmailMessage, GoogleUserInfo, AccessTokenResult) |
+| `Common/Validation/` | `ValidateAndThrowAppAsync` helper |
+| `DependencyInjection.cs` | Đăng ký Services + FluentValidation |
+| `GlobalUsings.cs` | Import Domain entities |
+
+**Module skeletons (đã tạo sẵn):** Classes, Schedules, Subjects, Tuition, Materials, Assignments, QuestionBank, Analytics, Communication, Ai — mỗi module có Service + Repo + Controller. Thành viên **chỉ thêm method / Models / Validators / Contracts**, không tạo file Service/Controller/Repository trùng.
 
 ---
 
@@ -61,9 +62,9 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 
 | Folder | Vai trò |
 |---|---|
-| `Persistence/` | DbContext (= Unit of Work), migrations, specific repositories |
+| `Persistence/` | DbContext (= Unit of Work), migrations, configurations |
 | `Persistence/Configurations/{Module}/` | Fluent API map entity ↔ bảng (theo module như Domain) |
-| `Persistence/Repositories/` | Implement `IUserRepository`… — EF `Include`/query chỉ ở đây |
+| `Repositories/` | Implement `IUserRepository`… — EF `Include`/query chỉ ở đây |
 | `Persistence/Interceptors/` | AuditableEntityInterceptor |
 | `Persistence/Migrations/` | EF migrations |
 | `ExternalServices/Ai/` | AiServiceClient gọi AI repo riêng |
@@ -71,7 +72,7 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 | `ExternalServices/Google/` | Google OAuth token verification |
 | `Identity/` | JWT generation/validation và current-user mapping |
 | `Caching/` | Redis (sau) |
-| `FileStorage/` | Cloudinary (sau) |
+| `FileStorage/` | Local disk upload (`LocalFileStorage`) — Cloudinary sau |
 | `BackgroundJobs/` | Hangfire (sau) |
 | `Messaging/` | RabbitMQ — publish/consume message (sau) |
 | `Realtime/` | SignalR registration (sau) |
@@ -87,8 +88,8 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 
 | Folder / file | Vai trò |
 |---|---|
-| `Controllers/` | Endpoint REST (HealthController, UsersController, AuthController…) |
-| `Contracts/{Module}/` | Request body HTTP (`UpdateMyProfileRequest`…) — bind JSON, map sang Command/Query |
+| `Controllers/` | Endpoint REST — **1 controller / module** (Users, Auth, Classes…) |
+| `Contracts/{Module}/` | Request body HTTP — bind JSON, map sang Service input |
 | `Middlewares/` | ExceptionHandlingMiddleware |
 | `Hubs/` | SignalR hubs (sau) |
 | `Program.cs` | Pipeline host: AddApplication, AddInfrastructure |

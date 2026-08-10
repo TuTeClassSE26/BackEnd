@@ -4,10 +4,20 @@ namespace TuteClass.API;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddApiServices(this IServiceCollection services)
+    public static IServiceCollection AddApiServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddControllers();
         services.AddAuthorization();
+
+        var frontendOrigin = configuration["AuthLinks:FrontendBaseUrl"] ?? "http://localhost:3000";
+        services.AddCors(options =>
+        {
+            options.AddDefaultPolicy(policy =>
+                policy.WithOrigins(frontendOrigin.TrimEnd('/'))
+                    .AllowAnyHeader()
+                    .AllowAnyMethod());
+        });
+
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(options =>
         {
