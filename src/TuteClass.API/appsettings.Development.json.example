@@ -12,5 +12,12 @@
   "AiService": {
     "BaseUrl": "http://localhost:5100",
     "TimeoutSeconds": 60
+  },
+  "JwtSettings": {
+    "Issuer": "TuteClass.API",
+    "Audience": "TuteClass.Client",
+    "SecretKey": "<REQUIRED>",
+    "AccessTokenExpirationMinutes": 15,
+    "RefreshTokenExpirationDays": 7
   }
 }

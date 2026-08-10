@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.Application.Features.Users.Commands.ChangeAvatar;
 using TuteClass.Application.Features.Users.Commands.ChangePassword;
@@ -9,10 +10,9 @@ using TuteClass.Application.Features.Users.Queries.GetMyProfile;
 namespace TuteClass.API.Controllers;
 
 /// <summary>
-/// Profile APIs. Authentication is enforced in handlers via <c>ICurrentUser</c>.
-/// Add <c>[Authorize]</c> on this controller when Huy merges JWT Bearer.
-/// Sessions API is deferred to a later build.
+/// Profile APIs. Authentication is enforced via JWT Bearer and <c>ICurrentUser</c>.
 /// </summary>
+[Authorize]
 [ApiController]
 [Route("api/users")]
 public sealed class UsersController(ISender sender) : ControllerBase

@@ -1,5 +1,7 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Domain.Common;
 using TuteClass.Domain.Entities;
@@ -8,6 +10,8 @@ namespace TuteClass.Infrastructure.Persistence;
 
 public class ApplicationDbContext : DbContext, IUnitOfWork
 {
+    private const string UsersEmailUniqueConstraint = "UX_Users_Email";
+
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
     {
@@ -74,4 +78,23 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
 
         base.OnModelCreating(modelBuilder);
     }
+
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            return await base.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (IsUsersEmailUniqueViolation(exception))
+        {
+            throw new ConflictException("An account with this email address already exists.");
+        }
+    }
+
+    private static bool IsUsersEmailUniqueViolation(DbUpdateException exception)
+        => exception.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: UsersEmailUniqueConstraint
+        };
 }

@@ -11,6 +11,28 @@ public interface IUserRepository
         bool asNoTracking = false,
         CancellationToken cancellationToken = default);
 
+    Task<User?> GetByEmailAsync(string email, CancellationToken cancellationToken = default);
+
+    Task<User?> GetByEmailWithRoleAsync(string email, CancellationToken cancellationToken = default);
+
+    Task AddAsync(User user, CancellationToken cancellationToken = default);
+
+    Task<RefreshToken?> GetRefreshTokenByHashAsync(string tokenHash, CancellationToken cancellationToken = default);
+
+    Task AddRefreshTokenAsync(RefreshToken refreshToken, CancellationToken cancellationToken = default);
+
+    Task<bool> TryRotateRefreshTokenAsync(
+        Guid currentRefreshTokenId,
+        DateTime utcNow,
+        string? revokedByIp,
+        string replacementTokenHash,
+        RefreshToken replacementToken,
+        CancellationToken cancellationToken = default);
+
+    Task<Role?> GetRoleByNameAsync(string roleName, CancellationToken cancellationToken = default);
+
+    Task<Role?> GetRoleByIdAsync(int roleId, CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<RefreshToken>> GetActiveRefreshTokensAsync(
         Guid userId,
         DateTime utcNow,
