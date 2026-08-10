@@ -13,11 +13,18 @@
     "BaseUrl": "http://localhost:5100",
     "TimeoutSeconds": 60
   },
+  "JwtSettings": {
+    "Issuer": "TuteClass.API",
+    "Audience": "TuteClass.Client",
+    "SecretKey": "<REQUIRED>",
+    "AccessTokenExpirationMinutes": 15,
+    "RefreshTokenExpirationDays": 7
+  },
   "Email": {
     "Host": "smtp.example.com",
     "Port": 587,
-    "Username": "local-smtp-user",
-    "Password": "local-smtp-password",
+    "Username": "<REQUIRED>",
+    "Password": "<REQUIRED>",
     "FromEmail": "no-reply@tuteclass.local",
     "FromName": "TuteClass",
     "UseSsl": true
@@ -28,6 +35,6 @@
     "PasswordResetPath": "/reset-password"
   },
   "GoogleOAuth": {
-    "ClientId": "your-google-client-id.apps.googleusercontent.com"
+    "ClientId": "<REQUIRED>"
   }
 }

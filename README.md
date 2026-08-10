@@ -8,6 +8,7 @@ Backend API cho nền tảng quản lý lớp học thêm **TuteClass** (TCMS) �
 |---|---|
 | [docs/TECH_STACK.md](docs/TECH_STACK.md) | Công nghệ và mục đích sử dụng |
 | [docs/STRUCTURE.md](docs/STRUCTURE.md) | Vai trò từng tầng / folder |
+| [docs/AUTHENTICATION_REQUIREMENTS.md](docs/AUTHENTICATION_REQUIREMENTS.md) | Business rules cho Authentication |
 | [docs/TuteClass_Database_Design.md](docs/TuteClass_Database_Design.md) | Thiết kế database |
 | [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) | Quy ước branch / commit |
 | [docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md) | Quy chuẩn code |
@@ -64,6 +65,14 @@ Copy-Item .env.example .env
 # macOS / Linux
 cp .env.example .env
 ```
+
+JWT signing key cho local development phải được lưu bằng .NET User Secrets, không ghi vào file cấu hình:
+
+```bash
+dotnet user-secrets set "JwtSettings:SecretKey" "<REQUIRED>" --project src/TuteClass.API
+```
+
+Thay placeholder bằng secret ngẫu nhiên của riêng máy bạn. Không commit hoặc chia sẻ giá trị này.
 
 Connection string mẫu (Postgres map host port **5433**):
 

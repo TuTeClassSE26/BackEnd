@@ -9,11 +9,10 @@ namespace TuteClass.Application.Features.Auth.Commands.ResetPassword;
 
 public sealed class ResetPasswordCommandHandler(
     IUserTokenRepository userTokenRepository,
-    IUserRepository userRepository,
-    IUnitOfWork unitOfWork,
     ITokenHasher tokenHasher,
     IPasswordHasher passwordHasher,
     IDateTime dateTime,
+    ICurrentUser currentUser,
     ILogger<ResetPasswordCommandHandler> logger) : IRequestHandler<ResetPasswordCommand>
 {
     public async Task Handle(ResetPasswordCommand request, CancellationToken cancellationToken)
@@ -24,27 +23,43 @@ public sealed class ResetPasswordCommandHandler(
             tokenHash,
             UserTokenTypes.PasswordReset,
             utcNow,
-            cancellationToken) ?? throw new BadRequestException("Password reset token is invalid or expired.");
-
-        token.User.PasswordHash = passwordHasher.Hash(request.NewPassword);
-        token.User.Provider = string.IsNullOrWhiteSpace(token.User.Provider) ? "Local" : token.User.Provider;
-        token.UsedAt = utcNow;
-
-        var activeRefreshTokens = await userRepository.GetActiveRefreshTokensAsync(
-            token.UserId,
-            utcNow,
             cancellationToken);
 
-        foreach (var refreshToken in activeRefreshTokens)
+        if (token is null)
         {
-            refreshToken.RevokedAt = utcNow;
+            logger.LogWarning(
+                "Password reset request rejected because the recovery token is invalid or unavailable");
+            throw new BadRequestException("Password reset token is invalid or expired.");
         }
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        var isGoogleOnlyAccount =
+            token.User.Provider.Equals("Google", StringComparison.OrdinalIgnoreCase) &&
+            string.IsNullOrEmpty(token.User.PasswordHash);
 
-        logger.LogInformation(
-            "Password reset for user {UserId}; revoked {Count} refresh token(s).",
-            token.UserId,
-            activeRefreshTokens.Count);
+        if (isGoogleOnlyAccount)
+        {
+            logger.LogWarning(
+                "Password reset rejected for {UserId} because local credentials are unavailable",
+                token.UserId);
+            throw new BadRequestException("Password reset token is invalid or expired.");
+        }
+
+        var newPasswordHash = passwordHasher.Hash(request.NewPassword);
+        var resetSucceeded = await userTokenRepository.TryResetPasswordAsync(
+            token.UserTokenId,
+            tokenHash,
+            newPasswordHash,
+            utcNow,
+            currentUser.IpAddress,
+            cancellationToken);
+
+        if (!resetSucceeded)
+        {
+            logger.LogWarning(
+                "Password reset request rejected because the recovery token was already consumed");
+            throw new BadRequestException("Password reset token is invalid or expired.");
+        }
+
+        logger.LogInformation("Password reset completed for {UserId}", token.UserId);
     }
 }

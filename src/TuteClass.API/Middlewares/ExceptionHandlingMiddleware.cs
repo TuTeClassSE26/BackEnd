@@ -34,6 +34,10 @@ public sealed class ExceptionHandlingMiddleware(
                 (int)HttpStatusCode.BadRequest,
                 badRequestException.Message,
                 (IDictionary<string, string[]>?)null),
+            ConflictException conflictException => (
+                (int)HttpStatusCode.Conflict,
+                conflictException.Message,
+                (IDictionary<string, string[]>?)null),
             UnauthorizedException unauthorizedException => (
                 (int)HttpStatusCode.Unauthorized,
                 unauthorizedException.Message,
@@ -41,6 +45,10 @@ public sealed class ExceptionHandlingMiddleware(
             NotFoundException notFoundException => (
                 (int)HttpStatusCode.NotFound,
                 notFoundException.Message,
+                (IDictionary<string, string[]>?)null),
+            ServiceUnavailableException serviceUnavailableException => (
+                (int)HttpStatusCode.ServiceUnavailable,
+                serviceUnavailableException.Message,
                 (IDictionary<string, string[]>?)null),
             _ => (
                 (int)HttpStatusCode.InternalServerError,

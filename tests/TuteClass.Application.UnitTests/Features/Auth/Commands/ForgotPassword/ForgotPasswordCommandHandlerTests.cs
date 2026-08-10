@@ -30,6 +30,30 @@ public sealed class ForgotPasswordCommandHandlerTests
     }
 
     [Fact]
+    public async Task Handle_GoogleOnlyUser_DoesNotCreateLocalPasswordResetToken()
+    {
+        var user = new User
+        {
+            UserId = Guid.NewGuid(),
+            FullName = "Google User",
+            Email = "google@test.com",
+            Provider = "Google",
+            PasswordHash = null
+        };
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByEmailAsync(user.Email, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(user);
+        var tokens = new Mock<IUserTokenRepository>();
+        var emails = new Mock<IEmailSender>();
+        var handler = CreateHandler(users.Object, tokens.Object, emailSender: emails.Object);
+
+        await handler.Handle(new ForgotPasswordCommand(user.Email), CancellationToken.None);
+
+        tokens.Verify(x => x.AddAsync(It.IsAny<UserToken>(), It.IsAny<CancellationToken>()), Times.Never);
+        emails.Verify(x => x.SendAsync(It.IsAny<EmailMessage>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
     public async Task Handle_ExistingUser_CreatesTokenAndSendsResetEmail()
     {
         var user = new User
@@ -65,6 +89,10 @@ public sealed class ForgotPasswordCommandHandlerTests
                 && t.TokenType == UserTokenTypes.PasswordReset
                 && t.TokenHash == "hashed-token"
                 && t.ExpiresAt == now.AddMinutes(30)),
+            It.IsAny<CancellationToken>()), Times.Once);
+
+        tokens.Verify(x => x.AddAsync(
+            It.Is<UserToken>(t => t.TokenHash != "raw-token"),
             It.IsAny<CancellationToken>()), Times.Once);
 
         emails.Verify(x => x.SendAsync(

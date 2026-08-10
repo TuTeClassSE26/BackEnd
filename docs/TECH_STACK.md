@@ -12,6 +12,8 @@
 | **JWT Bearer Authentication** | Xác thực API bằng access token |
 | **Refresh Token** | Cấp lại access token mà không bắt login lại |
 | **Google OAuth 2.0** | Đăng nhập bằng tài khoản Google |
+| **SMTP Email Integration** | Gửi email xác minh và password-reset link qua `IEmailSender` |
+| **User Token Hashing** | Token một lần dùng sinh bằng CSPRNG, PostgreSQL chỉ lưu SHA-256 hash |
 | **Role-based Authorization** | Phân quyền Teacher / Student / Admin |
 | **EF Core 8** | ORM — chỉ dùng trong Infrastructure |
 | **PostgreSQL 17.10** | Database chính |

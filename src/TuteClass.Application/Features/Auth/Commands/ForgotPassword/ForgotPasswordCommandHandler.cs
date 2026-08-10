@@ -22,9 +22,13 @@ public sealed class ForgotPasswordCommandHandler(
     {
         var user = await userRepository.GetByEmailAsync(request.Email, cancellationToken);
 
-        if (user is null)
+        var isGoogleOnlyAccount = user is not null &&
+            user.Provider.Equals("Google", StringComparison.OrdinalIgnoreCase) &&
+            string.IsNullOrEmpty(user.PasswordHash);
+
+        if (user is null || isGoogleOnlyAccount)
         {
-            logger.LogInformation("Password reset requested for non-existing email.");
+            logger.LogInformation("Password reset requested for a non-actionable account.");
             return;
         }
 

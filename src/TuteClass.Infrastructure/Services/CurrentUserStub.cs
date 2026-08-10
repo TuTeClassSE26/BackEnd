@@ -12,4 +12,6 @@ public sealed class CurrentUserStub : ICurrentUser
     public string? Email => null;
 
     public bool IsAuthenticated => false;
+
+    public string? IpAddress => null;
 }

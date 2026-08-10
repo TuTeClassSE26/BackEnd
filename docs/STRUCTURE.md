@@ -67,8 +67,9 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 | `Persistence/Interceptors/` | AuditableEntityInterceptor |
 | `Persistence/Migrations/` | EF migrations |
 | `ExternalServices/Ai/` | AiServiceClient gọi AI repo riêng |
-| `ExternalServices/Email/` | Email (sau) |
-| `Identity/` | ASP.NET Identity / JWT wiring (sau) |
+| `ExternalServices/Email/` | SMTP implementation của `IEmailSender` |
+| `ExternalServices/Google/` | Google OAuth token verification |
+| `Identity/` | JWT generation/validation và current-user mapping |
 | `Caching/` | Redis (sau) |
 | `FileStorage/` | Cloudinary (sau) |
 | `BackgroundJobs/` | Hangfire (sau) |

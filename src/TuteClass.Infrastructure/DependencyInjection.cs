@@ -1,11 +1,15 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.IRepository;
 using TuteClass.Infrastructure.ExternalServices.Ai;
 using TuteClass.Infrastructure.ExternalServices.Email;
 using TuteClass.Infrastructure.ExternalServices.Google;
+using TuteClass.Infrastructure.Identity;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Persistence.Interceptors;
 using TuteClass.Infrastructure.Persistence.Repositories;
@@ -43,11 +47,47 @@ public static class DependencyInjection
             client.Timeout = TimeSpan.FromSeconds(10);
         });
 
+        services.AddOptions<JwtOptions>()
+            .Bind(configuration.GetSection(JwtOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        var jwtOptions = configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
+            ?? new JwtOptions();
+
+        var signingKey = string.IsNullOrWhiteSpace(jwtOptions.SecretKey) || jwtOptions.SecretKey.Length < 32
+            ? null
+            : new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey));
+
+        services.AddAuthentication(options =>
+        {
+            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        })
+        .AddJwtBearer(options =>
+        {
+            options.RequireHttpsMetadata = false;
+            options.SaveToken = true;
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = jwtOptions.Issuer,
+                ValidateAudience = true,
+                ValidAudience = jwtOptions.Audience,
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = signingKey,
+                ClockSkew = TimeSpan.FromSeconds(30)
+            };
+        });
+
+        services.AddHttpContextAccessor();
         services.AddSingleton<IDateTime, SystemDateTime>();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddSingleton<ISecureTokenGenerator, SecureTokenGenerator>();
         services.AddSingleton<ITokenHasher, TokenHasher>();
-        services.AddScoped<ICurrentUser, CurrentUserStub>();
+        services.AddScoped<ITokenService, JwtTokenService>();
+        services.AddScoped<ICurrentUser, HttpContextCurrentUser>();
         services.AddScoped<IFileStorage, FileStorageStub>();
         services.AddScoped<IEmailSender, SmtpEmailSender>();
         services.AddScoped<IAuthLinkBuilder, AuthLinkBuilder>();

@@ -23,4 +23,12 @@ public interface IUserTokenRepository
         string tokenType,
         DateTime utcNow,
         CancellationToken cancellationToken = default);
+
+    Task<bool> TryResetPasswordAsync(
+        Guid userTokenId,
+        string tokenHash,
+        string newPasswordHash,
+        DateTime utcNow,
+        string? revokedByIp,
+        CancellationToken cancellationToken = default);
 }

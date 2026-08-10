@@ -1,5 +1,5 @@
 using FluentAssertions;
-using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging;
 using Moq;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
@@ -11,87 +11,268 @@ namespace TuteClass.Application.UnitTests.Features.Auth.Commands.ResetPassword;
 
 public sealed class ResetPasswordCommandHandlerTests
 {
-    [Fact]
-    public async Task Handle_InvalidToken_ThrowsBadRequest()
+    private static readonly DateTime UtcNow =
+        new(2026, 8, 10, 10, 0, 0, DateTimeKind.Utc);
+
+    private readonly Mock<IUserTokenRepository> tokens = new();
+    private readonly Mock<ITokenHasher> tokenHasher = new();
+    private readonly Mock<IPasswordHasher> passwordHasher = new();
+    private readonly Mock<IDateTime> dateTime = new();
+    private readonly Mock<ICurrentUser> currentUser = new();
+    private readonly Mock<ILogger<ResetPasswordCommandHandler>> logger = new();
+
+    public ResetPasswordCommandHandlerTests()
     {
-        var tokens = new Mock<IUserTokenRepository>();
-        tokens.Setup(x => x.GetActiveByHashAsync(
+        tokenHasher.Setup(x => x.Hash("raw-token")).Returns("hashed-token");
+        passwordHasher.Setup(x => x.Hash("NewPassword123")).Returns("new-password-hash");
+        dateTime.Setup(x => x.UtcNow).Returns(UtcNow);
+        currentUser.Setup(x => x.IpAddress).Returns("127.0.0.1");
+    }
+
+    [Fact]
+    public async Task Handle_ValidToken_UsesAtomicResetOperation()
+    {
+        var token = CreateActiveToken();
+        SetupActiveToken(token);
+        tokens.Setup(x => x.TryResetPasswordAsync(
+                token.UserTokenId,
                 "hashed-token",
-                UserTokenTypes.PasswordReset,
-                It.IsAny<DateTime>(),
+                "new-password-hash",
+                UtcNow,
+                "127.0.0.1",
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync((UserToken?)null);
+            .ReturnsAsync(true);
 
-        var handler = CreateHandler(tokens.Object, Mock.Of<IUserRepository>());
+        await CreateHandler().Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
 
-        var act = () => handler.Handle(new ResetPasswordCommand("raw-token", "newpassword"), CancellationToken.None);
+        tokens.Verify(x => x.TryResetPasswordAsync(
+            token.UserTokenId,
+            "hashed-token",
+            "new-password-hash",
+            UtcNow,
+            "127.0.0.1",
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_InvalidToken_RejectsWithoutHashingPassword()
+    {
+        SetupMissingToken();
+
+        var act = () => CreateHandler().Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .WithMessage("Password reset token is invalid or expired.");
+        passwordHasher.Verify(x => x.Hash(It.IsAny<string>()), Times.Never);
+        tokens.Verify(x => x.TryResetPasswordAsync(
+            It.IsAny<Guid>(),
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<DateTime>(),
+            It.IsAny<string?>(),
+            It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_ExpiredToken_RejectsAsInvalid()
+    {
+        SetupMissingToken();
+
+        var act = () => CreateHandler().Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
 
         await act.Should().ThrowAsync<BadRequestException>()
             .WithMessage("*invalid or expired*");
     }
 
     [Fact]
-    public async Task Handle_ValidToken_UpdatesPasswordMarksTokenUsedAndRevokesRefreshTokens()
+    public async Task Handle_ConsumedToken_RejectsAsInvalid()
     {
-        var now = new DateTime(2026, 8, 10, 10, 0, 0, DateTimeKind.Utc);
-        var user = new User { UserId = Guid.NewGuid(), Email = "student@test.com", FullName = "Student" };
-        var token = UserToken.Create(user.UserId, UserTokenTypes.PasswordReset, "hashed-token", now.AddMinutes(30));
-        token.User = user;
+        SetupMissingToken();
 
-        var refreshTokens = new List<RefreshToken>
-        {
-            new() { UserId = user.UserId, TokenHash = "refresh-1", ExpiresAt = now.AddDays(7) }
-        };
+        var act = () => CreateHandler().Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
 
-        var tokens = new Mock<IUserTokenRepository>();
+        await act.Should().ThrowAsync<BadRequestException>()
+            .WithMessage("*invalid or expired*");
+    }
+
+    [Fact]
+    public async Task Handle_RaceLoser_RejectsWhenAtomicConsumeReturnsFalse()
+    {
+        var token = CreateActiveToken();
+        SetupActiveToken(token);
+        tokens.Setup(x => x.TryResetPasswordAsync(
+                token.UserTokenId,
+                "hashed-token",
+                "new-password-hash",
+                UtcNow,
+                It.IsAny<string?>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var act = () => CreateHandler().Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .WithMessage("*invalid or expired*");
+    }
+
+    [Fact]
+    public async Task Handle_SequentialReplay_RejectsSecondAttempt()
+    {
+        var token = CreateActiveToken();
+        SetupActiveToken(token);
+        tokens.SetupSequence(x => x.TryResetPasswordAsync(
+                token.UserTokenId,
+                "hashed-token",
+                "new-password-hash",
+                UtcNow,
+                It.IsAny<string?>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true)
+            .ReturnsAsync(false);
+
+        var handler = CreateHandler();
+        await handler.Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
+
+        var replay = () => handler.Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
+
+        await replay.Should().ThrowAsync<BadRequestException>();
+    }
+
+    [Fact]
+    public async Task Handle_GoogleOnlyAccount_DoesNotCreateLocalCredential()
+    {
+        var token = CreateActiveToken(provider: "Google", passwordHash: null);
+        SetupActiveToken(token);
+
+        var act = () => CreateHandler().Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .WithMessage("*invalid or expired*");
+        passwordHasher.Verify(x => x.Hash(It.IsAny<string>()), Times.Never);
+        tokens.Verify(x => x.TryResetPasswordAsync(
+            It.IsAny<Guid>(),
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<DateTime>(),
+            It.IsAny<string?>(),
+            It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_PersistenceFailure_PropagatesWithoutReportingSuccess()
+    {
+        var token = CreateActiveToken();
+        SetupActiveToken(token);
+        tokens.Setup(x => x.TryResetPasswordAsync(
+                token.UserTokenId,
+                "hashed-token",
+                "new-password-hash",
+                UtcNow,
+                It.IsAny<string?>(),
+                It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new InvalidOperationException("Persistence failed"));
+
+        var act = () => CreateHandler().Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
+
+        await act.Should().ThrowAsync<InvalidOperationException>()
+            .WithMessage("Persistence failed");
+        logger.Invocations.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Handle_Success_DoesNotLogRawTokenOrPassword()
+    {
+        var token = CreateActiveToken();
+        SetupActiveToken(token);
+        tokens.Setup(x => x.TryResetPasswordAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<string?>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+
+        await CreateHandler().Handle(
+            new ResetPasswordCommand("raw-token", "NewPassword123"),
+            CancellationToken.None);
+
+        logger.Invocations.SelectMany(invocation => invocation.Arguments)
+            .Select(argument => argument?.ToString() ?? string.Empty)
+            .Should().NotContain(value =>
+                value.Contains("raw-token", StringComparison.Ordinal) ||
+                value.Contains("NewPassword123", StringComparison.Ordinal));
+    }
+
+    private ResetPasswordCommandHandler CreateHandler()
+    {
+        return new ResetPasswordCommandHandler(
+            tokens.Object,
+            tokenHasher.Object,
+            passwordHasher.Object,
+            dateTime.Object,
+            currentUser.Object,
+            logger.Object);
+    }
+
+    private void SetupActiveToken(UserToken token)
+    {
         tokens.Setup(x => x.GetActiveByHashAsync(
                 "hashed-token",
                 UserTokenTypes.PasswordReset,
-                now,
+                UtcNow,
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(token);
-
-        var users = new Mock<IUserRepository>();
-        users.Setup(x => x.GetActiveRefreshTokensAsync(user.UserId, now, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(refreshTokens);
-
-        var uow = new Mock<IUnitOfWork>();
-        uow.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
-
-        var passwordHasher = new Mock<IPasswordHasher>();
-        passwordHasher.Setup(x => x.Hash("newpassword")).Returns("new-hash");
-
-        var handler = CreateHandler(tokens.Object, users.Object, uow.Object, now, passwordHasher.Object);
-
-        await handler.Handle(new ResetPasswordCommand("raw-token", "newpassword"), CancellationToken.None);
-
-        user.PasswordHash.Should().Be("new-hash");
-        user.Provider.Should().Be("Local");
-        token.UsedAt.Should().Be(now);
-        refreshTokens.Should().OnlyContain(t => t.RevokedAt == now);
-        uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
-    private static ResetPasswordCommandHandler CreateHandler(
-        IUserTokenRepository tokens,
-        IUserRepository users,
-        IUnitOfWork? uow = null,
-        DateTime? now = null,
-        IPasswordHasher? passwordHasher = null)
+    private void SetupMissingToken()
     {
-        var tokenHasher = new Mock<ITokenHasher>();
-        tokenHasher.Setup(x => x.Hash("raw-token")).Returns("hashed-token");
+        tokens.Setup(x => x.GetActiveByHashAsync(
+                "hashed-token",
+                UserTokenTypes.PasswordReset,
+                UtcNow,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync((UserToken?)null);
+    }
 
-        var dateTime = new Mock<IDateTime>();
-        dateTime.Setup(x => x.UtcNow).Returns(now ?? DateTime.UtcNow);
+    private static UserToken CreateActiveToken(
+        string provider = "Local",
+        string? passwordHash = "old-password-hash")
+    {
+        var user = new User
+        {
+            UserId = Guid.NewGuid(),
+            Email = "student@test.com",
+            FullName = "Student",
+            Provider = provider,
+            PasswordHash = passwordHash
+        };
 
-        return new ResetPasswordCommandHandler(
-            tokens,
-            users,
-            uow ?? Mock.Of<IUnitOfWork>(),
-            tokenHasher.Object,
-            passwordHasher ?? Mock.Of<IPasswordHasher>(),
-            dateTime.Object,
-            NullLogger<ResetPasswordCommandHandler>.Instance);
+        var token = UserToken.Create(
+            user.UserId,
+            UserTokenTypes.PasswordReset,
+            "hashed-token",
+            UtcNow.AddMinutes(30));
+        token.User = user;
+
+        return token;
     }
 }
