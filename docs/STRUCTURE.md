@@ -18,7 +18,7 @@ Lõi nghiệp vụ: entity, rule, không biết EF/HTTP.
 |---|---|
 | `Common/` | Base dùng chung: soft delete, audit, domain event |
 | `Entities/` | Entity nghiệp vụ, chia module |
-| `Entities/Users/` | Role, User, RefreshToken, Teacher/Student profile |
+| `Entities/Users/` | Role, User, RefreshToken, UserToken, Teacher/Student profile |
 | `Entities/Subjects/` | Subject, TeacherSubject, SubjectRequest |
 | `Entities/Classes/` | Class, ClassStudent, ClassInvitation |
 | `Entities/Schedules/` | SchedulePattern, ClassSession, Lesson, Attendance |
@@ -67,8 +67,9 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 | `Persistence/Interceptors/` | AuditableEntityInterceptor |
 | `Persistence/Migrations/` | EF migrations |
 | `ExternalServices/Ai/` | AiServiceClient gọi AI repo riêng |
-| `ExternalServices/Email/` | Email (sau) |
-| `Identity/` | ASP.NET Identity / JWT wiring (sau) |
+| `ExternalServices/Email/` | SMTP implementation của `IEmailSender` |
+| `ExternalServices/Google/` | Google OAuth token verification |
+| `Identity/` | JWT generation/validation và current-user mapping |
 | `Caching/` | Redis (sau) |
 | `FileStorage/` | Cloudinary (sau) |
 | `BackgroundJobs/` | Hangfire (sau) |
@@ -86,13 +87,16 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 
 | Folder / file | Vai trò |
 |---|---|
-| `Controllers/` | Endpoint REST (HealthController, sau này AuthController…) |
+| `Controllers/` | Endpoint REST (HealthController, UsersController, AuthController…) |
+| `Contracts/{Module}/` | Request body HTTP (`UpdateMyProfileRequest`…) — bind JSON, map sang Command/Query |
 | `Middlewares/` | ExceptionHandlingMiddleware |
 | `Hubs/` | SignalR hubs (sau) |
 | `Program.cs` | Pipeline host: AddApplication, AddInfrastructure |
 | `DependencyInjection.cs` | Swagger, Controllers |
-| `appsettings.json` | Config chung (connection string mẫu) |
-| `appsettings.Development.json` | Config local (gitignore) |
+| `.env` | Config local chứa secret, API tự load khi chạy local (gitignore) |
+| `.env.example` | Mẫu biến môi trường để copy khi setup |
+| `appsettings.json` | Config chung, không commit nếu chứa secret local |
+| `appsettings.Development.json` | Config local override, gitignore |
 
 ---
 

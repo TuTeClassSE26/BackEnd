@@ -19,5 +19,22 @@
     "SecretKey": "<REQUIRED>",
     "AccessTokenExpirationMinutes": 15,
     "RefreshTokenExpirationDays": 7
+  },
+  "Email": {
+    "Host": "smtp.example.com",
+    "Port": 587,
+    "Username": "<REQUIRED>",
+    "Password": "<REQUIRED>",
+    "FromEmail": "no-reply@tuteclass.local",
+    "FromName": "TuteClass",
+    "UseSsl": true
+  },
+  "AuthLinks": {
+    "FrontendBaseUrl": "http://localhost:3000",
+    "EmailVerificationPath": "/verify-email",
+    "PasswordResetPath": "/reset-password"
+  },
+  "GoogleOAuth": {
+    "ClientId": "<REQUIRED>"
   }
 }

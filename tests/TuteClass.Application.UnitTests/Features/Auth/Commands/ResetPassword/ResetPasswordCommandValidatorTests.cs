@@ -5,7 +5,7 @@ namespace TuteClass.Application.UnitTests.Features.Auth.Commands.ResetPassword;
 
 public sealed class ResetPasswordCommandValidatorTests
 {
-    private readonly ResetPasswordCommandValidator _sut = new();
+    private readonly ResetPasswordValidator _sut = new();
 
     [Fact]
     public void Validate_ValidCommand_ShouldPass()

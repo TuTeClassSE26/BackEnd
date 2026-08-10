@@ -2,12 +2,13 @@ using FluentValidation;
 
 namespace TuteClass.Application.Features.Auth.Commands.ResetPassword;
 
-public sealed class ResetPasswordCommandValidator : AbstractValidator<ResetPasswordCommand>
+public sealed class ResetPasswordValidator : AbstractValidator<ResetPasswordCommand>
 {
-    public ResetPasswordCommandValidator()
+    public ResetPasswordValidator()
     {
-        RuleFor(x => x.ResetToken)
-            .NotEmpty();
+        RuleFor(x => x.Token)
+            .NotEmpty()
+            .MaximumLength(512);
 
         RuleFor(x => x.NewPassword)
             .NotEmpty()

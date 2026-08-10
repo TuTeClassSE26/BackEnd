@@ -32,7 +32,7 @@ BackEnd/
     TuteClass.Domain/          # Entities, domain rules
     TuteClass.Application/     # CQRS use cases (MediatR)
     TuteClass.Infrastructure/  # EF Core, external services
-    TuteClass.API/             # Controllers, middleware, host
+    TuteClass.API/             # Controllers, Contracts, middleware, host
   docker-compose.yml
 ```
 
@@ -56,14 +56,14 @@ dotnet restore
 
 ### 2. Cấu hình local
 
-`appsettings.Development.json` **không commit** (đã gitignore). Copy từ example:
+`.env` và `appsettings.Development.json` **không commit** (đã gitignore). Copy `.env.example` để tạo cấu hình local:
 
 ```bash
 # Windows (PowerShell)
-Copy-Item src\TuteClass.API\appsettings.Development.json.example src\TuteClass.API\appsettings.Development.json
+Copy-Item .env.example .env
 
 # macOS / Linux
-cp src/TuteClass.API/appsettings.Development.json.example src/TuteClass.API/appsettings.Development.json
+cp .env.example .env
 ```
 
 JWT signing key cho local development phải được lưu bằng .NET User Secrets, không ghi vào file cấu hình:
@@ -81,6 +81,8 @@ Host=localhost;Port=5433;Database=TuteClassDb;Username=postgres;Password=1234567
 ```
 
 Chỉnh password/port cho khớp máy bạn nếu khác.
+
+Các key nhạy cảm như `GoogleOAuth__ClientId`, `Email__Password`, `POSTGRES_PASSWORD` cũng đặt trong `.env`. Docker Compose tự đọc file `.env` ở root repo.
 
 ### 3. Chạy PostgreSQL
 
@@ -172,6 +174,6 @@ dotnet ef migrations remove --project src/TuteClass.Infrastructure --startup-pro
 - Git: xem [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) (branch + commit).
 - Code: xem [docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md) (phân tầng, CQRS, logging, unit test).
 - Chạy test: `dotnet test tests/TuteClass.Application.UnitTests`
-- Không commit `appsettings.Development.json` (chứa secret local).
+- Không commit `.env`, `.env.*`, `appsettings.json`, `appsettings.Development.json` nếu chứa secret local.
 - Feature mới: CQRS trong `Application/Features/{Module}/Commands|Queries/...`.
 - Persistence: dùng `IApplicationDbContext` (DbContext = Unit of Work). Chỉ thêm repo cụ thể (`IClassRepository`…) khi query/aggregate phức tạp.

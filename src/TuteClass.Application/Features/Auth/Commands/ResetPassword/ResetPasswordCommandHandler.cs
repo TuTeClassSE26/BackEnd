@@ -8,43 +8,46 @@ using TuteClass.Domain.Entities.Users;
 namespace TuteClass.Application.Features.Auth.Commands.ResetPassword;
 
 public sealed class ResetPasswordCommandHandler(
-    IPasswordResetTokenService passwordResetTokenService,
-    IUserRepository userRepository,
-    IUnitOfWork unitOfWork,
+    IUserTokenRepository userTokenRepository,
+    ITokenHasher tokenHasher,
     IPasswordHasher passwordHasher,
     IDateTime dateTime,
+    ICurrentUser currentUser,
     ILogger<ResetPasswordCommandHandler> logger) : IRequestHandler<ResetPasswordCommand>
 {
     public async Task Handle(ResetPasswordCommand request, CancellationToken cancellationToken)
     {
-        var email = await passwordResetTokenService.ValidateTokenAndGetEmailAsync(request.ResetToken, cancellationToken);
-        if (string.IsNullOrWhiteSpace(email))
-        {
-            throw new BadRequestException("Invalid or expired reset token.");
-        }
-
-        var normalizedEmail = email.Trim().ToLowerInvariant();
-        var user = await userRepository.GetByEmailAsync(normalizedEmail, cancellationToken);
-        if (user is null)
-        {
-            throw new BadRequestException("Invalid or expired reset token.");
-        }
-
-        user.PasswordHash = passwordHasher.Hash(request.NewPassword);
-
         var utcNow = dateTime.UtcNow;
-        var activeTokens = await userRepository.GetActiveRefreshTokensAsync(user.UserId, utcNow, cancellationToken);
-        foreach (var token in activeTokens)
+        var tokenHash = tokenHasher.Hash(request.Token);
+        var token = await userTokenRepository.GetActiveByHashAsync(
+            tokenHash,
+            UserTokenTypes.PasswordReset,
+            utcNow,
+            cancellationToken);
+
+        var isGoogleOnlyAccount = token is not null &&
+            token.User.Provider.Equals("Google", StringComparison.OrdinalIgnoreCase) &&
+            string.IsNullOrEmpty(token.User.PasswordHash);
+
+        if (token is null || isGoogleOnlyAccount)
         {
-            token.RevokedAt = utcNow;
+            throw new BadRequestException("Password reset token is invalid or expired.");
         }
 
-        await passwordResetTokenService.InvalidateTokenAsync(request.ResetToken, cancellationToken);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        var newPasswordHash = passwordHasher.Hash(request.NewPassword);
+        var resetSucceeded = await userTokenRepository.TryResetPasswordAsync(
+            token.UserTokenId,
+            tokenHash,
+            newPasswordHash,
+            utcNow,
+            currentUser.IpAddress,
+            cancellationToken);
 
-        logger.LogInformation(
-            "Password reset successfully for user {UserId}; revoked {Count} active refresh token(s).",
-            user.UserId,
-            activeTokens.Count);
+        if (!resetSucceeded)
+        {
+            throw new BadRequestException("Password reset token is invalid or expired.");
+        }
+
+        logger.LogInformation("Password reset completed for user {UserId}.", token.UserId);
     }
 }

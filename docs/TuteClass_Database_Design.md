@@ -134,6 +134,7 @@ Tài khoản người dùng — đăng nhập Local/Google OAuth, gắn một ro
 ```text
 Roles (1) ---- (N) Users
 Users (1) ---- (N) RefreshTokens
+Users (1) ---- (N) UserTokens
 Users (1) ---- (0..1) TeacherProfiles
 Users (1) ---- (0..1) StudentProfiles
 Users (1) ---- (N) Notifications
@@ -286,6 +287,76 @@ WHERE "IsDeleted" = false AND "RevokedAt" IS NULL;
 
 - `UX_RefreshTokens_TokenHash`: tra token khi refresh nhanh, không trùng hash.
 - `IX_RefreshTokens_UserId_ExpiresAt`: liệt kê / dọn token theo user.
+
+---
+
+## 3.6 UserTokens
+
+### Mục đích
+
+Lưu token một lần dùng cho luồng xác minh email và đặt lại mật khẩu. Token chỉ lưu dạng hash, không lưu plain text.
+
+### Chức năng
+
+- Tạo token xác minh email khi user đăng ký hoặc yêu cầu gửi lại email xác minh.
+- Tạo token đặt lại mật khẩu khi user quên mật khẩu.
+- Đánh dấu token đã dùng (`UsedAt`) hoặc bị thu hồi (`RevokedAt`) để chặn dùng lại.
+- Dọn token hết hạn theo `TokenType` và `ExpiresAt`.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| UserTokenId | uuid PK | Khóa chính |
+| UserId | uuid FK | Chủ sở hữu token |
+| TokenType | varchar(80) | Loại token: EmailVerification, PasswordReset |
+| TokenHash | varchar(256) | Hash của token, không lưu plain text |
+| ExpiresAt | timestamptz | Hết hạn |
+| UsedAt | timestamptz null | Thời điểm token được dùng |
+| RevokedAt | timestamptz null | Thời điểm token bị thu hồi |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| CreatedByUserId | uuid null | Audit - người tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+| UpdatedByUserId | uuid null | Audit - người cập nhật |
+
+### Quan hệ
+
+```text
+Users (1) ---- (N) UserTokens
+```
+
+### Check Constraint
+
+```sql
+ALTER TABLE "UserTokens"
+ADD CONSTRAINT CK_UserTokens_TokenType
+CHECK ("TokenType" IN ('EmailVerification', 'PasswordReset'));
+```
+
+### Index / Unique
+
+```sql
+CREATE UNIQUE INDEX UX_UserTokens_TokenHash
+ON "UserTokens"("TokenHash")
+WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_UserTokens_UserId_TokenType
+ON "UserTokens"("UserId", "TokenType")
+WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_UserTokens_TokenType_ExpiresAt
+ON "UserTokens"("TokenType", "ExpiresAt")
+WHERE "IsDeleted" = false;
+```
+
+### Công dụng index
+
+- `UX_UserTokens_TokenHash`: tra token nhanh khi verify/reset và đảm bảo hash không trùng.
+- `IX_UserTokens_UserId_TokenType`: tìm các token còn sống theo user để revoke token cũ trước khi cấp token mới.
+- `IX_UserTokens_TokenType_ExpiresAt`: dọn token hết hạn theo loại.
 
 ---
 
@@ -1724,6 +1795,7 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 | UX_Roles_RoleName | Roles | RoleName | Không trùng tên role |
 | UX_Users_Email | Users | Email | Không trùng email đang hoạt động |
 | UX_RefreshTokens_TokenHash | RefreshTokens | TokenHash | Không trùng hash refresh token |
+| UX_UserTokens_TokenHash | UserTokens | TokenHash | Không trùng hash email/password token |
 | UX_TeacherProfiles_UserId | TeacherProfiles | UserId | 1 user ↔ 1 teacher profile |
 | UX_StudentProfiles_UserId | StudentProfiles | UserId | 1 user ↔ 1 student profile |
 | UX_Subjects_NormalizedName | Subjects | NormalizedName | Không trùng môn đã chuẩn hóa |
@@ -1750,6 +1822,8 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 |---|---|---|---|
 | IX_Users_RoleId | Users | RoleId | Lọc user theo role |
 | IX_RefreshTokens_UserId_ExpiresAt | RefreshTokens | UserId, ExpiresAt | Token theo user |
+| IX_UserTokens_UserId_TokenType | UserTokens | UserId, TokenType | Token xác minh/reset theo user |
+| IX_UserTokens_TokenType_ExpiresAt | UserTokens | TokenType, ExpiresAt | Dọn token hết hạn theo loại |
 | IX_TeacherSubjects_SubjectId | TeacherSubjects | SubjectId | Lọc GV theo môn |
 | IX_SubjectRequests_Status | SubjectRequests | Status | Lọc request |
 | IX_Classes_TeacherId | Classes | TeacherId | Lớp của GV |
@@ -1803,6 +1877,11 @@ CREATE INDEX IX_Users_RoleId ON "Users"("RoleId") WHERE "IsDeleted" = false;
 CREATE UNIQUE INDEX UX_RefreshTokens_TokenHash ON "RefreshTokens"("TokenHash") WHERE "IsDeleted" = false;
 CREATE INDEX IX_RefreshTokens_UserId_ExpiresAt ON "RefreshTokens"("UserId", "ExpiresAt")
 WHERE "IsDeleted" = false AND "RevokedAt" IS NULL;
+
+-- UserTokens
+CREATE UNIQUE INDEX UX_UserTokens_TokenHash ON "UserTokens"("TokenHash") WHERE "IsDeleted" = false;
+CREATE INDEX IX_UserTokens_UserId_TokenType ON "UserTokens"("UserId", "TokenType") WHERE "IsDeleted" = false;
+CREATE INDEX IX_UserTokens_TokenType_ExpiresAt ON "UserTokens"("TokenType", "ExpiresAt") WHERE "IsDeleted" = false;
 
 -- Profiles
 CREATE UNIQUE INDEX UX_TeacherProfiles_UserId ON "TeacherProfiles"("UserId") WHERE "IsDeleted" = false;
@@ -1888,6 +1967,7 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 Roles
 └── Users
     ├── RefreshTokens
+    ├── UserTokens
     ├── TeacherProfiles
     │   ├── QuestionBankItems
     │   │   ├── QuestionBankAttachments
@@ -1976,6 +2056,7 @@ Dùng `NormalizedName` + admin duyệt `SubjectRequests`.
 
 - Login Local / Google OAuth → access JWT + lưu `RefreshTokens.TokenHash`.
 - Refresh / logout → rotate hoặc revoke.
+- Email verification / password reset → tạo `UserTokens.TokenHash`, gửi plain token qua email link, verify bằng hash, sau đó set `UsedAt` hoặc `RevokedAt`.
 
 ---
 
@@ -1984,6 +2065,7 @@ Dùng `NormalizedName` + admin duyệt `SubjectRequests`.
 - Roles
 - Users
 - RefreshTokens
+- UserTokens
 - TeacherProfiles
 - StudentProfiles
 - Subjects

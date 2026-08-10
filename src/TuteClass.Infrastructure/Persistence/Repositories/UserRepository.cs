@@ -7,10 +7,29 @@ namespace TuteClass.Infrastructure.Persistence.Repositories;
 
 public sealed class UserRepository(ApplicationDbContext context) : IUserRepository
 {
+    public async Task AddAsync(User user, CancellationToken cancellationToken = default)
+    {
+        await context.Users.AddAsync(user, cancellationToken);
+    }
+
     public async Task<User?> GetByIdAsync(Guid userId, CancellationToken cancellationToken = default)
     {
         return await context.Users
             .FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
+    }
+
+    public async Task<User?> GetByEmailAsync(string email, CancellationToken cancellationToken = default)
+    {
+        var normalizedEmail = email.Trim().ToLowerInvariant();
+
+        return await context.Users
+            .FirstOrDefaultAsync(u => u.Email.ToLower() == normalizedEmail, cancellationToken);
+    }
+
+    public async Task<User?> GetByGoogleIdAsync(string googleId, CancellationToken cancellationToken = default)
+    {
+        return await context.Users
+            .FirstOrDefaultAsync(u => u.GoogleId == googleId, cancellationToken);
     }
 
     public async Task<User?> GetByIdWithProfilesAsync(
@@ -31,22 +50,13 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         return await query.FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
     }
 
-    public async Task<User?> GetByEmailAsync(string email, CancellationToken cancellationToken = default)
-    {
-        return await context.Users
-            .FirstOrDefaultAsync(u => u.Email == email, cancellationToken);
-    }
-
     public async Task<User?> GetByEmailWithRoleAsync(string email, CancellationToken cancellationToken = default)
     {
+        var normalizedEmail = email.Trim().ToLowerInvariant();
+
         return await context.Users
             .Include(u => u.Role)
-            .FirstOrDefaultAsync(u => u.Email == email, cancellationToken);
-    }
-
-    public async Task AddAsync(User user, CancellationToken cancellationToken = default)
-    {
-        await context.Users.AddAsync(user, cancellationToken);
+            .FirstOrDefaultAsync(u => u.Email.ToLower() == normalizedEmail, cancellationToken);
     }
 
     public async Task<RefreshToken?> GetRefreshTokenByHashAsync(string tokenHash, CancellationToken cancellationToken = default)

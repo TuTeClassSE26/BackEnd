@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TuteClass.API.Contracts.Users;
 using TuteClass.Application.Features.Users.Commands.ChangeAvatar;
 using TuteClass.Application.Features.Users.Commands.ChangePassword;
 using TuteClass.Application.Features.Users.Commands.UpdateMyProfile;
@@ -86,18 +87,3 @@ public sealed class UsersController(ISender sender) : ControllerBase
         return NoContent();
     }
 }
-
-public sealed record UpdateMyProfileRequest(
-    string FullName,
-    string? Phone,
-    string? BankAccountNumber,
-    string? BankName,
-    string? BankAccountHolderName,
-    DateTime? DateOfBirth,
-    string? SchoolName,
-    string? ParentName,
-    string? ParentPhone);
-
-public sealed record ChangePasswordRequest(
-    string CurrentPassword,
-    string NewPassword);
