@@ -66,13 +66,13 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-JWT signing key cho local development phải được lưu bằng .NET User Secrets, không ghi vào file cấu hình:
+JWT signing key cho local: đặt trong `.env` (đã gitignore), tối thiểu 32 ký tự — mỗi máy một giá trị riêng:
 
-```bash
-dotnet user-secrets set "JwtSettings:SecretKey" "<REQUIRED>" --project src/TuteClass.API
+```env
+JwtSettings__SecretKey=change-me-to-a-random-secret-at-least-32-chars
 ```
 
-Thay placeholder bằng secret ngẫu nhiên của riêng máy bạn. Không commit hoặc chia sẻ giá trị này.
+Copy từ `.env.example` rồi đổi thành chuỗi random của bạn. Không commit hoặc chia sẻ giá trị thật.
 
 Connection string mẫu (Postgres map host port **5433**):
 
