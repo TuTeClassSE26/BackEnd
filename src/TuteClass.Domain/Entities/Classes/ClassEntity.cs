@@ -1,4 +1,4 @@
-﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Common;
 
 namespace TuteClass.Domain.Entities.Classes;
 
@@ -12,6 +12,10 @@ public class ClassEntity : AuditableEntity
 
     public string ClassName { get; set; } = string.Empty;
 
+    public string? ImageUrl { get; set; }
+
+    public string GradeLevel { get; set; } = string.Empty;
+
     public string? Description { get; set; }
 
     public string FeeType { get; set; } = string.Empty;
@@ -23,6 +27,8 @@ public class ClassEntity : AuditableEntity
     public TeacherProfile Teacher { get; set; } = null!;
 
     public Subject Subject { get; set; } = null!;
+
+    public ClassSettings? ClassSettings { get; set; }
 
     public ICollection<ClassStudent> ClassStudents { get; set; } = [];
 

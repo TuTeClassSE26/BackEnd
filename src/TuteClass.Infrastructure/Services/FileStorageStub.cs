@@ -11,10 +11,11 @@ public sealed class FileStorageStub : IFileStorage
         Stream content,
         string fileName,
         string contentType,
+        string subFolder = "avatars",
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return Task.FromResult($"stub://uploads/{fileName}");
+        return Task.FromResult($"stub://uploads/{subFolder}/{fileName}");
     }
 
     public Task DeleteAsync(string fileUrl, CancellationToken cancellationToken = default)
