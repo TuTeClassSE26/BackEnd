@@ -850,6 +850,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<string>("GradeLevel")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
@@ -871,6 +876,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.HasKey("ClassId");
+
+                    b.HasIndex("GradeLevel")
+                        .HasDatabaseName("IX_Classes_GradeLevel")
+                        .HasFilter("\"IsDeleted\" = false");
 
                     b.HasIndex("SubjectId")
                         .HasDatabaseName("IX_Classes_SubjectId")
@@ -2309,6 +2318,24 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_UserTokens_TokenType", "\"TokenType\" IN ('EmailVerification', 'PasswordReset')");
                         });
+                });
+
+            modelBuilder.Entity("TuteClass.Infrastructure.Persistence.Seeders.SeedHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("AppliedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Version")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("__SeedHistory", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Ai.AIRequest", b =>

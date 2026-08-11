@@ -5,6 +5,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Domain.Common;
 using TuteClass.Domain.Entities;
+using TuteClass.Infrastructure.Persistence.Seeders;
 
 namespace TuteClass.Infrastructure.Persistence;
 
@@ -58,6 +59,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<AIRequest> AIRequests => Set<AIRequest>();
     public DbSet<AIUsageLimit> AIUsageLimits => Set<AIUsageLimit>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
+    public DbSet<SeedHistory> SeedHistories => Set<SeedHistory>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

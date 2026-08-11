@@ -30,7 +30,7 @@ Lõi nghiệp vụ: entity, rule, không biết EF/HTTP.
 | `Entities/Communication/` | Comment, Notification, templates |
 | `Entities/Ai/` | AIRequest, AIUsageLimit (log/quota) |
 | `Entities/Audit/` | ActivityLog |
-| `Enums/` / `ValueObjects/` / `Events/` / `Exceptions/` / `Services/` | Dự phòng (enum, VO, domain event, domain exception, domain service) |
+| `Enums/` / `ValueObjects/` / `Events/` / `Exceptions/` / `Services/` | Enum status/type đóng (`UserStatus`, `ClassGradeLevel`…); VO/event/exception khi cần |
 | `GlobalUsings.cs` | Import nhanh các namespace Entities.* trong Domain |
 
 ---
@@ -64,6 +64,7 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 |---|---|
 | `Persistence/` | DbContext (= Unit of Work), migrations, configurations |
 | `Persistence/Configurations/{Module}/` | Fluent API map entity ↔ bảng (theo module như Domain) |
+| `Persistence/Seeders/` | Runtime seed: `DbSeeder` + `Role`/`Subject`/`User`/`Class`Seeder; marker `__SeedHistory`. Chi tiết inventory: [DATABASE_SEEDING.md](DATABASE_SEEDING.md) |
 | `Repositories/` | Implement `IUserRepository`… — EF `Include`/query chỉ ở đây |
 | `Persistence/Interceptors/` | AuditableEntityInterceptor |
 | `Persistence/Migrations/` | EF migrations |
