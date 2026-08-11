@@ -74,10 +74,10 @@ JwtSettings__SecretKey=change-me-to-a-random-secret-at-least-32-chars
 
 Copy từ `.env.example` rồi đổi thành chuỗi random của bạn. Không commit hoặc chia sẻ giá trị thật.
 
-Connection string mẫu (Postgres map host port **5433**):
+Connection string mẫu (Postgres map host port **5434**):
 
 ```text
-Host=localhost;Port=5433;Database=TuteClassDb;Username=postgres;Password=12345678
+Host=localhost;Port=5434;Database=TuteClassDb;Username=postgres;Password=12345678
 ```
 
 Chỉnh password/port cho khớp máy bạn nếu khác.
@@ -118,7 +118,7 @@ docker compose up --build
 ```
 
 - API: http://localhost:8080
-- Postgres (host): `localhost:5433`
+- Postgres (host): `localhost:5434`
 - Redis: `localhost:6379`
 
 **Lưu ý:** AI Service và RabbitMQ **không** nằm trong compose hiện tại.

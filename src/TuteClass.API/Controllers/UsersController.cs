@@ -92,7 +92,10 @@ public sealed class UsersController(IUserProfileService userProfileService) : Co
         CancellationToken cancellationToken)
     {
         await userProfileService.ChangePasswordAsync(
-            new ChangePasswordInput(request.CurrentPassword, request.NewPassword),
+            new ChangePasswordInput(
+                request.CurrentPassword,
+                request.NewPassword,
+                request.CurrentRefreshToken),
             cancellationToken);
 
         return NoContent();

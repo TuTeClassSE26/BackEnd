@@ -212,7 +212,7 @@ public sealed class UserProfileServiceTests
     }
 
     [Fact]
-    public async Task ChangePassword_Valid_RevokesAllTokens()
+    public async Task ChangePassword_Valid_RevokesOtherTokens_KeepsCurrent()
     {
         var userId = Guid.NewGuid();
         var user = new User
@@ -226,11 +226,9 @@ public sealed class UserProfileServiceTests
         };
 
         var now = new DateTime(2026, 8, 8, 12, 0, 0, DateTimeKind.Utc);
-        var tokens = new List<RefreshToken>
-        {
-            new() { UserId = userId, TokenHash = "t1", ExpiresAt = now.AddDays(7) },
-            new() { UserId = userId, TokenHash = "t2", ExpiresAt = now.AddDays(7) }
-        };
+        var currentToken = new RefreshToken { UserId = userId, TokenHash = "hash-current", ExpiresAt = now.AddDays(7) };
+        var otherToken = new RefreshToken { UserId = userId, TokenHash = "hash-other", ExpiresAt = now.AddDays(7) };
+        var tokens = new List<RefreshToken> { currentToken, otherToken };
 
         var users = new Mock<IUserRepository>();
         users.Setup(x => x.GetByIdAsync(userId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
@@ -241,23 +239,28 @@ public sealed class UserProfileServiceTests
         uow.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
 
         var hasher = new Mock<IPasswordHasher>();
-        hasher.Setup(x => x.Verify("old", "old-hash")).Returns(true);
-        hasher.Setup(x => x.Hash("newpassword")).Returns("new-hash");
+        hasher.Setup(x => x.Verify("OldPassword1!", "old-hash")).Returns(true);
+        hasher.Setup(x => x.Hash("NewPassword1!")).Returns("new-hash");
 
         var dateTime = new Mock<IDateTime>();
         dateTime.Setup(x => x.UtcNow).Returns(now);
+
+        var tokenService = new Mock<ITokenService>();
+        tokenService.Setup(x => x.HashRefreshToken("raw-current")).Returns("hash-current");
 
         var sut = CreateSut(
             users.Object,
             MockCurrentUser.CreateAuthenticated(userId).Object,
             uow.Object,
             passwordHasher: hasher.Object,
-            dateTime: dateTime.Object);
+            dateTime: dateTime.Object,
+            tokenService: tokenService.Object);
 
-        await sut.ChangePasswordAsync(new ChangePasswordInput("old", "newpassword"));
+        await sut.ChangePasswordAsync(new ChangePasswordInput("OldPassword1!", "NewPassword1!", "raw-current"));
 
         user.PasswordHash.Should().Be("new-hash");
-        tokens.Should().OnlyContain(t => t.RevokedAt == now);
+        currentToken.RevokedAt.Should().BeNull();
+        otherToken.RevokedAt.Should().Be(now);
     }
 
     [Fact]
@@ -279,7 +282,8 @@ public sealed class UserProfileServiceTests
 
         var sut = CreateSut(users.Object, MockCurrentUser.CreateAuthenticated(userId).Object);
 
-        var act = () => sut.ChangePasswordAsync(new ChangePasswordInput("old", "newpassword"));
+        var act = () => sut.ChangePasswordAsync(
+            new ChangePasswordInput("OldPassword1!", "NewPassword1!", "raw-current"));
 
         await act.Should().ThrowAsync<BadRequestException>().WithMessage("*no local password*");
     }
