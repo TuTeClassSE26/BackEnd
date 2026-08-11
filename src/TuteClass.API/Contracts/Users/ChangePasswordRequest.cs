@@ -2,4 +2,5 @@ namespace TuteClass.API.Contracts.Users;
 
 public sealed record ChangePasswordRequest(
     string CurrentPassword,
-    string NewPassword);
+    string NewPassword,
+    string CurrentRefreshToken);

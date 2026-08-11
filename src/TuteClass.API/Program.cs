@@ -3,6 +3,7 @@ using TuteClass.API;
 using TuteClass.API.Middlewares;
 using TuteClass.Application;
 using TuteClass.Infrastructure;
+using TuteClass.Infrastructure.Persistence.Seeders;
 
 EnvFileLoader.Load();
 
@@ -32,5 +33,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+await DbSeeder.InitializeAsync(app.Services);
 
 app.Run();
