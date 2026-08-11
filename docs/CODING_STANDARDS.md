@@ -6,11 +6,20 @@ Tài liệu hướng dẫn cách viết code đúng tầng, Application Services
 
 | Thay đổi | Phải cập nhật |
 |---|---|
-| Schema DB (entity, bảng, quan hệ, migration) | [TuteClass_Database_Design.md](TuteClass_Database_Design.md) |
+| Schema DB (entity, bảng, quan hệ, migration) | [TuteClass_Database_Design.md](TuteClass_Database_Design.md) **và** seeder liên quan (+ bump `SeedConstants.CurrentVersion` nếu đổi data seed) |
+| Thêm / sửa / xóa **data seed** hoặc seeder | **[DATABASE_SEEDING.md](DATABASE_SEEDING.md)** (bắt buộc) + code `Persistence/Seeders/` + bump version nếu data đổi |
+| Thêm/đổi giá trị status-type đóng / `GradeLevel` / danh sách môn chuẩn | `Domain/Enums/*` + Database Design + seeder + [DATABASE_SEEDING.md](DATABASE_SEEDING.md) nếu ảnh hưởng inventory |
+| Thêm seeder module mới | [STRUCTURE.md](STRUCTURE.md) + [DATABASE_SEEDING.md](DATABASE_SEEDING.md) + `SeedConstants` Order |
 | Thêm/thay công nghệ, package, service mới | [TECH_STACK.md](TECH_STACK.md) |
 | Thay đổi cấu trúc folder / dependency rule | [STRUCTURE.md](STRUCTURE.md) |
 
-**PR có thay đổi DB hoặc tech mà không cập nhật doc tương ứng → chưa đạt review.**
+**PR có thay đổi DB, seed hoặc tech mà không cập nhật doc tương ứng → chưa đạt review.**
+
+## Database seeding
+
+Chi tiết luồng, config, inventory data demo và checklist: **[DATABASE_SEEDING.md](DATABASE_SEEDING.md)**.
+
+Tóm tắt: `DbSeeder` điều phối theo version `__SeedHistory`; data nằm ở `RoleSeeder` / `SubjectSeeder` / `UserSeeder` / `ClassSeeder`. Đổi seed → cập nhật `DATABASE_SEEDING.md` + bump `CurrentVersion`.
 
 ## Quy tắc phân tầng (Clean Architecture)
 
@@ -39,13 +48,17 @@ Lõi nghiệp vụ thuần — entity, rule, enum, domain event. **Không refere
 Domain/
   Common/              # SoftDeletableEntity, AuditableEntity, IDomainEvent
   Entities/{Module}/   # Users, Classes, Assignments…
-  Enums/               # Status, RoleType… (khi cần)
+  Enums/               # UserStatus, ClassStatus, ClassGradeLevel, RoleNames…
   ValueObjects/        # (khi cần)
   Events/              # Domain event class
   Exceptions/          # Domain exception
   GlobalUsings.cs
 ```
 
+### Catalog & GradeLevel (Domain)
+
+- Môn chuẩn hệ thống (seed): **Toán, Lý, Hóa, Anh, Văn**.
+- Cấp lớp (`ClassGradeLevel` / `ClassGradeLevels`): storage `"1"`…`"12"`, `"University"`, `"College"`.
 ### Quy ước entity
 
 | Quy tắc | Ví dụ |

@@ -1,0 +1,170 @@
+# Database seeding — TuteClass Backend
+
+Tài liệu **bắt buộc đồng bộ** với code trong `Infrastructure/Persistence/Seeders/`.
+
+**Mỗi khi thêm / sửa / xóa data seed → phải cập nhật file này trong cùng PR**, đồng thời bump `SeedConstants.CurrentVersion` nếu nội dung data đổi.
+
+---
+
+## 1. Mục tiêu
+
+- Dev/local có sẵn Roles, môn học, user demo, lớp + membership để test FE/BE.
+- Lần đầu start API (khi bật seed) tạo data; lần sau **không** nhân bản.
+- Đổi seeder → bump version + `AllowReseed=true` (Dev) → wipe data seed-owned → seed lại.
+
+---
+
+## 2. Cấu trúc code
+
+```text
+Infrastructure/Persistence/Seeders/
+  DbSeeder.cs              # Điều phối migrate + version + gọi từng seeder
+  IDataSeeder.cs
+  SeedConstants.cs         # CurrentVersion, fixed Guid, email, password demo
+  SeedHistory.cs           # Bảng marker __SeedHistory
+  RoleSeeder.cs
+  SubjectSeeder.cs
+  UserSeeder.cs
+  ClassSeeder.cs
+  DatabaseOptions.cs
+```
+
+`DbSeeder` **không** chứa data demo — chỉ điều phối.
+
+---
+
+## 3. Config
+
+Section `Database` trong `appsettings` / `.env`:
+
+| Key | Dev khuyến nghị | Production |
+|---|---|---|
+| `ApplyMigrationsOnStartup` | `true` | tùy ops |
+| `SeedOnStartup` | `true` | thường `false` hoặc chạy job riêng |
+| `AllowReseed` | `true` | **`false`** |
+
+Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
+
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.11.1`** (đổi khi sửa data seed).
+
+---
+
+## 4. Luồng runtime
+
+```text
+Start API
+  → Migrate (nếu ApplyMigrationsOnStartup)
+  → SeedOnStartup = false? → dừng
+  → Đọc __SeedHistory (Id = 1)
+       ├─ Version khớp CurrentVersion     → SKIP
+       ├─ Chưa có history                 → chạy toàn bộ IDataSeeder theo Order
+       └─ Version lệch
+            ├─ AllowReseed = true         → wipe seed-owned → seed lại
+            └─ AllowReseed = false        → log warning, không đụng DB
+  → Upsert __SeedHistory.Version = CurrentVersion
+```
+
+Wipe chỉ xóa row thuộc fixed Guid/email trong `SeedConstants` (không xóa Roles hệ thống).
+
+---
+
+## 5. Danh sách seeder (Order)
+
+| Order | Class | Trách nhiệm |
+|---|---|---|
+| 10 | `RoleSeeder` | Ensure Admin / Teacher / Student (bổ sung cho EF `HasData` Roles) |
+| 20 | `SubjectSeeder` | Catalog 5 môn chuẩn |
+| 30 | `UserSeeder` | User demo + profile + TeacherSubjects |
+| 40 | `ClassSeeder` | Lớp demo + ClassStudents |
+
+Thêm seeder mới: tạo class `IDataSeeder`, đăng ký DI, cập nhật bảng này + section 6.
+
+---
+
+## 6. Data đã seed (inventory)
+
+Cập nhật section này mỗi khi đổi data.
+
+### 6.1 Roles
+
+| RoleId | RoleName | Nguồn |
+|---|---|---|
+| 1 | Admin | EF `HasData` + `RoleSeeder` ensure |
+| 2 | Teacher | EF `HasData` + `RoleSeeder` ensure |
+| 3 | Student | EF `HasData` + `RoleSeeder` ensure |
+
+### 6.2 Subjects (catalog hệ thống)
+
+| SubjectName | NormalizedName | Fixed Guid (`SeedConstants`) |
+|---|---|---|
+| Toán | `toan` | `SubjectToanId` |
+| Lý | `ly` | `SubjectLyId` |
+| Hóa | `hoa` | `SubjectHoaId` |
+| Anh | `anh` | `SubjectAnhId` |
+| Văn | `van` | `SubjectVanId` |
+
+Status: `Active`.
+
+### 6.3 Users (password chung: `Password123!`)
+
+| Email | FullName | Role | Fixed UserId |
+|---|---|---|---|
+| `admin@tuteclass.local` | System Admin | Admin | `AdminUserId` |
+| `teacher@tuteclass.local` | Nguyễn Lan | Teacher | `TeacherUserId` |
+| `student1@tuteclass.local` | Minh Anh | Student | `Student1UserId` |
+| `student2@tuteclass.local` | Bảo Khang | Student | `Student2UserId` |
+| `student3@tuteclass.local` | Thảo Vy | Student | `Student3UserId` |
+
+Profiles:
+
+| Profile | Fixed Id | User |
+|---|---|---|
+| TeacherProfile | `TeacherProfileId` | teacher |
+| StudentProfile | `Student1ProfileId` | student1 |
+| StudentProfile | `Student2ProfileId` | student2 |
+| StudentProfile | `Student3ProfileId` | student3 |
+
+TeacherSubjects (teacher dạy): Toán, Anh.
+
+### 6.4 Classes + membership
+
+| ClassName | Subject | GradeLevel | Fee | Fixed ClassId |
+|---|---|---|---|---|
+| Toán 9A | Toán | `9` | Monthly 1.200.000 | `ClassToan9Id` |
+| Anh giao tiếp ĐH | Anh | `University` | PerSession 150.000 | `ClassAnhUniversityId` |
+
+Teacher: Nguyễn Lan (`TeacherProfileId`). Status: `Active`.
+
+| Membership | Class | Student |
+|---|---|---|
+| `ClassStudentToanS1Id` | Toán 9A | Minh Anh |
+| `ClassStudentToanS2Id` | Toán 9A | Bảo Khang |
+| `ClassStudentAnhS1Id` | Anh giao tiếp ĐH | Minh Anh |
+| `ClassStudentAnhS3Id` | Anh giao tiếp ĐH | Thảo Vy |
+
+### 6.5 Chưa seed
+
+Assignments, Schedules/Lessons/Attendance, Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
+
+---
+
+## 7. Checklist khi seed thêm / sửa
+
+1. [ ] Sửa / thêm file seeder tương ứng (không nhét vào `DbSeeder.cs`).
+2. [ ] Thêm fixed Guid/email vào `SeedConstants` (+ mảng wipe nếu cần).
+3. [ ] Cập nhật wipe order trong `DbSeeder` nếu có bảng mới.
+4. [ ] **Bump** `SeedConstants.CurrentVersion`.
+5. [ ] **Cập nhật file này** (section 5–6, version ở section 3).
+6. [ ] Đăng ký DI nếu seeder mới; cập nhật [STRUCTURE.md](STRUCTURE.md) nếu đổi folder.
+7. [ ] Dev: `AllowReseed=true` → restart API để verify reseed.
+
+**PR thiếu cập nhật `DATABASE_SEEDING.md` khi đổi seed → chưa đạt review.**
+
+---
+
+## 8. Liên kết
+
+- Quy chuẩn / sync doc: [CODING_STANDARDS.md](CODING_STANDARDS.md)
+- Folder layout: [STRUCTURE.md](STRUCTURE.md)
+- Schema Classes / Subjects: [TuteClass_Database_Design.md](TuteClass_Database_Design.md)
+- Enum cấp lớp: `Domain/Enums/ClassGradeLevel.cs`, `ClassGradeLevels.cs`

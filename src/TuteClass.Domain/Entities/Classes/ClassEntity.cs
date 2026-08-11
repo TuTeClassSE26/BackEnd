@@ -12,6 +12,11 @@ public class ClassEntity : AuditableEntity
 
     public string ClassName { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Cấp lớp: "1"…"12", "University", "College" — xem <c>ClassGradeLevels</c>.
+    /// </summary>
+    public string GradeLevel { get; set; } = string.Empty;
+
     public string? Description { get; set; }
 
     public string FeeType { get; set; } = string.Empty;
