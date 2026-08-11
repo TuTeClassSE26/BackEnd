@@ -2,23 +2,28 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage('Checkout') {
             steps {
-                echo 'Hello Lâm'
-                // sh 'dotnet build'
+                echo 'Checking out develop...'
+                checkout scm
             }
         }
 
-        // stage('Test') {
-        //     steps {
-        //         sh 'dotnet test'
-        //     }
-        // }
+        stage('Docker Build') {
+            steps {
+                echo 'Building backend Docker image...'
+                sh 'docker build -t tuteclass-backend:develop .'
+            }
+        }
+    }
 
-        // stage('Deploy') {
-        //     steps {
-        //         echo 'Deploying...'
-        //     }
-        // }
+    post {
+        success {
+            echo 'CI build completed successfully.'
+        }
+
+        failure {
+            echo 'CI build failed.'
+        }
     }
 }
