@@ -294,12 +294,12 @@ WHERE "IsDeleted" = false AND "RevokedAt" IS NULL;
 
 ### Mục đích
 
-Lưu token một lần dùng cho luồng xác minh email và đặt lại mật khẩu. Token chỉ lưu dạng hash, không lưu plain text.
+Lưu mã một lần dùng cho luồng xác minh email và đặt lại mật khẩu. Email verification dùng token dài trong link; password reset dùng OTP 6 số. Database chỉ lưu dạng hash, không lưu plain text.
 
 ### Chức năng
 
 - Tạo token xác minh email khi user đăng ký hoặc yêu cầu gửi lại email xác minh.
-- Tạo token đặt lại mật khẩu khi user quên mật khẩu.
+- Tạo OTP đặt lại mật khẩu khi user quên mật khẩu.
 - Đánh dấu token đã dùng (`UsedAt`) hoặc bị thu hồi (`RevokedAt`) để chặn dùng lại.
 - Dọn token hết hạn theo `TokenType` và `ExpiresAt`.
 
@@ -354,7 +354,7 @@ WHERE "IsDeleted" = false;
 
 ### Công dụng index
 
-- `UX_UserTokens_TokenHash`: tra token nhanh khi verify/reset và đảm bảo hash không trùng.
+- `UX_UserTokens_TokenHash`: tra token/OTP nhanh khi verify/reset và đảm bảo hash không trùng.
 - `IX_UserTokens_UserId_TokenType`: tìm các token còn sống theo user để revoke token cũ trước khi cấp token mới.
 - `IX_UserTokens_TokenType_ExpiresAt`: dọn token hết hạn theo loại.
 
@@ -2056,7 +2056,9 @@ Dùng `NormalizedName` + admin duyệt `SubjectRequests`.
 
 - Login Local / Google OAuth → access JWT + lưu `RefreshTokens.TokenHash`.
 - Refresh / logout → rotate hoặc revoke.
-- Email verification / password reset → tạo `UserTokens.TokenHash`, gửi plain token qua email link, verify bằng hash, sau đó set `UsedAt` hoặc `RevokedAt`.
+- Email verification → tạo `UserTokens.TokenHash`, gửi token dài qua email link, verify bằng hash.
+- Password reset → tạo OTP 6 số, lưu hash vào `UserTokens.TokenHash`, gửi OTP qua email, verify bằng hash.
+- Token/OTP hợp lệ sau khi dùng phải set `UsedAt` hoặc `RevokedAt`.
 
 ---
 

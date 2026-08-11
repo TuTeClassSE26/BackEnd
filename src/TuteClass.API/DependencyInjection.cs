@@ -9,7 +9,7 @@ public static class DependencyInjection
         services.AddControllers();
         services.AddAuthorization();
 
-        var frontendOrigin = configuration["AuthLinks:FrontendBaseUrl"] ?? "http://localhost:3000";
+        var frontendOrigin = configuration["AuthLinks:FrontendBaseUrl"] ?? "http://localhost:8081";
         services.AddCors(options =>
         {
             options.AddDefaultPolicy(policy =>

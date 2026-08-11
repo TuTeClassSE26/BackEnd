@@ -12,11 +12,11 @@ public interface IAuthService
 
     Task LogoutAsync(LogoutInput input, CancellationToken cancellationToken = default);
 
-    Task RequestEmailVerificationAsync(RequestEmailVerificationInput input, CancellationToken cancellationToken = default);
+    Task<EmailVerificationResponseDto> RequestEmailVerificationAsync(RequestEmailVerificationInput input, CancellationToken cancellationToken = default);
 
     Task VerifyEmailAsync(VerifyEmailInput input, CancellationToken cancellationToken = default);
 
-    Task ForgotPasswordAsync(ForgotPasswordInput input, CancellationToken cancellationToken = default);
+    Task<ForgotPasswordResponseDto> ForgotPasswordAsync(ForgotPasswordInput input, CancellationToken cancellationToken = default);
 
     Task ResetPasswordAsync(ResetPasswordInput input, CancellationToken cancellationToken = default);
 

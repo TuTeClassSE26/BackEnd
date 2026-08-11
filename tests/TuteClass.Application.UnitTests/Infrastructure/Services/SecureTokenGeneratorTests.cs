@@ -29,4 +29,14 @@ public sealed class SecureTokenGeneratorTests
 
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
+
+    [Fact]
+    public void GenerateNumericCode_DefaultLength_ReturnsSixDigitCode()
+    {
+        var generator = new SecureTokenGenerator();
+
+        var code = generator.GenerateNumericCode();
+
+        code.Should().MatchRegex(@"^\d{6}$");
+    }
 }

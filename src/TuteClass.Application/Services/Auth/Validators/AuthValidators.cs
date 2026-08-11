@@ -71,7 +71,10 @@ public sealed class ResetPasswordValidator : AbstractValidator<ResetPasswordInpu
 {
     public ResetPasswordValidator()
     {
-        RuleFor(x => x.Token).NotEmpty().MaximumLength(512);
+        RuleFor(x => x.Otp)
+            .NotEmpty()
+            .Matches(@"^\d{6}$")
+            .WithMessage("Password reset OTP must be a 6-digit code.");
         RuleFor(x => x.NewPassword).NotEmpty().MinimumLength(8).MaximumLength(128);
     }
 }
@@ -81,5 +84,10 @@ public sealed class GoogleLoginValidator : AbstractValidator<GoogleLoginInput>
     public GoogleLoginValidator()
     {
         RuleFor(x => x.IdToken).NotEmpty().MaximumLength(4096);
+        RuleFor(x => x.Role)
+            .Must(role => string.IsNullOrWhiteSpace(role) ||
+                          role.Equals("Student", StringComparison.OrdinalIgnoreCase) ||
+                          role.Equals("Teacher", StringComparison.OrdinalIgnoreCase))
+            .WithMessage("Role must be 'Student' or 'Teacher'. Google self-registration as Admin is not permitted.");
     }
 }
