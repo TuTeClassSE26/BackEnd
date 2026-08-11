@@ -5,6 +5,9 @@ public sealed record RegisterResponseDto(
     string FullName,
     string Email,
     string RoleName,
+    bool EmailVerified,
+    DateTime EmailVerificationExpiresAt,
+    DateTime ResendAvailableAt,
     DateTime CreatedAt);
 
 public sealed record AuthUserDto(
@@ -20,6 +23,16 @@ public sealed record AuthResponseDto(
     DateTime RefreshTokenExpiresAt,
     AuthUserDto User);
 
+public sealed record ForgotPasswordResponseDto(
+    int OtpExpiresInMinutes,
+    DateTime OtpExpiresAt,
+    DateTime ResendAvailableAt);
+
+public sealed record EmailVerificationResponseDto(
+    int TokenExpiresInMinutes,
+    DateTime TokenExpiresAt,
+    DateTime ResendAvailableAt);
+
 public sealed record RegisterInput(string FullName, string Email, string Password, string? Role);
 
 public sealed record LoginInput(string Email, string Password);
@@ -34,6 +47,6 @@ public sealed record VerifyEmailInput(string Token);
 
 public sealed record ForgotPasswordInput(string Email);
 
-public sealed record ResetPasswordInput(string Token, string NewPassword);
+public sealed record ResetPasswordInput(string Otp, string NewPassword);
 
-public sealed record GoogleLoginInput(string IdToken);
+public sealed record GoogleLoginInput(string IdToken, string? Role);

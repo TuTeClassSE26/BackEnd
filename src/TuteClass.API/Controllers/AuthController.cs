@@ -63,16 +63,16 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
     }
 
     [HttpPost("email-verification")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(EmailVerificationResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> RequestEmailVerification(
+    public async Task<ActionResult<EmailVerificationResponseDto>> RequestEmailVerification(
         [FromBody] RequestEmailVerificationRequest request,
         CancellationToken cancellationToken)
     {
-        await authService.RequestEmailVerificationAsync(
+        var result = await authService.RequestEmailVerificationAsync(
             new RequestEmailVerificationInput(request.Email),
             cancellationToken);
-        return NoContent();
+        return Ok(result);
     }
 
     [HttpPost("verify-email")]
@@ -87,16 +87,16 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
     }
 
     [HttpPost("forgot-password")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ForgotPasswordResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> ForgotPassword(
+    public async Task<ActionResult<ForgotPasswordResponseDto>> ForgotPassword(
         [FromBody] ForgotPasswordRequest request,
         CancellationToken cancellationToken)
     {
-        await authService.ForgotPasswordAsync(
+        var result = await authService.ForgotPasswordAsync(
             new ForgotPasswordInput(request.Email),
             cancellationToken);
-        return NoContent();
+        return Ok(result);
     }
 
     [HttpPost("reset-password")]
@@ -106,12 +106,8 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
         [FromBody] ResetPasswordRequest request,
         CancellationToken cancellationToken)
     {
-        var token = string.IsNullOrWhiteSpace(request.Token)
-            ? request.ResetToken
-            : request.Token;
-
         await authService.ResetPasswordAsync(
-            new ResetPasswordInput(token ?? string.Empty, request.NewPassword),
+            new ResetPasswordInput(request.Otp, request.NewPassword),
             cancellationToken);
 
         return NoContent();
@@ -126,7 +122,7 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
         CancellationToken cancellationToken)
     {
         var result = await authService.GoogleLoginAsync(
-            new GoogleLoginInput(request.IdToken),
+            new GoogleLoginInput(request.IdToken, request.Role),
             cancellationToken);
         return Ok(result);
     }
@@ -151,8 +147,7 @@ public sealed record VerifyEmailRequest(string Token);
 public sealed record ForgotPasswordRequest(string Email);
 
 public sealed record ResetPasswordRequest(
-    string? Token,
-    string NewPassword,
-    string? ResetToken = null);
+    string Otp,
+    string NewPassword);
 
-public sealed record GoogleLoginRequest(string IdToken);
+public sealed record GoogleLoginRequest(string IdToken, string? Role);

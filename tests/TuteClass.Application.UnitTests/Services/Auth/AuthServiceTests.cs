@@ -45,13 +45,53 @@ public sealed class AuthServiceTests
         var hasher = new Mock<IPasswordHasher>();
         hasher.Setup(x => x.Hash("password1")).Returns("hash");
 
-        var sut = CreateSut(users.Object, uow: uow.Object, passwordHasher: hasher.Object);
+        var tokens = new Mock<IUserTokenRepository>();
+        tokens.Setup(x => x.GetActiveTokensAsync(
+                It.IsAny<Guid>(),
+                UserTokenTypes.EmailVerification,
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
+        var tokenGenerator = new Mock<ISecureTokenGenerator>();
+        tokenGenerator.Setup(x => x.GenerateToken(It.IsAny<int>())).Returns("verify-token");
+
+        var tokenHasher = new Mock<ITokenHasher>();
+        tokenHasher.Setup(x => x.Hash("verify-token")).Returns("verify-token-hash");
+
+        var linkBuilder = new Mock<IAuthLinkBuilder>();
+        linkBuilder.Setup(x => x.BuildEmailVerificationLink("verify-token"))
+            .Returns("https://app.test/verify-email?token=verify-token");
+
+        var emails = new Mock<IEmailSender>();
+
+        var sut = CreateSut(
+            users.Object,
+            userTokens: tokens.Object,
+            uow: uow.Object,
+            passwordHasher: hasher.Object,
+            tokenHasher: tokenHasher.Object,
+            tokenGenerator: tokenGenerator.Object,
+            emailSender: emails.Object,
+            authLinkBuilder: linkBuilder.Object);
 
         var result = await sut.RegisterAsync(new RegisterInput("Student A", "s@test.com", "password1", null));
 
         result.Email.Should().Be("s@test.com");
         result.RoleName.Should().Be("Student");
+        result.EmailVerified.Should().BeFalse();
+        result.ResendAvailableAt.Should().BeAfter(DateTime.UtcNow);
         users.Verify(x => x.AddAsync(It.IsAny<User>(), It.IsAny<CancellationToken>()), Times.Once);
+        tokens.Verify(x => x.AddAsync(
+            It.Is<UserToken>(token =>
+                token.UserId == result.UserId &&
+                token.TokenType == UserTokenTypes.EmailVerification &&
+                token.TokenHash == "verify-token-hash"),
+            It.IsAny<CancellationToken>()), Times.Once);
+        emails.Verify(x => x.SendAsync(
+            It.Is<EmailMessage>(message =>
+                message.To.Any(recipient => recipient.Email == "s@test.com") &&
+                message.Subject == "Verify your TuteClass email"),
+            It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -88,9 +128,75 @@ public sealed class AuthServiceTests
         var emails = new Mock<IEmailSender>();
         var sut = CreateSut(users.Object, emailSender: emails.Object);
 
-        await sut.ForgotPasswordAsync(new ForgotPasswordInput("missing@test.com"));
+        var result = await sut.ForgotPasswordAsync(new ForgotPasswordInput("missing@test.com"));
 
+        result.OtpExpiresInMinutes.Should().Be(5);
+        result.OtpExpiresAt.Should().BeAfter(DateTime.UtcNow);
+        result.ResendAvailableAt.Should().BeAfter(DateTime.UtcNow);
         emails.Verify(x => x.SendAsync(It.IsAny<EmailMessage>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ForgotPassword_LocalUser_SendsSixDigitOtp()
+    {
+        var user = new User
+        {
+            UserId = Guid.NewGuid(),
+            Email = "a@test.com",
+            FullName = "User A",
+            Provider = "Local",
+            PasswordHash = "hash"
+        };
+
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByEmailAsync("a@test.com", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(user);
+
+        var tokens = new Mock<IUserTokenRepository>();
+        tokens.Setup(x => x.GetActiveTokensAsync(
+                It.IsAny<Guid>(),
+                UserTokenTypes.PasswordReset,
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
+
+        var tokenGenerator = new Mock<ISecureTokenGenerator>();
+        tokenGenerator.Setup(x => x.GenerateNumericCode(It.IsAny<int>())).Returns("123456");
+
+        var tokenHasher = new Mock<ITokenHasher>();
+        tokenHasher.Setup(x => x.Hash("123456")).Returns("otp-hash");
+
+        var uow = new Mock<IUnitOfWork>();
+        uow.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
+
+        var emails = new Mock<IEmailSender>();
+
+        var sut = CreateSut(
+            users.Object,
+            userTokens: tokens.Object,
+            uow: uow.Object,
+            tokenHasher: tokenHasher.Object,
+            tokenGenerator: tokenGenerator.Object,
+            emailSender: emails.Object);
+
+        var result = await sut.ForgotPasswordAsync(new ForgotPasswordInput("a@test.com"));
+
+        result.OtpExpiresInMinutes.Should().Be(5);
+        result.OtpExpiresAt.Should().BeAfter(DateTime.UtcNow);
+        result.ResendAvailableAt.Should().BeAfter(DateTime.UtcNow);
+        tokens.Verify(x => x.AddAsync(
+            It.Is<UserToken>(token =>
+                token.UserId == user.UserId &&
+                token.TokenType == UserTokenTypes.PasswordReset &&
+                token.TokenHash == "otp-hash"),
+            It.IsAny<CancellationToken>()), Times.Once);
+        emails.Verify(x => x.SendAsync(
+            It.Is<EmailMessage>(message =>
+                message.To.Any(recipient => recipient.Email == "a@test.com") &&
+                message.HtmlBody.Contains("123456") &&
+                message.TextBody != null &&
+                message.TextBody.Contains("123456")),
+            It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -137,6 +243,45 @@ public sealed class AuthServiceTests
         var act = () => sut.RegisterAsync(new RegisterInput("A", "not-an-email", "password1", null));
 
         await act.Should().ThrowAsync<ValidationException>();
+    }
+
+    [Fact]
+    public async Task GoogleLogin_NewTeacher_CreatesTeacherProfile()
+    {
+        var role = new Role { RoleId = 2, RoleName = "Teacher" };
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByGoogleIdAsync("google-id", It.IsAny<CancellationToken>()))
+            .ReturnsAsync((User?)null);
+        users.Setup(x => x.GetByEmailAsync("teacher@test.com", It.IsAny<CancellationToken>()))
+            .ReturnsAsync((User?)null);
+        users.Setup(x => x.GetRoleByNameAsync("Teacher", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(role);
+
+        var googleOAuth = new Mock<IGoogleOAuthService>();
+        googleOAuth.Setup(x => x.VerifyIdTokenAsync("id-token", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new GoogleUserInfo("google-id", "teacher@test.com", true, "Teacher A", null));
+
+        var tokenService = new Mock<ITokenService>();
+        tokenService.Setup(x => x.GenerateAccessToken(It.IsAny<User>(), "Teacher"))
+            .Returns(new AccessTokenResult("access-token", DateTime.UtcNow.AddMinutes(15)));
+        tokenService.Setup(x => x.GenerateRefreshToken()).Returns("refresh-token");
+        tokenService.Setup(x => x.HashRefreshToken("refresh-token")).Returns("refresh-token-hash");
+        tokenService.Setup(x => x.RefreshTokenExpirationDays).Returns(7);
+
+        var uow = new Mock<IUnitOfWork>();
+        uow.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
+
+        var sut = CreateSut(users.Object, uow: uow.Object, tokenService: tokenService.Object, googleOAuth: googleOAuth.Object);
+
+        var result = await sut.GoogleLoginAsync(new GoogleLoginInput("id-token", "Teacher"));
+
+        result.User.RoleName.Should().Be("Teacher");
+        users.Verify(x => x.AddAsync(
+            It.Is<User>(user =>
+                user.RoleId == role.RoleId &&
+                user.TeacherProfile != null &&
+                user.StudentProfile == null),
+            It.IsAny<CancellationToken>()), Times.Once);
     }
 
     private static AuthService CreateSut(

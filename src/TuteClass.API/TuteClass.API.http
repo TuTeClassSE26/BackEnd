@@ -16,6 +16,40 @@ Content-Type: application/json
   "password": "Password123!"
 }
 
+### Google login/register (role is used only for new Google accounts)
+POST {{TuteClass.API_HostAddress}}/api/auth/google
+Content-Type: application/json
+
+{
+  "idToken": "google-id-token",
+  "role": "Teacher"
+}
+
+### Forgot password (returns otpExpiresInMinutes, otpExpiresAt, and resendAvailableAt)
+POST {{TuteClass.API_HostAddress}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "user@test.com"
+}
+
+### Reset password with OTP from email
+POST {{TuteClass.API_HostAddress}}/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "otp": "123456",
+  "newPassword": "NewPassword123!"
+}
+
+### Request email verification (returns tokenExpiresInMinutes, tokenExpiresAt, and resendAvailableAt)
+POST {{TuteClass.API_HostAddress}}/api/auth/email-verification
+Content-Type: application/json
+
+{
+  "email": "user@test.com"
+}
+
 ### Get my profile
 GET {{TuteClass.API_HostAddress}}/api/users/me
 Authorization: Bearer {{accessToken}}

@@ -20,7 +20,7 @@ public sealed class AuthLinkBuilder(IOptions<AuthLinkOptions> options) : IAuthLi
     private string BuildLink(string path, string token)
     {
         var baseUrl = string.IsNullOrWhiteSpace(options.FrontendBaseUrl)
-            ? "http://localhost:3000"
+            ? "http://localhost:8081"
             : options.FrontendBaseUrl.TrimEnd('/');
 
         var normalizedPath = path.StartsWith('/') ? path : $"/{path}";

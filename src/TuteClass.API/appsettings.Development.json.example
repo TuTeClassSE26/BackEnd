@@ -30,7 +30,7 @@
     "UseSsl": true
   },
   "AuthLinks": {
-    "FrontendBaseUrl": "http://localhost:3000",
+    "FrontendBaseUrl": "http://localhost:8081",
     "EmailVerificationPath": "/verify-email",
     "PasswordResetPath": "/reset-password"
   },

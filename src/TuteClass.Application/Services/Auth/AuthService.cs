@@ -35,6 +35,10 @@ public sealed class AuthService(
     IValidator<GoogleLoginInput> googleLoginValidator,
     ILogger<AuthService> logger) : IAuthService
 {
+    private const int PasswordResetOtpExpiresInMinutes = 5;
+    private const int EmailVerificationTokenExpiresInMinutes = 60;
+    private const int EmailResendCooldownSeconds = 60;
+
     public async Task<RegisterResponseDto> RegisterAsync(
         RegisterInput input,
         CancellationToken cancellationToken = default)
@@ -98,6 +102,7 @@ public sealed class AuthService(
 
         await userRepository.AddAsync(user, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        var emailVerification = await SendVerificationEmailAsync(user, cancellationToken);
 
         logger.LogInformation(
             "User registration completed for {UserId} with role {Role}",
@@ -109,6 +114,9 @@ public sealed class AuthService(
             user.FullName,
             user.Email,
             role.RoleName,
+            user.EmailVerified,
+            emailVerification.ExpiresAt,
+            emailVerification.ResendAvailableAt,
             user.CreatedAt);
     }
 
@@ -275,7 +283,7 @@ public sealed class AuthService(
         logger.LogDebug("Logout request completed for an inactive or unknown session");
     }
 
-    public async Task RequestEmailVerificationAsync(
+    public async Task<EmailVerificationResponseDto> RequestEmailVerificationAsync(
         RequestEmailVerificationInput input,
         CancellationToken cancellationToken = default)
     {
@@ -286,12 +294,20 @@ public sealed class AuthService(
         if (user is null || user.EmailVerified)
         {
             logger.LogInformation("Email verification requested for non-actionable email.");
-            return;
+            var utcNow = dateTime.UtcNow;
+            return new EmailVerificationResponseDto(
+                EmailVerificationTokenExpiresInMinutes,
+                utcNow.AddMinutes(EmailVerificationTokenExpiresInMinutes),
+                utcNow.AddSeconds(EmailResendCooldownSeconds));
         }
 
-        await SendVerificationEmailAsync(user, cancellationToken);
+        var verification = await SendVerificationEmailAsync(user, cancellationToken);
 
         logger.LogInformation("Email verification token created for user {UserId}.", user.UserId);
+        return new EmailVerificationResponseDto(
+            EmailVerificationTokenExpiresInMinutes,
+            verification.ExpiresAt,
+            verification.ResendAvailableAt);
     }
 
     public async Task VerifyEmailAsync(VerifyEmailInput input, CancellationToken cancellationToken = default)
@@ -314,7 +330,7 @@ public sealed class AuthService(
         logger.LogInformation("Email verified for user {UserId}.", token.UserId);
     }
 
-    public async Task ForgotPasswordAsync(
+    public async Task<ForgotPasswordResponseDto> ForgotPasswordAsync(
         ForgotPasswordInput input,
         CancellationToken cancellationToken = default)
     {
@@ -329,36 +345,57 @@ public sealed class AuthService(
         if (user is null || isGoogleOnlyAccount)
         {
             logger.LogInformation("Password reset requested for a non-actionable account.");
-            return;
+            var now = dateTime.UtcNow;
+            return new ForgotPasswordResponseDto(
+                PasswordResetOtpExpiresInMinutes,
+                now.AddMinutes(PasswordResetOtpExpiresInMinutes),
+                now.AddSeconds(EmailResendCooldownSeconds));
         }
 
         var utcNow = dateTime.UtcNow;
+        var activePasswordResetToken = await GetCooldownTokenAsync(
+            user.UserId,
+            UserTokenTypes.PasswordReset,
+            utcNow,
+            cancellationToken);
+
+        if (activePasswordResetToken is not null)
+        {
+            logger.LogInformation("Password reset OTP resend skipped during cooldown for user {UserId}.", user.UserId);
+            return new ForgotPasswordResponseDto(
+                PasswordResetOtpExpiresInMinutes,
+                activePasswordResetToken.ExpiresAt,
+                GetResendAvailableAt(activePasswordResetToken));
+        }
+
+        var expiresAt = utcNow.AddMinutes(PasswordResetOtpExpiresInMinutes);
+        var resendAvailableAt = utcNow.AddSeconds(EmailResendCooldownSeconds);
         await userTokenRepository.RevokeActiveTokensAsync(
             user.UserId,
             UserTokenTypes.PasswordReset,
             utcNow,
             cancellationToken);
 
-        var rawToken = tokenGenerator.GenerateToken();
+        var rawToken = tokenGenerator.GenerateNumericCode();
         var token = UserToken.Create(
             user.UserId,
             UserTokenTypes.PasswordReset,
             tokenHasher.Hash(rawToken),
-            utcNow.AddMinutes(30));
+            expiresAt);
 
         await userTokenRepository.AddAsync(token, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        var link = authLinkBuilder.BuildPasswordResetLink(rawToken);
         await emailSender.SendAsync(
             new EmailMessage(
                 [new EmailRecipient(user.Email, user.FullName)],
                 "Reset your TuteClass password",
-                $"<p>Hi {user.FullName},</p><p>Reset your password by opening this link:</p><p><a href=\"{link}\">Reset password</a></p>",
-                $"Reset your password: {link}"),
+                $"<p>Hi {user.FullName},</p><p>Use this OTP to reset your password:</p><p><strong>{rawToken}</strong></p><p>This code expires in {PasswordResetOtpExpiresInMinutes} minutes.</p>",
+                $"Use this OTP to reset your password: {rawToken}. This code expires in {PasswordResetOtpExpiresInMinutes} minutes."),
             cancellationToken);
 
         logger.LogInformation("Password reset token created for user {UserId}.", user.UserId);
+        return new ForgotPasswordResponseDto(PasswordResetOtpExpiresInMinutes, expiresAt, resendAvailableAt);
     }
 
     public async Task ResetPasswordAsync(
@@ -368,7 +405,7 @@ public sealed class AuthService(
         await resetPasswordValidator.ValidateAndThrowAppAsync(input, cancellationToken);
 
         var utcNow = dateTime.UtcNow;
-        var tokenHash = tokenHasher.Hash(input.Token);
+        var tokenHash = tokenHasher.Hash(input.Otp);
         var token = await userTokenRepository.GetActiveByHashAsync(
             tokenHash,
             UserTokenTypes.PasswordReset,
@@ -435,8 +472,11 @@ public sealed class AuthService(
 
         if (user is null)
         {
-            role = await userRepository.GetRoleByNameAsync("Student", cancellationToken)
-                ?? throw new BadRequestException("Student role was not found.");
+            var requestedRoleName = string.IsNullOrWhiteSpace(input.Role) ? "Student" : input.Role.Trim();
+            role = await userRepository.GetRoleByNameAsync(requestedRoleName, cancellationToken)
+                ?? throw new BadRequestException($"{requestedRoleName} role was not found.");
+
+            var isTeacher = role.RoleName.Equals("Teacher", StringComparison.OrdinalIgnoreCase);
 
             user = new User
             {
@@ -451,10 +491,18 @@ public sealed class AuthService(
                 LastLoginAt = utcNow,
                 Role = role
             };
-            user.StudentProfile = new StudentProfile { UserId = user.UserId };
+
+            if (isTeacher)
+            {
+                user.TeacherProfile = new TeacherProfile { UserId = user.UserId };
+            }
+            else
+            {
+                user.StudentProfile = new StudentProfile { UserId = user.UserId };
+            }
 
             await userRepository.AddAsync(user, cancellationToken);
-            logger.LogInformation("Created Google user {UserId}.", user.UserId);
+            logger.LogInformation("Created Google user {UserId} with role {Role}.", user.UserId, role.RoleName);
         }
         else
         {
@@ -504,9 +552,25 @@ public sealed class AuthService(
             new AuthUserDto(user.UserId, user.FullName, user.Email, role.RoleName));
     }
 
-    private async Task SendVerificationEmailAsync(User user, CancellationToken cancellationToken)
+    private async Task<OneTimeCredentialDelivery> SendVerificationEmailAsync(User user, CancellationToken cancellationToken)
     {
         var utcNow = dateTime.UtcNow;
+        var activeVerificationToken = await GetCooldownTokenAsync(
+            user.UserId,
+            UserTokenTypes.EmailVerification,
+            utcNow,
+            cancellationToken);
+
+        if (activeVerificationToken is not null)
+        {
+            logger.LogInformation("Email verification resend skipped during cooldown for user {UserId}.", user.UserId);
+            return new OneTimeCredentialDelivery(
+                activeVerificationToken.ExpiresAt,
+                GetResendAvailableAt(activeVerificationToken));
+        }
+
+        var expiresAt = utcNow.AddMinutes(EmailVerificationTokenExpiresInMinutes);
+        var resendAvailableAt = utcNow.AddSeconds(EmailResendCooldownSeconds);
         await userTokenRepository.RevokeActiveTokensAsync(
             user.UserId,
             UserTokenTypes.EmailVerification,
@@ -518,7 +582,7 @@ public sealed class AuthService(
             user.UserId,
             UserTokenTypes.EmailVerification,
             tokenHasher.Hash(rawToken),
-            utcNow.AddHours(1));
+            expiresAt);
 
         await userTokenRepository.AddAsync(token, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -528,8 +592,30 @@ public sealed class AuthService(
             new EmailMessage(
                 [new EmailRecipient(user.Email, user.FullName)],
                 "Verify your TuteClass email",
-                $"<p>Hi {user.FullName},</p><p>Please verify your email by opening this link:</p><p><a href=\"{link}\">Verify email</a></p>",
-                $"Please verify your email: {link}"),
+                $"<p>Hi {user.FullName},</p><p>Please verify your email by opening this link:</p><p><a href=\"{link}\">Verify email</a></p><p>This verification link expires in {EmailVerificationTokenExpiresInMinutes} minutes.</p>",
+                $"Please verify your email: {link}. This verification link expires in {EmailVerificationTokenExpiresInMinutes} minutes."),
             cancellationToken);
+
+        return new OneTimeCredentialDelivery(expiresAt, resendAvailableAt);
     }
+
+    private async Task<UserToken?> GetCooldownTokenAsync(
+        Guid userId,
+        string tokenType,
+        DateTime utcNow,
+        CancellationToken cancellationToken)
+    {
+        var cooldownThreshold = utcNow.AddSeconds(-EmailResendCooldownSeconds);
+        var activeTokens = await userTokenRepository.GetActiveTokensAsync(userId, tokenType, utcNow, cancellationToken);
+
+        return activeTokens
+            .Where(token => token.CreatedAt > cooldownThreshold)
+            .OrderByDescending(token => token.CreatedAt)
+            .FirstOrDefault();
+    }
+
+    private static DateTime GetResendAvailableAt(UserToken token) =>
+        token.CreatedAt.AddSeconds(EmailResendCooldownSeconds);
+
+    private sealed record OneTimeCredentialDelivery(DateTime ExpiresAt, DateTime ResendAvailableAt);
 }
