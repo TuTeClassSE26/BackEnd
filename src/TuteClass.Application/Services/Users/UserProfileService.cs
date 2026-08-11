@@ -153,21 +153,34 @@ public sealed class UserProfileService(
 
         user.PasswordHash = passwordHasher.Hash(input.NewPassword);
 
+        if (string.IsNullOrWhiteSpace(input.CurrentRefreshToken))
+        {
+            throw new BadRequestException("Current refresh token is required to keep this device signed in.");
+        }
+
         var utcNow = dateTime.UtcNow;
+        var currentHash = tokenService.HashRefreshToken(input.CurrentRefreshToken);
         var activeTokens = await userRepository.GetActiveRefreshTokensAsync(userId, utcNow, cancellationToken);
+        var revoked = 0;
 
         foreach (var token in activeTokens)
         {
+            if (string.Equals(token.TokenHash, currentHash, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
             token.RevokedAt = utcNow;
             token.RevokedByIp = currentUser.IpAddress;
+            revoked++;
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "Password changed for user {UserId}; revoked {Count} refresh token(s).",
+            "Password changed for user {UserId}; revoked {Count} other refresh token(s).",
             userId,
-            activeTokens.Count);
+            revoked);
     }
 
     public async Task<IReadOnlyList<UserSessionDto>> GetMySessionsAsync(

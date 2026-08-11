@@ -19,7 +19,34 @@ public sealed class UserProfileValidatorTests
     public async Task ChangePassword_SamePasswords_Fails()
     {
         var result = await new ChangePasswordValidator().ValidateAsync(
-            new ChangePasswordInput("samepass1", "samepass1"));
+            new ChangePasswordInput("SamePass1!", "SamePass1!", "refresh-token"));
+
+        result.IsValid.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task ChangePassword_WeakPassword_Fails()
+    {
+        var result = await new ChangePasswordValidator().ValidateAsync(
+            new ChangePasswordInput("OldPassword1!", "weakpass", "refresh-token"));
+
+        result.IsValid.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task ChangePassword_StrongPassword_Passes()
+    {
+        var result = await new ChangePasswordValidator().ValidateAsync(
+            new ChangePasswordInput("OldPassword1!", "NewPassword1!", "refresh-token"));
+
+        result.IsValid.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task ChangePassword_MissingRefreshToken_Fails()
+    {
+        var result = await new ChangePasswordValidator().ValidateAsync(
+            new ChangePasswordInput("OldPassword1!", "NewPassword1!", ""));
 
         result.IsValid.Should().BeFalse();
     }
