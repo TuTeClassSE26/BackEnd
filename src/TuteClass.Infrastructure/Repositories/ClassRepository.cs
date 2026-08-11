@@ -1,4 +1,5 @@
-﻿using TuteClass.Application.IRepository;
+using Microsoft.EntityFrameworkCore;
+using TuteClass.Application.IRepository;
 using TuteClass.Infrastructure.Persistence;
 
 namespace TuteClass.Infrastructure.Repositories;
@@ -8,6 +9,34 @@ namespace TuteClass.Infrastructure.Repositories;
 /// </summary>
 public sealed class ClassRepository(ApplicationDbContext context) : IClassRepository
 {
-    // Keep context for upcoming queries.
-    private readonly ApplicationDbContext _context = context;
+    public async Task<ClassEntity?> GetByIdAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.Classes
+            .FirstOrDefaultAsync(c => c.ClassId == classId, cancellationToken);
+    }
+
+    public async Task<bool> InviteCodeExistsAsync(
+        string inviteCode,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassInvitations
+            .AnyAsync(i => i.InviteCode == inviteCode, cancellationToken);
+    }
+
+    public async Task<bool> InviteTokenExistsAsync(
+        string inviteToken,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassInvitations
+            .AnyAsync(i => i.InviteToken == inviteToken, cancellationToken);
+    }
+
+    public async Task AddInvitationAsync(
+        ClassInvitation invitation,
+        CancellationToken cancellationToken = default)
+    {
+        await context.ClassInvitations.AddAsync(invitation, cancellationToken);
+    }
 }

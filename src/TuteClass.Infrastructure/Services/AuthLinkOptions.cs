@@ -9,4 +9,6 @@ public sealed class AuthLinkOptions
     public string EmailVerificationPath { get; set; } = "/verify-email";
 
     public string PasswordResetPath { get; set; } = "/reset-password";
+
+    public string ClassInvitationPath { get; set; } = "/join-class";
 }
