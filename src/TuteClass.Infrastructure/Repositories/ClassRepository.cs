@@ -166,4 +166,35 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
     {
         await context.ClassInvitations.AddAsync(invitation, cancellationToken);
     }
+
+    public async Task<ClassInvitation?> GetInvitationByCodeOrTokenAsync(
+        string invitation,
+        CancellationToken cancellationToken = default)
+    {
+        var value = invitation.Trim();
+
+        return await context.ClassInvitations
+            .Include(i => i.Class)
+            .FirstOrDefaultAsync(
+                i => i.InviteCode == value || i.InviteToken == value,
+                cancellationToken);
+    }
+
+    public async Task<bool> EnrollmentExistsAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassStudents
+            .AnyAsync(
+                cs => cs.ClassId == classId && cs.StudentId == studentId,
+                cancellationToken);
+    }
+
+    public async Task AddEnrollmentAsync(
+        ClassStudent enrollment,
+        CancellationToken cancellationToken = default)
+    {
+        await context.ClassStudents.AddAsync(enrollment, cancellationToken);
+    }
 }

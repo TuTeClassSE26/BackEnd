@@ -142,9 +142,11 @@ public sealed class ClassesController(IClassService service) : ControllerBase
     }
 
     [HttpPost("{classId:guid}/invitations")]
+    [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(ClassInvitationDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<ClassInvitationDto>> GenerateInvitation(
@@ -161,5 +163,24 @@ public sealed class ClassesController(IClassService service) : ControllerBase
             nameof(GenerateInvitation),
             new { classId, invitationId = result.InvitationId },
             result);
+    }
+
+    [HttpPost("join")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(JoinClassResultDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<JoinClassResultDto>> JoinClass(
+        [FromBody] JoinClassRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.JoinClassAsync(
+            new JoinClassInput(request.Invitation),
+            cancellationToken);
+
+        return StatusCode(StatusCodes.Status201Created, result);
     }
 }
