@@ -755,6 +755,12 @@ public sealed class ClassService(
 
         if (user.TeacherProfile is null)
         {
+            logger.LogWarning(
+                "Invitation generation rejected; missing teacher profile. " +
+                "RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, Outcome={Outcome}",
+                userId,
+                classId,
+                "Invitation.NotTeacher");
             throw new BadRequestException("Only teachers can generate class invitations.");
         }
 
@@ -763,6 +769,15 @@ public sealed class ClassService(
 
         if (classEntity.TeacherId != user.TeacherProfile.TeacherId)
         {
+            logger.LogWarning(
+                "Invitation generation rejected; teacher does not own class. " +
+                "RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassId={ClassId}, " +
+                "OwnerTeacherId={OwnerTeacherId}, Outcome={Outcome}",
+                userId,
+                user.TeacherProfile.TeacherId,
+                classId,
+                classEntity.TeacherId,
+                "Invitation.Forbidden");
             throw new ForbiddenException("You can only generate invitations for your own classes.");
         }
 
@@ -782,10 +797,14 @@ public sealed class ClassService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "Generated invitation {InvitationId} for class {ClassId} by user {UserId}",
-            invitation.InvitationId,
+            "Invitation generated; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "ClassId={ClassId}, InvitationId={InvitationId}, MaxUses={MaxUses}, HasExpiry={HasExpiry}",
+            userId,
+            user.TeacherProfile.TeacherId,
             classId,
-            userId);
+            invitation.InvitationId,
+            invitation.MaxUses,
+            invitation.ExpiresAt is not null);
 
         return Map(invitation);
     }

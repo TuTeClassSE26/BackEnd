@@ -24,6 +24,12 @@ public sealed class UserProfileService(
     ILogger<UserProfileService> logger) : IUserProfileService
 {
     private const long MaxFileBytes = 5 * 1024 * 1024;
+    private const string NoLocalPasswordCode = "Profile.NoLocalPassword";
+    private const string IncorrectPasswordCode = "Profile.IncorrectPassword";
+    private const string NotTeacherBankCode = "Profile.Bank.NotTeacher";
+    private const string AvatarTooLargeCode = "Profile.Avatar.TooLarge";
+    private const string SessionNotFoundCode = "Profile.Session.NotFound";
+    private const string MissingRefreshTokenCode = "Profile.MissingRefreshToken";
 
     public async Task<UserProfileDto> GetMyProfileAsync(CancellationToken cancellationToken = default)
     {
@@ -31,6 +37,16 @@ public sealed class UserProfileService(
 
         var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
             ?? throw new NotFoundException(nameof(User), userId);
+
+        logger.LogInformation(
+            "Profile loaded; RequestedByUserId={RequestedByUserId}, RoleName={RoleName}, Provider={Provider}, " +
+            "HasTeacherProfile={HasTeacherProfile}, HasStudentProfile={HasStudentProfile}, HasAvatar={HasAvatar}",
+            userId,
+            user.Role.RoleName,
+            user.Provider,
+            user.TeacherProfile is not null,
+            user.StudentProfile is not null,
+            !string.IsNullOrWhiteSpace(user.AvatarUrl));
 
         return Map(user);
     }
@@ -59,6 +75,14 @@ public sealed class UserProfileService(
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
+        logger.LogInformation(
+            "Profile updated; RequestedByUserId={RequestedByUserId}, RoleName={RoleName}, " +
+            "UpdatedStudentFields={UpdatedStudentFields}, HasPhone={HasPhone}",
+            userId,
+            user.Role.RoleName,
+            user.StudentProfile is not null,
+            user.Phone is not null);
+
         return Map(user);
     }
 
@@ -75,6 +99,11 @@ public sealed class UserProfileService(
 
         if (user.TeacherProfile is null)
         {
+            logger.LogWarning(
+                "Teacher bank update rejected; RequestedByUserId={RequestedByUserId}, RoleName={RoleName}, Outcome={Outcome}",
+                userId,
+                user.Role.RoleName,
+                NotTeacherBankCode);
             throw new BadRequestException("Only teachers can update bank account information.");
         }
 
@@ -83,6 +112,15 @@ public sealed class UserProfileService(
         user.TeacherProfile.BankAccountHolderName = Normalize(input.BankAccountHolderName);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Teacher bank updated; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "HasBankAccountNumber={HasBankAccountNumber}, HasBankName={HasBankName}, HasAccountHolder={HasAccountHolder}",
+            userId,
+            user.TeacherProfile.TeacherId,
+            user.TeacherProfile.BankAccountNumber is not null,
+            user.TeacherProfile.BankName is not null,
+            user.TeacherProfile.BankAccountHolderName is not null);
 
         return Map(user);
     }
@@ -97,6 +135,12 @@ public sealed class UserProfileService(
 
         if (input.Content.CanSeek && input.Content.Length > MaxFileBytes)
         {
+            logger.LogWarning(
+                "Avatar upload rejected; file too large. RequestedByUserId={RequestedByUserId}, " +
+                "SizeBytes={SizeBytes}, Outcome={Outcome}",
+                userId,
+                input.Content.Length,
+                AvatarTooLargeCode);
             throw new BadRequestException("Avatar file must be 5 MB or smaller.");
         }
 
@@ -104,6 +148,7 @@ public sealed class UserProfileService(
             ?? throw new NotFoundException(nameof(User), userId);
 
         var previousAvatar = user.AvatarUrl;
+        long? sizeBytes = input.Content.CanSeek ? input.Content.Length : null;
 
         var avatarUrl = await fileStorage.UploadAsync(
             input.Content,
@@ -123,9 +168,22 @@ public sealed class UserProfileService(
             }
             catch (Exception ex)
             {
-                logger.LogWarning(ex, "Failed to delete previous avatar {AvatarUrl} for user {UserId}", previousAvatar, userId);
+                logger.LogWarning(
+                    ex,
+                    "Failed to delete previous avatar; RequestedByUserId={RequestedByUserId}, AvatarPath={AvatarPath}",
+                    userId,
+                    GetSafePublicPath(previousAvatar));
             }
         }
+
+        logger.LogInformation(
+            "Avatar upload completed; RequestedByUserId={RequestedByUserId}, SizeBytes={SizeBytes}, " +
+            "ContentType={ContentType}, AvatarPath={AvatarPath}, ReplacedPrevious={ReplacedPrevious}",
+            userId,
+            sizeBytes,
+            input.ContentType,
+            GetSafePublicPath(avatarUrl),
+            !string.IsNullOrWhiteSpace(previousAvatar));
 
         return new ChangeAvatarResult(avatarUrl);
     }
@@ -143,12 +201,22 @@ public sealed class UserProfileService(
 
         if (string.IsNullOrWhiteSpace(user.PasswordHash))
         {
+            logger.LogWarning(
+                "Password change rejected; no local password. RequestedByUserId={RequestedByUserId}, " +
+                "Provider={Provider}, Outcome={Outcome}",
+                userId,
+                user.Provider,
+                NoLocalPasswordCode);
             throw new BadRequestException(
                 "This account has no local password (e.g. Google sign-in). Set a password first or use another sign-in method.");
         }
 
         if (!passwordHasher.Verify(input.CurrentPassword, user.PasswordHash))
         {
+            logger.LogWarning(
+                "Password change rejected; incorrect current password. RequestedByUserId={RequestedByUserId}, Outcome={Outcome}",
+                userId,
+                IncorrectPasswordCode);
             throw new BadRequestException("Current password is incorrect.");
         }
 
@@ -156,6 +224,10 @@ public sealed class UserProfileService(
 
         if (string.IsNullOrWhiteSpace(input.CurrentRefreshToken))
         {
+            logger.LogWarning(
+                "Password change rejected; missing current refresh token. RequestedByUserId={RequestedByUserId}, Outcome={Outcome}",
+                userId,
+                MissingRefreshTokenCode);
             throw new BadRequestException("Current refresh token is required to keep this device signed in.");
         }
 
@@ -179,9 +251,11 @@ public sealed class UserProfileService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "Password changed for user {UserId}; revoked {Count} other refresh token(s).",
+            "Password changed; RequestedByUserId={RequestedByUserId}, RevokedOtherSessionCount={RevokedOtherSessionCount}, " +
+            "ActiveSessionCountBefore={ActiveSessionCountBefore}",
             userId,
-            revoked);
+            revoked,
+            activeTokens.Count);
     }
 
     public async Task<IReadOnlyList<UserSessionDto>> GetMySessionsAsync(
@@ -199,7 +273,7 @@ public sealed class UserProfileService(
             currentHash = tokenService.HashRefreshToken(currentRefreshToken);
         }
 
-        return tokens
+        var sessions = tokens
             .Select(token => new UserSessionDto(
                 token.RefreshTokenId,
                 token.CreatedAt,
@@ -208,6 +282,16 @@ public sealed class UserProfileService(
                 currentHash is not null &&
                 string.Equals(token.TokenHash, currentHash, StringComparison.Ordinal)))
             .ToList();
+
+        logger.LogInformation(
+            "Sessions listed; RequestedByUserId={RequestedByUserId}, SessionCount={SessionCount}, " +
+            "HasCurrentMarker={HasCurrentMarker}, MarkedCurrentCount={MarkedCurrentCount}",
+            userId,
+            sessions.Count,
+            currentHash is not null,
+            sessions.Count(s => s.IsCurrent));
+
+        return sessions;
     }
 
     public async Task RevokeSessionAsync(
@@ -223,6 +307,11 @@ public sealed class UserProfileService(
             token.RevokedAt is not null ||
             token.ExpiresAt <= utcNow)
         {
+            logger.LogWarning(
+                "Session revoke rejected; RequestedByUserId={RequestedByUserId}, SessionId={SessionId}, Outcome={Outcome}",
+                userId,
+                sessionId,
+                SessionNotFoundCode);
             throw new NotFoundException("Session", sessionId);
         }
 
@@ -230,7 +319,10 @@ public sealed class UserProfileService(
         token.RevokedByIp = currentUser.IpAddress;
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        logger.LogInformation("Revoked session {SessionId} for user {UserId}", sessionId, userId);
+        logger.LogInformation(
+            "Session revoked; RequestedByUserId={RequestedByUserId}, SessionId={SessionId}",
+            userId,
+            sessionId);
     }
 
     public async Task RevokeOtherSessionsAsync(
@@ -239,6 +331,9 @@ public sealed class UserProfileService(
     {
         if (string.IsNullOrWhiteSpace(currentRefreshToken))
         {
+            logger.LogWarning(
+                "Revoke-other sessions rejected; missing refresh token. Outcome={Outcome}",
+                MissingRefreshTokenCode);
             throw new BadRequestException("Current refresh token is required to keep this device signed in.");
         }
 
@@ -267,9 +362,11 @@ public sealed class UserProfileService(
         }
 
         logger.LogInformation(
-            "Revoked {Count} other session(s) for user {UserId}",
+            "Other sessions revoked; RequestedByUserId={RequestedByUserId}, RevokedCount={RevokedCount}, " +
+            "ActiveSessionCountBefore={ActiveSessionCountBefore}",
+            userId,
             revoked,
-            userId);
+            tokens.Count);
     }
 
     private static Guid RequireUserId(ICurrentUser currentUser)
@@ -318,4 +415,23 @@ public sealed class UserProfileService(
 
     private static string? Normalize(string? value)
         => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static string GetSafePublicPath(string imageUrl)
+    {
+        string publicPath;
+
+        if (Uri.TryCreate(imageUrl, UriKind.Absolute, out var absoluteUri))
+        {
+            publicPath = absoluteUri.AbsolutePath;
+        }
+        else
+        {
+            var queryIndex = imageUrl.IndexOfAny(['?', '#']);
+            publicPath = queryIndex >= 0 ? imageUrl[..queryIndex] : imageUrl;
+        }
+
+        return new string(publicPath
+            .Where(character => !char.IsControl(character))
+            .ToArray());
+    }
 }
