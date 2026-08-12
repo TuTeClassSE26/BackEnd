@@ -32,6 +32,18 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         return Ok(result);
     }
 
+    [HttpGet("create-options")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(CreateClassOptionsDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<CreateClassOptionsDto>> GetCreateClassOptions(
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetCreateClassOptionsAsync(cancellationToken);
+        return Ok(result);
+    }
+
     [HttpPost]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(CreateClassResultDto), StatusCodes.Status201Created)]
@@ -39,6 +51,7 @@ public sealed class ClassesController(IClassService service) : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<CreateClassResultDto>> CreateClass(
         [FromBody] CreateClassRequest request,
         CancellationToken cancellationToken)
@@ -89,6 +102,7 @@ public sealed class ClassesController(IClassService service) : ControllerBase
 
         return Ok(new UploadClassImageResponse(result.ImageUrl));
     }
+
     [HttpPost("{classId:guid}/invitations")]
     [ProducesResponseType(typeof(ClassInvitationDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

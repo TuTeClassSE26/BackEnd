@@ -13,6 +13,7 @@ public class ClassEntityConfiguration : IEntityTypeConfiguration<ClassEntity>
         builder.HasKey(c => c.ClassId);
 
         builder.Property(c => c.ClassName).HasMaxLength(255).IsRequired();
+        builder.Property(c => c.NormalizedClassName).HasMaxLength(255).IsRequired();
         builder.Property(c => c.ImageUrl).HasMaxLength(1000);
         builder.Property(c => c.GradeLevel).HasMaxLength(20).IsRequired();
         builder.Property(c => c.Description);
@@ -29,9 +30,9 @@ public class ClassEntityConfiguration : IEntityTypeConfiguration<ClassEntity>
             .HasDatabaseName("IX_Classes_GradeLevel")
             .HasFilter("\"IsDeleted\" = false");
 
-        builder.HasIndex(c => new { c.TeacherId, c.ClassName })
+        builder.HasIndex(c => new { c.TeacherId, c.NormalizedClassName })
             .IsUnique()
-            .HasDatabaseName("UX_Classes_TeacherId_ClassName")
+            .HasDatabaseName("UX_Classes_TeacherId_NormalizedClassName")
             .HasFilter("\"IsDeleted\" = false");
 
         builder.HasIndex(c => c.TeacherId)

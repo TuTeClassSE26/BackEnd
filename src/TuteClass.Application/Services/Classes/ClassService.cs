@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using FluentValidation;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
@@ -28,6 +30,58 @@ public sealed class ClassService(
     ILogger<ClassService> logger) : IClassService
 {
     private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB
+    private const string DuplicateClassNameCode = "Class.DuplicateName";
+
+    public async Task<CreateClassOptionsDto> GetCreateClassOptionsAsync(
+        CancellationToken cancellationToken = default)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+        var teacherProfile = await userRepository.GetTeacherProfileByUserIdAsync(userId, cancellationToken);
+        if (teacherProfile is null)
+        {
+            var user = await userRepository.GetByIdWithProfilesAsync(
+                userId,
+                asNoTracking: true,
+                cancellationToken);
+
+            if (user is null)
+            {
+                throw new NotFoundException("TeacherProfile", userId);
+            }
+
+            if (user.Role?.RoleName != RoleNames.Teacher)
+            {
+                throw new ForbiddenException(
+                    "Only teachers are authorized to retrieve class creation options.");
+            }
+
+            throw new NotFoundException("TeacherProfile", userId);
+        }
+
+        var subjects = await subjectRepository.GetAllActiveAsync(cancellationToken);
+        var subjectOptions = subjects
+            .Select(subject => new SubjectOptionDto(subject.SubjectId, subject.SubjectName))
+            .ToList();
+        var gradeLevelOptions = ClassGradeLevels.CreateClassOptions
+            .Select(level => new GradeLevelOptionDto(
+                level.ToContractValue(),
+                level.ToCreateOptionLabel()))
+            .ToList();
+
+        logger.LogInformation(
+            "Create class options retrieved for teacher {TeacherId}; " +
+            "SubjectCount={SubjectCount}, GradeLevelCount={GradeLevelCount}",
+            teacherProfile.TeacherId,
+            subjectOptions.Count,
+            gradeLevelOptions.Count);
+
+        return new CreateClassOptionsDto(subjectOptions, gradeLevelOptions);
+    }
 
     public async Task<CreateClassResultDto> CreateClassAsync(
         CreateClassInput input,
@@ -63,6 +117,33 @@ public sealed class ClassService(
             ?? throw new NotFoundException("Subject", input.SubjectId);
 
         var trimmedClassName = input.ClassName.Trim();
+        var normalizedClassName = ClassNameNormalizer.Normalize(trimmedClassName);
+        var classNameFingerprint = GetClassNameFingerprint(normalizedClassName);
+        ClassGradeLevels.TryParse(input.GradeLevel.Trim(), out var parsedGradeLevel);
+
+        var duplicateClassName = await classRepository.ExistsByTeacherAndNormalizedNameAsync(
+            teacherProfile.TeacherId,
+            normalizedClassName,
+            cancellationToken);
+        if (duplicateClassName)
+        {
+            logger.LogWarning(
+                "Class creation rejected because the teacher already has an active class with the same name; " +
+                "RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, SubjectId={SubjectId}, " +
+                "GradeLevel={GradeLevel}, ClassNameLength={ClassNameLength}, " +
+                "ClassNameFingerprint={ClassNameFingerprint}, Outcome={Outcome}",
+                userId,
+                teacherProfile.TeacherId,
+                input.SubjectId,
+                parsedGradeLevel.ToStorageValue(),
+                trimmedClassName.Length,
+                classNameFingerprint,
+                DuplicateClassNameCode);
+
+            throw new ConflictException(
+                "You already have a class with this name.",
+                DuplicateClassNameCode);
+        }
 
         var settingsInput = input.Settings ?? new ClassSettingsInput();
 
@@ -72,8 +153,9 @@ public sealed class ClassService(
             TeacherId = teacherProfile.TeacherId,
             SubjectId = subject.SubjectId,
             ClassName = trimmedClassName,
+            NormalizedClassName = normalizedClassName,
             ImageUrl = string.IsNullOrWhiteSpace(input.ImageUrl) ? null : input.ImageUrl.Trim(),
-            GradeLevel = input.GradeLevel.Trim(),
+            GradeLevel = parsedGradeLevel.ToStorageValue(),
             Description = string.IsNullOrWhiteSpace(input.Description) ? null : input.Description.Trim(),
             FeeType = ClassFeeType.Free.ToString(),
             FeeAmount = 0m,
@@ -87,18 +169,41 @@ public sealed class ClassService(
             }
         };
 
-        await classRepository.AddAsync(classEntity, cancellationToken);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await classRepository.AddAsync(classEntity, cancellationToken);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (ConflictException exception) when (exception.Code == DuplicateClassNameCode)
+        {
+            logger.LogWarning(
+                "Class creation rejected by the database uniqueness constraint; " +
+                "RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, SubjectId={SubjectId}, " +
+                "GradeLevel={GradeLevel}, ClassNameLength={ClassNameLength}, " +
+                "ClassNameFingerprint={ClassNameFingerprint}, Outcome={Outcome}",
+                userId,
+                teacherProfile.TeacherId,
+                classEntity.SubjectId,
+                classEntity.GradeLevel,
+                trimmedClassName.Length,
+                classNameFingerprint,
+                exception.Code);
+            throw;
+        }
 
         logger.LogInformation(
             "Class creation completed for {ClassId} by teacher {TeacherId}; " +
-            "SubjectId={SubjectId}, GradeLevel={GradeLevel}, HasImage={HasImage}, " +
+            "RequestedByUserId={RequestedByUserId}, SubjectId={SubjectId}, GradeLevel={GradeLevel}, " +
+            "ClassNameLength={ClassNameLength}, ClassNameFingerprint={ClassNameFingerprint}, HasImage={HasImage}, " +
             "RequireStudentApproval={RequireStudentApproval}, AllowStudentLeave={AllowStudentLeave}, " +
             "AllowStudentViewGrades={AllowStudentViewGrades}, AllowFeedActivity={AllowFeedActivity}",
             classEntity.ClassId,
             teacherProfile.TeacherId,
+            userId,
             classEntity.SubjectId,
             classEntity.GradeLevel,
+            trimmedClassName.Length,
+            classNameFingerprint,
             classEntity.ImageUrl is not null,
             classEntity.ClassSettings.RequireStudentApproval,
             classEntity.ClassSettings.AllowStudentLeave,
@@ -381,6 +486,12 @@ public sealed class ClassService(
             .Where(character => !char.IsControl(character))
             .Take(1024)
             .ToArray());
+    }
+
+    private static string GetClassNameFingerprint(string normalizedClassName)
+    {
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(normalizedClassName));
+        return Convert.ToHexString(hash.AsSpan(0, 8));
     }
 
     private static ClassImageFormat DetectImageFormat(ReadOnlySpan<byte> content)

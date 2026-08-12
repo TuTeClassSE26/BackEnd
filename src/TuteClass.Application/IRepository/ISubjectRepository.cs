@@ -7,5 +7,8 @@ namespace TuteClass.Application.IRepository;
 /// </summary>
 public interface ISubjectRepository
 {
+    Task<IReadOnlyList<Subject>> GetAllActiveAsync(
+        CancellationToken cancellationToken = default);
+
     Task<Subject?> GetByIdAsync(Guid subjectId, CancellationToken cancellationToken = default);
 }

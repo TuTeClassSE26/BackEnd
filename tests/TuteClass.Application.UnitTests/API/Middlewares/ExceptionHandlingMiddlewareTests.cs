@@ -77,6 +77,27 @@ public sealed class ExceptionHandlingMiddlewareTests
         warning.Value.Message.Should().Contain("TraceId=trace-forbidden");
     }
 
+    [Fact]
+    public async Task InvokeAsync_DuplicateClassConflict_ShouldLogWarningWithBusinessOutcome()
+    {
+        var logger = new Mock<ILogger<ExceptionHandlingMiddleware>>();
+        var middleware = new ExceptionHandlingMiddleware(
+            _ => throw new ConflictException(
+                "You already have a class with this name.",
+                "Class.DuplicateName"),
+            logger.Object);
+        var context = CreateContext("trace-duplicate-class");
+
+        await middleware.InvokeAsync(context);
+
+        context.Response.StatusCode.Should().Be(StatusCodes.Status409Conflict);
+        var warning = FindLog(logger, LogLevel.Warning);
+        warning.Should().NotBeNull();
+        warning!.Value.Message.Should().Contain("Outcome=Class.DuplicateName");
+        warning.Value.Exception.Should().BeNull();
+        FindLog(logger, LogLevel.Error).Should().BeNull();
+    }
+
     private static DefaultHttpContext CreateContext(string traceId)
     {
         var context = new DefaultHttpContext

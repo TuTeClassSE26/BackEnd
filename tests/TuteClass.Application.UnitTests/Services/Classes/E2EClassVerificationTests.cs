@@ -76,6 +76,58 @@ public sealed class E2EClassVerificationTests
         var studentPassword = "Password123!";
         var studentToken = await RegisterAndLoginUser(client, db, studentEmail, studentPassword, "Student", "Học Sinh E2E");
 
+        // CREATE OPTIONS: authentication, role authorization, and response contract
+        var unauthenticatedOptionsResponse = await client.GetAsync("/api/classes/create-options");
+        unauthenticatedOptionsResponse.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+
+        var studentOptionsRequest = new HttpRequestMessage(HttpMethod.Get, "/api/classes/create-options");
+        studentOptionsRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", studentToken);
+        var studentOptionsResponse = await client.SendAsync(studentOptionsRequest);
+        studentOptionsResponse.StatusCode.Should().Be(HttpStatusCode.Forbidden);
+
+        var teacherOptionsRequest = new HttpRequestMessage(HttpMethod.Get, "/api/classes/create-options");
+        teacherOptionsRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", teacherToken);
+        var teacherOptionsResponse = await client.SendAsync(teacherOptionsRequest);
+        teacherOptionsResponse.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        using var optionsDocument = JsonDocument.Parse(
+            await teacherOptionsResponse.Content.ReadAsStringAsync());
+        var subjectOptions = optionsDocument.RootElement
+            .GetProperty("subjects")
+            .EnumerateArray()
+            .Select(option => new
+            {
+                SubjectId = option.GetProperty("subjectId").GetGuid(),
+                SubjectName = option.GetProperty("subjectName").GetString()
+            })
+            .ToList();
+        subjectOptions.Should().NotBeEmpty();
+        subjectOptions.Should().OnlyContain(option =>
+            option.SubjectId != Guid.Empty && !string.IsNullOrWhiteSpace(option.SubjectName));
+        subjectOptions.Select(option => option.SubjectName).Should().Contain(
+        [
+            "Toán", "Số học", "Đại số", "Đại số và Giải tích", "Giải tích", "Hình học",
+            "Ngữ văn", "Tiếng Anh", "Vật lý", "Hóa học", "Sinh học", "Lịch sử", "Địa lý",
+            "Tin học", "GDCD", "Công nghệ", "Khác"
+        ]);
+        var gradeOptions = optionsDocument.RootElement
+            .GetProperty("gradeLevels")
+            .EnumerateArray()
+            .Select(option => new
+            {
+                Value = option.GetProperty("value").GetString(),
+                Label = option.GetProperty("label").GetString()
+            })
+            .ToList();
+        gradeOptions.Select(option => option.Value).Should().Equal(
+            "Grade6", "Grade7", "Grade8", "Grade9", "Grade10",
+            "Grade11", "Grade12", "University", "College", "Other");
+        gradeOptions.Select(option => option.Value).Should().OnlyHaveUniqueItems();
+        gradeOptions.Single(option => option.Value == "Grade12").Label.Should().Be("12");
+        gradeOptions.Single(option => option.Value == "University").Label.Should().Be("Đại học");
+        gradeOptions.Single(option => option.Value == "College").Label.Should().Be("Cao đẳng");
+        gradeOptions.Single(option => option.Value == "Other").Label.Should().Be("Khác");
+
         // TEST 1: Unauthenticated Create Class -> 401
         var req1 = new HttpRequestMessage(HttpMethod.Post, "/api/classes")
         {
@@ -207,7 +259,7 @@ public sealed class E2EClassVerificationTests
             className = "Toán 12 ẢNH UPLOAD E2E",
             imageUrl = uploadedImageUrl,
             subjectId = subject.SubjectId,
-            gradeLevel = "12",
+            gradeLevel = "Grade12",
             description = "Lớp học toán với banner vừa upload",
             settings = new
             {
@@ -236,10 +288,13 @@ public sealed class E2EClassVerificationTests
 
         dbClass.Should().NotBeNull();
         dbClass!.ClassName.Should().Be("Toán 12 ẢNH UPLOAD E2E");
+        dbClass.NormalizedClassName.Should().Be(
+            ClassNameNormalizer.Normalize("Toán 12 ẢNH UPLOAD E2E"));
         dbClass.ImageUrl.Should().Be(uploadedImageUrl);
         dbClass.FeeType.Should().Be("Free");
         dbClass.FeeAmount.Should().Be(0m);
         dbClass.Status.Should().Be("Active");
+        dbClass.GradeLevel.Should().Be("12");
         dbClass.ClassSettings.Should().NotBeNull();
         dbClass.ClassSettings!.RequireStudentApproval.Should().BeTrue();
         dbClass.ClassSettings.AllowStudentLeave.Should().BeFalse();
@@ -248,6 +303,25 @@ public sealed class E2EClassVerificationTests
 
         var settingsCount = await db.ClassSettings.CountAsync(s => s.ClassId == createdClassId);
         settingsCount.Should().Be(1);
+
+        // TEST 9: Same teacher cannot create a case/whitespace-equivalent class name
+        var duplicateClassRequest = new HttpRequestMessage(HttpMethod.Post, "/api/classes")
+        {
+            Content = new StringContent(JsonSerializer.Serialize(new
+            {
+                className = "  toán   12 ảnh upload e2e  ",
+                subjectId = subject.SubjectId,
+                gradeLevel = "Grade12"
+            }), Encoding.UTF8, "application/json")
+        };
+        duplicateClassRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", teacherToken);
+        var duplicateClassResponse = await client.SendAsync(duplicateClassRequest);
+        duplicateClassResponse.StatusCode.Should().Be(HttpStatusCode.Conflict);
+
+        var duplicateCount = await db.Classes.CountAsync(classEntity =>
+            classEntity.TeacherId == dbClass.TeacherId &&
+            classEntity.NormalizedClassName == dbClass.NormalizedClassName);
+        duplicateCount.Should().Be(1);
     }
 
     private static async Task<string> RegisterAndLoginUser(HttpClient client, ApplicationDbContext db, string email, string password, string roleName, string fullName)

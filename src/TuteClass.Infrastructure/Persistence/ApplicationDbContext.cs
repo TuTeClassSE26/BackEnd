@@ -12,6 +12,8 @@ namespace TuteClass.Infrastructure.Persistence;
 public class ApplicationDbContext : DbContext, IUnitOfWork
 {
     private const string UsersEmailUniqueConstraint = "UX_Users_Email";
+    private const string ClassesTeacherNormalizedNameUniqueConstraint =
+        "UX_Classes_TeacherId_NormalizedClassName";
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
@@ -93,6 +95,12 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         {
             throw new ConflictException("An account with this email address already exists.");
         }
+        catch (DbUpdateException exception) when (IsClassNameUniqueViolation(exception))
+        {
+            throw new ConflictException(
+                "You already have a class with this name.",
+                "Class.DuplicateName");
+        }
     }
 
     private static bool IsUsersEmailUniqueViolation(DbUpdateException exception)
@@ -100,5 +108,12 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         {
             SqlState: PostgresErrorCodes.UniqueViolation,
             ConstraintName: UsersEmailUniqueConstraint
+        };
+
+    private static bool IsClassNameUniqueViolation(DbUpdateException exception)
+        => exception.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: ClassesTeacherNormalizedNameUniqueConstraint
         };
 }

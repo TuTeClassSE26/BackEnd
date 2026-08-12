@@ -862,6 +862,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("NormalizedClassName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -893,9 +898,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_Classes_TeacherId")
                         .HasFilter("\"IsDeleted\" = false");
 
-                    b.HasIndex("TeacherId", "ClassName")
+                    b.HasIndex("TeacherId", "NormalizedClassName")
                         .IsUnique()
-                        .HasDatabaseName("UX_Classes_TeacherId_ClassName")
+                        .HasDatabaseName("UX_Classes_TeacherId_NormalizedClassName")
                         .HasFilter("\"IsDeleted\" = false");
 
                     b.ToTable("Classes", (string)null);

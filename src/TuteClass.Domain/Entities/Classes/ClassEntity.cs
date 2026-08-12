@@ -13,6 +13,8 @@ public class ClassEntity : AuditableEntity
 
     public string ClassName { get; set; } = string.Empty;
 
+    public string NormalizedClassName { get; set; } = string.Empty;
+
     public string? ImageUrl { get; set; }
 
     /// <summary>
