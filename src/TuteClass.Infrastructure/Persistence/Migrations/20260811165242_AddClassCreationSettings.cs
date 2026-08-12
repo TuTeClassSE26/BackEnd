@@ -12,14 +12,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<string>(
-                name: "GradeLevel",
-                table: "Classes",
-                type: "character varying(50)",
-                maxLength: 50,
-                nullable: false,
-                defaultValue: "");
-
-            migrationBuilder.AddColumn<string>(
                 name: "ImageUrl",
                 table: "Classes",
                 type: "character varying(1000)",
@@ -53,10 +45,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "ClassSettings");
-
-            migrationBuilder.DropColumn(
-                name: "GradeLevel",
-                table: "Classes");
 
             migrationBuilder.DropColumn(
                 name: "ImageUrl",

@@ -1,6 +1,6 @@
 using FluentValidation;
 using TuteClass.Application.Services.Classes.Models;
-using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Classes.Validators;
 
@@ -23,8 +23,8 @@ public sealed class CreateClassInputValidator : AbstractValidator<CreateClassInp
         RuleFor(x => x.GradeLevel)
             .NotEmpty()
             .WithMessage("Grade level is required.")
-            .Must(GradeLevels.IsValid)
-            .WithMessage("Grade level must be one of the allowed values: Grade6, Grade7, Grade8, Grade9, Grade10, Grade11, Grade12, University, College, Other.");
+            .Must(ClassGradeLevels.IsValid)
+            .WithMessage("Grade level must be one of the allowed values: 1 through 12, University, College, or Other.");
 
         RuleFor(x => x.Description)
             .MaximumLength(2000)

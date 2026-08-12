@@ -1,7 +1,7 @@
 using FluentAssertions;
 using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Application.Services.Classes.Validators;
-using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.UnitTests.Services.Classes;
 
@@ -16,7 +16,7 @@ public sealed class CreateClassInputValidatorTests
             ClassName: "Toán 12A1",
             ImageUrl: "https://example.com/image.jpg",
             SubjectId: Guid.NewGuid(),
-            GradeLevel: GradeLevels.Grade12,
+            GradeLevel: ClassGradeLevels.Grade12,
             Description: "Lớp luyện thi đại học",
             Settings: new ClassSettingsInput());
 
@@ -34,7 +34,7 @@ public sealed class CreateClassInputValidatorTests
             ClassName: className!,
             ImageUrl: null,
             SubjectId: Guid.NewGuid(),
-            GradeLevel: GradeLevels.Grade12);
+            GradeLevel: ClassGradeLevels.Grade12);
 
         var result = _validator.Validate(input);
 
@@ -49,7 +49,7 @@ public sealed class CreateClassInputValidatorTests
             ClassName: "    ",
             ImageUrl: null,
             SubjectId: Guid.NewGuid(),
-            GradeLevel: GradeLevels.Grade12);
+            GradeLevel: ClassGradeLevels.Grade12);
 
         var result = _validator.Validate(input);
 
@@ -65,7 +65,7 @@ public sealed class CreateClassInputValidatorTests
             ClassName: longName,
             ImageUrl: null,
             SubjectId: Guid.NewGuid(),
-            GradeLevel: GradeLevels.Grade12);
+            GradeLevel: ClassGradeLevels.Grade12);
 
         var result = _validator.Validate(input);
 
@@ -80,7 +80,7 @@ public sealed class CreateClassInputValidatorTests
             ClassName: "Vật lý 10",
             ImageUrl: null,
             SubjectId: Guid.Empty,
-            GradeLevel: GradeLevels.Grade10);
+            GradeLevel: ClassGradeLevels.Grade10);
 
         var result = _validator.Validate(input);
 
@@ -109,16 +109,21 @@ public sealed class CreateClassInputValidatorTests
     }
 
     [Theory]
-    [InlineData(GradeLevels.Grade6)]
-    [InlineData(GradeLevels.Grade7)]
-    [InlineData(GradeLevels.Grade8)]
-    [InlineData(GradeLevels.Grade9)]
-    [InlineData(GradeLevels.Grade10)]
-    [InlineData(GradeLevels.Grade11)]
-    [InlineData(GradeLevels.Grade12)]
-    [InlineData(GradeLevels.University)]
-    [InlineData(GradeLevels.College)]
-    [InlineData(GradeLevels.Other)]
+    [InlineData(ClassGradeLevels.Grade1)]
+    [InlineData(ClassGradeLevels.Grade2)]
+    [InlineData(ClassGradeLevels.Grade3)]
+    [InlineData(ClassGradeLevels.Grade4)]
+    [InlineData(ClassGradeLevels.Grade5)]
+    [InlineData(ClassGradeLevels.Grade6)]
+    [InlineData(ClassGradeLevels.Grade7)]
+    [InlineData(ClassGradeLevels.Grade8)]
+    [InlineData(ClassGradeLevels.Grade9)]
+    [InlineData(ClassGradeLevels.Grade10)]
+    [InlineData(ClassGradeLevels.Grade11)]
+    [InlineData(ClassGradeLevels.Grade12)]
+    [InlineData(ClassGradeLevels.University)]
+    [InlineData(ClassGradeLevels.College)]
+    [InlineData(ClassGradeLevels.Other)]
     public void Validate_AllAllowedGradeLevels_ShouldBeValid(string gradeLevel)
     {
         var input = new CreateClassInput(

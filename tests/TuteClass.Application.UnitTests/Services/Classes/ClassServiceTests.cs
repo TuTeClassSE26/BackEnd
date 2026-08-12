@@ -11,6 +11,7 @@ using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Subjects;
 using TuteClass.Domain.Entities.Users;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.UnitTests.Services.Classes;
 
@@ -73,7 +74,7 @@ public sealed class ClassServiceTests
             ClassName: "Toán 12A1",
             ImageUrl: "https://example.com/image.jpg",
             SubjectId: subjectId,
-            GradeLevel: GradeLevels.Grade12,
+            GradeLevel: ClassGradeLevels.Grade12,
             Description: "Lớp chuyên toán",
             Settings: new ClassSettingsInput(
                 RequireStudentApproval: true,
@@ -92,7 +93,7 @@ public sealed class ClassServiceTests
         result.ImageUrl.Should().Be("https://example.com/image.jpg");
         result.Subject.SubjectId.Should().Be(subjectId);
         result.Subject.SubjectName.Should().Be("Toán Học");
-        result.GradeLevel.Should().Be(GradeLevels.Grade12);
+        result.GradeLevel.Should().Be(ClassGradeLevels.Grade12);
         result.Description.Should().Be("Lớp chuyên toán");
         result.Status.Should().Be("Active");
 
@@ -144,7 +145,7 @@ public sealed class ClassServiceTests
             ClassName: "Văn 10",
             ImageUrl: null,
             SubjectId: subjectId,
-            GradeLevel: GradeLevels.Grade10);
+            GradeLevel: ClassGradeLevels.Grade10);
 
         var sut = CreateSut(currentUser);
 
@@ -176,7 +177,7 @@ public sealed class ClassServiceTests
             ClassName: "Lý 11",
             ImageUrl: null,
             SubjectId: Guid.NewGuid(),
-            GradeLevel: GradeLevels.Grade11);
+            GradeLevel: ClassGradeLevels.Grade11);
 
         var sut = CreateSut(currentUser);
 
@@ -208,7 +209,7 @@ public sealed class ClassServiceTests
             ClassName: "Hóa 12",
             ImageUrl: null,
             SubjectId: missingSubjectId,
-            GradeLevel: GradeLevels.Grade12);
+            GradeLevel: ClassGradeLevels.Grade12);
 
         var sut = CreateSut(currentUser);
 
@@ -238,7 +239,7 @@ public sealed class ClassServiceTests
             ClassName: "Sử 10",
             ImageUrl: null,
             SubjectId: Guid.NewGuid(),
-            GradeLevel: GradeLevels.Grade10);
+            GradeLevel: ClassGradeLevels.Grade10);
 
         var sut = CreateSut(currentUser);
 
@@ -259,7 +260,7 @@ public sealed class ClassServiceTests
             ClassName: "Địa 10",
             ImageUrl: null,
             SubjectId: Guid.NewGuid(),
-            GradeLevel: GradeLevels.Grade10);
+            GradeLevel: ClassGradeLevels.Grade10);
 
         var sut = CreateSut(currentUser);
 
@@ -291,7 +292,7 @@ public sealed class ClassServiceTests
             ClassName: "Sinh 12",
             ImageUrl: null,
             SubjectId: subjectId,
-            GradeLevel: GradeLevels.Grade12,
+            GradeLevel: ClassGradeLevels.Grade12,
             Settings: null);
 
         var sut = CreateSut(currentUser);

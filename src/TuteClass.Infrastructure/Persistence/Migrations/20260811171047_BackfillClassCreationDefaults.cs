@@ -15,6 +15,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                 UPDATE "Classes"
                 SET "GradeLevel" = 'Other'
                 WHERE "GradeLevel" = '';
+
+                UPDATE "Classes"
+                SET "GradeLevel" = substring("GradeLevel" from 6)
+                WHERE "GradeLevel" ~ '^Grade([1-9]|1[0-2])$';
                 """);
 
             migrationBuilder.Sql(

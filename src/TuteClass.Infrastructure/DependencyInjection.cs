@@ -13,6 +13,7 @@ using TuteClass.Infrastructure.FileStorage;
 using TuteClass.Infrastructure.Identity;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Persistence.Interceptors;
+using TuteClass.Infrastructure.Persistence.Seeders;
 using TuteClass.Infrastructure.Repositories;
 using TuteClass.Infrastructure.Services;
 
@@ -24,6 +25,7 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        services.Configure<DatabaseOptions>(configuration.GetSection(DatabaseOptions.SectionName));
         services.Configure<AiServiceOptions>(configuration.GetSection(AiServiceOptions.SectionName));
         services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
         services.Configure<AuthLinkOptions>(configuration.GetSection(AuthLinkOptions.SectionName));
@@ -117,6 +119,12 @@ public static class DependencyInjection
         services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
         services.AddScoped<ICommunicationRepository, CommunicationRepository>();
         services.AddScoped<IAiRequestRepository, AiRequestRepository>();
+
+        services.AddScoped<IDataSeeder, RoleSeeder>();
+        services.AddScoped<IDataSeeder, SubjectSeeder>();
+        services.AddScoped<IDataSeeder, UserSeeder>();
+        services.AddScoped<IDataSeeder, ClassSeeder>();
+        services.AddScoped<DbSeeder>();
 
         return services;
     }

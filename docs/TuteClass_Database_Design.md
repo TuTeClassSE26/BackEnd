@@ -368,6 +368,16 @@ WHERE "IsDeleted" = false;
 
 Danh mục môn học chuẩn hóa — gom lớp, topic AI, ngân hàng đề theo môn.
 
+### Catalog mặc định hệ thống (seed)
+
+| SubjectName | NormalizedName |
+|---|---|
+| Toán | `toan` |
+| Lý | `ly` |
+| Hóa | `hoa` |
+| Anh | `anh` |
+| Văn | `van` |
+
 ### Fields
 
 | Field | Type | Description |
@@ -500,7 +510,7 @@ Lớp học của giáo viên theo môn — học phí, trạng thái, liên k�
 | SubjectId | uuid FK | Môn học |
 | ClassName | varchar(255) | Tên lớp |
 | ImageUrl | varchar(1000) null | URL ảnh đại diện lớp học |
-| GradeLevel | varchar(50) | Khối / Trình độ (Grade6..Grade12, University, College, Other) |
+| GradeLevel | varchar(20) | Cấp lớp: `1`…`12`, `University` (Đại học), `College` (Cao đẳng), `Other` |
 | Description | text null | Mô tả |
 | FeeType | varchar(30) | Free, PerSession, Monthly |
 | FeeAmount | decimal(12,2) | Mức học phí |
@@ -537,6 +547,7 @@ CREATE UNIQUE INDEX UX_Classes_TeacherId_ClassName
 ON "Classes"("TeacherId", "ClassName") WHERE "IsDeleted" = false;
 CREATE INDEX IX_Classes_TeacherId ON "Classes"("TeacherId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_Classes_SubjectId ON "Classes"("SubjectId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Classes_GradeLevel ON "Classes"("GradeLevel") WHERE "IsDeleted" = false;
 ```
 
 ---
@@ -1854,6 +1865,7 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 | IX_TeacherSubjects_SubjectId | TeacherSubjects | SubjectId | Lọc GV theo môn |
 | IX_SubjectRequests_Status | SubjectRequests | Status | Lọc request |
 | IX_Classes_TeacherId | Classes | TeacherId | Lớp của GV |
+| IX_Classes_GradeLevel | Classes | GradeLevel | Lọc lớp theo cấp |
 | IX_Classes_SubjectId | Classes | SubjectId | Lớp theo môn |
 | IX_ClassStudents_StudentId | ClassStudents | StudentId | Lớp của HS |
 | IX_SchedulePatterns_ClassId | SchedulePatterns | ClassId | Lịch lặp |
@@ -1927,6 +1939,7 @@ WHERE "Status" = 'Pending' AND "IsDeleted" = false;
 CREATE UNIQUE INDEX UX_Classes_TeacherId_ClassName ON "Classes"("TeacherId", "ClassName") WHERE "IsDeleted" = false;
 CREATE INDEX IX_Classes_TeacherId ON "Classes"("TeacherId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_Classes_SubjectId ON "Classes"("SubjectId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_Classes_GradeLevel ON "Classes"("GradeLevel") WHERE "IsDeleted" = false;
 CREATE UNIQUE INDEX UX_ClassStudents_ClassId_StudentId ON "ClassStudents"("ClassId", "StudentId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_ClassStudents_StudentId ON "ClassStudents"("StudentId") WHERE "IsDeleted" = false;
 CREATE UNIQUE INDEX UX_ClassInvitations_InviteCode ON "ClassInvitations"("InviteCode") WHERE "IsDeleted" = false;

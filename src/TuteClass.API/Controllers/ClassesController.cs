@@ -3,13 +3,14 @@ using Microsoft.AspNetCore.Mvc;
 using TuteClass.API.Contracts.Classes;
 using TuteClass.Application.Services.Classes;
 using TuteClass.Application.Services.Classes.Models;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.API.Controllers;
 
 /// <summary>
 /// REST API for Classes.
 /// </summary>
-[Authorize(Roles = "Teacher")]
+[Authorize(Roles = RoleNames.Teacher)]
 [ApiController]
 [Route("api/classes")]
 public sealed class ClassesController(IClassService service) : ControllerBase

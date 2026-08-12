@@ -1,4 +1,5 @@
 using TuteClass.Domain.Common;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Domain.Entities.Classes;
 
@@ -14,6 +15,9 @@ public class ClassEntity : AuditableEntity
 
     public string? ImageUrl { get; set; }
 
+    /// <summary>
+    /// Cấp lớp: "1"…"12", "University", "College" — xem <c>ClassGradeLevels</c>.
+    /// </summary>
     public string GradeLevel { get; set; } = string.Empty;
 
     public string? Description { get; set; }

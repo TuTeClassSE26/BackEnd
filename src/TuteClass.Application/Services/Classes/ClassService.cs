@@ -6,6 +6,7 @@ using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Classes;
 
@@ -47,7 +48,7 @@ public sealed class ClassService(
                 throw new NotFoundException("TeacherProfile", userId);
             }
 
-            if (user.Role?.RoleName != "Teacher")
+            if (user.Role?.RoleName != RoleNames.Teacher)
             {
                 throw new ForbiddenException("Only teachers are authorized to create classes.");
             }
@@ -71,9 +72,9 @@ public sealed class ClassService(
             ImageUrl = string.IsNullOrWhiteSpace(input.ImageUrl) ? null : input.ImageUrl.Trim(),
             GradeLevel = input.GradeLevel.Trim(),
             Description = string.IsNullOrWhiteSpace(input.Description) ? null : input.Description.Trim(),
-            FeeType = "Free",
+            FeeType = ClassFeeType.Free.ToString(),
             FeeAmount = 0m,
-            Status = "Active",
+            Status = ClassStatus.Active.ToString(),
             ClassSettings = new ClassSettings
             {
                 RequireStudentApproval = settingsInput.RequireStudentApproval,
@@ -131,7 +132,7 @@ public sealed class ClassService(
                 throw new NotFoundException("TeacherProfile", userId);
             }
 
-            if (user.Role?.RoleName != "Teacher")
+            if (user.Role?.RoleName != RoleNames.Teacher)
             {
                 throw new ForbiddenException("Only teachers are authorized to upload class images.");
             }

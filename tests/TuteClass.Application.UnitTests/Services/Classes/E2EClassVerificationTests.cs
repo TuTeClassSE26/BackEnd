@@ -83,7 +83,7 @@ public sealed class E2EClassVerificationTests
             {
                 className = "Test Class 401",
                 subjectId = subject.SubjectId,
-                gradeLevel = "Grade12"
+                gradeLevel = "12"
             }), Encoding.UTF8, "application/json")
         };
         var res1 = await client.SendAsync(req1);
@@ -96,7 +96,7 @@ public sealed class E2EClassVerificationTests
             {
                 className = "Test Class 403",
                 subjectId = subject.SubjectId,
-                gradeLevel = "Grade12"
+                gradeLevel = "12"
             }), Encoding.UTF8, "application/json")
         };
         req2.Headers.Authorization = new AuthenticationHeaderValue("Bearer", studentToken);
@@ -181,7 +181,7 @@ public sealed class E2EClassVerificationTests
             {
                 className = "Invalid Subject E2E",
                 subjectId = Guid.NewGuid(),
-                gradeLevel = "Grade12"
+                gradeLevel = "12"
             }), Encoding.UTF8, "application/json")
         };
         invalidSubjectReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", teacherToken);
@@ -207,7 +207,7 @@ public sealed class E2EClassVerificationTests
             className = "Toán 12 ẢNH UPLOAD E2E",
             imageUrl = uploadedImageUrl,
             subjectId = subject.SubjectId,
-            gradeLevel = "Grade12",
+            gradeLevel = "12",
             description = "Lớp học toán với banner vừa upload",
             settings = new
             {
