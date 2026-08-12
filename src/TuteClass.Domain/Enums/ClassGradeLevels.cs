@@ -28,6 +28,20 @@ public static class ClassGradeLevels
         University, College, Other
     ];
 
+    public static IReadOnlyList<ClassGradeLevel> CreateClassOptions { get; } =
+    [
+        ClassGradeLevel.Grade6,
+        ClassGradeLevel.Grade7,
+        ClassGradeLevel.Grade8,
+        ClassGradeLevel.Grade9,
+        ClassGradeLevel.Grade10,
+        ClassGradeLevel.Grade11,
+        ClassGradeLevel.Grade12,
+        ClassGradeLevel.University,
+        ClassGradeLevel.College,
+        ClassGradeLevel.Other
+    ];
+
     public static string ToStorageValue(this ClassGradeLevel level) => level switch
     {
         ClassGradeLevel.Grade1 => Grade1,
@@ -71,18 +85,30 @@ public static class ClassGradeLevels
     public static string ToDisplayName(this ClassGradeLevel level)
         => ToDisplayName(level.ToStorageValue());
 
+    public static string ToContractValue(this ClassGradeLevel level)
+        => level.ToString();
+
+    public static string ToCreateOptionLabel(this ClassGradeLevel level) => level switch
+    {
+        >= ClassGradeLevel.Grade1 and <= ClassGradeLevel.Grade12 => ((int)level).ToString(),
+        ClassGradeLevel.University => "Đại học",
+        ClassGradeLevel.College => "Cao đẳng",
+        ClassGradeLevel.Other => "Khác",
+        _ => throw new ArgumentOutOfRangeException(nameof(level), level, "Unsupported grade level.")
+    };
+
     public static bool IsValid(string? storageValue)
         => !string.IsNullOrWhiteSpace(storageValue) && All.Contains(storageValue);
 
-    public static bool TryParse(string? storageValue, out ClassGradeLevel level)
+    public static bool TryParse(string? value, out ClassGradeLevel level)
     {
         level = default;
-        if (string.IsNullOrWhiteSpace(storageValue))
+        if (string.IsNullOrWhiteSpace(value))
         {
             return false;
         }
 
-        level = storageValue switch
+        level = value switch
         {
             Grade1 => ClassGradeLevel.Grade1,
             Grade2 => ClassGradeLevel.Grade2,
@@ -99,9 +125,11 @@ public static class ClassGradeLevels
             University => ClassGradeLevel.University,
             College => ClassGradeLevel.College,
             Other => ClassGradeLevel.Other,
+            _ when Enum.TryParse<ClassGradeLevel>(value, ignoreCase: false, out var contractLevel) &&
+                   Enum.IsDefined(contractLevel) => contractLevel,
             _ => default
         };
 
-        return IsValid(storageValue);
+        return IsValid(value) || value == level.ToContractValue();
     }
 }

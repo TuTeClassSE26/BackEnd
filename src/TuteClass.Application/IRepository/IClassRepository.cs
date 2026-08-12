@@ -7,6 +7,11 @@ namespace TuteClass.Application.IRepository;
 /// </summary>
 public interface IClassRepository
 {
+    Task<bool> ExistsByTeacherAndNormalizedNameAsync(
+        Guid teacherId,
+        string normalizedClassName,
+        CancellationToken cancellationToken = default);
+
     Task AddAsync(ClassEntity classEntity, CancellationToken cancellationToken = default);
 
     Task<ClassEntity?> GetByIdWithDetailsAsync(Guid classId, CancellationToken cancellationToken = default);

@@ -11,6 +11,20 @@ namespace TuteClass.Infrastructure.Repositories;
 /// </summary>
 public sealed class ClassRepository(ApplicationDbContext context) : IClassRepository
 {
+    public Task<bool> ExistsByTeacherAndNormalizedNameAsync(
+        Guid teacherId,
+        string normalizedClassName,
+        CancellationToken cancellationToken = default)
+    {
+        return context.Classes
+            .AsNoTracking()
+            .AnyAsync(
+                classEntity =>
+                    classEntity.TeacherId == teacherId &&
+                    classEntity.NormalizedClassName == normalizedClassName,
+                cancellationToken);
+    }
+
     public async Task AddAsync(ClassEntity classEntity, CancellationToken cancellationToken = default)
     {
         await context.Classes.AddAsync(classEntity, cancellationToken);
@@ -42,6 +56,7 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
             .OrderBy(cs => cs.JoinedAt)
             .ToListAsync(cancellationToken);
     }
+
     public async Task<ClassEntity?> GetByIdAsync(
         Guid classId,
         CancellationToken cancellationToken = default)
