@@ -17,6 +17,11 @@ public sealed class AuthLinkBuilder(IOptions<AuthLinkOptions> options) : IAuthLi
         return BuildLink(options.PasswordResetPath, token);
     }
 
+    public string BuildClassInvitationLink(string token)
+    {
+        return BuildLink(options.ClassInvitationPath, token);
+    }
+
     private string BuildLink(string path, string token)
     {
         var baseUrl = string.IsNullOrWhiteSpace(options.FrontendBaseUrl)

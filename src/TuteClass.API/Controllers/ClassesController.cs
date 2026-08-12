@@ -89,4 +89,25 @@ public sealed class ClassesController(IClassService service) : ControllerBase
 
         return Ok(new UploadClassImageResponse(result.ImageUrl));
     }
+    [HttpPost("{classId:guid}/invitations")]
+    [ProducesResponseType(typeof(ClassInvitationDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ClassInvitationDto>> GenerateInvitation(
+        Guid classId,
+        [FromBody] GenerateClassInvitationRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GenerateInvitationAsync(
+            classId,
+            new GenerateClassInvitationInput(request.MaxUses, request.ExpiresAt),
+            cancellationToken);
+
+        return CreatedAtAction(
+            nameof(GenerateInvitation),
+            new { classId, invitationId = result.InvitationId },
+            result);
+    }
 }
