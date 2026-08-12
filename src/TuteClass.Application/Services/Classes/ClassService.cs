@@ -25,8 +25,10 @@ public sealed class ClassService(
     IValidator<CreateClassInput> createClassInputValidator,
     IValidator<UploadClassImageInput> uploadClassImageInputValidator,
     IValidator<GenerateClassInvitationInput> generateInvitationValidator,
+    IValidator<JoinClassInput> joinClassInputValidator,
     ISecureTokenGenerator tokenGenerator,
     IAuthLinkBuilder authLinkBuilder,
+    IDateTime dateTime,
     ILogger<ClassService> logger) : IClassService
 {
     private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB
@@ -354,27 +356,40 @@ public sealed class ClassService(
 
     private static StudentEnrolledClassDto MapEnrollment(ClassStudent enrollment)
     {
-        var cls = enrollment.Class;
+        var cls = GetLoadedClass(enrollment);
+        var subject = cls.Subject
+            ?? throw new NotFoundException("Class subject", cls.SubjectId);
+        var teacher = cls.Teacher
+            ?? throw new NotFoundException("Class teacher", cls.TeacherId);
+        var teacherUser = teacher.User
+            ?? throw new NotFoundException("Teacher user", teacher.UserId);
+
         return new StudentEnrolledClassDto(
             ClassId: cls.ClassId,
             ClassName: cls.ClassName,
-            SubjectName: cls.Subject.SubjectName,
+            SubjectName: subject.SubjectName,
             GradeLevel: cls.GradeLevel,
-            TeacherDisplayName: cls.Teacher.User.FullName,
+            TeacherDisplayName: teacherUser.FullName,
             EnrollmentStatus: ClassStudentStatus.Active.ToString());
     }
 
     private static StudentClassOverviewDetailDto MapOverview(ClassStudent enrollment)
     {
-        var cls = enrollment.Class;
+        var cls = GetLoadedClass(enrollment);
+        var subject = cls.Subject
+            ?? throw new NotFoundException("Class subject", cls.SubjectId);
+        var teacher = cls.Teacher
+            ?? throw new NotFoundException("Class teacher", cls.TeacherId);
+        var teacherUser = teacher.User
+            ?? throw new NotFoundException("Teacher user", teacher.UserId);
         var unavailable = new AvailabilityStubDto(Available: false);
 
         return new StudentClassOverviewDetailDto(
             ClassId: cls.ClassId,
             ClassName: cls.ClassName,
-            SubjectName: cls.Subject.SubjectName,
+            SubjectName: subject.SubjectName,
             GradeLevel: cls.GradeLevel,
-            TeacherDisplayName: cls.Teacher.User.FullName,
+            TeacherDisplayName: teacherUser.FullName,
             Kpis: new StudentOverviewKpisDto(
                 Grades: unavailable,
                 Tuition: unavailable,
@@ -393,6 +408,12 @@ public sealed class ClassService(
                     Available: false,
                     Events: [],
                     Upcoming: [])));
+    }
+
+    private static ClassEntity GetLoadedClass(ClassStudent enrollment)
+    {
+        return enrollment.Class
+            ?? throw new NotFoundException("Class enrollment class", enrollment.ClassId);
     }
 
     public async Task<ClassStudentsListDto> GetClassStudentsAsync(
@@ -860,4 +881,177 @@ public sealed class ClassService(
             invitation.IsActive,
             invitation.CreatedByUserId,
             invitation.CreatedAt);
+
+    public async Task<JoinClassResultDto> JoinClassAsync(
+        JoinClassInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await joinClassInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var userId = RequireUserId(currentUser);
+        var invitationFingerprint = GetInvitationFingerprint(input.Invitation.Trim());
+
+        logger.LogInformation(
+            "Join class requested; RequestedByUserId={RequestedByUserId}, InvitationFingerprint={InvitationFingerprint}",
+            userId,
+            invitationFingerprint);
+
+        var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
+            ?? throw new NotFoundException(nameof(User), userId);
+
+        if (user.StudentProfile is null)
+        {
+            logger.LogWarning(
+                "Join class rejected because current user has no student profile; " +
+                "RequestedByUserId={RequestedByUserId}, RoleName={RoleName}, InvitationFingerprint={InvitationFingerprint}",
+                userId,
+                user.Role?.RoleName,
+                invitationFingerprint);
+
+            throw new ForbiddenException("Only students can join classes.");
+        }
+
+        var invitationValue = input.Invitation.Trim();
+        var invitation = await classRepository.GetInvitationByCodeOrTokenAsync(invitationValue, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassInvitation), invitationValue);
+
+        logger.LogInformation(
+            "Join class invitation resolved; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
+            "InvitationId={InvitationId}, ClassId={ClassId}, IsActive={IsActive}, UsedCount={UsedCount}, " +
+            "MaxUses={MaxUses}, ExpiresAt={ExpiresAt}, HasLoadedClass={HasLoadedClass}, InvitationFingerprint={InvitationFingerprint}",
+            userId,
+            user.StudentProfile.StudentId,
+            invitation.InvitationId,
+            invitation.ClassId,
+            invitation.IsActive,
+            invitation.UsedCount,
+            invitation.MaxUses,
+            invitation.ExpiresAt,
+            invitation.Class is not null,
+            invitationFingerprint);
+
+        EnsureInvitationCanBeUsed(invitation);
+
+        var classEntity = invitation.Class
+            ?? throw new NotFoundException(nameof(ClassEntity), invitation.ClassId);
+
+        if (!string.Equals(classEntity.Status, ClassStatus.Active.ToString(), StringComparison.Ordinal))
+        {
+            logger.LogWarning(
+                "Join class rejected because class is not active; RequestedByUserId={RequestedByUserId}, " +
+                "StudentId={StudentId}, ClassId={ClassId}, ClassStatus={ClassStatus}, InvitationId={InvitationId}",
+                userId,
+                user.StudentProfile.StudentId,
+                classEntity.ClassId,
+                classEntity.Status,
+                invitation.InvitationId);
+
+            throw new BadRequestException(
+                "Only active classes can be joined.",
+                "Class.NotActive");
+        }
+
+        var studentId = user.StudentProfile.StudentId;
+        if (await classRepository.EnrollmentExistsAsync(classEntity.ClassId, studentId, cancellationToken))
+        {
+            logger.LogWarning(
+                "Join class rejected because enrollment already exists; RequestedByUserId={RequestedByUserId}, " +
+                "StudentId={StudentId}, ClassId={ClassId}, InvitationId={InvitationId}",
+                userId,
+                studentId,
+                classEntity.ClassId,
+                invitation.InvitationId);
+
+            throw new ConflictException(
+                "You have already joined this class.",
+                "ClassStudent.AlreadyJoined");
+        }
+
+        var joinedAt = dateTime.UtcNow;
+        var enrollment = new ClassStudent
+        {
+            ClassId = classEntity.ClassId,
+            StudentId = studentId,
+            JoinedAt = joinedAt,
+            Status = ClassStudentStatus.Active.ToString()
+        };
+
+        invitation.UsedCount++;
+
+        logger.LogInformation(
+            "Join class enrollment prepared; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
+            "ClassId={ClassId}, ClassStudentId={ClassStudentId}, InvitationId={InvitationId}, NewUsedCount={NewUsedCount}",
+            userId,
+            studentId,
+            classEntity.ClassId,
+            enrollment.ClassStudentId,
+            invitation.InvitationId,
+            invitation.UsedCount);
+
+        try
+        {
+            await classRepository.AddEnrollmentAsync(enrollment, cancellationToken);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(
+                exception,
+                "Join class failed while saving enrollment; RequestedByUserId={RequestedByUserId}, " +
+                "StudentId={StudentId}, ClassId={ClassId}, ClassStudentId={ClassStudentId}, " +
+                "InvitationId={InvitationId}, InvitationUsedCount={InvitationUsedCount}",
+                userId,
+                studentId,
+                classEntity.ClassId,
+                enrollment.ClassStudentId,
+                invitation.InvitationId,
+                invitation.UsedCount);
+            throw;
+        }
+
+        logger.LogInformation(
+            "Student joined class; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, ClassId={ClassId}, InvitationId={InvitationId}",
+            userId,
+            studentId,
+            classEntity.ClassId,
+            invitation.InvitationId);
+
+        return new JoinClassResultDto(
+            classEntity.ClassId,
+            enrollment.ClassStudentId,
+            studentId,
+            classEntity.ClassName,
+            enrollment.Status,
+            joinedAt);
+    }
+
+    private void EnsureInvitationCanBeUsed(ClassInvitation invitation)
+    {
+        if (!invitation.IsActive)
+        {
+            throw new BadRequestException(
+                "Invitation is inactive.",
+                "ClassInvitation.Inactive");
+        }
+
+        if (invitation.ExpiresAt is { } expiresAt && expiresAt <= dateTime.UtcNow)
+        {
+            throw new BadRequestException(
+                "Invitation has expired.",
+                "ClassInvitation.Expired");
+        }
+
+        if (invitation.MaxUses is { } maxUses && invitation.UsedCount >= maxUses)
+        {
+            throw new BadRequestException(
+                "Invitation usage limit has been reached.",
+                "ClassInvitation.MaxUsesReached");
+        }
+    }
+
+    private static string GetInvitationFingerprint(string invitation)
+    {
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(invitation));
+        return Convert.ToHexString(hash.AsSpan(0, 8));
+    }
 }

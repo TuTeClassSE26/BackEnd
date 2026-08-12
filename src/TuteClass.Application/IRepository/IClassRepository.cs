@@ -59,4 +59,17 @@ public interface IClassRepository
     Task<bool> InviteTokenExistsAsync(string inviteToken, CancellationToken cancellationToken = default);
 
     Task AddInvitationAsync(ClassInvitation invitation, CancellationToken cancellationToken = default);
+
+    Task<ClassInvitation?> GetInvitationByCodeOrTokenAsync(
+        string invitation,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> EnrollmentExistsAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
+    Task AddEnrollmentAsync(
+        ClassStudent enrollment,
+        CancellationToken cancellationToken = default);
 }

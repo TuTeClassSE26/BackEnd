@@ -34,4 +34,8 @@ public interface IClassService
         Guid classId,
         GenerateClassInvitationInput input,
         CancellationToken cancellationToken = default);
+
+    Task<JoinClassResultDto> JoinClassAsync(
+        JoinClassInput input,
+        CancellationToken cancellationToken = default);
 }
