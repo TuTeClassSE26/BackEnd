@@ -1,8 +1,17 @@
-﻿namespace TuteClass.Application.Services.Classes;
+using TuteClass.Application.Services.Classes.Models;
+
+namespace TuteClass.Application.Services.Classes;
 
 /// <summary>
-/// Skeleton for Classes use cases. Add methods here — do not create another service for this module.
+/// Service interface for Classes use cases.
 /// </summary>
 public interface IClassService
 {
+    Task<CreateClassResultDto> CreateClassAsync(
+        CreateClassInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<UploadClassImageResultDto> UploadClassImageAsync(
+        UploadClassImageInput input,
+        CancellationToken cancellationToken = default);
 }

@@ -18,5 +18,6 @@ public enum ClassGradeLevel
     Grade11 = 11,
     Grade12 = 12,
     University = 100,
-    College = 101
+    College = 101,
+    Other = 102
 }

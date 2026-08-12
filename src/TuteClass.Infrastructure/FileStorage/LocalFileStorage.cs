@@ -18,16 +18,24 @@ public sealed class LocalFileStorage(
         Stream content,
         string fileName,
         string contentType,
+        string subFolder = "avatars",
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
+        var safeSubFolder = ResolveSubFolder(subFolder);
+
         var extension = ResolveExtension(fileName, contentType);
         var storedFileName = $"{Guid.NewGuid():N}{extension}";
-        var relativeUnderUploads = Path.Combine("avatars", storedFileName);
+        var relativeUnderUploads = Path.Combine(safeSubFolder, storedFileName);
 
-        var root = GetRootDirectory();
-        var absolutePath = Path.Combine(root, relativeUnderUploads);
+        var root = Path.GetFullPath(GetRootDirectory());
+        var absolutePath = Path.GetFullPath(Path.Combine(root, relativeUnderUploads));
+        if (!IsDescendantOf(root, absolutePath))
+        {
+            throw new InvalidOperationException("The upload target is outside the configured storage root.");
+        }
+
         Directory.CreateDirectory(Path.GetDirectoryName(absolutePath)!);
 
         await using (var fileStream = new FileStream(
@@ -41,7 +49,7 @@ public sealed class LocalFileStorage(
             await content.CopyToAsync(fileStream, cancellationToken);
         }
 
-        var publicRelative = $"{_options.RequestPath.TrimEnd('/')}/avatars/{storedFileName}"
+        var publicRelative = $"{_options.RequestPath.TrimEnd('/')}/{safeSubFolder}/{storedFileName}"
             .Replace('\\', '/');
 
         return BuildPublicUrl(publicRelative);
@@ -116,38 +124,63 @@ public sealed class LocalFileStorage(
 
         var path = uri.IsAbsoluteUri ? uri.AbsolutePath : fileUrl;
         var requestPath = _options.RequestPath.TrimEnd('/');
-        if (!path.StartsWith(requestPath, StringComparison.OrdinalIgnoreCase))
+        if (!path.StartsWith($"{requestPath}/", StringComparison.OrdinalIgnoreCase))
         {
             return false;
         }
 
-        var relative = path[requestPath.Length..].TrimStart('/');
+        var relative = Uri.UnescapeDataString(path[requestPath.Length..]).TrimStart('/');
         if (string.IsNullOrWhiteSpace(relative) ||
-            relative.Contains("..", StringComparison.Ordinal))
+            relative.Contains("..", StringComparison.Ordinal) ||
+            Path.IsPathRooted(relative))
         {
             return false;
         }
 
         absolutePath = Path.GetFullPath(Path.Combine(GetRootDirectory(), relative.Replace('/', Path.DirectorySeparatorChar)));
         var rootFull = Path.GetFullPath(GetRootDirectory());
-        return absolutePath.StartsWith(rootFull, StringComparison.OrdinalIgnoreCase);
+        return IsDescendantOf(rootFull, absolutePath);
     }
 
     private static string ResolveExtension(string fileName, string contentType)
     {
-        var fromName = Path.GetExtension(fileName);
-        if (!string.IsNullOrWhiteSpace(fromName) && fromName.Length <= 10)
+        var canonicalExtension = contentType.Trim().ToLowerInvariant() switch
         {
-            return fromName.ToLowerInvariant();
-        }
-
-        return contentType.ToLowerInvariant() switch
-        {
-            "image/jpeg" => ".jpg",
+            "image/jpeg" or "image/jpg" => ".jpg",
             "image/png" => ".png",
             "image/webp" => ".webp",
             "image/gif" => ".gif",
-            _ => ".bin"
+            _ => null
         };
+
+        if (canonicalExtension is not null)
+        {
+            return canonicalExtension;
+        }
+
+        var fromName = Path.GetExtension(Path.GetFileName(fileName));
+        return !string.IsNullOrWhiteSpace(fromName) &&
+               fromName.Length <= 10 &&
+               fromName[1..].All(char.IsLetterOrDigit)
+            ? fromName.ToLowerInvariant()
+            : ".bin";
+    }
+
+    private static string ResolveSubFolder(string subFolder)
+    {
+        var candidate = subFolder?.Trim() ?? string.Empty;
+        return candidate.Length > 0 &&
+               candidate is not "." and not ".." &&
+               string.Equals(candidate, Path.GetFileName(candidate), StringComparison.Ordinal) &&
+               candidate.IndexOfAny(Path.GetInvalidFileNameChars()) < 0
+            ? candidate
+            : "uploads";
+    }
+
+    private static bool IsDescendantOf(string root, string candidate)
+    {
+        var rootWithSeparator = root.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) +
+                                Path.DirectorySeparatorChar;
+        return candidate.StartsWith(rootWithSeparator, StringComparison.OrdinalIgnoreCase);
     }
 }

@@ -5,48 +5,66 @@ namespace TuteClass.Domain.Enums;
 /// </summary>
 public static class ClassGradeLevels
 {
+    public const string Grade1 = "1";
+    public const string Grade2 = "2";
+    public const string Grade3 = "3";
+    public const string Grade4 = "4";
+    public const string Grade5 = "5";
+    public const string Grade6 = "6";
+    public const string Grade7 = "7";
+    public const string Grade8 = "8";
+    public const string Grade9 = "9";
+    public const string Grade10 = "10";
+    public const string Grade11 = "11";
+    public const string Grade12 = "12";
+    public const string University = "University";
+    public const string College = "College";
+    public const string Other = "Other";
+
     public static IReadOnlyList<string> All { get; } =
     [
-        "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12",
-        "University",
-        "College"
+        Grade1, Grade2, Grade3, Grade4, Grade5, Grade6,
+        Grade7, Grade8, Grade9, Grade10, Grade11, Grade12,
+        University, College, Other
     ];
 
     public static string ToStorageValue(this ClassGradeLevel level) => level switch
     {
-        ClassGradeLevel.Grade1 => "1",
-        ClassGradeLevel.Grade2 => "2",
-        ClassGradeLevel.Grade3 => "3",
-        ClassGradeLevel.Grade4 => "4",
-        ClassGradeLevel.Grade5 => "5",
-        ClassGradeLevel.Grade6 => "6",
-        ClassGradeLevel.Grade7 => "7",
-        ClassGradeLevel.Grade8 => "8",
-        ClassGradeLevel.Grade9 => "9",
-        ClassGradeLevel.Grade10 => "10",
-        ClassGradeLevel.Grade11 => "11",
-        ClassGradeLevel.Grade12 => "12",
-        ClassGradeLevel.University => "University",
-        ClassGradeLevel.College => "College",
+        ClassGradeLevel.Grade1 => Grade1,
+        ClassGradeLevel.Grade2 => Grade2,
+        ClassGradeLevel.Grade3 => Grade3,
+        ClassGradeLevel.Grade4 => Grade4,
+        ClassGradeLevel.Grade5 => Grade5,
+        ClassGradeLevel.Grade6 => Grade6,
+        ClassGradeLevel.Grade7 => Grade7,
+        ClassGradeLevel.Grade8 => Grade8,
+        ClassGradeLevel.Grade9 => Grade9,
+        ClassGradeLevel.Grade10 => Grade10,
+        ClassGradeLevel.Grade11 => Grade11,
+        ClassGradeLevel.Grade12 => Grade12,
+        ClassGradeLevel.University => University,
+        ClassGradeLevel.College => College,
+        ClassGradeLevel.Other => Other,
         _ => throw new ArgumentOutOfRangeException(nameof(level), level, "Unsupported grade level.")
     };
 
     public static string ToDisplayName(string storageValue) => storageValue switch
     {
-        "1" => "Lớp 1",
-        "2" => "Lớp 2",
-        "3" => "Lớp 3",
-        "4" => "Lớp 4",
-        "5" => "Lớp 5",
-        "6" => "Lớp 6",
-        "7" => "Lớp 7",
-        "8" => "Lớp 8",
-        "9" => "Lớp 9",
-        "10" => "Lớp 10",
-        "11" => "Lớp 11",
-        "12" => "Lớp 12",
-        "University" => "Đại học",
-        "College" => "Cao đẳng",
+        Grade1 => "Lớp 1",
+        Grade2 => "Lớp 2",
+        Grade3 => "Lớp 3",
+        Grade4 => "Lớp 4",
+        Grade5 => "Lớp 5",
+        Grade6 => "Lớp 6",
+        Grade7 => "Lớp 7",
+        Grade8 => "Lớp 8",
+        Grade9 => "Lớp 9",
+        Grade10 => "Lớp 10",
+        Grade11 => "Lớp 11",
+        Grade12 => "Lớp 12",
+        University => "Đại học",
+        College => "Cao đẳng",
+        Other => "Khác",
         _ => storageValue
     };
 
@@ -66,20 +84,21 @@ public static class ClassGradeLevels
 
         level = storageValue switch
         {
-            "1" => ClassGradeLevel.Grade1,
-            "2" => ClassGradeLevel.Grade2,
-            "3" => ClassGradeLevel.Grade3,
-            "4" => ClassGradeLevel.Grade4,
-            "5" => ClassGradeLevel.Grade5,
-            "6" => ClassGradeLevel.Grade6,
-            "7" => ClassGradeLevel.Grade7,
-            "8" => ClassGradeLevel.Grade8,
-            "9" => ClassGradeLevel.Grade9,
-            "10" => ClassGradeLevel.Grade10,
-            "11" => ClassGradeLevel.Grade11,
-            "12" => ClassGradeLevel.Grade12,
-            "University" => ClassGradeLevel.University,
-            "College" => ClassGradeLevel.College,
+            Grade1 => ClassGradeLevel.Grade1,
+            Grade2 => ClassGradeLevel.Grade2,
+            Grade3 => ClassGradeLevel.Grade3,
+            Grade4 => ClassGradeLevel.Grade4,
+            Grade5 => ClassGradeLevel.Grade5,
+            Grade6 => ClassGradeLevel.Grade6,
+            Grade7 => ClassGradeLevel.Grade7,
+            Grade8 => ClassGradeLevel.Grade8,
+            Grade9 => ClassGradeLevel.Grade9,
+            Grade10 => ClassGradeLevel.Grade10,
+            Grade11 => ClassGradeLevel.Grade11,
+            Grade12 => ClassGradeLevel.Grade12,
+            University => ClassGradeLevel.University,
+            College => ClassGradeLevel.College,
+            Other => ClassGradeLevel.Other,
             _ => default
         };
 
