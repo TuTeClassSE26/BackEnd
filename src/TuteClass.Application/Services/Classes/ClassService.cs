@@ -22,6 +22,9 @@ public sealed class ClassService(
     IFileStorage fileStorage,
     IValidator<CreateClassInput> createClassInputValidator,
     IValidator<UploadClassImageInput> uploadClassImageInputValidator,
+    IValidator<GenerateClassInvitationInput> generateInvitationValidator,
+    ISecureTokenGenerator tokenGenerator,
+    IAuthLinkBuilder authLinkBuilder,
     ILogger<ClassService> logger) : IClassService
 {
     private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB

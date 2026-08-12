@@ -23,9 +23,13 @@ public sealed class ClassServiceTests
     private readonly Mock<IUserRepository> _userRepositoryMock = new();
     private readonly Mock<IUnitOfWork> _unitOfWorkMock = new();
     private readonly Mock<IFileStorage> _fileStorageMock = new();
+    private readonly Mock<ISecureTokenGenerator> _tokenGeneratorMock = new();
+    private readonly Mock<IAuthLinkBuilder> _authLinkBuilderMock = new();
     private readonly Mock<ILogger<ClassService>> _loggerMock = new();
     private readonly CreateClassInputValidator _validator = new();
     private readonly UploadClassImageInputValidator _uploadImageValidator = new();
+    private readonly GenerateClassInvitationValidator _generateInvitationValidator =
+        new(Mock.Of<IDateTime>(x => x.UtcNow == new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc)));
 
     private ClassService CreateSut(ICurrentUser currentUser)
     {
@@ -38,6 +42,9 @@ public sealed class ClassServiceTests
             _fileStorageMock.Object,
             _validator,
             _uploadImageValidator,
+            _generateInvitationValidator,
+            _tokenGeneratorMock.Object,
+            _authLinkBuilderMock.Object,
             _loggerMock.Object);
     }
 
@@ -694,6 +701,9 @@ public sealed class ClassServiceTests
 
         return ((IEnumerable<KeyValuePair<string, object?>>)invocation.Arguments[2])
             .ToDictionary(item => item.Key, item => item.Value);
+    }
+
+    [Fact]
     public async Task GenerateInvitation_TeacherOwnsClass_CreatesInvitation()
     {
         var userId = Guid.NewGuid();
@@ -829,12 +839,16 @@ public sealed class ClassServiceTests
 
         return new ClassService(
             classRepository ?? Mock.Of<IClassRepository>(),
+            Mock.Of<ISubjectRepository>(),
             userRepository ?? Mock.Of<IUserRepository>(),
             unitOfWork ?? Mock.Of<IUnitOfWork>(),
             currentUser ?? MockCurrentUser.CreateAuthenticated(Guid.NewGuid()).Object,
+            Mock.Of<IFileStorage>(),
+            new CreateClassInputValidator(),
+            new UploadClassImageInputValidator(),
+            new GenerateClassInvitationValidator(dateTime.Object),
             tokenGenerator ?? Mock.Of<ISecureTokenGenerator>(),
             authLinkBuilder ?? Mock.Of<IAuthLinkBuilder>(),
-            new GenerateClassInvitationValidator(dateTime.Object),
             Mock.Of<ILogger<ClassService>>());
     }
 }
