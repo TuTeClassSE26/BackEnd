@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.08.11.1";
+    public const string CurrentVersion = "2026.08.12.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -28,6 +28,18 @@ public static class SeedConstants
     public static readonly Guid SubjectHoaId = Guid.Parse("33333333-3333-3333-3333-333333333303");
     public static readonly Guid SubjectAnhId = Guid.Parse("33333333-3333-3333-3333-333333333304");
     public static readonly Guid SubjectVanId = Guid.Parse("33333333-3333-3333-3333-333333333305");
+    public static readonly Guid SubjectSoHocId = Guid.Parse("33333333-3333-3333-3333-333333333306");
+    public static readonly Guid SubjectDaiSoId = Guid.Parse("33333333-3333-3333-3333-333333333307");
+    public static readonly Guid SubjectDaiSoVaGiaiTichId = Guid.Parse("33333333-3333-3333-3333-333333333308");
+    public static readonly Guid SubjectGiaiTichId = Guid.Parse("33333333-3333-3333-3333-333333333309");
+    public static readonly Guid SubjectHinhHocId = Guid.Parse("33333333-3333-3333-3333-333333333310");
+    public static readonly Guid SubjectSinhHocId = Guid.Parse("33333333-3333-3333-3333-333333333311");
+    public static readonly Guid SubjectLichSuId = Guid.Parse("33333333-3333-3333-3333-333333333312");
+    public static readonly Guid SubjectDiaLyId = Guid.Parse("33333333-3333-3333-3333-333333333313");
+    public static readonly Guid SubjectTinHocId = Guid.Parse("33333333-3333-3333-3333-333333333314");
+    public static readonly Guid SubjectGdcdId = Guid.Parse("33333333-3333-3333-3333-333333333315");
+    public static readonly Guid SubjectCongNgheId = Guid.Parse("33333333-3333-3333-3333-333333333316");
+    public static readonly Guid SubjectKhacId = Guid.Parse("33333333-3333-3333-3333-333333333317");
 
     public static readonly Guid TeacherSubjectToanId = Guid.Parse("44444444-4444-4444-4444-444444444401");
     public static readonly Guid TeacherSubjectAnhId = Guid.Parse("44444444-4444-4444-4444-444444444402");
@@ -55,7 +67,19 @@ public static class SeedConstants
         SubjectLyId,
         SubjectHoaId,
         SubjectAnhId,
-        SubjectVanId
+        SubjectVanId,
+        SubjectSoHocId,
+        SubjectDaiSoId,
+        SubjectDaiSoVaGiaiTichId,
+        SubjectGiaiTichId,
+        SubjectHinhHocId,
+        SubjectSinhHocId,
+        SubjectLichSuId,
+        SubjectDiaLyId,
+        SubjectTinHocId,
+        SubjectGdcdId,
+        SubjectCongNgheId,
+        SubjectKhacId
     ];
 
     public static readonly Guid[] SeedClassIds =

@@ -41,6 +41,177 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
+    public async Task GetCreateClassOptionsAsync_Teacher_ShouldMapSubjectsAndControlledGradeLevels()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var mathId = Guid.NewGuid();
+        var literatureId = Guid.NewGuid();
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        _userRepositoryMock
+            .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = teacherId, UserId = userId });
+        _subjectRepositoryMock
+            .Setup(x => x.GetAllActiveAsync(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new Subject { SubjectId = mathId, SubjectName = "Toán" },
+                new Subject { SubjectId = literatureId, SubjectName = "Ngữ văn" }
+            ]);
+
+        var result = await CreateSut(currentUser).GetCreateClassOptionsAsync();
+
+        result.Subjects.Should().Equal(
+            new SubjectOptionDto(mathId, "Toán"),
+            new SubjectOptionDto(literatureId, "Ngữ văn"));
+
+        result.GradeLevels.Select(option => option.Value).Should().Equal(
+            "Grade6",
+            "Grade7",
+            "Grade8",
+            "Grade9",
+            "Grade10",
+            "Grade11",
+            "Grade12",
+            "University",
+            "College",
+            "Other");
+        result.GradeLevels.Select(option => option.Value).Should().OnlyHaveUniqueItems();
+        result.GradeLevels.ToDictionary(option => option.Value, option => option.Label)
+            .Should().BeEquivalentTo(new Dictionary<string, string>
+            {
+                ["Grade6"] = "6",
+                ["Grade7"] = "7",
+                ["Grade8"] = "8",
+                ["Grade9"] = "9",
+                ["Grade10"] = "10",
+                ["Grade11"] = "11",
+                ["Grade12"] = "12",
+                ["University"] = "Đại học",
+                ["College"] = "Cao đẳng",
+                ["Other"] = "Khác"
+            });
+
+        _subjectRepositoryMock.Verify(
+            repository => repository.GetAllActiveAsync(It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Fact]
+    public async Task CreateClassAsync_ContractGradeLevel_ShouldPersistExistingStorageValue()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        _userRepositoryMock
+            .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = teacherId, UserId = userId });
+        _subjectRepositoryMock
+            .Setup(x => x.GetByIdAsync(subjectId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Subject { SubjectId = subjectId, SubjectName = "Toán" });
+
+        var result = await CreateSut(currentUser).CreateClassAsync(new CreateClassInput(
+            ClassName: "Toán 12",
+            ImageUrl: null,
+            SubjectId: subjectId,
+            GradeLevel: "Grade12"));
+
+        result.GradeLevel.Should().Be(ClassGradeLevels.Grade12);
+        _classRepositoryMock.Verify(repository => repository.AddAsync(
+            It.Is<ClassEntity>(classEntity => classEntity.GradeLevel == ClassGradeLevels.Grade12),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task CreateClassAsync_DuplicateNormalizedNameForSameTeacher_ShouldReturnConflictAndLogSafely()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        _userRepositoryMock
+            .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = teacherId, UserId = userId });
+        _subjectRepositoryMock
+            .Setup(x => x.GetByIdAsync(subjectId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Subject { SubjectId = subjectId, SubjectName = "Toán" });
+        _classRepositoryMock
+            .Setup(repository => repository.ExistsByTeacherAndNormalizedNameAsync(
+                teacherId,
+                "TOÁN 12 A1",
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+
+        const string requestedClassName = "  toán   12 a1  ";
+        var act = async () => await CreateSut(currentUser).CreateClassAsync(new CreateClassInput(
+            ClassName: requestedClassName,
+            ImageUrl: null,
+            SubjectId: subjectId,
+            GradeLevel: "Grade12"));
+
+        var exception = await act.Should().ThrowAsync<ConflictException>();
+        exception.Which.Code.Should().Be("Class.DuplicateName");
+        _classRepositoryMock.Verify(
+            repository => repository.AddAsync(
+                It.IsAny<ClassEntity>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
+        _unitOfWorkMock.Verify(
+            unitOfWork => unitOfWork.SaveChangesAsync(It.IsAny<CancellationToken>()),
+            Times.Never);
+
+        var warning = GetSingleLogState(LogLevel.Warning);
+        warning["RequestedByUserId"].Should().Be(userId);
+        warning["TeacherId"].Should().Be(teacherId);
+        warning["SubjectId"].Should().Be(subjectId);
+        warning["Outcome"].Should().Be("Class.DuplicateName");
+        warning["ClassNameFingerprint"]!.ToString().Should().HaveLength(16);
+        warning.Values.Should().NotContain(requestedClassName);
+        warning.Values.Should().NotContain("TOÁN 12 A1");
+    }
+
+    [Fact]
+    public async Task CreateClassAsync_SameNameOwnedByAnotherTeacher_ShouldCreateForCurrentTeacher()
+    {
+        var userId = Guid.NewGuid();
+        var currentTeacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        _userRepositoryMock
+            .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = currentTeacherId, UserId = userId });
+        _subjectRepositoryMock
+            .Setup(x => x.GetByIdAsync(subjectId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Subject { SubjectId = subjectId, SubjectName = "Toán" });
+        _classRepositoryMock
+            .Setup(repository => repository.ExistsByTeacherAndNormalizedNameAsync(
+                currentTeacherId,
+                "TOÁN 12 A1",
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        await CreateSut(currentUser).CreateClassAsync(new CreateClassInput(
+            ClassName: "Toán 12 A1",
+            ImageUrl: null,
+            SubjectId: subjectId,
+            GradeLevel: "Grade12"));
+
+        _classRepositoryMock.Verify(repository => repository.AddAsync(
+            It.Is<ClassEntity>(classEntity =>
+                classEntity.TeacherId == currentTeacherId &&
+                classEntity.NormalizedClassName == "TOÁN 12 A1"),
+            It.IsAny<CancellationToken>()), Times.Once);
+        _unitOfWorkMock.Verify(
+            unitOfWork => unitOfWork.SaveChangesAsync(It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Fact]
     public async Task CreateClassAsync_TeacherCreatesClassSuccessfully_ShouldReturn201Data()
     {
         // Arrange

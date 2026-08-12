@@ -23,8 +23,10 @@ public sealed class CreateClassInputValidator : AbstractValidator<CreateClassInp
         RuleFor(x => x.GradeLevel)
             .NotEmpty()
             .WithMessage("Grade level is required.")
-            .Must(ClassGradeLevels.IsValid)
-            .WithMessage("Grade level must be one of the allowed values: 1 through 12, University, College, or Other.");
+            .Must(value => ClassGradeLevels.TryParse(value, out _))
+            .WithMessage(
+                "Grade level must be one of the allowed values: Grade1 through Grade12, " +
+                "University, College, or Other.");
 
         RuleFor(x => x.Description)
             .MaximumLength(2000)

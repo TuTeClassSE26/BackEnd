@@ -12,6 +12,20 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
 {
     private readonly ApplicationDbContext _context = context;
 
+    public Task<bool> ExistsByTeacherAndNormalizedNameAsync(
+        Guid teacherId,
+        string normalizedClassName,
+        CancellationToken cancellationToken = default)
+    {
+        return _context.Classes
+            .AsNoTracking()
+            .AnyAsync(
+                classEntity =>
+                    classEntity.TeacherId == teacherId &&
+                    classEntity.NormalizedClassName == normalizedClassName,
+                cancellationToken);
+    }
+
     public async Task AddAsync(ClassEntity classEntity, CancellationToken cancellationToken = default)
     {
         await _context.Classes.AddAsync(classEntity, cancellationToken);

@@ -18,12 +18,24 @@ public sealed class ClassesController(IClassService service) : ControllerBase
 {
     private readonly IClassService _service = service;
 
+    [HttpGet("create-options")]
+    [ProducesResponseType(typeof(CreateClassOptionsDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<CreateClassOptionsDto>> GetCreateClassOptions(
+        CancellationToken cancellationToken)
+    {
+        var result = await _service.GetCreateClassOptionsAsync(cancellationToken);
+        return Ok(result);
+    }
+
     [HttpPost]
     [ProducesResponseType(typeof(CreateClassResultDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<CreateClassResultDto>> CreateClass(
         [FromBody] CreateClassRequest request,
         CancellationToken cancellationToken)

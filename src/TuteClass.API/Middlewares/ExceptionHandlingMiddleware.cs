@@ -136,6 +136,7 @@ public sealed class ExceptionHandlingMiddleware(
 
         if (statusCode is StatusCodes.Status401Unauthorized or
             StatusCodes.Status403Forbidden or
+            StatusCodes.Status409Conflict or
             StatusCodes.Status413PayloadTooLarge or
             StatusCodes.Status429TooManyRequests ||
             outcome.StartsWith("ClassImage.", StringComparison.Ordinal))
@@ -165,6 +166,11 @@ public sealed class ExceptionHandlingMiddleware(
         if (exception is ValidationException)
         {
             return "ValidationFailed";
+        }
+
+        if (exception is ConflictException conflictException)
+        {
+            return conflictException.Code;
         }
 
         if (exception is not null)
