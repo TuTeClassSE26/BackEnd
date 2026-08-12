@@ -88,9 +88,19 @@ public sealed class ClassService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "Class creation completed for {ClassId} by teacher {TeacherId}",
+            "Class creation completed for {ClassId} by teacher {TeacherId}; " +
+            "SubjectId={SubjectId}, GradeLevel={GradeLevel}, HasImage={HasImage}, " +
+            "RequireStudentApproval={RequireStudentApproval}, AllowStudentLeave={AllowStudentLeave}, " +
+            "AllowStudentViewGrades={AllowStudentViewGrades}, AllowFeedActivity={AllowFeedActivity}",
             classEntity.ClassId,
-            teacherProfile.TeacherId);
+            teacherProfile.TeacherId,
+            classEntity.SubjectId,
+            classEntity.GradeLevel,
+            classEntity.ImageUrl is not null,
+            classEntity.ClassSettings.RequireStudentApproval,
+            classEntity.ClassSettings.AllowStudentLeave,
+            classEntity.ClassSettings.AllowStudentViewGrades,
+            classEntity.ClassSettings.AllowFeedActivity);
 
         var settings = classEntity.ClassSettings!;
 
@@ -142,10 +152,14 @@ public sealed class ClassService(
 
         if (input.Content.CanSeek && input.Content.Length > MaxClassImageSizeBytes)
         {
-            throw new BadRequestException("Class image file size must be 5 MB or smaller.");
+            throw new BadRequestException(
+                "Class image file size must be 5 MB or smaller.",
+                "ClassImage.TooLarge");
         }
 
         await using var verifiedContent = await BufferAndValidateImageAsync(input, cancellationToken);
+        var imageFormat = DetectImageFormat(
+            verifiedContent.GetBuffer().AsSpan(0, checked((int)verifiedContent.Length)));
 
         var imageUrl = await fileStorage.UploadAsync(
             verifiedContent,
@@ -155,8 +169,12 @@ public sealed class ClassService(
             cancellationToken: cancellationToken);
 
         logger.LogInformation(
-            "Class image uploaded by teacher {TeacherId}",
-            teacherProfile.TeacherId);
+            "Class image upload completed for teacher {TeacherId}; " +
+            "SizeBytes={SizeBytes}, ImageFormat={ImageFormat}, ImagePath={ImagePath}",
+            teacherProfile.TeacherId,
+            verifiedContent.Length,
+            imageFormat,
+            GetSafePublicPath(imageUrl));
 
         return new UploadClassImageResultDto(imageUrl);
     }
@@ -180,7 +198,9 @@ public sealed class ClassService(
 
                 if (bufferedContent.Length + bytesRead > MaxClassImageSizeBytes)
                 {
-                    throw new BadRequestException("Class image file size must be 5 MB or smaller.");
+                    throw new BadRequestException(
+                        "Class image file size must be 5 MB or smaller.",
+                        "ClassImage.TooLarge");
                 }
 
                 await bufferedContent.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
@@ -188,7 +208,9 @@ public sealed class ClassService(
 
             if (bufferedContent.Length == 0)
             {
-                throw new BadRequestException("Class image file is required.");
+                throw new BadRequestException(
+                    "Class image file is required.",
+                    "ClassImage.Empty");
             }
 
             ValidateImageSignature(
@@ -239,8 +261,29 @@ public sealed class ClassService(
         if (!declarationsMatch)
         {
             throw new BadRequestException(
-                "Class image content must match its JPEG, PNG, or WebP file extension and content type.");
+                "Class image content must match its JPEG, PNG, or WebP file extension and content type.",
+                "ClassImage.ContentMismatch");
         }
+    }
+
+    private static string GetSafePublicPath(string imageUrl)
+    {
+        string publicPath;
+
+        if (Uri.TryCreate(imageUrl, UriKind.Absolute, out var absoluteUri))
+        {
+            publicPath = absoluteUri.AbsolutePath;
+        }
+        else
+        {
+            var queryIndex = imageUrl.IndexOfAny(['?', '#']);
+            publicPath = queryIndex >= 0 ? imageUrl[..queryIndex] : imageUrl;
+        }
+
+        return new string(publicPath
+            .Where(character => !char.IsControl(character))
+            .Take(1024)
+            .ToArray());
     }
 
     private static ClassImageFormat DetectImageFormat(ReadOnlySpan<byte> content)
