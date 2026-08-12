@@ -31,6 +31,8 @@ public sealed class ClassService(
 {
     private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB
     private const string DuplicateClassNameCode = "Class.DuplicateName";
+    private const int DefaultStudentPageSize = 20;
+    private const int MaxStudentPageSize = 100;
 
     public async Task<CreateClassOptionsDto> GetCreateClassOptionsAsync(
         CancellationToken cancellationToken = default)
@@ -311,7 +313,10 @@ public sealed class ClassService(
 
         if (enrollments.Count == 0)
         {
-            logger.LogInformation("Student {StudentId} has no active class enrollments.", studentId);
+            logger.LogInformation(
+                "Student class overview empty; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}",
+                userId,
+                studentId);
             return new StudentClassOverviewDto(
                 SelectedClassId: null,
                 Classes: [],
@@ -331,6 +336,15 @@ public sealed class ClassService(
 
         var classDtos = enrollments.Select(MapEnrollment).ToList();
         var overview = MapOverview(selected);
+
+        logger.LogInformation(
+            "Student class overview loaded; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
+            "SelectedClassId={SelectedClassId}, EnrollmentCount={EnrollmentCount}, RequestedClassId={RequestedClassId}",
+            userId,
+            studentId,
+            selected.ClassId,
+            enrollments.Count,
+            input.ClassId);
 
         return new StudentClassOverviewDto(
             SelectedClassId: selected.ClassId,
@@ -379,6 +393,202 @@ public sealed class ClassService(
                     Available: false,
                     Events: [],
                     Upcoming: [])));
+    }
+
+    public async Task<ClassStudentsListDto> GetClassStudentsAsync(
+        GetClassStudentsInput input,
+        CancellationToken cancellationToken = default)
+    {
+        var classEntity = await EnsureTeacherOwnsClassAsync(input.ClassId, cancellationToken);
+
+        var statusFilter = NormalizeEnrollmentStatusFilter(input.Status);
+        var page = input.Page < 1 ? 1 : input.Page;
+        var pageSize = input.PageSize < 1
+            ? DefaultStudentPageSize
+            : Math.Min(input.PageSize, MaxStudentPageSize);
+        var skip = (page - 1) * pageSize;
+
+        var (total, active, inactive) = await classRepository.GetEnrollmentCountsForClassAsync(
+            input.ClassId,
+            cancellationToken);
+
+        var (items, totalCount) = await classRepository.GetEnrollmentsForClassAsync(
+            input.ClassId,
+            statusFilter,
+            input.Q,
+            skip,
+            pageSize,
+            cancellationToken);
+
+        var unavailable = new AvailabilityStubDto(Available: false);
+
+        logger.LogInformation(
+            "Class student list loaded; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "ClassId={ClassId}, Page={Page}, PageSize={PageSize}, TotalCount={TotalCount}, " +
+            "ClassWideTotal={ClassWideTotal}, ActiveCount={ActiveCount}, InactiveCount={InactiveCount}, " +
+            "StatusFilter={StatusFilter}, HasQuery={HasQuery}",
+            currentUser.UserId,
+            classEntity.TeacherId,
+            classEntity.ClassId,
+            page,
+            pageSize,
+            totalCount,
+            total,
+            active,
+            inactive,
+            statusFilter,
+            !string.IsNullOrWhiteSpace(input.Q));
+
+        return new ClassStudentsListDto(
+            ClassId: classEntity.ClassId,
+            ClassName: classEntity.ClassName,
+            Summary: new ClassStudentsSummaryDto(
+                TotalStudents: total,
+                ActiveCount: active,
+                InactiveCount: inactive,
+                AvgAttendance: unavailable,
+                AvgScore: unavailable),
+            Items: items.Select(MapListItem).ToList(),
+            Page: page,
+            PageSize: pageSize,
+            TotalCount: totalCount);
+    }
+
+    public async Task<ClassStudentDetailDto> GetClassStudentDetailAsync(
+        GetClassStudentDetailInput input,
+        CancellationToken cancellationToken = default)
+    {
+        var classEntity = await EnsureTeacherOwnsClassAsync(input.ClassId, cancellationToken);
+
+        var enrollment = await classRepository.GetEnrollmentAsync(
+            input.ClassId,
+            input.StudentId,
+            cancellationToken)
+            ?? throw new NotFoundException("Class enrollment", input.StudentId);
+
+        logger.LogInformation(
+            "Class student detail loaded; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "ClassId={ClassId}, StudentId={StudentId}, EnrollmentStatus={EnrollmentStatus}",
+            currentUser.UserId,
+            classEntity.TeacherId,
+            classEntity.ClassId,
+            enrollment.StudentId,
+            enrollment.Status);
+
+        return MapDetail(classEntity, enrollment);
+    }
+
+    private async Task<ClassEntity> EnsureTeacherOwnsClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+        var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
+            ?? throw new NotFoundException("User", userId);
+
+        if (user.TeacherProfile is null)
+        {
+            logger.LogWarning(
+                "Class students access denied; missing teacher profile. RequestedByUserId={RequestedByUserId}, ClassId={ClassId}",
+                userId,
+                classId);
+            throw new ForbiddenException("Only teachers can view class students.");
+        }
+
+        var classEntity = await classRepository.GetByIdAsync(classId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassEntity), classId);
+
+        if (classEntity.TeacherId != user.TeacherProfile.TeacherId)
+        {
+            logger.LogWarning(
+                "Class students access denied; teacher does not own class. " +
+                "RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassId={ClassId}, OwnerTeacherId={OwnerTeacherId}",
+                userId,
+                user.TeacherProfile.TeacherId,
+                classId,
+                classEntity.TeacherId);
+            throw new ForbiddenException("You can only view students for your own classes.");
+        }
+
+        return classEntity;
+    }
+
+    private static string? NormalizeEnrollmentStatusFilter(string? status)
+    {
+        if (string.IsNullOrWhiteSpace(status))
+        {
+            return null;
+        }
+
+        var trimmed = status.Trim();
+        if (Enum.TryParse<ClassStudentStatus>(trimmed, ignoreCase: true, out var parsed))
+        {
+            return parsed.ToString();
+        }
+
+        throw new BadRequestException(
+            "Status must be Active, Left, or Removed.",
+            "ClassStudent.InvalidStatus");
+    }
+
+    private static ClassStudentListItemDto MapListItem(ClassStudent enrollment)
+    {
+        var user = enrollment.Student.User;
+        var unavailable = new AvailabilityStubDto(Available: false);
+
+        return new ClassStudentListItemDto(
+            StudentId: enrollment.StudentId,
+            FullName: user.FullName,
+            Email: user.Email,
+            AvatarUrl: user.AvatarUrl,
+            EnrollmentStatus: enrollment.Status,
+            JoinedAt: enrollment.JoinedAt,
+            Metrics: new ClassStudentListMetricsDto(
+                Attendance: unavailable,
+                Score: unavailable,
+                Homework: unavailable,
+                Fee: unavailable,
+                Insight: unavailable));
+    }
+
+    private static ClassStudentDetailDto MapDetail(ClassEntity classEntity, ClassStudent enrollment)
+    {
+        var student = enrollment.Student;
+        var user = student.User;
+        var unavailable = new AvailabilityStubDto(Available: false);
+
+        return new ClassStudentDetailDto(
+            ClassId: classEntity.ClassId,
+            ClassName: classEntity.ClassName,
+            GradeLevel: classEntity.GradeLevel,
+            StudentId: enrollment.StudentId,
+            FullName: user.FullName,
+            Email: user.Email,
+            Phone: user.Phone,
+            AvatarUrl: user.AvatarUrl,
+            EnrollmentStatus: enrollment.Status,
+            JoinedAt: enrollment.JoinedAt,
+            Profile: new ClassStudentProfileDto(
+                DateOfBirth: student.DateOfBirth,
+                SchoolName: student.SchoolName,
+                ParentName: student.ParentName,
+                ParentPhone: student.ParentPhone),
+            Summary: new ClassStudentDetailSummaryDto(
+                Score: unavailable,
+                Attendance: unavailable,
+                Rank: unavailable),
+            Tabs: new ClassStudentDetailTabsDto(
+                Overview: unavailable,
+                Progress: unavailable,
+                Homework: unavailable,
+                Messages: unavailable,
+                Notes: unavailable,
+                Tuition: unavailable));
     }
 
     private static async Task<MemoryStream> BufferAndValidateImageAsync(

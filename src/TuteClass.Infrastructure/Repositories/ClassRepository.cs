@@ -57,6 +57,85 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<(int Total, int Active, int Inactive)> GetEnrollmentCountsForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var activeStatus = ClassStudentStatus.Active.ToString();
+
+        var total = await context.ClassStudents
+            .AsNoTracking()
+            .CountAsync(cs => cs.ClassId == classId, cancellationToken);
+
+        var active = await context.ClassStudents
+            .AsNoTracking()
+            .CountAsync(
+                cs => cs.ClassId == classId && cs.Status == activeStatus,
+                cancellationToken);
+
+        return (total, active, total - active);
+    }
+
+    public async Task<(IReadOnlyList<ClassStudent> Items, int TotalCount)> GetEnrollmentsForClassAsync(
+        Guid classId,
+        string? status,
+        string? search,
+        int skip,
+        int take,
+        CancellationToken cancellationToken = default)
+    {
+        var query = context.ClassStudents
+            .AsNoTracking()
+            .Where(cs => cs.ClassId == classId);
+
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            var normalizedStatus = status.Trim();
+            query = query.Where(cs => cs.Status == normalizedStatus);
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            if (Guid.TryParse(term, out var studentId))
+            {
+                query = query.Where(cs => cs.StudentId == studentId);
+            }
+            else
+            {
+                query = query.Where(cs => cs.Student.User.FullName.Contains(term));
+            }
+        }
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var items = await query
+            .Include(cs => cs.Student)
+                .ThenInclude(s => s.User)
+            .OrderBy(cs => cs.Student.User.FullName)
+            .ThenBy(cs => cs.JoinedAt)
+            .Skip(skip)
+            .Take(take)
+            .ToListAsync(cancellationToken);
+
+        return (items, totalCount);
+    }
+
+    public async Task<ClassStudent?> GetEnrollmentAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassStudents
+            .AsNoTracking()
+            .Include(cs => cs.Student)
+                .ThenInclude(s => s.User)
+            .Include(cs => cs.Class)
+            .FirstOrDefaultAsync(
+                cs => cs.ClassId == classId && cs.StudentId == studentId,
+                cancellationToken);
+    }
+
     public async Task<ClassEntity?> GetByIdAsync(
         Guid classId,
         CancellationToken cancellationToken = default)
