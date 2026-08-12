@@ -23,6 +23,35 @@ public interface IClassRepository
     Task<IReadOnlyList<ClassStudent>> GetActiveEnrollmentsForStudentAsync(
         Guid studentId,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Class-wide enrollment counts (soft-deleted excluded by global filter).
+    /// Inactive = Left + Removed.
+    /// </summary>
+    Task<(int Total, int Active, int Inactive)> GetEnrollmentCountsForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Paged enrollments for a class. Includes Student → User.
+    /// Ordered by FullName, then JoinedAt.
+    /// </summary>
+    Task<(IReadOnlyList<ClassStudent> Items, int TotalCount)> GetEnrollmentsForClassAsync(
+        Guid classId,
+        string? status,
+        string? search,
+        int skip,
+        int take,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Single enrollment for class + student. Includes Student → User and Class.
+    /// </summary>
+    Task<ClassStudent?> GetEnrollmentAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
     Task<ClassEntity?> GetByIdAsync(Guid classId, CancellationToken cancellationToken = default);
 
     Task<bool> InviteCodeExistsAsync(string inviteCode, CancellationToken cancellationToken = default);
