@@ -18,4 +18,8 @@ public interface IClassService
     Task<StudentClassOverviewDto> GetStudentClassOverviewAsync(
         GetStudentClassOverviewInput input,
         CancellationToken cancellationToken = default);
+    Task<ClassInvitationDto> GenerateInvitationAsync(
+        Guid classId,
+        GenerateClassInvitationInput input,
+        CancellationToken cancellationToken = default);
 }
