@@ -11,13 +11,23 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<string>(
-                name: "GradeLevel",
-                table: "Classes",
-                type: "character varying(20)",
-                maxLength: 20,
-                nullable: false,
-                defaultValue: "");
+            migrationBuilder.Sql(
+                """
+                ALTER TABLE "Classes"
+                ADD COLUMN IF NOT EXISTS "GradeLevel" character varying(20) NOT NULL DEFAULT '';
+
+                UPDATE "Classes"
+                SET "GradeLevel" = 'Other'
+                WHERE "GradeLevel" = '';
+
+                UPDATE "Classes"
+                SET "GradeLevel" = substring("GradeLevel" from 6)
+                WHERE "GradeLevel" ~ '^Grade([1-9]|1[0-2])$';
+
+                ALTER TABLE "Classes"
+                ALTER COLUMN "GradeLevel" TYPE character varying(20),
+                ALTER COLUMN "GradeLevel" DROP DEFAULT;
+                """);
 
             migrationBuilder.CreateTable(
                 name: "__SeedHistory",
@@ -32,11 +42,12 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     table.PrimaryKey("PK___SeedHistory", x => x.Id);
                 });
 
-            migrationBuilder.CreateIndex(
-                name: "IX_Classes_GradeLevel",
-                table: "Classes",
-                column: "GradeLevel",
-                filter: "\"IsDeleted\" = false");
+            migrationBuilder.Sql(
+                """
+                CREATE INDEX IF NOT EXISTS "IX_Classes_GradeLevel"
+                ON "Classes" ("GradeLevel")
+                WHERE "IsDeleted" = false;
+                """);
         }
 
         /// <inheritdoc />
@@ -45,13 +56,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
             migrationBuilder.DropTable(
                 name: "__SeedHistory");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Classes_GradeLevel",
-                table: "Classes");
-
-            migrationBuilder.DropColumn(
-                name: "GradeLevel",
-                table: "Classes");
+            migrationBuilder.Sql(
+                """
+                DROP INDEX IF EXISTS "IX_Classes_GradeLevel";
+                ALTER TABLE "Classes" DROP COLUMN IF EXISTS "GradeLevel";
+                """);
         }
     }
 }

@@ -109,7 +109,8 @@ public sealed class UserProfileService(
             input.Content,
             input.FileName,
             input.ContentType,
-            cancellationToken);
+            subFolder: "avatars",
+            cancellationToken: cancellationToken);
 
         user.AvatarUrl = avatarUrl;
         await unitOfWork.SaveChangesAsync(cancellationToken);

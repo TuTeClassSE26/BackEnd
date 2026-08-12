@@ -31,6 +31,7 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
                 FeeType = ClassFeeType.Monthly.ToString(),
                 FeeAmount = 1_200_000m,
                 Status = ClassStatus.Active.ToString(),
+                ClassSettings = CreateDefaultSettings(),
                 CreatedByUserId = SeedConstants.TeacherUserId,
                 CreatedAt = now,
                 IsDeleted = false
@@ -50,6 +51,7 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
                 FeeType = ClassFeeType.PerSession.ToString(),
                 FeeAmount = 150_000m,
                 Status = ClassStatus.Active.ToString(),
+                ClassSettings = CreateDefaultSettings(),
                 CreatedByUserId = SeedConstants.TeacherUserId,
                 CreatedAt = now,
                 IsDeleted = false
@@ -104,4 +106,12 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
         await db.SaveChangesAsync(cancellationToken);
         logger.LogInformation("ClassSeeder: demo classes and memberships ready.");
     }
+
+    private static ClassSettings CreateDefaultSettings() => new()
+    {
+        RequireStudentApproval = false,
+        AllowStudentLeave = true,
+        AllowStudentViewGrades = false,
+        AllowFeedActivity = true
+    };
 }

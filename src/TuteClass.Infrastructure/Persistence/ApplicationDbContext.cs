@@ -28,6 +28,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<TeacherSubject> TeacherSubjects => Set<TeacherSubject>();
     public DbSet<SubjectRequest> SubjectRequests => Set<SubjectRequest>();
     public DbSet<ClassEntity> Classes => Set<ClassEntity>();
+    public DbSet<ClassSettings> ClassSettings => Set<ClassSettings>();
     public DbSet<ClassStudent> ClassStudents => Set<ClassStudent>();
     public DbSet<ClassInvitation> ClassInvitations => Set<ClassInvitation>();
     public DbSet<SchedulePattern> SchedulePatterns => Set<SchedulePattern>();

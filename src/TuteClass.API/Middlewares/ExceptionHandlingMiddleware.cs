@@ -1,4 +1,6 @@
+using System.Diagnostics;
 using System.Net;
+using System.Security.Claims;
 using System.Text.Json;
 using TuteClass.Application.Common.Exceptions;
 
@@ -10,20 +12,43 @@ public sealed class ExceptionHandlingMiddleware(
 {
     public async Task InvokeAsync(HttpContext context)
     {
+        var startedTimestamp = Stopwatch.GetTimestamp();
+        Exception? handledException = null;
+        var traceId = GetTraceId(context);
+
+        context.Response.OnStarting(() =>
+        {
+            context.Response.Headers.TryAdd("X-Trace-Id", traceId);
+            return Task.CompletedTask;
+        });
+
         try
         {
-            await next(context);
+            try
+            {
+                await next(context);
+            }
+            catch (Exception exception)
+            {
+                handledException = exception;
+                await HandleExceptionAsync(context, exception, traceId);
+            }
         }
-        catch (Exception exception)
+        finally
         {
-            await HandleExceptionAsync(context, exception);
+            LogRequestCompleted(
+                context,
+                Stopwatch.GetElapsedTime(startedTimestamp).TotalMilliseconds,
+                traceId,
+                handledException);
         }
     }
 
-    private async Task HandleExceptionAsync(HttpContext context, Exception exception)
+    private static async Task HandleExceptionAsync(
+        HttpContext context,
+        Exception exception,
+        string traceId)
     {
-        logger.LogError(exception, "Unhandled exception for {Method} {Path}", context.Request.Method, context.Request.Path);
-
         var (statusCode, title, errors) = exception switch
         {
             ValidationException validationException => (
@@ -41,6 +66,10 @@ public sealed class ExceptionHandlingMiddleware(
             UnauthorizedException unauthorizedException => (
                 (int)HttpStatusCode.Unauthorized,
                 unauthorizedException.Message,
+                (IDictionary<string, string[]>?)null),
+            ForbiddenException forbiddenException => (
+                (int)HttpStatusCode.Forbidden,
+                forbiddenException.Message,
                 (IDictionary<string, string[]>?)null),
             NotFoundException notFoundException => (
                 (int)HttpStatusCode.NotFound,
@@ -63,9 +92,96 @@ public sealed class ExceptionHandlingMiddleware(
         {
             status = statusCode,
             title,
-            errors
+            errors,
+            traceId
         };
 
-        await context.Response.WriteAsync(JsonSerializer.Serialize(payload));
+        await context.Response.WriteAsync(
+            JsonSerializer.Serialize(payload),
+            context.RequestAborted);
+    }
+
+    private void LogRequestCompleted(
+        HttpContext context,
+        double elapsedMilliseconds,
+        string traceId,
+        Exception? exception)
+    {
+        var statusCode = context.Response.StatusCode;
+        var outcome = GetOutcome(statusCode, exception);
+        var userId = context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        var logArguments = new object?[]
+        {
+            context.Request.Method,
+            context.Request.Path.Value,
+            statusCode,
+            elapsedMilliseconds,
+            traceId,
+            context.TraceIdentifier,
+            userId,
+            context.Request.ContentLength,
+            outcome
+        };
+
+        const string message =
+            "HTTP request completed: {Method} {Path} responded {StatusCode} in {ElapsedMilliseconds:F1} ms; " +
+            "TraceId={TraceId}, RequestId={RequestId}, UserId={UserId}, " +
+            "RequestContentLength={RequestContentLength}, Outcome={Outcome}";
+
+        if (statusCode >= StatusCodes.Status500InternalServerError)
+        {
+            logger.LogError(exception, message, logArguments);
+            return;
+        }
+
+        if (statusCode is StatusCodes.Status401Unauthorized or
+            StatusCodes.Status403Forbidden or
+            StatusCodes.Status413PayloadTooLarge or
+            StatusCodes.Status429TooManyRequests ||
+            outcome.StartsWith("ClassImage.", StringComparison.Ordinal))
+        {
+            logger.LogWarning(message, logArguments);
+            return;
+        }
+
+        logger.LogInformation(message, logArguments);
+    }
+
+    private static string GetTraceId(HttpContext context)
+    {
+        var activityTraceId = Activity.Current?.TraceId;
+        return activityTraceId is { } value && value != default
+            ? value.ToString()
+            : context.TraceIdentifier;
+    }
+
+    private static string GetOutcome(int statusCode, Exception? exception)
+    {
+        if (exception is BadRequestException badRequestException)
+        {
+            return badRequestException.Code;
+        }
+
+        if (exception is ValidationException)
+        {
+            return "ValidationFailed";
+        }
+
+        if (exception is not null)
+        {
+            return exception.GetType().Name;
+        }
+
+        return statusCode switch
+        {
+            StatusCodes.Status401Unauthorized => "Unauthorized",
+            StatusCodes.Status403Forbidden => "Forbidden",
+            StatusCodes.Status400BadRequest => "BadRequest",
+            StatusCodes.Status404NotFound => "NotFound",
+            StatusCodes.Status409Conflict => "Conflict",
+            StatusCodes.Status413PayloadTooLarge => "PayloadTooLarge",
+            >= StatusCodes.Status500InternalServerError => "ServerError",
+            _ => "Completed"
+        };
     }
 }

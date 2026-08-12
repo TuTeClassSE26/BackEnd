@@ -88,6 +88,10 @@ public sealed class DbSeeder(
     private async Task WipeSeedOwnedDataAsync(CancellationToken cancellationToken)
     {
         // Hard-delete seed-owned rows (reverse FK order) so unique indexes stay clean.
+        await db.ClassSettings
+            .Where(s => SeedConstants.SeedClassIds.Contains(s.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
         await db.ClassStudents
             .IgnoreQueryFilters()
             .Where(cs => SeedConstants.SeedClassIds.Contains(cs.ClassId))
