@@ -509,9 +509,10 @@ Lớp học của giáo viên theo môn — học phí, trạng thái, liên k�
 | TeacherId | uuid FK | Giáo viên chủ lớp |
 | SubjectId | uuid FK | Môn học |
 | ClassName | varchar(255) | Tên lớp |
-| GradeLevel | varchar(20) | Cấp lớp: `1`…`12`, `University` (Đại học), `College` (Cao đẳng) |
+| ImageUrl | varchar(1000) null | URL ảnh đại diện lớp học |
+| GradeLevel | varchar(20) | Cấp lớp: `1`…`12`, `University` (Đại học), `College` (Cao đẳng), `Other` |
 | Description | text null | Mô tả |
-| FeeType | varchar(30) | PerSession, Monthly |
+| FeeType | varchar(30) | Free, PerSession, Monthly |
 | FeeAmount | decimal(12,2) | Mức học phí |
 | Status | varchar(30) | Draft, Active, Completed, Archived |
 | IsDeleted | boolean | Xóa mềm |
@@ -527,6 +528,7 @@ Lớp học của giáo viên theo môn — học phí, trạng thái, liên k�
 ```text
 TeacherProfiles (1) ---- (N) Classes
 Subjects (1) ---- (N) Classes
+Classes (1) ---- (1) ClassSettings
 Classes (1) ---- (N) ClassStudents
 Classes (1) ---- (N) ClassInvitations
 Classes (1) ---- (N) SchedulePatterns
@@ -550,7 +552,31 @@ CREATE INDEX IX_Classes_GradeLevel ON "Classes"("GradeLevel") WHERE "IsDeleted" 
 
 ---
 
-## 5.2 ClassStudents
+## 5.2 ClassSettings
+
+### Mục đích
+
+Cấu hình thiết lập riêng cho từng lớp học (1:1 với `Classes`) — duyệt học sinh, cho phép rời lớp, xem điểm, hiển thị bảng tin.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| ClassId | uuid PK, FK | Khóa chính và khóa ngoại liên kết `Classes(ClassId)` |
+| RequireStudentApproval | boolean | Yêu cầu duyệt học sinh khi tham gia (Mặc định: false) |
+| AllowStudentLeave | boolean | Cho phép học sinh tự rời lớp (Mặc định: true) |
+| AllowStudentViewGrades | boolean | Cho phép học sinh xem bảng điểm (Mặc định: false) |
+| AllowFeedActivity | boolean | Bật/tắt bảng tin hoạt động (Mặc định: true) |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (1) ClassSettings
+```
+
+---
+
+## 5.3 ClassStudents
 
 ### Mục đích
 

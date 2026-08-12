@@ -195,7 +195,7 @@ public sealed class UserProfileServiceTests
         uow.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
 
         var storage = new Mock<IFileStorage>();
-        storage.Setup(x => x.UploadAsync(It.IsAny<Stream>(), "new.png", "image/png", It.IsAny<CancellationToken>()))
+        storage.Setup(x => x.UploadAsync(It.IsAny<Stream>(), "new.png", "image/png", It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("stub://new.png");
 
         var sut = CreateSut(

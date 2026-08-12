@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Classes;
 
@@ -13,11 +13,17 @@ public class ClassEntityConfiguration : IEntityTypeConfiguration<ClassEntity>
         builder.HasKey(c => c.ClassId);
 
         builder.Property(c => c.ClassName).HasMaxLength(255).IsRequired();
+        builder.Property(c => c.ImageUrl).HasMaxLength(1000);
         builder.Property(c => c.GradeLevel).HasMaxLength(20).IsRequired();
         builder.Property(c => c.Description);
         builder.Property(c => c.FeeType).HasMaxLength(30).IsRequired();
         builder.Property(c => c.FeeAmount).HasPrecision(12, 2);
         builder.Property(c => c.Status).HasMaxLength(30).IsRequired();
+
+        builder.HasOne(c => c.ClassSettings)
+            .WithOne(s => s.Class)
+            .HasForeignKey<ClassSettings>(s => s.ClassId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasIndex(c => c.GradeLevel)
             .HasDatabaseName("IX_Classes_GradeLevel")

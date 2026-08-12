@@ -28,6 +28,9 @@ services:
       AuthLinks__PasswordResetPath: "${AuthLinks__PasswordResetPath}"
       GoogleOAuth__ClientId: "${GoogleOAuth__ClientId}"
       JwtSettings__SecretKey: "${JwtSettings__SecretKey}"
+      Database__ApplyMigrationsOnStartup: "${Database__ApplyMigrationsOnStartup:-false}"
+      Database__SeedOnStartup: "${Database__SeedOnStartup:-false}"
+      Database__AllowReseed: "${Database__AllowReseed:-false}"
     depends_on:
       postgres:
         condition: service_healthy

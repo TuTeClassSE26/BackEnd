@@ -855,6 +855,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
@@ -963,6 +967,36 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasFilter("\"IsDeleted\" = false");
 
                     b.ToTable("ClassInvitations", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassSettings", b =>
+                {
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("AllowFeedActivity")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("AllowStudentLeave")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("AllowStudentViewGrades")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("RequireStudentApproval")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.HasKey("ClassId");
+
+                    b.ToTable("ClassSettings", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassStudent", b =>
@@ -2624,6 +2658,17 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("CreatedByUser");
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassSettings", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
+                        .WithOne("ClassSettings")
+                        .HasForeignKey("TuteClass.Domain.Entities.Classes.ClassSettings", "ClassId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Class");
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Classes.ClassStudent", b =>
                 {
                     b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
@@ -3009,6 +3054,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("ClassInvitations");
 
                     b.Navigation("ClassSessions");
+
+                    b.Navigation("ClassSettings");
 
                     b.Navigation("ClassStudents");
 
