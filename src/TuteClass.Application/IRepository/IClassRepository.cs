@@ -1,4 +1,4 @@
-﻿using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Classes;
 
 namespace TuteClass.Application.IRepository;
 
@@ -7,6 +7,10 @@ namespace TuteClass.Application.IRepository;
 /// </summary>
 public interface IClassRepository
 {
+    Task AddAsync(ClassEntity classEntity, CancellationToken cancellationToken = default);
+
+    Task<ClassEntity?> GetByIdWithDetailsAsync(Guid classId, CancellationToken cancellationToken = default);
+
     /// <summary>
     /// Active memberships for a student, ordered by JoinedAt ascending.
     /// Includes Class → Subject, Class → Teacher → User.

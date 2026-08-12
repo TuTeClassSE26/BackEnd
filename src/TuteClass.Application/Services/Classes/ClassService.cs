@@ -1,6 +1,8 @@
-﻿using Microsoft.Extensions.Logging;
+using FluentValidation;
+using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
+using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Domain.Entities.Classes;
@@ -9,19 +11,166 @@ using TuteClass.Domain.Enums;
 namespace TuteClass.Application.Services.Classes;
 
 /// <summary>
-/// Classes use cases. Extend this class — do not create a duplicate service.
+/// Service implementation for Classes use cases.
 /// </summary>
 public sealed class ClassService(
     IClassRepository classRepository,
+    ISubjectRepository subjectRepository,
     IUserRepository userRepository,
+    IUnitOfWork unitOfWork,
     ICurrentUser currentUser,
+    IFileStorage fileStorage,
+    IValidator<CreateClassInput> createClassInputValidator,
+    IValidator<UploadClassImageInput> uploadClassImageInputValidator,
     ILogger<ClassService> logger) : IClassService
 {
+    private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB
+
+    public async Task<CreateClassResultDto> CreateClassAsync(
+        CreateClassInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await createClassInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+
+        var teacherProfile = await userRepository.GetTeacherProfileByUserIdAsync(userId, cancellationToken);
+        if (teacherProfile is null)
+        {
+            var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken);
+            if (user is null)
+            {
+                throw new NotFoundException("TeacherProfile", userId);
+            }
+
+            if (user.Role?.RoleName != RoleNames.Teacher)
+            {
+                throw new ForbiddenException("Only teachers are authorized to create classes.");
+            }
+
+            throw new NotFoundException("TeacherProfile", userId);
+        }
+
+        var subject = await subjectRepository.GetByIdAsync(input.SubjectId, cancellationToken)
+            ?? throw new NotFoundException("Subject", input.SubjectId);
+
+        var trimmedClassName = input.ClassName.Trim();
+
+        var settingsInput = input.Settings ?? new ClassSettingsInput();
+
+        var classEntity = new ClassEntity
+        {
+            ClassId = Guid.NewGuid(),
+            TeacherId = teacherProfile.TeacherId,
+            SubjectId = subject.SubjectId,
+            ClassName = trimmedClassName,
+            ImageUrl = string.IsNullOrWhiteSpace(input.ImageUrl) ? null : input.ImageUrl.Trim(),
+            GradeLevel = input.GradeLevel.Trim(),
+            Description = string.IsNullOrWhiteSpace(input.Description) ? null : input.Description.Trim(),
+            FeeType = ClassFeeType.Free.ToString(),
+            FeeAmount = 0m,
+            Status = ClassStatus.Active.ToString(),
+            ClassSettings = new ClassSettings
+            {
+                RequireStudentApproval = settingsInput.RequireStudentApproval,
+                AllowStudentLeave = settingsInput.AllowStudentLeave,
+                AllowStudentViewGrades = settingsInput.AllowStudentViewGrades,
+                AllowFeedActivity = settingsInput.AllowFeedActivity
+            }
+        };
+
+        await classRepository.AddAsync(classEntity, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class creation completed for {ClassId} by teacher {TeacherId}",
+            classEntity.ClassId,
+            teacherProfile.TeacherId);
+
+        var settings = classEntity.ClassSettings!;
+
+        return new CreateClassResultDto(
+            classEntity.ClassId,
+            classEntity.ClassName,
+            classEntity.ImageUrl,
+            new SubjectSummaryDto(subject.SubjectId, subject.SubjectName),
+            classEntity.GradeLevel,
+            classEntity.Description,
+            classEntity.Status,
+            new ClassSettingsDto(
+                settings.RequireStudentApproval,
+                settings.AllowStudentLeave,
+                settings.AllowStudentViewGrades,
+                settings.AllowFeedActivity),
+            classEntity.CreatedAt);
+    }
+
+    public async Task<UploadClassImageResultDto> UploadClassImageAsync(
+        UploadClassImageInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await uploadClassImageInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+
+        var teacherProfile = await userRepository.GetTeacherProfileByUserIdAsync(userId, cancellationToken);
+        if (teacherProfile is null)
+        {
+            var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken);
+            if (user is null)
+            {
+                throw new NotFoundException("TeacherProfile", userId);
+            }
+
+            if (user.Role?.RoleName != RoleNames.Teacher)
+            {
+                throw new ForbiddenException("Only teachers are authorized to upload class images.");
+            }
+
+            throw new NotFoundException("TeacherProfile", userId);
+        }
+
+        if (input.Content.CanSeek && input.Content.Length > MaxClassImageSizeBytes)
+        {
+            throw new BadRequestException("Class image file size must be 5 MB or smaller.");
+        }
+
+        await using var verifiedContent = await BufferAndValidateImageAsync(input, cancellationToken);
+
+        var imageUrl = await fileStorage.UploadAsync(
+            verifiedContent,
+            input.FileName,
+            input.ContentType,
+            subFolder: "classes",
+            cancellationToken: cancellationToken);
+
+        logger.LogInformation(
+            "Class image uploaded by teacher {TeacherId}",
+            teacherProfile.TeacherId);
+
+        return new UploadClassImageResultDto(imageUrl);
+    }
+
     public async Task<StudentClassOverviewDto> GetStudentClassOverviewAsync(
         GetStudentClassOverviewInput input,
         CancellationToken cancellationToken = default)
     {
-        var userId = RequireUserId(currentUser);
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
 
         var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
             ?? throw new NotFoundException("User", userId);
@@ -106,13 +255,119 @@ public sealed class ClassService(
                     Upcoming: [])));
     }
 
-    private static Guid RequireUserId(ICurrentUser currentUser)
+    private static async Task<MemoryStream> BufferAndValidateImageAsync(
+        UploadClassImageInput input,
+        CancellationToken cancellationToken)
     {
-        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        var bufferedContent = new MemoryStream();
+        var buffer = new byte[81920];
+
+        try
         {
-            throw new UnauthorizedException();
+            while (true)
+            {
+                var bytesRead = await input.Content.ReadAsync(buffer, cancellationToken);
+                if (bytesRead == 0)
+                {
+                    break;
+                }
+
+                if (bufferedContent.Length + bytesRead > MaxClassImageSizeBytes)
+                {
+                    throw new BadRequestException("Class image file size must be 5 MB or smaller.");
+                }
+
+                await bufferedContent.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
+            }
+
+            if (bufferedContent.Length == 0)
+            {
+                throw new BadRequestException("Class image file is required.");
+            }
+
+            ValidateImageSignature(
+                bufferedContent.GetBuffer().AsSpan(0, checked((int)bufferedContent.Length)),
+                input.FileName,
+                input.ContentType);
+
+            bufferedContent.Position = 0;
+            return bufferedContent;
+        }
+        catch
+        {
+            await bufferedContent.DisposeAsync();
+            throw;
+        }
+    }
+
+    private static void ValidateImageSignature(
+        ReadOnlySpan<byte> content,
+        string fileName,
+        string contentType)
+    {
+        var detectedFormat = DetectImageFormat(content);
+        var extension = Path.GetExtension(fileName);
+
+        var declarationsMatch = detectedFormat switch
+        {
+            ClassImageFormat.Jpeg =>
+                extension.Equals(".jpg", StringComparison.OrdinalIgnoreCase) ||
+                extension.Equals(".jpeg", StringComparison.OrdinalIgnoreCase),
+            ClassImageFormat.Png => extension.Equals(".png", StringComparison.OrdinalIgnoreCase),
+            ClassImageFormat.WebP => extension.Equals(".webp", StringComparison.OrdinalIgnoreCase),
+            _ => false
+        };
+
+        var normalizedContentType = contentType.Trim();
+        declarationsMatch = declarationsMatch &&
+            (detectedFormat switch
+            {
+                ClassImageFormat.Jpeg =>
+                    normalizedContentType.Equals("image/jpeg", StringComparison.OrdinalIgnoreCase) ||
+                    normalizedContentType.Equals("image/jpg", StringComparison.OrdinalIgnoreCase),
+                ClassImageFormat.Png => normalizedContentType.Equals("image/png", StringComparison.OrdinalIgnoreCase),
+                ClassImageFormat.WebP => normalizedContentType.Equals("image/webp", StringComparison.OrdinalIgnoreCase),
+                _ => false
+            });
+
+        if (!declarationsMatch)
+        {
+            throw new BadRequestException(
+                "Class image content must match its JPEG, PNG, or WebP file extension and content type.");
+        }
+    }
+
+    private static ClassImageFormat DetectImageFormat(ReadOnlySpan<byte> content)
+    {
+        if (content.Length >= 3 &&
+            content[0] == 0xFF &&
+            content[1] == 0xD8 &&
+            content[2] == 0xFF)
+        {
+            return ClassImageFormat.Jpeg;
         }
 
-        return currentUser.UserId.Value;
+        if (content.Length >= 8 &&
+            content[..8].SequenceEqual(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }))
+        {
+            return ClassImageFormat.Png;
+        }
+
+        if (content.Length >= 12 &&
+            content[..4].SequenceEqual("RIFF"u8) &&
+            content.Slice(8, 4).SequenceEqual("WEBP"u8))
+        {
+            return ClassImageFormat.WebP;
+        }
+
+        return ClassImageFormat.Unknown;
+    }
+
+    private enum ClassImageFormat
+    {
+        Unknown,
+        Jpeg,
+        Png,
+        WebP
     }
 }

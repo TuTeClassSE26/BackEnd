@@ -1,4 +1,4 @@
-﻿using TuteClass.Application.Services.Classes.Models;
+using TuteClass.Application.Services.Classes.Models;
 
 namespace TuteClass.Application.Services.Classes;
 
@@ -7,6 +7,14 @@ namespace TuteClass.Application.Services.Classes;
 /// </summary>
 public interface IClassService
 {
+    Task<CreateClassResultDto> CreateClassAsync(
+        CreateClassInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<UploadClassImageResultDto> UploadClassImageAsync(
+        UploadClassImageInput input,
+        CancellationToken cancellationToken = default);
+
     Task<StudentClassOverviewDto> GetStudentClassOverviewAsync(
         GetStudentClassOverviewInput input,
         CancellationToken cancellationToken = default);

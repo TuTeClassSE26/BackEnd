@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Enums;
@@ -11,6 +11,20 @@ namespace TuteClass.Infrastructure.Repositories;
 /// </summary>
 public sealed class ClassRepository(ApplicationDbContext context) : IClassRepository
 {
+    public async Task AddAsync(ClassEntity classEntity, CancellationToken cancellationToken = default)
+    {
+        await context.Classes.AddAsync(classEntity, cancellationToken);
+    }
+
+    public async Task<ClassEntity?> GetByIdWithDetailsAsync(Guid classId, CancellationToken cancellationToken = default)
+    {
+        return await context.Classes
+            .Include(c => c.Subject)
+            .Include(c => c.Teacher)
+            .Include(c => c.ClassSettings)
+            .FirstOrDefaultAsync(c => c.ClassId == classId, cancellationToken);
+    }
+
     public async Task<IReadOnlyList<ClassStudent>> GetActiveEnrollmentsForStudentAsync(
         Guid studentId,
         CancellationToken cancellationToken = default)
