@@ -1,8 +1,10 @@
 using System.Text;
+using System.IdentityModel.Tokens.Jwt;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
@@ -82,6 +84,82 @@ public static class DependencyInjection
                 ValidateIssuerSigningKey = true,
                 IssuerSigningKey = signingKey,
                 ClockSkew = TimeSpan.FromSeconds(30)
+            };
+            options.Events = new JwtBearerEvents
+            {
+                OnMessageReceived = context =>
+                {
+                    var logger = context.HttpContext.RequestServices
+                        .GetRequiredService<ILoggerFactory>()
+                        .CreateLogger("JwtBearer");
+
+                    var authorization = context.Request.Headers.Authorization.ToString();
+                    if (string.IsNullOrWhiteSpace(authorization))
+                    {
+                        logger.LogWarning("JWT auth header is missing for {Path}.", context.Request.Path);
+                        return Task.CompletedTask;
+                    }
+
+                    var token = authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase)
+                        ? authorization["Bearer ".Length..].Trim()
+                        : authorization.Trim();
+
+                    logger.LogInformation(
+                        "JWT auth header received for {Path}. HeaderLength={HeaderLength}, TokenLength={TokenLength}, TokenPrefix={TokenPrefix}",
+                        context.Request.Path,
+                        authorization.Length,
+                        token.Length,
+                        token.Length >= 12 ? token[..12] : token);
+
+                    if (token.Count(c => c == '.') == 2)
+                    {
+                        var handler = new JwtSecurityTokenHandler();
+                        var jwt = handler.ReadJwtToken(token);
+                        logger.LogInformation(
+                            "JWT payload metadata. Issuer={Issuer}, Audiences={Audiences}, ValidFrom={ValidFrom}, ValidTo={ValidTo}",
+                            jwt.Issuer,
+                            string.Join(",", jwt.Audiences),
+                            jwt.ValidFrom,
+                            jwt.ValidTo);
+                    }
+                    else
+                    {
+                        logger.LogWarning("JWT token does not look like an access token. DotCount={DotCount}", token.Count(c => c == '.'));
+                    }
+
+                    return Task.CompletedTask;
+                },
+                OnAuthenticationFailed = context =>
+                {
+                    var logger = context.HttpContext.RequestServices
+                        .GetRequiredService<ILoggerFactory>()
+                        .CreateLogger("JwtBearer");
+
+                    logger.LogError(
+                        context.Exception,
+                        "JWT authentication failed for {Path}. ConfigIssuer={Issuer}, ConfigAudience={Audience}, HasSigningKey={HasSigningKey}, SecretKeyLength={SecretKeyLength}",
+                        context.HttpContext.Request.Path,
+                        jwtOptions.Issuer,
+                        jwtOptions.Audience,
+                        signingKey is not null,
+                        jwtOptions.SecretKey?.Length ?? 0);
+
+                    return Task.CompletedTask;
+                },
+                OnTokenValidated = context =>
+                {
+                    var logger = context.HttpContext.RequestServices
+                        .GetRequiredService<ILoggerFactory>()
+                        .CreateLogger("JwtBearer");
+
+                    logger.LogInformation(
+                        "JWT token validated for {Path}. UserId={UserId}, Role={Role}",
+                        context.HttpContext.Request.Path,
+                        context.Principal?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value,
+                        context.Principal?.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value);
+
+                    return Task.CompletedTask;
+                }
             };
         });
 
