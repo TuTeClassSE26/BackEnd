@@ -103,6 +103,44 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         return Ok(new UploadClassImageResponse(result.ImageUrl));
     }
 
+    [HttpGet("{classId:guid}/students")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassStudentsListDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassStudentsListDto>> GetClassStudents(
+        Guid classId,
+        [FromQuery] string? q,
+        [FromQuery] string? status,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await service.GetClassStudentsAsync(
+            new GetClassStudentsInput(classId, q, status, page, pageSize),
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpGet("{classId:guid}/students/{studentId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassStudentDetailDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassStudentDetailDto>> GetClassStudentDetail(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetClassStudentDetailAsync(
+            new GetClassStudentDetailInput(classId, studentId),
+            cancellationToken);
+        return Ok(result);
+    }
+
     [HttpPost("{classId:guid}/invitations")]
     [ProducesResponseType(typeof(ClassInvitationDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
