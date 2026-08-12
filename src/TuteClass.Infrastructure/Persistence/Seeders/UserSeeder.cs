@@ -129,6 +129,6 @@ public sealed class UserSeeder(
         await AddTeacherSubjectIfMissing(SeedConstants.TeacherSubjectAnhId, SeedConstants.SubjectAnhId);
         await db.SaveChangesAsync(cancellationToken);
 
-        logger.LogInformation("UserSeeder: demo admin/teacher/students ready. Password={Password}", SeedConstants.DemoPassword);
+        logger.LogInformation("UserSeeder: demo admin/teacher/students ready.");
     }
 }

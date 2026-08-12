@@ -114,6 +114,20 @@ public sealed class ClassServiceTests
             It.IsAny<CancellationToken>()), Times.Once);
 
         _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+
+        var log = GetSingleLogState(LogLevel.Information);
+        log["ClassId"].Should().Be(result.ClassId);
+        log["TeacherId"].Should().Be(teacherId);
+        log["SubjectId"].Should().Be(subjectId);
+        log["GradeLevel"].Should().Be(ClassGradeLevels.Grade12);
+        log["HasImage"].Should().Be(true);
+        log["RequireStudentApproval"].Should().Be(true);
+        log["AllowStudentLeave"].Should().Be(false);
+        log["AllowStudentViewGrades"].Should().Be(true);
+        log["AllowFeedActivity"].Should().Be(true);
+        log.Values.Should().NotContain("Toán 12A1");
+        log.Values.Should().NotContain("Lớp chuyên toán");
+        log.Values.Should().NotContain("https://example.com/image.jpg");
     }
 
     [Fact]
@@ -345,6 +359,14 @@ public sealed class ClassServiceTests
             "image/jpeg",
             "classes",
             It.IsAny<CancellationToken>()), Times.Once);
+
+        var log = GetSingleLogState(LogLevel.Information);
+        log["TeacherId"].Should().Be(teacherId);
+        log["SizeBytes"].Should().Be(4L);
+        log["ImageFormat"]!.ToString().Should().Be("Jpeg");
+        log["ImagePath"].Should().Be("/uploads/classes/a1b2c3d4.jpg");
+        log.Values.Should().NotContain("test.jpg");
+        log.Values.Should().NotContain(expectedPublicUrl);
     }
 
     [Fact]
@@ -660,5 +682,16 @@ public sealed class ClassServiceTests
             Status = ClassStudentStatus.Active.ToString(),
             Class = cls
         };
+    }
+
+    private IReadOnlyDictionary<string, object?> GetSingleLogState(LogLevel level)
+    {
+        var invocation = _loggerMock.Invocations.Single(call =>
+            call.Method.Name == nameof(ILogger.Log) &&
+            call.Arguments[0] is LogLevel actualLevel &&
+            actualLevel == level);
+
+        return ((IEnumerable<KeyValuePair<string, object?>>)invocation.Arguments[2])
+            .ToDictionary(item => item.Key, item => item.Value);
     }
 }

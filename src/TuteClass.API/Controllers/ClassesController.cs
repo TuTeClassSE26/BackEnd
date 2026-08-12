@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.API.Contracts.Classes;
+using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Classes;
 using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Domain.Enums;
@@ -76,7 +77,9 @@ public sealed class ClassesController(IClassService service) : ControllerBase
     {
         if (file is null || file.Length == 0)
         {
-            return BadRequest(new { status = 400, title = "Class image file is required." });
+            throw new BadRequestException(
+                "Class image file is required.",
+                "ClassImage.Empty");
         }
 
         await using var stream = file.OpenReadStream();

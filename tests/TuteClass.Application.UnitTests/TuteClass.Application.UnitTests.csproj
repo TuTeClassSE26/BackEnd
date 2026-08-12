@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\TuteClass.API\TuteClass.API.csproj" />
     <ProjectReference Include="..\..\src\TuteClass.Application\TuteClass.Application.csproj" />
     <ProjectReference Include="..\..\src\TuteClass.Infrastructure\TuteClass.Infrastructure.csproj" />
   </ItemGroup>
