@@ -114,13 +114,22 @@ public static class DependencyInjection
                     if (token.Count(c => c == '.') == 2)
                     {
                         var handler = new JwtSecurityTokenHandler();
-                        var jwt = handler.ReadJwtToken(token);
-                        logger.LogInformation(
-                            "JWT payload metadata. Issuer={Issuer}, Audiences={Audiences}, ValidFrom={ValidFrom}, ValidTo={ValidTo}",
-                            jwt.Issuer,
-                            string.Join(",", jwt.Audiences),
-                            jwt.ValidFrom,
-                            jwt.ValidTo);
+                        if (handler.CanReadToken(token))
+                        {
+                            var jwt = handler.ReadJwtToken(token);
+                            logger.LogInformation(
+                                "JWT payload metadata. Issuer={Issuer}, Audiences={Audiences}, ValidFrom={ValidFrom}, ValidTo={ValidTo}",
+                                jwt.Issuer,
+                                string.Join(",", jwt.Audiences),
+                                jwt.ValidFrom,
+                                jwt.ValidTo);
+                        }
+                        else
+                        {
+                            logger.LogWarning(
+                                "JWT token has compact token separators but cannot be read. TokenLength={TokenLength}",
+                                token.Length);
+                        }
                     }
                     else
                     {

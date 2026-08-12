@@ -25,6 +25,7 @@ public sealed class ClassServiceTests
     private readonly Mock<IFileStorage> _fileStorageMock = new();
     private readonly Mock<ISecureTokenGenerator> _tokenGeneratorMock = new();
     private readonly Mock<IAuthLinkBuilder> _authLinkBuilderMock = new();
+    private readonly Mock<IDateTime> _dateTimeMock = new();
     private readonly Mock<ILogger<ClassService>> _loggerMock = new();
     private readonly CreateClassInputValidator _validator = new();
     private readonly UploadClassImageInputValidator _uploadImageValidator = new();
@@ -43,8 +44,10 @@ public sealed class ClassServiceTests
             _validator,
             _uploadImageValidator,
             _generateInvitationValidator,
+            new JoinClassInputValidator(),
             _tokenGeneratorMock.Object,
             _authLinkBuilderMock.Object,
+            _dateTimeMock.Object,
             _loggerMock.Object);
     }
 
@@ -1285,16 +1288,191 @@ public sealed class ClassServiceTests
         await act.Should().ThrowAsync<TuteClass.Application.Common.Exceptions.ValidationException>();
     }
 
+    [Fact]
+    public async Task JoinClass_ValidInvitation_CreatesActiveEnrollmentAndIncrementsUsedCount()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var joinedAt = new DateTime(2026, 8, 11, 1, 2, 3, DateTimeKind.Utc);
+        var invitation = new ClassInvitation
+        {
+            InvitationId = Guid.NewGuid(),
+            ClassId = classId,
+            InviteCode = "12345678",
+            InviteToken = "token",
+            IsActive = true,
+            UsedCount = 1,
+            MaxUses = 3,
+            ExpiresAt = joinedAt.AddDays(1),
+            Class = new ClassEntity
+            {
+                ClassId = classId,
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString()
+            }
+        };
+
+        var classes = new Mock<IClassRepository>();
+        classes.Setup(x => x.GetInvitationByCodeOrTokenAsync("12345678", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(invitation);
+        classes.Setup(x => x.EnrollmentExistsAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                StudentProfile = new StudentProfile { StudentId = studentId, UserId = userId }
+            });
+
+        var uow = new Mock<IUnitOfWork>();
+        var dateTime = new Mock<IDateTime>();
+        dateTime.Setup(x => x.UtcNow).Returns(joinedAt);
+
+        var sut = CreateSut(
+            classes.Object,
+            users.Object,
+            uow.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            dateTime: dateTime.Object);
+
+        var result = await sut.JoinClassAsync(new JoinClassInput(" 12345678 "));
+
+        result.ClassId.Should().Be(classId);
+        result.StudentId.Should().Be(studentId);
+        result.ClassName.Should().Be("Toán 9A");
+        result.EnrollmentStatus.Should().Be(ClassStudentStatus.Active.ToString());
+        result.JoinedAt.Should().Be(joinedAt);
+        invitation.UsedCount.Should().Be(2);
+
+        classes.Verify(x => x.AddEnrollmentAsync(
+            It.Is<ClassStudent>(enrollment =>
+                enrollment.ClassId == classId &&
+                enrollment.StudentId == studentId &&
+                enrollment.Status == ClassStudentStatus.Active.ToString() &&
+                enrollment.JoinedAt == joinedAt),
+            It.IsAny<CancellationToken>()),
+            Times.Once);
+        uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task JoinClass_ExpiredInvitation_ThrowsBadRequest()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var now = new DateTime(2026, 8, 11, 1, 0, 0, DateTimeKind.Utc);
+
+        var classes = new Mock<IClassRepository>();
+        classes.Setup(x => x.GetInvitationByCodeOrTokenAsync("expired", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassInvitation
+            {
+                InviteCode = "expired",
+                IsActive = true,
+                ExpiresAt = now,
+                Class = new ClassEntity { ClassId = Guid.NewGuid(), Status = ClassStatus.Active.ToString() }
+            });
+
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                StudentProfile = new StudentProfile { StudentId = studentId, UserId = userId }
+            });
+
+        var dateTime = new Mock<IDateTime>();
+        dateTime.Setup(x => x.UtcNow).Returns(now);
+
+        var sut = CreateSut(
+            classes.Object,
+            users.Object,
+            currentUser: MockCurrentUser.CreateAuthenticated(userId).Object,
+            dateTime: dateTime.Object);
+
+        var act = () => sut.JoinClassAsync(new JoinClassInput("expired"));
+
+        var exception = await act.Should().ThrowAsync<BadRequestException>();
+        exception.Which.Code.Should().Be("ClassInvitation.Expired");
+    }
+
+    [Fact]
+    public async Task JoinClass_AlreadyEnrolled_ThrowsConflict()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        var classes = new Mock<IClassRepository>();
+        classes.Setup(x => x.GetInvitationByCodeOrTokenAsync("12345678", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassInvitation
+            {
+                InviteCode = "12345678",
+                IsActive = true,
+                Class = new ClassEntity
+                {
+                    ClassId = classId,
+                    Status = ClassStatus.Active.ToString()
+                }
+            });
+        classes.Setup(x => x.EnrollmentExistsAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                StudentProfile = new StudentProfile { StudentId = studentId, UserId = userId }
+            });
+
+        var sut = CreateSut(
+            classes.Object,
+            users.Object,
+            currentUser: MockCurrentUser.CreateAuthenticated(userId).Object);
+
+        var act = () => sut.JoinClassAsync(new JoinClassInput("12345678"));
+
+        var exception = await act.Should().ThrowAsync<ConflictException>();
+        exception.Which.Code.Should().Be("ClassStudent.AlreadyJoined");
+    }
+
+    [Fact]
+    public async Task JoinClass_NonStudent_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                TeacherProfile = new TeacherProfile { TeacherId = Guid.NewGuid(), UserId = userId }
+            });
+
+        var sut = CreateSut(
+            userRepository: users.Object,
+            currentUser: MockCurrentUser.CreateAuthenticated(userId).Object);
+
+        var act = () => sut.JoinClassAsync(new JoinClassInput("12345678"));
+
+        await act.Should().ThrowAsync<ForbiddenException>()
+            .WithMessage("Only students can join classes.");
+    }
+
     private static ClassService CreateSut(
         IClassRepository? classRepository = null,
         IUserRepository? userRepository = null,
         IUnitOfWork? unitOfWork = null,
         ICurrentUser? currentUser = null,
         ISecureTokenGenerator? tokenGenerator = null,
-        IAuthLinkBuilder? authLinkBuilder = null)
+        IAuthLinkBuilder? authLinkBuilder = null,
+        IDateTime? dateTime = null)
     {
-        var dateTime = new Mock<IDateTime>();
-        dateTime.Setup(x => x.UtcNow).Returns(new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc));
+        var defaultDateTime = new Mock<IDateTime>();
+        defaultDateTime.Setup(x => x.UtcNow).Returns(new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc));
+        dateTime ??= defaultDateTime.Object;
 
         return new ClassService(
             classRepository ?? Mock.Of<IClassRepository>(),
@@ -1305,9 +1483,11 @@ public sealed class ClassServiceTests
             Mock.Of<IFileStorage>(),
             new CreateClassInputValidator(),
             new UploadClassImageInputValidator(),
-            new GenerateClassInvitationValidator(dateTime.Object),
+            new GenerateClassInvitationValidator(dateTime),
+            new JoinClassInputValidator(),
             tokenGenerator ?? Mock.Of<ISecureTokenGenerator>(),
             authLinkBuilder ?? Mock.Of<IAuthLinkBuilder>(),
+            dateTime,
             Mock.Of<ILogger<ClassService>>());
     }
 }
