@@ -101,7 +101,7 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
-    public async Task GenerateInvitation_ClassBelongsToAnotherTeacher_ThrowsUnauthorized()
+    public async Task GenerateInvitation_ClassBelongsToAnotherTeacher_ThrowsForbidden()
     {
         var userId = Guid.NewGuid();
         var classId = Guid.NewGuid();
@@ -123,7 +123,7 @@ public sealed class ClassServiceTests
             classId,
             new GenerateClassInvitationInput(null, null));
 
-        await act.Should().ThrowAsync<UnauthorizedException>()
+        await act.Should().ThrowAsync<ForbiddenException>()
             .WithMessage("You can only generate invitations for your own classes.");
     }
 

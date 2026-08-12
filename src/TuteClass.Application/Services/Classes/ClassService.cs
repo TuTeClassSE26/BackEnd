@@ -48,7 +48,7 @@ public sealed class ClassService(
 
         if (classEntity.TeacherId != user.TeacherProfile.TeacherId)
         {
-            throw new UnauthorizedException("You can only generate invitations for your own classes.");
+            throw new ForbiddenException("You can only generate invitations for your own classes.");
         }
 
         var invitation = new ClassInvitation
