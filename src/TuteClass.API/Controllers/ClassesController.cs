@@ -9,16 +9,31 @@ using TuteClass.Domain.Enums;
 namespace TuteClass.API.Controllers;
 
 /// <summary>
-/// REST API for Classes.
+/// HTTP API for Classes. Add endpoints here — do not create another controller for this module.
 /// </summary>
-[Authorize(Roles = RoleNames.Teacher)]
+[Authorize]
 [ApiController]
 [Route("api/classes")]
 public sealed class ClassesController(IClassService service) : ControllerBase
 {
-    private readonly IClassService _service = service;
+    [HttpGet("student-overview")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(StudentClassOverviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<StudentClassOverviewDto>> GetStudentClassOverview(
+        [FromQuery] Guid? classId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetStudentClassOverviewAsync(
+            new GetStudentClassOverviewInput(classId),
+            cancellationToken);
+        return Ok(result);
+    }
 
     [HttpPost]
+    [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(CreateClassResultDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -44,12 +59,13 @@ public sealed class ClassesController(IClassService service) : ControllerBase
             request.Description,
             settingsInput);
 
-        var result = await _service.CreateClassAsync(input, cancellationToken);
+        var result = await service.CreateClassAsync(input, cancellationToken);
 
         return StatusCode(StatusCodes.Status201Created, result);
     }
 
     [HttpPost("images")]
+    [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(UploadClassImageResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -67,7 +83,7 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         }
 
         await using var stream = file.OpenReadStream();
-        var result = await _service.UploadClassImageAsync(
+        var result = await service.UploadClassImageAsync(
             new UploadClassImageInput(stream, file.FileName, file.ContentType),
             cancellationToken);
 

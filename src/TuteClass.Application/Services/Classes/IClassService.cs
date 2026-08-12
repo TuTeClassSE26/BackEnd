@@ -3,7 +3,7 @@ using TuteClass.Application.Services.Classes.Models;
 namespace TuteClass.Application.Services.Classes;
 
 /// <summary>
-/// Service interface for Classes use cases.
+/// Classes use cases. Add methods here — do not create another service for this module.
 /// </summary>
 public interface IClassService
 {
@@ -13,5 +13,9 @@ public interface IClassService
 
     Task<UploadClassImageResultDto> UploadClassImageAsync(
         UploadClassImageInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentClassOverviewDto> GetStudentClassOverviewAsync(
+        GetStudentClassOverviewInput input,
         CancellationToken cancellationToken = default);
 }
