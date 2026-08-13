@@ -55,6 +55,7 @@ public sealed class ClassServiceTests
             new CreateClassTodoInputValidator(),
             new UpdateClassTodoInputValidator(),
             _updateClassSettingsValidator,
+            new ChangeStudentClassInputValidator(),
             _tokenGeneratorMock.Object,
             _authLinkBuilderMock.Object,
             _dateTimeMock.Object,
@@ -134,7 +135,7 @@ public sealed class ClassServiceTests
             .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(
             [
-                new TeacherClassMineDto(classId, "Lớp Toán 9A", 2, null)
+                new TeacherClassMineDto(classId, "Lớp Toán 9A", 2, 1, null)
             ]);
 
         var result = await CreateSut(currentUser).GetMyClassesAsync();
@@ -1115,8 +1116,11 @@ public sealed class ClassServiceTests
                 classId,
                 null,
                 null,
+                null,
                 0,
                 20,
+                null,
+                null,
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync((
                 new List<ClassStudent>
@@ -1162,9 +1166,12 @@ public sealed class ClassServiceTests
             .Setup(x => x.GetEnrollmentsForClassAsync(
                 classId,
                 ClassStudentStatus.Active.ToString(),
+                null,
                 "Minh",
                 20,
                 20,
+                null,
+                null,
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync((new List<ClassStudent>(), 0));
 
@@ -1178,9 +1185,12 @@ public sealed class ClassServiceTests
             x => x.GetEnrollmentsForClassAsync(
                 classId,
                 ClassStudentStatus.Active.ToString(),
+                null,
                 "Minh",
                 20,
                 20,
+                null,
+                null,
                 It.IsAny<CancellationToken>()),
             Times.Once);
     }
@@ -1351,10 +1361,17 @@ public sealed class ClassServiceTests
         _classRepositoryMock
             .Setup(x => x.GetEnrollmentsForClassAsync(
                 classId,
-                ClassStudentStatus.Pending.ToString(),
+                null,
+                It.Is<IReadOnlyCollection<string>>(statuses =>
+                    statuses.Contains(ClassStudentStatus.Pending.ToString()) &&
+                    statuses.Contains(ClassStudentStatus.Active.ToString()) &&
+                    statuses.Contains(ClassStudentStatus.Rejected.ToString()) &&
+                    statuses.Count == 3),
                 "Minh",
                 0,
                 20,
+                "requestedAt",
+                "desc",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync((
                 new List<ClassStudent>
@@ -1369,7 +1386,7 @@ public sealed class ClassServiceTests
                 1));
 
         var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
-            .GetJoinRequestsAsync(new ClassJoinRequestsInput(classId, "Minh", 1, 20));
+            .GetJoinRequestsAsync(new ClassJoinRequestsInput(classId, "Minh", null, "requestedAt", "desc", 1, 20));
 
         result.ClassId.Should().Be(classId);
         result.ClassName.Should().Be("Lớp Toán 9A");
@@ -1474,6 +1491,272 @@ public sealed class ClassServiceTests
         await act.Should().ThrowAsync<ConflictException>()
             .Where(exception => exception.Code == "ClassJoinRequest.NotPending");
         _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ChangeStudentClass_HappyPath_RemovesSourceAndCreatesTargetActive()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var sourceClassId = Guid.NewGuid();
+        var targetClassId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var now = new DateTime(2026, 8, 13, 10, 0, 0, DateTimeKind.Utc);
+        var sourceEnrollment = CreateClassStudentMembership(
+            sourceClassId,
+            studentId,
+            "Bảo Khang",
+            "student2@test.com",
+            ClassStudentStatus.Active);
+
+        SetupTeacherUser(userId, teacherId);
+        _dateTimeMock.Setup(x => x.UtcNow).Returns(now);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(sourceClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = sourceClassId,
+                TeacherId = teacherId,
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(targetClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = targetClassId,
+                TeacherId = teacherId,
+                ClassName = "Toán 9B",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(sourceClassId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(sourceEnrollment);
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(targetClassId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ClassStudent?)null);
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .ChangeStudentClassAsync(sourceClassId, studentId, new ChangeStudentClassInput(targetClassId));
+
+        result.SourceStatus.Should().Be(ClassStudentStatus.Removed.ToString());
+        result.TargetStatus.Should().Be(ClassStudentStatus.Active.ToString());
+        result.SourceClassName.Should().Be("Toán 9A");
+        result.TargetClassName.Should().Be("Toán 9B");
+        result.JoinedAt.Should().Be(now);
+        sourceEnrollment.Status.Should().Be(ClassStudentStatus.Removed.ToString());
+        _classRepositoryMock.Verify(
+            x => x.AddEnrollmentAsync(
+                It.Is<ClassStudent>(e =>
+                    e.ClassId == targetClassId &&
+                    e.StudentId == studentId &&
+                    e.Status == ClassStudentStatus.Active.ToString()),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ChangeStudentClass_SameClass_ThrowsBadRequest()
+    {
+        var classId = Guid.NewGuid();
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(Guid.NewGuid()).Object)
+            .ChangeStudentClassAsync(classId, Guid.NewGuid(), new ChangeStudentClassInput(classId));
+
+        var exception = await act.Should().ThrowAsync<BadRequestException>();
+        exception.Which.Code.Should().Be("ClassStudent.SameClass");
+    }
+
+    [Fact]
+    public async Task ChangeStudentClass_TargetOwnedByOtherTeacher_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var sourceClassId = Guid.NewGuid();
+        var targetClassId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(sourceClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = sourceClassId,
+                TeacherId = teacherId,
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(targetClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = targetClassId,
+                TeacherId = Guid.NewGuid(),
+                ClassName = "Toán khác GV",
+                Status = ClassStatus.Active.ToString()
+            });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .ChangeStudentClassAsync(sourceClassId, studentId, new ChangeStudentClassInput(targetClassId));
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task ChangeStudentClass_SourceNotActive_ThrowsConflict()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var sourceClassId = Guid.NewGuid();
+        var targetClassId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(sourceClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = sourceClassId,
+                TeacherId = teacherId,
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(targetClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = targetClassId,
+                TeacherId = teacherId,
+                ClassName = "Toán 9B",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(sourceClassId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(CreateClassStudentMembership(
+                sourceClassId,
+                studentId,
+                "Bảo Khang",
+                "student2@test.com",
+                ClassStudentStatus.Left));
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .ChangeStudentClassAsync(sourceClassId, studentId, new ChangeStudentClassInput(targetClassId));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(e => e.Code == "ClassStudent.NotActive");
+    }
+
+    [Fact]
+    public async Task ChangeStudentClass_TargetAlreadyActive_ThrowsConflict()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var sourceClassId = Guid.NewGuid();
+        var targetClassId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(sourceClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = sourceClassId,
+                TeacherId = teacherId,
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(targetClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = targetClassId,
+                TeacherId = teacherId,
+                ClassName = "Toán 9B",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(sourceClassId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(CreateClassStudentMembership(
+                sourceClassId,
+                studentId,
+                "Minh Anh",
+                "student1@test.com",
+                ClassStudentStatus.Active));
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(targetClassId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(CreateClassStudentMembership(
+                targetClassId,
+                studentId,
+                "Minh Anh",
+                "student1@test.com",
+                ClassStudentStatus.Active));
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .ChangeStudentClassAsync(sourceClassId, studentId, new ChangeStudentClassInput(targetClassId));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(e => e.Code == "ClassStudent.AlreadyJoined");
+    }
+
+    [Fact]
+    public async Task ChangeStudentClass_TargetPreviouslyRemoved_ReactivatesEnrollment()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var sourceClassId = Guid.NewGuid();
+        var targetClassId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var now = new DateTime(2026, 8, 13, 11, 0, 0, DateTimeKind.Utc);
+        var sourceEnrollment = CreateClassStudentMembership(
+            sourceClassId,
+            studentId,
+            "Bảo Khang",
+            "student2@test.com",
+            ClassStudentStatus.Active);
+        var targetEnrollment = CreateClassStudentMembership(
+            targetClassId,
+            studentId,
+            "Bảo Khang",
+            "student2@test.com",
+            ClassStudentStatus.Removed);
+
+        SetupTeacherUser(userId, teacherId);
+        _dateTimeMock.Setup(x => x.UtcNow).Returns(now);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(sourceClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = sourceClassId,
+                TeacherId = teacherId,
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(targetClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = targetClassId,
+                TeacherId = teacherId,
+                ClassName = "Toán 9B",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(sourceClassId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(sourceEnrollment);
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(targetClassId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(targetEnrollment);
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .ChangeStudentClassAsync(sourceClassId, studentId, new ChangeStudentClassInput(targetClassId));
+
+        result.TargetStatus.Should().Be(ClassStudentStatus.Active.ToString());
+        targetEnrollment.Status.Should().Be(ClassStudentStatus.Active.ToString());
+        targetEnrollment.JoinedAt.Should().Be(now);
+        sourceEnrollment.Status.Should().Be(ClassStudentStatus.Removed.ToString());
+        _classRepositoryMock.Verify(
+            x => x.AddEnrollmentAsync(It.IsAny<ClassStudent>(), It.IsAny<CancellationToken>()),
+            Times.Never);
     }
 
     private void SetupTeacherUser(Guid userId, Guid teacherId)
@@ -2847,6 +3130,7 @@ public sealed class ClassServiceTests
             new CreateClassTodoInputValidator(),
             new UpdateClassTodoInputValidator(),
             new UpdateClassSettingsInputValidator(),
+            new ChangeStudentClassInputValidator(),
             tokenGenerator ?? Mock.Of<ISecureTokenGenerator>(),
             authLinkBuilder ?? Mock.Of<IAuthLinkBuilder>(),
             dateTime,

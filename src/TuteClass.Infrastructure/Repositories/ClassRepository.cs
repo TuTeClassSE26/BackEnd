@@ -31,6 +31,7 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         CancellationToken cancellationToken = default)
     {
         var active = ClassStudentStatus.Active.ToString();
+        var pending = ClassStudentStatus.Pending.ToString();
 
         return await context.Classes
             .AsNoTracking()
@@ -40,6 +41,7 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 c.ClassId,
                 c.ClassName,
                 c.ClassStudents.Count(cs => cs.Status == active),
+                c.ClassStudents.Count(cs => cs.Status == pending),
                 c.ImageUrl))
             .ToListAsync(cancellationToken);
     }
@@ -98,9 +100,12 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
     public async Task<(IReadOnlyList<ClassStudent> Items, int TotalCount)> GetEnrollmentsForClassAsync(
         Guid classId,
         string? status,
+        IReadOnlyCollection<string>? statuses,
         string? search,
         int skip,
         int take,
+        string? sortBy,
+        string? sortDirection,
         CancellationToken cancellationToken = default)
     {
         var query = context.ClassStudents
@@ -112,27 +117,30 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
             var normalizedStatus = status.Trim();
             query = query.Where(cs => cs.Status == normalizedStatus);
         }
+        else if (statuses is { Count: > 0 })
+        {
+            query = query.Where(cs => statuses.Contains(cs.Status));
+        }
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var term = search.Trim();
-            if (Guid.TryParse(term, out var studentId))
-            {
-                query = query.Where(cs => cs.StudentId == studentId);
-            }
-            else
-            {
-                query = query.Where(cs => cs.Student.User.FullName.Contains(term));
-            }
+            var term = search.Trim().ToLower();
+            query = query.Where(cs =>
+                cs.Student.User.FullName.ToLower().Contains(term) ||
+                cs.Student.User.Email.ToLower().Contains(term));
         }
 
         var totalCount = await query.CountAsync(cancellationToken);
 
-        var items = await query
+        var orderedQuery = string.Equals(sortBy, "requestedAt", StringComparison.OrdinalIgnoreCase)
+            ? string.Equals(sortDirection, "desc", StringComparison.OrdinalIgnoreCase)
+                ? query.OrderByDescending(cs => cs.JoinedAt).ThenBy(cs => cs.Student.User.FullName)
+                : query.OrderBy(cs => cs.JoinedAt).ThenBy(cs => cs.Student.User.FullName)
+            : query.OrderBy(cs => cs.Student.User.FullName).ThenBy(cs => cs.JoinedAt);
+
+        var items = await orderedQuery
             .Include(cs => cs.Student)
                 .ThenInclude(s => s.User)
-            .OrderBy(cs => cs.Student.User.FullName)
-            .ThenBy(cs => cs.JoinedAt)
             .Skip(skip)
             .Take(take)
             .ToListAsync(cancellationToken);

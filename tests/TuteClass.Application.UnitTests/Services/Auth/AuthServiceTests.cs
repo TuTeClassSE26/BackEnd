@@ -276,12 +276,194 @@ public sealed class AuthServiceTests
         var result = await sut.GoogleLoginAsync(new GoogleLoginInput("id-token", "Teacher"));
 
         result.User.RoleName.Should().Be("Teacher");
+        result.User.IsFirstLogin.Should().BeTrue();
         users.Verify(x => x.AddAsync(
             It.Is<User>(user =>
                 user.RoleId == role.RoleId &&
                 user.TeacherProfile != null &&
                 user.StudentProfile == null),
             It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Login_FirstSuccessfulLogin_ReturnsIsFirstLoginTrue()
+    {
+        var userId = Guid.NewGuid();
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByEmailWithRoleAsync("a@test.com", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                Email = "a@test.com",
+                FullName = "User A",
+                PasswordHash = "hash",
+                Status = "Active",
+                EmailVerified = true,
+                LastLoginAt = null,
+                Role = new Role { RoleName = "Student" }
+            });
+        users.Setup(x => x.TryMarkFirstLoginAsync(userId, It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+
+        var hasher = new Mock<IPasswordHasher>();
+        hasher.Setup(x => x.Verify("password1", "hash")).Returns(true);
+
+        var tokenService = new Mock<ITokenService>();
+        tokenService.Setup(x => x.GenerateAccessToken(It.IsAny<User>(), "Student"))
+            .Returns(new AccessTokenResult("access-token", DateTime.UtcNow.AddMinutes(15)));
+        tokenService.Setup(x => x.GenerateRefreshToken()).Returns("refresh-token");
+        tokenService.Setup(x => x.HashRefreshToken("refresh-token")).Returns("refresh-hash");
+        tokenService.Setup(x => x.RefreshTokenExpirationDays).Returns(7);
+
+        var sut = CreateSut(
+            users.Object,
+            uow: Mock.Of<IUnitOfWork>(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()) == Task.FromResult(1)),
+            passwordHasher: hasher.Object,
+            tokenService: tokenService.Object);
+
+        var result = await sut.LoginAsync(new LoginInput("a@test.com", "password1"));
+
+        result.User.IsFirstLogin.Should().BeTrue();
+        users.Verify(
+            x => x.TryMarkFirstLoginAsync(userId, It.IsAny<DateTime>(), It.IsAny<CancellationToken>()),
+            Times.Once);
+        users.Verify(
+            x => x.SetLastLoginAtAsync(It.IsAny<Guid>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task Login_SubsequentLogin_ReturnsIsFirstLoginFalse()
+    {
+        var userId = Guid.NewGuid();
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByEmailWithRoleAsync("a@test.com", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                Email = "a@test.com",
+                FullName = "User A",
+                PasswordHash = "hash",
+                Status = "Active",
+                EmailVerified = true,
+                LastLoginAt = new DateTime(2026, 8, 1, 0, 0, 0, DateTimeKind.Utc),
+                Role = new Role { RoleName = "Teacher" }
+            });
+        users.Setup(x => x.TryMarkFirstLoginAsync(userId, It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var hasher = new Mock<IPasswordHasher>();
+        hasher.Setup(x => x.Verify("password1", "hash")).Returns(true);
+
+        var tokenService = new Mock<ITokenService>();
+        tokenService.Setup(x => x.GenerateAccessToken(It.IsAny<User>(), "Teacher"))
+            .Returns(new AccessTokenResult("access-token", DateTime.UtcNow.AddMinutes(15)));
+        tokenService.Setup(x => x.GenerateRefreshToken()).Returns("refresh-token");
+        tokenService.Setup(x => x.HashRefreshToken("refresh-token")).Returns("refresh-hash");
+        tokenService.Setup(x => x.RefreshTokenExpirationDays).Returns(7);
+
+        var sut = CreateSut(
+            users.Object,
+            uow: Mock.Of<IUnitOfWork>(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()) == Task.FromResult(1)),
+            passwordHasher: hasher.Object,
+            tokenService: tokenService.Object);
+
+        var result = await sut.LoginAsync(new LoginInput("a@test.com", "password1"));
+
+        result.User.IsFirstLogin.Should().BeFalse();
+        users.Verify(
+            x => x.SetLastLoginAtAsync(userId, It.IsAny<DateTime>(), It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Fact]
+    public async Task GoogleLogin_ExistingUser_ReturnsIsFirstLoginFalseWhenAlreadyLoggedIn()
+    {
+        var userId = Guid.NewGuid();
+        var role = new Role { RoleId = 3, RoleName = "Student" };
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByGoogleIdAsync("google-id", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                Email = "s@test.com",
+                FullName = "Student A",
+                GoogleId = "google-id",
+                Status = "Active",
+                RoleId = role.RoleId,
+                LastLoginAt = new DateTime(2026, 8, 1, 0, 0, 0, DateTimeKind.Utc)
+            });
+        users.Setup(x => x.GetRoleByIdAsync(role.RoleId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(role);
+        users.Setup(x => x.TryMarkFirstLoginAsync(userId, It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var googleOAuth = new Mock<IGoogleOAuthService>();
+        googleOAuth.Setup(x => x.VerifyIdTokenAsync("id-token", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new GoogleUserInfo("google-id", "s@test.com", true, "Student A", null));
+
+        var tokenService = new Mock<ITokenService>();
+        tokenService.Setup(x => x.GenerateAccessToken(It.IsAny<User>(), "Student"))
+            .Returns(new AccessTokenResult("access-token", DateTime.UtcNow.AddMinutes(15)));
+        tokenService.Setup(x => x.GenerateRefreshToken()).Returns("refresh-token");
+        tokenService.Setup(x => x.HashRefreshToken("refresh-token")).Returns("refresh-hash");
+        tokenService.Setup(x => x.RefreshTokenExpirationDays).Returns(7);
+
+        var sut = CreateSut(
+            users.Object,
+            uow: Mock.Of<IUnitOfWork>(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()) == Task.FromResult(1)),
+            tokenService: tokenService.Object,
+            googleOAuth: googleOAuth.Object);
+
+        var result = await sut.GoogleLoginAsync(new GoogleLoginInput("id-token", null));
+
+        result.User.IsFirstLogin.Should().BeFalse();
+        users.Verify(
+            x => x.SetLastLoginAtAsync(userId, It.IsAny<DateTime>(), It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Fact]
+    public async Task Login_ConcurrentFirstLogin_OnlyOneCallerGetsIsFirstLoginTrue()
+    {
+        var userId = Guid.NewGuid();
+        var claimCount = 0;
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByEmailWithRoleAsync("a@test.com", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => new User
+            {
+                UserId = userId,
+                Email = "a@test.com",
+                FullName = "User A",
+                PasswordHash = "hash",
+                Status = "Active",
+                EmailVerified = true,
+                LastLoginAt = null,
+                Role = new Role { RoleName = "Student" }
+            });
+        users.Setup(x => x.TryMarkFirstLoginAsync(userId, It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => Interlocked.Increment(ref claimCount) == 1);
+
+        var hasher = new Mock<IPasswordHasher>();
+        hasher.Setup(x => x.Verify("password1", "hash")).Returns(true);
+
+        var tokenService = new Mock<ITokenService>();
+        tokenService.Setup(x => x.GenerateAccessToken(It.IsAny<User>(), "Student"))
+            .Returns(new AccessTokenResult("access-token", DateTime.UtcNow.AddMinutes(15)));
+        tokenService.Setup(x => x.GenerateRefreshToken()).Returns("refresh-token");
+        tokenService.Setup(x => x.HashRefreshToken(It.IsAny<string>())).Returns("refresh-hash");
+        tokenService.Setup(x => x.RefreshTokenExpirationDays).Returns(7);
+
+        var uow = Mock.Of<IUnitOfWork>(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()) == Task.FromResult(1));
+        var sut1 = CreateSut(users.Object, uow: uow, passwordHasher: hasher.Object, tokenService: tokenService.Object);
+        var sut2 = CreateSut(users.Object, uow: uow, passwordHasher: hasher.Object, tokenService: tokenService.Object);
+
+        var results = await Task.WhenAll(
+            sut1.LoginAsync(new LoginInput("a@test.com", "password1")),
+            sut2.LoginAsync(new LoginInput("a@test.com", "password1")));
+
+        results.Count(r => r.User.IsFirstLogin).Should().Be(1);
+        results.Count(r => !r.User.IsFirstLogin).Should().Be(1);
     }
 
     private static AuthService CreateSut(
