@@ -31,6 +31,8 @@ public sealed class ClassServiceTests
     private readonly UploadClassImageInputValidator _uploadImageValidator = new();
     private readonly GenerateClassInvitationValidator _generateInvitationValidator =
         new(Mock.Of<IDateTime>(x => x.UtcNow == new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc)));
+    private readonly UpdateClassInvitationValidator _updateInvitationValidator =
+        new(Mock.Of<IDateTime>(x => x.UtcNow == new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc)));
 
     private ClassService CreateSut(ICurrentUser currentUser)
     {
@@ -44,6 +46,7 @@ public sealed class ClassServiceTests
             _validator,
             _uploadImageValidator,
             _generateInvitationValidator,
+            _updateInvitationValidator,
             new JoinClassInputValidator(),
             _tokenGeneratorMock.Object,
             _authLinkBuilderMock.Object,
@@ -1506,6 +1509,136 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
+    public async Task GetInvitations_TeacherOwnsClass_ReturnsInvitations()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var invitationId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                TeacherId = teacherId,
+                ClassName = "Lớp Toán 9A"
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetInvitationsForClassAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new ClassInvitation
+                {
+                    InvitationId = invitationId,
+                    ClassId = classId,
+                    InviteCode = "12345678",
+                    InviteToken = "token",
+                    MaxUses = 10,
+                    UsedCount = 2,
+                    ExpiresAt = new DateTime(2026, 8, 12, 0, 0, 0, DateTimeKind.Utc),
+                    IsActive = true,
+                    CreatedByUserId = userId,
+                    CreatedAt = new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc)
+                }
+            ]);
+        _authLinkBuilderMock
+            .Setup(x => x.BuildClassInvitationLink("token"))
+            .Returns("http://localhost:8081/join-class?token=token");
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetInvitationsAsync(classId);
+
+        result.ClassId.Should().Be(classId);
+        result.ClassName.Should().Be("Lớp Toán 9A");
+        result.Items.Should().ContainSingle();
+        result.Items[0].InvitationId.Should().Be(invitationId);
+        result.Items[0].InviteLink.Should().Be("http://localhost:8081/join-class?token=token");
+    }
+
+    [Fact]
+    public async Task UpdateInvitation_ValidInput_UpdatesEditableFields()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var invitationId = Guid.NewGuid();
+        var expiresAt = new DateTime(2026, 8, 12, 0, 0, 0, DateTimeKind.Utc);
+        var invitation = new ClassInvitation
+        {
+            InvitationId = invitationId,
+            ClassId = classId,
+            InviteCode = "12345678",
+            InviteToken = "token",
+            MaxUses = 5,
+            UsedCount = 2,
+            ExpiresAt = null,
+            IsActive = false,
+            CreatedByUserId = userId,
+            CreatedAt = new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc)
+        };
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId, ClassName = "A" });
+        _classRepositoryMock
+            .Setup(x => x.GetInvitationByIdAsync(classId, invitationId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(invitation);
+        _authLinkBuilderMock
+            .Setup(x => x.BuildClassInvitationLink("token"))
+            .Returns("http://localhost:8081/join-class?token=token");
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateInvitationAsync(
+                classId,
+                invitationId,
+                new UpdateClassInvitationInput(10, expiresAt, true));
+
+        result.MaxUses.Should().Be(10);
+        result.ExpiresAt.Should().Be(expiresAt);
+        result.IsActive.Should().BeTrue();
+        invitation.MaxUses.Should().Be(10);
+        invitation.ExpiresAt.Should().Be(expiresAt);
+        invitation.IsActive.Should().BeTrue();
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateInvitation_MaxUsesBelowUsedCount_ThrowsBadRequest()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var invitationId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId, ClassName = "A" });
+        _classRepositoryMock
+            .Setup(x => x.GetInvitationByIdAsync(classId, invitationId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassInvitation
+            {
+                InvitationId = invitationId,
+                ClassId = classId,
+                UsedCount = 3,
+                InviteToken = "token"
+            });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateInvitationAsync(
+                classId,
+                invitationId,
+                new UpdateClassInvitationInput(2, null, true));
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .Where(exception => exception.Code == "ClassInvitation.MaxUsesBelowUsedCount");
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
     public async Task JoinClass_ValidInvitation_CreatesActiveEnrollmentAndIncrementsUsedCount()
     {
         var userId = Guid.NewGuid();
@@ -1708,6 +1841,7 @@ public sealed class ClassServiceTests
             new CreateClassInputValidator(),
             new UploadClassImageInputValidator(),
             new GenerateClassInvitationValidator(dateTime),
+            new UpdateClassInvitationValidator(dateTime),
             new JoinClassInputValidator(),
             tokenGenerator ?? Mock.Of<ISecureTokenGenerator>(),
             authLinkBuilder ?? Mock.Of<IAuthLinkBuilder>(),

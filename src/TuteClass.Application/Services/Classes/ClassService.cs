@@ -25,6 +25,7 @@ public sealed class ClassService(
     IValidator<CreateClassInput> createClassInputValidator,
     IValidator<UploadClassImageInput> uploadClassImageInputValidator,
     IValidator<GenerateClassInvitationInput> generateInvitationValidator,
+    IValidator<UpdateClassInvitationInput> updateInvitationValidator,
     IValidator<JoinClassInput> joinClassInputValidator,
     ISecureTokenGenerator tokenGenerator,
     IAuthLinkBuilder authLinkBuilder,
@@ -978,6 +979,72 @@ public sealed class ClassService(
             invitation.InvitationId,
             invitation.MaxUses,
             invitation.ExpiresAt is not null);
+
+        return Map(invitation);
+    }
+
+    public async Task<ClassInvitationsListDto> GetInvitationsAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var classEntity = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        var invitations = await classRepository.GetInvitationsForClassAsync(classId, cancellationToken);
+
+        logger.LogInformation(
+            "Class invitations loaded; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "ClassId={ClassId}, InvitationCount={InvitationCount}",
+            currentUser.UserId,
+            classEntity.TeacherId,
+            classEntity.ClassId,
+            invitations.Count);
+
+        return new ClassInvitationsListDto(
+            classEntity.ClassId,
+            classEntity.ClassName,
+            invitations.Select(Map).ToList());
+    }
+
+    public async Task<ClassInvitationDto> UpdateInvitationAsync(
+        Guid classId,
+        Guid invitationId,
+        UpdateClassInvitationInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await updateInvitationValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var classEntity = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        var invitation = await classRepository.GetInvitationByIdAsync(
+            classId,
+            invitationId,
+            cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassInvitation), invitationId);
+
+        if (input.MaxUses is { } maxUses &&
+            maxUses < invitation.UsedCount)
+        {
+            throw new BadRequestException(
+                "MaxUses cannot be less than the invitation's used count.",
+                "ClassInvitation.MaxUsesBelowUsedCount");
+        }
+
+        invitation.MaxUses = input.MaxUses;
+        invitation.ExpiresAt = input.ExpiresAt;
+        invitation.IsActive = input.IsActive;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class invitation updated; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "ClassId={ClassId}, InvitationId={InvitationId}, MaxUses={MaxUses}, UsedCount={UsedCount}, " +
+            "HasExpiry={HasExpiry}, IsActive={IsActive}",
+            currentUser.UserId,
+            classEntity.TeacherId,
+            classEntity.ClassId,
+            invitation.InvitationId,
+            invitation.MaxUses,
+            invitation.UsedCount,
+            invitation.ExpiresAt is not null,
+            invitation.IsActive);
 
         return Map(invitation);
     }

@@ -78,6 +78,15 @@ public interface IClassRepository
 
     Task AddInvitationAsync(ClassInvitation invitation, CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<ClassInvitation>> GetInvitationsForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassInvitation?> GetInvitationByIdAsync(
+        Guid classId,
+        Guid invitationId,
+        CancellationToken cancellationToken = default);
+
     Task<ClassInvitation?> GetInvitationByCodeOrTokenAsync(
         string invitation,
         CancellationToken cancellationToken = default);
