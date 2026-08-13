@@ -10,6 +10,17 @@ namespace TuteClass.Application.UnitTests.API.Controllers;
 public sealed class ClassesControllerTests
 {
     [Fact]
+    public void UpdateClassSettingsRequest_DoesNotExposeOwnershipOrSubjectIdentifiers()
+    {
+        var propertyNames = typeof(UpdateClassSettingsRequest)
+            .GetProperties()
+            .Select(property => property.Name);
+
+        propertyNames.Should().NotContain(
+            ["ClassId", "TeacherId", "SubjectId", "CreatedAt", "IsDeleted", "DeletedAt", "DeletedByUserId"]);
+    }
+
+    [Fact]
     public async Task GenerateInvitation_VietnamOffsetExpiry_MapsToUtcBeforeCallingService()
     {
         var classId = Guid.NewGuid();

@@ -449,4 +449,63 @@ public sealed class ClassesController(IClassService service) : ControllerBase
 
         return StatusCode(StatusCodes.Status201Created, result);
     }
+
+    [HttpGet("{classId:guid}/settings")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassSettingsDetailDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassSettingsDetailDto>> GetClassSettings(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetClassSettingsAsync(classId, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPut("{classId:guid}/settings")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassSettingsDetailDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ClassSettingsDetailDto>> UpdateClassSettings(
+        Guid classId,
+        [FromBody] UpdateClassSettingsRequest request,
+        CancellationToken cancellationToken)
+    {
+        var input = new UpdateClassSettingsInput(
+            request.ClassName,
+            request.ImageUrl,
+            request.GradeLevel,
+            request.Description,
+            request.FeeType,
+            request.FeeAmount,
+            request.Status,
+            new ClassSettingsInput(
+                request.Settings.RequireStudentApproval,
+                request.Settings.AllowStudentLeave,
+                request.Settings.AllowStudentViewGrades,
+                request.Settings.AllowFeedActivity));
+
+        var result = await service.UpdateClassSettingsAsync(classId, input, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpDelete("{classId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteClass(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        await service.DeleteClassAsync(classId, cancellationToken);
+        return NoContent();
+    }
 }
