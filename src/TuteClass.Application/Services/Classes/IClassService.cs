@@ -38,6 +38,10 @@ public interface IClassService
         GenerateClassInvitationInput input,
         CancellationToken cancellationToken = default);
 
+    Task<JoinClassPreviewDto> PreviewJoinClassAsync(
+        JoinClassInput input,
+        CancellationToken cancellationToken = default);
+
     Task<JoinClassResultDto> JoinClassAsync(
         JoinClassInput input,
         CancellationToken cancellationToken = default);

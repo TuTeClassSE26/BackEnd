@@ -177,6 +177,24 @@ public sealed class ClassesController(IClassService service) : ControllerBase
             result);
     }
 
+    [HttpPost("join/preview")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(JoinClassPreviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<JoinClassPreviewDto>> PreviewJoinClass(
+        [FromBody] JoinClassRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.PreviewJoinClassAsync(
+            new JoinClassInput(request.Invitation),
+            cancellationToken);
+
+        return Ok(result);
+    }
+
     [HttpPost("join")]
     [Authorize(Roles = RoleNames.Student)]
     [ProducesResponseType(typeof(JoinClassResultDto), StatusCodes.Status201Created)]

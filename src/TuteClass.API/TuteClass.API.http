@@ -108,3 +108,21 @@ Content-Type: application/json
 ### Revoke one session (replace sessionId)
 DELETE {{TuteClass.API_HostAddress}}/api/users/me/sessions/00000000-0000-0000-0000-000000000000
 Authorization: Bearer {{accessToken}}
+
+### Preview class invitation before joining
+POST {{TuteClass.API_HostAddress}}/api/classes/join/preview
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "invitation": "92898074"
+}
+
+### Join class with invitation code or link
+POST {{TuteClass.API_HostAddress}}/api/classes/join
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "invitation": "http://localhost:8081/join-class?token=replace-with-token"
+}
