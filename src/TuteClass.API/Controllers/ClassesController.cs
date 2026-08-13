@@ -44,6 +44,18 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         return Ok(result);
     }
 
+    [HttpGet("mine")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(IReadOnlyList<TeacherClassMineDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<IReadOnlyList<TeacherClassMineDto>>> GetMyClasses(
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetMyClassesAsync(cancellationToken);
+        return Ok(result);
+    }
+
     [HttpPost]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(CreateClassResultDto), StatusCodes.Status201Created)]
