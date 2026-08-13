@@ -132,7 +132,7 @@ public sealed class ClassServiceTests
             .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(
             [
-                new TeacherClassMineDto(classId, "Lớp Toán 9A", 2, null)
+                new TeacherClassMineDto(classId, "Lớp Toán 9A", 2, 1, null)
             ]);
 
         var result = await CreateSut(currentUser).GetMyClassesAsync();
@@ -1113,8 +1113,11 @@ public sealed class ClassServiceTests
                 classId,
                 null,
                 null,
+                null,
                 0,
                 20,
+                null,
+                null,
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync((
                 new List<ClassStudent>
@@ -1160,9 +1163,12 @@ public sealed class ClassServiceTests
             .Setup(x => x.GetEnrollmentsForClassAsync(
                 classId,
                 ClassStudentStatus.Active.ToString(),
+                null,
                 "Minh",
                 20,
                 20,
+                null,
+                null,
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync((new List<ClassStudent>(), 0));
 
@@ -1176,9 +1182,12 @@ public sealed class ClassServiceTests
             x => x.GetEnrollmentsForClassAsync(
                 classId,
                 ClassStudentStatus.Active.ToString(),
+                null,
                 "Minh",
                 20,
                 20,
+                null,
+                null,
                 It.IsAny<CancellationToken>()),
             Times.Once);
     }
@@ -1349,10 +1358,17 @@ public sealed class ClassServiceTests
         _classRepositoryMock
             .Setup(x => x.GetEnrollmentsForClassAsync(
                 classId,
-                ClassStudentStatus.Pending.ToString(),
+                null,
+                It.Is<IReadOnlyCollection<string>>(statuses =>
+                    statuses.Contains(ClassStudentStatus.Pending.ToString()) &&
+                    statuses.Contains(ClassStudentStatus.Active.ToString()) &&
+                    statuses.Contains(ClassStudentStatus.Rejected.ToString()) &&
+                    statuses.Count == 3),
                 "Minh",
                 0,
                 20,
+                "requestedAt",
+                "desc",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync((
                 new List<ClassStudent>
@@ -1367,7 +1383,7 @@ public sealed class ClassServiceTests
                 1));
 
         var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
-            .GetJoinRequestsAsync(new ClassJoinRequestsInput(classId, "Minh", 1, 20));
+            .GetJoinRequestsAsync(new ClassJoinRequestsInput(classId, "Minh", null, "requestedAt", "desc", 1, 20));
 
         result.ClassId.Should().Be(classId);
         result.ClassName.Should().Be("Lớp Toán 9A");

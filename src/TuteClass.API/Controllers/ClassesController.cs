@@ -185,12 +185,15 @@ public sealed class ClassesController(IClassService service) : ControllerBase
     public async Task<ActionResult<ClassJoinRequestsDto>> GetJoinRequests(
         Guid classId,
         [FromQuery] string? q,
+        [FromQuery] string? status,
+        [FromQuery] string? sortBy,
+        [FromQuery] string? sortDirection,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
         CancellationToken cancellationToken = default)
     {
         var result = await service.GetJoinRequestsAsync(
-            new ClassJoinRequestsInput(classId, q, page, pageSize),
+            new ClassJoinRequestsInput(classId, q, status, sortBy, sortDirection, page, pageSize),
             cancellationToken);
         return Ok(result);
     }

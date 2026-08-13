@@ -485,9 +485,12 @@ public sealed class ClassService(
         var (items, totalCount) = await classRepository.GetEnrollmentsForClassAsync(
             input.ClassId,
             statusFilter,
+            statuses: null,
             input.Q,
             skip,
             pageSize,
+            sortBy: null,
+            sortDirection: null,
             cancellationToken);
 
         var unavailable = new AvailabilityStubDto(Available: false);
@@ -559,13 +562,20 @@ public sealed class ClassService(
             ? DefaultStudentPageSize
             : Math.Min(input.PageSize, MaxStudentPageSize);
         var skip = (page - 1) * pageSize;
+        var statusFilter = NormalizeEnrollmentStatusFilter(input.Status);
+        var statusFilters = statusFilter is null
+            ? GetDefaultJoinRequestStatusFilters()
+            : null;
 
         var (items, totalCount) = await classRepository.GetEnrollmentsForClassAsync(
             input.ClassId,
-            ClassStudentStatus.Pending.ToString(),
+            statusFilter,
+            statusFilters,
             input.Q,
             skip,
             pageSize,
+            input.SortBy,
+            input.SortDirection,
             cancellationToken);
 
         logger.LogInformation(
@@ -1073,6 +1083,14 @@ public sealed class ClassService(
             "ClassStudent.InvalidStatus");
     }
 
+    private static IReadOnlyCollection<string> GetDefaultJoinRequestStatusFilters()
+        =>
+        [
+            ClassStudentStatus.Pending.ToString(),
+            ClassStudentStatus.Active.ToString(),
+            ClassStudentStatus.Rejected.ToString()
+        ];
+
     private static ClassStudentListItemDto MapListItem(ClassStudent enrollment)
     {
         var user = enrollment.Student.User;
@@ -1102,7 +1120,8 @@ public sealed class ClassService(
             user.FullName,
             user.Email,
             user.AvatarUrl,
-            enrollment.JoinedAt);
+            enrollment.JoinedAt,
+            enrollment.Status);
     }
 
     private static ClassStudentDetailDto MapDetail(ClassEntity classEntity, ClassStudent enrollment)
