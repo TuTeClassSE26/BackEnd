@@ -7,7 +7,9 @@ using Microsoft.EntityFrameworkCore;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Subjects;
 using TuteClass.Domain.Entities.Users;
+using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
+using TuteClass.Infrastructure.Services;
 
 namespace TuteClass.Application.UnitTests.Services.Classes;
 
@@ -135,7 +137,7 @@ public sealed class E2EClassVerificationTests
             {
                 className = "Test Class 401",
                 subjectId = subject.SubjectId,
-                gradeLevel = "12"
+                gradeLevel = "Grade12"
             }), Encoding.UTF8, "application/json")
         };
         var res1 = await client.SendAsync(req1);
@@ -148,7 +150,7 @@ public sealed class E2EClassVerificationTests
             {
                 className = "Test Class 403",
                 subjectId = subject.SubjectId,
-                gradeLevel = "12"
+                gradeLevel = "Grade12"
             }), Encoding.UTF8, "application/json")
         };
         req2.Headers.Authorization = new AuthenticationHeaderValue("Bearer", studentToken);
@@ -233,7 +235,7 @@ public sealed class E2EClassVerificationTests
             {
                 className = "Invalid Subject E2E",
                 subjectId = Guid.NewGuid(),
-                gradeLevel = "12"
+                gradeLevel = "Grade12"
             }), Encoding.UTF8, "application/json")
         };
         invalidSubjectReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", teacherToken);
@@ -294,7 +296,7 @@ public sealed class E2EClassVerificationTests
         dbClass.FeeType.Should().Be("Free");
         dbClass.FeeAmount.Should().Be(0m);
         dbClass.Status.Should().Be("Active");
-        dbClass.GradeLevel.Should().Be("12");
+        dbClass.GradeLevel.Should().Be("Grade12");
         dbClass.ClassSettings.Should().NotBeNull();
         dbClass.ClassSettings!.RequireStudentApproval.Should().BeTrue();
         dbClass.ClassSettings.AllowStudentLeave.Should().BeFalse();
@@ -326,23 +328,31 @@ public sealed class E2EClassVerificationTests
 
     private static async Task<string> RegisterAndLoginUser(HttpClient client, ApplicationDbContext db, string email, string password, string roleName, string fullName)
     {
-        var regPayload = JsonSerializer.Serialize(new
+        var roleId = await db.Roles
+            .Where(role => role.RoleName == roleName)
+            .Select(role => role.RoleId)
+            .SingleAsync();
+        var user = new User
         {
-            email,
-            password,
-            fullName,
-            role = roleName
-        });
-
-        var regRes = await client.PostAsync("/api/auth/register", new StringContent(regPayload, Encoding.UTF8, "application/json"));
-        regRes.IsSuccessStatusCode.Should().BeTrue($"Registration of {email} should succeed but got {regRes.StatusCode}");
-
-        var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email);
-        if (user != null)
+            Email = email,
+            FullName = fullName,
+            PasswordHash = new PasswordHasher().Hash(password),
+            Provider = AuthProvider.Local.ToString(),
+            EmailVerified = true,
+            RoleId = roleId,
+            Status = UserStatus.Active.ToString()
+        };
+        if (roleName == RoleNames.Teacher)
         {
-            user.EmailVerified = true;
-            await db.SaveChangesAsync();
+            user.TeacherProfile = new TeacherProfile { UserId = user.UserId };
         }
+        else
+        {
+            user.StudentProfile = new StudentProfile { UserId = user.UserId };
+        }
+
+        db.Users.Add(user);
+        await db.SaveChangesAsync();
 
         var loginPayload = JsonSerializer.Serialize(new
         {

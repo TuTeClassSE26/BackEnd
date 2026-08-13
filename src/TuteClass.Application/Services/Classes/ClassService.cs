@@ -31,6 +31,7 @@ public sealed class ClassService(
     IValidator<UpdateClassNoteInput> updateClassNoteInputValidator,
     IValidator<CreateClassTodoInput> createClassTodoInputValidator,
     IValidator<UpdateClassTodoInput> updateClassTodoInputValidator,
+    IValidator<UpdateClassSettingsInput> updateClassSettingsInputValidator,
     IValidator<ChangeStudentClassInput> changeStudentClassInputValidator,
     ISecureTokenGenerator tokenGenerator,
     IAuthLinkBuilder authLinkBuilder,
@@ -1690,26 +1691,8 @@ public sealed class ClassService(
             classEntity.ClassSettings?.RequireStudentApproval == true,
             enrollment.Status);
 
-        try
-        {
-            await classRepository.AddEnrollmentAsync(enrollment, cancellationToken);
-            await unitOfWork.SaveChangesAsync(cancellationToken);
-        }
-        catch (Exception exception)
-        {
-            logger.LogError(
-                exception,
-                "Join class failed while saving enrollment; RequestedByUserId={RequestedByUserId}, " +
-                "StudentId={StudentId}, ClassId={ClassId}, ClassStudentId={ClassStudentId}, " +
-                "InvitationId={InvitationId}, InvitationUsedCount={InvitationUsedCount}",
-                userId,
-                studentId,
-                classEntity.ClassId,
-                enrollment.ClassStudentId,
-                invitation.InvitationId,
-                invitation.UsedCount);
-            throw;
-        }
+        await classRepository.AddEnrollmentAsync(enrollment, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
             "Student join class request completed; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
@@ -1796,5 +1779,176 @@ public sealed class ClassService(
         }
 
         return value;
+    }
+
+    public async Task<ClassSettingsDetailDto> GetClassSettingsAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var (classEntity, teacherProfile) = await EnsureTeacherOwnsClassWithDetailsAsync(classId, cancellationToken);
+
+        return MapToClassSettingsDetailDto(classEntity);
+    }
+
+    public async Task<ClassSettingsDetailDto> UpdateClassSettingsAsync(
+        Guid classId,
+        UpdateClassSettingsInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await updateClassSettingsInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var (classEntity, teacherProfile) = await EnsureTeacherOwnsClassWithDetailsAsync(classId, cancellationToken);
+
+        var trimmedClassName = input.ClassName.Trim();
+        var normalizedClassName = ClassNameNormalizer.Normalize(trimmedClassName);
+        ClassGradeLevels.TryParse(input.GradeLevel.Trim(), out var parsedGradeLevel);
+
+        if (!string.Equals(classEntity.NormalizedClassName, normalizedClassName, StringComparison.Ordinal))
+        {
+            var duplicateClassName = await classRepository.ExistsByTeacherAndNormalizedNameAsync(
+                teacherProfile.TeacherId,
+                normalizedClassName,
+                cancellationToken);
+
+            if (duplicateClassName)
+            {
+                var classNameFingerprint = GetClassNameFingerprint(normalizedClassName);
+                logger.LogWarning(
+                    "Class settings update rejected because teacher already has a class with the same name; " +
+                    "RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassId={ClassId}, " +
+                    "ClassNameFingerprint={ClassNameFingerprint}, Outcome={Outcome}",
+                    currentUser.UserId,
+                    teacherProfile.TeacherId,
+                    classId,
+                    classNameFingerprint,
+                    DuplicateClassNameCode);
+
+                throw new ConflictException(
+                    "You already have a class with this name.",
+                    DuplicateClassNameCode);
+            }
+        }
+
+        classEntity.ClassName = trimmedClassName;
+        classEntity.NormalizedClassName = normalizedClassName;
+        classEntity.ImageUrl = string.IsNullOrWhiteSpace(input.ImageUrl) ? null : input.ImageUrl.Trim();
+        classEntity.GradeLevel = parsedGradeLevel.ToStorageValue();
+        classEntity.Description = string.IsNullOrWhiteSpace(input.Description) ? null : input.Description.Trim();
+        classEntity.FeeType = input.FeeType.Trim();
+        classEntity.FeeAmount = input.FeeAmount;
+        classEntity.Status = input.Status.Trim();
+
+        if (classEntity.ClassSettings is null)
+        {
+            classEntity.ClassSettings = new ClassSettings
+            {
+                ClassId = classEntity.ClassId
+            };
+        }
+
+        classEntity.ClassSettings.RequireStudentApproval = input.Settings.RequireStudentApproval;
+        classEntity.ClassSettings.AllowStudentLeave = input.Settings.AllowStudentLeave;
+        classEntity.ClassSettings.AllowStudentViewGrades = input.Settings.AllowStudentViewGrades;
+        classEntity.ClassSettings.AllowFeedActivity = input.Settings.AllowFeedActivity;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class settings updated for ClassId {ClassId} by TeacherId {TeacherId}",
+            classEntity.ClassId,
+            teacherProfile.TeacherId);
+
+        return MapToClassSettingsDetailDto(classEntity);
+    }
+
+    public async Task DeleteClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var classEntity = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+
+        classEntity.IsDeleted = true;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class soft deleted for ClassId {ClassId} by TeacherId {TeacherId}",
+            classEntity.ClassId,
+            classEntity.TeacherId);
+    }
+
+    private async Task<(ClassEntity Class, TeacherProfile Teacher)> EnsureTeacherOwnsClassWithDetailsAsync(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+        var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
+            ?? throw new NotFoundException("User", userId);
+
+        if (user.TeacherProfile is null)
+        {
+            logger.LogWarning(
+                "Class settings access denied; missing teacher profile. RequestedByUserId={RequestedByUserId}, ClassId={ClassId}",
+                userId,
+                classId);
+            throw new ForbiddenException("Only teachers can access class settings.");
+        }
+
+        var classEntity = await classRepository.GetByIdWithDetailsAsync(classId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassEntity), classId);
+
+        if (classEntity.TeacherId != user.TeacherProfile.TeacherId)
+        {
+            logger.LogWarning(
+                "Class settings access denied; teacher does not own class. " +
+                "RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassId={ClassId}, OwnerTeacherId={OwnerTeacherId}",
+                userId,
+                user.TeacherProfile.TeacherId,
+                classId,
+                classEntity.TeacherId);
+            throw new ForbiddenException("You can only manage settings for your own classes.");
+        }
+
+        return (classEntity, user.TeacherProfile);
+    }
+
+    private static ClassSettingsDetailDto MapToClassSettingsDetailDto(ClassEntity classEntity)
+    {
+        var subject = classEntity.Subject
+            ?? throw new NotFoundException("Class subject", classEntity.SubjectId);
+
+        var settings = classEntity.ClassSettings ?? new ClassSettings
+        {
+            ClassId = classEntity.ClassId,
+            RequireStudentApproval = false,
+            AllowStudentLeave = true,
+            AllowStudentViewGrades = false,
+            AllowFeedActivity = true
+        };
+
+        var gradeLevelContractValue = ClassGradeLevels.TryParse(classEntity.GradeLevel, out var parsedGradeLevel)
+            ? parsedGradeLevel.ToContractValue()
+            : classEntity.GradeLevel;
+
+        return new ClassSettingsDetailDto(
+            ClassId: classEntity.ClassId,
+            ClassName: classEntity.ClassName,
+            ImageUrl: classEntity.ImageUrl,
+            Subject: new SubjectSummaryDto(subject.SubjectId, subject.SubjectName),
+            GradeLevel: gradeLevelContractValue,
+            Description: classEntity.Description,
+            FeeType: classEntity.FeeType,
+            FeeAmount: classEntity.FeeAmount,
+            Status: classEntity.Status,
+            Settings: new ClassSettingsDto(
+                settings.RequireStudentApproval,
+                settings.AllowStudentLeave,
+                settings.AllowStudentViewGrades,
+                settings.AllowFeedActivity));
     }
 }

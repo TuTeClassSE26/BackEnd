@@ -18,7 +18,7 @@ public class ClassEntity : AuditableEntity
     public string? ImageUrl { get; set; }
 
     /// <summary>
-    /// Cấp lớp: "1"…"12", "University", "College" — xem <c>ClassGradeLevels</c>.
+    /// Cấp lớp: "Grade6"…"Grade12", "University", "College", "Other" — xem <c>ClassGradeLevels</c>.
     /// </summary>
     public string GradeLevel { get; set; } = string.Empty;
 

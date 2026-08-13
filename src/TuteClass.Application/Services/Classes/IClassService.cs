@@ -113,4 +113,17 @@ public interface IClassService
         Guid classId,
         Guid todoId,
         CancellationToken cancellationToken = default);
+
+    Task<ClassSettingsDetailDto> GetClassSettingsAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassSettingsDetailDto> UpdateClassSettingsAsync(
+        Guid classId,
+        UpdateClassSettingsInput input,
+        CancellationToken cancellationToken = default);
+
+    Task DeleteClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
 }

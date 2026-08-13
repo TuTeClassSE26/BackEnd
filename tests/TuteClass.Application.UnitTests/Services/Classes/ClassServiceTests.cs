@@ -34,6 +34,8 @@ public sealed class ClassServiceTests
     private readonly UpdateClassInvitationValidator _updateInvitationValidator =
         new(Mock.Of<IDateTime>(x => x.UtcNow == new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc)));
 
+    private readonly UpdateClassSettingsInputValidator _updateClassSettingsValidator = new();
+
     private ClassService CreateSut(ICurrentUser currentUser)
     {
         return new ClassService(
@@ -52,6 +54,7 @@ public sealed class ClassServiceTests
             new UpdateClassNoteInputValidator(),
             new CreateClassTodoInputValidator(),
             new UpdateClassTodoInputValidator(),
+            _updateClassSettingsValidator,
             new ChangeStudentClassInputValidator(),
             _tokenGeneratorMock.Object,
             _authLinkBuilderMock.Object,
@@ -2311,6 +2314,792 @@ public sealed class ClassServiceTests
             .WithMessage("Only students can join classes.");
     }
 
+    [Fact]
+    public async Task GetClassSettings_OwnerTeacher_Returns200WithSettings()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var classEntity = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = subjectId,
+            ClassName = "Toán 9A",
+            ImageUrl = "/uploads/classes/abc.jpg",
+            GradeLevel = ClassGradeLevels.Grade9,
+            Description = "Lớp Toán nâng cao",
+            FeeType = ClassFeeType.Monthly.ToString(),
+            FeeAmount = 500000m,
+            Status = ClassStatus.Active.ToString(),
+            Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" },
+            ClassSettings = new ClassSettings
+            {
+                ClassId = classId,
+                RequireStudentApproval = true,
+                AllowStudentLeave = false,
+                AllowStudentViewGrades = true,
+                AllowFeedActivity = true
+            }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(classEntity);
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassSettingsAsync(classId);
+
+        result.Should().NotBeNull();
+        result.ClassId.Should().Be(classId);
+        result.ClassName.Should().Be("Toán 9A");
+        result.ImageUrl.Should().Be("/uploads/classes/abc.jpg");
+        result.Subject.SubjectId.Should().Be(subjectId);
+        result.Subject.SubjectName.Should().Be("Toán");
+        result.GradeLevel.Should().Be("Grade9");
+        result.Description.Should().Be("Lớp Toán nâng cao");
+        result.FeeType.Should().Be("Monthly");
+        result.FeeAmount.Should().Be(500000m);
+        result.Status.Should().Be("Active");
+        result.Settings.RequireStudentApproval.Should().BeTrue();
+        result.Settings.AllowStudentLeave.Should().BeFalse();
+        result.Settings.AllowStudentViewGrades.Should().BeTrue();
+        result.Settings.AllowFeedActivity.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task GetClassSettings_Student_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupStudentUser(userId, studentId);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassSettingsAsync(classId);
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task GetClassSettings_OtherTeacher_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var currentTeacherId = Guid.NewGuid();
+        var ownerTeacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, currentTeacherId);
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = ownerTeacherId });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassSettingsAsync(classId);
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task GetClassSettings_NonexistentClass_ThrowsNotFound()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ClassEntity?)null);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassSettingsAsync(classId);
+
+        await act.Should().ThrowAsync<NotFoundException>();
+    }
+
+    [Fact]
+    public async Task GetClassSettings_SoftDeletedClass_ThrowsNotFound()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ClassEntity?)null);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassSettingsAsync(classId);
+
+        await act.Should().ThrowAsync<NotFoundException>();
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_OwnerUpdateSuccess_ReturnsUpdatedDto()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var existingClass = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = subjectId,
+            ClassName = "Toán 9A",
+            NormalizedClassName = "TOÁN 9A",
+            ImageUrl = "/old.jpg",
+            GradeLevel = ClassGradeLevels.Grade9,
+            Description = "Old desc",
+            FeeType = "Free",
+            FeeAmount = 0m,
+            Status = "Active",
+            Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" },
+            ClassSettings = new ClassSettings { ClassId = classId }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existingClass);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A nâng cao",
+            ImageUrl: "/uploads/classes/new.jpg",
+            GradeLevel: "Grade9",
+            Description: "Lớp luyện thi Toán",
+            FeeType: "Monthly",
+            FeeAmount: 500000m,
+            Status: "Active",
+            Settings: new ClassSettingsInput(
+                RequireStudentApproval: true,
+                AllowStudentLeave: false,
+                AllowStudentViewGrades: true,
+                AllowFeedActivity: true));
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(classId, input);
+
+        result.ClassName.Should().Be("Toán 9A nâng cao");
+        result.ImageUrl.Should().Be("/uploads/classes/new.jpg");
+        result.FeeType.Should().Be("Monthly");
+        result.FeeAmount.Should().Be(500000m);
+        result.Settings.RequireStudentApproval.Should().BeTrue();
+        result.Settings.AllowStudentLeave.Should().BeFalse();
+
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_NullImageUrl_AllowedAndSetToNull()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var existingClass = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = subjectId,
+            ClassName = "Toán 9A",
+            NormalizedClassName = "TOÁN 9A",
+            ImageUrl = "/old.jpg",
+            GradeLevel = ClassGradeLevels.Grade9,
+            Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" },
+            ClassSettings = new ClassSettings { ClassId = classId }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existingClass);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Free",
+            FeeAmount: 0m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(classId, input);
+
+        result.ImageUrl.Should().BeNull();
+        existingClass.ImageUrl.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_FreeFeeTypeWithZeroFeeAmount_IsValid()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var existingClass = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = subjectId,
+            ClassName = "Toán 9A",
+            NormalizedClassName = "TOÁN 9A",
+            GradeLevel = ClassGradeLevels.Grade9,
+            Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" },
+            ClassSettings = new ClassSettings { ClassId = classId }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existingClass);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Free",
+            FeeAmount: 0m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(classId, input);
+
+        result.FeeType.Should().Be("Free");
+        result.FeeAmount.Should().Be(0m);
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_FreeFeeTypeWithPositiveFeeAmount_ThrowsValidationError()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        SetupTeacherUser(userId, teacherId);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Free",
+            FeeAmount: 500000m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(Guid.NewGuid(), input);
+
+        await act.Should().ThrowAsync<TuteClass.Application.Common.Exceptions.ValidationException>();
+    }
+
+    [Theory]
+    [InlineData("Free", -1)]
+    [InlineData("Monthly", -1)]
+    [InlineData("PerSession", -1)]
+    public void UpdateClassSettings_NegativeFeeAmount_IsRejected(string feeType, int feeAmount)
+    {
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: feeType,
+            FeeAmount: feeAmount,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var result = _updateClassSettingsValidator.Validate(input);
+
+        result.IsValid.Should().BeFalse();
+        result.Errors.Should().Contain(error => error.PropertyName == nameof(UpdateClassSettingsInput.FeeAmount));
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_MonthlyFeeTypeWithPositiveFeeAmount_IsValid()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var existingClass = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = subjectId,
+            ClassName = "Toán 9A",
+            NormalizedClassName = "TOÁN 9A",
+            GradeLevel = ClassGradeLevels.Grade9,
+            Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" },
+            ClassSettings = new ClassSettings { ClassId = classId }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existingClass);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Monthly",
+            FeeAmount: 500000m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(classId, input);
+
+        result.FeeType.Should().Be("Monthly");
+        result.FeeAmount.Should().Be(500000m);
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_MonthlyFeeTypeWithZeroFeeAmount_ThrowsValidationError()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        SetupTeacherUser(userId, teacherId);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Monthly",
+            FeeAmount: 0m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(Guid.NewGuid(), input);
+
+        await act.Should().ThrowAsync<TuteClass.Application.Common.Exceptions.ValidationException>();
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_PerSessionFeeTypeWithPositiveFeeAmount_IsValid()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var existingClass = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = subjectId,
+            ClassName = "Toán 9A",
+            NormalizedClassName = "TOÁN 9A",
+            GradeLevel = ClassGradeLevels.Grade9,
+            Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" },
+            ClassSettings = new ClassSettings { ClassId = classId }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existingClass);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "PerSession",
+            FeeAmount: 150000m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(classId, input);
+
+        result.FeeType.Should().Be("PerSession");
+        result.FeeAmount.Should().Be(150000m);
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_PerSessionFeeTypeWithZeroFeeAmount_ThrowsValidationError()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        SetupTeacherUser(userId, teacherId);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "PerSession",
+            FeeAmount: 0m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(Guid.NewGuid(), input);
+
+        await act.Should().ThrowAsync<TuteClass.Application.Common.Exceptions.ValidationException>();
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_UnknownFeeType_ThrowsValidationError()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        SetupTeacherUser(userId, teacherId);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Perseesion",
+            FeeAmount: 100000m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(Guid.NewGuid(), input);
+
+        await act.Should().ThrowAsync<TuteClass.Application.Common.Exceptions.ValidationException>();
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_ActiveStatus_IsValid()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var existingClass = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = subjectId,
+            ClassName = "Toán 9A",
+            NormalizedClassName = "TOÁN 9A",
+            GradeLevel = ClassGradeLevels.Grade9,
+            Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" },
+            ClassSettings = new ClassSettings { ClassId = classId }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existingClass);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Free",
+            FeeAmount: 0m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(classId, input);
+
+        result.Status.Should().Be("Active");
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_CompletedStatus_IsValid()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var existingClass = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = subjectId,
+            ClassName = "Toán 9A",
+            NormalizedClassName = "TOÁN 9A",
+            GradeLevel = ClassGradeLevels.Grade9,
+            Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" },
+            ClassSettings = new ClassSettings { ClassId = classId }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existingClass);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Free",
+            FeeAmount: 0m,
+            Status: "Completed",
+            Settings: new ClassSettingsInput());
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(classId, input);
+
+        result.Status.Should().Be("Completed");
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_UnknownStatus_ThrowsValidationError()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        SetupTeacherUser(userId, teacherId);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Free",
+            FeeAmount: 0m,
+            Status: "Archived",
+            Settings: new ClassSettingsInput());
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(Guid.NewGuid(), input);
+
+        await act.Should().ThrowAsync<TuteClass.Application.Common.Exceptions.ValidationException>();
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_InvalidGradeLevel_ThrowsValidationError()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        SetupTeacherUser(userId, teacherId);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade99",
+            Description: null,
+            FeeType: "Free",
+            FeeAmount: 0m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(Guid.NewGuid(), input);
+
+        await act.Should().ThrowAsync<TuteClass.Application.Common.Exceptions.ValidationException>();
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_SubjectIdCannotBeUpdated_AsNotInContract()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var originalSubjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var existingClass = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = originalSubjectId,
+            ClassName = "Toán 9A",
+            NormalizedClassName = "TOÁN 9A",
+            GradeLevel = ClassGradeLevels.Grade9,
+            Subject = new Subject { SubjectId = originalSubjectId, SubjectName = "Toán" },
+            ClassSettings = new ClassSettings { ClassId = classId }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existingClass);
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A Mới",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Free",
+            FeeAmount: 0m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(classId, input);
+
+        existingClass.SubjectId.Should().Be(originalSubjectId);
+        result.Subject.SubjectId.Should().Be(originalSubjectId);
+    }
+
+    [Fact]
+    public async Task UpdateClassSettings_OtherTeacher_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var currentTeacherId = Guid.NewGuid();
+        var ownerTeacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, currentTeacherId);
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = ownerTeacherId });
+
+        var input = new UpdateClassSettingsInput(
+            ClassName: "Toán 9A",
+            ImageUrl: null,
+            GradeLevel: "Grade9",
+            Description: null,
+            FeeType: "Free",
+            FeeAmount: 0m,
+            Status: "Active",
+            Settings: new ClassSettingsInput());
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassSettingsAsync(classId, input);
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task DeleteClass_OwnerTeacher_SoftDeletesClass()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var classEntity = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            IsDeleted = false
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(classEntity);
+
+        await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .DeleteClassAsync(classId);
+
+        classEntity.IsDeleted.Should().BeTrue();
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task DeleteClass_DoesNotHardDeleteRelatedRecords()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        var classEntity = new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            IsDeleted = false,
+            ClassSettings = new ClassSettings { ClassId = classId }
+        };
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(classEntity);
+
+        await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .DeleteClassAsync(classId);
+
+        classEntity.ClassSettings.Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task DeleteClass_OtherTeacher_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var currentTeacherId = Guid.NewGuid();
+        var ownerTeacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, currentTeacherId);
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = ownerTeacherId });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .DeleteClassAsync(classId);
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task DeleteClass_Student_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupStudentUser(userId, studentId);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .DeleteClassAsync(classId);
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task DeleteClass_NonexistentClass_ThrowsNotFound()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ClassEntity?)null);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .DeleteClassAsync(classId);
+
+        await act.Should().ThrowAsync<NotFoundException>();
+    }
+
     private static ClassService CreateSut(
         IClassRepository? classRepository = null,
         IUserRepository? userRepository = null,
@@ -2340,6 +3129,7 @@ public sealed class ClassServiceTests
             new UpdateClassNoteInputValidator(),
             new CreateClassTodoInputValidator(),
             new UpdateClassTodoInputValidator(),
+            new UpdateClassSettingsInputValidator(),
             new ChangeStudentClassInputValidator(),
             tokenGenerator ?? Mock.Of<ISecureTokenGenerator>(),
             authLinkBuilder ?? Mock.Of<IAuthLinkBuilder>(),

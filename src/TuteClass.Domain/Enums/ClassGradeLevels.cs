@@ -5,26 +5,25 @@ namespace TuteClass.Domain.Enums;
 /// </summary>
 public static class ClassGradeLevels
 {
-    public const string Grade1 = "1";
-    public const string Grade2 = "2";
-    public const string Grade3 = "3";
-    public const string Grade4 = "4";
-    public const string Grade5 = "5";
-    public const string Grade6 = "6";
-    public const string Grade7 = "7";
-    public const string Grade8 = "8";
-    public const string Grade9 = "9";
-    public const string Grade10 = "10";
-    public const string Grade11 = "11";
-    public const string Grade12 = "12";
+    public const string Grade1 = "Grade1";
+    public const string Grade2 = "Grade2";
+    public const string Grade3 = "Grade3";
+    public const string Grade4 = "Grade4";
+    public const string Grade5 = "Grade5";
+    public const string Grade6 = "Grade6";
+    public const string Grade7 = "Grade7";
+    public const string Grade8 = "Grade8";
+    public const string Grade9 = "Grade9";
+    public const string Grade10 = "Grade10";
+    public const string Grade11 = "Grade11";
+    public const string Grade12 = "Grade12";
     public const string University = "University";
     public const string College = "College";
     public const string Other = "Other";
 
     public static IReadOnlyList<string> All { get; } =
     [
-        Grade1, Grade2, Grade3, Grade4, Grade5, Grade6,
-        Grade7, Grade8, Grade9, Grade10, Grade11, Grade12,
+        Grade6, Grade7, Grade8, Grade9, Grade10, Grade11, Grade12,
         University, College, Other
     ];
 
@@ -130,6 +129,6 @@ public static class ClassGradeLevels
             _ => default
         };
 
-        return IsValid(value) || value == level.ToContractValue();
+        return IsValid(value);
     }
 }

@@ -1,7 +1,7 @@
 namespace TuteClass.Domain.Enums;
 
 /// <summary>
-/// Cấp lớp. Giá trị lưu DB lấy từ <see cref="ClassGradeLevels.ToStorageValue"/>.
+/// Cấp lớp. Contract và DB cùng dùng technical value (ví dụ <c>Grade10</c>).
 /// </summary>
 public enum ClassGradeLevel
 {
