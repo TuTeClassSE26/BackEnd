@@ -45,7 +45,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.11.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.13.1`** (đổi khi sửa data seed).
 
 ---
 
@@ -65,6 +65,8 @@ Start API
 ```
 
 Wipe chỉ xóa row thuộc fixed Guid/email trong `SeedConstants` (không xóa Roles hệ thống).
+Trước khi xóa `Classes`, wipe phải xóa các bảng con FK `Restrict` (vd. `ClassInvitations`, sessions, lessons, assignments…).
+Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`TeacherProfileId`) — lớp tạo qua API Create Class — để không chặn xóa `TeacherProfiles`.
 
 ---
 
@@ -76,6 +78,7 @@ Wipe chỉ xóa row thuộc fixed Guid/email trong `SeedConstants` (không xóa 
 | 20 | `SubjectSeeder` | Catalog 5 môn chuẩn |
 | 30 | `UserSeeder` | User demo + profile + TeacherSubjects |
 | 40 | `ClassSeeder` | Lớp demo + ClassStudents |
+| 45 | `ClassWorkspaceSeeder` | ClassNotes + ClassTodos (Overview) |
 
 Thêm seeder mới: tạo class `IDataSeeder`, đăng ký DI, cập nhật bảng này + section 6.
 
@@ -142,7 +145,24 @@ Teacher: Nguyễn Lan (`TeacherProfileId`). Status: `Active`.
 | `ClassStudentAnhS1Id` | Anh giao tiếp ĐH | Minh Anh |
 | `ClassStudentAnhS3Id` | Anh giao tiếp ĐH | Thảo Vy |
 
-### 6.5 Chưa seed
+### 6.5 ClassNotes (Toán 9A — teacher tạo)
+
+| Id | Content (rút gọn) |
+|---|---|
+| `ClassNoteToan1Id` | Luôn làm bài tập trước khi đến lớp. |
+| `ClassNoteToan2Id` | Thứ 6 đi học để làm kiểm tra chương 4. |
+| `ClassNoteToan3Id` | Cân nhắc nộp bài đúng hạn hơn mỗi tuần. |
+
+### 6.6 ClassTodos (riêng từng user trên Toán 9A)
+
+| Id | Owner | Title | Completed |
+|---|---|---|---|
+| `ClassTodoTeacherToan1Id` | teacher | Chấm bài kiểm tra chương 3 | yes |
+| `ClassTodoTeacherToan2Id` | teacher | Chuẩn bị slide bài mới | no |
+| `ClassTodoStudent1Toan1Id` | student1 | Ôn hình học chương 4 | no |
+| `ClassTodoStudent1Toan2Id` | student1 | Nộp bài tập tuần 18 | yes |
+
+### 6.7 Chưa seed
 
 Assignments, Schedules/Lessons/Attendance, Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
 

@@ -222,4 +222,88 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
     {
         await context.ClassStudents.AddAsync(enrollment, cancellationToken);
     }
+
+    public Task<bool> ActiveEnrollmentExistsAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+    {
+        var active = ClassStudentStatus.Active.ToString();
+
+        return context.ClassStudents
+            .AsNoTracking()
+            .AnyAsync(
+                cs => cs.ClassId == classId &&
+                      cs.StudentId == studentId &&
+                      cs.Status == active,
+                cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ClassNote>> GetNotesForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassNotes
+            .AsNoTracking()
+            .Where(n => n.ClassId == classId)
+            .OrderBy(n => n.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<ClassNote?> GetNoteAsync(
+        Guid classId,
+        Guid noteId,
+        CancellationToken cancellationToken = default)
+    {
+        return context.ClassNotes
+            .FirstOrDefaultAsync(
+                n => n.ClassId == classId && n.ClassNoteId == noteId,
+                cancellationToken);
+    }
+
+    public async Task AddNoteAsync(ClassNote note, CancellationToken cancellationToken = default)
+    {
+        await context.ClassNotes.AddAsync(note, cancellationToken);
+    }
+
+    public void RemoveNote(ClassNote note)
+    {
+        context.ClassNotes.Remove(note);
+    }
+
+    public async Task<IReadOnlyList<ClassTodo>> GetTodosForOwnerAsync(
+        Guid classId,
+        Guid ownerUserId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassTodos
+            .AsNoTracking()
+            .Where(t => t.ClassId == classId && t.OwnerUserId == ownerUserId)
+            .OrderBy(t => t.IsCompleted)
+            .ThenBy(t => t.DueAt == null)
+            .ThenBy(t => t.DueAt)
+            .ThenBy(t => t.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<ClassTodo?> GetTodoAsync(
+        Guid classId,
+        Guid todoId,
+        CancellationToken cancellationToken = default)
+    {
+        return context.ClassTodos
+            .FirstOrDefaultAsync(
+                t => t.ClassId == classId && t.ClassTodoId == todoId,
+                cancellationToken);
+    }
+
+    public async Task AddTodoAsync(ClassTodo todo, CancellationToken cancellationToken = default)
+    {
+        await context.ClassTodos.AddAsync(todo, cancellationToken);
+    }
+
+    public void RemoveTodo(ClassTodo todo)
+    {
+        context.ClassTodos.Remove(todo);
+    }
 }

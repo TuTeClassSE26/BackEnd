@@ -177,6 +177,147 @@ public sealed class ClassesController(IClassService service) : ControllerBase
             result);
     }
 
+    [HttpGet("{classId:guid}/notes")]
+    [ProducesResponseType(typeof(IReadOnlyList<ClassNoteDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<IReadOnlyList<ClassNoteDto>>> GetClassNotes(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetClassNotesAsync(classId, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{classId:guid}/notes")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassNoteDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassNoteDto>> CreateClassNote(
+        Guid classId,
+        [FromBody] CreateClassNoteRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.CreateClassNoteAsync(
+            classId,
+            new CreateClassNoteInput(request.Content),
+            cancellationToken);
+
+        return CreatedAtAction(
+            nameof(GetClassNotes),
+            new { classId },
+            result);
+    }
+
+    [HttpPut("{classId:guid}/notes/{noteId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassNoteDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassNoteDto>> UpdateClassNote(
+        Guid classId,
+        Guid noteId,
+        [FromBody] UpdateClassNoteRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.UpdateClassNoteAsync(
+            classId,
+            noteId,
+            new UpdateClassNoteInput(request.Content),
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpDelete("{classId:guid}/notes/{noteId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteClassNote(
+        Guid classId,
+        Guid noteId,
+        CancellationToken cancellationToken)
+    {
+        await service.DeleteClassNoteAsync(classId, noteId, cancellationToken);
+        return NoContent();
+    }
+
+    [HttpGet("{classId:guid}/todos")]
+    [ProducesResponseType(typeof(IReadOnlyList<ClassTodoDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<IReadOnlyList<ClassTodoDto>>> GetClassTodos(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetClassTodosAsync(classId, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{classId:guid}/todos")]
+    [ProducesResponseType(typeof(ClassTodoDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassTodoDto>> CreateClassTodo(
+        Guid classId,
+        [FromBody] CreateClassTodoRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.CreateClassTodoAsync(
+            classId,
+            new CreateClassTodoInput(request.Title, request.DueAt),
+            cancellationToken);
+
+        return CreatedAtAction(
+            nameof(GetClassTodos),
+            new { classId },
+            result);
+    }
+
+    [HttpPut("{classId:guid}/todos/{todoId:guid}")]
+    [ProducesResponseType(typeof(ClassTodoDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassTodoDto>> UpdateClassTodo(
+        Guid classId,
+        Guid todoId,
+        [FromBody] UpdateClassTodoRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.UpdateClassTodoAsync(
+            classId,
+            todoId,
+            new UpdateClassTodoInput(request.Title, request.IsCompleted, request.DueAt),
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpDelete("{classId:guid}/todos/{todoId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteClassTodo(
+        Guid classId,
+        Guid todoId,
+        CancellationToken cancellationToken)
+    {
+        await service.DeleteClassTodoAsync(classId, todoId, cancellationToken);
+        return NoContent();
+    }
+
     [HttpPost("join/preview")]
     [Authorize(Roles = RoleNames.Student)]
     [ProducesResponseType(typeof(JoinClassPreviewDto), StatusCodes.Status200OK)]

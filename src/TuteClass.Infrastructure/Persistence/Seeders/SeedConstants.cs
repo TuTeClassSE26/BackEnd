@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.08.12.1";
+    public const string CurrentVersion = "2026.08.13.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -51,6 +51,30 @@ public static class SeedConstants
     public static readonly Guid ClassStudentToanS2Id = Guid.Parse("66666666-6666-6666-6666-666666666602");
     public static readonly Guid ClassStudentAnhS1Id = Guid.Parse("66666666-6666-6666-6666-666666666603");
     public static readonly Guid ClassStudentAnhS3Id = Guid.Parse("66666666-6666-6666-6666-666666666604");
+
+    public static readonly Guid ClassNoteToan1Id = Guid.Parse("77777777-7777-7777-7777-777777777701");
+    public static readonly Guid ClassNoteToan2Id = Guid.Parse("77777777-7777-7777-7777-777777777702");
+    public static readonly Guid ClassNoteToan3Id = Guid.Parse("77777777-7777-7777-7777-777777777703");
+
+    public static readonly Guid ClassTodoTeacherToan1Id = Guid.Parse("88888888-8888-8888-8888-888888888801");
+    public static readonly Guid ClassTodoTeacherToan2Id = Guid.Parse("88888888-8888-8888-8888-888888888802");
+    public static readonly Guid ClassTodoStudent1Toan1Id = Guid.Parse("88888888-8888-8888-8888-888888888803");
+    public static readonly Guid ClassTodoStudent1Toan2Id = Guid.Parse("88888888-8888-8888-8888-888888888804");
+
+    public static readonly Guid[] SeedClassNoteIds =
+    [
+        ClassNoteToan1Id,
+        ClassNoteToan2Id,
+        ClassNoteToan3Id
+    ];
+
+    public static readonly Guid[] SeedClassTodoIds =
+    [
+        ClassTodoTeacherToan1Id,
+        ClassTodoTeacherToan2Id,
+        ClassTodoStudent1Toan1Id,
+        ClassTodoStudent1Toan2Id
+    ];
 
     public static readonly Guid[] SeedUserIds =
     [

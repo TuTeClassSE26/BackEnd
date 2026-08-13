@@ -45,6 +45,10 @@ public sealed class ClassServiceTests
             _uploadImageValidator,
             _generateInvitationValidator,
             new JoinClassInputValidator(),
+            new CreateClassNoteInputValidator(),
+            new UpdateClassNoteInputValidator(),
+            new CreateClassTodoInputValidator(),
+            new UpdateClassTodoInputValidator(),
             _tokenGeneratorMock.Object,
             _authLinkBuilderMock.Object,
             _dateTimeMock.Object,
@@ -179,6 +183,212 @@ public sealed class ClassServiceTests
 
         await act.Should().ThrowAsync<ForbiddenException>()
             .WithMessage("Only teachers are authorized to view their classes.");
+    }
+
+    [Fact]
+    public async Task GetClassNotes_ActiveStudent_ReturnsNotes()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var noteId = Guid.NewGuid();
+        _dateTimeMock.Setup(x => x.UtcNow).Returns(new DateTime(2026, 8, 13, 0, 0, 0, DateTimeKind.Utc));
+
+        _userRepositoryMock
+            .Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                StudentProfile = new StudentProfile { StudentId = studentId, UserId = userId }
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = Guid.NewGuid() });
+        _classRepositoryMock
+            .Setup(x => x.ActiveEnrollmentExistsAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        _classRepositoryMock
+            .Setup(x => x.GetNotesForClassAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new ClassNote
+                {
+                    ClassNoteId = noteId,
+                    ClassId = classId,
+                    Content = "Luôn làm bài tập trước khi đến lớp.",
+                    CreatedByUserId = Guid.NewGuid(),
+                    CreatedAt = new DateTime(2026, 8, 1, 0, 0, 0, DateTimeKind.Utc)
+                }
+            ]);
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassNotesAsync(classId);
+
+        result.Should().ContainSingle();
+        result[0].NoteId.Should().Be(noteId);
+        result[0].Content.Should().Contain("bài tập");
+    }
+
+    [Fact]
+    public async Task CreateClassNote_Student_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        _userRepositoryMock
+            .Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                StudentProfile = new StudentProfile { StudentId = Guid.NewGuid(), UserId = userId },
+                TeacherProfile = null
+            });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .CreateClassNoteAsync(classId, new CreateClassNoteInput("Rule"));
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task CreateClassNote_TeacherOwns_CreatesNote()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var now = new DateTime(2026, 8, 13, 12, 0, 0, DateTimeKind.Utc);
+        _dateTimeMock.Setup(x => x.UtcNow).Returns(now);
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId });
+
+        ClassNote? added = null;
+        _classRepositoryMock
+            .Setup(x => x.AddNoteAsync(It.IsAny<ClassNote>(), It.IsAny<CancellationToken>()))
+            .Callback<ClassNote, CancellationToken>((n, _) => added = n)
+            .Returns(Task.CompletedTask);
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .CreateClassNoteAsync(classId, new CreateClassNoteInput("  Nội quy lớp  "));
+
+        result.Content.Should().Be("Nội quy lớp");
+        added.Should().NotBeNull();
+        added!.CreatedByUserId.Should().Be(userId);
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task DeleteClassNote_TeacherOwns_RemovesNote()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var noteId = Guid.NewGuid();
+        var note = new ClassNote { ClassNoteId = noteId, ClassId = classId, Content = "x" };
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId });
+        _classRepositoryMock
+            .Setup(x => x.GetNoteAsync(classId, noteId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(note);
+
+        await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .DeleteClassNoteAsync(classId, noteId);
+
+        _classRepositoryMock.Verify(x => x.RemoveNote(note), Times.Once);
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task GetClassTodos_ReturnsOnlyCallerTodos()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var todoId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId });
+        _classRepositoryMock
+            .Setup(x => x.GetTodosForOwnerAsync(classId, userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new ClassTodo
+                {
+                    ClassTodoId = todoId,
+                    ClassId = classId,
+                    OwnerUserId = userId,
+                    Title = "Chấm bài",
+                    IsCompleted = false,
+                    CreatedAt = DateTime.UtcNow
+                }
+            ]);
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassTodosAsync(classId);
+
+        result.Should().ContainSingle(t => t.TodoId == todoId && t.Title == "Chấm bài");
+    }
+
+    [Fact]
+    public async Task UpdateClassTodo_OtherOwnersTodo_ThrowsNotFound()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var todoId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId });
+        _classRepositoryMock
+            .Setup(x => x.GetTodoAsync(classId, todoId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassTodo
+            {
+                ClassTodoId = todoId,
+                ClassId = classId,
+                OwnerUserId = Guid.NewGuid(),
+                Title = "Not mine"
+            });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .UpdateClassTodoAsync(classId, todoId, new UpdateClassTodoInput("x", false, null));
+
+        await act.Should().ThrowAsync<NotFoundException>();
+    }
+
+    [Fact]
+    public async Task GetClassNotes_NonParticipant_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        _userRepositoryMock
+            .Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                StudentProfile = new StudentProfile { StudentId = Guid.NewGuid(), UserId = userId }
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = Guid.NewGuid() });
+        _classRepositoryMock
+            .Setup(x => x.ActiveEnrollmentExistsAsync(classId, It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassNotesAsync(classId);
+
+        await act.Should().ThrowAsync<ForbiddenException>()
+            .WithMessage("You do not have access to this class.");
     }
 
     [Fact]
@@ -1489,8 +1699,15 @@ public sealed class ClassServiceTests
                     Status = ClassStatus.Active.ToString()
                 }
             });
-        classes.Setup(x => x.EnrollmentExistsAsync(classId, studentId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(true);
+        classes.Setup(x => x.GetEnrollmentAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassStudent
+            {
+                ClassStudentId = Guid.NewGuid(),
+                ClassId = classId,
+                StudentId = studentId,
+                Status = ClassStudentStatus.Active.ToString(),
+                JoinedAt = DateTime.UtcNow
+            });
 
         var users = new Mock<IUserRepository>();
         users.Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
@@ -1557,6 +1774,10 @@ public sealed class ClassServiceTests
             new UploadClassImageInputValidator(),
             new GenerateClassInvitationValidator(dateTime),
             new JoinClassInputValidator(),
+            new CreateClassNoteInputValidator(),
+            new UpdateClassNoteInputValidator(),
+            new CreateClassTodoInputValidator(),
+            new UpdateClassTodoInputValidator(),
             tokenGenerator ?? Mock.Of<ISecureTokenGenerator>(),
             authLinkBuilder ?? Mock.Of<IAuthLinkBuilder>(),
             dateTime,
