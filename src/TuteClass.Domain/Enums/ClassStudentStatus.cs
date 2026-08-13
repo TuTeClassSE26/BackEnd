@@ -4,6 +4,7 @@ public enum ClassStudentStatus
 {
     Pending,
     Active,
+    Rejected,
     Left,
     Removed
 }

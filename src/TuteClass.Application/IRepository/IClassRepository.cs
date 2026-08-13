@@ -35,7 +35,7 @@ public interface IClassRepository
 
     /// <summary>
     /// Class-wide enrollment counts (soft-deleted excluded by global filter).
-    /// Inactive = Left + Removed.
+    /// Inactive = Pending + Rejected + Left + Removed.
     /// </summary>
     Task<(int Total, int Active, int Inactive)> GetEnrollmentCountsForClassAsync(
         Guid classId,
@@ -61,6 +61,15 @@ public interface IClassRepository
         Guid studentId,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Single enrollment for class + student tracked for status updates.
+    /// Includes Student → User and Class.
+    /// </summary>
+    Task<ClassStudent?> GetEnrollmentForUpdateAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
     Task<ClassEntity?> GetByIdAsync(Guid classId, CancellationToken cancellationToken = default);
 
     Task<bool> InviteCodeExistsAsync(string inviteCode, CancellationToken cancellationToken = default);
@@ -68,6 +77,15 @@ public interface IClassRepository
     Task<bool> InviteTokenExistsAsync(string inviteToken, CancellationToken cancellationToken = default);
 
     Task AddInvitationAsync(ClassInvitation invitation, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ClassInvitation>> GetInvitationsForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassInvitation?> GetInvitationByIdAsync(
+        Guid classId,
+        Guid invitationId,
+        CancellationToken cancellationToken = default);
 
     Task<ClassInvitation?> GetInvitationByCodeOrTokenAsync(
         string invitation,
