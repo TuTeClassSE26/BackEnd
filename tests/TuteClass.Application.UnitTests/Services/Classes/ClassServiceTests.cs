@@ -110,6 +110,78 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
+    public async Task GetMyClasses_Teacher_ReturnsOwnedClasses()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.Parse("55555555-5555-5555-5555-555555555501");
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        _userRepositoryMock
+            .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = teacherId, UserId = userId });
+        _classRepositoryMock
+            .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new TeacherClassMineDto(classId, "Lớp Toán 9A", 2, null)
+            ]);
+
+        var result = await CreateSut(currentUser).GetMyClassesAsync();
+
+        result.Should().HaveCount(1);
+        result[0].ClassId.Should().Be(classId);
+        result[0].ClassName.Should().Be("Lớp Toán 9A");
+        result[0].StudentCount.Should().Be(2);
+        result[0].ImageUrl.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetMyClasses_TeacherWithNoClasses_ReturnsEmpty()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        _userRepositoryMock
+            .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = teacherId, UserId = userId });
+        _classRepositoryMock
+            .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
+
+        var result = await CreateSut(currentUser).GetMyClassesAsync();
+
+        result.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task GetMyClasses_Student_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        _userRepositoryMock
+            .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((TeacherProfile?)null);
+        _userRepositoryMock
+            .Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                FullName = "Student",
+                Email = "s@test.com",
+                Role = new Role { RoleId = 2, RoleName = RoleNames.Student },
+                StudentProfile = new StudentProfile { StudentId = Guid.NewGuid(), UserId = userId }
+            });
+
+        var act = () => CreateSut(currentUser).GetMyClassesAsync();
+
+        await act.Should().ThrowAsync<ForbiddenException>()
+            .WithMessage("Only teachers are authorized to view their classes.");
+    }
+
+    [Fact]
     public async Task CreateClassAsync_ContractGradeLevel_ShouldPersistExistingStorageValue()
     {
         var userId = Guid.NewGuid();
