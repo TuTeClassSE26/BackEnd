@@ -882,6 +882,74 @@ public sealed class ClassService(
             invitation.CreatedByUserId,
             invitation.CreatedAt);
 
+    public async Task<JoinClassPreviewDto> PreviewJoinClassAsync(
+        JoinClassInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await joinClassInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var userId = RequireUserId(currentUser);
+        var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
+            ?? throw new NotFoundException(nameof(User), userId);
+
+        if (user.StudentProfile is null)
+        {
+            throw new ForbiddenException("Only students can preview class invitations.");
+        }
+
+        var invitationValue = NormalizeInvitationValue(input.Invitation);
+        var invitation = await classRepository.GetInvitationByCodeOrTokenAsync(invitationValue, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassInvitation), invitationValue);
+
+        EnsureInvitationCanBeUsed(invitation);
+
+        var classEntity = invitation.Class
+            ?? throw new NotFoundException(nameof(ClassEntity), invitation.ClassId);
+
+        EnsureClassCanBeJoined(classEntity);
+
+        var studentId = user.StudentProfile.StudentId;
+        var existingEnrollment = await classRepository.GetEnrollmentAsync(
+            classEntity.ClassId,
+            studentId,
+            cancellationToken);
+
+        var previewStatus = existingEnrollment?.Status switch
+        {
+            var status when string.Equals(status, ClassStudentStatus.Active.ToString(), StringComparison.Ordinal) =>
+                "AlreadyJoined",
+            var status when string.Equals(status, ClassStudentStatus.Pending.ToString(), StringComparison.Ordinal) =>
+                "Pending",
+            _ => "Available"
+        };
+
+        var subject = classEntity.Subject
+            ?? throw new NotFoundException("Class subject", classEntity.SubjectId);
+        var teacher = classEntity.Teacher
+            ?? throw new NotFoundException("Class teacher", classEntity.TeacherId);
+        var teacherUser = teacher.User
+            ?? throw new NotFoundException("Teacher user", teacher.UserId);
+
+        logger.LogInformation(
+            "Join class preview loaded; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
+            "ClassId={ClassId}, InvitationId={InvitationId}, PreviewStatus={PreviewStatus}",
+            userId,
+            studentId,
+            classEntity.ClassId,
+            invitation.InvitationId,
+            previewStatus);
+
+        return new JoinClassPreviewDto(
+            classEntity.ClassId,
+            classEntity.ClassName,
+            subject.SubjectName,
+            classEntity.GradeLevel,
+            teacherUser.FullName,
+            classEntity.ImageUrl,
+            classEntity.ClassSettings?.RequireStudentApproval == true,
+            previewStatus);
+    }
+
     public async Task<JoinClassResultDto> JoinClassAsync(
         JoinClassInput input,
         CancellationToken cancellationToken = default)
@@ -911,7 +979,7 @@ public sealed class ClassService(
             throw new ForbiddenException("Only students can join classes.");
         }
 
-        var invitationValue = input.Invitation.Trim();
+        var invitationValue = NormalizeInvitationValue(input.Invitation);
         var invitation = await classRepository.GetInvitationByCodeOrTokenAsync(invitationValue, cancellationToken)
             ?? throw new NotFoundException(nameof(ClassInvitation), invitationValue);
 
@@ -935,32 +1003,47 @@ public sealed class ClassService(
         var classEntity = invitation.Class
             ?? throw new NotFoundException(nameof(ClassEntity), invitation.ClassId);
 
-        if (!string.Equals(classEntity.Status, ClassStatus.Active.ToString(), StringComparison.Ordinal))
-        {
-            logger.LogWarning(
-                "Join class rejected because class is not active; RequestedByUserId={RequestedByUserId}, " +
-                "StudentId={StudentId}, ClassId={ClassId}, ClassStatus={ClassStatus}, InvitationId={InvitationId}",
-                userId,
-                user.StudentProfile.StudentId,
-                classEntity.ClassId,
-                classEntity.Status,
-                invitation.InvitationId);
-
-            throw new BadRequestException(
-                "Only active classes can be joined.",
-                "Class.NotActive");
-        }
+        EnsureClassCanBeJoined(classEntity);
 
         var studentId = user.StudentProfile.StudentId;
-        if (await classRepository.EnrollmentExistsAsync(classEntity.ClassId, studentId, cancellationToken))
+        var existingEnrollment = await classRepository.GetEnrollmentAsync(
+            classEntity.ClassId,
+            studentId,
+            cancellationToken);
+
+        if (existingEnrollment is not null)
         {
+            if (string.Equals(
+                existingEnrollment.Status,
+                ClassStudentStatus.Pending.ToString(),
+                StringComparison.Ordinal))
+            {
+                logger.LogInformation(
+                    "Join class returned existing pending enrollment; RequestedByUserId={RequestedByUserId}, " +
+                    "StudentId={StudentId}, ClassId={ClassId}, ClassStudentId={ClassStudentId}, InvitationId={InvitationId}",
+                    userId,
+                    studentId,
+                    classEntity.ClassId,
+                    existingEnrollment.ClassStudentId,
+                    invitation.InvitationId);
+
+                return new JoinClassResultDto(
+                    classEntity.ClassId,
+                    existingEnrollment.ClassStudentId,
+                    studentId,
+                    classEntity.ClassName,
+                    existingEnrollment.Status,
+                    existingEnrollment.JoinedAt);
+            }
+
             logger.LogWarning(
                 "Join class rejected because enrollment already exists; RequestedByUserId={RequestedByUserId}, " +
-                "StudentId={StudentId}, ClassId={ClassId}, InvitationId={InvitationId}",
+                "StudentId={StudentId}, ClassId={ClassId}, InvitationId={InvitationId}, EnrollmentStatus={EnrollmentStatus}",
                 userId,
                 studentId,
                 classEntity.ClassId,
-                invitation.InvitationId);
+                invitation.InvitationId,
+                existingEnrollment.Status);
 
             throw new ConflictException(
                 "You have already joined this class.",
@@ -968,25 +1051,31 @@ public sealed class ClassService(
         }
 
         var joinedAt = dateTime.UtcNow;
+        var enrollmentStatus = classEntity.ClassSettings?.RequireStudentApproval == true
+            ? ClassStudentStatus.Pending
+            : ClassStudentStatus.Active;
         var enrollment = new ClassStudent
         {
             ClassId = classEntity.ClassId,
             StudentId = studentId,
             JoinedAt = joinedAt,
-            Status = ClassStudentStatus.Active.ToString()
+            Status = enrollmentStatus.ToString()
         };
 
         invitation.UsedCount++;
 
         logger.LogInformation(
             "Join class enrollment prepared; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
-            "ClassId={ClassId}, ClassStudentId={ClassStudentId}, InvitationId={InvitationId}, NewUsedCount={NewUsedCount}",
+            "ClassId={ClassId}, ClassStudentId={ClassStudentId}, InvitationId={InvitationId}, NewUsedCount={NewUsedCount}, " +
+            "RequireStudentApproval={RequireStudentApproval}, EnrollmentStatus={EnrollmentStatus}",
             userId,
             studentId,
             classEntity.ClassId,
             enrollment.ClassStudentId,
             invitation.InvitationId,
-            invitation.UsedCount);
+            invitation.UsedCount,
+            classEntity.ClassSettings?.RequireStudentApproval == true,
+            enrollment.Status);
 
         try
         {
@@ -1010,11 +1099,13 @@ public sealed class ClassService(
         }
 
         logger.LogInformation(
-            "Student joined class; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, ClassId={ClassId}, InvitationId={InvitationId}",
+            "Student join class request completed; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
+            "ClassId={ClassId}, InvitationId={InvitationId}, EnrollmentStatus={EnrollmentStatus}",
             userId,
             studentId,
             classEntity.ClassId,
-            invitation.InvitationId);
+            invitation.InvitationId,
+            enrollment.Status);
 
         return new JoinClassResultDto(
             classEntity.ClassId,
@@ -1049,9 +1140,48 @@ public sealed class ClassService(
         }
     }
 
+    private static void EnsureClassCanBeJoined(ClassEntity classEntity)
+    {
+        if (!string.Equals(classEntity.Status, ClassStatus.Active.ToString(), StringComparison.Ordinal))
+        {
+            throw new BadRequestException(
+                "Only active classes can be joined.",
+                "Class.NotActive");
+        }
+    }
+
     private static string GetInvitationFingerprint(string invitation)
     {
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes(invitation));
         return Convert.ToHexString(hash.AsSpan(0, 8));
+    }
+
+    private static string NormalizeInvitationValue(string invitation)
+    {
+        var value = invitation.Trim();
+        if (!Uri.TryCreate(value, UriKind.Absolute, out var uri))
+        {
+            return value;
+        }
+
+        var query = uri.Query;
+        if (string.IsNullOrWhiteSpace(query))
+        {
+            return value;
+        }
+
+        var parameters = query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries);
+        foreach (var parameter in parameters)
+        {
+            var parts = parameter.Split('=', 2);
+            if (parts.Length == 2 &&
+                parts[0].Equals("token", StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrWhiteSpace(parts[1]))
+            {
+                return Uri.UnescapeDataString(parts[1].Replace("+", " "));
+            }
+        }
+
+        return value;
     }
 }

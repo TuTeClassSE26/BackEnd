@@ -175,6 +175,12 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
 
         return await context.ClassInvitations
             .Include(i => i.Class)
+                .ThenInclude(c => c.ClassSettings)
+            .Include(i => i.Class)
+                .ThenInclude(c => c.Subject)
+            .Include(i => i.Class)
+                .ThenInclude(c => c.Teacher)
+                    .ThenInclude(t => t.User)
             .FirstOrDefaultAsync(
                 i => i.InviteCode == value || i.InviteToken == value,
                 cancellationToken);

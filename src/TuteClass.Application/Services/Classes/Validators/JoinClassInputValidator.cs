@@ -10,8 +10,8 @@ public sealed class JoinClassInputValidator : AbstractValidator<JoinClassInput>
         RuleFor(x => x.Invitation)
             .NotEmpty()
             .WithMessage("Invitation code or token is required.")
-            .MaximumLength(128)
-            .WithMessage("Invitation code or token must be 128 characters or fewer.");
+            .MaximumLength(2048)
+            .WithMessage("Invitation code, token, or link must be 2048 characters or fewer.");
     }
 }
 
