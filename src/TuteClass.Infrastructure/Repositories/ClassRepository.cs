@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
@@ -23,6 +24,24 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                     classEntity.TeacherId == teacherId &&
                     classEntity.NormalizedClassName == normalizedClassName,
                 cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<TeacherClassMineDto>> GetOwnedClassesWithStudentCountsAsync(
+        Guid teacherId,
+        CancellationToken cancellationToken = default)
+    {
+        var active = ClassStudentStatus.Active.ToString();
+
+        return await context.Classes
+            .AsNoTracking()
+            .Where(c => c.TeacherId == teacherId)
+            .OrderByDescending(c => c.CreatedAt)
+            .Select(c => new TeacherClassMineDto(
+                c.ClassId,
+                c.ClassName,
+                c.ClassStudents.Count(cs => cs.Status == active),
+                c.ImageUrl))
+            .ToListAsync(cancellationToken);
     }
 
     public async Task AddAsync(ClassEntity classEntity, CancellationToken cancellationToken = default)

@@ -1,3 +1,4 @@
+using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Domain.Entities.Classes;
 
 namespace TuteClass.Application.IRepository;
@@ -10,6 +11,14 @@ public interface IClassRepository
     Task<bool> ExistsByTeacherAndNormalizedNameAsync(
         Guid teacherId,
         string normalizedClassName,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Classes owned by the teacher (soft-deleted excluded). Ordered by CreatedAt descending.
+    /// <see cref="TeacherClassMineDto.StudentCount"/> counts Active enrollments only.
+    /// </summary>
+    Task<IReadOnlyList<TeacherClassMineDto>> GetOwnedClassesWithStudentCountsAsync(
+        Guid teacherId,
         CancellationToken cancellationToken = default);
 
     Task AddAsync(ClassEntity classEntity, CancellationToken cancellationToken = default);

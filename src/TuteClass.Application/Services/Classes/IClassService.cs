@@ -10,6 +10,9 @@ public interface IClassService
     Task<CreateClassOptionsDto> GetCreateClassOptionsAsync(
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<TeacherClassMineDto>> GetMyClassesAsync(
+        CancellationToken cancellationToken = default);
+
     Task<CreateClassResultDto> CreateClassAsync(
         CreateClassInput input,
         CancellationToken cancellationToken = default);
