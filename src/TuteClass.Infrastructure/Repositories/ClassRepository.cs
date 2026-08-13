@@ -155,6 +155,20 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 cancellationToken);
     }
 
+    public async Task<ClassStudent?> GetEnrollmentForUpdateAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassStudents
+            .Include(cs => cs.Student)
+                .ThenInclude(s => s.User)
+            .Include(cs => cs.Class)
+            .FirstOrDefaultAsync(
+                cs => cs.ClassId == classId && cs.StudentId == studentId,
+                cancellationToken);
+    }
+
     public async Task<ClassEntity?> GetByIdAsync(
         Guid classId,
         CancellationToken cancellationToken = default)
@@ -184,6 +198,28 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         CancellationToken cancellationToken = default)
     {
         await context.ClassInvitations.AddAsync(invitation, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ClassInvitation>> GetInvitationsForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassInvitations
+            .AsNoTracking()
+            .Where(i => i.ClassId == classId)
+            .OrderByDescending(i => i.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<ClassInvitation?> GetInvitationByIdAsync(
+        Guid classId,
+        Guid invitationId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassInvitations
+            .FirstOrDefaultAsync(
+                i => i.ClassId == classId && i.InvitationId == invitationId,
+                cancellationToken);
     }
 
     public async Task<ClassInvitation?> GetInvitationByCodeOrTokenAsync(

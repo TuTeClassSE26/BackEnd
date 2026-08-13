@@ -153,6 +153,62 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         return Ok(result);
     }
 
+    [HttpGet("{classId:guid}/join-requests")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassJoinRequestsDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassJoinRequestsDto>> GetJoinRequests(
+        Guid classId,
+        [FromQuery] string? q,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await service.GetJoinRequestsAsync(
+            new ClassJoinRequestsInput(classId, q, page, pageSize),
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{classId:guid}/join-requests/{studentId:guid}/approve")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ManageJoinRequestResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ManageJoinRequestResultDto>> ApproveJoinRequest(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.ApproveJoinRequestAsync(
+            new ManageJoinRequestInput(classId, studentId),
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{classId:guid}/join-requests/{studentId:guid}/reject")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ManageJoinRequestResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ManageJoinRequestResultDto>> RejectJoinRequest(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.RejectJoinRequestAsync(
+            new ManageJoinRequestInput(classId, studentId),
+            cancellationToken);
+        return Ok(result);
+    }
+
     [HttpPost("{classId:guid}/invitations")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(ClassInvitationDto), StatusCodes.Status201Created)]
@@ -168,13 +224,52 @@ public sealed class ClassesController(IClassService service) : ControllerBase
     {
         var result = await service.GenerateInvitationAsync(
             classId,
-            new GenerateClassInvitationInput(request.MaxUses, request.ExpiresAt),
+            new GenerateClassInvitationInput(request.MaxUses, request.ExpiresAt?.UtcDateTime),
             cancellationToken);
 
         return CreatedAtAction(
             nameof(GenerateInvitation),
             new { classId, invitationId = result.InvitationId },
             result);
+    }
+
+    [HttpGet("{classId:guid}/invitations")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassInvitationsListDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassInvitationsListDto>> GetInvitations(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetInvitationsAsync(classId, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPut("{classId:guid}/invitations/{invitationId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassInvitationDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassInvitationDto>> UpdateInvitation(
+        Guid classId,
+        Guid invitationId,
+        [FromBody] UpdateClassInvitationRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.UpdateInvitationAsync(
+            classId,
+            invitationId,
+            new UpdateClassInvitationInput(
+                request.MaxUses,
+                request.ExpiresAt?.UtcDateTime,
+                request.IsActive),
+            cancellationToken);
+
+        return Ok(result);
     }
 
     [HttpGet("{classId:guid}/notes")]
