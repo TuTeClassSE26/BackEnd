@@ -45,7 +45,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.13.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.13.2`** (đổi khi sửa data seed).
 
 ---
 
@@ -135,6 +135,7 @@ TeacherSubjects (teacher dạy): Toán, Anh.
 |---|---|---|---|---|
 | Toán 9A | Toán | `9` | Monthly 1.200.000 | `ClassToan9Id` |
 | Anh giao tiếp ĐH | Anh | `University` | PerSession 150.000 | `ClassAnhUniversityId` |
+| Toán 9B | Toán | `9` | Monthly 1.200.000 | `ClassToan9BId` (trống — demo Change Class) |
 
 Teacher: Nguyễn Lan (`TeacherProfileId`). Status: `Active`.
 
@@ -144,6 +145,8 @@ Teacher: Nguyễn Lan (`TeacherProfileId`). Status: `Active`.
 | `ClassStudentToanS2Id` | Toán 9A | Bảo Khang |
 | `ClassStudentAnhS1Id` | Anh giao tiếp ĐH | Minh Anh |
 | `ClassStudentAnhS3Id` | Anh giao tiếp ĐH | Thảo Vy |
+
+Change Class demo: chuyển Bảo Khang (`Student2ProfileId`) từ Toán 9A → Toán 9B.
 
 ### 6.5 ClassNotes (Toán 9A — teacher tạo)
 
