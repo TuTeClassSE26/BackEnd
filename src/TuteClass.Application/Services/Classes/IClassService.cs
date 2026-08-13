@@ -33,9 +33,31 @@ public interface IClassService
         GetClassStudentDetailInput input,
         CancellationToken cancellationToken = default);
 
+    Task<ClassJoinRequestsDto> GetJoinRequestsAsync(
+        ClassJoinRequestsInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<ManageJoinRequestResultDto> ApproveJoinRequestAsync(
+        ManageJoinRequestInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<ManageJoinRequestResultDto> RejectJoinRequestAsync(
+        ManageJoinRequestInput input,
+        CancellationToken cancellationToken = default);
+
     Task<ClassInvitationDto> GenerateInvitationAsync(
         Guid classId,
         GenerateClassInvitationInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassInvitationsListDto> GetInvitationsAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassInvitationDto> UpdateInvitationAsync(
+        Guid classId,
+        Guid invitationId,
+        UpdateClassInvitationInput input,
         CancellationToken cancellationToken = default);
 
     Task<JoinClassPreviewDto> PreviewJoinClassAsync(
