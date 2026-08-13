@@ -3,6 +3,9 @@ namespace TuteClass.Application.Services.Classes.Models;
 public sealed record ClassJoinRequestsInput(
     Guid ClassId,
     string? Q,
+    string? Status,
+    string? SortBy,
+    string? SortDirection,
     int Page,
     int PageSize);
 
@@ -19,7 +22,8 @@ public sealed record ClassJoinRequestItemDto(
     string FullName,
     string Email,
     string? AvatarUrl,
-    DateTime RequestedAt);
+    DateTime RequestedAt,
+    string Status);
 
 public sealed record ManageJoinRequestInput(Guid ClassId, Guid StudentId);
 
