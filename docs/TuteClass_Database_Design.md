@@ -590,7 +590,7 @@ Học sinh tham gia lớp — trạng thái ghi danh, ngày vào lớp.
 | ClassId | uuid FK | Lớp |
 | StudentId | uuid FK | Học sinh |
 | JoinedAt | timestamptz | Ngày tham gia |
-| Status | varchar(30) | Pending, Active, Left, Removed |
+| Status | varchar(30) | Pending, Active, Rejected, Left, Removed |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
 | DeletedByUserId | uuid null | Người xóa mềm |

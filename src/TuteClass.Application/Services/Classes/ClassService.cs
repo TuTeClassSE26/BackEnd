@@ -542,6 +542,103 @@ public sealed class ClassService(
         return MapDetail(classEntity, enrollment);
     }
 
+    public async Task<ClassJoinRequestsDto> GetJoinRequestsAsync(
+        ClassJoinRequestsInput input,
+        CancellationToken cancellationToken = default)
+    {
+        var classEntity = await EnsureTeacherOwnsClassAsync(input.ClassId, cancellationToken);
+
+        var page = input.Page < 1 ? 1 : input.Page;
+        var pageSize = input.PageSize < 1
+            ? DefaultStudentPageSize
+            : Math.Min(input.PageSize, MaxStudentPageSize);
+        var skip = (page - 1) * pageSize;
+
+        var (items, totalCount) = await classRepository.GetEnrollmentsForClassAsync(
+            input.ClassId,
+            ClassStudentStatus.Pending.ToString(),
+            input.Q,
+            skip,
+            pageSize,
+            cancellationToken);
+
+        logger.LogInformation(
+            "Class join requests loaded; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "ClassId={ClassId}, Page={Page}, PageSize={PageSize}, TotalCount={TotalCount}, HasQuery={HasQuery}",
+            currentUser.UserId,
+            classEntity.TeacherId,
+            classEntity.ClassId,
+            page,
+            pageSize,
+            totalCount,
+            !string.IsNullOrWhiteSpace(input.Q));
+
+        return new ClassJoinRequestsDto(
+            classEntity.ClassId,
+            classEntity.ClassName,
+            items.Select(MapJoinRequestItem).ToList(),
+            page,
+            pageSize,
+            totalCount);
+    }
+
+    public Task<ManageJoinRequestResultDto> ApproveJoinRequestAsync(
+        ManageJoinRequestInput input,
+        CancellationToken cancellationToken = default)
+    {
+        return UpdateJoinRequestStatusAsync(input, ClassStudentStatus.Active, cancellationToken);
+    }
+
+    public Task<ManageJoinRequestResultDto> RejectJoinRequestAsync(
+        ManageJoinRequestInput input,
+        CancellationToken cancellationToken = default)
+    {
+        return UpdateJoinRequestStatusAsync(input, ClassStudentStatus.Rejected, cancellationToken);
+    }
+
+    private async Task<ManageJoinRequestResultDto> UpdateJoinRequestStatusAsync(
+        ManageJoinRequestInput input,
+        ClassStudentStatus targetStatus,
+        CancellationToken cancellationToken)
+    {
+        var classEntity = await EnsureTeacherOwnsClassAsync(input.ClassId, cancellationToken);
+        var enrollment = await classRepository.GetEnrollmentForUpdateAsync(
+            input.ClassId,
+            input.StudentId,
+            cancellationToken)
+            ?? throw new NotFoundException("Class join request", input.StudentId);
+
+        if (!string.Equals(enrollment.Status, ClassStudentStatus.Pending.ToString(), StringComparison.Ordinal))
+        {
+            throw new ConflictException(
+                "Only pending join requests can be approved or rejected.",
+                "ClassJoinRequest.NotPending");
+        }
+
+        var updatedAt = dateTime.UtcNow;
+        enrollment.Status = targetStatus.ToString();
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class join request status updated; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "ClassId={ClassId}, StudentId={StudentId}, ClassStudentId={ClassStudentId}, EnrollmentStatus={EnrollmentStatus}",
+            currentUser.UserId,
+            classEntity.TeacherId,
+            classEntity.ClassId,
+            enrollment.StudentId,
+            enrollment.ClassStudentId,
+            enrollment.Status);
+
+        return new ManageJoinRequestResultDto(
+            enrollment.ClassId,
+            enrollment.StudentId,
+            enrollment.ClassStudentId,
+            enrollment.Status,
+            enrollment.JoinedAt,
+            updatedAt);
+    }
+
     private async Task<ClassEntity> EnsureTeacherOwnsClassAsync(
         Guid classId,
         CancellationToken cancellationToken)
@@ -596,7 +693,7 @@ public sealed class ClassService(
         }
 
         throw new BadRequestException(
-            "Status must be Active, Left, or Removed.",
+            "Status must be Pending, Active, Rejected, Left, or Removed.",
             "ClassStudent.InvalidStatus");
     }
 
@@ -618,6 +715,18 @@ public sealed class ClassService(
                 Homework: unavailable,
                 Fee: unavailable,
                 Insight: unavailable));
+    }
+
+    private static ClassJoinRequestItemDto MapJoinRequestItem(ClassStudent enrollment)
+    {
+        var user = enrollment.Student.User;
+
+        return new ClassJoinRequestItemDto(
+            enrollment.StudentId,
+            user.FullName,
+            user.Email,
+            user.AvatarUrl,
+            enrollment.JoinedAt);
     }
 
     private static ClassStudentDetailDto MapDetail(ClassEntity classEntity, ClassStudent enrollment)

@@ -35,7 +35,7 @@ public interface IClassRepository
 
     /// <summary>
     /// Class-wide enrollment counts (soft-deleted excluded by global filter).
-    /// Inactive = Left + Removed.
+    /// Inactive = Pending + Rejected + Left + Removed.
     /// </summary>
     Task<(int Total, int Active, int Inactive)> GetEnrollmentCountsForClassAsync(
         Guid classId,
@@ -57,6 +57,15 @@ public interface IClassRepository
     /// Single enrollment for class + student. Includes Student → User and Class.
     /// </summary>
     Task<ClassStudent?> GetEnrollmentAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Single enrollment for class + student tracked for status updates.
+    /// Includes Student → User and Class.
+    /// </summary>
+    Task<ClassStudent?> GetEnrollmentForUpdateAsync(
         Guid classId,
         Guid studentId,
         CancellationToken cancellationToken = default);

@@ -155,6 +155,20 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 cancellationToken);
     }
 
+    public async Task<ClassStudent?> GetEnrollmentForUpdateAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassStudents
+            .Include(cs => cs.Student)
+                .ThenInclude(s => s.User)
+            .Include(cs => cs.Class)
+            .FirstOrDefaultAsync(
+                cs => cs.ClassId == classId && cs.StudentId == studentId,
+                cancellationToken);
+    }
+
     public async Task<ClassEntity?> GetByIdAsync(
         Guid classId,
         CancellationToken cancellationToken = default)
