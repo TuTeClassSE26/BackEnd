@@ -67,4 +67,44 @@ public interface IClassService
     Task<JoinClassResultDto> JoinClassAsync(
         JoinClassInput input,
         CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ClassNoteDto>> GetClassNotesAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassNoteDto> CreateClassNoteAsync(
+        Guid classId,
+        CreateClassNoteInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassNoteDto> UpdateClassNoteAsync(
+        Guid classId,
+        Guid noteId,
+        UpdateClassNoteInput input,
+        CancellationToken cancellationToken = default);
+
+    Task DeleteClassNoteAsync(
+        Guid classId,
+        Guid noteId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ClassTodoDto>> GetClassTodosAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassTodoDto> CreateClassTodoAsync(
+        Guid classId,
+        CreateClassTodoInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassTodoDto> UpdateClassTodoAsync(
+        Guid classId,
+        Guid todoId,
+        UpdateClassTodoInput input,
+        CancellationToken cancellationToken = default);
+
+    Task DeleteClassTodoAsync(
+        Guid classId,
+        Guid todoId,
+        CancellationToken cancellationToken = default);
 }

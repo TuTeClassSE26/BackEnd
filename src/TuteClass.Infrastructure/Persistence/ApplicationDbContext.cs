@@ -33,6 +33,8 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<ClassSettings> ClassSettings => Set<ClassSettings>();
     public DbSet<ClassStudent> ClassStudents => Set<ClassStudent>();
     public DbSet<ClassInvitation> ClassInvitations => Set<ClassInvitation>();
+    public DbSet<ClassNote> ClassNotes => Set<ClassNote>();
+    public DbSet<ClassTodo> ClassTodos => Set<ClassTodo>();
     public DbSet<SchedulePattern> SchedulePatterns => Set<SchedulePattern>();
     public DbSet<ClassSession> ClassSessions => Set<ClassSession>();
     public DbSet<Lesson> Lessons => Set<Lesson>();

@@ -531,6 +531,8 @@ Subjects (1) ---- (N) Classes
 Classes (1) ---- (1) ClassSettings
 Classes (1) ---- (N) ClassStudents
 Classes (1) ---- (N) ClassInvitations
+Classes (1) ---- (N) ClassNotes
+Classes (1) ---- (N) ClassTodos
 Classes (1) ---- (N) SchedulePatterns
 Classes (1) ---- (N) ClassSessions
 Classes (1) ---- (N) Lessons
@@ -653,6 +655,74 @@ CREATE UNIQUE INDEX UX_ClassInvitations_InviteCode
 ON "ClassInvitations"("InviteCode") WHERE "IsDeleted" = false;
 CREATE UNIQUE INDEX UX_ClassInvitations_InviteToken
 ON "ClassInvitations"("InviteToken") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 5.4 ClassNotes
+
+### Mục đích
+
+Ghi chú / nội quy / nhắc nhở của **giáo viên chủ lớp** — hiện trên Overview của GV và HS trong lớp. **Xóa cứng** (không soft-delete).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| ClassNoteId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp |
+| Content | text | Nội dung ghi chú |
+| CreatedByUserId | uuid FK | GV tạo |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+| UpdatedByUserId | uuid null | Người sửa gần nhất |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) ClassNotes
+Users (1) ---- (N) ClassNotes   -- CreatedByUserId
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_ClassNotes_ClassId_CreatedAt ON "ClassNotes"("ClassId", "CreatedAt");
+```
+
+---
+
+## 5.5 ClassTodos
+
+### Mục đích
+
+Việc cần làm **riêng từng user** trong một lớp (GV hoặc HS). Chỉ owner đọc/sửa/xóa. **Xóa cứng**.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| ClassTodoId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp |
+| OwnerUserId | uuid FK | Chủ sở hữu todo |
+| Title | varchar(500) | Tiêu đề |
+| IsCompleted | boolean | Đã xong |
+| DueAt | timestamptz null | Hạn (tuỳ chọn) |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+### Quan hệ
+
+```text
+Classes (1) ---- (N) ClassTodos
+Users (1) ---- (N) ClassTodos   -- OwnerUserId
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_ClassTodos_ClassId_OwnerUserId_IsCompleted_CreatedAt
+ON "ClassTodos"("ClassId", "OwnerUserId", "IsCompleted", "CreatedAt");
 ```
 
 ---

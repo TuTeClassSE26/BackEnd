@@ -99,4 +99,36 @@ public interface IClassRepository
     Task AddEnrollmentAsync(
         ClassStudent enrollment,
         CancellationToken cancellationToken = default);
+
+    Task<bool> ActiveEnrollmentExistsAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ClassNote>> GetNotesForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassNote?> GetNoteAsync(
+        Guid classId,
+        Guid noteId,
+        CancellationToken cancellationToken = default);
+
+    Task AddNoteAsync(ClassNote note, CancellationToken cancellationToken = default);
+
+    void RemoveNote(ClassNote note);
+
+    Task<IReadOnlyList<ClassTodo>> GetTodosForOwnerAsync(
+        Guid classId,
+        Guid ownerUserId,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassTodo?> GetTodoAsync(
+        Guid classId,
+        Guid todoId,
+        CancellationToken cancellationToken = default);
+
+    Task AddTodoAsync(ClassTodo todo, CancellationToken cancellationToken = default);
+
+    void RemoveTodo(ClassTodo todo);
 }

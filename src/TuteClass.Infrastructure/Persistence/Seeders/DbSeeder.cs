@@ -87,24 +87,108 @@ public sealed class DbSeeder(
 
     private async Task WipeSeedOwnedDataAsync(CancellationToken cancellationToken)
     {
-        // Hard-delete seed-owned rows (reverse FK order) so unique indexes stay clean.
+        // Include: seed classes, classes created by seed teacher via API, and any leftover
+        // classes still referencing seed Subjects (blocks Subjects wipe).
+        var classIds = await db.Classes
+            .IgnoreQueryFilters()
+            .Where(c =>
+                c.TeacherId == SeedConstants.TeacherProfileId ||
+                SeedConstants.SeedClassIds.Contains(c.ClassId) ||
+                SeedConstants.SeedSubjectIds.Contains(c.SubjectId))
+            .Select(c => c.ClassId)
+            .ToListAsync(cancellationToken);
+
+        // Hard-delete in reverse FK order (Classes children are mostly Restrict).
+        await db.ClassTodos
+            .Where(t => SeedConstants.SeedClassTodoIds.Contains(t.ClassTodoId)
+                        || classIds.Contains(t.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.ClassNotes
+            .Where(n => SeedConstants.SeedClassNoteIds.Contains(n.ClassNoteId)
+                        || classIds.Contains(n.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.ClassInvitations
+            .IgnoreQueryFilters()
+            .Where(i => classIds.Contains(i.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.StudentRiskAlerts
+            .IgnoreQueryFilters()
+            .Where(a => classIds.Contains(a.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.TuitionPayments
+            .IgnoreQueryFilters()
+            .Where(p => db.TuitionInvoices
+                .IgnoreQueryFilters()
+                .Where(i => classIds.Contains(i.ClassId))
+                .Select(i => i.InvoiceId)
+                .Contains(p.InvoiceId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.TuitionInvoices
+            .IgnoreQueryFilters()
+            .Where(i => classIds.Contains(i.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.LearningMaterials
+            .IgnoreQueryFilters()
+            .Where(m => classIds.Contains(m.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.Assignments
+            .IgnoreQueryFilters()
+            .Where(a => classIds.Contains(a.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.Lessons
+            .IgnoreQueryFilters()
+            .Where(l => classIds.Contains(l.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.ClassSessions
+            .IgnoreQueryFilters()
+            .Where(s => classIds.Contains(s.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.SchedulePatterns
+            .IgnoreQueryFilters()
+            .Where(p => classIds.Contains(p.ClassId))
+            .ExecuteDeleteAsync(cancellationToken);
+
         await db.ClassSettings
-            .Where(s => SeedConstants.SeedClassIds.Contains(s.ClassId))
+            .Where(s => classIds.Contains(s.ClassId))
             .ExecuteDeleteAsync(cancellationToken);
 
         await db.ClassStudents
             .IgnoreQueryFilters()
-            .Where(cs => SeedConstants.SeedClassIds.Contains(cs.ClassId))
+            .Where(cs =>
+                classIds.Contains(cs.ClassId) ||
+                cs.StudentId == SeedConstants.Student1ProfileId ||
+                cs.StudentId == SeedConstants.Student2ProfileId ||
+                cs.StudentId == SeedConstants.Student3ProfileId)
             .ExecuteDeleteAsync(cancellationToken);
 
         await db.Classes
             .IgnoreQueryFilters()
-            .Where(c => SeedConstants.SeedClassIds.Contains(c.ClassId))
+            .Where(c => classIds.Contains(c.ClassId))
             .ExecuteDeleteAsync(cancellationToken);
 
         await db.TeacherSubjects
             .IgnoreQueryFilters()
-            .Where(ts => ts.TeacherId == SeedConstants.TeacherProfileId)
+            .Where(ts => ts.TeacherId == SeedConstants.TeacherProfileId
+                         || SeedConstants.SeedSubjectIds.Contains(ts.SubjectId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.SubjectRequests
+            .IgnoreQueryFilters()
+            .Where(s => s.RequestedByTeacherId == SeedConstants.TeacherProfileId
+                        || (s.ReviewedByAdminId != null
+                            && SeedConstants.SeedUserIds.Contains(s.ReviewedByAdminId.Value))
+                        || (s.ApprovedSubjectId != null
+                            && SeedConstants.SeedSubjectIds.Contains(s.ApprovedSubjectId.Value)))
             .ExecuteDeleteAsync(cancellationToken);
 
         await db.StudentProfiles
@@ -121,11 +205,130 @@ public sealed class DbSeeder(
                         || t.UserId == SeedConstants.TeacherUserId)
             .ExecuteDeleteAsync(cancellationToken);
 
+        // User-owned rows (Restrict FKs) before deleting seed Users.
+        await db.RefreshTokens
+            .IgnoreQueryFilters()
+            .Where(r => SeedConstants.SeedUserIds.Contains(r.UserId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.UserTokens
+            .IgnoreQueryFilters()
+            .Where(t => SeedConstants.SeedUserIds.Contains(t.UserId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.Notifications
+            .IgnoreQueryFilters()
+            .Where(n => SeedConstants.SeedUserIds.Contains(n.UserId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.AIRequests
+            .IgnoreQueryFilters()
+            .Where(a => SeedConstants.SeedUserIds.Contains(a.UserId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.AIUsageLimits
+            .IgnoreQueryFilters()
+            .Where(l => SeedConstants.SeedUserIds.Contains(l.UserId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.Comments
+            .IgnoreQueryFilters()
+            .Where(c => SeedConstants.SeedUserIds.Contains(c.UserId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.ActivityLogs
+            .IgnoreQueryFilters()
+            .Where(a => a.UserId != null && SeedConstants.SeedUserIds.Contains(a.UserId.Value))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.ClassInvitations
+            .IgnoreQueryFilters()
+            .Where(i => SeedConstants.SeedUserIds.Contains(i.CreatedByUserId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        await db.LearningMaterials
+            .IgnoreQueryFilters()
+            .Where(m => SeedConstants.SeedUserIds.Contains(m.UploadedByUserId))
+            .ExecuteDeleteAsync(cancellationToken);
+
         await db.Users
             .IgnoreQueryFilters()
             .Where(u => SeedConstants.SeedUserIds.Contains(u.UserId)
                         || SeedConstants.SeedEmails.Contains(u.Email))
             .ExecuteDeleteAsync(cancellationToken);
+
+        // Subject dependents before wiping seed Subjects.
+        var topicIds = await db.Topics
+            .IgnoreQueryFilters()
+            .Where(t => SeedConstants.SeedSubjectIds.Contains(t.SubjectId))
+            .Select(t => t.TopicId)
+            .ToListAsync(cancellationToken);
+
+        if (topicIds.Count > 0)
+        {
+            await db.QuestionTopics
+                .IgnoreQueryFilters()
+                .Where(qt => topicIds.Contains(qt.TopicId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.StudentTopicPerformances
+                .IgnoreQueryFilters()
+                .Where(p => topicIds.Contains(p.TopicId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.Topics
+                .IgnoreQueryFilters()
+                .Where(t => topicIds.Contains(t.TopicId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
+
+        var bankItemIds = await db.QuestionBankItems
+            .IgnoreQueryFilters()
+            .Where(q => q.TeacherId == SeedConstants.TeacherProfileId
+                        || (q.SubjectId != null
+                            && SeedConstants.SeedSubjectIds.Contains(q.SubjectId.Value)))
+            .Select(q => q.BankItemId)
+            .ToListAsync(cancellationToken);
+
+        if (bankItemIds.Count > 0)
+        {
+            var bankQuestionIds = await db.QuestionBankQuestions
+                .IgnoreQueryFilters()
+                .Where(q => bankItemIds.Contains(q.BankItemId))
+                .Select(q => q.BankQuestionId)
+                .ToListAsync(cancellationToken);
+
+            if (bankQuestionIds.Count > 0)
+            {
+                await db.QuestionBankQuestionOptions
+                    .IgnoreQueryFilters()
+                    .Where(o => bankQuestionIds.Contains(o.BankQuestionId))
+                    .ExecuteDeleteAsync(cancellationToken);
+            }
+
+            await db.QuestionBankQuestions
+                .IgnoreQueryFilters()
+                .Where(q => bankItemIds.Contains(q.BankItemId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.QuestionBankAttachments
+                .IgnoreQueryFilters()
+                .Where(a => bankItemIds.Contains(a.BankItemId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            // Clear optional SourceBankItemId on remaining assignments.
+            await db.Assignments
+                .IgnoreQueryFilters()
+                .Where(a => a.SourceBankItemId != null && bankItemIds.Contains(a.SourceBankItemId.Value))
+                .ExecuteUpdateAsync(
+                    s => s.SetProperty(a => a.SourceBankItemId, (Guid?)null),
+                    cancellationToken);
+
+            await db.QuestionBankItems
+                .IgnoreQueryFilters()
+                .Where(q => bankItemIds.Contains(q.BankItemId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
 
         await db.Subjects
             .IgnoreQueryFilters()
@@ -136,7 +339,9 @@ public sealed class DbSeeder(
             .Where(h => h.Id == 1)
             .ExecuteDeleteAsync(cancellationToken);
 
-        logger.LogInformation("Wipe of seed-owned data completed.");
+        logger.LogInformation(
+            "Wipe of seed-owned data completed. WipedClassCount={WipedClassCount}",
+            classIds.Count);
     }
 
     private async Task UpsertSeedHistoryAsync(CancellationToken cancellationToken)

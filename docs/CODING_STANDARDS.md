@@ -72,6 +72,8 @@ Domain/
 
 Base class: `SoftDeletableEntity` (soft delete, audit timestamp, domain events) → `AuditableEntity` (thêm `CreatedByUserId`, `UpdatedByUserId`).
 
+**Exception — hard delete:** `ClassNote` và `ClassTodo` **không** kế thừa soft-delete. Xóa bằng `DbSet.Remove` (xoá cứng) theo nghiệp vụ Overview. Không thêm `IsDeleted` cho hai bảng này.
+
 ### Được làm / không được làm
 
 | Được | Không được |
