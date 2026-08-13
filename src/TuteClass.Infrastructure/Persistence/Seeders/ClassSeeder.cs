@@ -60,6 +60,27 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
             });
         }
 
+        if (!existingClassIds.Contains(SeedConstants.ClassToan9BId))
+        {
+            db.Classes.Add(new ClassEntity
+            {
+                ClassId = SeedConstants.ClassToan9BId,
+                TeacherId = SeedConstants.TeacherProfileId,
+                SubjectId = SeedConstants.SubjectToanId,
+                ClassName = "Toán 9B",
+                NormalizedClassName = ClassNameNormalizer.Normalize("Toán 9B"),
+                GradeLevel = ClassGradeLevel.Grade9.ToStorageValue(),
+                Description = "Lớp Toán 9B demo (đích đổi lớp — chưa có học viên)",
+                FeeType = ClassFeeType.Monthly.ToString(),
+                FeeAmount = 1_200_000m,
+                Status = ClassStatus.Active.ToString(),
+                ClassSettings = CreateDefaultSettings(),
+                CreatedByUserId = SeedConstants.TeacherUserId,
+                CreatedAt = now,
+                IsDeleted = false
+            });
+        }
+
         await db.SaveChangesAsync(cancellationToken);
 
         async Task AddMembershipIfMissing(Guid id, Guid classId, Guid studentId, DateTime joinedAt)

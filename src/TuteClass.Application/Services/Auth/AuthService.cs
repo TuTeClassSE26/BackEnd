@@ -153,6 +153,15 @@ public sealed class AuthService(
         var roleName = user.Role?.RoleName ?? "Student";
         var utcNow = dateTime.UtcNow;
 
+        var isFirstLogin = await userRepository.TryMarkFirstLoginAsync(
+            user.UserId,
+            utcNow,
+            cancellationToken);
+        if (!isFirstLogin)
+        {
+            await userRepository.SetLastLoginAtAsync(user.UserId, utcNow, cancellationToken);
+        }
+
         user.LastLoginAt = utcNow;
 
         var accessToken = tokenService.GenerateAccessToken(user, roleName);
@@ -174,16 +183,17 @@ public sealed class AuthService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "User login completed for {UserId} with role {Role}",
+            "User login completed for {UserId} with role {Role}, IsFirstLogin={IsFirstLogin}",
             user.UserId,
-            roleName);
+            roleName,
+            isFirstLogin);
 
         return new AuthResponseDto(
             accessToken.Token,
             rawRefreshToken,
             accessToken.ExpiresAt,
             refreshTokenExpiresAt,
-            new AuthUserDto(user.UserId, user.FullName, user.Email, roleName));
+            new AuthUserDto(user.UserId, user.FullName, user.Email, roleName, isFirstLogin));
     }
 
     public async Task<AuthResponseDto> RefreshTokenAsync(
@@ -259,7 +269,7 @@ public sealed class AuthService(
             newRawRefreshToken,
             newAccessToken.ExpiresAt,
             refreshTokenExpiresAt,
-            new AuthUserDto(user.UserId, user.FullName, user.Email, roleName));
+            new AuthUserDto(user.UserId, user.FullName, user.Email, roleName, IsFirstLogin: false));
     }
 
     public async Task LogoutAsync(LogoutInput input, CancellationToken cancellationToken = default)
@@ -469,6 +479,7 @@ public sealed class AuthService(
 
         var utcNow = dateTime.UtcNow;
         Role role;
+        bool isFirstLogin;
 
         if (user is null)
         {
@@ -478,6 +489,7 @@ public sealed class AuthService(
 
             var isTeacher = role.RoleName.Equals("Teacher", StringComparison.OrdinalIgnoreCase);
 
+            isFirstLogin = true;
             user = new User
             {
                 RoleId = role.RoleId,
@@ -522,8 +534,18 @@ public sealed class AuthService(
             user.Provider = string.IsNullOrWhiteSpace(user.Provider) ? "Google" : user.Provider;
             user.EmailVerified = true;
             user.AvatarUrl ??= googleUser.AvatarUrl;
-            user.LastLoginAt = utcNow;
             user.Role = role;
+
+            isFirstLogin = await userRepository.TryMarkFirstLoginAsync(
+                user.UserId,
+                utcNow,
+                cancellationToken);
+            if (!isFirstLogin)
+            {
+                await userRepository.SetLastLoginAtAsync(user.UserId, utcNow, cancellationToken);
+            }
+
+            user.LastLoginAt = utcNow;
         }
 
         var accessToken = tokenService.GenerateAccessToken(user, role.RoleName);
@@ -549,7 +571,7 @@ public sealed class AuthService(
             rawRefreshToken,
             accessToken.ExpiresAt,
             refreshTokenExpiresAt,
-            new AuthUserDto(user.UserId, user.FullName, user.Email, role.RoleName));
+            new AuthUserDto(user.UserId, user.FullName, user.Email, role.RoleName, isFirstLogin));
     }
 
     private async Task<OneTimeCredentialDelivery> SendVerificationEmailAsync(User user, CancellationToken cancellationToken)

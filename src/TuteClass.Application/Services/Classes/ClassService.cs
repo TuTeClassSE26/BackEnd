@@ -31,6 +31,7 @@ public sealed class ClassService(
     IValidator<UpdateClassNoteInput> updateClassNoteInputValidator,
     IValidator<CreateClassTodoInput> createClassTodoInputValidator,
     IValidator<UpdateClassTodoInput> updateClassTodoInputValidator,
+    IValidator<ChangeStudentClassInput> changeStudentClassInputValidator,
     ISecureTokenGenerator tokenGenerator,
     IAuthLinkBuilder authLinkBuilder,
     IDateTime dateTime,
@@ -595,6 +596,103 @@ public sealed class ClassService(
             page,
             pageSize,
             totalCount);
+    }
+
+    public async Task<ChangeStudentClassResultDto> ChangeStudentClassAsync(
+        Guid classId,
+        Guid studentId,
+        ChangeStudentClassInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await changeStudentClassInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        if (input.TargetClassId == classId)
+        {
+            throw new BadRequestException(
+                "Target class must be different from the source class.",
+                "ClassStudent.SameClass");
+        }
+
+        var sourceClass = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        var targetClass = await EnsureTeacherOwnsClassAsync(input.TargetClassId, cancellationToken);
+
+        if (!string.Equals(targetClass.Status, ClassStatus.Active.ToString(), StringComparison.Ordinal))
+        {
+            throw new ConflictException(
+                "Target class must be Active before accepting a transferred student.",
+                "Class.NotActive");
+        }
+
+        var sourceEnrollment = await classRepository.GetEnrollmentForUpdateAsync(
+            classId,
+            studentId,
+            cancellationToken)
+            ?? throw new NotFoundException("Class student enrollment", studentId);
+
+        if (!string.Equals(sourceEnrollment.Status, ClassStudentStatus.Active.ToString(), StringComparison.Ordinal))
+        {
+            throw new ConflictException(
+                "Only Active students can be transferred to another class.",
+                "ClassStudent.NotActive");
+        }
+
+        var joinedAt = dateTime.UtcNow;
+        var targetEnrollment = await classRepository.GetEnrollmentForUpdateAsync(
+            input.TargetClassId,
+            studentId,
+            cancellationToken);
+
+        if (targetEnrollment is null)
+        {
+            targetEnrollment = new ClassStudent
+            {
+                ClassStudentId = Guid.NewGuid(),
+                ClassId = input.TargetClassId,
+                StudentId = studentId,
+                JoinedAt = joinedAt,
+                Status = ClassStudentStatus.Active.ToString(),
+                CreatedAt = joinedAt,
+                IsDeleted = false
+            };
+            await classRepository.AddEnrollmentAsync(targetEnrollment, cancellationToken);
+        }
+        else if (string.Equals(targetEnrollment.Status, ClassStudentStatus.Active.ToString(), StringComparison.Ordinal))
+        {
+            throw new ConflictException(
+                "Student is already an Active member of the target class.",
+                "ClassStudent.AlreadyJoined");
+        }
+        else
+        {
+            targetEnrollment.Status = ClassStudentStatus.Active.ToString();
+            targetEnrollment.JoinedAt = joinedAt;
+            targetEnrollment.UpdatedAt = joinedAt;
+        }
+
+        sourceEnrollment.Status = ClassStudentStatus.Removed.ToString();
+        sourceEnrollment.UpdatedAt = joinedAt;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Student class changed; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
+            "SourceClassId={SourceClassId}, TargetClassId={TargetClassId}, SourceStatus={SourceStatus}, TargetStatus={TargetStatus}",
+            currentUser.UserId,
+            studentId,
+            sourceClass.ClassId,
+            targetClass.ClassId,
+            sourceEnrollment.Status,
+            targetEnrollment.Status);
+
+        return new ChangeStudentClassResultDto(
+            studentId,
+            sourceClass.ClassId,
+            sourceClass.ClassName,
+            sourceEnrollment.Status,
+            targetClass.ClassId,
+            targetClass.ClassName,
+            targetEnrollment.Status,
+            joinedAt);
     }
 
     public Task<ManageJoinRequestResultDto> ApproveJoinRequestAsync(
