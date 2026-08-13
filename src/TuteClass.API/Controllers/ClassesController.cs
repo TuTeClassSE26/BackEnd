@@ -153,6 +153,28 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         return Ok(result);
     }
 
+    [HttpPost("{classId:guid}/students/{studentId:guid}/change-class")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ChangeStudentClassResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ChangeStudentClassResultDto>> ChangeStudentClass(
+        Guid classId,
+        Guid studentId,
+        [FromBody] ChangeStudentClassRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.ChangeStudentClassAsync(
+            classId,
+            studentId,
+            new ChangeStudentClassInput(request.TargetClassId),
+            cancellationToken);
+        return Ok(result);
+    }
+
     [HttpGet("{classId:guid}/join-requests")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(ClassJoinRequestsDto), StatusCodes.Status200OK)]

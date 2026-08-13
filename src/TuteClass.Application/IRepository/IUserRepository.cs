@@ -23,6 +23,20 @@ public interface IUserRepository
 
     Task<User?> GetByEmailWithRoleAsync(string email, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Atomically sets <c>LastLoginAt</c> when it is currently null.
+    /// Returns <c>true</c> if this caller performed the first successful login update.
+    /// </summary>
+    Task<bool> TryMarkFirstLoginAsync(
+        Guid userId,
+        DateTime utcNow,
+        CancellationToken cancellationToken = default);
+
+    Task SetLastLoginAtAsync(
+        Guid userId,
+        DateTime utcNow,
+        CancellationToken cancellationToken = default);
+
     Task<RefreshToken?> GetRefreshTokenByHashAsync(string tokenHash, CancellationToken cancellationToken = default);
 
     Task AddRefreshTokenAsync(RefreshToken refreshToken, CancellationToken cancellationToken = default);

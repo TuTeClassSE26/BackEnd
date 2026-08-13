@@ -32,6 +32,32 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
             .FirstOrDefaultAsync(u => u.GoogleId == googleId, cancellationToken);
     }
 
+    public async Task<bool> TryMarkFirstLoginAsync(
+        Guid userId,
+        DateTime utcNow,
+        CancellationToken cancellationToken = default)
+    {
+        var affected = await context.Users
+            .Where(u => u.UserId == userId && u.LastLoginAt == null)
+            .ExecuteUpdateAsync(
+                setters => setters.SetProperty(u => u.LastLoginAt, utcNow),
+                cancellationToken);
+
+        return affected == 1;
+    }
+
+    public async Task SetLastLoginAtAsync(
+        Guid userId,
+        DateTime utcNow,
+        CancellationToken cancellationToken = default)
+    {
+        await context.Users
+            .Where(u => u.UserId == userId)
+            .ExecuteUpdateAsync(
+                setters => setters.SetProperty(u => u.LastLoginAt, utcNow),
+                cancellationToken);
+    }
+
     public async Task<User?> GetByIdWithProfilesAsync(
         Guid userId,
         bool asNoTracking = false,

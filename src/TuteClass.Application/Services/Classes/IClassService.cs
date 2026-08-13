@@ -33,6 +33,12 @@ public interface IClassService
         GetClassStudentDetailInput input,
         CancellationToken cancellationToken = default);
 
+    Task<ChangeStudentClassResultDto> ChangeStudentClassAsync(
+        Guid classId,
+        Guid studentId,
+        ChangeStudentClassInput input,
+        CancellationToken cancellationToken = default);
+
     Task<ClassJoinRequestsDto> GetJoinRequestsAsync(
         ClassJoinRequestsInput input,
         CancellationToken cancellationToken = default);

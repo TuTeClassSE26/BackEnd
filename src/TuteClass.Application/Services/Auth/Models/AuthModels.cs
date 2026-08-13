@@ -14,7 +14,8 @@ public sealed record AuthUserDto(
     Guid UserId,
     string FullName,
     string Email,
-    string RoleName);
+    string RoleName,
+    bool IsFirstLogin);
 
 public sealed record AuthResponseDto(
     string AccessToken,
