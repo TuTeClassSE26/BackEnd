@@ -87,6 +87,49 @@ public sealed class ClassService(
         return new CreateClassOptionsDto(subjectOptions, gradeLevelOptions);
     }
 
+    public async Task<IReadOnlyList<TeacherClassMineDto>> GetMyClassesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+        var teacherProfile = await userRepository.GetTeacherProfileByUserIdAsync(userId, cancellationToken);
+        if (teacherProfile is null)
+        {
+            var user = await userRepository.GetByIdWithProfilesAsync(
+                userId,
+                asNoTracking: true,
+                cancellationToken);
+
+            if (user is null)
+            {
+                throw new NotFoundException("TeacherProfile", userId);
+            }
+
+            if (user.Role?.RoleName != RoleNames.Teacher)
+            {
+                throw new ForbiddenException("Only teachers are authorized to view their classes.");
+            }
+
+            throw new NotFoundException("TeacherProfile", userId);
+        }
+
+        var classes = await classRepository.GetOwnedClassesWithStudentCountsAsync(
+            teacherProfile.TeacherId,
+            cancellationToken);
+
+        logger.LogInformation(
+            "Teacher classes retrieved; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassCount={ClassCount}",
+            userId,
+            teacherProfile.TeacherId,
+            classes.Count);
+
+        return classes;
+    }
+
     public async Task<CreateClassResultDto> CreateClassAsync(
         CreateClassInput input,
         CancellationToken cancellationToken = default)
