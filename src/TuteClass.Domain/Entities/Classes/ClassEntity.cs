@@ -40,6 +40,10 @@ public class ClassEntity : AuditableEntity
 
     public ICollection<ClassInvitation> ClassInvitations { get; set; } = [];
 
+    public ICollection<ClassNote> ClassNotes { get; set; } = [];
+
+    public ICollection<ClassTodo> ClassTodos { get; set; } = [];
+
     public ICollection<SchedulePattern> SchedulePatterns { get; set; } = [];
 
     public ICollection<ClassSession> ClassSessions { get; set; } = [];

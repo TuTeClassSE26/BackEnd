@@ -27,6 +27,10 @@ public sealed class ClassService(
     IValidator<GenerateClassInvitationInput> generateInvitationValidator,
     IValidator<UpdateClassInvitationInput> updateInvitationValidator,
     IValidator<JoinClassInput> joinClassInputValidator,
+    IValidator<CreateClassNoteInput> createClassNoteInputValidator,
+    IValidator<UpdateClassNoteInput> updateClassNoteInputValidator,
+    IValidator<CreateClassTodoInput> createClassTodoInputValidator,
+    IValidator<UpdateClassTodoInput> updateClassTodoInputValidator,
     ISecureTokenGenerator tokenGenerator,
     IAuthLinkBuilder authLinkBuilder,
     IDateTime dateTime,
@@ -679,6 +683,279 @@ public sealed class ClassService(
 
         return classEntity;
     }
+
+    /// <summary>
+    /// Teacher who owns the class, or an Active enrolled student.
+    /// </summary>
+    private async Task<(ClassEntity Class, Guid UserId)> EnsureClassParticipantAsync(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+        var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
+            ?? throw new NotFoundException("User", userId);
+
+        var classEntity = await classRepository.GetByIdAsync(classId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassEntity), classId);
+
+        if (user.TeacherProfile is not null &&
+            classEntity.TeacherId == user.TeacherProfile.TeacherId)
+        {
+            return (classEntity, userId);
+        }
+
+        if (user.StudentProfile is not null)
+        {
+            var enrolled = await classRepository.ActiveEnrollmentExistsAsync(
+                classId,
+                user.StudentProfile.StudentId,
+                cancellationToken);
+            if (enrolled)
+            {
+                return (classEntity, userId);
+            }
+        }
+
+        logger.LogWarning(
+            "Class access denied; user is not a participant. RequestedByUserId={RequestedByUserId}, ClassId={ClassId}",
+            userId,
+            classId);
+        throw new ForbiddenException("You do not have access to this class.");
+    }
+
+    public async Task<IReadOnlyList<ClassNoteDto>> GetClassNotesAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        await EnsureClassParticipantAsync(classId, cancellationToken);
+
+        var notes = await classRepository.GetNotesForClassAsync(classId, cancellationToken);
+
+        logger.LogInformation(
+            "Class notes listed; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, NoteCount={NoteCount}",
+            currentUser.UserId,
+            classId,
+            notes.Count);
+
+        return notes.Select(MapNote).ToList();
+    }
+
+    public async Task<ClassNoteDto> CreateClassNoteAsync(
+        Guid classId,
+        CreateClassNoteInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await createClassNoteInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var classEntity = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        var userId = currentUser.UserId!.Value;
+        var content = input.Content.Trim();
+
+        var note = new ClassNote
+        {
+            ClassId = classEntity.ClassId,
+            Content = content,
+            CreatedByUserId = userId,
+            CreatedAt = dateTime.UtcNow
+        };
+
+        await classRepository.AddNoteAsync(note, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class note created; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, NoteId={NoteId}, ContentLength={ContentLength}",
+            userId,
+            classId,
+            note.ClassNoteId,
+            content.Length);
+
+        return MapNote(note);
+    }
+
+    public async Task<ClassNoteDto> UpdateClassNoteAsync(
+        Guid classId,
+        Guid noteId,
+        UpdateClassNoteInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await updateClassNoteInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        var userId = currentUser.UserId!.Value;
+
+        var note = await classRepository.GetNoteAsync(classId, noteId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassNote), noteId);
+
+        note.Content = input.Content.Trim();
+        note.UpdatedAt = dateTime.UtcNow;
+        note.UpdatedByUserId = userId;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class note updated; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, NoteId={NoteId}, ContentLength={ContentLength}",
+            userId,
+            classId,
+            noteId,
+            note.Content.Length);
+
+        return MapNote(note);
+    }
+
+    public async Task DeleteClassNoteAsync(
+        Guid classId,
+        Guid noteId,
+        CancellationToken cancellationToken = default)
+    {
+        await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+
+        var note = await classRepository.GetNoteAsync(classId, noteId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassNote), noteId);
+
+        classRepository.RemoveNote(note);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class note hard-deleted; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, NoteId={NoteId}",
+            currentUser.UserId,
+            classId,
+            noteId);
+    }
+
+    public async Task<IReadOnlyList<ClassTodoDto>> GetClassTodosAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var (_, userId) = await EnsureClassParticipantAsync(classId, cancellationToken);
+
+        var todos = await classRepository.GetTodosForOwnerAsync(classId, userId, cancellationToken);
+
+        logger.LogInformation(
+            "Class todos listed; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, TodoCount={TodoCount}",
+            userId,
+            classId,
+            todos.Count);
+
+        return todos.Select(MapTodo).ToList();
+    }
+
+    public async Task<ClassTodoDto> CreateClassTodoAsync(
+        Guid classId,
+        CreateClassTodoInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await createClassTodoInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var (_, userId) = await EnsureClassParticipantAsync(classId, cancellationToken);
+        var title = input.Title.Trim();
+
+        var todo = new ClassTodo
+        {
+            ClassId = classId,
+            OwnerUserId = userId,
+            Title = title,
+            IsCompleted = false,
+            DueAt = input.DueAt,
+            CreatedAt = dateTime.UtcNow
+        };
+
+        await classRepository.AddTodoAsync(todo, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class todo created; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, TodoId={TodoId}, TitleLength={TitleLength}",
+            userId,
+            classId,
+            todo.ClassTodoId,
+            title.Length);
+
+        return MapTodo(todo);
+    }
+
+    public async Task<ClassTodoDto> UpdateClassTodoAsync(
+        Guid classId,
+        Guid todoId,
+        UpdateClassTodoInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await updateClassTodoInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var (_, userId) = await EnsureClassParticipantAsync(classId, cancellationToken);
+
+        var todo = await classRepository.GetTodoAsync(classId, todoId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassTodo), todoId);
+
+        if (todo.OwnerUserId != userId)
+        {
+            throw new NotFoundException(nameof(ClassTodo), todoId);
+        }
+
+        todo.Title = input.Title.Trim();
+        todo.IsCompleted = input.IsCompleted;
+        todo.DueAt = input.DueAt;
+        todo.UpdatedAt = dateTime.UtcNow;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class todo updated; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, TodoId={TodoId}, IsCompleted={IsCompleted}",
+            userId,
+            classId,
+            todoId,
+            todo.IsCompleted);
+
+        return MapTodo(todo);
+    }
+
+    public async Task DeleteClassTodoAsync(
+        Guid classId,
+        Guid todoId,
+        CancellationToken cancellationToken = default)
+    {
+        var (_, userId) = await EnsureClassParticipantAsync(classId, cancellationToken);
+
+        var todo = await classRepository.GetTodoAsync(classId, todoId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassTodo), todoId);
+
+        if (todo.OwnerUserId != userId)
+        {
+            throw new NotFoundException(nameof(ClassTodo), todoId);
+        }
+
+        classRepository.RemoveTodo(todo);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Class todo hard-deleted; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, TodoId={TodoId}",
+            userId,
+            classId,
+            todoId);
+    }
+
+    private static ClassNoteDto MapNote(ClassNote note)
+        => new(
+            note.ClassNoteId,
+            note.ClassId,
+            note.Content,
+            note.CreatedByUserId,
+            note.CreatedAt,
+            note.UpdatedAt);
+
+    private static ClassTodoDto MapTodo(ClassTodo todo)
+        => new(
+            todo.ClassTodoId,
+            todo.ClassId,
+            todo.OwnerUserId,
+            todo.Title,
+            todo.IsCompleted,
+            todo.DueAt,
+            todo.CreatedAt,
+            todo.UpdatedAt);
 
     private static string? NormalizeEnrollmentStatusFilter(string? status)
     {
