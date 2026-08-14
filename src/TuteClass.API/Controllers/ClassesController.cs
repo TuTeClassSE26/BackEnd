@@ -47,12 +47,14 @@ public sealed class ClassesController(IClassService service) : ControllerBase
     [HttpGet("mine")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(IReadOnlyList<TeacherClassMineDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<IReadOnlyList<TeacherClassMineDto>>> GetMyClasses(
+        [FromQuery] string? status,
         CancellationToken cancellationToken)
     {
-        var result = await service.GetMyClassesAsync(cancellationToken);
+        var result = await service.GetMyClassesAsync(status, cancellationToken);
         return Ok(result);
     }
 
