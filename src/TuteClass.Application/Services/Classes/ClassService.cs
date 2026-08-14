@@ -640,8 +640,33 @@ public sealed class ClassService(
         var sourceClass = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
         var targetClass = await EnsureTeacherOwnsClassAsync(input.TargetClassId, cancellationToken);
 
+        if (sourceClass.SubjectId != targetClass.SubjectId)
+        {
+            logger.LogWarning(
+                "Student class change rejected; different subject. RequestedByUserId={RequestedByUserId}, " +
+                "StudentId={StudentId}, SourceClassId={SourceClassId}, TargetClassId={TargetClassId}, " +
+                "SourceSubjectId={SourceSubjectId}, TargetSubjectId={TargetSubjectId}",
+                currentUser.UserId,
+                studentId,
+                sourceClass.ClassId,
+                targetClass.ClassId,
+                sourceClass.SubjectId,
+                targetClass.SubjectId);
+            throw new ConflictException(
+                "Students can only be transferred between classes with the same subject.",
+                "ClassStudent.DifferentSubject");
+        }
+
         if (!string.Equals(targetClass.Status, ClassStatus.Active.ToString(), StringComparison.Ordinal))
         {
+            logger.LogWarning(
+                "Student class change rejected; target class not Active. RequestedByUserId={RequestedByUserId}, " +
+                "StudentId={StudentId}, SourceClassId={SourceClassId}, TargetClassId={TargetClassId}, TargetStatus={TargetStatus}",
+                currentUser.UserId,
+                studentId,
+                sourceClass.ClassId,
+                targetClass.ClassId,
+                targetClass.Status);
             throw new ConflictException(
                 "Target class must be Active before accepting a transferred student.",
                 "Class.NotActive");
@@ -655,6 +680,15 @@ public sealed class ClassService(
 
         if (!string.Equals(sourceEnrollment.Status, ClassStudentStatus.Active.ToString(), StringComparison.Ordinal))
         {
+            logger.LogWarning(
+                "Student class change rejected; source enrollment not Active. RequestedByUserId={RequestedByUserId}, " +
+                "StudentId={StudentId}, SourceClassId={SourceClassId}, TargetClassId={TargetClassId}, " +
+                "EnrollmentStatus={EnrollmentStatus}",
+                currentUser.UserId,
+                studentId,
+                sourceClass.ClassId,
+                targetClass.ClassId,
+                sourceEnrollment.Status);
             throw new ConflictException(
                 "Only Active students can be transferred to another class.",
                 "ClassStudent.NotActive");
@@ -682,6 +716,13 @@ public sealed class ClassService(
         }
         else if (string.Equals(targetEnrollment.Status, ClassStudentStatus.Active.ToString(), StringComparison.Ordinal))
         {
+            logger.LogWarning(
+                "Student class change rejected; already Active on target. RequestedByUserId={RequestedByUserId}, " +
+                "StudentId={StudentId}, SourceClassId={SourceClassId}, TargetClassId={TargetClassId}",
+                currentUser.UserId,
+                studentId,
+                sourceClass.ClassId,
+                targetClass.ClassId);
             throw new ConflictException(
                 "Student is already an Active member of the target class.",
                 "ClassStudent.AlreadyJoined");
@@ -700,11 +741,13 @@ public sealed class ClassService(
 
         logger.LogInformation(
             "Student class changed; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
-            "SourceClassId={SourceClassId}, TargetClassId={TargetClassId}, SourceStatus={SourceStatus}, TargetStatus={TargetStatus}",
+            "SourceClassId={SourceClassId}, TargetClassId={TargetClassId}, SubjectId={SubjectId}, " +
+            "SourceStatus={SourceStatus}, TargetStatus={TargetStatus}",
             currentUser.UserId,
             studentId,
             sourceClass.ClassId,
             targetClass.ClassId,
+            sourceClass.SubjectId,
             sourceEnrollment.Status,
             targetEnrollment.Status);
 
