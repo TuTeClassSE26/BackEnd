@@ -258,6 +258,25 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 cancellationToken);
     }
 
+    public async Task<int> DeactivateExpiredInvitationsAsync(
+        DateTime utcNow,
+        CancellationToken cancellationToken = default)
+    {
+        var invitations = await context.ClassInvitations
+            .Where(i =>
+                i.IsActive &&
+                i.ExpiresAt != null &&
+                i.ExpiresAt <= utcNow)
+            .ToListAsync(cancellationToken);
+
+        foreach (var invitation in invitations)
+        {
+            invitation.IsActive = false;
+        }
+
+        return invitations.Count;
+    }
+
     public async Task<bool> EnrollmentExistsAsync(
         Guid classId,
         Guid studentId,

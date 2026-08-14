@@ -95,6 +95,10 @@ public interface IClassRepository
         string invitation,
         CancellationToken cancellationToken = default);
 
+    Task<int> DeactivateExpiredInvitationsAsync(
+        DateTime utcNow,
+        CancellationToken cancellationToken = default);
+
     Task<bool> EnrollmentExistsAsync(
         Guid classId,
         Guid studentId,
