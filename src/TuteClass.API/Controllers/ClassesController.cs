@@ -47,12 +47,14 @@ public sealed class ClassesController(IClassService service) : ControllerBase
     [HttpGet("mine")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(IReadOnlyList<TeacherClassMineDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<IReadOnlyList<TeacherClassMineDto>>> GetMyClasses(
+        [FromQuery] string? status,
         CancellationToken cancellationToken)
     {
-        var result = await service.GetMyClassesAsync(cancellationToken);
+        var result = await service.GetMyClassesAsync(status, cancellationToken);
         return Ok(result);
     }
 
@@ -185,12 +187,15 @@ public sealed class ClassesController(IClassService service) : ControllerBase
     public async Task<ActionResult<ClassJoinRequestsDto>> GetJoinRequests(
         Guid classId,
         [FromQuery] string? q,
+        [FromQuery] string? status,
+        [FromQuery] string? sortBy,
+        [FromQuery] string? sortDirection,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
         CancellationToken cancellationToken = default)
     {
         var result = await service.GetJoinRequestsAsync(
-            new ClassJoinRequestsInput(classId, q, page, pageSize),
+            new ClassJoinRequestsInput(classId, q, status, sortBy, sortDirection, page, pageSize),
             cancellationToken);
         return Ok(result);
     }
@@ -470,5 +475,64 @@ public sealed class ClassesController(IClassService service) : ControllerBase
             cancellationToken);
 
         return StatusCode(StatusCodes.Status201Created, result);
+    }
+
+    [HttpGet("{classId:guid}/settings")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassSettingsDetailDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassSettingsDetailDto>> GetClassSettings(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetClassSettingsAsync(classId, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPut("{classId:guid}/settings")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassSettingsDetailDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ClassSettingsDetailDto>> UpdateClassSettings(
+        Guid classId,
+        [FromBody] UpdateClassSettingsRequest request,
+        CancellationToken cancellationToken)
+    {
+        var input = new UpdateClassSettingsInput(
+            request.ClassName,
+            request.ImageUrl,
+            request.GradeLevel,
+            request.Description,
+            request.FeeType,
+            request.FeeAmount,
+            request.Status,
+            new ClassSettingsInput(
+                request.Settings.RequireStudentApproval,
+                request.Settings.AllowStudentLeave,
+                request.Settings.AllowStudentViewGrades,
+                request.Settings.AllowFeedActivity));
+
+        var result = await service.UpdateClassSettingsAsync(classId, input, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpDelete("{classId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteClass(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        await service.DeleteClassAsync(classId, cancellationToken);
+        return NoContent();
     }
 }

@@ -1,0 +1,67 @@
+using FluentValidation;
+using TuteClass.Application.Services.Classes.Models;
+using TuteClass.Domain.Enums;
+
+namespace TuteClass.Application.Services.Classes.Validators;
+
+public sealed class UpdateClassSettingsInputValidator : AbstractValidator<UpdateClassSettingsInput>
+{
+    public UpdateClassSettingsInputValidator()
+    {
+        RuleFor(x => x.ClassName)
+            .NotEmpty()
+            .WithMessage("Class name is required.")
+            .Must(x => !string.IsNullOrWhiteSpace(x))
+            .WithMessage("Class name cannot consist of whitespace only.")
+            .MaximumLength(255)
+            .WithMessage("Class name must not exceed 255 characters.");
+
+        RuleFor(x => x.GradeLevel)
+            .NotEmpty()
+            .WithMessage("Grade level is required.")
+            .Must(value => ClassGradeLevels.TryParse(value, out _))
+            .WithMessage("Grade level must be one of the allowed values.");
+
+        RuleFor(x => x.Description)
+            .MaximumLength(2000)
+            .WithMessage("Description must not exceed 2000 characters.")
+            .When(x => !string.IsNullOrEmpty(x.Description));
+
+        RuleFor(x => x.ImageUrl)
+            .MaximumLength(1000)
+            .WithMessage("Image URL must not exceed 1000 characters.")
+            .When(x => !string.IsNullOrEmpty(x.ImageUrl));
+
+        RuleFor(x => x.FeeType)
+            .NotEmpty()
+            .WithMessage("Fee type is required.")
+            .Must(value => Enum.TryParse<ClassFeeType>(value, ignoreCase: false, out var feeType) && Enum.IsDefined(feeType))
+            .WithMessage("Fee type must be Free, Monthly, or PerSession.");
+
+        RuleFor(x => x.FeeAmount)
+            .GreaterThanOrEqualTo(0m)
+            .WithMessage("Fee amount must be non-negative.");
+
+        RuleFor(x => x.FeeAmount)
+            .Equal(0m)
+            .WithMessage("Fee amount must be 0 when fee type is Free.")
+            .When(x => string.Equals(x.FeeType, ClassFeeType.Free.ToString(), StringComparison.Ordinal));
+
+        RuleFor(x => x.FeeAmount)
+            .GreaterThan(0m)
+            .WithMessage("Fee amount must be greater than 0 when fee type is Monthly or PerSession.")
+            .When(x => string.Equals(x.FeeType, ClassFeeType.Monthly.ToString(), StringComparison.Ordinal) ||
+                       string.Equals(x.FeeType, ClassFeeType.PerSession.ToString(), StringComparison.Ordinal));
+
+        RuleFor(x => x.Status)
+            .NotEmpty()
+            .WithMessage("Status is required.")
+            .Must(value => string.Equals(value, ClassStatus.Active.ToString(), StringComparison.Ordinal) ||
+                           string.Equals(value, ClassStatus.Completed.ToString(), StringComparison.Ordinal))
+            .WithMessage("Status must be Active or Completed.");
+
+        RuleFor(x => x.Settings)
+            .NotNull()
+            .WithMessage("Settings are required.");
+    }
+}

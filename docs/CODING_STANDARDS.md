@@ -58,7 +58,7 @@ Domain/
 ### Catalog & GradeLevel (Domain)
 
 - Môn chuẩn hệ thống (seed): **Toán, Lý, Hóa, Anh, Văn**.
-- Cấp lớp (`ClassGradeLevel` / `ClassGradeLevels`): storage `"1"`…`"12"`, `"University"`, `"College"`.
+- Cấp lớp (`ClassGradeLevel` / `ClassGradeLevels`): contract và storage dùng `"Grade6"`…`"Grade12"`, `"University"`, `"College"`, `"Other"`.
 ### Quy ước entity
 
 | Quy tắc | Ví dụ |

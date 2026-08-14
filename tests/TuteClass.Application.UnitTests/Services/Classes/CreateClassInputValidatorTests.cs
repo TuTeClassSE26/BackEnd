@@ -92,6 +92,8 @@ public sealed class CreateClassInputValidatorTests
     [InlineData("InvalidGrade")]
     [InlineData("Lớp 12")]
     [InlineData("Grade13")]
+    [InlineData("10")]
+    [InlineData("Grade1")]
     [InlineData("")]
     [InlineData(null)]
     public void Validate_InvalidGradeLevel_ShouldHaveValidationError(string? gradeLevel)
@@ -109,11 +111,6 @@ public sealed class CreateClassInputValidatorTests
     }
 
     [Theory]
-    [InlineData(ClassGradeLevels.Grade1)]
-    [InlineData(ClassGradeLevels.Grade2)]
-    [InlineData(ClassGradeLevels.Grade3)]
-    [InlineData(ClassGradeLevels.Grade4)]
-    [InlineData(ClassGradeLevels.Grade5)]
     [InlineData(ClassGradeLevels.Grade6)]
     [InlineData(ClassGradeLevels.Grade7)]
     [InlineData(ClassGradeLevels.Grade8)]

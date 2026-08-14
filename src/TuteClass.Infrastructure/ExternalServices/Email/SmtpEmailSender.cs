@@ -1,7 +1,5 @@
 using System.Net;
 using System.Net.Mail;
-using System.Net.Sockets;
-using System.Security.Authentication;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Interfaces;
@@ -56,46 +54,6 @@ public sealed class SmtpEmailSender(
                 options.Host,
                 options.Port);
         }
-        catch (SmtpException ex) when (ex.InnerException is SocketException socketException)
-        {
-            logger.LogError(
-                ex,
-                "SMTP network failure while sending subject {Subject}. Host={Host}, Port={Port}, UseSsl={UseSsl}, SmtpStatusCode={SmtpStatusCode}, SocketErrorCode={SocketErrorCode}, NativeErrorCode={NativeErrorCode}",
-                message.Subject,
-                options.Host,
-                options.Port,
-                options.UseSsl,
-                ex.StatusCode,
-                socketException.SocketErrorCode,
-                socketException.NativeErrorCode);
-            throw;
-        }
-        catch (SmtpException ex) when (ex.InnerException is AuthenticationException)
-        {
-            logger.LogError(
-                ex,
-                "SMTP TLS/authentication negotiation failure while sending subject {Subject}. Host={Host}, Port={Port}, UseSsl={UseSsl}, UsernameConfigured={UsernameConfigured}, SmtpStatusCode={SmtpStatusCode}",
-                message.Subject,
-                options.Host,
-                options.Port,
-                options.UseSsl,
-                !string.IsNullOrWhiteSpace(options.Username),
-                ex.StatusCode);
-            throw;
-        }
-        catch (SmtpException ex)
-        {
-            logger.LogError(
-                ex,
-                "SMTP failure while sending subject {Subject}. Host={Host}, Port={Port}, UseSsl={UseSsl}, UsernameConfigured={UsernameConfigured}, SmtpStatusCode={SmtpStatusCode}",
-                message.Subject,
-                options.Host,
-                options.Port,
-                options.UseSsl,
-                !string.IsNullOrWhiteSpace(options.Username),
-                ex.StatusCode);
-            throw;
-        }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             logger.LogWarning(
@@ -103,18 +61,6 @@ public sealed class SmtpEmailSender(
                 message.Subject,
                 options.Host,
                 options.Port);
-            throw;
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(
-                ex,
-                "Unexpected email send failure. Subject {Subject}, Host={Host}, Port={Port}, UseSsl={UseSsl}, UsernameConfigured={UsernameConfigured}",
-                message.Subject,
-                options.Host,
-                options.Port,
-                options.UseSsl,
-                !string.IsNullOrWhiteSpace(options.Username));
             throw;
         }
     }
