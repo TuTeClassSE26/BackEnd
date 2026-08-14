@@ -132,10 +132,10 @@ public sealed class ClassServiceTests
             .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new TeacherProfile { TeacherId = teacherId, UserId = userId });
         _classRepositoryMock
-            .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, It.IsAny<CancellationToken>()))
+            .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, null, It.IsAny<CancellationToken>()))
             .ReturnsAsync(
             [
-                new TeacherClassMineDto(classId, "Lớp Toán 9A", 2, 1, null)
+                new TeacherClassMineDto(classId, "Lớp Toán 9A", 2, 1, null, "Active")
             ]);
 
         var result = await CreateSut(currentUser).GetMyClassesAsync();
@@ -145,6 +145,7 @@ public sealed class ClassServiceTests
         result[0].ClassName.Should().Be("Lớp Toán 9A");
         result[0].StudentCount.Should().Be(2);
         result[0].ImageUrl.Should().BeNull();
+        result[0].Status.Should().Be("Active");
     }
 
     [Fact]
@@ -158,12 +159,83 @@ public sealed class ClassServiceTests
             .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new TeacherProfile { TeacherId = teacherId, UserId = userId });
         _classRepositoryMock
-            .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, It.IsAny<CancellationToken>()))
+            .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, null, It.IsAny<CancellationToken>()))
             .ReturnsAsync([]);
 
         var result = await CreateSut(currentUser).GetMyClassesAsync();
 
         result.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task GetMyClasses_WithStatusActive_PassesActiveToRepository()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        _userRepositoryMock
+            .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = teacherId, UserId = userId });
+        _classRepositoryMock
+            .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, "Active", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new TeacherClassMineDto(classId, "Lớp Active", 5, 0, null, "Active")
+            ]);
+
+        var result = await CreateSut(currentUser).GetMyClassesAsync("Active");
+
+        result.Should().HaveCount(1);
+        result[0].Status.Should().Be("Active");
+        _classRepositoryMock.Verify(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, "Active", It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task GetMyClasses_WithStatusCompleted_PassesCompletedToRepository()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        _userRepositoryMock
+            .Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = teacherId, UserId = userId });
+        _classRepositoryMock
+            .Setup(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, "Completed", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new TeacherClassMineDto(classId, "Lớp Completed", 10, 0, null, "Completed")
+            ]);
+
+        var result = await CreateSut(currentUser).GetMyClassesAsync("Completed");
+
+        result.Should().HaveCount(1);
+        result[0].Status.Should().Be("Completed");
+        _classRepositoryMock.Verify(x => x.GetOwnedClassesWithStudentCountsAsync(teacherId, "Completed", It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Theory]
+    [InlineData("abc")]
+    [InlineData("Draft")]
+    [InlineData("Archived")]
+    [InlineData("All")]
+    [InlineData("123")]
+    [InlineData("")]
+    [InlineData(" ")]
+    [InlineData("active")]
+    [InlineData("completed")]
+    public async Task GetMyClasses_WithInvalidStatus_ThrowsBadRequestException(string invalidStatus)
+    {
+        var userId = Guid.NewGuid();
+        var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
+
+        var act = () => CreateSut(currentUser).GetMyClassesAsync(invalidStatus);
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .WithMessage("Status filter must be Active or Completed.");
     }
 
     [Fact]

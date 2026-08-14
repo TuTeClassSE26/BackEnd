@@ -8,4 +8,5 @@ public sealed record TeacherClassMineDto(
     string ClassName,
     int StudentCount,
     int PendingApprovalCount,
-    string? ImageUrl);
+    string? ImageUrl,
+    string Status);

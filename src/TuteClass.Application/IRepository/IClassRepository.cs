@@ -19,6 +19,7 @@ public interface IClassRepository
     /// </summary>
     Task<IReadOnlyList<TeacherClassMineDto>> GetOwnedClassesWithStudentCountsAsync(
         Guid teacherId,
+        string? status = null,
         CancellationToken cancellationToken = default);
 
     Task AddAsync(ClassEntity classEntity, CancellationToken cancellationToken = default);

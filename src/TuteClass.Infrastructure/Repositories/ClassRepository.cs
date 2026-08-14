@@ -28,21 +28,30 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
 
     public async Task<IReadOnlyList<TeacherClassMineDto>> GetOwnedClassesWithStudentCountsAsync(
         Guid teacherId,
+        string? status = null,
         CancellationToken cancellationToken = default)
     {
         var active = ClassStudentStatus.Active.ToString();
         var pending = ClassStudentStatus.Pending.ToString();
 
-        return await context.Classes
+        var query = context.Classes
             .AsNoTracking()
-            .Where(c => c.TeacherId == teacherId)
+            .Where(c => c.TeacherId == teacherId);
+
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            query = query.Where(c => c.Status == status);
+        }
+
+        return await query
             .OrderByDescending(c => c.CreatedAt)
             .Select(c => new TeacherClassMineDto(
                 c.ClassId,
                 c.ClassName,
                 c.ClassStudents.Count(cs => cs.Status == active),
                 c.ClassStudents.Count(cs => cs.Status == pending),
-                c.ImageUrl))
+                c.ImageUrl,
+                c.Status))
             .ToListAsync(cancellationToken);
     }
 

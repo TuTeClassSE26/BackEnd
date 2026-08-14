@@ -95,8 +95,29 @@ public sealed class ClassService(
     }
 
     public async Task<IReadOnlyList<TeacherClassMineDto>> GetMyClassesAsync(
+        string? status = null,
         CancellationToken cancellationToken = default)
     {
+        string? validatedStatus = null;
+        if (status is not null)
+        {
+            var activeStr = ClassStatus.Active.ToString();
+            var completedStr = ClassStatus.Completed.ToString();
+
+            if (string.Equals(status, activeStr, StringComparison.Ordinal))
+            {
+                validatedStatus = activeStr;
+            }
+            else if (string.Equals(status, completedStr, StringComparison.Ordinal))
+            {
+                validatedStatus = completedStr;
+            }
+            else
+            {
+                throw new BadRequestException("Status filter must be Active or Completed.", "ClassStatus.Invalid");
+            }
+        }
+
         if (!currentUser.IsAuthenticated || currentUser.UserId is null)
         {
             throw new UnauthorizedException();
@@ -126,12 +147,14 @@ public sealed class ClassService(
 
         var classes = await classRepository.GetOwnedClassesWithStudentCountsAsync(
             teacherProfile.TeacherId,
+            validatedStatus,
             cancellationToken);
 
         logger.LogInformation(
-            "Teacher classes retrieved; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassCount={ClassCount}",
+            "Teacher classes retrieved; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, StatusFilter={StatusFilter}, ClassCount={ClassCount}",
             userId,
             teacherProfile.TeacherId,
+            validatedStatus ?? "All",
             classes.Count);
 
         return classes;
