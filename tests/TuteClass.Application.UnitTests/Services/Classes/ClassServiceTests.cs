@@ -1573,6 +1573,7 @@ public sealed class ClassServiceTests
         var sourceClassId = Guid.NewGuid();
         var targetClassId = Guid.NewGuid();
         var studentId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
         var now = new DateTime(2026, 8, 13, 10, 0, 0, DateTimeKind.Utc);
         var sourceEnrollment = CreateClassStudentMembership(
             sourceClassId,
@@ -1589,6 +1590,7 @@ public sealed class ClassServiceTests
             {
                 ClassId = sourceClassId,
                 TeacherId = teacherId,
+                SubjectId = subjectId,
                 ClassName = "Toán 9A",
                 Status = ClassStatus.Active.ToString()
             });
@@ -1598,6 +1600,7 @@ public sealed class ClassServiceTests
             {
                 ClassId = targetClassId,
                 TeacherId = teacherId,
+                SubjectId = subjectId,
                 ClassName = "Toán 9B",
                 Status = ClassStatus.Active.ToString()
             });
@@ -1637,6 +1640,45 @@ public sealed class ClassServiceTests
 
         var exception = await act.Should().ThrowAsync<BadRequestException>();
         exception.Which.Code.Should().Be("ClassStudent.SameClass");
+    }
+
+    [Fact]
+    public async Task ChangeStudentClass_DifferentSubject_ThrowsConflict()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var sourceClassId = Guid.NewGuid();
+        var targetClassId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(sourceClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = sourceClassId,
+                TeacherId = teacherId,
+                SubjectId = Guid.NewGuid(),
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(targetClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = targetClassId,
+                TeacherId = teacherId,
+                SubjectId = Guid.NewGuid(),
+                ClassName = "Anh giao tiếp ĐH",
+                Status = ClassStatus.Active.ToString()
+            });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .ChangeStudentClassAsync(sourceClassId, studentId, new ChangeStudentClassInput(targetClassId));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(e => e.Code == "ClassStudent.DifferentSubject");
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Fact]
@@ -1778,6 +1820,7 @@ public sealed class ClassServiceTests
         var sourceClassId = Guid.NewGuid();
         var targetClassId = Guid.NewGuid();
         var studentId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
         var now = new DateTime(2026, 8, 13, 11, 0, 0, DateTimeKind.Utc);
         var sourceEnrollment = CreateClassStudentMembership(
             sourceClassId,
@@ -1800,6 +1843,7 @@ public sealed class ClassServiceTests
             {
                 ClassId = sourceClassId,
                 TeacherId = teacherId,
+                SubjectId = subjectId,
                 ClassName = "Toán 9A",
                 Status = ClassStatus.Active.ToString()
             });
@@ -1809,6 +1853,7 @@ public sealed class ClassServiceTests
             {
                 ClassId = targetClassId,
                 TeacherId = teacherId,
+                SubjectId = subjectId,
                 ClassName = "Toán 9B",
                 Status = ClassStatus.Active.ToString()
             });

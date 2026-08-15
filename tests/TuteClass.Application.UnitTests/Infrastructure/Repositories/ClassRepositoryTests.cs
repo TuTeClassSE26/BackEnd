@@ -191,4 +191,46 @@ public sealed class ClassRepositoryTests
         result[0].StudentCount.Should().Be(2);
         result[0].PendingApprovalCount.Should().Be(1);
     }
+
+    [Fact]
+    public async Task DeactivateExpiredInvitationsAsync_OnlyDeactivatesActiveExpiredInvitations()
+    {
+        await using var db = CreateDbContext();
+        var now = new DateTime(2026, 8, 14, 12, 0, 0, DateTimeKind.Utc);
+
+        var expired = CreateInvitation("INV00001", now.AddMinutes(-1), isActive: true);
+        var expiresNow = CreateInvitation("INV00002", now, isActive: true);
+        var future = CreateInvitation("INV00003", now.AddMinutes(1), isActive: true);
+        var noExpiry = CreateInvitation("INV00004", null, isActive: true);
+        var alreadyInactive = CreateInvitation("INV00005", now.AddMinutes(-1), isActive: false);
+
+        db.ClassInvitations.AddRange(expired, expiresNow, future, noExpiry, alreadyInactive);
+        await db.SaveChangesAsync();
+
+        var repository = new ClassRepository(db);
+
+        var deactivatedCount = await repository.DeactivateExpiredInvitationsAsync(now);
+        await db.SaveChangesAsync();
+
+        deactivatedCount.Should().Be(2);
+        expired.IsActive.Should().BeFalse();
+        expiresNow.IsActive.Should().BeFalse();
+        future.IsActive.Should().BeTrue();
+        noExpiry.IsActive.Should().BeTrue();
+        alreadyInactive.IsActive.Should().BeFalse();
+    }
+
+    private static ClassInvitation CreateInvitation(string inviteCode, DateTime? expiresAt, bool isActive)
+    {
+        return new ClassInvitation
+        {
+            InvitationId = Guid.NewGuid(),
+            ClassId = Guid.NewGuid(),
+            InviteCode = inviteCode,
+            InviteToken = Guid.NewGuid().ToString("N"),
+            ExpiresAt = expiresAt,
+            IsActive = isActive,
+            CreatedByUserId = Guid.NewGuid()
+        };
+    }
 }

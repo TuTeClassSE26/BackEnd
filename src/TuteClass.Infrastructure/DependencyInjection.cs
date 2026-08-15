@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
+using TuteClass.Infrastructure.BackgroundServices;
 using TuteClass.Infrastructure.ExternalServices.Ai;
 using TuteClass.Infrastructure.ExternalServices.Email;
 using TuteClass.Infrastructure.ExternalServices.Google;
@@ -31,6 +32,10 @@ public static class DependencyInjection
         services.Configure<AuthLinkOptions>(configuration.GetSection(AuthLinkOptions.SectionName));
         services.Configure<GoogleOAuthOptions>(configuration.GetSection(GoogleOAuthOptions.SectionName));
         services.Configure<LocalFileStorageOptions>(configuration.GetSection(LocalFileStorageOptions.SectionName));
+        services.AddOptions<InvitationExpirationOptions>()
+            .Bind(configuration.GetSection(InvitationExpirationOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
 
         services.AddHttpClient<IAiService, AiServiceClient>((_, client) =>
         {
@@ -119,6 +124,8 @@ public static class DependencyInjection
         services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
         services.AddScoped<ICommunicationRepository, CommunicationRepository>();
         services.AddScoped<IAiRequestRepository, AiRequestRepository>();
+
+        services.AddHostedService<InvitationExpirationBackgroundService>();
 
         services.AddScoped<IDataSeeder, RoleSeeder>();
         services.AddScoped<IDataSeeder, SubjectSeeder>();
