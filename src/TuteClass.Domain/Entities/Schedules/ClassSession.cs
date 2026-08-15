@@ -1,4 +1,5 @@
 ﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Domain.Entities.Schedules;
 
@@ -18,11 +19,13 @@ public class ClassSession : SoftDeletableEntity
 
     public string? MeetingLink { get; set; }
 
-    public string Status { get; set; } = string.Empty;
+    public string Status { get; set; } = SessionStatus.Scheduled.ToString();
+
+    public string? CancellationReason { get; set; }
 
     public ClassEntity Class { get; set; } = null!;
 
     public SchedulePattern? Pattern { get; set; }
 
-    public ICollection<Lesson> Lessons { get; set; } = [];
+    public Lesson? Lesson { get; set; }
 }

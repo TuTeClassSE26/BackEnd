@@ -26,6 +26,8 @@ Infrastructure/Persistence/Seeders/
   SubjectSeeder.cs
   UserSeeder.cs
   ClassSeeder.cs
+  ClassWorkspaceSeeder.cs
+  ScheduleSeeder.cs
   DatabaseOptions.cs
 ```
 
@@ -45,7 +47,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.13.2`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.15.1`** (đổi khi sửa data seed).
 
 ---
 
@@ -66,6 +68,7 @@ Start API
 
 Wipe chỉ xóa row thuộc fixed Guid/email trong `SeedConstants` (không xóa Roles hệ thống).
 Trước khi xóa `Classes`, wipe phải xóa các bảng con FK `Restrict` (vd. `ClassInvitations`, sessions, lessons, assignments…).
+`Attendance` và `Lessons` không còn `ClassId`: wipe theo `Lesson → ClassSession.ClassId` (xóa Attendance trước, rồi Lesson, rồi ClassSession / SchedulePattern).
 Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`TeacherProfileId`) — lớp tạo qua API Create Class — để không chặn xóa `TeacherProfiles`.
 
 ---
@@ -79,6 +82,7 @@ Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`Teach
 | 30 | `UserSeeder` | User demo + profile + TeacherSubjects |
 | 40 | `ClassSeeder` | Lớp demo + ClassStudents |
 | 45 | `ClassWorkspaceSeeder` | ClassNotes + ClassTodos (Overview) |
+| 50 | `ScheduleSeeder` | SchedulePatterns + ClassSessions + Lessons + Attendance demo |
 
 Thêm seeder mới: tạo class `IDataSeeder`, đăng ký DI, cập nhật bảng này + section 6.
 
@@ -165,9 +169,28 @@ Change Class demo: chuyển Bảo Khang (`Student2ProfileId`) từ Toán 9A → 
 | `ClassTodoStudent1Toan1Id` | student1 | Ôn hình học chương 4 | no |
 | `ClassTodoStudent1Toan2Id` | student1 | Nộp bài tập tuần 18 | yes |
 
-### 6.7 Chưa seed
+### 6.7 Schedules (Toán 9A + Anh ĐH)
 
-Assignments, Schedules/Lessons/Attendance, Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
+Giờ trên lịch là **ICT (UTC+7)**; DB lưu UTC. Ngày buổi neo theo **thứ Hai tuần hiện tại** lúc seed (calendar luôn có data quanh hôm nay).
+
+| Pattern | Class | Rule | Repeat | Fixed PatternId |
+|---|---|---|---|---|
+| T2/T4/T6 18:00–20:00 | Toán 9A | 6 buổi (tuần này + tuần sau) | `AfterOccurrences` = 6 | `PatternToan9AWeeknightsId` |
+| T7 19:00–21:00 | Toán 9A | 4 thứ Bảy | `UntilDate` | `PatternToan9ASaturdayId` |
+| T3 19:00–21:00 | Anh ĐH | 4 buổi | `AfterOccurrences` = 4 | `PatternAnhUniversityId` |
+
+Mỗi session có 1 `Lesson`. Session đã kết thúc → `Completed`; buổi thứ 3 của rule T2/T4/T6 nếu đã qua → `Cancelled` (lý do demo); còn lại `Scheduled`.
+
+Điểm danh mẫu (Toán 9A, 2 buổi đầu rule T2/T4/T6):
+
+| Lesson | Minh Anh | Bảo Khang |
+|---|---|---|
+| Buổi 1 | Present | Absent (xin phép) |
+| Buổi 2 | Present | Present |
+
+### 6.8 Chưa seed
+
+Assignments, Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
 
 ---
 

@@ -535,7 +535,6 @@ Classes (1) ---- (N) ClassNotes
 Classes (1) ---- (N) ClassTodos
 Classes (1) ---- (N) SchedulePatterns
 Classes (1) ---- (N) ClassSessions
-Classes (1) ---- (N) Lessons
 Classes (1) ---- (N) Assignments          -- IsExam phân biệt bài tập / kiểm tra
 Classes (1) ---- (N) LearningMaterials
 Classes (1) ---- (N) TuitionInvoices
@@ -733,19 +732,23 @@ ON "ClassTodos"("ClassId", "OwnerUserId", "IsCompleted", "CreatedAt");
 
 ### Mục đích
 
-Mẫu lịch lặp theo tuần cho lớp — sinh `ClassSessions` tự động.
+Mẫu lịch lặp theo tuần cho lớp — sinh `ClassSessions` tự động. FE gọi đây là **Teaching Schedule / Rule**. Một pattern = **một khung giờ + nhiều thứ** (vd. T2/T4/T6 18:00–20:00). Khung giờ khác (T7 19:00–21:00) = pattern mới.
+
+Một lớp có nhiều pattern độc lập. Chi tiết create/edit: mục 19.2.
 
 ### Fields
 
 | Field | Type | Description |
 |---|---|---|
-| PatternId | uuid PK | Khóa chính |
+| PatternId | uuid PK | Khóa chính — FE dùng làm `scheduleId` |
 | ClassId | uuid FK | Lớp |
-| DaysOfWeek | varchar(20) | Ngày trong tuần (vd: Mon,Wed,Fri) |
-| StartTime | varchar(8) | Giờ bắt đầu (HH:mm:ss) |
+| DaysOfWeek | varchar(64) | Ngày trong tuần (vd: Mon,Wed,Fri) |
+| StartTime | varchar(8) | Giờ bắt đầu (HH:mm:ss) — chung cho mọi ngày của rule |
 | EndTime | varchar(8) | Giờ kết thúc |
 | StartDate | timestamptz | Ngày bắt đầu áp dụng |
-| EndDate | timestamptz null | Ngày kết thúc (null = không giới hạn) |
+| EndDate | timestamptz null | Ngày kết thúc đã tính (AfterOccurrences → ngày buổi cuối; UntilDate → until; None → = StartDate) |
+| RepeatEndType | varchar(30) | `RepeatEndType`: None, AfterOccurrences, UntilDate |
+| Occurrences | int null | Số buổi khi `AfterOccurrences`; null trong các trường hợp khác |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
 | DeletedByUserId | uuid null | Người xóa mềm |
@@ -784,7 +787,8 @@ Buổi học cụ thể trên lịch — có thể sinh từ pattern hoặc tạ
 | EndDateTime | timestamptz | Kết thúc buổi |
 | Location | varchar(255) null | Địa điểm |
 | MeetingLink | varchar(500) null | Link online |
-| Status | varchar(30) | Scheduled, Completed, Cancelled |
+| Status | varchar(30) | `SessionStatus`: Scheduled, Completed, Cancelled |
+| CancellationReason | varchar(500) null | Lý do hủy (T03); null nếu chưa hủy |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
 | DeletedByUserId | uuid null | Người xóa mềm |
@@ -796,7 +800,7 @@ Buổi học cụ thể trên lịch — có thể sinh từ pattern hoặc tạ
 ```text
 Classes (1) ---- (N) ClassSessions
 SchedulePatterns (1) ---- (N) ClassSessions
-ClassSessions (1) ---- (N) Lessons
+ClassSessions (1) ---- (0..1) Lessons
 ```
 
 ### Index
@@ -814,20 +818,17 @@ WHERE "PatternId" IS NOT NULL AND "IsDeleted" = false;
 
 ### Mục đích
 
-Nội dung buổi dạy — gắn session (optional), điểm danh, tài liệu, bài tập.
+Nội dung giảng dạy của **một** `ClassSession` (0..1). Thời gian buổi lấy từ `ClassSession.StartDateTime` / `EndDateTime` (UTC / `timestamptz`). Lớp lấy qua `Lesson → Session → Class`.
 
 ### Fields
 
 | Field | Type | Description |
 |---|---|---|
 | LessonId | uuid PK | Khóa chính |
-| ClassId | uuid FK | Lớp |
-| SessionId | uuid FK null | Buổi lịch liên quan (nullable) |
+| SessionId | uuid FK | Buổi lịch — bắt buộc, unique (một session tối đa một lesson) |
 | Title | varchar(255) | Tiêu đề buổi |
-| LessonDate | timestamptz | Ngày buổi học |
 | ContentSummary | text null | Tóm tắt nội dung |
 | TeacherNote | text null | Ghi chú GV |
-| Status | varchar(30) | Draft, Published, Completed |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
 | DeletedByUserId | uuid null | Người xóa mềm |
@@ -837,8 +838,7 @@ Nội dung buổi dạy — gắn session (optional), điểm danh, tài liệu,
 ### Quan hệ
 
 ```text
-Classes (1) ---- (N) Lessons
-ClassSessions (1) ---- (N) Lessons
+ClassSessions (1) ---- (0..1) Lessons
 Lessons (1) ---- (N) Attendance
 Lessons (1) ---- (N) LearningMaterials
 Lessons (1) ---- (N) Assignments
@@ -848,8 +848,8 @@ Lessons (1) ---- (N) Comments
 ### Index
 
 ```sql
-CREATE INDEX IX_Lessons_ClassId_LessonDate
-ON "Lessons"("ClassId", "LessonDate") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_Lessons_SessionId
+ON "Lessons"("SessionId") WHERE "IsDeleted" = false;
 ```
 
 ---
@@ -867,8 +867,8 @@ ON "Lessons"("ClassId", "LessonDate") WHERE "IsDeleted" = false;
 | AttendanceId | uuid PK | Khóa chính |
 | LessonId | uuid FK | Buổi học |
 | StudentId | uuid FK | Học sinh |
-| Status | varchar(20) | Present, Late, Absent, Excused |
-| Reason | text null | Lý do vắng/muộn |
+| Status | varchar(20) | `AttendanceStatus`: Present (mặc định khi điểm danh), Absent |
+| Reason | text null | Lý do vắng (nếu có) |
 | CheckedAt | timestamptz null | Thời điểm điểm danh |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
@@ -1913,6 +1913,7 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 | UX_ClassStudents_ClassId_StudentId | ClassStudents | ClassId, StudentId | Không thêm HS trùng lớp |
 | UX_ClassInvitations_InviteCode | ClassInvitations | InviteCode | Mã mời unique |
 | UX_ClassInvitations_InviteToken | ClassInvitations | InviteToken | Token mời unique |
+| UX_Lessons_SessionId | Lessons | SessionId | 1 lesson / session (soft-delete filter) |
 | UX_Attendance_LessonId_StudentId | Attendance | LessonId, StudentId | 1 điểm danh / HS / buổi |
 | UX_TuitionInvoices_ClassId_StudentId_Month_Year | TuitionInvoices | ClassId, StudentId, Month, Year | 1 hóa đơn / tháng |
 | UX_AssignmentSubmissions_AssignmentId_StudentId | AssignmentSubmissions | AssignmentId, StudentId | 1 bài nộp / HS / bài |
@@ -1941,7 +1942,6 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 | IX_SchedulePatterns_ClassId | SchedulePatterns | ClassId | Lịch lặp |
 | IX_ClassSessions_ClassId_StartDateTime | ClassSessions | ClassId, StartDateTime | Buổi theo lớp |
 | IX_ClassSessions_PatternId | ClassSessions | PatternId | Buổi theo pattern |
-| IX_Lessons_ClassId_LessonDate | Lessons | ClassId, LessonDate | Lesson theo lớp |
 | IX_Attendance_StudentId | Attendance | StudentId | Lịch sử điểm danh |
 | IX_TuitionPayments_InvoiceId | TuitionPayments | InvoiceId | Thanh toán theo hóa đơn |
 | IX_LearningMaterials_ClassId | LearningMaterials | ClassId | Tài liệu theo lớp |
@@ -2019,7 +2019,7 @@ CREATE UNIQUE INDEX UX_ClassInvitations_InviteToken ON "ClassInvitations"("Invit
 CREATE INDEX IX_SchedulePatterns_ClassId ON "SchedulePatterns"("ClassId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_ClassSessions_ClassId_StartDateTime ON "ClassSessions"("ClassId", "StartDateTime") WHERE "IsDeleted" = false;
 CREATE INDEX IX_ClassSessions_PatternId ON "ClassSessions"("PatternId") WHERE "PatternId" IS NOT NULL AND "IsDeleted" = false;
-CREATE INDEX IX_Lessons_ClassId_LessonDate ON "Lessons"("ClassId", "LessonDate") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_Lessons_SessionId ON "Lessons"("SessionId") WHERE "IsDeleted" = false;
 CREATE UNIQUE INDEX UX_Attendance_LessonId_StudentId ON "Attendance"("LessonId", "StudentId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_Attendance_StudentId ON "Attendance"("StudentId") WHERE "IsDeleted" = false;
 
@@ -2088,18 +2088,18 @@ Roles
     │   │   ├── ClassInvitations
     │   │   ├── SchedulePatterns
     │   │   ├── ClassSessions
-    │   │   ├── Lessons
-    │   │   │   ├── Attendance
-    │   │   │   ├── LearningMaterials
-    │   │   │   └── Assignments   -- IsExam phân biệt kiểm tra / bài tập
-    │   │   │       ├── AssignmentAttachments
-    │   │   │       ├── AssignmentQuestions
-    │   │   │       │   ├── AssignmentQuestionOptions
-    │   │   │       │   └── QuestionTopics
-    │   │   │       ├── AssignmentSubmissions
-    │   │   │       │   └── Grades
-    │   │   │       └── AssignmentAttempts
-    │   │   │           └── StudentAnswers
+    │   │   │   └── Lessons
+    │   │   │       ├── Attendance
+    │   │   │       ├── LearningMaterials
+    │   │   │       └── Assignments   -- IsExam phân biệt kiểm tra / bài tập
+    │   │   │           ├── AssignmentAttachments
+    │   │   │           ├── AssignmentQuestions
+    │   │   │           │   ├── AssignmentQuestionOptions
+    │   │   │           │   └── QuestionTopics
+    │   │   │           ├── AssignmentSubmissions
+    │   │   │           │   └── Grades
+    │   │   │           └── AssignmentAttempts
+    │   │   │               └── StudentAnswers
     │   │   ├── StudentRiskAlerts
     │   │   └── TuitionInvoices
     │   │       └── TuitionPayments
@@ -2142,6 +2142,45 @@ Vì soft delete, không cascade delete trên Classes, SchedulePatterns, ClassSes
 ### Trùng lịch
 
 Không unique `ClassSessions(ClassId, StartDateTime)`. Kiểm tra giao khoảng thời gian của giáo viên trong service.
+
+### Thời gian buổi học
+
+`ClassSession.StartDateTime` / `EndDateTime` là nguồn sự thật. Lưu UTC (`timestamptz`); API/FE gửi ISO 8601 UTC, FE hiển thị giờ Việt Nam. Lesson không có `LessonDate` / `ClassId`.
+
+### Tạo lịch (Create Schedule)
+
+Hai mode trên `POST /api/schedules/patterns`:
+
+- **Không lặp:** body có `sessions[]` (`date` + `startTime` + `endTime` từng ô calendar). Tạo `ClassSession` + `Lesson`; `PatternId` = null. Không dùng `daysOfWeek` — chỉ biết thứ thì không phân 21/08 với 28/08.
+- **Có lặp:** body có `daysOfWeek` + `startTime`/`endTime` + `repeat`. Tạo `SchedulePattern` rồi generate session.
+  - `AfterOccurrences`: BE tính đủ N buổi, ghi `Occurrences` và `EndDate` = ngày buổi cuối.
+  - `UntilDate`: lặp đến `EndDate`.
+- Location/MeetingLink chỉ trên `ClassSession`. Lúc create, BE ghi xuống từng session được sinh.
+- Không unique `(ClassId, StartDateTime)`. Trùng giờ GV/lớp → 409 ở service.
+- Không generate quá xa: đến `EndDate` hoặc tối đa N tuần nếu `EndDate` null.
+
+### Sửa một buổi (Only this session)
+
+`PATCH ClassSession.StartDateTime` / `EndDateTime` / Location / MeetingLink. Không đổi `SchedulePattern`. Session `Completed` / `Cancelled` không đổi ngày.
+
+### Sửa rule — cùng thứ, đổi giờ / phòng / link
+
+`PUT` pattern tại chỗ. `StartTime`/`EndTime` thuộc pattern. `Location`/`MeetingLink` **không** nằm trên pattern — reconcile xuống các `ClassSession` `Scheduled` tương lai:
+
+- Cập nhật giờ trên pattern; ghi Location/MeetingLink mới lên session tương lai `Scheduled` chưa có dữ liệu học tập.
+- Session mới thuộc rule → tạo (+ Lesson).
+- Session tương lai không còn thuộc rule → `Cancelled` + `CancellationReason`.
+- `Completed`, `Cancelled`, hoặc đã có điểm danh/bài/tài liệu → giữ nguyên (kể cả giờ và phòng cũ).
+
+### Sửa rule — đổi thứ (2-4-6 → 3-5-7) hoặc đổi `StartDate`
+
+Không `UPDATE DaysOfWeek` tại chỗ (mất ngữ cảnh session cũ).
+
+1. Đóng pattern cũ: `EndDate = effectiveFrom - 1 day` (không xóa, không đổi `DaysOfWeek`).
+2. Tạo pattern mới: `StartDate = effectiveFrom`, ngày/giờ mới.
+3. Session đã diễn ra / `Completed` / `Cancelled`: không đổi ngày; **`PatternId` vẫn là pattern cũ**.
+4. Session tương lai trống thuộc pattern cũ → `Cancelled` + lý do; không hard-delete; `PatternId` vẫn pattern cũ.
+5. Generate `ClassSession` + `Lesson` cho pattern mới (`PatternId` = pattern mới).
 
 ### Tên bài Assignment
 
