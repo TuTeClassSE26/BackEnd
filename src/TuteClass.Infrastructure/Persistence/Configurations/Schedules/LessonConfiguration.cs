@@ -15,7 +15,11 @@ public class LessonConfiguration : IEntityTypeConfiguration<Lesson>
         builder.Property(l => l.Title).HasMaxLength(255).IsRequired();
         builder.Property(l => l.ContentSummary);
         builder.Property(l => l.TeacherNote);
-        builder.Property(l => l.Status).HasMaxLength(30).IsRequired();
+
+        builder.HasIndex(l => l.SessionId)
+            .IsUnique()
+            .HasDatabaseName("UX_Lessons_SessionId")
+            .HasFilter("\"IsDeleted\" = false");
 
         builder.HasMany(l => l.Attendances)
             .WithOne(a => a.Lesson)

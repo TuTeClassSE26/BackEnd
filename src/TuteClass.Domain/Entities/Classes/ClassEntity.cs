@@ -48,8 +48,6 @@ public class ClassEntity : AuditableEntity
 
     public ICollection<ClassSession> ClassSessions { get; set; } = [];
 
-    public ICollection<Lesson> Lessons { get; set; } = [];
-
     public ICollection<Assignment> Assignments { get; set; } = [];
 
     public ICollection<LearningMaterial> LearningMaterials { get; set; } = [];

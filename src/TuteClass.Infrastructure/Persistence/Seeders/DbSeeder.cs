@@ -143,9 +143,26 @@ public sealed class DbSeeder(
             .Where(a => classIds.Contains(a.ClassId))
             .ExecuteDeleteAsync(cancellationToken);
 
+        await db.Attendances
+            .IgnoreQueryFilters()
+            .Where(a => db.Lessons
+                .IgnoreQueryFilters()
+                .Where(l => db.ClassSessions
+                    .IgnoreQueryFilters()
+                    .Where(s => classIds.Contains(s.ClassId))
+                    .Select(s => s.SessionId)
+                    .Contains(l.SessionId))
+                .Select(l => l.LessonId)
+                .Contains(a.LessonId))
+            .ExecuteDeleteAsync(cancellationToken);
+
         await db.Lessons
             .IgnoreQueryFilters()
-            .Where(l => classIds.Contains(l.ClassId))
+            .Where(l => db.ClassSessions
+                .IgnoreQueryFilters()
+                .Where(s => classIds.Contains(s.ClassId))
+                .Select(s => s.SessionId)
+                .Contains(l.SessionId))
             .ExecuteDeleteAsync(cancellationToken);
 
         await db.ClassSessions

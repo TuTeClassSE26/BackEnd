@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.08.13.2";
+    public const string CurrentVersion = "2026.08.15.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -61,6 +61,17 @@ public static class SeedConstants
     public static readonly Guid ClassTodoTeacherToan2Id = Guid.Parse("88888888-8888-8888-8888-888888888802");
     public static readonly Guid ClassTodoStudent1Toan1Id = Guid.Parse("88888888-8888-8888-8888-888888888803");
     public static readonly Guid ClassTodoStudent1Toan2Id = Guid.Parse("88888888-8888-8888-8888-888888888804");
+
+    public static readonly Guid PatternToan9AWeeknightsId = Guid.Parse("99999999-9999-9999-9999-999999999901");
+    public static readonly Guid PatternToan9ASaturdayId = Guid.Parse("99999999-9999-9999-9999-999999999902");
+    public static readonly Guid PatternAnhUniversityId = Guid.Parse("99999999-9999-9999-9999-999999999903");
+
+    public static readonly Guid[] SeedPatternIds =
+    [
+        PatternToan9AWeeknightsId,
+        PatternToan9ASaturdayId,
+        PatternAnhUniversityId
+    ];
 
     public static readonly Guid[] SeedClassNoteIds =
     [

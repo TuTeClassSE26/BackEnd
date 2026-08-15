@@ -18,6 +18,10 @@ public class SchedulePattern : SoftDeletableEntity
 
     public DateTime? EndDate { get; set; }
 
+    public string RepeatEndType { get; set; } = nameof(Domain.Enums.RepeatEndType.None);
+
+    public int? Occurrences { get; set; }
+
     public ClassEntity Class { get; set; } = null!;
 
     public ICollection<ClassSession> ClassSessions { get; set; } = [];
