@@ -1034,6 +1034,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false);
 
+                    b.Property<int>("SessionDurationMinutes")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(90);
+
                     b.HasKey("ClassId");
 
                     b.ToTable("ClassSettings", (string)null);
@@ -2266,6 +2271,16 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("IsVip")
                         .HasColumnType("boolean");
+
+                    b.Property<TimeOnly>("TeachingWindowEnd")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("time")
+                        .HasDefaultValue(new TimeOnly(21, 0, 0));
+
+                    b.Property<TimeOnly>("TeachingWindowStart")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("time")
+                        .HasDefaultValue(new TimeOnly(7, 0, 0));
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");

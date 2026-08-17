@@ -644,6 +644,7 @@ public sealed class ClassServiceTests
         result.Settings.AllowStudentLeave.Should().BeFalse();
         result.Settings.AllowStudentViewGrades.Should().BeTrue();
         result.Settings.AllowFeedActivity.Should().BeTrue();
+        result.Settings.SessionDurationMinutes.Should().Be(90);
 
         _classRepositoryMock.Verify(x => x.AddAsync(
             It.Is<ClassEntity>(c =>
@@ -2486,6 +2487,7 @@ public sealed class ClassServiceTests
         result.Settings.AllowStudentLeave.Should().BeFalse();
         result.Settings.AllowStudentViewGrades.Should().BeTrue();
         result.Settings.AllowFeedActivity.Should().BeTrue();
+        result.Settings.SessionDurationMinutes.Should().Be(90);
     }
 
     [Fact]
@@ -2604,7 +2606,8 @@ public sealed class ClassServiceTests
                 RequireStudentApproval: true,
                 AllowStudentLeave: false,
                 AllowStudentViewGrades: true,
-                AllowFeedActivity: true));
+                AllowFeedActivity: true,
+                SessionDurationMinutes: 120));
 
         var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
             .UpdateClassSettingsAsync(classId, input);
@@ -2615,6 +2618,7 @@ public sealed class ClassServiceTests
         result.FeeAmount.Should().Be(500000m);
         result.Settings.RequireStudentApproval.Should().BeTrue();
         result.Settings.AllowStudentLeave.Should().BeFalse();
+        result.Settings.SessionDurationMinutes.Should().Be(120);
 
         _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }

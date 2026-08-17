@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Common.Time;
 using TuteClass.Application.Common.Validation;
 using TuteClass.Application.Services.Users.Models;
 using TuteClass.Domain.Entities.Users;
@@ -19,6 +20,7 @@ public sealed class UserProfileService(
     ITokenService tokenService,
     IValidator<UpdateMyProfileInput> updateMyProfileValidator,
     IValidator<UpdateTeacherBankInput> updateTeacherBankValidator,
+    IValidator<UpdateTeacherTeachingWindowInput> updateTeacherTeachingWindowValidator,
     IValidator<ChangeAvatarInput> changeAvatarValidator,
     IValidator<ChangePasswordInput> changePasswordValidator,
     ILogger<UserProfileService> logger) : IUserProfileService
@@ -27,6 +29,7 @@ public sealed class UserProfileService(
     private const string NoLocalPasswordCode = "Profile.NoLocalPassword";
     private const string IncorrectPasswordCode = "Profile.IncorrectPassword";
     private const string NotTeacherBankCode = "Profile.Bank.NotTeacher";
+    private const string NotTeacherTeachingWindowCode = "Profile.TeachingWindow.NotTeacher";
     private const string AvatarTooLargeCode = "Profile.Avatar.TooLarge";
     private const string SessionNotFoundCode = "Profile.Session.NotFound";
     private const string MissingRefreshTokenCode = "Profile.MissingRefreshToken";
@@ -40,13 +43,21 @@ public sealed class UserProfileService(
 
         logger.LogInformation(
             "Profile loaded; RequestedByUserId={RequestedByUserId}, RoleName={RoleName}, Provider={Provider}, " +
-            "HasTeacherProfile={HasTeacherProfile}, HasStudentProfile={HasStudentProfile}, HasAvatar={HasAvatar}",
+            "HasTeacherProfile={HasTeacherProfile}, HasStudentProfile={HasStudentProfile}, HasAvatar={HasAvatar}, " +
+            "HasTeachingWindow={HasTeachingWindow}, TeachingWindowStart={TeachingWindowStart}, TeachingWindowEnd={TeachingWindowEnd}",
             userId,
             user.Role.RoleName,
             user.Provider,
             user.TeacherProfile is not null,
             user.StudentProfile is not null,
-            !string.IsNullOrWhiteSpace(user.AvatarUrl));
+            !string.IsNullOrWhiteSpace(user.AvatarUrl),
+            user.TeacherProfile is not null,
+            user.TeacherProfile is null
+                ? null
+                : TeachingTimeParser.ToApiString(user.TeacherProfile.TeachingWindowStart),
+            user.TeacherProfile is null
+                ? null
+                : TeachingTimeParser.ToApiString(user.TeacherProfile.TeachingWindowEnd));
 
         return Map(user);
     }
@@ -121,6 +132,48 @@ public sealed class UserProfileService(
             user.TeacherProfile.BankAccountNumber is not null,
             user.TeacherProfile.BankName is not null,
             user.TeacherProfile.BankAccountHolderName is not null);
+
+        return Map(user);
+    }
+
+    public async Task<UserProfileDto> UpdateTeacherTeachingWindowAsync(
+        UpdateTeacherTeachingWindowInput input,
+        CancellationToken cancellationToken = default)
+    {
+        await updateTeacherTeachingWindowValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var userId = RequireUserId(currentUser);
+
+        var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: false, cancellationToken)
+            ?? throw new NotFoundException(nameof(User), userId);
+
+        if (user.TeacherProfile is null)
+        {
+            logger.LogWarning(
+                "Teacher teaching window update rejected; RequestedByUserId={RequestedByUserId}, RoleName={RoleName}, Outcome={Outcome}",
+                userId,
+                user.Role.RoleName,
+                NotTeacherTeachingWindowCode);
+            throw new BadRequestException(
+                "Only teachers can update the teaching window.",
+                NotTeacherTeachingWindowCode);
+        }
+
+        TeachingTimeParser.TryParse(input.Start, out var start);
+        TeachingTimeParser.TryParse(input.End, out var end);
+
+        user.TeacherProfile.TeachingWindowStart = start;
+        user.TeacherProfile.TeachingWindowEnd = end;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Teacher teaching window updated; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "TeachingWindowStart={TeachingWindowStart}, TeachingWindowEnd={TeachingWindowEnd}",
+            userId,
+            user.TeacherProfile.TeacherId,
+            TeachingTimeParser.ToApiString(start),
+            TeachingTimeParser.ToApiString(end));
 
         return Map(user);
     }
@@ -382,12 +435,16 @@ public sealed class UserProfileService(
     private static UserProfileDto Map(User user)
     {
         TeacherBankDto? teacherBank = null;
+        TeachingWindowDto? teachingWindow = null;
         if (user.TeacherProfile is { } teacher)
         {
             teacherBank = new TeacherBankDto(
                 teacher.BankAccountNumber,
                 teacher.BankName,
                 teacher.BankAccountHolderName);
+            teachingWindow = new TeachingWindowDto(
+                TeachingTimeParser.ToApiString(teacher.TeachingWindowStart),
+                TeachingTimeParser.ToApiString(teacher.TeachingWindowEnd));
         }
 
         StudentProfileDto? studentProfile = null;
@@ -410,7 +467,8 @@ public sealed class UserProfileService(
             user.EmailVerified,
             user.Provider,
             teacherBank,
-            studentProfile);
+            studentProfile,
+            teachingWindow);
     }
 
     private static string? Normalize(string? value)

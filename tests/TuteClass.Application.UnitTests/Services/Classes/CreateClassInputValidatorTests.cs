@@ -133,4 +133,38 @@ public sealed class CreateClassInputValidatorTests
 
         result.IsValid.Should().BeTrue();
     }
+
+    [Theory]
+    [InlineData(14)]
+    [InlineData(241)]
+    [InlineData(0)]
+    public void Validate_SessionDurationOutOfRange_ShouldHaveValidationError(int duration)
+    {
+        var input = new CreateClassInput(
+            ClassName: "Toán 12A1",
+            ImageUrl: null,
+            SubjectId: Guid.NewGuid(),
+            GradeLevel: ClassGradeLevels.Grade12,
+            Settings: new ClassSettingsInput(SessionDurationMinutes: duration));
+
+        var result = _validator.Validate(input);
+
+        result.IsValid.Should().BeFalse();
+        result.Errors.Should().Contain(e => e.PropertyName.Contains("SessionDurationMinutes"));
+    }
+
+    [Fact]
+    public void Validate_SessionDuration120_ShouldBeValid()
+    {
+        var input = new CreateClassInput(
+            ClassName: "Toán 12A1",
+            ImageUrl: null,
+            SubjectId: Guid.NewGuid(),
+            GradeLevel: ClassGradeLevels.Grade12,
+            Settings: new ClassSettingsInput(SessionDurationMinutes: 120));
+
+        var result = _validator.Validate(input);
+
+        result.IsValid.Should().BeTrue();
+    }
 }

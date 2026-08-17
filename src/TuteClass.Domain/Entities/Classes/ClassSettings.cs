@@ -1,3 +1,5 @@
+using TuteClass.Domain.Enums;
+
 namespace TuteClass.Domain.Entities.Classes;
 
 public class ClassSettings
@@ -11,6 +13,11 @@ public class ClassSettings
     public bool AllowStudentViewGrades { get; set; } = false;
 
     public bool AllowFeedActivity { get; set; } = true;
+
+    /// <summary>
+    /// Length of one class session in minutes. Used by the teaching calendar and Create/Edit Session validation.
+    /// </summary>
+    public int SessionDurationMinutes { get; set; } = TeachingScheduleDefaults.DefaultSessionDurationMinutes;
 
     public ClassEntity Class { get; set; } = null!;
 }

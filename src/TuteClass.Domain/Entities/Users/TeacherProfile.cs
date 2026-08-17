@@ -1,4 +1,5 @@
 ﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Domain.Entities.Users;
 
@@ -17,6 +18,16 @@ public class TeacherProfile : SoftDeletableEntity
     public string? BankName { get; set; }
 
     public string? BankAccountHolderName { get; set; }
+
+    /// <summary>
+    /// Inclusive start of the teacher's teaching window in Vietnam civil time (UTC+7). Applies to all of their classes.
+    /// </summary>
+    public TimeOnly TeachingWindowStart { get; set; } = TeachingScheduleDefaults.DefaultTeachingWindowStart;
+
+    /// <summary>
+    /// Inclusive end of the teacher's teaching window in Vietnam civil time (UTC+7). Applies to all of their classes.
+    /// </summary>
+    public TimeOnly TeachingWindowEnd { get; set; } = TeachingScheduleDefaults.DefaultTeachingWindowEnd;
 
     public User User { get; set; } = null!;
 
