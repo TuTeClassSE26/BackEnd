@@ -55,6 +55,9 @@ public sealed class UserProfileServiceTests
         result.FullName.Should().Be("GV A");
         result.TeacherBank!.BankName.Should().Be("VCB");
         result.StudentProfile.Should().BeNull();
+        result.TeachingWindow.Should().NotBeNull();
+        result.TeachingWindow!.Start.Should().Be("07:00");
+        result.TeachingWindow.End.Should().Be("21:00");
     }
 
     [Fact]
@@ -72,6 +75,7 @@ public sealed class UserProfileServiceTests
 
         result.StudentProfile!.SchoolName.Should().Be("THPT A");
         result.TeacherBank.Should().BeNull();
+        result.TeachingWindow.Should().BeNull();
     }
 
     [Fact]
@@ -144,6 +148,50 @@ public sealed class UserProfileServiceTests
         result.TeacherBank.BankAccountNumber.Should().Be("999");
         result.TeacherBank.BankAccountHolderName.Should().Be("NEW NAME");
         uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateTeacherTeachingWindow_Teacher_UpdatesWindow()
+    {
+        var userId = Guid.NewGuid();
+        var user = CreateTeacher(userId);
+
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByIdWithProfilesAsync(userId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(user);
+
+        var uow = new Mock<IUnitOfWork>();
+        uow.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
+
+        var sut = CreateSut(users.Object, MockCurrentUser.CreateAuthenticated(userId).Object, uow.Object);
+
+        var result = await sut.UpdateTeacherTeachingWindowAsync(
+            new UpdateTeacherTeachingWindowInput("08:00", "20:00"));
+
+        result.TeachingWindow!.Start.Should().Be("08:00");
+        result.TeachingWindow.End.Should().Be("20:00");
+        user.TeacherProfile!.TeachingWindowStart.Should().Be(new TimeOnly(8, 0));
+        user.TeacherProfile.TeachingWindowEnd.Should().Be(new TimeOnly(20, 0));
+        uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateTeacherTeachingWindow_Student_ThrowsBadRequest()
+    {
+        var userId = Guid.NewGuid();
+        var user = CreateStudent(userId);
+
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByIdWithProfilesAsync(userId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(user);
+
+        var sut = CreateSut(users.Object, MockCurrentUser.CreateAuthenticated(userId).Object);
+
+        var act = () => sut.UpdateTeacherTeachingWindowAsync(
+            new UpdateTeacherTeachingWindowInput("08:00", "20:00"));
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .WithMessage("Only teachers can update the teaching window.");
     }
 
     [Fact]
@@ -472,6 +520,7 @@ public sealed class UserProfileServiceTests
             tokenService ?? Mock.Of<ITokenService>(),
             new UpdateMyProfileValidator(),
             new UpdateTeacherBankValidator(),
+            new UpdateTeacherTeachingWindowValidator(),
             new ChangeAvatarValidator(),
             new ChangePasswordValidator(),
             NullLogger<UserProfileService>.Instance);

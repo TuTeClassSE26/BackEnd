@@ -242,7 +242,8 @@ public sealed class ClassService(
                 RequireStudentApproval = settingsInput.RequireStudentApproval,
                 AllowStudentLeave = settingsInput.AllowStudentLeave,
                 AllowStudentViewGrades = settingsInput.AllowStudentViewGrades,
-                AllowFeedActivity = settingsInput.AllowFeedActivity
+                AllowFeedActivity = settingsInput.AllowFeedActivity,
+                SessionDurationMinutes = settingsInput.SessionDurationMinutes
             }
         };
 
@@ -273,7 +274,8 @@ public sealed class ClassService(
             "RequestedByUserId={RequestedByUserId}, SubjectId={SubjectId}, GradeLevel={GradeLevel}, " +
             "ClassNameLength={ClassNameLength}, ClassNameFingerprint={ClassNameFingerprint}, HasImage={HasImage}, " +
             "RequireStudentApproval={RequireStudentApproval}, AllowStudentLeave={AllowStudentLeave}, " +
-            "AllowStudentViewGrades={AllowStudentViewGrades}, AllowFeedActivity={AllowFeedActivity}",
+            "AllowStudentViewGrades={AllowStudentViewGrades}, AllowFeedActivity={AllowFeedActivity}, " +
+            "SessionDurationMinutes={SessionDurationMinutes}",
             classEntity.ClassId,
             teacherProfile.TeacherId,
             userId,
@@ -285,7 +287,8 @@ public sealed class ClassService(
             classEntity.ClassSettings.RequireStudentApproval,
             classEntity.ClassSettings.AllowStudentLeave,
             classEntity.ClassSettings.AllowStudentViewGrades,
-            classEntity.ClassSettings.AllowFeedActivity);
+            classEntity.ClassSettings.AllowFeedActivity,
+            classEntity.ClassSettings.SessionDurationMinutes);
 
         var settings = classEntity.ClassSettings!;
 
@@ -301,7 +304,8 @@ public sealed class ClassService(
                 settings.RequireStudentApproval,
                 settings.AllowStudentLeave,
                 settings.AllowStudentViewGrades,
-                settings.AllowFeedActivity),
+                settings.AllowFeedActivity,
+                settings.SessionDurationMinutes),
             classEntity.CreatedAt);
     }
 
@@ -1852,8 +1856,17 @@ public sealed class ClassService(
         CancellationToken cancellationToken = default)
     {
         var (classEntity, teacherProfile) = await EnsureTeacherOwnsClassWithDetailsAsync(classId, cancellationToken);
+        var result = MapToClassSettingsDetailDto(classEntity);
 
-        return MapToClassSettingsDetailDto(classEntity);
+        logger.LogInformation(
+            "Class settings loaded; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassId={ClassId}, " +
+            "SessionDurationMinutes={SessionDurationMinutes}",
+            currentUser.UserId,
+            teacherProfile.TeacherId,
+            classId,
+            result.Settings.SessionDurationMinutes);
+
+        return result;
     }
 
     public async Task<ClassSettingsDetailDto> UpdateClassSettingsAsync(
@@ -1916,13 +1929,27 @@ public sealed class ClassService(
         classEntity.ClassSettings.AllowStudentLeave = input.Settings.AllowStudentLeave;
         classEntity.ClassSettings.AllowStudentViewGrades = input.Settings.AllowStudentViewGrades;
         classEntity.ClassSettings.AllowFeedActivity = input.Settings.AllowFeedActivity;
+        classEntity.ClassSettings.SessionDurationMinutes = input.Settings.SessionDurationMinutes;
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "Class settings updated for ClassId {ClassId} by TeacherId {TeacherId}",
+            "Class settings updated; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassId={ClassId}, " +
+            "GradeLevel={GradeLevel}, FeeType={FeeType}, Status={Status}, " +
+            "RequireStudentApproval={RequireStudentApproval}, AllowStudentLeave={AllowStudentLeave}, " +
+            "AllowStudentViewGrades={AllowStudentViewGrades}, AllowFeedActivity={AllowFeedActivity}, " +
+            "SessionDurationMinutes={SessionDurationMinutes}",
+            currentUser.UserId,
+            teacherProfile.TeacherId,
             classEntity.ClassId,
-            teacherProfile.TeacherId);
+            classEntity.GradeLevel,
+            classEntity.FeeType,
+            classEntity.Status,
+            classEntity.ClassSettings.RequireStudentApproval,
+            classEntity.ClassSettings.AllowStudentLeave,
+            classEntity.ClassSettings.AllowStudentViewGrades,
+            classEntity.ClassSettings.AllowFeedActivity,
+            classEntity.ClassSettings.SessionDurationMinutes);
 
         return MapToClassSettingsDetailDto(classEntity);
     }
@@ -1994,7 +2021,8 @@ public sealed class ClassService(
             RequireStudentApproval = false,
             AllowStudentLeave = true,
             AllowStudentViewGrades = false,
-            AllowFeedActivity = true
+            AllowFeedActivity = true,
+            SessionDurationMinutes = TeachingScheduleDefaults.DefaultSessionDurationMinutes
         };
 
         var gradeLevelContractValue = ClassGradeLevels.TryParse(classEntity.GradeLevel, out var parsedGradeLevel)
@@ -2015,6 +2043,7 @@ public sealed class ClassService(
                 settings.RequireStudentApproval,
                 settings.AllowStudentLeave,
                 settings.AllowStudentViewGrades,
-                settings.AllowFeedActivity));
+                settings.AllowFeedActivity,
+                settings.SessionDurationMinutes));
     }
 }

@@ -37,5 +37,15 @@ public sealed class CreateClassInputValidator : AbstractValidator<CreateClassInp
             .MaximumLength(1000)
             .WithMessage("Image URL must not exceed 1000 characters.")
             .When(x => !string.IsNullOrEmpty(x.ImageUrl));
+
+        When(x => x.Settings is not null, () =>
+        {
+            RuleFor(x => x.Settings!.SessionDurationMinutes)
+                .InclusiveBetween(
+                    TeachingScheduleDefaults.MinSessionDurationMinutes,
+                    TeachingScheduleDefaults.MaxSessionDurationMinutes)
+                .WithMessage(
+                    $"Session duration must be between {TeachingScheduleDefaults.MinSessionDurationMinutes} and {TeachingScheduleDefaults.MaxSessionDurationMinutes} minutes.");
+        });
     }
 }

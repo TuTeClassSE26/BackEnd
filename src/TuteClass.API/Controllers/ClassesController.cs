@@ -76,7 +76,8 @@ public sealed class ClassesController(IClassService service) : ControllerBase
                 request.Settings.RequireStudentApproval,
                 request.Settings.AllowStudentLeave,
                 request.Settings.AllowStudentViewGrades,
-                request.Settings.AllowFeedActivity);
+                request.Settings.AllowFeedActivity,
+                request.Settings.SessionDurationMinutes);
 
         var input = new CreateClassInput(
             request.ClassName,
@@ -516,7 +517,8 @@ public sealed class ClassesController(IClassService service) : ControllerBase
                 request.Settings.RequireStudentApproval,
                 request.Settings.AllowStudentLeave,
                 request.Settings.AllowStudentViewGrades,
-                request.Settings.AllowFeedActivity));
+                request.Settings.AllowFeedActivity,
+                request.Settings.SessionDurationMinutes));
 
         var result = await service.UpdateClassSettingsAsync(classId, input, cancellationToken);
         return Ok(result);

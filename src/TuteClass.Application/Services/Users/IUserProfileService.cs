@@ -14,6 +14,10 @@ public interface IUserProfileService
         UpdateTeacherBankInput input,
         CancellationToken cancellationToken = default);
 
+    Task<UserProfileDto> UpdateTeacherTeachingWindowAsync(
+        UpdateTeacherTeachingWindowInput input,
+        CancellationToken cancellationToken = default);
+
     Task<ChangeAvatarResult> ChangeAvatarAsync(
         ChangeAvatarInput input,
         CancellationToken cancellationToken = default);

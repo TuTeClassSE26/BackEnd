@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Infrastructure.Persistence.Configurations.Classes;
 
@@ -27,6 +28,10 @@ public class ClassSettingsConfiguration : IEntityTypeConfiguration<ClassSettings
         builder.Property(s => s.AllowFeedActivity)
             .IsRequired()
             .HasDefaultValue(true);
+
+        builder.Property(s => s.SessionDurationMinutes)
+            .IsRequired()
+            .HasDefaultValue(TeachingScheduleDefaults.DefaultSessionDurationMinutes);
 
         builder.HasOne(s => s.Class)
             .WithOne(c => c.ClassSettings)

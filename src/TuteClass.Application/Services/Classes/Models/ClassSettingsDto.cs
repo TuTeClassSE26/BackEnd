@@ -4,4 +4,5 @@ public record ClassSettingsDto(
     bool RequireStudentApproval,
     bool AllowStudentLeave,
     bool AllowStudentViewGrades,
-    bool AllowFeedActivity);
+    bool AllowFeedActivity,
+    int SessionDurationMinutes);

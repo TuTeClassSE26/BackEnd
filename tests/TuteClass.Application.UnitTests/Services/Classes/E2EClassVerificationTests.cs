@@ -302,6 +302,7 @@ public sealed class E2EClassVerificationTests
         dbClass.ClassSettings.AllowStudentLeave.Should().BeFalse();
         dbClass.ClassSettings.AllowStudentViewGrades.Should().BeTrue();
         dbClass.ClassSettings.AllowFeedActivity.Should().BeFalse();
+        dbClass.ClassSettings.SessionDurationMinutes.Should().Be(90);
 
         var settingsCount = await db.ClassSettings.CountAsync(s => s.ClassId == createdClassId);
         settingsCount.Should().Be(1);

@@ -157,7 +157,7 @@ CREATE INDEX IX_Users_RoleId ON "Users"("RoleId") WHERE "IsDeleted" = false;
 
 ### Mục đích
 
-Hồ sơ mở rộng cho giáo viên — bio, gói VIP, thông tin ngân hàng nhận học phí, liên kết lớp/môn.
+Hồ sơ mở rộng cho giáo viên — bio, gói VIP, thông tin ngân hàng nhận học phí, khung giờ dạy (Teacher Time Window), liên kết lớp/môn.
 
 ### Fields
 
@@ -170,6 +170,8 @@ Hồ sơ mở rộng cho giáo viên — bio, gói VIP, thông tin ngân hàng n
 | BankAccountNumber | varchar(50) null | Số tài khoản ngân hàng (STK) |
 | BankName | varchar(100) null | Tên ngân hàng |
 | BankAccountHolderName | varchar(255) null | Tên chủ tài khoản |
+| TeachingWindowStart | time | Đầu khung giờ dạy (giờ Việt Nam UTC+7). Mặc định **07:00**. Áp dụng cho **mọi lớp** của giáo viên. |
+| TeachingWindowEnd | time | Cuối khung giờ dạy (giờ Việt Nam UTC+7). Mặc định **21:00**. Session phải kết thúc không sau mốc này. |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
 | DeletedByUserId | uuid null | Người xóa mềm |
@@ -557,7 +559,7 @@ CREATE INDEX IX_Classes_GradeLevel ON "Classes"("GradeLevel") WHERE "IsDeleted" 
 
 ### Mục đích
 
-Cấu hình thiết lập riêng cho từng lớp học (1:1 với `Classes`) — duyệt học sinh, cho phép rời lớp, xem điểm, hiển thị bảng tin.
+Cấu hình thiết lập riêng cho từng lớp học (1:1 với `Classes`) — duyệt học sinh, cho phép rời lớp, xem điểm, hiển thị bảng tin, thời lượng buổi học.
 
 ### Fields
 
@@ -568,6 +570,7 @@ Cấu hình thiết lập riêng cho từng lớp học (1:1 với `Classes`) �
 | AllowStudentLeave | boolean | Cho phép học sinh tự rời lớp (Mặc định: true) |
 | AllowStudentViewGrades | boolean | Cho phép học sinh xem bảng điểm (Mặc định: false) |
 | AllowFeedActivity | boolean | Bật/tắt bảng tin hoạt động (Mặc định: true) |
+| SessionDurationMinutes | int | Thời lượng một buổi học của lớp, phút. Mặc định **90**. Calendar dùng để tạo slot; Create/Edit Session phải đúng duration này. |
 
 ### Quan hệ
 
@@ -2146,6 +2149,16 @@ Không unique `ClassSessions(ClassId, StartDateTime)`. Kiểm tra giao khoảng 
 ### Thời gian buổi học
 
 `ClassSession.StartDateTime` / `EndDateTime` là nguồn sự thật. Lưu UTC (`timestamptz`); API/FE gửi ISO 8601 UTC, FE hiển thị giờ Việt Nam. Lesson không có `LessonDate` / `ClassId`.
+
+Create/Edit Session so sánh **giờ Việt Nam (UTC+7)** với Teacher Time Window và so sánh `End − Start` với `ClassSettings.SessionDurationMinutes`.
+
+### Class Session Duration (PRE-T04)
+
+`ClassSettings.SessionDurationMinutes` — mặc định **90**, phạm vi 15–240. GET/PUT `/api/classes/{classId}/settings`. Calendar đọc qua `GET /api/schedules/calendar-config?classId=`. Duration thực tế của session phải **bằng đúng** giá trị lớp.
+
+### Teacher Time Window (PRE-T05)
+
+`TeacherProfiles.TeachingWindowStart` / `TeachingWindowEnd` — mặc định **07:00–21:00** (time, giờ Việt Nam). Áp dụng cho mọi lớp của giáo viên. Đọc trên `GET /api/users/me`; cập nhật `PUT /api/users/me/teaching-window`. Calendar trả cùng window trong `calendar-config`. Ví dụ `20:00–21:30` không hợp lệ nếu window kết thúc lúc 21:00.
 
 ### Tạo lịch (Create Schedule)
 
