@@ -63,11 +63,6 @@ public class ClassEntityConfiguration : IEntityTypeConfiguration<ClassEntity>
             .HasForeignKey(s => s.ClassId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasMany(c => c.Lessons)
-            .WithOne(l => l.Class)
-            .HasForeignKey(l => l.ClassId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.HasMany(c => c.Assignments)
             .WithOne(a => a.Class)
             .HasForeignKey(a => a.ClassId)
