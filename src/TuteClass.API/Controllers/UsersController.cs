@@ -75,6 +75,8 @@ public sealed class UsersController(IUserProfileService userProfileService) : Co
 
         return Ok(profile);
     }
+
+    [HttpPost("me/avatar")]
     [ProducesResponseType(typeof(ChangeAvatarResult), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
