@@ -126,3 +126,11 @@ Content-Type: application/json
 {
   "invitation": "http://localhost:8081/join-class?token=replace-with-token"
 }
+
+### Get student class overview (all classes)
+GET {{TuteClass.API_HostAddress}}/api/classes/student-overview
+Authorization: Bearer {{accessToken}}
+
+### Get student class overview (filter by status)
+GET {{TuteClass.API_HostAddress}}/api/classes/student-overview?status=Active
+Authorization: Bearer {{accessToken}}

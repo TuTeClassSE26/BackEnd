@@ -387,15 +387,36 @@ public sealed class ClassService(
             throw new ForbiddenException("Only students can view the student class overview.");
         }
 
+        string? validatedStatus = null;
+        if (input.Status is not null)
+        {
+            var activeStr = ClassStatus.Active.ToString();
+            var completedStr = ClassStatus.Completed.ToString();
+
+            if (string.Equals(input.Status, activeStr, StringComparison.Ordinal))
+            {
+                validatedStatus = activeStr;
+            }
+            else if (string.Equals(input.Status, completedStr, StringComparison.Ordinal))
+            {
+                validatedStatus = completedStr;
+            }
+            else
+            {
+                throw new BadRequestException("Status filter must be Active or Completed.", "ClassStatus.Invalid");
+            }
+        }
+
         var studentId = user.StudentProfile.StudentId;
-        var enrollments = await classRepository.GetActiveEnrollmentsForStudentAsync(studentId, cancellationToken);
+        var enrollments = await classRepository.GetActiveEnrollmentsForStudentAsync(studentId, validatedStatus, cancellationToken);
 
         if (enrollments.Count == 0)
         {
             logger.LogInformation(
-                "Student class overview empty; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}",
+                "Student class overview empty; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, StatusFilter={StatusFilter}",
                 userId,
-                studentId);
+                studentId,
+                validatedStatus ?? "All");
             return new StudentClassOverviewDto(
                 SelectedClassId: null,
                 Classes: [],
@@ -418,12 +439,13 @@ public sealed class ClassService(
 
         logger.LogInformation(
             "Student class overview loaded; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
-            "SelectedClassId={SelectedClassId}, EnrollmentCount={EnrollmentCount}, RequestedClassId={RequestedClassId}",
+            "SelectedClassId={SelectedClassId}, EnrollmentCount={EnrollmentCount}, RequestedClassId={RequestedClassId}, StatusFilter={StatusFilter}",
             userId,
             studentId,
             selected.ClassId,
             enrollments.Count,
-            input.ClassId);
+            input.ClassId,
+            validatedStatus ?? "All");
 
         return new StudentClassOverviewDto(
             SelectedClassId: selected.ClassId,

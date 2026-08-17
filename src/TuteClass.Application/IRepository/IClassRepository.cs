@@ -29,9 +29,11 @@ public interface IClassRepository
     /// <summary>
     /// Active memberships for a student, ordered by JoinedAt ascending.
     /// Includes Class → Subject, Class → Teacher → User.
+    /// Optionally filters by Class status (e.g. Active, Completed).
     /// </summary>
     Task<IReadOnlyList<ClassStudent>> GetActiveEnrollmentsForStudentAsync(
         Guid studentId,
+        string? status = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>

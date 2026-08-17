@@ -19,15 +19,17 @@ public sealed class ClassesController(IClassService service) : ControllerBase
     [HttpGet("student-overview")]
     [Authorize(Roles = RoleNames.Student)]
     [ProducesResponseType(typeof(StudentClassOverviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<StudentClassOverviewDto>> GetStudentClassOverview(
         [FromQuery] Guid? classId,
+        [FromQuery] string? status,
         CancellationToken cancellationToken)
     {
         var result = await service.GetStudentClassOverviewAsync(
-            new GetStudentClassOverviewInput(classId),
+            new GetStudentClassOverviewInput(classId, status),
             cancellationToken);
         return Ok(result);
     }

@@ -1066,13 +1066,54 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
+    public async Task GetStudentClassOverview_InvalidStatus_ThrowsBadRequest()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        SetupStudentUser(userId, studentId);
+
+        var sut = CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object);
+
+        var act = () => sut.GetStudentClassOverviewAsync(new GetStudentClassOverviewInput(null, "InvalidStatus"));
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("ClassStatus.Invalid");
+    }
+
+    [Fact]
+    public async Task GetStudentClassOverview_WithStatusFilter_PassesValidatedStatusToRepository()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classA = Guid.NewGuid();
+        SetupStudentUser(userId, studentId);
+
+        _classRepositoryMock
+            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, "Active", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                CreateEnrollment(classA, studentId, "Toán 9A", "Toán", "9", "Nguyễn Lan", DateTime.UtcNow.AddDays(-30))
+            ]);
+
+        var sut = CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object);
+
+        var result = await sut.GetStudentClassOverviewAsync(new GetStudentClassOverviewInput(null, "Active"));
+
+        result.SelectedClassId.Should().Be(classA);
+        result.Classes.Should().HaveCount(1);
+        _classRepositoryMock.Verify(
+            x => x.GetActiveEnrollmentsForStudentAsync(studentId, "Active", It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Fact]
     public async Task GetStudentClassOverview_NoEnrollments_ReturnsEmpty()
     {
         var userId = Guid.NewGuid();
         var studentId = Guid.NewGuid();
         SetupStudentUser(userId, studentId);
         _classRepositoryMock
-            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, It.IsAny<CancellationToken>()))
+            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, null, It.IsAny<CancellationToken>()))
             .ReturnsAsync([]);
 
         var sut = CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object);
@@ -1094,7 +1135,7 @@ public sealed class ClassServiceTests
         SetupStudentUser(userId, studentId);
 
         _classRepositoryMock
-            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, It.IsAny<CancellationToken>()))
+            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, null, It.IsAny<CancellationToken>()))
             .ReturnsAsync(
             [
                 CreateEnrollment(classA, studentId, "Toán 9A", "Toán", "9", "Nguyễn Lan", DateTime.UtcNow.AddDays(-30)),
@@ -1124,7 +1165,7 @@ public sealed class ClassServiceTests
         SetupStudentUser(userId, studentId);
 
         _classRepositoryMock
-            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, It.IsAny<CancellationToken>()))
+            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, null, It.IsAny<CancellationToken>()))
             .ReturnsAsync(
             [
                 CreateEnrollment(classA, studentId, "Toán 9A", "Toán", "9", "Nguyễn Lan", DateTime.UtcNow.AddDays(-30)),
@@ -1149,7 +1190,7 @@ public sealed class ClassServiceTests
         SetupStudentUser(userId, studentId);
 
         _classRepositoryMock
-            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, It.IsAny<CancellationToken>()))
+            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, null, It.IsAny<CancellationToken>()))
             .ReturnsAsync(
             [
                 CreateEnrollment(classA, studentId, "Toán 9A", "Toán", "9", "Nguyễn Lan", DateTime.UtcNow)
