@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Users;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Infrastructure.Persistence.Configurations.Users;
 
@@ -16,6 +17,16 @@ public class TeacherProfileConfiguration : IEntityTypeConfiguration<TeacherProfi
         builder.Property(t => t.BankAccountNumber).HasMaxLength(50);
         builder.Property(t => t.BankName).HasMaxLength(100);
         builder.Property(t => t.BankAccountHolderName).HasMaxLength(255);
+
+        builder.Property(t => t.TeachingWindowStart)
+            .IsRequired()
+            .HasColumnType("time")
+            .HasDefaultValue(TeachingScheduleDefaults.DefaultTeachingWindowStart);
+
+        builder.Property(t => t.TeachingWindowEnd)
+            .IsRequired()
+            .HasColumnType("time")
+            .HasDefaultValue(TeachingScheduleDefaults.DefaultTeachingWindowEnd);
 
         builder.HasIndex(t => t.UserId)
             .IsUnique()

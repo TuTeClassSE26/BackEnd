@@ -97,6 +97,7 @@ public sealed class E2EClassSettingsVerificationTests
             root.GetProperty("feeAmount").GetDecimal().Should().Be(0m);
             root.GetProperty("status").GetString().Should().Be("Active");
             root.GetProperty("settings").GetProperty("allowStudentLeave").GetBoolean().Should().BeTrue();
+            root.GetProperty("settings").GetProperty("sessionDurationMinutes").GetInt32().Should().Be(90);
         }
 
         var updatePayload = new
@@ -113,7 +114,8 @@ public sealed class E2EClassSettingsVerificationTests
                 requireStudentApproval = true,
                 allowStudentLeave = false,
                 allowStudentViewGrades = true,
-                allowFeedActivity = false
+                allowFeedActivity = false,
+                sessionDurationMinutes = 120
             }
         };
 
@@ -200,6 +202,7 @@ public sealed class E2EClassSettingsVerificationTests
         updatedClass.ClassSettings.AllowStudentLeave.Should().BeFalse();
         updatedClass.ClassSettings.AllowStudentViewGrades.Should().BeTrue();
         updatedClass.ClassSettings.AllowFeedActivity.Should().BeFalse();
+        updatedClass.ClassSettings.SessionDurationMinutes.Should().Be(120);
 
         var studentProfileId = await db.StudentProfiles
             .Where(profile => profile.UserId == student.UserId)

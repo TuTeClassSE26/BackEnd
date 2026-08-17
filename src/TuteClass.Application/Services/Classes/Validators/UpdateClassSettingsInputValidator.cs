@@ -63,5 +63,13 @@ public sealed class UpdateClassSettingsInputValidator : AbstractValidator<Update
         RuleFor(x => x.Settings)
             .NotNull()
             .WithMessage("Settings are required.");
+
+        RuleFor(x => x.Settings.SessionDurationMinutes)
+            .InclusiveBetween(
+                TeachingScheduleDefaults.MinSessionDurationMinutes,
+                TeachingScheduleDefaults.MaxSessionDurationMinutes)
+            .WithMessage(
+                $"Session duration must be between {TeachingScheduleDefaults.MinSessionDurationMinutes} and {TeachingScheduleDefaults.MaxSessionDurationMinutes} minutes.")
+            .When(x => x.Settings is not null);
     }
 }

@@ -133,6 +133,9 @@ Profiles:
 
 TeacherSubjects (teacher dạy): Toán, Anh.
 
+Teacher Time Window mặc định **07:00–21:00** (cột `TeacherProfiles`, schema default — không seed riêng).
+ClassSettings.SessionDurationMinutes mặc định **90** (schema default).
+
 ### 6.4 Classes + membership
 
 | ClassName | Subject | GradeLevel | Fee | Fixed ClassId |

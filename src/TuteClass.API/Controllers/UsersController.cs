@@ -61,7 +61,20 @@ public sealed class UsersController(IUserProfileService userProfileService) : Co
         return Ok(profile);
     }
 
-    [HttpPost("me/avatar")]
+    [HttpPut("me/teaching-window")]
+    [ProducesResponseType(typeof(UserProfileDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<UserProfileDto>> UpdateTeacherTeachingWindow(
+        [FromBody] UpdateTeacherTeachingWindowRequest request,
+        CancellationToken cancellationToken)
+    {
+        var profile = await userProfileService.UpdateTeacherTeachingWindowAsync(
+            new UpdateTeacherTeachingWindowInput(request.Start, request.End),
+            cancellationToken);
+
+        return Ok(profile);
+    }
     [ProducesResponseType(typeof(ChangeAvatarResult), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
