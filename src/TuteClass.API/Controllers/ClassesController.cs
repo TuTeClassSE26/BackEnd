@@ -180,6 +180,25 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         return Ok(result);
     }
 
+    [HttpPost("{classId:guid}/students/{studentId:guid}/remove")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(RemoveStudentFromClassResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<RemoveStudentFromClassResultDto>> RemoveStudentFromClass(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.RemoveStudentFromClassAsync(
+            classId,
+            studentId,
+            cancellationToken);
+        return Ok(result);
+    }
+
     [HttpGet("{classId:guid}/join-requests")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(ClassJoinRequestsDto), StatusCodes.Status200OK)]

@@ -143,3 +143,7 @@ Authorization: Bearer {{accessToken}}
 GET {{TuteClass.API_HostAddress}}/api/classes/{{classId}}/grades
 Authorization: Bearer {{accessToken}}
 
+### Remove student from class (Teacher only)
+POST {{TuteClass.API_HostAddress}}/api/classes/{{classId}}/students/{{studentId}}/remove
+Authorization: Bearer {{accessToken}}
+

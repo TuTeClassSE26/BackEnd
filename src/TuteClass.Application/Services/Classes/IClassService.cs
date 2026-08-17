@@ -135,4 +135,9 @@ public interface IClassService
     Task<ClassGradesDto> GetClassGradesAsync(
         Guid classId,
         CancellationToken cancellationToken = default);
+
+    Task<RemoveStudentFromClassResultDto> RemoveStudentFromClassAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
 }

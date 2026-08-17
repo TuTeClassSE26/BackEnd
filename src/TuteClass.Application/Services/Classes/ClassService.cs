@@ -868,7 +868,7 @@ public sealed class ClassService(
         }
 
         var classEntity = await classRepository.GetByIdAsync(classId, cancellationToken)
-            ?? throw new NotFoundException(nameof(ClassEntity), classId);
+            ?? throw new NotFoundException("Class", classId);
 
         if (classEntity.TeacherId != user.TeacherProfile.TeacherId)
         {
@@ -2193,5 +2193,56 @@ public sealed class ClassService(
             ClassName: classEntity.ClassName,
             AllowStudentViewGrades: allowStudentViewGrades,
             Grades: grades);
+    }
+
+    public async Task<RemoveStudentFromClassResultDto> RemoveStudentFromClassAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+    {
+        var classEntity = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+
+        var enrollment = await classRepository.GetEnrollmentForUpdateAsync(
+            classId,
+            studentId,
+            cancellationToken)
+            ?? throw new NotFoundException("Class student enrollment", studentId);
+
+        if (string.Equals(enrollment.Status, ClassStudentStatus.Removed.ToString(), StringComparison.Ordinal))
+        {
+            throw new ConflictException(
+                "Student is already removed from this class.",
+                "ClassStudent.AlreadyRemoved");
+        }
+
+        if (!string.Equals(enrollment.Status, ClassStudentStatus.Active.ToString(), StringComparison.Ordinal))
+        {
+            throw new ConflictException(
+                "Only active students can be removed from the class.",
+                "ClassStudent.NotActive");
+        }
+
+        var removedAt = dateTime.UtcNow;
+        enrollment.Status = ClassStudentStatus.Removed.ToString();
+        enrollment.UpdatedAt = removedAt;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Student removed from class; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
+            "ClassId={ClassId}, StudentId={StudentId}, ClassStudentId={ClassStudentId}, EnrollmentStatus={EnrollmentStatus}",
+            currentUser.UserId,
+            classEntity.TeacherId,
+            classEntity.ClassId,
+            enrollment.StudentId,
+            enrollment.ClassStudentId,
+            enrollment.Status);
+
+        return new RemoveStudentFromClassResultDto(
+            classEntity.ClassId,
+            enrollment.StudentId,
+            enrollment.ClassStudentId,
+            enrollment.Status,
+            removedAt);
     }
 }

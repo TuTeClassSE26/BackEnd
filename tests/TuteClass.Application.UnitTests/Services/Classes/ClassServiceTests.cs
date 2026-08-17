@@ -3604,6 +3604,179 @@ public sealed class ClassServiceTests
         result.Grades.Select(g => g.StudentName).Should().Contain(["Học sinh 1", "Học sinh 2"]);
     }
 
+    [Fact]
+    public async Task RemoveStudentFromClass_HappyPath_SetsStatusToRemovedAndSaves()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var now = new DateTime(2026, 8, 17, 10, 0, 0, DateTimeKind.Utc);
+        var enrollment = CreateClassStudentMembership(
+            classId,
+            studentId,
+            "Trần Văn B",
+            "student_b@test.com",
+            ClassStudentStatus.Active);
+
+        SetupTeacherUser(userId, teacherId);
+        _dateTimeMock.Setup(x => x.UtcNow).Returns(now);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                TeacherId = teacherId,
+                ClassName = "Lớp Toán 9A"
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(enrollment);
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .RemoveStudentFromClassAsync(classId, studentId);
+
+        result.ClassId.Should().Be(classId);
+        result.StudentId.Should().Be(studentId);
+        result.ClassStudentId.Should().Be(enrollment.ClassStudentId);
+        result.EnrollmentStatus.Should().Be(ClassStudentStatus.Removed.ToString());
+        result.RemovedAt.Should().Be(now);
+
+        enrollment.Status.Should().Be(ClassStudentStatus.Removed.ToString());
+        enrollment.UpdatedAt.Should().Be(now);
+        enrollment.IsDeleted.Should().BeFalse();
+
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task RemoveStudentFromClass_TeacherDoesNotOwnClass_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var otherTeacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                TeacherId = otherTeacherId,
+                ClassName = "Lớp Toán 9A"
+            });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .RemoveStudentFromClassAsync(classId, studentId);
+
+        await act.Should().ThrowAsync<ForbiddenException>()
+            .WithMessage("You can only view students for your own classes.");
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task RemoveStudentFromClass_EnrollmentNotFound_ThrowsNotFound()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                TeacherId = teacherId,
+                ClassName = "Lớp Toán 9A"
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ClassStudent?)null);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .RemoveStudentFromClassAsync(classId, studentId);
+
+        await act.Should().ThrowAsync<NotFoundException>();
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task RemoveStudentFromClass_AlreadyRemoved_ThrowsConflict()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var enrollment = CreateClassStudentMembership(
+            classId,
+            studentId,
+            "Trần Văn B",
+            "student_b@test.com",
+            ClassStudentStatus.Removed);
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                TeacherId = teacherId,
+                ClassName = "Lớp Toán 9A"
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(enrollment);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .RemoveStudentFromClassAsync(classId, studentId);
+
+        var ex = await act.Should().ThrowAsync<ConflictException>();
+        ex.Which.Code.Should().Be("ClassStudent.AlreadyRemoved");
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData(ClassStudentStatus.Pending)]
+    [InlineData(ClassStudentStatus.Rejected)]
+    [InlineData(ClassStudentStatus.Left)]
+    public async Task RemoveStudentFromClass_NotActive_ThrowsConflict(ClassStudentStatus nonActiveStatus)
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var enrollment = CreateClassStudentMembership(
+            classId,
+            studentId,
+            "Trần Văn B",
+            "student_b@test.com",
+            nonActiveStatus);
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                TeacherId = teacherId,
+                ClassName = "Lớp Toán 9A"
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(enrollment);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .RemoveStudentFromClassAsync(classId, studentId);
+
+        var ex = await act.Should().ThrowAsync<ConflictException>();
+        ex.Which.Code.Should().Be("ClassStudent.NotActive");
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
     private static ClassService CreateSut(
         IClassRepository? classRepository = null,
         IUserRepository? userRepository = null,
