@@ -65,19 +65,28 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         return await context.Classes
             .Include(c => c.Subject)
             .Include(c => c.Teacher)
+                .ThenInclude(t => t.User)
             .Include(c => c.ClassSettings)
             .FirstOrDefaultAsync(c => c.ClassId == classId, cancellationToken);
     }
 
     public async Task<IReadOnlyList<ClassStudent>> GetActiveEnrollmentsForStudentAsync(
         Guid studentId,
+        string? status = null,
         CancellationToken cancellationToken = default)
     {
         var active = ClassStudentStatus.Active.ToString();
 
-        return await context.ClassStudents
+        var query = context.ClassStudents
             .AsNoTracking()
-            .Where(cs => cs.StudentId == studentId && cs.Status == active)
+            .Where(cs => cs.StudentId == studentId && cs.Status == active);
+
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            query = query.Where(cs => cs.Class.Status == status);
+        }
+
+        return await query
             .Include(cs => cs.Class)
                 .ThenInclude(c => c.Subject)
             .Include(cs => cs.Class)
@@ -377,5 +386,14 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
     public void RemoveTodo(ClassTodo todo)
     {
         context.ClassTodos.Remove(todo);
+    }
+
+    public async Task<ClassEntity?> GetByIdWithSettingsAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.Classes
+            .Include(c => c.ClassSettings)
+            .FirstOrDefaultAsync(c => c.ClassId == classId, cancellationToken);
     }
 }
