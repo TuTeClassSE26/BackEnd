@@ -539,4 +539,30 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         await service.DeleteClassAsync(classId, cancellationToken);
         return NoContent();
     }
+
+    [HttpGet("{classId:guid}/members")]
+    [ProducesResponseType(typeof(ClassMembersDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassMembersDto>> GetClassMembers(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetClassMembersAsync(classId, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpGet("{classId:guid}/grades")]
+    [ProducesResponseType(typeof(ClassGradesDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClassGradesDto>> GetClassGrades(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetClassGradesAsync(classId, cancellationToken);
+        return Ok(result);
+    }
 }

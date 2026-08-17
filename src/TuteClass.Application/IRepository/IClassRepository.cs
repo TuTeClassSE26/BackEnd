@@ -141,4 +141,8 @@ public interface IClassRepository
     Task AddTodoAsync(ClassTodo todo, CancellationToken cancellationToken = default);
 
     void RemoveTodo(ClassTodo todo);
+
+    Task<ClassEntity?> GetByIdWithSettingsAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
 }

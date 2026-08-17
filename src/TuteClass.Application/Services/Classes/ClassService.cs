@@ -2068,4 +2068,130 @@ public sealed class ClassService(
                 settings.AllowFeedActivity,
                 settings.SessionDurationMinutes));
     }
+
+    public async Task<ClassMembersDto> GetClassMembersAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        await EnsureClassParticipantAsync(classId, cancellationToken);
+
+        var classEntity = await classRepository.GetByIdWithDetailsAsync(classId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassEntity), classId);
+
+        var (activeEnrollments, totalCount) = await classRepository.GetEnrollmentsForClassAsync(
+            classId,
+            status: ClassStudentStatus.Active.ToString(),
+            statuses: null,
+            search: null,
+            skip: 0,
+            take: int.MaxValue,
+            sortBy: null,
+            sortDirection: null,
+            cancellationToken);
+
+        var teacherUser = classEntity.Teacher.User
+            ?? throw new NotFoundException("Teacher user", classEntity.Teacher.UserId);
+
+        var teacherDto = new ClassMemberTeacherDto(
+            TeacherId: classEntity.Teacher.TeacherId,
+            UserId: teacherUser.UserId,
+            FullName: teacherUser.FullName,
+            AvatarUrl: teacherUser.AvatarUrl);
+
+        var studentDtos = activeEnrollments
+            .Select(e => new ClassMemberStudentDto(
+                StudentId: e.StudentId,
+                UserId: e.Student.User.UserId,
+                FullName: e.Student.User.FullName,
+                AvatarUrl: e.Student.User.AvatarUrl,
+                JoinedAt: e.JoinedAt))
+            .ToList();
+
+        logger.LogInformation(
+            "Class members loaded; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, StudentCount={StudentCount}",
+            currentUser.UserId,
+            classId,
+            studentDtos.Count);
+
+        return new ClassMembersDto(
+            ClassId: classEntity.ClassId,
+            ClassName: classEntity.ClassName,
+            Teacher: teacherDto,
+            Students: studentDtos,
+            TotalStudents: totalCount);
+    }
+
+    public async Task<ClassGradesDto> GetClassGradesAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var (classEntity, userId) = await EnsureClassParticipantAsync(classId, cancellationToken);
+
+        var classWithSettings = await classRepository.GetByIdWithSettingsAsync(classId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassEntity), classId);
+
+        var allowStudentViewGrades = classWithSettings.ClassSettings?.AllowStudentViewGrades ?? false;
+
+        var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
+            ?? throw new NotFoundException("User", userId);
+
+        var isTeacher = user.TeacherProfile is not null && classEntity.TeacherId == user.TeacherProfile.TeacherId;
+
+        if (!isTeacher)
+        {
+            if (!allowStudentViewGrades)
+            {
+                logger.LogWarning(
+                    "Student grade access denied by class settings; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}",
+                    userId,
+                    classId);
+                throw new ForbiddenException("Teacher has disabled grade viewing for students in this class.");
+            }
+        }
+
+        var (activeEnrollments, _) = await classRepository.GetEnrollmentsForClassAsync(
+            classId,
+            status: ClassStudentStatus.Active.ToString(),
+            statuses: null,
+            search: null,
+            skip: 0,
+            take: int.MaxValue,
+            sortBy: null,
+            sortDirection: null,
+            cancellationToken);
+
+        var unavailable = new AvailabilityStubDto(Available: false);
+
+        IReadOnlyList<ClassStudentGradeSummaryDto> grades;
+        if (isTeacher)
+        {
+            grades = activeEnrollments
+                .Select(e => new ClassStudentGradeSummaryDto(
+                    StudentId: e.StudentId,
+                    StudentName: e.Student.User.FullName,
+                    GradesSummary: unavailable))
+                .ToList();
+        }
+        else
+        {
+            var studentId = user.StudentProfile!.StudentId;
+            var myEnrollment = activeEnrollments.FirstOrDefault(e => e.StudentId == studentId);
+            grades = myEnrollment is not null
+                ? [new ClassStudentGradeSummaryDto(studentId, myEnrollment.Student.User.FullName, unavailable)]
+                : [];
+        }
+
+        logger.LogInformation(
+            "Class grades loaded; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, IsTeacher={IsTeacher}, AllowStudentViewGrades={AllowStudentViewGrades}",
+            userId,
+            classId,
+            isTeacher,
+            allowStudentViewGrades);
+
+        return new ClassGradesDto(
+            ClassId: classEntity.ClassId,
+            ClassName: classEntity.ClassName,
+            AllowStudentViewGrades: allowStudentViewGrades,
+            Grades: grades);
+    }
 }

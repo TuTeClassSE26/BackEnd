@@ -127,4 +127,12 @@ public interface IClassService
     Task DeleteClassAsync(
         Guid classId,
         CancellationToken cancellationToken = default);
+
+    Task<ClassMembersDto> GetClassMembersAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ClassGradesDto> GetClassGradesAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
 }

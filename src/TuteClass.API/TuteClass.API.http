@@ -134,3 +134,12 @@ Authorization: Bearer {{accessToken}}
 ### Get student class overview (filter by status)
 GET {{TuteClass.API_HostAddress}}/api/classes/student-overview?status=Active
 Authorization: Bearer {{accessToken}}
+
+### Get class members (Teacher or Enrolled Student)
+GET {{TuteClass.API_HostAddress}}/api/classes/{{classId}}/members
+Authorization: Bearer {{accessToken}}
+
+### Get class grades (Teacher or Enrolled Student with AllowStudentViewGrades enabled)
+GET {{TuteClass.API_HostAddress}}/api/classes/{{classId}}/grades
+Authorization: Bearer {{accessToken}}
+
