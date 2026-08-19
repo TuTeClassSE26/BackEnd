@@ -76,6 +76,7 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
             now,
             cancellationToken);
 
+        await SeedSessionEditApiTestDataAsync(db, thisMondayVn, now, cancellationToken);
         await SeedAttendanceSampleAsync(db, now, cancellationToken);
 
         await db.SaveChangesAsync(cancellationToken);
@@ -169,6 +170,118 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
                     IsDeleted = false
                 });
             }
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static async Task SeedSessionEditApiTestDataAsync(
+        ApplicationDbContext db,
+        DateTime thisMondayVn,
+        DateTime now,
+        CancellationToken cancellationToken)
+    {
+        var nextMondayVn = thisMondayVn.AddDays(7);
+        var previousMondayVn = thisMondayVn.AddDays(-7);
+
+        var sessions = new[]
+        {
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestEditableSessionId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = null,
+                StartDateTime = ToUtc(nextMondayVn.AddHours(8)),
+                EndDateTime = ToUtc(nextMondayVn.AddHours(9).AddMinutes(30)),
+                Location = "Phòng Test Edit",
+                MeetingLink = "https://meet.tuteclass.local/session-edit",
+                Status = SessionStatus.Scheduled.ToString(),
+                CreatedAt = now,
+                IsDeleted = false
+            },
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestNoLessonSessionId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = null,
+                StartDateTime = ToUtc(nextMondayVn.AddDays(1).AddHours(8)),
+                EndDateTime = ToUtc(nextMondayVn.AddDays(1).AddHours(9).AddMinutes(30)),
+                Location = null,
+                MeetingLink = null,
+                Status = SessionStatus.Scheduled.ToString(),
+                CreatedAt = now,
+                IsDeleted = false
+            },
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestCompletedSessionId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = null,
+                StartDateTime = ToUtc(previousMondayVn.AddHours(8)),
+                EndDateTime = ToUtc(previousMondayVn.AddHours(9).AddMinutes(30)),
+                Location = "Phòng Test Completed",
+                MeetingLink = null,
+                Status = SessionStatus.Completed.ToString(),
+                CreatedAt = now,
+                IsDeleted = false
+            },
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestCancelledSessionId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = null,
+                StartDateTime = ToUtc(nextMondayVn.AddDays(2).AddHours(8)),
+                EndDateTime = ToUtc(nextMondayVn.AddDays(2).AddHours(9).AddMinutes(30)),
+                Location = "Phòng Test Cancelled",
+                MeetingLink = null,
+                Status = SessionStatus.Cancelled.ToString(),
+                CancellationReason = "Dữ liệu test API sửa buổi học",
+                CreatedAt = now,
+                IsDeleted = false
+            },
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestOverlapBlockerSessionId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = null,
+                StartDateTime = ToUtc(nextMondayVn.AddHours(10)),
+                EndDateTime = ToUtc(nextMondayVn.AddHours(11).AddMinutes(30)),
+                Location = "Phòng Test Overlap",
+                MeetingLink = null,
+                Status = SessionStatus.Scheduled.ToString(),
+                CreatedAt = now,
+                IsDeleted = false
+            }
+        };
+
+        foreach (var session in sessions)
+        {
+            var exists = await db.ClassSessions
+                .IgnoreQueryFilters()
+                .AnyAsync(existing => existing.SessionId == session.SessionId, cancellationToken);
+            if (!exists)
+            {
+                db.ClassSessions.Add(session);
+            }
+        }
+
+        var lessonExists = await db.Lessons
+            .IgnoreQueryFilters()
+            .AnyAsync(
+                lesson => lesson.LessonId == SeedConstants.ScheduleTestEditableLessonId,
+                cancellationToken);
+        if (!lessonExists)
+        {
+            db.Lessons.Add(new Lesson
+            {
+                LessonId = SeedConstants.ScheduleTestEditableLessonId,
+                SessionId = SeedConstants.ScheduleTestEditableSessionId,
+                Title = "Buổi test chỉnh sửa",
+                ContentSummary = "Dữ liệu thật cho GET Session Detail và PATCH ClassSession.",
+                TeacherNote = "Dùng tài khoản teacher@tuteclass.local để kiểm thử.",
+                CreatedAt = now,
+                IsDeleted = false
+            });
         }
 
         await db.SaveChangesAsync(cancellationToken);
@@ -279,14 +392,14 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
     private static Guid SessionId(Guid patternId, int index)
     {
         var bytes = patternId.ToByteArray();
-        bytes[15] = (byte)(0xA0 + index);
+        bytes[14] = (byte)(0xA0 + index);
         return new Guid(bytes);
     }
 
     private static Guid LessonId(Guid patternId, int index)
     {
         var bytes = patternId.ToByteArray();
-        bytes[15] = (byte)(0xB0 + index);
+        bytes[14] = (byte)(0xB0 + index);
         return new Guid(bytes);
     }
 

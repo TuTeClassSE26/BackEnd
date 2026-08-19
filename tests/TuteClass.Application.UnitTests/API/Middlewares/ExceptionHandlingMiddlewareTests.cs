@@ -25,6 +25,7 @@ public sealed class ExceptionHandlingMiddlewareTests
         context.Response.StatusCode.Should().Be((int)HttpStatusCode.BadRequest);
         var payload = await ReadResponseAsync(context);
         payload.GetProperty("traceId").GetString().Should().Be("trace-image-rejected");
+        payload.GetProperty("code").GetString().Should().Be("ClassImage.ContentMismatch");
 
         var warning = FindLog(logger, LogLevel.Warning);
         warning.Should().NotBeNull();
@@ -91,6 +92,8 @@ public sealed class ExceptionHandlingMiddlewareTests
         await middleware.InvokeAsync(context);
 
         context.Response.StatusCode.Should().Be(StatusCodes.Status409Conflict);
+        var payload = await ReadResponseAsync(context);
+        payload.GetProperty("code").GetString().Should().Be("Class.DuplicateName");
         var warning = FindLog(logger, LogLevel.Warning);
         warning.Should().NotBeNull();
         warning!.Value.Message.Should().Contain("Outcome=Class.DuplicateName");
