@@ -1,7 +1,9 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using FluentValidation;
+using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Time;
+using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Domain.Entities.Classes;
@@ -16,9 +18,16 @@ namespace TuteClass.Application.Services.Schedules;
 public sealed class ScheduleService(
     IClassRepository classRepository,
     IUserRepository userRepository,
+    IScheduleRepository scheduleRepository,
+    IUnitOfWork unitOfWork,
+    IValidator<UpdateSessionInput> updateSessionInputValidator,
     ICurrentUser currentUser,
     ILogger<ScheduleService> logger) : IScheduleService
 {
+    private const string InvalidSessionIdCode = "Schedule.Session.SessionIdRequired";
+    private const string InvalidStatusCode = "Schedule.Session.InvalidStatus";
+    private const string OverlapCode = "Schedule.Session.Overlap";
+
     public async Task<CalendarConfigDto> GetCalendarConfigAsync(
         Guid classId,
         CancellationToken cancellationToken = default)
@@ -58,6 +67,98 @@ public sealed class ScheduleService(
             config.TeachingWindow.End);
 
         return config;
+    }
+
+    public async Task<SessionDetailDto> GetSessionAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureSessionId(sessionId);
+
+        var user = await GetCurrentUserAsync(cancellationToken);
+        var session = await scheduleRepository.GetSessionWithDetailsAsync(
+                sessionId,
+                asNoTracking: true,
+                cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassSession), sessionId);
+
+        await EnsureSessionParticipantAsync(user, session.Class, cancellationToken);
+
+        logger.LogInformation(
+            "Schedule session loaded; RequestedByUserId={RequestedByUserId}, SessionId={SessionId}, ClassId={ClassId}",
+            user.UserId,
+            session.SessionId,
+            session.ClassId);
+
+        return MapSessionDetail(session);
+    }
+
+    public async Task<SessionDetailDto> UpdateSessionAsync(
+        Guid sessionId,
+        UpdateSessionInput input,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureSessionId(sessionId);
+        await updateSessionInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var user = await GetCurrentUserAsync(cancellationToken);
+        var session = await scheduleRepository.GetSessionWithDetailsAsync(
+                sessionId,
+                asNoTracking: false,
+                cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassSession), sessionId);
+
+        EnsureTeacherOwnsSessionClass(user, session);
+
+        if (!string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal))
+        {
+            throw new BadRequestException(
+                "Only scheduled sessions can be edited.",
+                InvalidStatusCode);
+        }
+
+        var classEntity = session.Class;
+        var teacher = classEntity.Teacher
+            ?? throw new NotFoundException(nameof(TeacherProfile), classEntity.TeacherId);
+        var sessionDurationMinutes = classEntity.ClassSettings?.SessionDurationMinutes
+            ?? TeachingScheduleDefaults.DefaultSessionDurationMinutes;
+
+        TeachingScheduleConstraints.EnsureSessionTiming(
+            input.StartDateTime,
+            input.EndDateTime,
+            sessionDurationMinutes,
+            teacher.TeachingWindowStart,
+            teacher.TeachingWindowEnd);
+
+        if (await scheduleRepository.HasTeacherOverlapAsync(
+                classEntity.TeacherId,
+                session.SessionId,
+                input.StartDateTime,
+                input.EndDateTime,
+                cancellationToken))
+        {
+            throw new ConflictException(
+                "The teacher already has another session during this time.",
+                OverlapCode);
+        }
+
+        session.StartDateTime = input.StartDateTime;
+        session.EndDateTime = input.EndDateTime;
+        session.Location = NormalizeNullable(input.Location);
+        session.MeetingLink = NormalizeNullable(input.MeetingLink);
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Schedule session updated; UpdatedByUserId={UpdatedByUserId}, SessionId={SessionId}, ClassId={ClassId}, " +
+            "StartDateTime={StartDateTime}, EndDateTime={EndDateTime}",
+            user.UserId,
+            session.SessionId,
+            session.ClassId,
+            session.StartDateTime,
+            session.EndDateTime);
+
+        return MapSessionDetail(session);
     }
 
     /// <summary>
@@ -103,4 +204,87 @@ public sealed class ScheduleService(
             classId);
         throw new ForbiddenException("You do not have access to this class.");
     }
+
+    private async Task<User> GetCurrentUserAsync(CancellationToken cancellationToken)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+        return await userRepository.GetByIdWithProfilesAsync(
+                userId,
+                asNoTracking: true,
+                cancellationToken)
+            ?? throw new NotFoundException(nameof(User), userId);
+    }
+
+    private async Task EnsureSessionParticipantAsync(
+        User user,
+        ClassEntity classEntity,
+        CancellationToken cancellationToken)
+    {
+        if (user.TeacherProfile is not null &&
+            classEntity.TeacherId == user.TeacherProfile.TeacherId)
+        {
+            return;
+        }
+
+        if (user.StudentProfile is not null &&
+            await classRepository.ActiveEnrollmentExistsAsync(
+                classEntity.ClassId,
+                user.StudentProfile.StudentId,
+                cancellationToken))
+        {
+            return;
+        }
+
+        logger.LogWarning(
+            "Schedule session access denied; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}",
+            user.UserId,
+            classEntity.ClassId);
+        throw new ForbiddenException("You do not have access to this session.");
+    }
+
+    private static void EnsureTeacherOwnsSessionClass(User user, ClassSession session)
+    {
+        if (user.TeacherProfile is null ||
+            session.Class.TeacherId != user.TeacherProfile.TeacherId)
+        {
+            throw new ForbiddenException("Only the teacher who owns this class can edit the session.");
+        }
+    }
+
+    private static void EnsureSessionId(Guid sessionId)
+    {
+        if (sessionId == Guid.Empty)
+        {
+            throw new BadRequestException("SessionId is required.", InvalidSessionIdCode);
+        }
+    }
+
+    private static SessionDetailDto MapSessionDetail(ClassSession session)
+        => new(
+            session.SessionId,
+            session.ClassId,
+            session.Class.ClassName,
+            session.Class.Subject.SubjectName,
+            session.PatternId,
+            session.StartDateTime,
+            session.EndDateTime,
+            session.Status,
+            session.Location,
+            session.MeetingLink,
+            session.CancellationReason,
+            session.Lesson is null
+                ? null
+                : new LessonSummaryDto(
+                    session.Lesson.LessonId,
+                    session.Lesson.Title,
+                    session.Lesson.ContentSummary,
+                    session.Lesson.TeacherNote));
+
+    private static string? NormalizeNullable(string? value)
+        => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

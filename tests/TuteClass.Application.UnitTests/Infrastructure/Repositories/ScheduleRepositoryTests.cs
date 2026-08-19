@@ -1,0 +1,131 @@
+using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
+using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Schedules;
+using TuteClass.Domain.Entities.Subjects;
+using TuteClass.Domain.Entities.Users;
+using TuteClass.Domain.Enums;
+using TuteClass.Infrastructure.Persistence;
+using TuteClass.Infrastructure.Repositories;
+
+namespace TuteClass.Application.UnitTests.Infrastructure.Repositories;
+
+public sealed class ScheduleRepositoryTests
+{
+    [Fact]
+    public async Task GetSessionWithDetailsAsync_IncludesDetailsAndExcludesSoftDeleted()
+    {
+        await using var db = CreateDbContext();
+        var classEntity = CreateClass();
+        var visible = CreateSession(classEntity, Utc(1, 0), Utc(2, 30));
+        visible.Lesson = new Lesson
+        {
+            LessonId = Guid.NewGuid(),
+            SessionId = visible.SessionId,
+            Title = "Lesson"
+        };
+        var deleted = CreateSession(classEntity, Utc(3, 0), Utc(4, 30));
+        deleted.IsDeleted = true;
+        db.AddRange(classEntity, visible, deleted);
+        await db.SaveChangesAsync();
+        var repository = new ScheduleRepository(db);
+
+        var result = await repository.GetSessionWithDetailsAsync(visible.SessionId, true);
+        var deletedResult = await repository.GetSessionWithDetailsAsync(deleted.SessionId, true);
+
+        result.Should().NotBeNull();
+        result!.Class.Subject.SubjectName.Should().Be("Math");
+        result.Class.Teacher.TeacherId.Should().Be(classEntity.TeacherId);
+        result.Class.ClassSettings.Should().NotBeNull();
+        result.Lesson.Should().NotBeNull();
+        deletedResult.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task HasTeacherOverlapAsync_ExcludesCurrentCancelledDeletedAndBoundarySlots()
+    {
+        await using var db = CreateDbContext();
+        var classEntity = CreateClass();
+        var current = CreateSession(classEntity, Utc(1, 0), Utc(2, 30));
+        var overlap = CreateSession(classEntity, Utc(3, 0), Utc(4, 30));
+        var cancelled = CreateSession(classEntity, Utc(5, 0), Utc(6, 30));
+        cancelled.Status = SessionStatus.Cancelled.ToString();
+        var deleted = CreateSession(classEntity, Utc(7, 0), Utc(8, 30));
+        deleted.IsDeleted = true;
+        db.AddRange(classEntity, current, overlap, cancelled, deleted);
+        await db.SaveChangesAsync();
+        var repository = new ScheduleRepository(db);
+
+        var overlapsExisting = await repository.HasTeacherOverlapAsync(
+            classEntity.TeacherId,
+            current.SessionId,
+            Utc(3, 30),
+            Utc(5, 0));
+        var touchesBoundary = await repository.HasTeacherOverlapAsync(
+            classEntity.TeacherId,
+            current.SessionId,
+            Utc(4, 30),
+            Utc(5, 0));
+        var overlapsCancelled = await repository.HasTeacherOverlapAsync(
+            classEntity.TeacherId,
+            current.SessionId,
+            Utc(5, 30),
+            Utc(6, 0));
+        var overlapsDeleted = await repository.HasTeacherOverlapAsync(
+            classEntity.TeacherId,
+            current.SessionId,
+            Utc(7, 30),
+            Utc(8, 0));
+
+        overlapsExisting.Should().BeTrue();
+        touchesBoundary.Should().BeFalse();
+        overlapsCancelled.Should().BeFalse();
+        overlapsDeleted.Should().BeFalse();
+    }
+
+    private static ApplicationDbContext CreateDbContext()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+        return new ApplicationDbContext(options);
+    }
+
+    private static ClassEntity CreateClass()
+    {
+        var classId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        return new ClassEntity
+        {
+            ClassId = classId,
+            TeacherId = teacherId,
+            SubjectId = subjectId,
+            ClassName = "Math 9A",
+            Teacher = new TeacherProfile { TeacherId = teacherId, UserId = Guid.NewGuid() },
+            Subject = new Subject { SubjectId = subjectId, SubjectName = "Math" },
+            ClassSettings = new ClassSettings
+            {
+                ClassId = classId,
+                SessionDurationMinutes = 90
+            }
+        };
+    }
+
+    private static ClassSession CreateSession(
+        ClassEntity classEntity,
+        DateTime start,
+        DateTime end)
+        => new()
+        {
+            SessionId = Guid.NewGuid(),
+            ClassId = classEntity.ClassId,
+            Class = classEntity,
+            StartDateTime = start,
+            EndDateTime = end,
+            Status = SessionStatus.Scheduled.ToString()
+        };
+
+    private static DateTime Utc(int hour, int minute)
+        => new(2026, 8, 20, hour, minute, 0, DateTimeKind.Utc);
+}
