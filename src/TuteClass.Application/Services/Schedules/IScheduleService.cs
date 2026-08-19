@@ -1,4 +1,4 @@
-﻿using TuteClass.Application.Services.Schedules.Models;
+using TuteClass.Application.Services.Schedules.Models;
 
 namespace TuteClass.Application.Services.Schedules;
 
@@ -19,4 +19,18 @@ public interface IScheduleService
         Guid sessionId,
         UpdateSessionInput input,
         CancellationToken cancellationToken = default);
+
+    Task<ScheduleCalendarResponseDto> GetCalendarAsync(
+        DateTime startDate,
+        DateTime endDate,
+        Guid? classId = null,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ClassItemDto>> GetMyClassesAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<CreateScheduleResultDto> CreateScheduleAsync(
+        CreateScheduleInput input,
+        CancellationToken cancellationToken = default);
+
 }

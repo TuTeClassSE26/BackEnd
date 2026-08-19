@@ -1,4 +1,5 @@
-﻿using FluentAssertions;
+using FluentAssertions;
+using FluentValidation;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using TuteClass.Application.Common.Exceptions;
@@ -530,14 +531,18 @@ public sealed class ScheduleServiceTests
         IClassRepository classes,
         IUserRepository users,
         ICurrentUser currentUser,
-        IScheduleRepository? schedules = null,
-        IUnitOfWork? unitOfWork = null) =>
+        IScheduleRepository? scheduleRepository = null,
+        IUnitOfWork? unitOfWork = null,
+        IValidator<UpdateSessionInput>? updateValidator = null,
+        IValidator<CreateScheduleInput>? createValidator = null) =>
         new(
+            scheduleRepository ?? Mock.Of<IScheduleRepository>(),
             classes,
             users,
-            schedules ?? Mock.Of<IScheduleRepository>(),
             unitOfWork ?? Mock.Of<IUnitOfWork>(),
-            new UpdateSessionInputValidator(),
+            updateValidator ?? new UpdateSessionInputValidator(),
             currentUser,
+            createValidator ?? new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);
 }
+

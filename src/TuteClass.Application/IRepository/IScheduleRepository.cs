@@ -1,4 +1,7 @@
-﻿namespace TuteClass.Application.IRepository;
+using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Schedules;
+
+namespace TuteClass.Application.IRepository;
 
 /// <summary>
 /// Persistence port for Schedules. Add query/command methods here — do not create a duplicate repository interface.
@@ -15,5 +18,30 @@ public interface IScheduleRepository
         Guid excludedSessionId,
         DateTime startDateTime,
         DateTime endDateTime,
+        CancellationToken cancellationToken = default);
+
+    Task<List<ClassEntity>> GetUserAccessibleClassesAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default);
+
+    Task<List<ClassSession>> GetSessionsForCalendarAsync(
+        List<Guid> classIds,
+        DateTime startDate,
+        DateTime endDate,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> HasConflictingSessionAsync(
+        Guid classId,
+        DateTime startDateTime,
+        DateTime endDateTime,
+        Guid? excludeSessionId = null,
+        CancellationToken cancellationToken = default);
+
+    Task AddSessionsAsync(
+        IEnumerable<ClassSession> sessions,
+        CancellationToken cancellationToken = default);
+
+    Task AddPatternAsync(
+        SchedulePattern pattern,
         CancellationToken cancellationToken = default);
 }
