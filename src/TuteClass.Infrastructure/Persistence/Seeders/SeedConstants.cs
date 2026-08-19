@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.08.15.1";
+    public const string CurrentVersion = "2026.08.19.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -65,6 +65,23 @@ public static class SeedConstants
     public static readonly Guid PatternToan9AWeeknightsId = Guid.Parse("99999999-9999-9999-9999-999999999901");
     public static readonly Guid PatternToan9ASaturdayId = Guid.Parse("99999999-9999-9999-9999-999999999902");
     public static readonly Guid PatternAnhUniversityId = Guid.Parse("99999999-9999-9999-9999-999999999903");
+
+    // Stable non-recurring sessions for Schedule Detail/Edit API verification.
+    public static readonly Guid ScheduleTestEditableSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa01");
+    public static readonly Guid ScheduleTestNoLessonSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa02");
+    public static readonly Guid ScheduleTestCompletedSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa03");
+    public static readonly Guid ScheduleTestCancelledSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa04");
+    public static readonly Guid ScheduleTestOverlapBlockerSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa05");
+    public static readonly Guid ScheduleTestEditableLessonId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbb01");
+
+    public static readonly Guid[] SeedScheduleTestSessionIds =
+    [
+        ScheduleTestEditableSessionId,
+        ScheduleTestNoLessonSessionId,
+        ScheduleTestCompletedSessionId,
+        ScheduleTestCancelledSessionId,
+        ScheduleTestOverlapBlockerSessionId
+    ];
 
     public static readonly Guid[] SeedPatternIds =
     [

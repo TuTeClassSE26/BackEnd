@@ -11,6 +11,15 @@ public interface IScheduleService
         Guid classId,
         CancellationToken cancellationToken = default);
 
+    Task<SessionDetailDto> GetSessionAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default);
+
+    Task<SessionDetailDto> UpdateSessionAsync(
+        Guid sessionId,
+        UpdateSessionInput input,
+        CancellationToken cancellationToken = default);
+
     Task<ScheduleCalendarResponseDto> GetCalendarAsync(
         DateTime startDate,
         DateTime endDate,

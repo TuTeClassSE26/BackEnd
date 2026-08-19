@@ -47,7 +47,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.15.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.19.1`** (đổi khi sửa data seed).
 
 ---
 
@@ -184,6 +184,8 @@ Giờ trên lịch là **ICT (UTC+7)**; DB lưu UTC. Ngày buổi neo theo **th�
 
 Mỗi session có 1 `Lesson`. Session đã kết thúc → `Completed`; buổi thứ 3 của rule T2/T4/T6 nếu đã qua → `Cancelled` (lý do demo); còn lại `Scheduled`.
 
+Session/Lesson sinh từ pattern dùng Guid kết hợp `PatternId + index`, giữ byte phân biệt pattern để không trùng ID giữa các rule.
+
 Điểm danh mẫu (Toán 9A, 2 buổi đầu rule T2/T4/T6):
 
 | Lesson | Minh Anh | Bảo Khang |
@@ -191,7 +193,30 @@ Mỗi session có 1 `Lesson`. Session đã kết thúc → `Completed`; buổi t
 | Buổi 1 | Present | Absent (xin phép) |
 | Buổi 2 | Present | Present |
 
-### 6.8 Chưa seed
+### 6.8 Dữ liệu test Session Detail / Edit Single Session
+
+Các session không lặp dưới đây thuộc lớp Toán 9A, dùng fixed Guid để test trực tiếp:
+
+| Mục đích | Fixed SessionId | Thời gian ICT | Status | Lesson |
+|---|---|---|---|---|
+| GET detail + PATCH thành công | `ScheduleTestEditableSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa01`) | Thứ Hai tuần sau, 08:00–09:30 | `Scheduled` | Có (`ScheduleTestEditableLessonId`) |
+| GET detail với lesson null | `ScheduleTestNoLessonSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa02`) | Thứ Ba tuần sau, 08:00–09:30 | `Scheduled` | Không |
+| PATCH bị chặn bởi status | `ScheduleTestCompletedSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa03`) | Thứ Hai tuần trước, 08:00–09:30 | `Completed` | Không |
+| PATCH bị chặn bởi status | `ScheduleTestCancelledSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa04`) | Thứ Tư tuần sau, 08:00–09:30 | `Cancelled` | Không |
+| Tạo tình huống overlap | `ScheduleTestOverlapBlockerSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa05`) | Thứ Hai tuần sau, 10:00–11:30 | `Scheduled` | Không |
+
+Tài khoản test:
+
+```text
+teacher@tuteclass.local / Password123!
+student1@tuteclass.local / Password123!
+```
+
+- Teacher dùng GET/PATCH; Student 1 dùng GET để kiểm tra quyền enrollment và nhận `403` khi PATCH.
+- PATCH session editable sang khoảng 10:30–12:00 ICT cùng thứ Hai tuần sau sẽ giao với overlap blocker và trả `409 Schedule.Session.Overlap`.
+- Mọi thời gian được tính theo thứ Hai tuần seed chạy; DB vẫn lưu UTC.
+
+### 6.9 Chưa seed
 
 Assignments, Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
 

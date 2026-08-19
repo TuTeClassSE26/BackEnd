@@ -49,39 +49,47 @@ public sealed class ExceptionHandlingMiddleware(
         Exception exception,
         string traceId)
     {
-        var (statusCode, title, errors) = exception switch
+        var (statusCode, title, code, errors) = exception switch
         {
             ValidationException validationException => (
                 (int)HttpStatusCode.BadRequest,
                 "Validation failed",
+                "ValidationFailed",
                 validationException.Errors),
             BadRequestException badRequestException => (
                 (int)HttpStatusCode.BadRequest,
                 badRequestException.Message,
+                badRequestException.Code,
                 (IDictionary<string, string[]>?)null),
             ConflictException conflictException => (
                 (int)HttpStatusCode.Conflict,
                 conflictException.Message,
+                conflictException.Code,
                 (IDictionary<string, string[]>?)null),
             UnauthorizedException unauthorizedException => (
                 (int)HttpStatusCode.Unauthorized,
                 unauthorizedException.Message,
+                "Unauthorized",
                 (IDictionary<string, string[]>?)null),
             ForbiddenException forbiddenException => (
                 (int)HttpStatusCode.Forbidden,
                 forbiddenException.Message,
+                "Forbidden",
                 (IDictionary<string, string[]>?)null),
             NotFoundException notFoundException => (
                 (int)HttpStatusCode.NotFound,
                 notFoundException.Message,
+                "NotFound",
                 (IDictionary<string, string[]>?)null),
             ServiceUnavailableException serviceUnavailableException => (
                 (int)HttpStatusCode.ServiceUnavailable,
                 serviceUnavailableException.Message,
+                "ServiceUnavailable",
                 (IDictionary<string, string[]>?)null),
             _ => (
                 (int)HttpStatusCode.InternalServerError,
                 "An unexpected error occurred.",
+                "InternalServerError",
                 (IDictionary<string, string[]>?)null)
         };
 
@@ -92,6 +100,7 @@ public sealed class ExceptionHandlingMiddleware(
         {
             status = statusCode,
             title,
+            code,
             errors,
             traceId
         };

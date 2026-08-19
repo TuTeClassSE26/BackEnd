@@ -53,6 +53,8 @@ public sealed class CreateScheduleTests
             scheduleRepo.Object,
             classRepo.Object,
             userRepo.Object,
+            Mock.Of<IUnitOfWork>(),
+            new UpdateSessionInputValidator(),
             MockCurrentUser.CreateAuthenticated(userId).Object,
             new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);
@@ -121,6 +123,8 @@ public sealed class CreateScheduleTests
             scheduleRepo.Object,
             classRepo.Object,
             userRepo.Object,
+            Mock.Of<IUnitOfWork>(),
+            new UpdateSessionInputValidator(),
             MockCurrentUser.CreateAuthenticated(userId).Object,
             new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);
