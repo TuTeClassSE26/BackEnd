@@ -1,10 +1,13 @@
-﻿using Microsoft.Extensions.Logging;
+using FluentValidation;
+using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Time;
+using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
 
@@ -14,9 +17,11 @@ namespace TuteClass.Application.Services.Schedules;
 /// Schedules use cases. Inject repositories/ports and implement additional methods in this class.
 /// </summary>
 public sealed class ScheduleService(
+    IScheduleRepository scheduleRepository,
     IClassRepository classRepository,
     IUserRepository userRepository,
     ICurrentUser currentUser,
+    IValidator<CreateScheduleInput> createScheduleValidator,
     ILogger<ScheduleService> logger) : IScheduleService
 {
     public async Task<CalendarConfigDto> GetCalendarConfigAsync(
@@ -58,6 +63,330 @@ public sealed class ScheduleService(
             config.TeachingWindow.End);
 
         return config;
+    }
+
+    public async Task<ScheduleCalendarResponseDto> GetCalendarAsync(
+        DateTime startDate,
+        DateTime endDate,
+        Guid? classId = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        if (endDate < startDate)
+        {
+            throw new BadRequestException("EndDate must be greater than or equal to StartDate.", "Schedule.InvalidDateRange");
+        }
+
+        var userId = currentUser.UserId.Value;
+        var accessibleClasses = await scheduleRepository.GetUserAccessibleClassesAsync(userId, cancellationToken);
+
+        var classItems = accessibleClasses
+            .Select(c => new ClassItemDto(
+                c.ClassId,
+                c.ClassName,
+                c.Subject?.SubjectName ?? string.Empty,
+                IsFocused: classId.HasValue && c.ClassId == classId.Value))
+            .ToList();
+
+        List<Guid> targetClassIds;
+        if (classId.HasValue)
+        {
+            if (!accessibleClasses.Any(c => c.ClassId == classId.Value))
+            {
+                throw new ForbiddenException("You do not have access to this class.");
+            }
+            targetClassIds = [classId.Value];
+        }
+        else
+        {
+            targetClassIds = accessibleClasses.Select(c => c.ClassId).ToList();
+        }
+
+        var sessions = await scheduleRepository.GetSessionsForCalendarAsync(
+            targetClassIds,
+            startDate,
+            endDate,
+            cancellationToken);
+
+        var sessionDtos = sessions.Select(s =>
+        {
+            var isOnline = !string.IsNullOrWhiteSpace(s.MeetingLink);
+            var locationDisplay = !string.IsNullOrWhiteSpace(s.Location)
+                ? s.Location
+                : (isOnline ? "• Online" : "Chưa xếp phòng");
+
+            var isFocused = !classId.HasValue || s.ClassId == classId.Value;
+            var isMuted = !isFocused;
+
+
+            return new CalendarSessionDto(
+                SessionId: s.SessionId,
+                ClassId: s.ClassId,
+                PatternId: s.PatternId,
+                ClassName: s.Class?.ClassName ?? string.Empty,
+                SubjectName: s.Class?.Subject?.SubjectName ?? string.Empty,
+                StartDateTime: s.StartDateTime,
+                EndDateTime: s.EndDateTime,
+                TimeDisplay: $"{s.StartDateTime:HH:mm} - {s.EndDateTime:HH:mm}",
+                IsOnline: isOnline,
+                LocationDisplay: locationDisplay,
+                Location: s.Location,
+                MeetingLink: s.MeetingLink,
+                Status: s.Status,
+                IsFocused: isFocused,
+                IsMuted: isMuted
+            );
+        }).ToList();
+
+        var dateRange = new CalendarDateRangeDto(startDate, endDate);
+        return new ScheduleCalendarResponseDto(dateRange, classId, classItems, sessionDtos);
+    }
+
+    public async Task<IReadOnlyList<ClassItemDto>> GetMyClassesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+        var accessibleClasses = await scheduleRepository.GetUserAccessibleClassesAsync(userId, cancellationToken);
+
+        return accessibleClasses
+            .Select(c => new ClassItemDto(
+                c.ClassId,
+                c.ClassName,
+                c.Subject?.SubjectName ?? string.Empty,
+                IsFocused: false))
+            .ToList();
+    }
+
+    public async Task<CreateScheduleResultDto> CreateScheduleAsync(
+        CreateScheduleInput input,
+        CancellationToken cancellationToken = default)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        await createScheduleValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var userId = currentUser.UserId.Value;
+        var classEntity = await classRepository.GetByIdWithDetailsAsync(input.ClassId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassEntity), input.ClassId);
+
+        var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
+            ?? throw new NotFoundException(nameof(User), userId);
+
+        if (user.TeacherProfile is null || classEntity.TeacherId != user.TeacherProfile.TeacherId)
+        {
+            throw new ForbiddenException("Only the teacher who owns this class can create schedules.");
+        }
+
+        if (!input.IsRecurring)
+        {
+            return await CreateSingleScheduleAsync(input, cancellationToken);
+        }
+        else
+        {
+            return await CreateRecurringScheduleAsync(input, cancellationToken);
+        }
+    }
+
+
+    private async Task<CreateScheduleResultDto> CreateSingleScheduleAsync(
+        CreateScheduleInput input,
+        CancellationToken cancellationToken)
+    {
+        var sessionsToCreate = new List<ClassSession>();
+        var baseDate = input.StartDate.Date;
+
+        foreach (var daySchedule in input.DailySchedules)
+        {
+            var dayOffset = ((int)daySchedule.DayOfWeek - (int)baseDate.DayOfWeek + 7) % 7;
+            var targetDate = baseDate.AddDays(dayOffset);
+
+            foreach (var slot in daySchedule.TimeSlots)
+            {
+                TeachingTimeParser.TryParse(slot.StartTime, out var startTime);
+                TeachingTimeParser.TryParse(slot.EndTime, out var endTime);
+
+                var startDateTime = DateTime.SpecifyKind(targetDate.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
+                var endDateTime = DateTime.SpecifyKind(targetDate.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+
+                var isConflicting = await scheduleRepository.HasConflictingSessionAsync(
+                    input.ClassId,
+                    startDateTime,
+                    endDateTime,
+                    excludeSessionId: null,
+                    cancellationToken);
+
+                if (isConflicting)
+                {
+                    logger.LogWarning(
+                        "Schedule conflict detected for ClassId={ClassId}, Start={Start}, End={End}",
+                        input.ClassId,
+                        startDateTime,
+                        endDateTime);
+                    throw new BadRequestException(
+                        $"Buổi học bị trùng khung giờ! Đã có buổi học từ {startDateTime:HH:mm} đến {endDateTime:HH:mm} ngày {startDateTime:dd/MM/yyyy}.",
+                        "ScheduleConflict");
+                }
+
+                var session = new ClassSession
+                {
+                    SessionId = Guid.NewGuid(),
+                    ClassId = input.ClassId,
+                    PatternId = null,
+                    StartDateTime = startDateTime,
+                    EndDateTime = endDateTime,
+                    Location = string.IsNullOrWhiteSpace(input.Location) ? null : input.Location.Trim(),
+                    MeetingLink = string.IsNullOrWhiteSpace(input.MeetingLink) ? null : input.MeetingLink.Trim(),
+                    Status = SessionStatus.Scheduled.ToString()
+                };
+
+                sessionsToCreate.Add(session);
+            }
+        }
+
+        await scheduleRepository.AddSessionsAsync(sessionsToCreate, cancellationToken);
+
+        logger.LogInformation(
+            "Single schedule sessions created; ClassId={ClassId}, CreatedCount={Count}",
+            input.ClassId,
+            sessionsToCreate.Count);
+
+        return new CreateScheduleResultDto(
+            sessionsToCreate.Count,
+            PatternId: null,
+            Message: "Tạo lịch học thành công!");
+    }
+
+    private async Task<CreateScheduleResultDto> CreateRecurringScheduleAsync(
+        CreateScheduleInput input,
+        CancellationToken cancellationToken)
+    {
+        var pattern = new SchedulePattern
+        {
+            PatternId = Guid.NewGuid(),
+            ClassId = input.ClassId,
+            DaysOfWeek = string.Join(",", input.DailySchedules.Select(d => d.DayOfWeek.ToString())),
+            StartTime = input.DailySchedules.FirstOrDefault()?.TimeSlots.FirstOrDefault()?.StartTime ?? "00:00",
+            EndTime = input.DailySchedules.FirstOrDefault()?.TimeSlots.FirstOrDefault()?.EndTime ?? "00:00",
+            StartDate = input.StartDate.Date,
+            EndDate = input.EndDate?.Date,
+            RepeatEndType = input.RepeatType ?? nameof(RepeatEndType.None),
+            Occurrences = input.Occurrences
+        };
+
+        var sessionsToCreate = new List<ClassSession>();
+        var currentDate = input.StartDate.Date;
+        var maxEndDate = input.EndDate?.Date ?? input.StartDate.Date.AddMonths(6);
+        var targetOccurrences = input.Occurrences ?? 50;
+
+        var weekCount = 0;
+        const int maxWeeksCap = 26; // Maximum 26 weeks (~6 months)
+
+        while (weekCount < maxWeeksCap && currentDate <= maxEndDate)
+        {
+            var weekStartDate = currentDate;
+
+            foreach (var daySchedule in input.DailySchedules)
+            {
+                var dayOffset = ((int)daySchedule.DayOfWeek - (int)weekStartDate.DayOfWeek + 7) % 7;
+                var sessionDate = weekStartDate.AddDays(dayOffset);
+
+                if (sessionDate < input.StartDate.Date)
+                {
+                    continue;
+                }
+
+                if (input.RepeatType == "UntilDate" && input.EndDate.HasValue && sessionDate > input.EndDate.Value.Date)
+                {
+                    continue;
+                }
+
+                foreach (var slot in daySchedule.TimeSlots)
+                {
+                    if (input.RepeatType == "Occurrences" && sessionsToCreate.Count >= targetOccurrences)
+                    {
+                        break;
+                    }
+
+                    TeachingTimeParser.TryParse(slot.StartTime, out var startTime);
+                    TeachingTimeParser.TryParse(slot.EndTime, out var endTime);
+
+                    var startDateTime = DateTime.SpecifyKind(sessionDate.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
+                    var endDateTime = DateTime.SpecifyKind(sessionDate.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+
+                    var isConflicting = await scheduleRepository.HasConflictingSessionAsync(
+                        input.ClassId,
+                        startDateTime,
+                        endDateTime,
+                        excludeSessionId: null,
+                        cancellationToken);
+
+                    if (isConflicting)
+                    {
+                        logger.LogWarning(
+                            "Recurring schedule conflict detected for ClassId={ClassId}, Start={Start}, End={End}",
+                            input.ClassId,
+                            startDateTime,
+                            endDateTime);
+                        throw new BadRequestException(
+                            $"Buổi học bị trùng khung giờ! Đã có buổi học vào ngày {startDateTime:dd/MM/yyyy} từ {startDateTime:HH:mm} đến {endDateTime:HH:mm}.",
+                            "ScheduleConflict");
+                    }
+
+                    var session = new ClassSession
+                    {
+                        SessionId = Guid.NewGuid(),
+                        ClassId = input.ClassId,
+                        PatternId = pattern.PatternId,
+                        StartDateTime = startDateTime,
+                        EndDateTime = endDateTime,
+                        Location = string.IsNullOrWhiteSpace(input.Location) ? null : input.Location.Trim(),
+                        MeetingLink = string.IsNullOrWhiteSpace(input.MeetingLink) ? null : input.MeetingLink.Trim(),
+                        Status = SessionStatus.Scheduled.ToString()
+                    };
+
+                    sessionsToCreate.Add(session);
+                }
+
+                if (input.RepeatType == "Occurrences" && sessionsToCreate.Count >= targetOccurrences)
+                {
+                    break;
+                }
+            }
+
+            if (input.RepeatType == "Occurrences" && sessionsToCreate.Count >= targetOccurrences)
+            {
+                break;
+            }
+
+            currentDate = currentDate.AddDays(7);
+            weekCount++;
+        }
+
+        await scheduleRepository.AddPatternAsync(pattern, cancellationToken);
+        await scheduleRepository.AddSessionsAsync(sessionsToCreate, cancellationToken);
+
+        logger.LogInformation(
+            "Recurring schedule created; PatternId={PatternId}, ClassId={ClassId}, SessionsCount={Count}",
+            pattern.PatternId,
+            input.ClassId,
+            sessionsToCreate.Count);
+
+        return new CreateScheduleResultDto(
+            sessionsToCreate.Count,
+            PatternId: pattern.PatternId,
+            Message: "Tạo lịch học lặp lại thành công!");
     }
 
     /// <summary>
@@ -104,3 +433,4 @@ public sealed class ScheduleService(
         throw new ForbiddenException("You do not have access to this class.");
     }
 }
+

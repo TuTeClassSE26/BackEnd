@@ -1,10 +1,13 @@
-﻿using FluentAssertions;
+using FluentAssertions;
+using FluentValidation;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Schedules;
+using TuteClass.Application.Services.Schedules.Models;
+using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Users;
@@ -167,6 +170,14 @@ public sealed class ScheduleServiceTests
     private static ScheduleService CreateSut(
         IClassRepository classes,
         IUserRepository users,
-        ICurrentUser currentUser) =>
-        new(classes, users, currentUser, NullLogger<ScheduleService>.Instance);
+        ICurrentUser currentUser,
+        IScheduleRepository? scheduleRepository = null,
+        IValidator<CreateScheduleInput>? validator = null) =>
+        new(
+            scheduleRepository ?? Mock.Of<IScheduleRepository>(),
+            classes,
+            users,
+            currentUser,
+            validator ?? new CreateScheduleInputValidator(),
+            NullLogger<ScheduleService>.Instance);
 }

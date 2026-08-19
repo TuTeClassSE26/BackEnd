@@ -1,4 +1,8 @@
-﻿using TuteClass.Application.IRepository;
+using Microsoft.EntityFrameworkCore;
+using TuteClass.Application.IRepository;
+using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Schedules;
+using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 
 namespace TuteClass.Infrastructure.Repositories;
@@ -8,6 +12,78 @@ namespace TuteClass.Infrastructure.Repositories;
 /// </summary>
 public sealed class ScheduleRepository(ApplicationDbContext context) : IScheduleRepository
 {
-    // Keep context for upcoming queries.
     private readonly ApplicationDbContext _context = context;
+
+    public async Task<List<ClassEntity>> GetUserAccessibleClassesAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        var activeStatus = ClassStudentStatus.Active.ToString();
+
+        return await _context.Classes
+            .AsNoTracking()
+            .Include(c => c.Subject)
+            .Where(c => c.Teacher.UserId == userId ||
+                        c.ClassStudents.Any(cs => cs.Student.UserId == userId && cs.Status == activeStatus && !cs.IsDeleted))
+            .OrderBy(c => c.ClassName)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<List<ClassSession>> GetSessionsForCalendarAsync(
+        List<Guid> classIds,
+        DateTime startDate,
+        DateTime endDate,
+        CancellationToken cancellationToken = default)
+    {
+        if (classIds.Count == 0)
+        {
+            return [];
+        }
+
+        return await _context.ClassSessions
+            .AsNoTracking()
+            .Include(s => s.Class)
+                .ThenInclude(c => c.Subject)
+            .Where(s => classIds.Contains(s.ClassId) &&
+                        !s.IsDeleted &&
+                        s.StartDateTime < endDate &&
+                        s.EndDateTime > startDate)
+            .OrderBy(s => s.StartDateTime)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<bool> HasConflictingSessionAsync(
+        Guid classId,
+        DateTime startDateTime,
+        DateTime endDateTime,
+        Guid? excludeSessionId = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.ClassSessions
+            .AsNoTracking()
+            .AnyAsync(s => s.ClassId == classId &&
+                           !s.IsDeleted &&
+                           s.Status != SessionStatus.Cancelled.ToString() &&
+                           s.StartDateTime < endDateTime &&
+                           s.EndDateTime > startDateTime &&
+                           (!excludeSessionId.HasValue || s.SessionId != excludeSessionId.Value),
+                      cancellationToken);
+    }
+
+    public async Task AddSessionsAsync(
+        IEnumerable<ClassSession> sessions,
+        CancellationToken cancellationToken = default)
+    {
+        await _context.ClassSessions.AddRangeAsync(sessions, cancellationToken);
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task AddPatternAsync(
+        SchedulePattern pattern,
+        CancellationToken cancellationToken = default)
+    {
+        await _context.SchedulePatterns.AddAsync(pattern, cancellationToken);
+        await _context.SaveChangesAsync(cancellationToken);
+    }
 }
+
