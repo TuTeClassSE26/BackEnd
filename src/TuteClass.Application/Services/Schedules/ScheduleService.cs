@@ -604,6 +604,8 @@ public sealed class ScheduleService(
             session.Location,
             session.MeetingLink,
             session.CancellationReason,
+            session.Class.ClassSettings?.SessionDurationMinutes
+                ?? TeachingScheduleDefaults.DefaultSessionDurationMinutes,
             session.Lesson is null
                 ? null
                 : new LessonSummaryDto(
