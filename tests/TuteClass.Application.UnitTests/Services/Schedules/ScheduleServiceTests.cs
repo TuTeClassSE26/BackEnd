@@ -755,9 +755,7 @@ public sealed class ScheduleServiceTests
         IUnitOfWork? unitOfWork = null,
         IValidator<UpdateSessionInput>? updateValidator = null,
         IValidator<CreateScheduleInput>? createValidator = null,
-        IValidator<UpdatePatternInput>? updatePatternValidator = null,
-        ISchedulePatternGenerator? patternGenerator = null,
-        IScheduleReconcileHelper? reconcileHelper = null) =>
+        IValidator<UpdatePatternInput>? updatePatternValidator = null) =>
         new(
             scheduleRepository ?? Mock.Of<IScheduleRepository>(),
             classes,
@@ -765,8 +763,6 @@ public sealed class ScheduleServiceTests
             unitOfWork ?? Mock.Of<IUnitOfWork>(),
             updateValidator ?? new UpdateSessionInputValidator(),
             updatePatternValidator ?? new UpdatePatternInputValidator(),
-            patternGenerator ?? new SchedulePatternGenerator(),
-            reconcileHelper ?? new ScheduleReconcileHelper(),
             currentUser,
             createValidator ?? new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);

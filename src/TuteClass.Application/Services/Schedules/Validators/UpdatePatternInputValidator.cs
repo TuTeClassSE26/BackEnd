@@ -32,7 +32,7 @@ public sealed class UpdatePatternInputValidator : AbstractValidator<UpdatePatter
             .Must(type => type is "Occurrences" or "AfterOccurrences" or "UntilDate")
             .WithMessage("RepeatType must be 'Occurrences', 'AfterOccurrences', or 'UntilDate'.");
 
-        When(x => SchedulePatternGenerator.NormalizeRepeatEndType(x.RepeatType) == RepeatEndType.AfterOccurrences, () =>
+        When(x => RepeatEndTypeNormalizer.Normalize(x.RepeatType) == RepeatEndType.AfterOccurrences, () =>
         {
             RuleFor(x => x.Occurrences)
                 .NotNull()
@@ -41,7 +41,7 @@ public sealed class UpdatePatternInputValidator : AbstractValidator<UpdatePatter
                 .WithMessage("Occurrences must be between 1 and 50.");
         });
 
-        When(x => SchedulePatternGenerator.NormalizeRepeatEndType(x.RepeatType) == RepeatEndType.UntilDate, () =>
+        When(x => RepeatEndTypeNormalizer.Normalize(x.RepeatType) == RepeatEndType.UntilDate, () =>
         {
             RuleFor(x => x.EndDate)
                 .NotNull()
