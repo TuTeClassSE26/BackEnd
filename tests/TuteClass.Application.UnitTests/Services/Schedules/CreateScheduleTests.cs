@@ -55,6 +55,9 @@ public sealed class CreateScheduleTests
             userRepo.Object,
             Mock.Of<IUnitOfWork>(),
             new UpdateSessionInputValidator(),
+            new UpdatePatternInputValidator(),
+            new SchedulePatternGenerator(),
+            new ScheduleReconcileHelper(),
             MockCurrentUser.CreateAuthenticated(userId).Object,
             new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);
@@ -125,6 +128,9 @@ public sealed class CreateScheduleTests
             userRepo.Object,
             Mock.Of<IUnitOfWork>(),
             new UpdateSessionInputValidator(),
+            new UpdatePatternInputValidator(),
+            new SchedulePatternGenerator(),
+            new ScheduleReconcileHelper(),
             MockCurrentUser.CreateAuthenticated(userId).Object,
             new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);

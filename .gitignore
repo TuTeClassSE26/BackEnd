@@ -49,6 +49,9 @@ secrets.json
 .env.*
 !.env.example
 
+# Frontend workspace (separate repo — keep out of BackEnd commits)
+FE/
+
 **/wwwroot/uploads/**
 !**/wwwroot/uploads/.gitkeep
 !**/wwwroot/uploads/**/.gitkeep

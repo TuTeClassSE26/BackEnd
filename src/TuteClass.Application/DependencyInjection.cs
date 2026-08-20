@@ -32,6 +32,8 @@ public static class DependencyInjection
         // Module skeletons — extend these types; do not register duplicates.
         services.AddScoped<IClassService, ClassService>();
         services.AddScoped<IScheduleService, ScheduleService>();
+        services.AddScoped<ISchedulePatternGenerator, SchedulePatternGenerator>();
+        services.AddScoped<IScheduleReconcileHelper, ScheduleReconcileHelper>();
         services.AddScoped<ISubjectService, SubjectService>();
         services.AddScoped<ITuitionService, TuitionService>();
         services.AddScoped<IMaterialService, MaterialService>();

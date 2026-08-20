@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.08.19.1";
+    public const string CurrentVersion = "2026.08.20.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -65,6 +65,13 @@ public static class SeedConstants
     public static readonly Guid PatternToan9AWeeknightsId = Guid.Parse("99999999-9999-9999-9999-999999999901");
     public static readonly Guid PatternToan9ASaturdayId = Guid.Parse("99999999-9999-9999-9999-999999999902");
     public static readonly Guid PatternAnhUniversityId = Guid.Parse("99999999-9999-9999-9999-999999999903");
+    public static readonly Guid PatternRecurringEditId = Guid.Parse("99999999-9999-9999-9999-999999999904");
+
+    public static readonly Guid ScheduleTestRecurringMonScheduledId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01");
+    public static readonly Guid ScheduleTestRecurringWedScheduledId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02");
+    public static readonly Guid ScheduleTestRecurringMonCompletedId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03");
+    public static readonly Guid ScheduleTestRecurringWedProtectedLessonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04");
+    public static readonly Guid ScheduleTestRecurringProtectedLessonId = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd01");
 
     // Stable non-recurring sessions for Schedule Detail/Edit API verification.
     public static readonly Guid ScheduleTestEditableSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa01");
@@ -87,7 +94,8 @@ public static class SeedConstants
     [
         PatternToan9AWeeknightsId,
         PatternToan9ASaturdayId,
-        PatternAnhUniversityId
+        PatternAnhUniversityId,
+        PatternRecurringEditId
     ];
 
     public static readonly Guid[] SeedClassNoteIds =

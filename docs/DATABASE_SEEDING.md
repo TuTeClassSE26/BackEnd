@@ -47,7 +47,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.19.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.20.1`** (đổi khi sửa data seed).
 
 ---
 
@@ -216,7 +216,39 @@ student1@tuteclass.local / Password123!
 - PATCH session editable sang khoảng 10:30–12:00 ICT cùng thứ Hai tuần sau sẽ giao với overlap blocker và trả `409 Schedule.Session.Overlap`.
 - Mọi thời gian được tính theo thứ Hai tuần seed chạy; DB vẫn lưu UTC.
 
-### 6.9 Chưa seed
+### 6.9 Dữ liệu test Recurring Edit (PUT pattern)
+
+Pattern cố định `PatternRecurringEditId` (`99999999-9999-9999-9999-999999999904`) thuộc lớp Toán 9A: thứ Hai + thứ Tư, 08:00–09:30 ICT, `RepeatType = Occurrences` (4 buổi).
+
+| Mục đích | Fixed Id | Thời gian ICT | Status |
+|---|---|---|---|
+| Future Scheduled — in-place update giờ | `ScheduleTestRecurringMonScheduledId` | Thứ Hai tuần sau, 08:00–09:30 | `Scheduled`, không lesson |
+| Future Scheduled — cancel khi đổi thứ | `ScheduleTestRecurringWedScheduledId` | Thứ Tư tuần sau, 08:00–09:30 | `Scheduled`, không lesson |
+| KEEP vì Completed | `ScheduleTestRecurringMonCompletedId` | Thứ Hai tuần seed, 08:00–09:30 | `Completed` |
+| KEEP vì lesson có nội dung | `ScheduleTestRecurringWedProtectedLessonId` | Thứ Tư tuần +2, 08:00–09:30 | `Scheduled` + lesson `ScheduleTestRecurringProtectedLessonId` |
+
+Ví dụ PUT cùng thứ, đổi giờ:
+
+```http
+PUT /api/schedules/patterns/99999999-9999-9999-9999-999999999904
+Authorization: Bearer {teacher token}
+```
+
+```json
+{
+  "daysOfWeek": ["Monday", "Wednesday"],
+  "startTime": "09:00",
+  "endTime": "10:30",
+  "repeatType": "Occurrences",
+  "occurrences": 4,
+  "location": "Phòng 202",
+  "effectiveFrom": "2026-08-24T00:00:00"
+}
+```
+
+Teacher: `teacher@tuteclass.local` / `Password123!`.
+
+### 6.10 Chưa seed
 
 Assignments, Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
 

@@ -77,6 +77,7 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
             cancellationToken);
 
         await SeedSessionEditApiTestDataAsync(db, thisMondayVn, now, cancellationToken);
+        await SeedRecurringEditApiTestDataAsync(db, thisMondayVn, now, cancellationToken);
         await SeedAttendanceSampleAsync(db, now, cancellationToken);
 
         await db.SaveChangesAsync(cancellationToken);
@@ -279,6 +280,120 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
                 Title = "Buổi test chỉnh sửa",
                 ContentSummary = "Dữ liệu thật cho GET Session Detail và PATCH ClassSession.",
                 TeacherNote = "Dùng tài khoản teacher@tuteclass.local để kiểm thử.",
+                CreatedAt = now,
+                IsDeleted = false
+            });
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static async Task SeedRecurringEditApiTestDataAsync(
+        ApplicationDbContext db,
+        DateTime thisMondayVn,
+        DateTime now,
+        CancellationToken cancellationToken)
+    {
+        var nextMondayVn = thisMondayVn.AddDays(7);
+        var followingMondayVn = thisMondayVn.AddDays(14);
+
+        var patternExists = await db.SchedulePatterns
+            .IgnoreQueryFilters()
+            .AnyAsync(pattern => pattern.PatternId == SeedConstants.PatternRecurringEditId, cancellationToken);
+        if (!patternExists)
+        {
+            db.SchedulePatterns.Add(new SchedulePattern
+            {
+                PatternId = SeedConstants.PatternRecurringEditId,
+                ClassId = SeedConstants.ClassToan9Id,
+                DaysOfWeek = "Monday,Wednesday",
+                StartTime = "08:00",
+                EndTime = "09:30",
+                StartDate = ToUtc(nextMondayVn),
+                EndDate = ToUtc(followingMondayVn.AddDays(2).AddHours(9).AddMinutes(30)),
+                RepeatEndType = "Occurrences",
+                Occurrences = 4,
+                CreatedAt = now,
+                IsDeleted = false
+            });
+        }
+
+        var sessions = new[]
+        {
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestRecurringMonScheduledId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = SeedConstants.PatternRecurringEditId,
+                StartDateTime = ToUtc(nextMondayVn.AddHours(8)),
+                EndDateTime = ToUtc(nextMondayVn.AddHours(9).AddMinutes(30)),
+                Location = "Phòng Recurring Edit",
+                Status = SessionStatus.Scheduled.ToString(),
+                CreatedAt = now,
+                IsDeleted = false
+            },
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestRecurringWedScheduledId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = SeedConstants.PatternRecurringEditId,
+                StartDateTime = ToUtc(nextMondayVn.AddDays(2).AddHours(8)),
+                EndDateTime = ToUtc(nextMondayVn.AddDays(2).AddHours(9).AddMinutes(30)),
+                Location = "Phòng Recurring Edit",
+                Status = SessionStatus.Scheduled.ToString(),
+                CreatedAt = now,
+                IsDeleted = false
+            },
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestRecurringMonCompletedId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = SeedConstants.PatternRecurringEditId,
+                StartDateTime = ToUtc(thisMondayVn.AddHours(8)),
+                EndDateTime = ToUtc(thisMondayVn.AddHours(9).AddMinutes(30)),
+                Location = "Phòng Recurring Completed",
+                Status = SessionStatus.Completed.ToString(),
+                CreatedAt = now,
+                IsDeleted = false
+            },
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestRecurringWedProtectedLessonId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = SeedConstants.PatternRecurringEditId,
+                StartDateTime = ToUtc(followingMondayVn.AddDays(2).AddHours(8)),
+                EndDateTime = ToUtc(followingMondayVn.AddDays(2).AddHours(9).AddMinutes(30)),
+                Location = "Phòng Recurring Protected",
+                Status = SessionStatus.Scheduled.ToString(),
+                CreatedAt = now,
+                IsDeleted = false
+            }
+        };
+
+        foreach (var session in sessions)
+        {
+            var exists = await db.ClassSessions
+                .IgnoreQueryFilters()
+                .AnyAsync(existing => existing.SessionId == session.SessionId, cancellationToken);
+            if (!exists)
+            {
+                db.ClassSessions.Add(session);
+            }
+        }
+
+        var lessonExists = await db.Lessons
+            .IgnoreQueryFilters()
+            .AnyAsync(
+                lesson => lesson.LessonId == SeedConstants.ScheduleTestRecurringProtectedLessonId,
+                cancellationToken);
+        if (!lessonExists)
+        {
+            db.Lessons.Add(new Lesson
+            {
+                LessonId = SeedConstants.ScheduleTestRecurringProtectedLessonId,
+                SessionId = SeedConstants.ScheduleTestRecurringWedProtectedLessonId,
+                Title = "Buổi có bài giảng — không được đổi giờ khi sửa pattern",
+                ContentSummary = "Protected session for Recurring Edit KEEP rule.",
                 CreatedAt = now,
                 IsDeleted = false
             });

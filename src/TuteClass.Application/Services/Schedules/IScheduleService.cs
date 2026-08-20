@@ -33,4 +33,8 @@ public interface IScheduleService
         CreateScheduleInput input,
         CancellationToken cancellationToken = default);
 
+    Task<UpdatePatternResultDto> UpdatePatternAsync(
+        Guid patternId,
+        UpdatePatternInput input,
+        CancellationToken cancellationToken = default);
 }
