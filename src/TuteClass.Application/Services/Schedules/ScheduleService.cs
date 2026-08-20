@@ -223,15 +223,17 @@ public sealed class ScheduleService(
 
         var classEntity = pattern.Class;
 
-        var effectiveFrom = (input.EffectiveFrom ?? VietnamDateTime.ToLocalDateTime(DateTime.UtcNow)).Date;
-        var requestedStartDate = input.StartDate?.Date;
+        var effectiveFrom = AsUtcDate(
+            (input.EffectiveFrom ?? VietnamDateTime.ToLocalDateTime(DateTime.UtcNow)).Date);
+        var requestedStartDate = input.StartDate is null ? (DateTime?)null : AsUtcDate(input.StartDate.Value);
         var daysChanged = !AreDaysOfWeekEquivalent(pattern.DaysOfWeek, input.DaysOfWeek);
         var startDateChanged = requestedStartDate.HasValue && requestedStartDate.Value != pattern.StartDate.Date;
         var closeAndReplace = daysChanged || startDateChanged;
 
-        var generationStart = closeAndReplace
-            ? (requestedStartDate ?? effectiveFrom)
-            : (pattern.StartDate.Date > effectiveFrom ? pattern.StartDate.Date : effectiveFrom);
+        var generationStart = AsUtcDate(
+            closeAndReplace
+                ? (requestedStartDate ?? effectiveFrom)
+                : (pattern.StartDate.Date > effectiveFrom ? pattern.StartDate.Date : effectiveFrom));
 
         TeachingTimeParser.TryParse(input.StartTime, out var startTime);
         TeachingTimeParser.TryParse(input.EndTime, out var endTime);
@@ -261,10 +263,11 @@ public sealed class ScheduleService(
         var location = NormalizeNullable(input.Location);
         var meetingLink = NormalizeNullable(input.MeetingLink);
         var storedRepeatType = RepeatEndTypeNormalizer.ToStored(input.RepeatType);
+        var patternEndDate = AsUtcDate(input.EndDate);
 
         if (closeAndReplace)
         {
-            pattern.EndDate = effectiveFrom.AddDays(-1);
+            pattern.EndDate = AsUtcDate(effectiveFrom.AddDays(-1));
             var newPattern = new SchedulePattern
             {
                 PatternId = Guid.NewGuid(),
@@ -273,7 +276,7 @@ public sealed class ScheduleService(
                 StartTime = TeachingTimeParser.ToApiString(startTime),
                 EndTime = TeachingTimeParser.ToApiString(endTime),
                 StartDate = generationStart,
-                EndDate = input.EndDate?.Date,
+                EndDate = patternEndDate,
                 RepeatEndType = storedRepeatType,
                 Occurrences = input.Occurrences
             };
@@ -289,7 +292,7 @@ public sealed class ScheduleService(
             pattern.EndTime = TeachingTimeParser.ToApiString(endTime);
             pattern.RepeatEndType = storedRepeatType;
             pattern.Occurrences = input.Occurrences;
-            pattern.EndDate = input.EndDate?.Date;
+            pattern.EndDate = patternEndDate;
             activePatternId = pattern.PatternId;
             ApplyReconcile(plan, pattern.ClassId, pattern.PatternId, location, meetingLink);
         }
@@ -348,7 +351,7 @@ public sealed class ScheduleService(
                 AlreadyRecurringCode);
         }
 
-        var generationStart = input.StartDate.Date;
+        var generationStart = AsUtcDate(input.StartDate);
         TeachingTimeParser.TryParse(input.StartTime, out var startTime);
         TeachingTimeParser.TryParse(input.EndTime, out var endTime);
         var sampleStart = DateTime.SpecifyKind(generationStart.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
@@ -429,7 +432,7 @@ public sealed class ScheduleService(
             StartTime = TeachingTimeParser.ToApiString(startTime),
             EndTime = TeachingTimeParser.ToApiString(endTime),
             StartDate = generationStart,
-            EndDate = input.EndDate?.Date,
+            EndDate = AsUtcDate(input.EndDate),
             RepeatEndType = RepeatEndTypeNormalizer.ToStored(input.RepeatType),
             Occurrences = input.Occurrences
         };
@@ -1252,6 +1255,12 @@ public sealed class ScheduleService(
 
     private static string? NormalizeNullable(string? value)
         => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static DateTime AsUtcDate(DateTime value)
+        => DateTime.SpecifyKind(value.Date, DateTimeKind.Utc);
+
+    private static DateTime? AsUtcDate(DateTime? value)
+        => value is null ? null : AsUtcDate(value.Value);
 
     #endregion
 }

@@ -531,8 +531,37 @@ public sealed class ScheduleServiceTests
         monday.StartDateTime.Hour.Should().Be(9);
         completed.StartDateTime.Hour.Should().Be(8);
         pattern.StartTime.Should().Be("09:00");
+        pattern.EndDate.Should().BeNull();
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
         schedules.Verify(x => x.AddPattern(It.IsAny<SchedulePattern>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_SameWeekdays_UnspecifiedEndDate_StoresUtcKind()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        var monday = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        var (sut, _, _) = CreatePatternSut(userId, pattern, [monday]);
+        var unspecifiedEnd = new DateTime(2026, 10, 1); // Kind=Unspecified (date-only payload)
+
+        await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            new UpdatePatternInput(
+                [DayOfWeek.Monday, DayOfWeek.Wednesday],
+                "09:00",
+                "10:30",
+                "UntilDate",
+                null,
+                unspecifiedEnd,
+                "Phòng 202",
+                null,
+                pattern.StartDate,
+                null));
+
+        pattern.EndDate.Should().NotBeNull();
+        pattern.EndDate!.Value.Kind.Should().Be(DateTimeKind.Utc);
+        pattern.EndDate.Value.Date.Should().Be(new DateTime(2026, 10, 1));
     }
 
     [Fact]
@@ -565,6 +594,8 @@ public sealed class ScheduleServiceTests
         created.Should().NotBeNull();
         result.PatternId.Should().Be(created!.PatternId);
         pattern.EndDate.Should().Be(pattern.StartDate.AddDays(-1));
+        pattern.EndDate!.Value.Kind.Should().Be(DateTimeKind.Utc);
+        created.StartDate.Kind.Should().Be(DateTimeKind.Utc);
         pattern.DaysOfWeek.Should().Be("Monday,Wednesday");
         monday.Status.Should().Be(SessionStatus.Cancelled.ToString());
         completed.Status.Should().Be(SessionStatus.Completed.ToString());
@@ -815,7 +846,9 @@ public sealed class ScheduleServiceTests
             ConvertInput(session.StartDateTime.Date, occurrences: 4));
 
         createdPattern.Should().NotBeNull();
-        session.PatternId.Should().Be(createdPattern!.PatternId);
+        createdPattern!.StartDate.Kind.Should().Be(DateTimeKind.Utc);
+        createdPattern.EndDate.Should().BeNull();
+        session.PatternId.Should().Be(createdPattern.PatternId);
         session.StartDateTime.Hour.Should().Be(19);
         session.Location.Should().Be("Phòng 202");
         createdSessions.Should().NotBeNull();
@@ -825,6 +858,62 @@ public sealed class ScheduleServiceTests
         result.SourceSessionId.Should().Be(session.SessionId);
         result.GeneratedSessionsCount.Should().Be(4);
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_UnspecifiedDateOnly_StoresPatternDatesAsUtc()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.PatternId = null;
+        session.StartDateTime = Utc(2026, 8, 20, 8, 0); // Thursday
+        session.EndDateTime = Utc(2026, 8, 20, 9, 30);
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        SchedulePattern? createdPattern = null;
+        schedules.Setup(x => x.AddPattern(It.IsAny<SchedulePattern>()))
+            .Callback<SchedulePattern>(item => createdPattern = item);
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+
+        // Simulate JSON date-only bind → Kind=Unspecified
+        var unspecifiedStart = new DateTime(2026, 8, 20);
+        var unspecifiedEnd = new DateTime(2026, 10, 1);
+
+        await sut.ConvertToRecurringAsync(
+            session.SessionId,
+            new ConvertToRecurringInput(
+                [DayOfWeek.Thursday],
+                "19:30",
+                "21:00",
+                unspecifiedStart,
+                "UntilDate",
+                null,
+                unspecifiedEnd,
+                "Phòng A",
+                null));
+
+        createdPattern.Should().NotBeNull();
+        createdPattern!.StartDate.Kind.Should().Be(DateTimeKind.Utc);
+        createdPattern.EndDate.Should().NotBeNull();
+        createdPattern.EndDate!.Value.Kind.Should().Be(DateTimeKind.Utc);
+        createdPattern.StartDate.Date.Should().Be(new DateTime(2026, 8, 20));
+        createdPattern.EndDate.Value.Date.Should().Be(new DateTime(2026, 10, 1));
+        unspecifiedStart.Kind.Should().Be(DateTimeKind.Unspecified);
+        unspecifiedEnd.Kind.Should().Be(DateTimeKind.Unspecified);
     }
 
     private static ConvertToRecurringInput ConvertInput(
