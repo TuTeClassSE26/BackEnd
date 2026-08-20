@@ -49,12 +49,10 @@ secrets.json
 .env.*
 !.env.example
 
-# Frontend workspace (separate repo — keep out of BackEnd commits)
-FE/
-
-# Internal planning docs
-Teaching_Schedule_Task_Assignment_4_Days.md
 
 **/wwwroot/uploads/**
 !**/wwwroot/uploads/.gitkeep
 !**/wwwroot/uploads/**/.gitkeep
+
+# Frontend workspace (separate repo — keep out of BackEnd commits)
+FE/
