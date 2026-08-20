@@ -237,8 +237,8 @@ public sealed class ScheduleService(
 
         TeachingTimeParser.TryParse(input.StartTime, out var startTime);
         TeachingTimeParser.TryParse(input.EndTime, out var endTime);
-        var sampleStart = DateTime.SpecifyKind(generationStart.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
-        var sampleEnd = DateTime.SpecifyKind(generationStart.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+        var sampleStart = VietnamDateTime.ToUtc(generationStart, startTime);
+        var sampleEnd = VietnamDateTime.ToUtc(generationStart, endTime);
         ScheduleTimeRangeConstraints.EnsureValidTimeRange(sampleStart, sampleEnd);
 
         var occurrences = GeneratePatternOccurrences(new GeneratePatternOccurrencesInput(
@@ -354,8 +354,8 @@ public sealed class ScheduleService(
         var generationStart = AsUtcDate(input.StartDate);
         TeachingTimeParser.TryParse(input.StartTime, out var startTime);
         TeachingTimeParser.TryParse(input.EndTime, out var endTime);
-        var sampleStart = DateTime.SpecifyKind(generationStart.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
-        var sampleEnd = DateTime.SpecifyKind(generationStart.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+        var sampleStart = VietnamDateTime.ToUtc(generationStart, startTime);
+        var sampleEnd = VietnamDateTime.ToUtc(generationStart, endTime);
         ScheduleTimeRangeConstraints.EnsureValidTimeRange(sampleStart, sampleEnd);
 
         var occurrences = GeneratePatternOccurrences(new GeneratePatternOccurrencesInput(
@@ -378,8 +378,8 @@ public sealed class ScheduleService(
         }
         else
         {
-            sourceStart = DateTime.SpecifyKind(sourceDate.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
-            sourceEnd = DateTime.SpecifyKind(sourceDate.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+            sourceStart = VietnamDateTime.ToUtc(sourceDate, startTime);
+            sourceEnd = VietnamDateTime.ToUtc(sourceDate, endTime);
             ScheduleTimeRangeConstraints.EnsureValidTimeRange(sourceStart, sourceEnd);
         }
 
@@ -755,8 +755,8 @@ public sealed class ScheduleService(
                     break;
                 }
 
-                var startDateTime = DateTime.SpecifyKind(sessionDate.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
-                var endDateTime = DateTime.SpecifyKind(sessionDate.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+                var startDateTime = VietnamDateTime.ToUtc(sessionDate, startTime);
+                var endDateTime = VietnamDateTime.ToUtc(sessionDate, endTime);
                 occurrences.Add(new ScheduleOccurrence(sessionDate, startDateTime, endDateTime));
             }
 
@@ -934,8 +934,8 @@ public sealed class ScheduleService(
                 TeachingTimeParser.TryParse(slot.StartTime, out var startTime);
                 TeachingTimeParser.TryParse(slot.EndTime, out var endTime);
 
-                var startDateTime = DateTime.SpecifyKind(targetDate.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
-                var endDateTime = DateTime.SpecifyKind(targetDate.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+                var startDateTime = VietnamDateTime.ToUtc(targetDate, startTime);
+                var endDateTime = VietnamDateTime.ToUtc(targetDate, endTime);
 
                 var isConflicting = await scheduleRepository.HasConflictingSessionAsync(
                     input.ClassId,
@@ -1039,8 +1039,8 @@ public sealed class ScheduleService(
                     TeachingTimeParser.TryParse(slot.StartTime, out var startTime);
                     TeachingTimeParser.TryParse(slot.EndTime, out var endTime);
 
-                    var startDateTime = DateTime.SpecifyKind(sessionDate.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
-                    var endDateTime = DateTime.SpecifyKind(sessionDate.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+                    var startDateTime = VietnamDateTime.ToUtc(sessionDate, startTime);
+                    var endDateTime = VietnamDateTime.ToUtc(sessionDate, endTime);
 
                     var isConflicting = await scheduleRepository.HasConflictingSessionAsync(
                         input.ClassId,
