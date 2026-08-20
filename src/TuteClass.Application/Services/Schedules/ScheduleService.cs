@@ -24,6 +24,7 @@ public sealed class ScheduleService(
     IUnitOfWork unitOfWork,
     IValidator<UpdateSessionInput> updateSessionInputValidator,
     IValidator<UpdatePatternInput> updatePatternInputValidator,
+    IValidator<ConvertToRecurringInput> convertToRecurringInputValidator,
     ICurrentUser currentUser,
     IValidator<CreateScheduleInput> createScheduleValidator,
     ILogger<ScheduleService> logger) : IScheduleService
@@ -31,6 +32,7 @@ public sealed class ScheduleService(
     private const string InvalidSessionIdCode = "Schedule.Session.SessionIdRequired";
     private const string InvalidPatternIdCode = "Schedule.Pattern.PatternIdRequired";
     private const string InvalidStatusCode = "Schedule.Session.InvalidStatus";
+    private const string AlreadyRecurringCode = "Schedule.Session.AlreadyRecurring";
     private const string OverlapCode = "Schedule.Session.Overlap";
     private const string PatternUpdatedCancellationReason = "Lịch lặp đã được cập nhật.";
     private const int PatternMaxWeeksCap = 26;
@@ -162,6 +164,49 @@ public sealed class ScheduleService(
         return MapSessionDetail(session);
     }
 
+    public async Task<PatternDetailDto> GetPatternAsync(
+        Guid patternId,
+        CancellationToken cancellationToken = default)
+    {
+        EnsurePatternId(patternId);
+
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var pattern = await scheduleRepository.GetPatternWithClassAsync(patternId, cancellationToken)
+            ?? throw new NotFoundException(nameof(SchedulePattern), patternId);
+
+        await EnsureClassParticipantAsync(pattern.ClassId, cancellationToken);
+
+        var representative = await scheduleRepository.GetRepresentativeSessionForPatternAsync(
+            patternId,
+            DateTime.UtcNow,
+            cancellationToken);
+
+        var dto = new PatternDetailDto(
+            pattern.PatternId,
+            pattern.ClassId,
+            ParseDaysOfWeek(pattern.DaysOfWeek),
+            pattern.StartTime,
+            pattern.EndTime,
+            pattern.StartDate.Date,
+            pattern.EndDate?.Date,
+            RepeatEndTypeNormalizer.ToApi(pattern.RepeatEndType),
+            pattern.Occurrences,
+            representative?.Location,
+            representative?.MeetingLink);
+
+        logger.LogInformation(
+            "Schedule pattern loaded; RequestedByUserId={RequestedByUserId}, PatternId={PatternId}, ClassId={ClassId}",
+            currentUser.UserId,
+            dto.PatternId,
+            dto.ClassId);
+
+        return dto;
+    }
+
     public async Task<UpdatePatternResultDto> UpdatePatternAsync(
         Guid patternId,
         UpdatePatternInput input,
@@ -270,6 +315,167 @@ public sealed class ScheduleService(
             plan.Create.Count,
             plan.Cancel.Count,
             "Cập nhật lịch lặp thành công.");
+    }
+
+    public async Task<ConvertToRecurringResultDto> ConvertToRecurringAsync(
+        Guid sessionId,
+        ConvertToRecurringInput input,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureSessionId(sessionId);
+        await convertToRecurringInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var user = await GetCurrentUserAsync(cancellationToken);
+        var session = await scheduleRepository.GetSessionWithDetailsAsync(
+                sessionId,
+                asNoTracking: false,
+                cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassSession), sessionId);
+
+        EnsureTeacherOwnsSessionClass(user, session);
+
+        if (!string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal))
+        {
+            throw new BadRequestException(
+                "Only scheduled sessions can be converted to a recurring pattern.",
+                InvalidStatusCode);
+        }
+
+        if (session.PatternId is not null)
+        {
+            throw new BadRequestException(
+                "Session already belongs to a recurring pattern.",
+                AlreadyRecurringCode);
+        }
+
+        var generationStart = input.StartDate.Date;
+        TeachingTimeParser.TryParse(input.StartTime, out var startTime);
+        TeachingTimeParser.TryParse(input.EndTime, out var endTime);
+        var sampleStart = DateTime.SpecifyKind(generationStart.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
+        var sampleEnd = DateTime.SpecifyKind(generationStart.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+        ScheduleTimeRangeConstraints.EnsureValidTimeRange(sampleStart, sampleEnd);
+
+        var occurrences = GeneratePatternOccurrences(new GeneratePatternOccurrencesInput(
+            input.DaysOfWeek,
+            input.StartTime,
+            input.EndTime,
+            generationStart,
+            input.RepeatType,
+            input.Occurrences,
+            input.EndDate));
+
+        var sourceDate = session.StartDateTime.Date;
+        var sameDayOccurrence = occurrences.FirstOrDefault(occurrence => occurrence.Date.Date == sourceDate);
+        DateTime sourceStart;
+        DateTime sourceEnd;
+        if (sameDayOccurrence is not null)
+        {
+            sourceStart = sameDayOccurrence.StartDateTime;
+            sourceEnd = sameDayOccurrence.EndDateTime;
+        }
+        else
+        {
+            sourceStart = DateTime.SpecifyKind(sourceDate.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
+            sourceEnd = DateTime.SpecifyKind(sourceDate.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+            ScheduleTimeRangeConstraints.EnsureValidTimeRange(sourceStart, sourceEnd);
+        }
+
+        var createOccurrences = occurrences
+            .Where(occurrence => occurrence.Date.Date != sourceDate)
+            .ToList();
+
+        var pendingSlots = createOccurrences
+            .Select(occurrence => (Start: occurrence.StartDateTime, End: occurrence.EndDateTime))
+            .Append((Start: sourceStart, End: sourceEnd))
+            .ToList();
+
+        foreach (var (start, end) in pendingSlots)
+        {
+            if (await scheduleRepository.HasTeacherOverlapAsync(
+                    session.Class.TeacherId,
+                    session.SessionId,
+                    start,
+                    end,
+                    cancellationToken))
+            {
+                throw new ConflictException(
+                    "The teacher already has another session during this time.",
+                    OverlapCode);
+            }
+        }
+
+        for (var i = 0; i < pendingSlots.Count; i++)
+        {
+            for (var j = i + 1; j < pendingSlots.Count; j++)
+            {
+                if (pendingSlots[i].Start < pendingSlots[j].End &&
+                    pendingSlots[i].End > pendingSlots[j].Start)
+                {
+                    throw new ConflictException(
+                        "The teacher already has another session during this time.",
+                        OverlapCode);
+                }
+            }
+        }
+
+        var location = NormalizeNullable(input.Location);
+        var meetingLink = NormalizeNullable(input.MeetingLink);
+        var patternId = Guid.NewGuid();
+        var pattern = new SchedulePattern
+        {
+            PatternId = patternId,
+            ClassId = session.ClassId,
+            DaysOfWeek = FormatDaysOfWeek(input.DaysOfWeek),
+            StartTime = TeachingTimeParser.ToApiString(startTime),
+            EndTime = TeachingTimeParser.ToApiString(endTime),
+            StartDate = generationStart,
+            EndDate = input.EndDate?.Date,
+            RepeatEndType = RepeatEndTypeNormalizer.ToStored(input.RepeatType),
+            Occurrences = input.Occurrences
+        };
+        scheduleRepository.AddPattern(pattern);
+
+        session.PatternId = patternId;
+        session.StartDateTime = sourceStart;
+        session.EndDateTime = sourceEnd;
+        session.Location = location;
+        session.MeetingLink = meetingLink;
+
+        if (createOccurrences.Count > 0)
+        {
+            var createdSessions = createOccurrences.Select(occurrence => new ClassSession
+            {
+                SessionId = Guid.NewGuid(),
+                ClassId = session.ClassId,
+                PatternId = patternId,
+                StartDateTime = occurrence.StartDateTime,
+                EndDateTime = occurrence.EndDateTime,
+                Location = location,
+                MeetingLink = meetingLink,
+                Status = SessionStatus.Scheduled.ToString(),
+                Lesson = new Lesson { Title = string.Empty }
+            }).ToList();
+
+            scheduleRepository.AddSessions(createdSessions);
+        }
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        var generatedSessionsCount = 1 + createOccurrences.Count;
+
+        logger.LogInformation(
+            "Session converted to recurring; UpdatedByUserId={UpdatedByUserId}, SourceSessionId={SourceSessionId}, " +
+            "PatternId={PatternId}, GeneratedSessionsCount={GeneratedSessionsCount}",
+            user.UserId,
+            session.SessionId,
+            patternId,
+            generatedSessionsCount);
+
+        return new ConvertToRecurringResultDto(
+            patternId,
+            session.SessionId,
+            generatedSessionsCount,
+            "Đã chuyển buổi thành lịch lặp.");
     }
 
     public async Task<ScheduleCalendarResponseDto> GetCalendarAsync(

@@ -53,6 +53,15 @@ public interface IScheduleRepository
         Guid patternId,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Nearest upcoming Scheduled session for the pattern (StartDateTime &gt;= utcNow),
+    /// otherwise the most recent Scheduled session. Used for location/meetingLink on GET pattern.
+    /// </summary>
+    Task<ClassSession?> GetRepresentativeSessionForPatternAsync(
+        Guid patternId,
+        DateTime utcNow,
+        CancellationToken cancellationToken = default);
+
     Task<bool> HasTeacherOverlapAsync(
         Guid teacherId,
         IReadOnlyCollection<Guid> excludedSessionIds,

@@ -28,4 +28,23 @@ public static class RepeatEndTypeNormalizer
             ? "Occurrences"
             : normalized.ToString();
     }
+
+    /// <summary>
+    /// Maps stored RepeatEndType back to API dialect (preserves "Occurrences" when stored that way).
+    /// </summary>
+    public static string ToApi(string? stored)
+    {
+        if (string.Equals(stored, "Occurrences", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Occurrences";
+        }
+
+        var normalized = Normalize(stored);
+        return normalized switch
+        {
+            RepeatEndType.AfterOccurrences => "AfterOccurrences",
+            RepeatEndType.UntilDate => "UntilDate",
+            _ => "None"
+        };
+    }
 }

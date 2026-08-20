@@ -252,6 +252,19 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
                 Status = SessionStatus.Scheduled.ToString(),
                 CreatedAt = now,
                 IsDeleted = false
+            },
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestConvertToRecurringSessionId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = null,
+                StartDateTime = ToUtc(nextMondayVn.AddDays(4).AddHours(19)),
+                EndDateTime = ToUtc(nextMondayVn.AddDays(4).AddHours(20).AddMinutes(30)),
+                Location = "Phòng Convert",
+                MeetingLink = null,
+                Status = SessionStatus.Scheduled.ToString(),
+                CreatedAt = now,
+                IsDeleted = false
             }
         };
 

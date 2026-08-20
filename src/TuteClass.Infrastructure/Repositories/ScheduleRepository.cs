@@ -95,6 +95,36 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
             .OrderBy(session => session.StartDateTime)
             .ToListAsync(cancellationToken);
 
+    public async Task<ClassSession?> GetRepresentativeSessionForPatternAsync(
+        Guid patternId,
+        DateTime utcNow,
+        CancellationToken cancellationToken = default)
+    {
+        var scheduled = SessionStatus.Scheduled.ToString();
+
+        var upcoming = await _context.ClassSessions
+            .AsNoTracking()
+            .Where(session =>
+                session.PatternId == patternId &&
+                session.Status == scheduled &&
+                session.StartDateTime >= utcNow)
+            .OrderBy(session => session.StartDateTime)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (upcoming is not null)
+        {
+            return upcoming;
+        }
+
+        return await _context.ClassSessions
+            .AsNoTracking()
+            .Where(session =>
+                session.PatternId == patternId &&
+                session.Status == scheduled)
+            .OrderByDescending(session => session.StartDateTime)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
     public void AddPattern(SchedulePattern pattern)
         => _context.SchedulePatterns.Add(pattern);
 

@@ -47,7 +47,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.20.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.20.2`** (đổi khi sửa data seed).
 
 ---
 
@@ -204,6 +204,7 @@ Các session không lặp dưới đây thuộc lớp Toán 9A, dùng fixed Guid
 | PATCH bị chặn bởi status | `ScheduleTestCompletedSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa03`) | Thứ Hai tuần trước, 08:00–09:30 | `Completed` | Không |
 | PATCH bị chặn bởi status | `ScheduleTestCancelledSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa04`) | Thứ Tư tuần sau, 08:00–09:30 | `Cancelled` | Không |
 | Tạo tình huống overlap | `ScheduleTestOverlapBlockerSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa05`) | Thứ Hai tuần sau, 10:00–11:30 | `Scheduled` | Không |
+| Convert buổi đơn → lịch lặp | `ScheduleTestConvertToRecurringSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06`) | Thứ Sáu tuần sau, 19:00–20:30 | `Scheduled`, `PatternId = null` | Không |
 
 Tài khoản test:
 
@@ -248,7 +249,36 @@ Authorization: Bearer {teacher token}
 
 Teacher: `teacher@tuteclass.local` / `Password123!`.
 
-### 6.10 Chưa seed
+### 6.10 Convert buổi đơn + GET pattern (Edit Sidebar)
+
+- **GET pattern:** dùng `PatternRecurringEditId` (`99999999-9999-9999-9999-999999999904`).
+  - `location` / `meetingLink` lấy từ session Scheduled đại diện (gần nhất từ UtcNow; fallback buổi Scheduled mới nhất). Pattern entity không lưu 2 field này.
+- **Convert:** dùng `ScheduleTestConvertToRecurringSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06`).
+
+```http
+POST /api/schedules/sessions/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06/convert-to-recurring
+Authorization: Bearer {teacher token}
+```
+
+```json
+{
+  "daysOfWeek": ["Friday", "Monday"],
+  "startTime": "19:00",
+  "endTime": "20:30",
+  "startDate": "2026-08-28",
+  "repeatType": "Occurrences",
+  "occurrences": 4,
+  "location": "Phòng Convert",
+  "meetingLink": null
+}
+```
+
+```http
+GET /api/schedules/patterns/99999999-9999-9999-9999-999999999904
+Authorization: Bearer {teacher or enrolled student token}
+```
+
+### 6.11 Chưa seed
 
 Assignments, Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
 

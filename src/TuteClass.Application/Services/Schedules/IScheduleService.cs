@@ -20,6 +20,10 @@ public interface IScheduleService
         UpdateSessionInput input,
         CancellationToken cancellationToken = default);
 
+    Task<PatternDetailDto> GetPatternAsync(
+        Guid patternId,
+        CancellationToken cancellationToken = default);
+
     Task<ScheduleCalendarResponseDto> GetCalendarAsync(
         DateTime startDate,
         DateTime endDate,
@@ -36,5 +40,10 @@ public interface IScheduleService
     Task<UpdatePatternResultDto> UpdatePatternAsync(
         Guid patternId,
         UpdatePatternInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<ConvertToRecurringResultDto> ConvertToRecurringAsync(
+        Guid sessionId,
+        ConvertToRecurringInput input,
         CancellationToken cancellationToken = default);
 }
