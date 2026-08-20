@@ -17,6 +17,10 @@ public sealed class UpdateSessionInputValidator : AbstractValidator<UpdateSessio
             .Must(value => value.Kind == DateTimeKind.Utc)
             .WithMessage("EndDateTime must be an ISO-8601 UTC value.");
 
+        RuleFor(x => x)
+            .Must(x => x.EndDateTime > x.StartDateTime)
+            .WithMessage("EndDateTime must be after StartDateTime.");
+
         RuleFor(x => x.Location)
             .MaximumLength(255);
 

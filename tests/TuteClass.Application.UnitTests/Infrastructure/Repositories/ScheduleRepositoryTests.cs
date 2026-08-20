@@ -83,6 +83,66 @@ public sealed class ScheduleRepositoryTests
         overlapsDeleted.Should().BeFalse();
     }
 
+    [Fact]
+    public async Task GetPatternWithClassAsync_IncludesClassAndExcludesSoftDeleted()
+    {
+        await using var db = CreateDbContext();
+        var classEntity = CreateClass();
+        var pattern = CreatePattern(classEntity);
+        var deleted = CreatePattern(classEntity);
+        deleted.IsDeleted = true;
+        db.AddRange(classEntity, pattern, deleted);
+        await db.SaveChangesAsync();
+        var repository = new ScheduleRepository(db);
+
+        var result = await repository.GetPatternWithClassAsync(pattern.PatternId);
+        var deletedResult = await repository.GetPatternWithClassAsync(deleted.PatternId);
+
+        result.Should().NotBeNull();
+        result!.Class.ClassSettings.Should().NotBeNull();
+        result.Class.Teacher.TeacherId.Should().Be(classEntity.TeacherId);
+        deletedResult.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetSessionsByPatternIdAsync_IncludesLessonCollections()
+    {
+        await using var db = CreateDbContext();
+        var classEntity = CreateClass();
+        var pattern = CreatePattern(classEntity);
+        var session = CreateSession(classEntity, Utc(1, 0), Utc(2, 30));
+        session.PatternId = pattern.PatternId;
+        session.Lesson = new Lesson
+        {
+            LessonId = Guid.NewGuid(),
+            SessionId = session.SessionId,
+            Title = "Lesson"
+        };
+        var other = CreateSession(classEntity, Utc(3, 0), Utc(4, 30));
+        db.AddRange(classEntity, pattern, session, other);
+        await db.SaveChangesAsync();
+        var repository = new ScheduleRepository(db);
+
+        var result = await repository.GetSessionsByPatternIdAsync(pattern.PatternId);
+
+        result.Should().ContainSingle(item => item.SessionId == session.SessionId);
+        result[0].Lesson.Should().NotBeNull();
+    }
+
+    private static SchedulePattern CreatePattern(ClassEntity classEntity)
+        => new()
+        {
+            PatternId = Guid.NewGuid(),
+            ClassId = classEntity.ClassId,
+            Class = classEntity,
+            DaysOfWeek = "Monday",
+            StartTime = "08:00",
+            EndTime = "09:30",
+            StartDate = Utc(1, 0).Date,
+            RepeatEndType = "Occurrences",
+            Occurrences = 4
+        };
+
     private static ApplicationDbContext CreateDbContext()
     {
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()

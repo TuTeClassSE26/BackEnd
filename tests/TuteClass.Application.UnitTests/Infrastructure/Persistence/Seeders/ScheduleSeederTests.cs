@@ -20,7 +20,7 @@ public sealed class ScheduleSeederTests
         var sessions = await db.ClassSessions
             .IgnoreQueryFilters()
             .ToListAsync();
-        sessions.Should().HaveCount(19);
+        sessions.Should().HaveCount(23);
         sessions.Select(session => session.SessionId).Should().OnlyHaveUniqueItems();
 
         var editable = sessions.Single(
@@ -37,6 +37,11 @@ public sealed class ScheduleSeederTests
             .Status.Should().Be(SessionStatus.Completed.ToString());
         sessions.Single(session => session.SessionId == SeedConstants.ScheduleTestCancelledSessionId)
             .Status.Should().Be(SessionStatus.Cancelled.ToString());
+
+        sessions.Single(session => session.SessionId == SeedConstants.ScheduleTestRecurringMonScheduledId)
+            .PatternId.Should().Be(SeedConstants.PatternRecurringEditId);
+        sessions.Single(session => session.SessionId == SeedConstants.ScheduleTestRecurringMonCompletedId)
+            .Status.Should().Be(SessionStatus.Completed.ToString());
 
         var editableLesson = await db.Lessons
             .IgnoreQueryFilters()
@@ -57,8 +62,8 @@ public sealed class ScheduleSeederTests
         await sut.SeedAsync(db, CancellationToken.None);
         await sut.SeedAsync(db, CancellationToken.None);
 
-        (await db.ClassSessions.IgnoreQueryFilters().CountAsync()).Should().Be(19);
-        (await db.Lessons.IgnoreQueryFilters().CountAsync()).Should().Be(15);
+        (await db.ClassSessions.IgnoreQueryFilters().CountAsync()).Should().Be(23);
+        (await db.Lessons.IgnoreQueryFilters().CountAsync()).Should().Be(16);
     }
 
     private static ApplicationDbContext CreateDbContext()

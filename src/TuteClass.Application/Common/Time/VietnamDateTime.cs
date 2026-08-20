@@ -20,6 +20,18 @@ public static class VietnamDateTime
         return TimeOnly.FromDateTime(local);
     }
 
+    public static DateTime ToLocalDateTime(DateTime utc)
+    {
+        var utcValue = utc.Kind switch
+        {
+            DateTimeKind.Utc => utc,
+            DateTimeKind.Local => utc.ToUniversalTime(),
+            _ => DateTime.SpecifyKind(utc, DateTimeKind.Utc)
+        };
+
+        return TimeZoneInfo.ConvertTimeFromUtc(utcValue, TimeZone);
+    }
+
     private static TimeZoneInfo Resolve()
     {
         foreach (var id in new[] { "Asia/Ho_Chi_Minh", "SE Asia Standard Time" })

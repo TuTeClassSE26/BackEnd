@@ -101,4 +101,21 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
         var result = await service.UpdateSessionAsync(sessionId, input, cancellationToken);
         return Ok(result);
     }
+
+    [Authorize(Roles = RoleNames.Teacher)]
+    [HttpPut("patterns/{patternId:guid}")]
+    [ProducesResponseType(typeof(UpdatePatternResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<UpdatePatternResultDto>> UpdatePattern(
+        Guid patternId,
+        [FromBody] UpdatePatternRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.UpdatePatternAsync(patternId, request.ToInput(), cancellationToken);
+        return Ok(result);
+    }
 }

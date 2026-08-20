@@ -2150,11 +2150,11 @@ Không unique `ClassSessions(ClassId, StartDateTime)`. Kiểm tra giao khoảng 
 
 `ClassSession.StartDateTime` / `EndDateTime` là nguồn sự thật. Lưu UTC (`timestamptz`); API/FE gửi ISO 8601 UTC, FE hiển thị giờ Việt Nam. Lesson không có `LessonDate` / `ClassId`.
 
-Create/Edit Session so sánh **giờ Việt Nam (UTC+7)** với Teacher Time Window và so sánh `End − Start` với `ClassSettings.SessionDurationMinutes`.
+Create/Edit Session so sánh **giờ Việt Nam (UTC+7)** với Teacher Time Window và so sánh `End − Start` với `ClassSettings.SessionDurationMinutes` **chỉ áp dụng khi Create** (nếu BE enforce). **Edit Session (PATCH / PUT pattern):** chỉ yêu cầu `EndDateTime > StartDateTime`; `SessionDurationMinutes` trên lớp và `sessionDurationMinutes` trong GET detail là **gợi ý default cho FE** khi đổi giờ bắt đầu — giáo viên có thể đặt duration tùy ý khi sửa.
 
 ### Class Session Duration (PRE-T04)
 
-`ClassSettings.SessionDurationMinutes` — mặc định **90**, phạm vi 15–240. GET/PUT `/api/classes/{classId}/settings`. Calendar đọc qua `GET /api/schedules/calendar-config?classId=`. Duration thực tế của session phải **bằng đúng** giá trị lớp.
+`ClassSettings.SessionDurationMinutes` — mặc định **90**, phạm vi 15–240. GET/PUT `/api/classes/{classId}/settings`. Calendar đọc qua `GET /api/schedules/calendar-config?classId=`. **Edit Session:** duration thực tế **không bắt** bằng giá trị lớp — field này + `sessionDurationMinutes` trong session detail là default gợi ý cho FE.
 
 ### Teacher Time Window (PRE-T05)
 
@@ -2174,7 +2174,7 @@ Hai mode trên `POST /api/schedules/patterns`:
 
 ### Sửa một buổi (Only this session)
 
-`PATCH ClassSession.StartDateTime` / `EndDateTime` / Location / MeetingLink. Không đổi `SchedulePattern`. Session `Completed` / `Cancelled` không đổi ngày.
+`PATCH ClassSession.StartDateTime` / `EndDateTime` / Location / MeetingLink. Không đổi `SchedulePattern`. Session `Completed` / `Cancelled` không sửa được. Chỉ yêu cầu `EndDateTime > StartDateTime` — **không** bắt duration lớp hay Teacher Time Window.
 
 ### Sửa rule — cùng thứ, đổi giờ / phòng / link
 

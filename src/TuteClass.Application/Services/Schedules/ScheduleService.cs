@@ -6,11 +6,11 @@ using TuteClass.Application.Common.Time;
 using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Schedules.Models;
+using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
-
 
 namespace TuteClass.Application.Services.Schedules;
 
@@ -23,13 +23,18 @@ public sealed class ScheduleService(
     IUserRepository userRepository,
     IUnitOfWork unitOfWork,
     IValidator<UpdateSessionInput> updateSessionInputValidator,
+    IValidator<UpdatePatternInput> updatePatternInputValidator,
     ICurrentUser currentUser,
     IValidator<CreateScheduleInput> createScheduleValidator,
     ILogger<ScheduleService> logger) : IScheduleService
 {
     private const string InvalidSessionIdCode = "Schedule.Session.SessionIdRequired";
+    private const string InvalidPatternIdCode = "Schedule.Pattern.PatternIdRequired";
     private const string InvalidStatusCode = "Schedule.Session.InvalidStatus";
     private const string OverlapCode = "Schedule.Session.Overlap";
+    private const string PatternUpdatedCancellationReason = "Lịch lặp đã được cập nhật.";
+    private const int PatternMaxWeeksCap = 26;
+    private const int PatternDefaultOccurrenceCap = 50;
 
     public async Task<CalendarConfigDto> GetCalendarConfigAsync(
         Guid classId,
@@ -121,17 +126,10 @@ public sealed class ScheduleService(
         }
 
         var classEntity = session.Class;
-        var teacher = classEntity.Teacher
-            ?? throw new NotFoundException(nameof(TeacherProfile), classEntity.TeacherId);
-        var sessionDurationMinutes = classEntity.ClassSettings?.SessionDurationMinutes
-            ?? TeachingScheduleDefaults.DefaultSessionDurationMinutes;
 
-        TeachingScheduleConstraints.EnsureSessionTiming(
+        ScheduleTimeRangeConstraints.EnsureValidTimeRange(
             input.StartDateTime,
-            input.EndDateTime,
-            sessionDurationMinutes,
-            teacher.TeachingWindowStart,
-            teacher.TeachingWindowEnd);
+            input.EndDateTime);
 
         if (await scheduleRepository.HasTeacherOverlapAsync(
                 classEntity.TeacherId,
@@ -162,6 +160,116 @@ public sealed class ScheduleService(
             session.EndDateTime);
 
         return MapSessionDetail(session);
+    }
+
+    public async Task<UpdatePatternResultDto> UpdatePatternAsync(
+        Guid patternId,
+        UpdatePatternInput input,
+        CancellationToken cancellationToken = default)
+    {
+        EnsurePatternId(patternId);
+        await updatePatternInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var user = await GetCurrentUserAsync(cancellationToken);
+        var pattern = await scheduleRepository.GetPatternWithClassAsync(patternId, cancellationToken)
+            ?? throw new NotFoundException(nameof(SchedulePattern), patternId);
+
+        EnsureTeacherOwnsPatternClass(user, pattern);
+
+        var classEntity = pattern.Class;
+
+        var effectiveFrom = (input.EffectiveFrom ?? VietnamDateTime.ToLocalDateTime(DateTime.UtcNow)).Date;
+        var requestedStartDate = input.StartDate?.Date;
+        var daysChanged = !AreDaysOfWeekEquivalent(pattern.DaysOfWeek, input.DaysOfWeek);
+        var startDateChanged = requestedStartDate.HasValue && requestedStartDate.Value != pattern.StartDate.Date;
+        var closeAndReplace = daysChanged || startDateChanged;
+
+        var generationStart = closeAndReplace
+            ? (requestedStartDate ?? effectiveFrom)
+            : (pattern.StartDate.Date > effectiveFrom ? pattern.StartDate.Date : effectiveFrom);
+
+        TeachingTimeParser.TryParse(input.StartTime, out var startTime);
+        TeachingTimeParser.TryParse(input.EndTime, out var endTime);
+        var sampleStart = DateTime.SpecifyKind(generationStart.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
+        var sampleEnd = DateTime.SpecifyKind(generationStart.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+        ScheduleTimeRangeConstraints.EnsureValidTimeRange(sampleStart, sampleEnd);
+
+        var occurrences = GeneratePatternOccurrences(new GeneratePatternOccurrencesInput(
+            input.DaysOfWeek,
+            input.StartTime,
+            input.EndTime,
+            generationStart,
+            input.RepeatType,
+            input.Occurrences,
+            input.EndDate));
+
+        var existingSessions = await scheduleRepository.GetSessionsByPatternIdAsync(patternId, cancellationToken);
+        var plan = ReconcileSessions(existingSessions, occurrences, effectiveFrom);
+
+        await EnsureNoTeacherOverlapAsync(
+            classEntity.TeacherId,
+            plan,
+            cancellationToken);
+
+        Guid activePatternId;
+        Guid? closedPatternId = null;
+        var location = NormalizeNullable(input.Location);
+        var meetingLink = NormalizeNullable(input.MeetingLink);
+        var storedRepeatType = RepeatEndTypeNormalizer.ToStored(input.RepeatType);
+
+        if (closeAndReplace)
+        {
+            pattern.EndDate = effectiveFrom.AddDays(-1);
+            var newPattern = new SchedulePattern
+            {
+                PatternId = Guid.NewGuid(),
+                ClassId = pattern.ClassId,
+                DaysOfWeek = FormatDaysOfWeek(input.DaysOfWeek),
+                StartTime = TeachingTimeParser.ToApiString(startTime),
+                EndTime = TeachingTimeParser.ToApiString(endTime),
+                StartDate = generationStart,
+                EndDate = input.EndDate?.Date,
+                RepeatEndType = storedRepeatType,
+                Occurrences = input.Occurrences
+            };
+            scheduleRepository.AddPattern(newPattern);
+            activePatternId = newPattern.PatternId;
+            closedPatternId = pattern.PatternId;
+            ApplyReconcile(plan, pattern.ClassId, newPattern.PatternId, location, meetingLink);
+        }
+        else
+        {
+            pattern.DaysOfWeek = FormatDaysOfWeek(input.DaysOfWeek);
+            pattern.StartTime = TeachingTimeParser.ToApiString(startTime);
+            pattern.EndTime = TeachingTimeParser.ToApiString(endTime);
+            pattern.RepeatEndType = storedRepeatType;
+            pattern.Occurrences = input.Occurrences;
+            pattern.EndDate = input.EndDate?.Date;
+            activePatternId = pattern.PatternId;
+            ApplyReconcile(plan, pattern.ClassId, pattern.PatternId, location, meetingLink);
+        }
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Schedule pattern updated; UpdatedByUserId={UpdatedByUserId}, PatternId={PatternId}, ClosedPatternId={ClosedPatternId}, " +
+            "KeptCount={KeptCount}, UpdatedCount={UpdatedCount}, CreatedCount={CreatedCount}, CancelledCount={CancelledCount}",
+            user.UserId,
+            activePatternId,
+            closedPatternId,
+            plan.Keep.Count,
+            plan.Update.Count,
+            plan.Create.Count,
+            plan.Cancel.Count);
+
+        return new UpdatePatternResultDto(
+            activePatternId,
+            closedPatternId,
+            plan.Keep.Count,
+            plan.Update.Count,
+            plan.Create.Count,
+            plan.Cancel.Count,
+            "Cập nhật lịch lặp thành công.");
     }
 
     public async Task<ScheduleCalendarResponseDto> GetCalendarAsync(
@@ -220,7 +328,6 @@ public sealed class ScheduleService(
 
             var isFocused = !classId.HasValue || s.ClassId == classId.Value;
             var isMuted = !isFocused;
-
 
             return new CalendarSessionDto(
                 SessionId: s.SessionId,
@@ -292,12 +399,314 @@ public sealed class ScheduleService(
         {
             return await CreateSingleScheduleAsync(input, cancellationToken);
         }
-        else
+
+        return await CreateRecurringScheduleAsync(input, cancellationToken);
+    }
+
+    #region Recurring edit
+
+    private async Task EnsureNoTeacherOverlapAsync(
+        Guid teacherId,
+        ReconcileSessionPlan plan,
+        CancellationToken cancellationToken)
+    {
+        var excludedIds = plan.Cancel.Select(session => session.SessionId)
+            .Concat(plan.Update.Select(item => item.Session.SessionId))
+            .ToHashSet();
+
+        var pendingSlots = plan.Update
+            .Select(item => (item.Occurrence.StartDateTime, item.Occurrence.EndDateTime))
+            .Concat(plan.Create.Select(occurrence => (occurrence.StartDateTime, occurrence.EndDateTime)))
+            .ToList();
+
+        foreach (var (start, end) in pendingSlots)
         {
-            return await CreateRecurringScheduleAsync(input, cancellationToken);
+            if (await scheduleRepository.HasTeacherOverlapAsync(
+                    teacherId,
+                    excludedIds,
+                    start,
+                    end,
+                    cancellationToken))
+            {
+                throw new ConflictException(
+                    "The teacher already has another session during this time.",
+                    OverlapCode);
+            }
+        }
+
+        for (var i = 0; i < pendingSlots.Count; i++)
+        {
+            for (var j = i + 1; j < pendingSlots.Count; j++)
+            {
+                if (pendingSlots[i].StartDateTime < pendingSlots[j].EndDateTime &&
+                    pendingSlots[i].EndDateTime > pendingSlots[j].StartDateTime)
+                {
+                    throw new ConflictException(
+                        "The teacher already has another session during this time.",
+                        OverlapCode);
+                }
+            }
         }
     }
 
+    private void ApplyReconcile(
+        ReconcileSessionPlan plan,
+        Guid classId,
+        Guid activePatternId,
+        string? location,
+        string? meetingLink)
+    {
+        foreach (var session in plan.Cancel)
+        {
+            session.Status = SessionStatus.Cancelled.ToString();
+            session.CancellationReason = PatternUpdatedCancellationReason;
+        }
+
+        foreach (var item in plan.Update)
+        {
+            item.Session.StartDateTime = item.Occurrence.StartDateTime;
+            item.Session.EndDateTime = item.Occurrence.EndDateTime;
+            if (location is not null)
+            {
+                item.Session.Location = location;
+            }
+
+            if (meetingLink is not null)
+            {
+                item.Session.MeetingLink = meetingLink;
+            }
+        }
+
+        if (plan.Create.Count == 0)
+        {
+            return;
+        }
+
+        var createdSessions = plan.Create.Select(occurrence => new ClassSession
+        {
+            SessionId = Guid.NewGuid(),
+            ClassId = classId,
+            PatternId = activePatternId,
+            StartDateTime = occurrence.StartDateTime,
+            EndDateTime = occurrence.EndDateTime,
+            Location = location,
+            MeetingLink = meetingLink,
+            Status = SessionStatus.Scheduled.ToString(),
+            Lesson = new Lesson { Title = string.Empty }
+        }).ToList();
+
+        scheduleRepository.AddSessions(createdSessions);
+    }
+
+    private static IReadOnlyList<ScheduleOccurrence> GeneratePatternOccurrences(GeneratePatternOccurrencesInput input)
+    {
+        if (input.DaysOfWeek.Count == 0)
+        {
+            return [];
+        }
+
+        if (!TeachingTimeParser.TryParse(input.StartTime, out var startTime) ||
+            !TeachingTimeParser.TryParse(input.EndTime, out var endTime))
+        {
+            return [];
+        }
+
+        var startDate = input.StartDate.Date;
+        var mode = RepeatEndTypeNormalizer.Normalize(input.RepeatEndType);
+        var maxEndDate = input.EndDate?.Date ?? startDate.AddMonths(6);
+        var targetOccurrences = input.Occurrences ?? PatternDefaultOccurrenceCap;
+        var isUntilDate = mode == RepeatEndType.UntilDate;
+        var isOccurrences = mode is RepeatEndType.AfterOccurrences;
+
+        var occurrences = new List<ScheduleOccurrence>();
+        var currentDate = startDate;
+        var weekCount = 0;
+
+        while (weekCount < PatternMaxWeeksCap && currentDate <= maxEndDate)
+        {
+            var weekStartDate = currentDate;
+
+            foreach (var dayOfWeek in input.DaysOfWeek.Distinct())
+            {
+                var dayOffset = ((int)dayOfWeek - (int)weekStartDate.DayOfWeek + 7) % 7;
+                var sessionDate = weekStartDate.AddDays(dayOffset);
+
+                if (sessionDate < startDate)
+                {
+                    continue;
+                }
+
+                if (isUntilDate && input.EndDate.HasValue && sessionDate > input.EndDate.Value.Date)
+                {
+                    continue;
+                }
+
+                if (isOccurrences && occurrences.Count >= targetOccurrences)
+                {
+                    break;
+                }
+
+                var startDateTime = DateTime.SpecifyKind(sessionDate.Add(startTime.ToTimeSpan()), DateTimeKind.Utc);
+                var endDateTime = DateTime.SpecifyKind(sessionDate.Add(endTime.ToTimeSpan()), DateTimeKind.Utc);
+                occurrences.Add(new ScheduleOccurrence(sessionDate, startDateTime, endDateTime));
+            }
+
+            if (isOccurrences && occurrences.Count >= targetOccurrences)
+            {
+                break;
+            }
+
+            currentDate = currentDate.AddDays(7);
+            weekCount++;
+        }
+
+        return occurrences;
+    }
+
+    private static ReconcileSessionPlan ReconcileSessions(
+        IReadOnlyList<ClassSession> existingSessions,
+        IReadOnlyList<ScheduleOccurrence> occurrences,
+        DateTime effectiveFrom)
+    {
+        var effectiveDate = effectiveFrom.Date;
+        var occurrenceByDate = occurrences
+            .Where(occurrence => occurrence.Date.Date >= effectiveDate)
+            .GroupBy(occurrence => occurrence.Date.Date)
+            .ToDictionary(group => group.Key, group => group.First());
+
+        var keep = new List<ClassSession>();
+        var update = new List<ReconcileSessionUpdate>();
+        var cancel = new List<ClassSession>();
+        var matchedDates = new HashSet<DateTime>();
+
+        foreach (var session in existingSessions)
+        {
+            var sessionDate = session.StartDateTime.Date;
+            if (sessionDate < effectiveDate || IsProtectedSession(session))
+            {
+                keep.Add(session);
+                if (occurrenceByDate.ContainsKey(sessionDate))
+                {
+                    matchedDates.Add(sessionDate);
+                }
+
+                continue;
+            }
+
+            if (IsScheduledSession(session) && occurrenceByDate.TryGetValue(sessionDate, out var occurrence))
+            {
+                update.Add(new ReconcileSessionUpdate(session, occurrence));
+                matchedDates.Add(sessionDate);
+                continue;
+            }
+
+            if (IsScheduledSession(session))
+            {
+                cancel.Add(session);
+                continue;
+            }
+
+            keep.Add(session);
+        }
+
+        var create = occurrenceByDate
+            .Where(pair => !matchedDates.Contains(pair.Key))
+            .Select(pair => pair.Value)
+            .OrderBy(occurrence => occurrence.StartDateTime)
+            .ToList();
+
+        return new ReconcileSessionPlan(keep, update, cancel, create);
+    }
+
+    private static bool IsProtectedSession(ClassSession session)
+    {
+        if (string.Equals(session.Status, SessionStatus.Completed.ToString(), StringComparison.Ordinal) ||
+            string.Equals(session.Status, SessionStatus.Cancelled.ToString(), StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        var lesson = session.Lesson;
+        if (lesson is null)
+        {
+            return false;
+        }
+
+        if (!string.IsNullOrWhiteSpace(lesson.Title) ||
+            !string.IsNullOrWhiteSpace(lesson.ContentSummary) ||
+            !string.IsNullOrWhiteSpace(lesson.TeacherNote))
+        {
+            return true;
+        }
+
+        if (lesson.Attendances.Any(attendance => !attendance.IsDeleted) ||
+            lesson.LearningMaterials.Any(material => !material.IsDeleted) ||
+            lesson.Assignments.Any(assignment => !assignment.IsDeleted))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool IsScheduledSession(ClassSession session)
+        => string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal);
+
+    private static bool AreDaysOfWeekEquivalent(string? stored, IReadOnlyList<DayOfWeek> incoming)
+    {
+        var left = ParseDaysOfWeek(stored).ToHashSet();
+        var right = incoming.Distinct().ToHashSet();
+        return left.SetEquals(right);
+    }
+
+    private static string FormatDaysOfWeek(IReadOnlyList<DayOfWeek> days)
+        => string.Join(",", days.Distinct());
+
+    private static IReadOnlyList<DayOfWeek> ParseDaysOfWeek(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return [];
+        }
+
+        var days = new List<DayOfWeek>();
+        foreach (var token in value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (TryParseDayOfWeek(token, out var day) && !days.Contains(day))
+            {
+                days.Add(day);
+            }
+        }
+
+        return days;
+    }
+
+    private static bool TryParseDayOfWeek(string token, out DayOfWeek day)
+    {
+        day = default;
+        if (Enum.TryParse(token, ignoreCase: true, out day) && Enum.IsDefined(day))
+        {
+            return true;
+        }
+
+        day = token.ToLowerInvariant() switch
+        {
+            "mon" or "monday" => DayOfWeek.Monday,
+            "tue" or "tues" or "tuesday" => DayOfWeek.Tuesday,
+            "wed" or "wednesday" => DayOfWeek.Wednesday,
+            "thu" or "thur" or "thurs" or "thursday" => DayOfWeek.Thursday,
+            "fri" or "friday" => DayOfWeek.Friday,
+            "sat" or "saturday" => DayOfWeek.Saturday,
+            "sun" or "sunday" => DayOfWeek.Sunday,
+            _ => (DayOfWeek)(-1)
+        };
+
+        return Enum.IsDefined(day);
+    }
+
+    #endregion
+
+    #region Create schedule
 
     private async Task<CreateScheduleResultDto> CreateSingleScheduleAsync(
         CreateScheduleInput input,
@@ -390,7 +799,7 @@ public sealed class ScheduleService(
         var targetOccurrences = input.Occurrences ?? 50;
 
         var weekCount = 0;
-        const int maxWeeksCap = 26; // Maximum 26 weeks (~6 months)
+        const int maxWeeksCap = 26;
 
         while (weekCount < maxWeeksCap && currentDate <= maxEndDate)
         {
@@ -488,6 +897,10 @@ public sealed class ScheduleService(
             Message: "Tạo lịch học lặp lại thành công!");
     }
 
+    #endregion
+
+    #region Shared helpers
+
     /// <summary>
     /// Teacher who owns the class, or an Active enrolled student.
     /// </summary>
@@ -583,6 +996,23 @@ public sealed class ScheduleService(
         }
     }
 
+    private static void EnsureTeacherOwnsPatternClass(User user, SchedulePattern pattern)
+    {
+        if (user.TeacherProfile is null ||
+            pattern.Class.TeacherId != user.TeacherProfile.TeacherId)
+        {
+            throw new ForbiddenException("Only the teacher who owns this class can edit the schedule pattern.");
+        }
+    }
+
+    private static void EnsurePatternId(Guid patternId)
+    {
+        if (patternId == Guid.Empty)
+        {
+            throw new BadRequestException("PatternId is required.", InvalidPatternIdCode);
+        }
+    }
+
     private static void EnsureSessionId(Guid sessionId)
     {
         if (sessionId == Guid.Empty)
@@ -616,5 +1046,6 @@ public sealed class ScheduleService(
 
     private static string? NormalizeNullable(string? value)
         => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
-}
 
+    #endregion
+}

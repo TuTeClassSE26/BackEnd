@@ -37,6 +37,20 @@ public sealed class UpdateSessionInputValidatorTests
         result.Errors.Should().Contain(error => error.PropertyName == nameof(UpdateSessionInput.EndDateTime));
     }
 
+    [Fact]
+    public void Validate_EndNotAfterStart_IsInvalid()
+    {
+        var start = Utc(2026, 8, 20, 1, 0);
+
+        var result = _validator.Validate(new UpdateSessionInput(
+            start,
+            start,
+            null,
+            null));
+
+        result.IsValid.Should().BeFalse();
+    }
+
     [Theory]
     [InlineData("not-a-url")]
     [InlineData("ftp://example.com/class")]

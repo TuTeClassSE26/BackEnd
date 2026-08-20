@@ -44,4 +44,23 @@ public interface IScheduleRepository
     Task AddPatternAsync(
         SchedulePattern pattern,
         CancellationToken cancellationToken = default);
+
+    Task<SchedulePattern?> GetPatternWithClassAsync(
+        Guid patternId,
+        CancellationToken cancellationToken = default);
+
+    Task<List<ClassSession>> GetSessionsByPatternIdAsync(
+        Guid patternId,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> HasTeacherOverlapAsync(
+        Guid teacherId,
+        IReadOnlyCollection<Guid> excludedSessionIds,
+        DateTime startDateTime,
+        DateTime endDateTime,
+        CancellationToken cancellationToken = default);
+
+    void AddPattern(SchedulePattern pattern);
+
+    void AddSessions(IEnumerable<ClassSession> sessions);
 }

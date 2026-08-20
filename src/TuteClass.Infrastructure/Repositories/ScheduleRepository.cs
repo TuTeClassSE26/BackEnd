@@ -45,16 +45,61 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
         DateTime startDateTime,
         DateTime endDateTime,
         CancellationToken cancellationToken = default)
+        => HasTeacherOverlapAsync(
+            teacherId,
+            [excludedSessionId],
+            startDateTime,
+            endDateTime,
+            cancellationToken);
+
+    public Task<bool> HasTeacherOverlapAsync(
+        Guid teacherId,
+        IReadOnlyCollection<Guid> excludedSessionIds,
+        DateTime startDateTime,
+        DateTime endDateTime,
+        CancellationToken cancellationToken = default)
         => _context.ClassSessions
             .AsNoTracking()
             .AnyAsync(
                 session =>
-                    session.SessionId != excludedSessionId &&
+                    !excludedSessionIds.Contains(session.SessionId) &&
                     session.Class.TeacherId == teacherId &&
                     session.Status != SessionStatus.Cancelled.ToString() &&
                     startDateTime < session.EndDateTime &&
                     endDateTime > session.StartDateTime,
                 cancellationToken);
+
+    public Task<SchedulePattern?> GetPatternWithClassAsync(
+        Guid patternId,
+        CancellationToken cancellationToken = default)
+        => _context.SchedulePatterns
+            .Include(pattern => pattern.Class)
+                .ThenInclude(classEntity => classEntity.Subject)
+            .Include(pattern => pattern.Class)
+                .ThenInclude(classEntity => classEntity.Teacher)
+            .Include(pattern => pattern.Class)
+                .ThenInclude(classEntity => classEntity.ClassSettings)
+            .SingleOrDefaultAsync(pattern => pattern.PatternId == patternId, cancellationToken);
+
+    public Task<List<ClassSession>> GetSessionsByPatternIdAsync(
+        Guid patternId,
+        CancellationToken cancellationToken = default)
+        => _context.ClassSessions
+            .Include(session => session.Lesson)
+                .ThenInclude(lesson => lesson!.Attendances)
+            .Include(session => session.Lesson)
+                .ThenInclude(lesson => lesson!.LearningMaterials)
+            .Include(session => session.Lesson)
+                .ThenInclude(lesson => lesson!.Assignments)
+            .Where(session => session.PatternId == patternId)
+            .OrderBy(session => session.StartDateTime)
+            .ToListAsync(cancellationToken);
+
+    public void AddPattern(SchedulePattern pattern)
+        => _context.SchedulePatterns.Add(pattern);
+
+    public void AddSessions(IEnumerable<ClassSession> sessions)
+        => _context.ClassSessions.AddRange(sessions);
 
     public async Task<List<ClassEntity>> GetUserAccessibleClassesAsync(
         Guid userId,
