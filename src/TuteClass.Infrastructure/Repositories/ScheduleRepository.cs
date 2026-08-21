@@ -64,10 +64,23 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
                 session =>
                     !excludedSessionIds.Contains(session.SessionId) &&
                     session.Class.TeacherId == teacherId &&
-                    session.Status != SessionStatus.Cancelled.ToString() &&
                     startDateTime < session.EndDateTime &&
                     endDateTime > session.StartDateTime,
                 cancellationToken);
+
+    public Task<List<ClassSession>> GetActiveSessionsInClassRangeAsync(
+        Guid classId,
+        DateTime rangeStart,
+        DateTime rangeEnd,
+        CancellationToken cancellationToken = default)
+        => _context.ClassSessions
+            .Where(session =>
+                session.ClassId == classId &&
+                session.StartDateTime >= rangeStart &&
+                session.StartDateTime <= rangeEnd)
+            .OrderBy(session => session.StartDateTime)
+            .ThenBy(session => session.SessionId)
+            .ToListAsync(cancellationToken);
 
     public Task<SchedulePattern?> GetPatternWithClassAsync(
         Guid patternId,
@@ -94,6 +107,36 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
             .Where(session => session.PatternId == patternId)
             .OrderBy(session => session.StartDateTime)
             .ToListAsync(cancellationToken);
+
+    public async Task<ClassSession?> GetRepresentativeSessionForPatternAsync(
+        Guid patternId,
+        DateTime utcNow,
+        CancellationToken cancellationToken = default)
+    {
+        var scheduled = SessionStatus.Scheduled.ToString();
+
+        var upcoming = await _context.ClassSessions
+            .AsNoTracking()
+            .Where(session =>
+                session.PatternId == patternId &&
+                session.Status == scheduled &&
+                session.StartDateTime >= utcNow)
+            .OrderBy(session => session.StartDateTime)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (upcoming is not null)
+        {
+            return upcoming;
+        }
+
+        return await _context.ClassSessions
+            .AsNoTracking()
+            .Where(session =>
+                session.PatternId == patternId &&
+                session.Status == scheduled)
+            .OrderByDescending(session => session.StartDateTime)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
 
     public void AddPattern(SchedulePattern pattern)
         => _context.SchedulePatterns.Add(pattern);
@@ -150,7 +193,6 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
             .AsNoTracking()
             .AnyAsync(s => s.ClassId == classId &&
                            !s.IsDeleted &&
-                           s.Status != SessionStatus.Cancelled.ToString() &&
                            s.StartDateTime < endDateTime &&
                            s.EndDateTime > startDateTime &&
                            (!excludeSessionId.HasValue || s.SessionId != excludeSessionId.Value),

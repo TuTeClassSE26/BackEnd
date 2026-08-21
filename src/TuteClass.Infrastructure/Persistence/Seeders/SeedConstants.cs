@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.08.20.1";
+    public const string CurrentVersion = "2026.08.21.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -77,8 +77,9 @@ public static class SeedConstants
     public static readonly Guid ScheduleTestEditableSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa01");
     public static readonly Guid ScheduleTestNoLessonSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa02");
     public static readonly Guid ScheduleTestCompletedSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa03");
-    public static readonly Guid ScheduleTestCancelledSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa04");
+    public static readonly Guid ScheduleTestDeletedSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa04");
     public static readonly Guid ScheduleTestOverlapBlockerSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa05");
+    public static readonly Guid ScheduleTestConvertToRecurringSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06");
     public static readonly Guid ScheduleTestEditableLessonId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbb01");
 
     public static readonly Guid[] SeedScheduleTestSessionIds =
@@ -86,8 +87,9 @@ public static class SeedConstants
         ScheduleTestEditableSessionId,
         ScheduleTestNoLessonSessionId,
         ScheduleTestCompletedSessionId,
-        ScheduleTestCancelledSessionId,
-        ScheduleTestOverlapBlockerSessionId
+        ScheduleTestDeletedSessionId,
+        ScheduleTestOverlapBlockerSessionId,
+        ScheduleTestConvertToRecurringSessionId
     ];
 
     public static readonly Guid[] SeedPatternIds =

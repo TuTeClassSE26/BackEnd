@@ -790,8 +790,7 @@ Buổi học cụ thể trên lịch — có thể sinh từ pattern hoặc tạ
 | EndDateTime | timestamptz | Kết thúc buổi |
 | Location | varchar(255) null | Địa điểm |
 | MeetingLink | varchar(500) null | Link online |
-| Status | varchar(30) | `SessionStatus`: Scheduled, Completed, Cancelled |
-| CancellationReason | varchar(500) null | Lý do hủy (T03); null nếu chưa hủy |
+| Status | varchar(30) | `SessionStatus`: Scheduled, Completed. DB check constraint chỉ cho phép hai giá trị này |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
 | DeletedByUserId | uuid null | Người xóa mềm |
@@ -2174,26 +2173,36 @@ Hai mode trên `POST /api/schedules/patterns`:
 
 ### Sửa một buổi (Only this session)
 
-`PATCH ClassSession.StartDateTime` / `EndDateTime` / Location / MeetingLink. Không đổi `SchedulePattern`. Session `Completed` / `Cancelled` không sửa được. Chỉ yêu cầu `EndDateTime > StartDateTime` — **không** bắt duration lớp hay Teacher Time Window.
+`PATCH ClassSession.StartDateTime` / `EndDateTime` / Location / MeetingLink. Session `Completed` không sửa được; session đã soft-delete không được query thấy. Chỉ yêu cầu `EndDateTime > StartDateTime` — **không** bắt duration lớp hay Teacher Time Window.
+
+Khi đổi ngày làm session vượt qua các session active khác của cùng lớp, backend giữ thứ tự nội dung bằng cách sắp session theo thời gian cũ, sắp lại tập slot đích rồi ghép theo index. Chỉ thời gian được phân phối lại; `SessionId`, `PatternId`, `LessonId` và dữ liệu học tập không đổi. Nếu khoảng di chuyển chứa session `Completed`, toàn bộ request bị từ chối với `Schedule.Session.SequenceLocked`.
 
 ### Sửa rule — cùng thứ, đổi giờ / phòng / link
 
 `PUT` pattern tại chỗ. `StartTime`/`EndTime` thuộc pattern. `Location`/`MeetingLink` **không** nằm trên pattern — reconcile xuống các `ClassSession` `Scheduled` tương lai:
 
-- Cập nhật giờ trên pattern; ghi Location/MeetingLink mới lên session tương lai `Scheduled` chưa có dữ liệu học tập.
+- Cập nhật giờ trên pattern; ghi Location/MeetingLink mới lên mọi session tương lai `Scheduled`, kể cả đã có lesson, điểm danh, bài tập hoặc tài liệu.
 - Session mới thuộc rule → tạo (+ Lesson).
-- Session tương lai không còn thuộc rule → `Cancelled` + `CancellationReason`.
-- `Completed`, `Cancelled`, hoặc đã có điểm danh/bài/tài liệu → giữ nguyên (kể cả giờ và phòng cũ).
+- Session tương lai dư do người dùng chủ động rút ngắn rule → soft-delete bằng `IsDeleted`; giữ nguyên Lesson và dữ liệu liên kết để audit.
+- `Completed` giữ nguyên thời gian và không tham gia phân phối lại.
 
 ### Sửa rule — đổi thứ (2-4-6 → 3-5-7) hoặc đổi `StartDate`
 
 Không `UPDATE DaysOfWeek` tại chỗ (mất ngữ cảnh session cũ).
 
-1. Đóng pattern cũ: `EndDate = effectiveFrom - 1 day` (không xóa, không đổi `DaysOfWeek`).
-2. Tạo pattern mới: `StartDate = effectiveFrom`, ngày/giờ mới.
-3. Session đã diễn ra / `Completed` / `Cancelled`: không đổi ngày; **`PatternId` vẫn là pattern cũ**.
-4. Session tương lai trống thuộc pattern cũ → `Cancelled` + lý do; không hard-delete; `PatternId` vẫn pattern cũ.
-5. Generate `ClassSession` + `Lesson` cho pattern mới (`PatternId` = pattern mới).
+1. `effectiveFrom` là cutoff chọn session nguồn được phép di chuyển; khi đổi weekday, slot đích bắt đầu từ tuần Việt Nam (Thứ Hai–Chủ nhật) chứa session movable đầu tiên và không được vượt ngược qua session được giữ gần nhất.
+2. Đóng pattern cũ tại ngày trước occurrence đích đầu tiên và tạo pattern mới từ ngày occurrence đó. Nếu occurrence đích sớm hơn `StartDate` pattern cũ thì đóng pattern cũ tại chính `StartDate` để bảo đảm `EndDate >= StartDate`.
+3. Session trước `effectiveFrom` hoặc `Completed`: không đổi ngày; **`PatternId` vẫn là pattern cũ**.
+4. Mọi session `Scheduled` từ `effectiveFrom` được ghép tuyến tính với occurrence mới và chuyển `PatternId` tại chỗ, không phụ thuộc việc đã có dữ liệu học tập.
+5. Chỉ tạo thêm hoặc soft-delete phần chênh lệch khi người dùng chủ động thay đổi số buổi / ngày kết thúc. Nếu số buổi không đổi thì `CreatedCount = 0`, `DeletedCount = 0`.
+6. Với rule một buổi/tuần, đổi sang bất kỳ weekday nào rồi đổi lại phải giữ session trong cùng tuần tương ứng; không được đẩy cả chuỗi sang tuần kế tiếp.
+
+### Trạng thái và soft delete của ClassSession
+
+- `Status` chỉ có `Scheduled` và `Completed`.
+- Loại một session khỏi lịch bằng `IsDeleted = true`; không dùng trạng thái hủy riêng.
+- Global query filter loại session soft-deleted khỏi calendar, overlap và API thông thường.
+- Dữ liệu legacy có `Status = Cancelled` được migration thành `Status = Scheduled`, `IsDeleted = true`.
 
 ### Tên bài Assignment
 

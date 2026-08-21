@@ -1,7 +1,7 @@
 namespace TuteClass.Application.Common.Time;
 
 /// <summary>
-/// Converts stored UTC instants to Vietnam civil time (UTC+7, no DST).
+/// Converts between UTC instants and Vietnam civil time (UTC+7, no DST).
 /// </summary>
 public static class VietnamDateTime
 {
@@ -30,6 +30,18 @@ public static class VietnamDateTime
         };
 
         return TimeZoneInfo.ConvertTimeFromUtc(utcValue, TimeZone);
+    }
+
+    /// <summary>
+    /// Interprets <paramref name="vietnamDate"/> + <paramref name="timeOfDay"/> as Vietnam civil time
+    /// and returns the corresponding UTC instant (Kind=Utc).
+    /// </summary>
+    public static DateTime ToUtc(DateTime vietnamDate, TimeOnly timeOfDay)
+    {
+        var local = DateTime.SpecifyKind(
+            vietnamDate.Date.Add(timeOfDay.ToTimeSpan()),
+            DateTimeKind.Unspecified);
+        return TimeZoneInfo.ConvertTimeToUtc(local, TimeZone);
     }
 
     private static TimeZoneInfo Resolve()

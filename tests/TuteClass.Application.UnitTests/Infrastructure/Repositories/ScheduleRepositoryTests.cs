@@ -1,5 +1,7 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Subjects;
@@ -12,6 +14,19 @@ namespace TuteClass.Application.UnitTests.Infrastructure.Repositories;
 
 public sealed class ScheduleRepositoryTests
 {
+    [Fact]
+    public void ClassSessionModel_AllowsOnlyScheduledAndCompletedStatuses()
+    {
+        using var db = CreateDbContext();
+
+        var entityType = db.GetService<IDesignTimeModel>().Model.FindEntityType(typeof(ClassSession));
+        var constraint = entityType!.GetCheckConstraints()
+            .Single(item => item.Name == "CK_ClassSessions_Status");
+
+        constraint.Sql.Should().Be("\"Status\" IN ('Scheduled', 'Completed')");
+        Enum.GetValues<SessionStatus>().Should().Equal(SessionStatus.Scheduled, SessionStatus.Completed);
+    }
+
     [Fact]
     public async Task GetSessionWithDetailsAsync_IncludesDetailsAndExcludesSoftDeleted()
     {
@@ -42,17 +57,17 @@ public sealed class ScheduleRepositoryTests
     }
 
     [Fact]
-    public async Task HasTeacherOverlapAsync_ExcludesCurrentCancelledDeletedAndBoundarySlots()
+    public async Task HasTeacherOverlapAsync_ExcludesCurrentDeletedAndBoundarySlots()
     {
         await using var db = CreateDbContext();
         var classEntity = CreateClass();
         var current = CreateSession(classEntity, Utc(1, 0), Utc(2, 30));
         var overlap = CreateSession(classEntity, Utc(3, 0), Utc(4, 30));
-        var cancelled = CreateSession(classEntity, Utc(5, 0), Utc(6, 30));
-        cancelled.Status = SessionStatus.Cancelled.ToString();
+        var deletedByBusinessRule = CreateSession(classEntity, Utc(5, 0), Utc(6, 30));
+        deletedByBusinessRule.IsDeleted = true;
         var deleted = CreateSession(classEntity, Utc(7, 0), Utc(8, 30));
         deleted.IsDeleted = true;
-        db.AddRange(classEntity, current, overlap, cancelled, deleted);
+        db.AddRange(classEntity, current, overlap, deletedByBusinessRule, deleted);
         await db.SaveChangesAsync();
         var repository = new ScheduleRepository(db);
 
@@ -66,7 +81,7 @@ public sealed class ScheduleRepositoryTests
             current.SessionId,
             Utc(4, 30),
             Utc(5, 0));
-        var overlapsCancelled = await repository.HasTeacherOverlapAsync(
+        var overlapsDeletedByBusinessRule = await repository.HasTeacherOverlapAsync(
             classEntity.TeacherId,
             current.SessionId,
             Utc(5, 30),
@@ -79,7 +94,7 @@ public sealed class ScheduleRepositoryTests
 
         overlapsExisting.Should().BeTrue();
         touchesBoundary.Should().BeFalse();
-        overlapsCancelled.Should().BeFalse();
+        overlapsDeletedByBusinessRule.Should().BeFalse();
         overlapsDeleted.Should().BeFalse();
     }
 
@@ -127,6 +142,48 @@ public sealed class ScheduleRepositoryTests
 
         result.Should().ContainSingle(item => item.SessionId == session.SessionId);
         result[0].Lesson.Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task GetActiveSessionsInClassRangeAsync_ReturnsScheduledAndCompletedInStableOrder()
+    {
+        await using var db = CreateDbContext();
+        var classEntity = CreateClass();
+        var later = CreateSession(classEntity, Utc(5, 0), Utc(6, 0));
+        var earlier = CreateSession(classEntity, Utc(3, 0), Utc(4, 0));
+        earlier.Status = SessionStatus.Completed.ToString();
+        var deleted = CreateSession(classEntity, Utc(4, 0), Utc(5, 0));
+        deleted.IsDeleted = true;
+        db.AddRange(classEntity, later, earlier, deleted);
+        await db.SaveChangesAsync();
+        var repository = new ScheduleRepository(db);
+
+        var result = await repository.GetActiveSessionsInClassRangeAsync(
+            classEntity.ClassId,
+            Utc(2, 0),
+            Utc(6, 0));
+
+        result.Select(session => session.SessionId).Should().Equal(earlier.SessionId, later.SessionId);
+    }
+
+    [Fact]
+    public async Task GetSessionsForCalendarAsync_ExcludesSoftDeletedSession()
+    {
+        await using var db = CreateDbContext();
+        var classEntity = CreateClass();
+        var visible = CreateSession(classEntity, Utc(1, 0), Utc(2, 0));
+        var deleted = CreateSession(classEntity, Utc(3, 0), Utc(4, 0));
+        deleted.IsDeleted = true;
+        db.AddRange(classEntity, visible, deleted);
+        await db.SaveChangesAsync();
+        var repository = new ScheduleRepository(db);
+
+        var result = await repository.GetSessionsForCalendarAsync(
+            [classEntity.ClassId],
+            Utc(0, 0),
+            Utc(5, 0));
+
+        result.Should().ContainSingle(session => session.SessionId == visible.SessionId);
     }
 
     private static SchedulePattern CreatePattern(ClassEntity classEntity)

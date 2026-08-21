@@ -47,7 +47,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.20.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.21.1`** (đổi khi sửa data seed).
 
 ---
 
@@ -182,7 +182,7 @@ Giờ trên lịch là **ICT (UTC+7)**; DB lưu UTC. Ngày buổi neo theo **th�
 | T7 19:00–21:00 | Toán 9A | 4 thứ Bảy | `UntilDate` | `PatternToan9ASaturdayId` |
 | T3 19:00–21:00 | Anh ĐH | 4 buổi | `AfterOccurrences` = 4 | `PatternAnhUniversityId` |
 
-Mỗi session có 1 `Lesson`. Session đã kết thúc → `Completed`; buổi thứ 3 của rule T2/T4/T6 nếu đã qua → `Cancelled` (lý do demo); còn lại `Scheduled`.
+Mỗi session có 1 `Lesson`. Session đã kết thúc → `Completed`; buổi thứ 3 của mỗi rule nếu đã qua được giữ `Status = Scheduled` và soft-delete (`IsDeleted = true`) để kiểm tra audit/query filter; còn lại `Scheduled`.
 
 Session/Lesson sinh từ pattern dùng Guid kết hợp `PatternId + index`, giữ byte phân biệt pattern để không trùng ID giữa các rule.
 
@@ -202,8 +202,9 @@ Các session không lặp dưới đây thuộc lớp Toán 9A, dùng fixed Guid
 | GET detail + PATCH thành công | `ScheduleTestEditableSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa01`) | Thứ Hai tuần sau, 08:00–09:30 | `Scheduled` | Có (`ScheduleTestEditableLessonId`) |
 | GET detail với lesson null | `ScheduleTestNoLessonSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa02`) | Thứ Ba tuần sau, 08:00–09:30 | `Scheduled` | Không |
 | PATCH bị chặn bởi status | `ScheduleTestCompletedSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa03`) | Thứ Hai tuần trước, 08:00–09:30 | `Completed` | Không |
-| PATCH bị chặn bởi status | `ScheduleTestCancelledSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa04`) | Thứ Tư tuần sau, 08:00–09:30 | `Cancelled` | Không |
+| PATCH session đã xóa trả 404 | `ScheduleTestDeletedSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa04`) | Thứ Tư tuần sau, 08:00–09:30 | `Scheduled`, `IsDeleted = true` | Không |
 | Tạo tình huống overlap | `ScheduleTestOverlapBlockerSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa05`) | Thứ Hai tuần sau, 10:00–11:30 | `Scheduled` | Không |
+| Convert buổi đơn → lịch lặp | `ScheduleTestConvertToRecurringSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06`) | Thứ Sáu tuần sau, 19:00–20:30 | `Scheduled`, `PatternId = null` | Không |
 
 Tài khoản test:
 
@@ -223,7 +224,7 @@ Pattern cố định `PatternRecurringEditId` (`99999999-9999-9999-9999-99999999
 | Mục đích | Fixed Id | Thời gian ICT | Status |
 |---|---|---|---|
 | Future Scheduled — in-place update giờ | `ScheduleTestRecurringMonScheduledId` | Thứ Hai tuần sau, 08:00–09:30 | `Scheduled`, không lesson |
-| Future Scheduled — cancel khi đổi thứ | `ScheduleTestRecurringWedScheduledId` | Thứ Tư tuần sau, 08:00–09:30 | `Scheduled`, không lesson |
+| Future Scheduled — cập nhật tại chỗ khi đổi thứ | `ScheduleTestRecurringWedScheduledId` | Thứ Tư tuần sau, 08:00–09:30 | `Scheduled`, không lesson |
 | KEEP vì Completed | `ScheduleTestRecurringMonCompletedId` | Thứ Hai tuần seed, 08:00–09:30 | `Completed` |
 | KEEP vì lesson có nội dung | `ScheduleTestRecurringWedProtectedLessonId` | Thứ Tư tuần +2, 08:00–09:30 | `Scheduled` + lesson `ScheduleTestRecurringProtectedLessonId` |
 
@@ -248,7 +249,36 @@ Authorization: Bearer {teacher token}
 
 Teacher: `teacher@tuteclass.local` / `Password123!`.
 
-### 6.10 Chưa seed
+### 6.10 Convert buổi đơn + GET pattern (Edit Sidebar)
+
+- **GET pattern:** dùng `PatternRecurringEditId` (`99999999-9999-9999-9999-999999999904`).
+  - `location` / `meetingLink` lấy từ session Scheduled đại diện (gần nhất từ UtcNow; fallback buổi Scheduled mới nhất). Pattern entity không lưu 2 field này.
+- **Convert:** dùng `ScheduleTestConvertToRecurringSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06`).
+
+```http
+POST /api/schedules/sessions/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06/convert-to-recurring
+Authorization: Bearer {teacher token}
+```
+
+```json
+{
+  "daysOfWeek": ["Friday", "Monday"],
+  "startTime": "19:00",
+  "endTime": "20:30",
+  "startDate": "2026-08-28",
+  "repeatType": "Occurrences",
+  "occurrences": 4,
+  "location": "Phòng Convert",
+  "meetingLink": null
+}
+```
+
+```http
+GET /api/schedules/patterns/99999999-9999-9999-9999-999999999904
+Authorization: Bearer {teacher or enrolled student token}
+```
+
+### 6.11 Chưa seed
 
 Assignments, Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
 

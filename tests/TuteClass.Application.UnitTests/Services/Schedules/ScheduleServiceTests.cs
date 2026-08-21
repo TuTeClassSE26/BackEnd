@@ -4,12 +4,14 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
+using TuteClass.Application.Common.Time;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Schedules;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Materials;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Subjects;
 using TuteClass.Domain.Entities.Users;
@@ -320,14 +322,12 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
-    [Theory]
-    [InlineData("Completed")]
-    [InlineData("Cancelled")]
-    public async Task UpdateSession_NonScheduledStatus_ThrowsBadRequest(string status)
+    [Fact]
+    public async Task UpdateSession_UnknownStatus_ThrowsBadRequest()
     {
         var userId = Guid.NewGuid();
         var session = CreateSession();
-        session.Status = status;
+        session.Status = "Draft";
         var (sut, _) = CreateUpdateSut(userId, session);
         var start = Utc(2026, 8, 20, 1, 0);
 
@@ -337,6 +337,23 @@ public sealed class ScheduleServiceTests
 
         var exception = await act.Should().ThrowAsync<BadRequestException>();
         exception.Which.Code.Should().Be("Schedule.Session.InvalidStatus");
+    }
+
+    [Fact]
+    public async Task UpdateSession_SelectedCompleted_ThrowsSequenceLocked()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = SessionStatus.Completed.ToString();
+        var (sut, _) = CreateUpdateSut(userId, session);
+        var start = Utc(2026, 8, 20, 1, 0);
+
+        var act = () => sut.UpdateSessionAsync(
+            session.SessionId,
+            new UpdateSessionInput(start, start.AddMinutes(90), null, null));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.SequenceLocked");
     }
 
     [Fact]
@@ -378,7 +395,7 @@ public sealed class ScheduleServiceTests
         var (sut, schedules) = CreateUpdateSut(userId, session);
         schedules.Setup(x => x.HasTeacherOverlapAsync(
                 session.Class.TeacherId,
-                session.SessionId,
+                It.IsAny<IReadOnlyCollection<Guid>>(),
                 It.IsAny<DateTime>(),
                 It.IsAny<DateTime>(),
                 It.IsAny<CancellationToken>()))
@@ -460,6 +477,149 @@ public sealed class ScheduleServiceTests
     }
 
     [Fact]
+    public async Task UpdateSession_MoveForward_ReassignsSlotsAndPreservesSessionIdentity()
+    {
+        var userId = Guid.NewGuid();
+        var first = CreateSession();
+        first.StartDateTime = Utc(2026, 8, 21, 1, 0);
+        first.EndDateTime = Utc(2026, 8, 21, 2, 30);
+        first.Location = "Room A";
+        first.Lesson = new Lesson { LessonId = Guid.NewGuid(), SessionId = first.SessionId, Title = "Buổi 1" };
+        var second = CreateSession();
+        second.ClassId = first.ClassId;
+        second.Class = first.Class;
+        second.StartDateTime = Utc(2026, 8, 22, 1, 0);
+        second.EndDateTime = Utc(2026, 8, 22, 2, 30);
+        second.Location = "Room B";
+        second.Lesson = new Lesson { LessonId = Guid.NewGuid(), SessionId = second.SessionId, Title = "Buổi 2" };
+        var third = CreateSession();
+        third.ClassId = first.ClassId;
+        third.Class = first.Class;
+        third.StartDateTime = Utc(2026, 8, 23, 1, 0);
+        third.EndDateTime = Utc(2026, 8, 23, 2, 30);
+        third.Location = "Room C";
+        third.Lesson = new Lesson { LessonId = Guid.NewGuid(), SessionId = third.SessionId, Title = "Buổi 3" };
+        var firstSessionId = first.SessionId;
+        var firstLessonId = first.Lesson.LessonId;
+        var secondSessionId = second.SessionId;
+        var secondLessonId = second.Lesson.LessonId;
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(first.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(first);
+        schedules.Setup(x => x.GetActiveSessionsInClassRangeAsync(
+                first.ClassId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync([first, second, third]);
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, first.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+        var requestedStart = Utc(2026, 8, 24, 1, 0);
+
+        await sut.UpdateSessionAsync(
+            first.SessionId,
+            new UpdateSessionInput(requestedStart, requestedStart.AddMinutes(90), " New room ", null));
+
+        first.SessionId.Should().Be(firstSessionId);
+        first.Lesson!.LessonId.Should().Be(firstLessonId);
+        first.StartDateTime.Should().Be(Utc(2026, 8, 22, 1, 0));
+        first.Location.Should().Be("New room");
+        second.SessionId.Should().Be(secondSessionId);
+        second.Lesson!.LessonId.Should().Be(secondLessonId);
+        second.StartDateTime.Should().Be(Utc(2026, 8, 23, 1, 0));
+        second.Location.Should().Be("Room B");
+        third.StartDateTime.Should().Be(requestedStart);
+        third.Location.Should().Be("Room C");
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateSession_RangeContainsCompleted_ThrowsSequenceLockedWithoutSaving()
+    {
+        var userId = Guid.NewGuid();
+        var selected = CreateSession();
+        selected.StartDateTime = Utc(2026, 8, 21, 1, 0);
+        selected.EndDateTime = Utc(2026, 8, 21, 2, 30);
+        var locked = CreateSession();
+        locked.ClassId = selected.ClassId;
+        locked.Class = selected.Class;
+        locked.StartDateTime = Utc(2026, 8, 22, 1, 0);
+        locked.EndDateTime = Utc(2026, 8, 22, 2, 30);
+        locked.Status = SessionStatus.Completed.ToString();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(selected.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(selected);
+        schedules.Setup(x => x.GetActiveSessionsInClassRangeAsync(
+                selected.ClassId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync([selected, locked]);
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, selected.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+        var requestedStart = Utc(2026, 8, 23, 1, 0);
+
+        var act = () => sut.UpdateSessionAsync(
+            selected.SessionId,
+            new UpdateSessionInput(requestedStart, requestedStart.AddMinutes(90), null, null));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.SequenceLocked");
+        selected.StartDateTime.Should().Be(Utc(2026, 8, 21, 1, 0));
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateSession_MoveBackward_PreservesContentOrder()
+    {
+        var userId = Guid.NewGuid();
+        var first = CreateSession();
+        first.StartDateTime = Utc(2026, 8, 21, 1, 0);
+        first.EndDateTime = Utc(2026, 8, 21, 2, 30);
+        first.Lesson = new Lesson { Title = "Buổi 1" };
+        var second = CreateSession();
+        second.ClassId = first.ClassId;
+        second.Class = first.Class;
+        second.StartDateTime = Utc(2026, 8, 22, 1, 0);
+        second.EndDateTime = Utc(2026, 8, 22, 2, 30);
+        second.Lesson = new Lesson { Title = "Buổi 2" };
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(second.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(second);
+        schedules.Setup(x => x.GetActiveSessionsInClassRangeAsync(
+                first.ClassId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync([first, second]);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, first.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+        var requestedStart = Utc(2026, 8, 20, 1, 0);
+
+        await sut.UpdateSessionAsync(
+            second.SessionId,
+            new UpdateSessionInput(requestedStart, requestedStart.AddMinutes(90), null, null));
+
+        first.Lesson!.Title.Should().Be("Buổi 1");
+        first.StartDateTime.Should().Be(requestedStart);
+        second.Lesson!.Title.Should().Be("Buổi 2");
+        second.StartDateTime.Should().Be(Utc(2026, 8, 21, 1, 0));
+    }
+
+    [Fact]
     public async Task UpdatePattern_Unauthenticated_ThrowsUnauthorized()
     {
         var sut = CreateSut(
@@ -528,11 +688,40 @@ public sealed class ScheduleServiceTests
         result.PatternId.Should().Be(pattern.PatternId);
         result.UpdatedCount.Should().Be(2);
         result.KeptCount.Should().Be(1);
-        monday.StartDateTime.Hour.Should().Be(9);
+        monday.StartDateTime.Hour.Should().Be(2); // 09:00 VN = 02:00 UTC
         completed.StartDateTime.Hour.Should().Be(8);
         pattern.StartTime.Should().Be("09:00");
+        pattern.EndDate.Should().Be(new DateTime(2026, 8, 26, 0, 0, 0, DateTimeKind.Utc));
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
         schedules.Verify(x => x.AddPattern(It.IsAny<SchedulePattern>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_SameWeekdays_UnspecifiedEndDate_StoresUtcKind()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        var monday = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        var (sut, _, _) = CreatePatternSut(userId, pattern, [monday]);
+        var unspecifiedEnd = new DateTime(2026, 10, 1); // Kind=Unspecified (date-only payload)
+
+        await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            new UpdatePatternInput(
+                [DayOfWeek.Monday, DayOfWeek.Wednesday],
+                "09:00",
+                "10:30",
+                "UntilDate",
+                null,
+                unspecifiedEnd,
+                "Phòng 202",
+                null,
+                pattern.StartDate,
+                null));
+
+        pattern.EndDate.Should().NotBeNull();
+        pattern.EndDate!.Value.Kind.Should().Be(DateTimeKind.Utc);
+        pattern.EndDate.Value.Date.Should().Be(new DateTime(2026, 10, 1));
     }
 
     [Fact]
@@ -564,11 +753,366 @@ public sealed class ScheduleServiceTests
         result.ClosedPatternId.Should().Be(pattern.PatternId);
         created.Should().NotBeNull();
         result.PatternId.Should().Be(created!.PatternId);
-        pattern.EndDate.Should().Be(pattern.StartDate.AddDays(-1));
+        pattern.EndDate.Should().Be(pattern.StartDate);
+        pattern.EndDate!.Value.Kind.Should().Be(DateTimeKind.Utc);
+        created.StartDate.Kind.Should().Be(DateTimeKind.Utc);
         pattern.DaysOfWeek.Should().Be("Monday,Wednesday");
-        monday.Status.Should().Be(SessionStatus.Cancelled.ToString());
+        monday.Status.Should().Be(SessionStatus.Scheduled.ToString());
+        monday.IsDeleted.Should().BeFalse();
         completed.Status.Should().Be(SessionStatus.Completed.ToString());
-        schedules.Verify(x => x.AddSessions(It.Is<IEnumerable<ClassSession>>(items => items.Count() == 2)), Times.Once);
+        schedules.Verify(x => x.AddSessions(It.Is<IEnumerable<ClassSession>>(items => items.Count() == 1)), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_ChangeWeekdays_MovesScheduledSessionWithLearningDataInPlace()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        var session = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        var lessonId = session.Lesson!.LessonId = Guid.NewGuid();
+        session.Lesson.Title = "Nội dung đã soạn";
+        session.Lesson.LearningMaterials.Add(new LearningMaterial
+        {
+            MaterialId = Guid.NewGuid(),
+            LessonId = lessonId,
+            Title = "Tài liệu"
+        });
+        var originalSessionId = session.SessionId;
+        var (sut, schedules, _) = CreatePatternSut(userId, pattern, [session]);
+        SchedulePattern? createdPattern = null;
+        schedules.Setup(x => x.AddPattern(It.IsAny<SchedulePattern>()))
+            .Callback<SchedulePattern>(created => createdPattern = created);
+
+        var result = await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            new UpdatePatternInput(
+                [DayOfWeek.Tuesday],
+                "08:00",
+                "09:30",
+                "Occurrences",
+                pattern.Occurrences,
+                null,
+                "Phòng mới",
+                null,
+                pattern.StartDate,
+                null));
+
+        createdPattern.Should().NotBeNull();
+        result.CreatedCount.Should().Be(0);
+        result.DeletedCount.Should().Be(0);
+        result.UpdatedCount.Should().Be(1);
+        session.SessionId.Should().Be(originalSessionId);
+        session.PatternId.Should().Be(createdPattern!.PatternId);
+        session.Lesson.LessonId.Should().Be(lessonId);
+        session.Lesson.LearningMaterials.Should().ContainSingle();
+        session.IsDeleted.Should().BeFalse();
+        schedules.Verify(x => x.AddSessions(It.IsAny<IEnumerable<ClassSession>>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_ChangeWeekdayBackward_MovesSessionToEarlierDayInSameWeek()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        pattern.DaysOfWeek = "Wednesday";
+        pattern.StartDate = new DateTime(2026, 9, 30);
+        pattern.Occurrences = 3;
+        var sessions = Enumerable.Range(0, 3)
+            .Select(index => CreatePatternSession(
+                pattern,
+                pattern.StartDate.AddDays(index * 7),
+                SessionStatus.Scheduled))
+            .ToList();
+        var originalIds = sessions.Select(session => session.SessionId).ToList();
+        var (sut, schedules, _) = CreatePatternSut(userId, pattern, sessions);
+        SchedulePattern? createdPattern = null;
+        schedules.Setup(x => x.AddPattern(It.IsAny<SchedulePattern>()))
+            .Callback<SchedulePattern>(created => createdPattern = created);
+
+        var result = await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            SingleDayInput(
+                DayOfWeek.Tuesday,
+                pattern.StartDate,
+                pattern.StartDate,
+                occurrences: 3));
+
+        result.UpdatedCount.Should().Be(3);
+        result.CreatedCount.Should().Be(0);
+        result.DeletedCount.Should().Be(0);
+        sessions.Select(session => session.SessionId).Should().Equal(originalIds);
+        sessions.Select(session => VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date)
+            .Should().Equal(
+                new DateTime(2026, 9, 29),
+                new DateTime(2026, 10, 6),
+                new DateTime(2026, 10, 13));
+        createdPattern.Should().NotBeNull();
+        createdPattern!.StartDate.Should().Be(new DateTime(2026, 9, 29, 0, 0, 0, DateTimeKind.Utc));
+        sessions.Should().OnlyContain(session => session.PatternId == createdPattern.PatternId);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_ChangeWeekdayBackward_UsesVietnamDateNearUtcMidnight()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        pattern.DaysOfWeek = "Wednesday";
+        pattern.StartTime = "01:00";
+        pattern.EndTime = "02:30";
+        pattern.StartDate = new DateTime(2026, 9, 30);
+        pattern.Occurrences = 1;
+        var session = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        session.StartDateTime = Utc(2026, 9, 29, 18, 0); // 01:00 Wednesday in Vietnam
+        session.EndDateTime = Utc(2026, 9, 29, 19, 30);
+        var (sut, _, _) = CreatePatternSut(userId, pattern, [session]);
+
+        await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            new UpdatePatternInput(
+                [DayOfWeek.Tuesday],
+                "01:00",
+                "02:30",
+                "Occurrences",
+                1,
+                null,
+                null,
+                null,
+                new DateTime(2026, 9, 30),
+                pattern.StartDate));
+
+        session.StartDateTime.Should().Be(Utc(2026, 9, 28, 18, 0));
+        VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date
+            .Should().Be(new DateTime(2026, 9, 29));
+    }
+
+    [Theory]
+    [InlineData(DayOfWeek.Monday, 28)]
+    [InlineData(DayOfWeek.Tuesday, 29)]
+    [InlineData(DayOfWeek.Thursday, 1)]
+    [InlineData(DayOfWeek.Friday, 2)]
+    [InlineData(DayOfWeek.Saturday, 3)]
+    [InlineData(DayOfWeek.Sunday, 4)]
+    public async Task UpdatePattern_ChangeWeekday_TargetsEveryDayInSameMondayToSundayWeek(
+        DayOfWeek targetDay,
+        int expectedDayOfMonth)
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        pattern.DaysOfWeek = "Wednesday";
+        pattern.StartDate = new DateTime(2026, 9, 30);
+        pattern.Occurrences = 1;
+        var session = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        var (sut, _, _) = CreatePatternSut(userId, pattern, [session]);
+
+        var result = await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            SingleDayInput(targetDay, pattern.StartDate, pattern.StartDate, occurrences: 1));
+
+        var expectedMonth = expectedDayOfMonth >= 28 ? 9 : 10;
+        VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date
+            .Should().Be(new DateTime(2026, expectedMonth, expectedDayOfMonth));
+        result.CreatedCount.Should().Be(0);
+        result.DeletedCount.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_ChangeWeekday_DoesNotMoveTargetBeforeKeptSessionInSameWeek()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        pattern.DaysOfWeek = "Tuesday,Wednesday";
+        pattern.StartDate = new DateTime(2026, 9, 29);
+        pattern.Occurrences = 2;
+        var kept = CreatePatternSession(pattern, new DateTime(2026, 9, 29), SessionStatus.Scheduled);
+        var movable = CreatePatternSession(pattern, new DateTime(2026, 9, 30), SessionStatus.Scheduled);
+        var keptStart = kept.StartDateTime;
+        var (sut, _, _) = CreatePatternSut(userId, pattern, [kept, movable]);
+
+        await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            SingleDayInput(
+                DayOfWeek.Monday,
+                pattern.StartDate,
+                new DateTime(2026, 9, 30),
+                occurrences: 2));
+
+        kept.StartDateTime.Should().Be(keptStart);
+        VietnamDateTime.ToLocalDateTime(movable.StartDateTime).Date
+            .Should().Be(new DateTime(2026, 10, 5));
+    }
+
+    [Fact]
+    public async Task UpdatePattern_ChangeWeekdayRoundTrip_RestoresOriginalWeeksAndIdentity()
+    {
+        var userId = Guid.NewGuid();
+        var originalPattern = CreatePattern();
+        originalPattern.DaysOfWeek = "Tuesday";
+        originalPattern.StartDate = new DateTime(2026, 9, 29);
+        originalPattern.Occurrences = 3;
+        var sessions = Enumerable.Range(0, 3)
+            .Select(index => CreatePatternSession(
+                originalPattern,
+                originalPattern.StartDate.AddDays(index * 7),
+                SessionStatus.Scheduled))
+            .ToList();
+        var originalIds = sessions.Select(session => session.SessionId).ToList();
+        var originalLessons = sessions.Select(session => session.Lesson).ToList();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetPatternWithClassAsync(
+                originalPattern.PatternId,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(originalPattern);
+        schedules.Setup(x => x.GetSessionsByPatternIdAsync(
+                originalPattern.PatternId,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(sessions);
+        var createdPatterns = new List<SchedulePattern>();
+        schedules.Setup(x => x.AddPattern(It.IsAny<SchedulePattern>()))
+            .Callback<SchedulePattern>(created => createdPatterns.Add(created));
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, originalPattern.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+
+        var forwardResult = await sut.UpdatePatternAsync(
+            originalPattern.PatternId,
+            SingleDayInput(
+                DayOfWeek.Wednesday,
+                originalPattern.StartDate,
+                originalPattern.StartDate,
+                occurrences: 3));
+        var wednesdayPattern = createdPatterns.Should().ContainSingle().Subject;
+        wednesdayPattern.Class = originalPattern.Class;
+        schedules.Setup(x => x.GetPatternWithClassAsync(
+                wednesdayPattern.PatternId,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(wednesdayPattern);
+        schedules.Setup(x => x.GetSessionsByPatternIdAsync(
+                wednesdayPattern.PatternId,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(sessions);
+
+        var backwardResult = await sut.UpdatePatternAsync(
+            wednesdayPattern.PatternId,
+            SingleDayInput(
+                DayOfWeek.Tuesday,
+                wednesdayPattern.StartDate,
+                new DateTime(2026, 9, 30),
+                occurrences: 3));
+
+        forwardResult.CreatedCount.Should().Be(0);
+        forwardResult.DeletedCount.Should().Be(0);
+        backwardResult.CreatedCount.Should().Be(0);
+        backwardResult.DeletedCount.Should().Be(0);
+        sessions.Select(session => session.SessionId).Should().Equal(originalIds);
+        sessions.Select(session => session.Lesson).Should().Equal(originalLessons);
+        sessions.Select(session => VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date)
+            .Should().Equal(
+                new DateTime(2026, 9, 29),
+                new DateTime(2026, 10, 6),
+                new DateTime(2026, 10, 13));
+        sessions.Should().OnlyContain(session => !session.IsDeleted);
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Exactly(2));
+    }
+
+    [Fact]
+    public async Task UpdatePattern_ReduceOccurrences_SoftDeletesSurplusAndKeepsLearningData()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        pattern.Occurrences = 3;
+        var first = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        var second = CreatePatternSession(pattern, pattern.StartDate.AddDays(2), SessionStatus.Scheduled);
+        var third = CreatePatternSession(pattern, pattern.StartDate.AddDays(7), SessionStatus.Scheduled);
+        third.Lesson!.Title = "Không được mất";
+        var lesson = third.Lesson;
+        var (sut, _, unitOfWork) = CreatePatternSut(userId, pattern, [first, second, third]);
+
+        var result = await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            new UpdatePatternInput(
+                [DayOfWeek.Monday, DayOfWeek.Wednesday],
+                "08:00",
+                "09:30",
+                "Occurrences",
+                1,
+                null,
+                null,
+                null,
+                pattern.StartDate,
+                null));
+
+        result.CreatedCount.Should().Be(0);
+        result.DeletedCount.Should().Be(2);
+        first.IsDeleted.Should().BeFalse();
+        second.IsDeleted.Should().BeTrue();
+        third.IsDeleted.Should().BeTrue();
+        third.Lesson.Should().BeSameAs(lesson);
+        third.Lesson!.Title.Should().Be("Không được mất");
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_FutureCompletedSession_ReservesItsSlot()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        var completed = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Completed);
+        var scheduled = CreatePatternSession(pattern, pattern.StartDate.AddDays(2), SessionStatus.Scheduled);
+        completed.StartDateTime = Utc(2026, 8, 24, 1, 0);
+        completed.EndDateTime = Utc(2026, 8, 24, 2, 30);
+        scheduled.StartDateTime = Utc(2026, 8, 26, 1, 0);
+        scheduled.EndDateTime = Utc(2026, 8, 26, 2, 30);
+        var originalScheduledStart = scheduled.StartDateTime;
+        var (sut, _, _) = CreatePatternSut(userId, pattern, [completed, scheduled]);
+
+        var result = await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            SameDowInput(pattern.StartDate));
+
+        result.KeptCount.Should().Be(1);
+        result.UpdatedCount.Should().Be(0);
+        result.CreatedCount.Should().Be(0);
+        result.DeletedCount.Should().Be(0);
+        completed.Status.Should().Be(SessionStatus.Completed.ToString());
+        scheduled.StartDateTime.Should().Be(originalScheduledStart);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_EffectiveDate_UsesVietnamCivilDate()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        pattern.DaysOfWeek = "Saturday";
+        pattern.StartTime = "01:00";
+        pattern.EndTime = "02:30";
+        pattern.StartDate = new DateTime(2026, 8, 22);
+        pattern.Occurrences = 1;
+        var session = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        session.StartDateTime = Utc(2026, 8, 21, 18, 0); // 01:00 ngày 22/08 tại Việt Nam
+        session.EndDateTime = Utc(2026, 8, 21, 19, 30);
+        var (sut, _, _) = CreatePatternSut(userId, pattern, [session]);
+
+        var result = await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            new UpdatePatternInput(
+                [DayOfWeek.Saturday],
+                "01:00",
+                "02:30",
+                "Occurrences",
+                1,
+                null,
+                null,
+                null,
+                new DateTime(2026, 8, 22),
+                null));
+
+        result.KeptCount.Should().Be(0);
+        result.DeletedCount.Should().Be(0);
+        session.IsDeleted.Should().BeFalse();
     }
 
     [Fact]
@@ -591,6 +1135,367 @@ public sealed class ScheduleServiceTests
         await act.Should().ThrowAsync<ConflictException>()
             .Where(ex => ex.Code == "Schedule.Session.Overlap");
     }
+
+    [Fact]
+    public async Task GetPattern_Unauthenticated_ThrowsUnauthorized()
+    {
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            Mock.Of<IUserRepository>(),
+            MockCurrentUser.CreateAnonymous().Object);
+
+        var act = () => sut.GetPatternAsync(Guid.NewGuid());
+
+        await act.Should().ThrowAsync<UnauthorizedException>();
+    }
+
+    [Fact]
+    public async Task GetPattern_Missing_ThrowsNotFound()
+    {
+        var userId = Guid.NewGuid();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetPatternWithClassAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((SchedulePattern?)null);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, Guid.NewGuid())).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var act = () => sut.GetPatternAsync(Guid.NewGuid());
+
+        await act.Should().ThrowAsync<NotFoundException>();
+    }
+
+    [Fact]
+    public async Task GetPattern_NonParticipant_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetPatternWithClassAsync(pattern.PatternId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(pattern);
+        var classes = new Mock<IClassRepository>();
+        classes.Setup(x => x.GetByIdWithDetailsAsync(pattern.ClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(pattern.Class);
+        var sut = CreateSut(
+            classes.Object,
+            CreateUserRepository(CreateTeacherUser(userId, Guid.NewGuid())).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var act = () => sut.GetPatternAsync(pattern.PatternId);
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task GetPattern_Owner_ReturnsDialectAndLocationFromRepresentative()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        var representative = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        representative.Location = "Phòng Recurring Edit";
+        representative.MeetingLink = "https://meet.example.com/class";
+
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetPatternWithClassAsync(pattern.PatternId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(pattern);
+        schedules.Setup(x => x.GetRepresentativeSessionForPatternAsync(
+                pattern.PatternId, It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(representative);
+
+        var classes = new Mock<IClassRepository>();
+        classes.Setup(x => x.GetByIdWithDetailsAsync(pattern.ClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(pattern.Class);
+
+        var sut = CreateSut(
+            classes.Object,
+            CreateUserRepository(CreateTeacherUser(userId, pattern.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var result = await sut.GetPatternAsync(pattern.PatternId);
+
+        result.PatternId.Should().Be(pattern.PatternId);
+        result.DaysOfWeek.Should().Equal(DayOfWeek.Monday, DayOfWeek.Wednesday);
+        result.RepeatType.Should().Be("Occurrences");
+        result.StartTime.Should().Be("08:00");
+        result.EndTime.Should().Be("09:30");
+        result.Occurrences.Should().Be(4);
+        result.Location.Should().Be("Phòng Recurring Edit");
+        result.MeetingLink.Should().Be("https://meet.example.com/class");
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_Unauthenticated_ThrowsUnauthorized()
+    {
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            Mock.Of<IUserRepository>(),
+            MockCurrentUser.CreateAnonymous().Object);
+
+        var act = () => sut.ConvertToRecurringAsync(Guid.NewGuid(), ConvertInput(new DateTime(2026, 8, 24)));
+
+        await act.Should().ThrowAsync<UnauthorizedException>();
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_NonOwner_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.PatternId = null;
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, Guid.NewGuid())).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var act = () => sut.ConvertToRecurringAsync(session.SessionId, ConvertInput(session.StartDateTime.Date));
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_Completed_ThrowsBadRequest()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = SessionStatus.Completed.ToString();
+        var (sut, _) = CreateUpdateSut(userId, session);
+
+        var act = () => sut.ConvertToRecurringAsync(session.SessionId, ConvertInput(session.StartDateTime.Date));
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .Where(ex => ex.Code == "Schedule.Session.InvalidStatus");
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_AlreadyRecurring_ThrowsBadRequest()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.PatternId = Guid.NewGuid();
+        var (sut, _) = CreateUpdateSut(userId, session);
+
+        var act = () => sut.ConvertToRecurringAsync(session.SessionId, ConvertInput(session.StartDateTime.Date));
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .Where(ex => ex.Code == "Schedule.Session.AlreadyRecurring");
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_Overlap_ThrowsConflict()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.PatternId = null;
+        session.StartDateTime = Utc(2026, 8, 24, 8, 0);
+        session.EndDateTime = Utc(2026, 8, 24, 9, 30);
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+
+        var act = () => sut.ConvertToRecurringAsync(
+            session.SessionId,
+            ConvertInput(session.StartDateTime.Date, occurrences: 2));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(ex => ex.Code == "Schedule.Session.Overlap");
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_AttachesPattern_DoesNotDuplicateSourceDay()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.PatternId = null;
+        session.StartDateTime = Utc(2026, 8, 24, 8, 0);
+        session.EndDateTime = Utc(2026, 8, 24, 9, 30);
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        SchedulePattern? createdPattern = null;
+        IEnumerable<ClassSession>? createdSessions = null;
+        schedules.Setup(x => x.AddPattern(It.IsAny<SchedulePattern>()))
+            .Callback<SchedulePattern>(item => createdPattern = item);
+        schedules.Setup(x => x.AddSessions(It.IsAny<IEnumerable<ClassSession>>()))
+            .Callback<IEnumerable<ClassSession>>(items => createdSessions = items.ToList());
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+
+        var result = await sut.ConvertToRecurringAsync(
+            session.SessionId,
+            ConvertInput(session.StartDateTime.Date, occurrences: 4));
+
+        createdPattern.Should().NotBeNull();
+        createdPattern!.StartDate.Kind.Should().Be(DateTimeKind.Utc);
+        createdPattern.EndDate.Should().BeNull();
+        session.PatternId.Should().Be(createdPattern.PatternId);
+        session.StartDateTime.Should().Be(Utc(2026, 8, 24, 12, 0)); // 19:00 VN = 12:00 UTC
+        session.Location.Should().Be("Phòng 202");
+        createdSessions.Should().NotBeNull();
+        createdSessions!.Should().HaveCount(3);
+        createdSessions.Should().OnlyContain(s => s.StartDateTime.Date != session.StartDateTime.Date);
+        result.PatternId.Should().Be(createdPattern.PatternId);
+        result.SourceSessionId.Should().Be(session.SessionId);
+        result.GeneratedSessionsCount.Should().Be(4);
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_UnspecifiedDateOnly_StoresPatternDatesAsUtc()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.PatternId = null;
+        session.StartDateTime = Utc(2026, 8, 20, 8, 0); // Thursday
+        session.EndDateTime = Utc(2026, 8, 20, 9, 30);
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        SchedulePattern? createdPattern = null;
+        schedules.Setup(x => x.AddPattern(It.IsAny<SchedulePattern>()))
+            .Callback<SchedulePattern>(item => createdPattern = item);
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+
+        // Simulate JSON date-only bind → Kind=Unspecified
+        var unspecifiedStart = new DateTime(2026, 8, 20);
+        var unspecifiedEnd = new DateTime(2026, 10, 1);
+
+        await sut.ConvertToRecurringAsync(
+            session.SessionId,
+            new ConvertToRecurringInput(
+                [DayOfWeek.Thursday],
+                "19:30",
+                "21:00",
+                unspecifiedStart,
+                "UntilDate",
+                null,
+                unspecifiedEnd,
+                "Phòng A",
+                null));
+
+        createdPattern.Should().NotBeNull();
+        createdPattern!.StartDate.Kind.Should().Be(DateTimeKind.Utc);
+        createdPattern.EndDate.Should().NotBeNull();
+        createdPattern.EndDate!.Value.Kind.Should().Be(DateTimeKind.Utc);
+        createdPattern.StartDate.Date.Should().Be(new DateTime(2026, 8, 20));
+        createdPattern.EndDate.Value.Date.Should().Be(new DateTime(2026, 10, 1));
+        unspecifiedStart.Kind.Should().Be(DateTimeKind.Unspecified);
+        unspecifiedEnd.Kind.Should().Be(DateTimeKind.Unspecified);
+        session.StartDateTime.Should().Be(Utc(2026, 8, 20, 12, 30)); // 19:30 VN
+        session.EndDateTime.Should().Be(Utc(2026, 8, 20, 14, 0));   // 21:00 VN
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_Saturday1930Vn_StoresUtc1230()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.PatternId = null;
+        session.StartDateTime = Utc(2026, 8, 22, 8, 0); // Saturday
+        session.EndDateTime = Utc(2026, 8, 22, 9, 30);
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        IEnumerable<ClassSession>? createdSessions = null;
+        schedules.Setup(x => x.AddSessions(It.IsAny<IEnumerable<ClassSession>>()))
+            .Callback<IEnumerable<ClassSession>>(items => createdSessions = items.ToList());
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+
+        await sut.ConvertToRecurringAsync(
+            session.SessionId,
+            new ConvertToRecurringInput(
+                [DayOfWeek.Saturday],
+                "19:30",
+                "21:00",
+                new DateTime(2026, 8, 22),
+                "Occurrences",
+                5,
+                null,
+                "Phòng A",
+                null));
+
+        session.StartDateTime.Should().Be(Utc(2026, 8, 22, 12, 30));
+        session.EndDateTime.Should().Be(Utc(2026, 8, 22, 14, 0));
+        session.StartDateTime.Kind.Should().Be(DateTimeKind.Utc);
+        createdSessions.Should().NotBeNull();
+        createdSessions!.Should().OnlyContain(s =>
+            s.StartDateTime.Hour == 12 && s.StartDateTime.Minute == 30);
+    }
+
+    private static ConvertToRecurringInput ConvertInput(
+        DateTime startDate,
+        int occurrences = 4,
+        string startTime = "19:00",
+        string endTime = "20:30")
+        => new(
+            [DayOfWeek.Monday, DayOfWeek.Wednesday],
+            startTime,
+            endTime,
+            startDate,
+            "Occurrences",
+            occurrences,
+            null,
+            "Phòng 202",
+            null);
 
     private static (ScheduleService Sut, Mock<IScheduleRepository> Schedules) CreateUpdateSut(
         Guid userId,
@@ -644,6 +1549,23 @@ public sealed class ScheduleServiceTests
             null,
             effectiveFrom,
             null);
+
+    private static UpdatePatternInput SingleDayInput(
+        DayOfWeek dayOfWeek,
+        DateTime startDate,
+        DateTime effectiveFrom,
+        int occurrences)
+        => new(
+            [dayOfWeek],
+            "08:00",
+            "09:30",
+            "Occurrences",
+            occurrences,
+            null,
+            "Phòng 202",
+            null,
+            effectiveFrom,
+            startDate);
 
     private static SchedulePattern CreatePattern()
     {
@@ -755,7 +1677,8 @@ public sealed class ScheduleServiceTests
         IUnitOfWork? unitOfWork = null,
         IValidator<UpdateSessionInput>? updateValidator = null,
         IValidator<CreateScheduleInput>? createValidator = null,
-        IValidator<UpdatePatternInput>? updatePatternValidator = null) =>
+        IValidator<UpdatePatternInput>? updatePatternValidator = null,
+        IValidator<ConvertToRecurringInput>? convertValidator = null) =>
         new(
             scheduleRepository ?? Mock.Of<IScheduleRepository>(),
             classes,
@@ -763,6 +1686,7 @@ public sealed class ScheduleServiceTests
             unitOfWork ?? Mock.Of<IUnitOfWork>(),
             updateValidator ?? new UpdateSessionInputValidator(),
             updatePatternValidator ?? new UpdatePatternInputValidator(),
+            convertValidator ?? new ConvertToRecurringInputValidator(),
             currentUser,
             createValidator ?? new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);

@@ -13,6 +13,12 @@ public interface IScheduleRepository
         bool asNoTracking,
         CancellationToken cancellationToken = default);
 
+    Task<List<ClassSession>> GetActiveSessionsInClassRangeAsync(
+        Guid classId,
+        DateTime rangeStart,
+        DateTime rangeEnd,
+        CancellationToken cancellationToken = default);
+
     Task<bool> HasTeacherOverlapAsync(
         Guid teacherId,
         Guid excludedSessionId,
@@ -51,6 +57,15 @@ public interface IScheduleRepository
 
     Task<List<ClassSession>> GetSessionsByPatternIdAsync(
         Guid patternId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Nearest upcoming Scheduled session for the pattern (StartDateTime &gt;= utcNow),
+    /// otherwise the most recent Scheduled session. Used for location/meetingLink on GET pattern.
+    /// </summary>
+    Task<ClassSession?> GetRepresentativeSessionForPatternAsync(
+        Guid patternId,
+        DateTime utcNow,
         CancellationToken cancellationToken = default);
 
     Task<bool> HasTeacherOverlapAsync(

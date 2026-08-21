@@ -80,6 +80,20 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
         return Ok(result);
     }
 
+    [HttpGet("patterns/{patternId:guid}")]
+    [ProducesResponseType(typeof(PatternDetailDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<PatternDetailDto>> GetPattern(
+        Guid patternId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetPatternAsync(patternId, cancellationToken);
+        return Ok(result);
+    }
+
     [Authorize(Roles = RoleNames.Teacher)]
     [HttpPatch("sessions/{sessionId:guid}")]
     [ProducesResponseType(typeof(SessionDetailDto), StatusCodes.Status200OK)]
@@ -100,6 +114,23 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
             request.MeetingLink);
         var result = await service.UpdateSessionAsync(sessionId, input, cancellationToken);
         return Ok(result);
+    }
+
+    [Authorize(Roles = RoleNames.Teacher)]
+    [HttpPost("sessions/{sessionId:guid}/convert-to-recurring")]
+    [ProducesResponseType(typeof(ConvertToRecurringResultDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ConvertToRecurringResultDto>> ConvertToRecurring(
+        Guid sessionId,
+        [FromBody] ConvertToRecurringRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.ConvertToRecurringAsync(sessionId, request.ToInput(), cancellationToken);
+        return StatusCode(StatusCodes.Status201Created, result);
     }
 
     [Authorize(Roles = RoleNames.Teacher)]
