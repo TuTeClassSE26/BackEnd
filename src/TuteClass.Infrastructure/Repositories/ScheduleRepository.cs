@@ -64,10 +64,23 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
                 session =>
                     !excludedSessionIds.Contains(session.SessionId) &&
                     session.Class.TeacherId == teacherId &&
-                    session.Status != SessionStatus.Cancelled.ToString() &&
                     startDateTime < session.EndDateTime &&
                     endDateTime > session.StartDateTime,
                 cancellationToken);
+
+    public Task<List<ClassSession>> GetActiveSessionsInClassRangeAsync(
+        Guid classId,
+        DateTime rangeStart,
+        DateTime rangeEnd,
+        CancellationToken cancellationToken = default)
+        => _context.ClassSessions
+            .Where(session =>
+                session.ClassId == classId &&
+                session.StartDateTime >= rangeStart &&
+                session.StartDateTime <= rangeEnd)
+            .OrderBy(session => session.StartDateTime)
+            .ThenBy(session => session.SessionId)
+            .ToListAsync(cancellationToken);
 
     public Task<SchedulePattern?> GetPatternWithClassAsync(
         Guid patternId,
@@ -180,7 +193,6 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
             .AsNoTracking()
             .AnyAsync(s => s.ClassId == classId &&
                            !s.IsDeleted &&
-                           s.Status != SessionStatus.Cancelled.ToString() &&
                            s.StartDateTime < endDateTime &&
                            s.EndDateTime > startDateTime &&
                            (!excludeSessionId.HasValue || s.SessionId != excludeSessionId.Value),

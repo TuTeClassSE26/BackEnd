@@ -13,6 +13,12 @@ public interface IScheduleRepository
         bool asNoTracking,
         CancellationToken cancellationToken = default);
 
+    Task<List<ClassSession>> GetActiveSessionsInClassRangeAsync(
+        Guid classId,
+        DateTime rangeStart,
+        DateTime rangeEnd,
+        CancellationToken cancellationToken = default);
+
     Task<bool> HasTeacherOverlapAsync(
         Guid teacherId,
         Guid excludedSessionId,

@@ -41,8 +41,9 @@ public sealed class ScheduleSeederTests
 
         sessions.Single(session => session.SessionId == SeedConstants.ScheduleTestCompletedSessionId)
             .Status.Should().Be(SessionStatus.Completed.ToString());
-        sessions.Single(session => session.SessionId == SeedConstants.ScheduleTestCancelledSessionId)
-            .Status.Should().Be(SessionStatus.Cancelled.ToString());
+        var deleted = sessions.Single(session => session.SessionId == SeedConstants.ScheduleTestDeletedSessionId);
+        deleted.Status.Should().Be(SessionStatus.Scheduled.ToString());
+        deleted.IsDeleted.Should().BeTrue();
 
         sessions.Single(session => session.SessionId == SeedConstants.ScheduleTestRecurringMonScheduledId)
             .PatternId.Should().Be(SeedConstants.PatternRecurringEditId);

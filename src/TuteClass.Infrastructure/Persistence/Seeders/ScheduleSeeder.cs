@@ -149,8 +149,7 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
                     EndDateTime = end,
                     Location = location,
                     MeetingLink = meetingLink,
-                    Status = SessionStatusFor(start, end, now, i),
-                    CancellationReason = i == 2 && end < now ? "Giáo viên bận việc đột xuất" : null,
+                    Status = SessionStatusFor(end, now),
                     CreatedAt = now,
                     IsDeleted = false
                 });
@@ -174,6 +173,20 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
         }
 
         await db.SaveChangesAsync(cancellationToken);
+
+        if (offsetsFromMonday.Length > 2)
+        {
+            var deletedSessionId = SessionId(patternId, 2);
+            var deletedSession = await db.ClassSessions
+                .IgnoreQueryFilters()
+                .SingleAsync(session => session.SessionId == deletedSessionId, cancellationToken);
+            if (deletedSession.EndDateTime < now)
+            {
+                deletedSession.Status = SessionStatus.Scheduled.ToString();
+                deletedSession.IsDeleted = true;
+                await db.SaveChangesAsync(cancellationToken);
+            }
+        }
     }
 
     private static async Task SeedSessionEditApiTestDataAsync(
@@ -228,15 +241,14 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
             },
             new ClassSession
             {
-                SessionId = SeedConstants.ScheduleTestCancelledSessionId,
+                SessionId = SeedConstants.ScheduleTestDeletedSessionId,
                 ClassId = SeedConstants.ClassToan9Id,
                 PatternId = null,
                 StartDateTime = ToUtc(nextMondayVn.AddDays(2).AddHours(8)),
                 EndDateTime = ToUtc(nextMondayVn.AddDays(2).AddHours(9).AddMinutes(30)),
-                Location = "Phòng Test Cancelled",
+                Location = "Phòng Test Deleted",
                 MeetingLink = null,
-                Status = SessionStatus.Cancelled.ToString(),
-                CancellationReason = "Dữ liệu test API sửa buổi học",
+                Status = SessionStatus.Scheduled.ToString(),
                 CreatedAt = now,
                 IsDeleted = false
             },
@@ -298,6 +310,15 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
             });
         }
 
+        await db.SaveChangesAsync(cancellationToken);
+
+        var deletedSession = await db.ClassSessions
+            .IgnoreQueryFilters()
+            .SingleAsync(
+                session => session.SessionId == SeedConstants.ScheduleTestDeletedSessionId,
+                cancellationToken);
+        deletedSession.Status = SessionStatus.Scheduled.ToString();
+        deletedSession.IsDeleted = true;
         await db.SaveChangesAsync(cancellationToken);
     }
 
@@ -492,13 +513,8 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
         });
     }
 
-    private static string SessionStatusFor(DateTime start, DateTime end, DateTime now, int index)
+    private static string SessionStatusFor(DateTime end, DateTime now)
     {
-        if (index == 2 && end < now)
-        {
-            return SessionStatus.Cancelled.ToString();
-        }
-
         if (end < now)
         {
             return SessionStatus.Completed.ToString();

@@ -9,6 +9,6 @@ public sealed record ReconcileSessionUpdate(
 public sealed record ReconcileSessionPlan(
     IReadOnlyList<ClassSession> Keep,
     IReadOnlyList<ReconcileSessionUpdate> Update,
-    IReadOnlyList<ClassSession> Cancel,
+    IReadOnlyList<ClassSession> Delete,
     IReadOnlyList<ScheduleOccurrence> Create);
 

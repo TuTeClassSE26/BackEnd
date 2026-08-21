@@ -1626,10 +1626,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("CancellationReason")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
                     b.Property<Guid>("ClassId")
                         .HasColumnType("uuid");
 
@@ -1680,7 +1676,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_ClassSessions_ClassId_StartDateTime")
                         .HasFilter("\"IsDeleted\" = false");
 
-                    b.ToTable("ClassSessions", (string)null);
+                    b.ToTable("ClassSessions", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ClassSessions_Status", "\"Status\" IN ('Scheduled', 'Completed')");
+                        });
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.Lesson", b =>

@@ -6,5 +6,5 @@ public sealed record UpdatePatternResultDto(
     int KeptCount,
     int UpdatedCount,
     int CreatedCount,
-    int CancelledCount,
+    int DeletedCount,
     string Message);
