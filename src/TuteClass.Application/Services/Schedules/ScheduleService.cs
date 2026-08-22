@@ -52,7 +52,7 @@ public sealed class ScheduleService(
                 "Calendar config rejected; ClassId is empty. RequestedByUserId={RequestedByUserId}, Outcome={Outcome}",
                 currentUser.UserId,
                 "Schedule.CalendarConfig.ClassIdRequired");
-            throw new BadRequestException("ClassId is required.", "Schedule.CalendarConfig.ClassIdRequired");
+            throw new BadRequestException("Mã lớp học không được để trống.", "Schedule.CalendarConfig.ClassIdRequired");
         }
 
         var classEntity = await EnsureClassParticipantAsync(classId, cancellationToken);
@@ -107,6 +107,48 @@ public sealed class ScheduleService(
         return MapSessionDetail(session);
     }
 
+    public async Task<DeleteSessionResultDto> DeleteSessionAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureSessionId(sessionId);
+
+        var user = await GetCurrentUserAsync(cancellationToken);
+        var session = await scheduleRepository.GetSessionWithDetailsAsync(
+                sessionId,
+                asNoTracking: false,
+                cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassSession), sessionId);
+
+        EnsureTeacherOwnsSessionClass(user, session);
+
+        var effectiveStatus = ResolveEffectiveStatus(session);
+        if (string.Equals(effectiveStatus, SessionStatus.Completed.ToString(), StringComparison.Ordinal))
+        {
+            throw new BadRequestException(
+                "Buổi học đã hoàn thành, không thể xóa.",
+                "Schedule.Session.CompletedCannotBeDeleted");
+        }
+
+        if (session.EndDateTime <= DateTime.UtcNow)
+        {
+            throw new BadRequestException(
+                "Buổi học đã qua khung giờ, không thể xóa.",
+                "Schedule.Session.PastCannotBeDeleted");
+        }
+
+        session.IsDeleted = true;
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Schedule session deleted; DeletedByUserId={DeletedByUserId}, SessionId={SessionId}, ClassId={ClassId}",
+            user.UserId,
+            session.SessionId,
+            session.ClassId);
+
+        return new DeleteSessionResultDto(session.SessionId, "Xóa buổi học thành công.");
+    }
+
     public async Task<SessionDetailDto> UpdateSessionAsync(
         Guid sessionId,
         UpdateSessionInput input,
@@ -127,14 +169,14 @@ public sealed class ScheduleService(
         if (string.Equals(session.Status, SessionStatus.Completed.ToString(), StringComparison.Ordinal))
         {
             throw new ConflictException(
-                "Completed sessions cannot be reordered.",
+                "Buổi học đã hoàn thành không thể chỉnh sửa.",
                 SequenceLockedCode);
         }
 
         if (!string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal))
         {
             throw new BadRequestException(
-                "Only scheduled sessions can be edited.",
+                "Chỉ buổi học đã xếp lịch mới có thể chỉnh sửa.",
                 InvalidStatusCode);
         }
 
@@ -162,7 +204,7 @@ public sealed class ScheduleService(
                 string.Equals(item.Status, SessionStatus.Completed.ToString(), StringComparison.Ordinal)))
         {
             throw new ConflictException(
-                "The session sequence contains a completed session and cannot be reordered.",
+                "Chuỗi buổi học chứa buổi đã hoàn thành, không thể sắp xếp lại.",
                 SequenceLockedCode);
         }
 
@@ -444,14 +486,14 @@ public sealed class ScheduleService(
         if (!string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal))
         {
             throw new BadRequestException(
-                "Only scheduled sessions can be converted to a recurring pattern.",
+                "Chỉ buổi học đã xếp lịch mới có thể chuyển thành lịch lặp lại.",
                 InvalidStatusCode);
         }
 
         if (session.PatternId is not null)
         {
             throw new BadRequestException(
-                "Session already belongs to a recurring pattern.",
+                "Buổi học này đã thuộc về một lịch lặp lại trước đó.",
                 AlreadyRecurringCode);
         }
 
@@ -506,7 +548,7 @@ public sealed class ScheduleService(
                     cancellationToken))
             {
                 throw new ConflictException(
-                    "The teacher already has another session during this time.",
+                    "Giáo viên đã có một buổi học khác trong khung giờ này.",
                     OverlapCode);
             }
         }
@@ -519,7 +561,7 @@ public sealed class ScheduleService(
                     pendingSlots[i].End > pendingSlots[j].Start)
                 {
                     throw new ConflictException(
-                        "The teacher already has another session during this time.",
+                        "Giáo viên đã có một buổi học khác trong khung giờ này.",
                         OverlapCode);
                 }
             }
@@ -602,7 +644,7 @@ public sealed class ScheduleService(
 
         if (endDate < startDate)
         {
-            throw new BadRequestException("EndDate must be greater than or equal to StartDate.", "Schedule.InvalidDateRange");
+            throw new BadRequestException("Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu.", "Schedule.InvalidDateRange");
         }
 
         var userId = currentUser.UserId.Value;
@@ -621,7 +663,7 @@ public sealed class ScheduleService(
         {
             if (!accessibleClasses.Any(c => c.ClassId == classId.Value))
             {
-                throw new ForbiddenException("You do not have access to this class.");
+                throw new ForbiddenException("Bạn không có quyền truy cập vào lớp học này.");
             }
             targetClassIds = [classId.Value];
         }
@@ -659,7 +701,7 @@ public sealed class ScheduleService(
                 LocationDisplay: locationDisplay,
                 Location: s.Location,
                 MeetingLink: s.MeetingLink,
-                Status: s.Status,
+                Status: ResolveEffectiveStatus(s),
                 IsFocused: isFocused,
                 IsMuted: isMuted
             );
@@ -713,7 +755,7 @@ public sealed class ScheduleService(
 
         if (user.TeacherProfile is null || classEntity.TeacherId != user.TeacherProfile.TeacherId)
         {
-            throw new ForbiddenException("Only the teacher who owns this class can create schedules.");
+            throw new ForbiddenException("Chỉ giáo viên sở hữu lớp học này mới có quyền tạo lịch học.");
         }
 
         if (!input.IsRecurring)
@@ -768,7 +810,7 @@ public sealed class ScheduleService(
                     cancellationToken))
             {
                 throw new ConflictException(
-                    "The teacher already has another session during this time.",
+                    "Giáo viên đã có một buổi học khác trong khung giờ này.",
                     OverlapCode);
             }
         }
@@ -781,7 +823,7 @@ public sealed class ScheduleService(
                     pendingSlots[i].EndDateTime > pendingSlots[j].StartDateTime)
                 {
                     throw new ConflictException(
-                        "The teacher already has another session during this time.",
+                        "Giáo viên đã có một buổi học khác trong khung giờ này.",
                         OverlapCode);
                 }
             }
@@ -1324,7 +1366,7 @@ public sealed class ScheduleService(
             "Calendar config denied; user is not a participant. RequestedByUserId={RequestedByUserId}, ClassId={ClassId}",
             userId,
             classId);
-        throw new ForbiddenException("You do not have access to this class.");
+        throw new ForbiddenException("Bạn không có quyền truy cập vào lớp học này.");
     }
 
     private async Task<User> GetCurrentUserAsync(CancellationToken cancellationToken)
@@ -1366,7 +1408,7 @@ public sealed class ScheduleService(
             "Schedule session access denied; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}",
             user.UserId,
             classEntity.ClassId);
-        throw new ForbiddenException("You do not have access to this session.");
+        throw new ForbiddenException("Bạn không có quyền truy cập vào buổi học này.");
     }
 
     private static void EnsureTeacherOwnsSessionClass(User user, ClassSession session)
@@ -1374,7 +1416,7 @@ public sealed class ScheduleService(
         if (user.TeacherProfile is null ||
             session.Class.TeacherId != user.TeacherProfile.TeacherId)
         {
-            throw new ForbiddenException("Only the teacher who owns this class can edit the session.");
+            throw new ForbiddenException("Chỉ giáo viên sở hữu lớp học mới có quyền thực hiện thao tác trên buổi học.");
         }
     }
 
@@ -1383,7 +1425,7 @@ public sealed class ScheduleService(
         if (user.TeacherProfile is null ||
             pattern.Class.TeacherId != user.TeacherProfile.TeacherId)
         {
-            throw new ForbiddenException("Only the teacher who owns this class can edit the schedule pattern.");
+            throw new ForbiddenException("Chỉ giáo viên sở hữu lớp học mới có quyền chỉnh sửa lịch lặp.");
         }
     }
 
@@ -1395,7 +1437,7 @@ public sealed class ScheduleService(
     {
         if (patternId == Guid.Empty)
         {
-            throw new BadRequestException("PatternId is required.", InvalidPatternIdCode);
+            throw new BadRequestException("Mã lịch lặp không được để trống.", InvalidPatternIdCode);
         }
     }
 
@@ -1403,7 +1445,7 @@ public sealed class ScheduleService(
     {
         if (sessionId == Guid.Empty)
         {
-            throw new BadRequestException("SessionId is required.", InvalidSessionIdCode);
+            throw new BadRequestException("Mã buổi học không được để trống.", InvalidSessionIdCode);
         }
     }
 
@@ -1420,7 +1462,7 @@ public sealed class ScheduleService(
             session.PatternId,
             session.StartDateTime,
             session.EndDateTime,
-            session.Status,
+            ResolveEffectiveStatus(session),
             session.Location,
             session.MeetingLink,
             session.Class.ClassSettings?.SessionDurationMinutes
@@ -1432,6 +1474,17 @@ public sealed class ScheduleService(
                     session.Lesson.Title,
                     session.Lesson.ContentSummary,
                     session.Lesson.TeacherNote));
+
+    private static string ResolveEffectiveStatus(ClassSession session)
+    {
+        if (string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal) &&
+            session.EndDateTime <= DateTime.UtcNow)
+        {
+            return SessionStatus.Completed.ToString();
+        }
+
+        return session.Status;
+    }
 
     private static string? NormalizeNullable(string? value)
         => string.IsNullOrWhiteSpace(value) ? null : value.Trim();

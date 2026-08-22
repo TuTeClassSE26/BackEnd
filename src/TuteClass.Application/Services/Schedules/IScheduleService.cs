@@ -46,4 +46,8 @@ public interface IScheduleService
         Guid sessionId,
         ConvertToRecurringInput input,
         CancellationToken cancellationToken = default);
+
+    Task<DeleteSessionResultDto> DeleteSessionAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default);
 }
