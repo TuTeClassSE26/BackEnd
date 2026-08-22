@@ -32,7 +32,7 @@ public sealed class ScheduleServiceTests
         var act = () => sut.GetCalendarConfigAsync(Guid.Empty);
 
         await act.Should().ThrowAsync<BadRequestException>()
-            .WithMessage("ClassId is required.");
+            .WithMessage("Mã lớp học không được để trống.");
     }
 
     [Fact]
@@ -168,7 +168,7 @@ public sealed class ScheduleServiceTests
         var act = () => sut.GetCalendarConfigAsync(classId);
 
         await act.Should().ThrowAsync<ForbiddenException>()
-            .WithMessage("You do not have access to this class.");
+            .WithMessage("Bạn không có quyền truy cập vào lớp học này.");
     }
 
     [Fact]
@@ -1625,6 +1625,188 @@ public sealed class ScheduleServiceTests
             .ReturnsAsync(user);
         return users;
     }
+
+    #region DeleteSession tests
+
+    [Fact]
+    public async Task DeleteSession_EmptySessionId_ThrowsBadRequest()
+    {
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            Mock.Of<IUserRepository>(),
+            MockCurrentUser.CreateAuthenticated(Guid.NewGuid()).Object);
+
+        var act = () => sut.DeleteSessionAsync(Guid.Empty);
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .WithMessage("Mã buổi học không được để trống.");
+    }
+
+    [Fact]
+    public async Task DeleteSession_SessionNotFound_ThrowsNotFoundException()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var user = CreateTeacherUser(userId, teacherId);
+        var users = CreateUserRepository(user);
+
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            users.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object);
+
+        var act = () => sut.DeleteSessionAsync(Guid.NewGuid());
+
+        await act.Should().ThrowAsync<NotFoundException>();
+    }
+
+    [Fact]
+    public async Task DeleteSession_UserNotTeacherOwner_ThrowsForbiddenException()
+    {
+        var session = CreateSession();
+        var userId = Guid.NewGuid();
+        var differentTeacherId = Guid.NewGuid();
+        var user = CreateTeacherUser(userId, differentTeacherId);
+        var users = CreateUserRepository(user);
+
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            users.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var act = () => sut.DeleteSessionAsync(session.SessionId);
+
+        await act.Should().ThrowAsync<ForbiddenException>()
+            .WithMessage("Chỉ giáo viên sở hữu lớp học mới có quyền thực hiện thao tác trên buổi học.");
+    }
+
+    [Fact]
+    public async Task DeleteSession_SessionCompleted_ThrowsBadRequestException()
+    {
+        var session = CreateSession();
+        session.Status = SessionStatus.Completed.ToString();
+        session.StartDateTime = DateTime.UtcNow.AddHours(2);
+        session.EndDateTime = DateTime.UtcNow.AddHours(3);
+
+        var userId = Guid.NewGuid();
+        var teacherId = session.Class.TeacherId;
+        var user = CreateTeacherUser(userId, teacherId);
+        var users = CreateUserRepository(user);
+
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            users.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var act = () => sut.DeleteSessionAsync(session.SessionId);
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .WithMessage("Buổi học đã hoàn thành, không thể xóa.");
+    }
+
+    [Fact]
+    public async Task DeleteSession_SessionPastEndTime_ThrowsBadRequestException()
+    {
+        var session = CreateSession();
+        session.Status = SessionStatus.Scheduled.ToString();
+        session.StartDateTime = DateTime.UtcNow.AddHours(-2);
+        session.EndDateTime = DateTime.UtcNow.AddHours(-1);
+
+        var userId = Guid.NewGuid();
+        var teacherId = session.Class.TeacherId;
+        var user = CreateTeacherUser(userId, teacherId);
+        var users = CreateUserRepository(user);
+
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            users.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var act = () => sut.DeleteSessionAsync(session.SessionId);
+
+        await act.Should().ThrowAsync<BadRequestException>();
+    }
+
+    [Fact]
+    public async Task DeleteSession_ValidFutureScheduledSession_SoftDeletesAndSaves()
+    {
+        var session = CreateSession();
+        session.Status = SessionStatus.Scheduled.ToString();
+        session.StartDateTime = DateTime.UtcNow.AddDays(1);
+        session.EndDateTime = DateTime.UtcNow.AddDays(1).AddHours(2);
+
+        var userId = Guid.NewGuid();
+        var teacherId = session.Class.TeacherId;
+        var user = CreateTeacherUser(userId, teacherId);
+        var users = CreateUserRepository(user);
+
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+
+        var unitOfWork = new Mock<IUnitOfWork>();
+
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            users.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+
+        var result = await sut.DeleteSessionAsync(session.SessionId);
+
+        result.Should().NotBeNull();
+        result.SessionId.Should().Be(session.SessionId);
+        result.Message.Should().Be("Xóa buổi học thành công.");
+        session.IsDeleted.Should().BeTrue();
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task GetSession_PastSession_ReturnsCompletedStatus()
+    {
+        var session = CreateSession();
+        session.Status = SessionStatus.Scheduled.ToString();
+        session.StartDateTime = DateTime.UtcNow.AddHours(-3);
+        session.EndDateTime = DateTime.UtcNow.AddHours(-1);
+
+        var userId = Guid.NewGuid();
+        var teacherId = session.Class.TeacherId;
+        var user = CreateTeacherUser(userId, teacherId);
+        var users = CreateUserRepository(user);
+
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            users.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var result = await sut.GetSessionAsync(session.SessionId);
+
+        result.Should().NotBeNull();
+        result.Status.Should().Be(SessionStatus.Completed.ToString());
+    }
+
+    #endregion
 
     private static User CreateTeacherUser(Guid userId, Guid teacherId)
         => new()

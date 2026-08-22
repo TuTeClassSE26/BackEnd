@@ -117,6 +117,21 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
     }
 
     [Authorize(Roles = RoleNames.Teacher)]
+    [HttpDelete("sessions/{sessionId:guid}")]
+    [ProducesResponseType(typeof(DeleteSessionResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<DeleteSessionResultDto>> DeleteSession(
+        Guid sessionId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.DeleteSessionAsync(sessionId, cancellationToken);
+        return Ok(result);
+    }
+
+    [Authorize(Roles = RoleNames.Teacher)]
     [HttpPost("sessions/{sessionId:guid}/convert-to-recurring")]
     [ProducesResponseType(typeof(ConvertToRecurringResultDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
