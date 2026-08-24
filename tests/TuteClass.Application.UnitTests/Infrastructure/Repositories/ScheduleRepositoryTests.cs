@@ -15,16 +15,24 @@ namespace TuteClass.Application.UnitTests.Infrastructure.Repositories;
 public sealed class ScheduleRepositoryTests
 {
     [Fact]
-    public void ClassSessionModel_AllowsOnlyScheduledAndCompletedStatuses()
+    public void ClassSessionModel_AllowsCancelledStatusAndReason()
     {
         using var db = CreateDbContext();
 
         var entityType = db.GetService<IDesignTimeModel>().Model.FindEntityType(typeof(ClassSession));
-        var constraint = entityType!.GetCheckConstraints()
+        entityType.Should().NotBeNull();
+        var sessionEntityType = entityType!;
+        var constraint = sessionEntityType.GetCheckConstraints()
             .Single(item => item.Name == "CK_ClassSessions_Status");
 
-        constraint.Sql.Should().Be("\"Status\" IN ('Scheduled', 'Completed')");
-        Enum.GetValues<SessionStatus>().Should().Equal(SessionStatus.Scheduled, SessionStatus.Completed);
+        constraint.Sql.Should().Be("\"Status\" IN ('Scheduled', 'Completed', 'Cancelled')");
+        Enum.GetValues<SessionStatus>().Should().Equal(
+            SessionStatus.Scheduled,
+            SessionStatus.Completed,
+            SessionStatus.Cancelled);
+        var cancellationReason = sessionEntityType.FindProperty(nameof(ClassSession.CancellationReason));
+        cancellationReason.Should().NotBeNull();
+        cancellationReason!.GetMaxLength().Should().Be(500);
     }
 
     [Fact]
@@ -33,6 +41,8 @@ public sealed class ScheduleRepositoryTests
         await using var db = CreateDbContext();
         var classEntity = CreateClass();
         var visible = CreateSession(classEntity, Utc(1, 0), Utc(2, 30));
+        visible.Status = SessionStatus.Cancelled.ToString();
+        visible.CancellationReason = "Teacher unavailable";
         visible.Lesson = new Lesson
         {
             LessonId = Guid.NewGuid(),
@@ -53,6 +63,8 @@ public sealed class ScheduleRepositoryTests
         result.Class.Teacher.TeacherId.Should().Be(classEntity.TeacherId);
         result.Class.ClassSettings.Should().NotBeNull();
         result.Lesson.Should().NotBeNull();
+        result.Status.Should().Be(SessionStatus.Cancelled.ToString());
+        result.CancellationReason.Should().Be("Teacher unavailable");
         deletedResult.Should().BeNull();
     }
 
@@ -63,6 +75,7 @@ public sealed class ScheduleRepositoryTests
         var classEntity = CreateClass();
         var current = CreateSession(classEntity, Utc(1, 0), Utc(2, 30));
         var overlap = CreateSession(classEntity, Utc(3, 0), Utc(4, 30));
+        overlap.Status = SessionStatus.Cancelled.ToString();
         var deletedByBusinessRule = CreateSession(classEntity, Utc(5, 0), Utc(6, 30));
         deletedByBusinessRule.IsDeleted = true;
         var deleted = CreateSession(classEntity, Utc(7, 0), Utc(8, 30));
@@ -172,6 +185,7 @@ public sealed class ScheduleRepositoryTests
         await using var db = CreateDbContext();
         var classEntity = CreateClass();
         var visible = CreateSession(classEntity, Utc(1, 0), Utc(2, 0));
+        visible.Status = SessionStatus.Cancelled.ToString();
         var deleted = CreateSession(classEntity, Utc(3, 0), Utc(4, 0));
         deleted.IsDeleted = true;
         db.AddRange(classEntity, visible, deleted);
@@ -183,7 +197,28 @@ public sealed class ScheduleRepositoryTests
             Utc(0, 0),
             Utc(5, 0));
 
-        result.Should().ContainSingle(session => session.SessionId == visible.SessionId);
+        result.Should().ContainSingle(session =>
+            session.SessionId == visible.SessionId &&
+            session.Status == SessionStatus.Cancelled.ToString());
+    }
+
+    [Fact]
+    public async Task HasConflictingSessionAsync_CancelledSessionKeepsItsSlot()
+    {
+        await using var db = CreateDbContext();
+        var classEntity = CreateClass();
+        var cancelled = CreateSession(classEntity, Utc(1, 0), Utc(2, 30));
+        cancelled.Status = SessionStatus.Cancelled.ToString();
+        db.AddRange(classEntity, cancelled);
+        await db.SaveChangesAsync();
+        var repository = new ScheduleRepository(db);
+
+        var result = await repository.HasConflictingSessionAsync(
+            classEntity.ClassId,
+            Utc(1, 30),
+            Utc(2, 0));
+
+        result.Should().BeTrue();
     }
 
     private static SchedulePattern CreatePattern(ClassEntity classEntity)

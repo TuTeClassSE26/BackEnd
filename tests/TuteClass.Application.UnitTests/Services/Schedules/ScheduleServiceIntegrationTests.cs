@@ -1,7 +1,9 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
 using TuteClass.Application.Common.Exceptions;
+using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Services.Schedules;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Application.Services.Schedules.Validators;
@@ -139,17 +141,24 @@ public sealed class ScheduleServiceIntegrationTests
     }
 
     private static ScheduleService CreateService(ApplicationDbContext db, Guid userId)
-        => new(
+    {
+        var clock = Mock.Of<IDateTime>(value =>
+            value.UtcNow == new DateTime(2026, 8, 1, 0, 0, 0, DateTimeKind.Utc));
+
+        return new ScheduleService(
             new ScheduleRepository(db),
             new ClassRepository(db),
             new UserRepository(db),
             db,
             new UpdateSessionInputValidator(),
-            new UpdatePatternInputValidator(),
+            new UpdateSessionStatusInputValidator(),
+            new UpdatePatternInputValidator(clock),
             new ConvertToRecurringInputValidator(),
             MockCurrentUser.CreateAuthenticated(userId).Object,
+            clock,
             new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);
+    }
 
     private static ApplicationDbContext CreateDbContext()
     {

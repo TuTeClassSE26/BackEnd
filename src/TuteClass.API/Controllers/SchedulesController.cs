@@ -117,6 +117,26 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
     }
 
     [Authorize(Roles = RoleNames.Teacher)]
+    [HttpPatch("sessions/{sessionId:guid}/status")]
+    [ProducesResponseType(typeof(SessionDetailDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<SessionDetailDto>> UpdateSessionStatus(
+        Guid sessionId,
+        [FromBody] UpdateSessionStatusRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.UpdateSessionStatusAsync(
+            sessionId,
+            request.ToInput(),
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [Authorize(Roles = RoleNames.Teacher)]
     [HttpDelete("sessions/{sessionId:guid}")]
     [ProducesResponseType(typeof(DeleteSessionResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

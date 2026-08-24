@@ -277,6 +277,20 @@ public sealed class ScheduleSeeder(ILogger<ScheduleSeeder> logger) : IDataSeeder
                 Status = SessionStatus.Scheduled.ToString(),
                 CreatedAt = now,
                 IsDeleted = false
+            },
+            new ClassSession
+            {
+                SessionId = SeedConstants.ScheduleTestCancelledSessionId,
+                ClassId = SeedConstants.ClassToan9Id,
+                PatternId = null,
+                StartDateTime = ToUtc(nextMondayVn.AddDays(3).AddHours(8)),
+                EndDateTime = ToUtc(nextMondayVn.AddDays(3).AddHours(9).AddMinutes(30)),
+                Location = "Phòng Test Cancelled",
+                MeetingLink = null,
+                Status = SessionStatus.Cancelled.ToString(),
+                CancellationReason = "Giáo viên bận công việc đột xuất",
+                CreatedAt = now,
+                IsDeleted = false
             }
         };
 

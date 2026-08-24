@@ -25,16 +25,21 @@ public sealed class ScheduleService(
     IUserRepository userRepository,
     IUnitOfWork unitOfWork,
     IValidator<UpdateSessionInput> updateSessionInputValidator,
+    IValidator<UpdateSessionStatusInput> updateSessionStatusInputValidator,
     IValidator<UpdatePatternInput> updatePatternInputValidator,
     IValidator<ConvertToRecurringInput> convertToRecurringInputValidator,
     ICurrentUser currentUser,
+    IDateTime dateTime,
     IValidator<CreateScheduleInput> createScheduleValidator,
     ILogger<ScheduleService> logger) : IScheduleService
 {
     private const string InvalidSessionIdCode = "Schedule.Session.SessionIdRequired";
     private const string InvalidPatternIdCode = "Schedule.Pattern.PatternIdRequired";
     private const string InvalidStatusCode = "Schedule.Session.InvalidStatus";
+    private const string InvalidStatusTransitionCode = "Schedule.Session.InvalidStatusTransition";
+    private const string StatusLockedCode = "Schedule.Session.StatusLocked";
     private const string SequenceLockedCode = "Schedule.Session.SequenceLocked";
+    private const string PastCannotBeScheduledCode = "Schedule.Session.PastCannotBeScheduled";
     private const string AlreadyRecurringCode = "Schedule.Session.AlreadyRecurring";
     private const string OverlapCode = "Schedule.Session.Overlap";
     private const int PatternMaxWeeksCap = 52;
@@ -130,7 +135,14 @@ public sealed class ScheduleService(
                 "Schedule.Session.CompletedCannotBeDeleted");
         }
 
-        if (session.EndDateTime <= DateTime.UtcNow)
+        if (!string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal))
+        {
+            throw new BadRequestException(
+                "Chỉ buổi học đã xếp lịch mới có thể xóa.",
+                InvalidStatusCode);
+        }
+
+        if (session.EndDateTime <= dateTime.UtcNow)
         {
             throw new BadRequestException(
                 "Buổi học đã qua khung giờ, không thể xóa.",
@@ -158,6 +170,39 @@ public sealed class ScheduleService(
         await updateSessionInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
 
         var user = await GetCurrentUserAsync(cancellationToken);
+        SessionDetailDto? result = null;
+
+        try
+        {
+            await unitOfWork.ExecuteInTransactionAsync(
+                async transactionCancellationToken =>
+                {
+                    result = await UpdateSessionInTransactionAsync(
+                        sessionId,
+                        input,
+                        user,
+                        dateTime.UtcNow,
+                        transactionCancellationToken);
+                },
+                cancellationToken);
+        }
+        catch (TransactionConflictException)
+        {
+            throw new ConflictException(
+                "Giáo viên đã có một buổi học khác trong khung giờ này.",
+                OverlapCode);
+        }
+
+        return result ?? throw new InvalidOperationException("The session update transaction did not return a result.");
+    }
+
+    private async Task<SessionDetailDto> UpdateSessionInTransactionAsync(
+        Guid sessionId,
+        UpdateSessionInput input,
+        User user,
+        DateTime utcNow,
+        CancellationToken cancellationToken)
+    {
         var session = await scheduleRepository.GetSessionWithDetailsAsync(
                 sessionId,
                 asNoTracking: false,
@@ -184,6 +229,8 @@ public sealed class ScheduleService(
             input.StartDateTime,
             input.EndDateTime);
 
+        EnsureFutureScheduleStart(input.StartDateTime, utcNow);
+
         var rangeStart = session.StartDateTime <= input.StartDateTime
             ? session.StartDateTime
             : input.StartDateTime;
@@ -200,11 +247,10 @@ public sealed class ScheduleService(
             affectedSessions.Add(session);
         }
 
-        if (affectedSessions.Any(item =>
-                string.Equals(item.Status, SessionStatus.Completed.ToString(), StringComparison.Ordinal)))
+        if (affectedSessions.Any(item => IsLockedSequenceSession(item, utcNow)))
         {
             throw new ConflictException(
-                "Chuỗi buổi học chứa buổi đã hoàn thành, không thể sắp xếp lại.",
+                "Chuỗi buổi học chứa buổi đã hoàn thành hoặc đã nghỉ, không thể sắp xếp lại.",
                 SequenceLockedCode);
         }
 
@@ -249,6 +295,107 @@ public sealed class ScheduleService(
         return MapSessionDetail(session);
     }
 
+    public async Task<SessionDetailDto> UpdateSessionStatusAsync(
+        Guid sessionId,
+        UpdateSessionStatusInput input,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureSessionId(sessionId);
+        await updateSessionStatusInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
+
+        var cancelledStatus = SessionStatus.Cancelled.ToString();
+        var scheduledStatus = SessionStatus.Scheduled.ToString();
+        if (!string.Equals(input.Status, cancelledStatus, StringComparison.Ordinal) &&
+            !string.Equals(input.Status, scheduledStatus, StringComparison.Ordinal))
+        {
+            throw new BadRequestException(
+                "Trạng thái buổi học đích không được hỗ trợ.",
+                InvalidStatusTransitionCode);
+        }
+
+        var user = await GetCurrentUserAsync(cancellationToken);
+        var session = await scheduleRepository.GetSessionWithDetailsAsync(
+                sessionId,
+                asNoTracking: false,
+                cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassSession), sessionId);
+
+        EnsureTeacherOwnsSessionClass(user, session);
+
+        var effectiveStatus = ResolveEffectiveStatus(session);
+        if (string.Equals(effectiveStatus, input.Status, StringComparison.Ordinal))
+        {
+            return MapSessionDetail(session);
+        }
+
+        if (string.Equals(effectiveStatus, SessionStatus.Completed.ToString(), StringComparison.Ordinal) ||
+            session.EndDateTime <= dateTime.UtcNow)
+        {
+            throw new ConflictException(
+                "Buổi học đã kết thúc hoặc trạng thái đã bị khóa.",
+                StatusLockedCode);
+        }
+
+        if (string.Equals(session.Status, scheduledStatus, StringComparison.Ordinal) &&
+            string.Equals(input.Status, cancelledStatus, StringComparison.Ordinal))
+        {
+            session.Status = cancelledStatus;
+            session.CancellationReason = NormalizeNullable(input.CancellationReason);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        else if (string.Equals(session.Status, cancelledStatus, StringComparison.Ordinal) &&
+                 string.Equals(input.Status, scheduledStatus, StringComparison.Ordinal))
+        {
+            var originalCancellationReason = session.CancellationReason;
+            try
+            {
+                await unitOfWork.ExecuteInTransactionAsync(
+                    async transactionCancellationToken =>
+                    {
+                        if (await scheduleRepository.HasTeacherOverlapAsync(
+                                session.Class.TeacherId,
+                                session.SessionId,
+                                session.StartDateTime,
+                                session.EndDateTime,
+                                transactionCancellationToken))
+                        {
+                            throw new ConflictException(
+                                "Không thể khôi phục vì giáo viên đã có buổi học khác trong khung giờ này.",
+                                OverlapCode);
+                        }
+
+                        session.Status = scheduledStatus;
+                        session.CancellationReason = null;
+                        await unitOfWork.SaveChangesAsync(transactionCancellationToken);
+                    },
+                    cancellationToken);
+            }
+            catch (TransactionConflictException)
+            {
+                session.Status = cancelledStatus;
+                session.CancellationReason = originalCancellationReason;
+                throw new ConflictException(
+                    "Không thể khôi phục vì lịch vừa được cập nhật đồng thời.",
+                    OverlapCode);
+            }
+        }
+        else
+        {
+            throw new BadRequestException(
+                "Không thể chuyển buổi học sang trạng thái đã chọn.",
+                InvalidStatusTransitionCode);
+        }
+
+        logger.LogInformation(
+            "Schedule session status updated; UpdatedByUserId={UpdatedByUserId}, SessionId={SessionId}, ClassId={ClassId}, Status={Status}",
+            user.UserId,
+            session.SessionId,
+            session.ClassId,
+            session.Status);
+
+        return MapSessionDetail(session);
+    }
+
     #endregion
 
     #region Quản lý mẫu lịch lặp
@@ -271,7 +418,7 @@ public sealed class ScheduleService(
 
         var representative = await scheduleRepository.GetRepresentativeSessionForPatternAsync(
             patternId,
-            DateTime.UtcNow,
+            dateTime.UtcNow,
             cancellationToken);
 
         var dto = new PatternDetailDto(
@@ -305,6 +452,39 @@ public sealed class ScheduleService(
         await updatePatternInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
 
         var user = await GetCurrentUserAsync(cancellationToken);
+        UpdatePatternResultDto? result = null;
+
+        try
+        {
+            await unitOfWork.ExecuteInTransactionAsync(
+                async transactionCancellationToken =>
+                {
+                    result = await UpdatePatternInTransactionAsync(
+                        patternId,
+                        input,
+                        user,
+                        dateTime.UtcNow,
+                        transactionCancellationToken);
+                },
+                cancellationToken);
+        }
+        catch (TransactionConflictException)
+        {
+            throw new ConflictException(
+                "Giáo viên đã có một buổi học khác trong khung giờ này.",
+                OverlapCode);
+        }
+
+        return result ?? throw new InvalidOperationException("The pattern update transaction did not return a result.");
+    }
+
+    private async Task<UpdatePatternResultDto> UpdatePatternInTransactionAsync(
+        Guid patternId,
+        UpdatePatternInput input,
+        User user,
+        DateTime utcNow,
+        CancellationToken cancellationToken)
+    {
         var pattern = await scheduleRepository.GetPatternWithClassAsync(patternId, cancellationToken)
             ?? throw new NotFoundException(nameof(SchedulePattern), patternId);
 
@@ -313,7 +493,7 @@ public sealed class ScheduleService(
         var classEntity = pattern.Class;
 
         var effectiveFrom = AsUtcDate(
-            (input.EffectiveFrom ?? VietnamDateTime.ToLocalDateTime(DateTime.UtcNow)).Date);
+            (input.EffectiveFrom ?? VietnamDateTime.ToLocalDateTime(utcNow)).Date);
         var requestedStartDate = input.StartDate is null ? (DateTime?)null : AsUtcDate(input.StartDate.Value);
         var daysChanged = !AreDaysOfWeekEquivalent(pattern.DaysOfWeek, input.DaysOfWeek);
         var startDateChanged = requestedStartDate.HasValue && requestedStartDate.Value != pattern.StartDate.Date;
@@ -324,6 +504,7 @@ public sealed class ScheduleService(
         var movableSessions = existingSessions
             .Where(session =>
                 IsScheduledSession(session) &&
+                session.StartDateTime > utcNow &&
                 VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date >= effectiveDate)
             .OrderBy(session => session.StartDateTime)
             .ThenBy(session => session.SessionId)
@@ -344,9 +525,9 @@ public sealed class ScheduleService(
         var sampleEnd = VietnamDateTime.ToUtc(generationStart, endTime);
         ScheduleTimeRangeConstraints.EnsureValidTimeRange(sampleStart, sampleEnd);
 
-        var lockedFutureSessions = existingSessions
+        var reservedSessions = existingSessions
             .Where(session =>
-                string.Equals(session.Status, SessionStatus.Completed.ToString(), StringComparison.Ordinal) &&
+                IsLockedPatternSession(session, utcNow) &&
                 VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date >= effectiveDate)
             .ToList();
         var terminationChanged = HasTerminationChanged(pattern, input);
@@ -371,18 +552,33 @@ public sealed class ScheduleService(
                 input.EndTime,
                 generationStart,
                 nameof(RepeatEndType.AfterOccurrences),
-                (targetOccurrenceCount ?? 0) + lockedFutureSessions.Count,
+                (targetOccurrenceCount ?? 0) + reservedSessions.Count,
                 null);
         var generatedOccurrences = GeneratePatternOccurrences(generationInput);
+        if (generatedOccurrences.Any(occurrence => occurrence.StartDateTime <= utcNow))
+        {
+            throw new ConflictException(
+                "Không thể chuyển buổi học về thời điểm đã qua. Vui lòng chọn ngày và giờ khác.",
+                PastCannotBeScheduledCode);
+        }
+
         var availableOccurrences = generatedOccurrences
-            .Where(occurrence => lockedFutureSessions.All(session =>
+            .Where(occurrence => reservedSessions.All(session =>
                 occurrence.StartDateTime >= session.EndDateTime ||
                 occurrence.EndDateTime <= session.StartDateTime))
             .ToList();
         var occurrences = targetOccurrenceCount.HasValue
             ? availableOccurrences.Take(targetOccurrenceCount.Value).ToList()
             : availableOccurrences;
-        var plan = ReconcileSessions(existingSessions, occurrences, effectiveFrom);
+        var plan = ReconcileSessions(existingSessions, occurrences, effectiveFrom, utcNow);
+
+        if (plan.Update.Any(item => item.Occurrence.StartDateTime <= utcNow) ||
+            plan.Create.Any(occurrence => occurrence.StartDateTime <= utcNow))
+        {
+            throw new ConflictException(
+                "Không thể chuyển buổi học về thời điểm đã qua. Vui lòng chọn ngày và giờ khác.",
+                PastCannotBeScheduledCode);
+        }
         var updatedCount = plan.Update.Count(item =>
             item.Session.StartDateTime != item.Occurrence.StartDateTime ||
             item.Session.EndDateTime != item.Occurrence.EndDateTime);
@@ -957,7 +1153,8 @@ public sealed class ScheduleService(
     private static ReconcileSessionPlan ReconcileSessions(
         IReadOnlyList<ClassSession> existingSessions,
         IReadOnlyList<ScheduleOccurrence> occurrences,
-        DateTime effectiveFrom)
+        DateTime effectiveFrom,
+        DateTime utcNow)
     {
         var effectiveDate = effectiveFrom.Date;
         var keep = new List<ClassSession>();
@@ -969,7 +1166,7 @@ public sealed class ScheduleService(
         {
             var sessionDate = VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date;
             if (sessionDate < effectiveDate ||
-                string.Equals(session.Status, SessionStatus.Completed.ToString(), StringComparison.Ordinal))
+                IsLockedPatternSession(session, utcNow))
             {
                 keep.Add(session);
                 continue;
@@ -999,6 +1196,26 @@ public sealed class ScheduleService(
 
     private static bool IsScheduledSession(ClassSession session)
         => string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal);
+
+    private static bool HasLockedStatus(ClassSession session)
+        => string.Equals(session.Status, SessionStatus.Completed.ToString(), StringComparison.Ordinal) ||
+           string.Equals(session.Status, SessionStatus.Cancelled.ToString(), StringComparison.Ordinal);
+
+    private static bool IsLockedSequenceSession(ClassSession session, DateTime utcNow)
+        => session.StartDateTime <= utcNow || HasLockedStatus(session);
+
+    private static bool IsLockedPatternSession(ClassSession session, DateTime utcNow)
+        => session.StartDateTime <= utcNow || HasLockedStatus(session);
+
+    private static void EnsureFutureScheduleStart(DateTime targetStartDateTime, DateTime utcNow)
+    {
+        if (targetStartDateTime <= utcNow)
+        {
+            throw new ConflictException(
+                "Không thể chuyển buổi học về thời điểm đã qua. Vui lòng chọn ngày và giờ khác.",
+                PastCannotBeScheduledCode);
+        }
+    }
 
     private static DateTime ResolvePatternTargetStart(
         SchedulePattern pattern,
@@ -1453,7 +1670,7 @@ public sealed class ScheduleService(
 
     #region Ánh xạ DTO và chuẩn hóa dữ liệu
 
-    private static SessionDetailDto MapSessionDetail(ClassSession session)
+    private SessionDetailDto MapSessionDetail(ClassSession session)
         => new(
             session.SessionId,
             session.ClassId,
@@ -1465,6 +1682,7 @@ public sealed class ScheduleService(
             ResolveEffectiveStatus(session),
             session.Location,
             session.MeetingLink,
+            session.CancellationReason,
             session.Class.ClassSettings?.SessionDurationMinutes
                 ?? TeachingScheduleDefaults.DefaultSessionDurationMinutes,
             session.Lesson is null
@@ -1475,10 +1693,10 @@ public sealed class ScheduleService(
                     session.Lesson.ContentSummary,
                     session.Lesson.TeacherNote));
 
-    private static string ResolveEffectiveStatus(ClassSession session)
+    private string ResolveEffectiveStatus(ClassSession session)
     {
         if (string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal) &&
-            session.EndDateTime <= DateTime.UtcNow)
+            session.EndDateTime <= dateTime.UtcNow)
         {
             return SessionStatus.Completed.ToString();
         }

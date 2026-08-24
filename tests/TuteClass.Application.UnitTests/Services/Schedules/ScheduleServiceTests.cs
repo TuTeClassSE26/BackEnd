@@ -300,7 +300,7 @@ public sealed class ScheduleServiceTests
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(false);
         var users = CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId));
-        var unitOfWork = new Mock<IUnitOfWork>();
+        var unitOfWork = CreateTransactionalUnitOfWork();
         var sut = CreateSut(
             Mock.Of<IClassRepository>(),
             users.Object,
@@ -322,12 +322,14 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
-    [Fact]
-    public async Task UpdateSession_UnknownStatus_ThrowsBadRequest()
+    [Theory]
+    [InlineData("Draft")]
+    [InlineData("Cancelled")]
+    public async Task UpdateSession_NonScheduledStatus_ThrowsBadRequest(string status)
     {
         var userId = Guid.NewGuid();
         var session = CreateSession();
-        session.Status = "Draft";
+        session.Status = status;
         var (sut, _) = CreateUpdateSut(userId, session);
         var start = Utc(2026, 8, 20, 1, 0);
 
@@ -392,6 +394,7 @@ public sealed class ScheduleServiceTests
     {
         var userId = Guid.NewGuid();
         var session = CreateSession();
+        var originalStart = session.StartDateTime;
         var (sut, schedules) = CreateUpdateSut(userId, session);
         schedules.Setup(x => x.HasTeacherOverlapAsync(
                 session.Class.TeacherId,
@@ -408,6 +411,173 @@ public sealed class ScheduleServiceTests
 
         var exception = await act.Should().ThrowAsync<ConflictException>();
         exception.Which.Code.Should().Be("Schedule.Session.Overlap");
+        session.StartDateTime.Should().Be(originalStart);
+        session.Location.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task UpdateSession_TransactionConflict_ReturnsOverlap()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        var unitOfWork = new Mock<IUnitOfWork>();
+        unitOfWork.Setup(x => x.ExecuteInTransactionAsync(
+                It.IsAny<Func<CancellationToken, Task>>(),
+                It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new TransactionConflictException("conflict", new InvalidOperationException()));
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            Mock.Of<IScheduleRepository>(),
+            unitOfWork.Object);
+
+        var act = () => sut.UpdateSessionAsync(
+            session.SessionId,
+            new UpdateSessionInput(session.StartDateTime, session.EndDateTime, null, null));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.Overlap");
+    }
+
+    [Fact]
+    public async Task UpdateSession_AtElevenPmVietnam_TargetSevenAmSameDay_RejectsWithoutSaving()
+    {
+        var now = Utc(2026, 8, 24, 16, 0);
+        var session = CreateSession();
+        session.StartDateTime = Utc(2026, 8, 25, 1, 0);
+        session.EndDateTime = session.StartDateTime.AddMinutes(90);
+        var userId = Guid.NewGuid();
+        var unitOfWork = CreateTransactionalUnitOfWork();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+        var target = Utc(2026, 8, 24, 0, 0); // 07:00 Vietnam on the same civil day.
+
+        var act = () => sut.UpdateSessionAsync(
+            session.SessionId,
+            new UpdateSessionInput(target, target.AddMinutes(90), "Room B", null));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.PastCannotBeScheduled");
+        session.StartDateTime.Should().Be(Utc(2026, 8, 25, 1, 0));
+        session.Location.Should().BeNull();
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateSession_UnchangedPastStartMetadataOnly_Rejects()
+    {
+        var now = Utc(2026, 8, 24, 16, 0);
+        var session = CreateSession();
+        session.StartDateTime = now.AddHours(-2);
+        session.EndDateTime = now.AddHours(-1);
+        var originalStart = session.StartDateTime;
+        var userId = Guid.NewGuid();
+        var unitOfWork = CreateTransactionalUnitOfWork();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var act = () => sut.UpdateSessionAsync(
+            session.SessionId,
+            new UpdateSessionInput(session.StartDateTime, session.EndDateTime, "New room", null));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.PastCannotBeScheduled");
+        session.StartDateTime.Should().Be(originalStart);
+        session.Location.Should().BeNull();
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateSession_TargetExactlyNowRejects_ButOneTickLaterSucceeds()
+    {
+        var now = Utc(2026, 8, 24, 16, 0);
+        var session = CreateSession();
+        session.StartDateTime = now.AddHours(2);
+        session.EndDateTime = session.StartDateTime.AddMinutes(90);
+        var userId = Guid.NewGuid();
+        var unitOfWork = CreateTransactionalUnitOfWork();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var atBoundary = () => sut.UpdateSessionAsync(
+            session.SessionId,
+            new UpdateSessionInput(now, now.AddMinutes(90), null, null));
+        await atBoundary.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.PastCannotBeScheduled");
+
+        var futureStart = now.AddTicks(1);
+        var result = await sut.UpdateSessionAsync(
+            session.SessionId,
+            new UpdateSessionInput(futureStart, futureStart.AddMinutes(90), null, null));
+
+        result.StartDateTime.Should().Be(futureStart);
+        unitOfWork.Verify(x => x.ExecuteInTransactionAsync(
+            It.IsAny<Func<CancellationToken, Task>>(),
+            It.IsAny<CancellationToken>()), Times.Exactly(2));
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateSession_StartedScheduledSessionMovedToFuture_ThrowsSequenceLocked()
+    {
+        var now = Utc(2026, 8, 24, 16, 0);
+        var session = CreateSession();
+        session.StartDateTime = now.AddMinutes(-15);
+        session.EndDateTime = now.AddMinutes(75);
+        var originalStart = session.StartDateTime;
+        var userId = Guid.NewGuid();
+        var unitOfWork = CreateTransactionalUnitOfWork();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.GetActiveSessionsInClassRangeAsync(
+                session.ClassId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync([session]);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var target = now.AddDays(1);
+        var act = () => sut.UpdateSessionAsync(
+            session.SessionId,
+            new UpdateSessionInput(target, target.AddMinutes(90), null, null));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.SequenceLocked");
+        session.StartDateTime.Should().Be(originalStart);
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Fact]
@@ -512,7 +682,7 @@ public sealed class ScheduleServiceTests
                 It.IsAny<DateTime>(),
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync([first, second, third]);
-        var unitOfWork = new Mock<IUnitOfWork>();
+        var unitOfWork = CreateTransactionalUnitOfWork();
         var sut = CreateSut(
             Mock.Of<IClassRepository>(),
             CreateUserRepository(CreateTeacherUser(userId, first.Class.TeacherId)).Object,
@@ -538,8 +708,11 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
-    [Fact]
-    public async Task UpdateSession_RangeContainsCompleted_ThrowsSequenceLockedWithoutSaving()
+    [Theory]
+    [InlineData(SessionStatus.Completed)]
+    [InlineData(SessionStatus.Cancelled)]
+    public async Task UpdateSession_RangeContainsLockedStatus_ThrowsSequenceLockedWithoutSaving(
+        SessionStatus lockedStatus)
     {
         var userId = Guid.NewGuid();
         var selected = CreateSession();
@@ -550,7 +723,7 @@ public sealed class ScheduleServiceTests
         locked.Class = selected.Class;
         locked.StartDateTime = Utc(2026, 8, 22, 1, 0);
         locked.EndDateTime = Utc(2026, 8, 22, 2, 30);
-        locked.Status = SessionStatus.Completed.ToString();
+        locked.Status = lockedStatus.ToString();
         var schedules = new Mock<IScheduleRepository>();
         schedules.Setup(x => x.GetSessionWithDetailsAsync(selected.SessionId, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync(selected);
@@ -560,7 +733,7 @@ public sealed class ScheduleServiceTests
                 It.IsAny<DateTime>(),
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync([selected, locked]);
-        var unitOfWork = new Mock<IUnitOfWork>();
+        var unitOfWork = CreateTransactionalUnitOfWork();
         var sut = CreateSut(
             Mock.Of<IClassRepository>(),
             CreateUserRepository(CreateTeacherUser(userId, selected.Class.TeacherId)).Object,
@@ -969,7 +1142,7 @@ public sealed class ScheduleServiceTests
         var createdPatterns = new List<SchedulePattern>();
         schedules.Setup(x => x.AddPattern(It.IsAny<SchedulePattern>()))
             .Callback<SchedulePattern>(created => createdPatterns.Add(created));
-        var unitOfWork = new Mock<IUnitOfWork>();
+        var unitOfWork = CreateTransactionalUnitOfWork();
         var sut = CreateSut(
             Mock.Of<IClassRepository>(),
             CreateUserRepository(CreateTeacherUser(userId, originalPattern.Class.TeacherId)).Object,
@@ -1055,12 +1228,14 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
-    [Fact]
-    public async Task UpdatePattern_FutureCompletedSession_ReservesItsSlot()
+    [Theory]
+    [InlineData(SessionStatus.Completed)]
+    [InlineData(SessionStatus.Cancelled)]
+    public async Task UpdatePattern_FutureLockedSession_ReservesItsSlot(SessionStatus lockedStatus)
     {
         var userId = Guid.NewGuid();
         var pattern = CreatePattern();
-        var completed = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Completed);
+        var completed = CreatePatternSession(pattern, pattern.StartDate, lockedStatus);
         var scheduled = CreatePatternSession(pattern, pattern.StartDate.AddDays(2), SessionStatus.Scheduled);
         completed.StartDateTime = Utc(2026, 8, 24, 1, 0);
         completed.EndDateTime = Utc(2026, 8, 24, 2, 30);
@@ -1077,7 +1252,7 @@ public sealed class ScheduleServiceTests
         result.UpdatedCount.Should().Be(0);
         result.CreatedCount.Should().Be(0);
         result.DeletedCount.Should().Be(0);
-        completed.Status.Should().Be(SessionStatus.Completed.ToString());
+        completed.Status.Should().Be(lockedStatus.ToString());
         scheduled.StartDateTime.Should().Be(originalScheduledStart);
     }
 
@@ -1121,6 +1296,8 @@ public sealed class ScheduleServiceTests
         var userId = Guid.NewGuid();
         var pattern = CreatePattern();
         var monday = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        var originalSessionStart = monday.StartDateTime;
+        var originalPatternStartTime = pattern.StartTime;
         var (sut, schedules, _) = CreatePatternSut(userId, pattern, [monday]);
         schedules.Setup(x => x.HasTeacherOverlapAsync(
                 pattern.Class.TeacherId,
@@ -1134,6 +1311,127 @@ public sealed class ScheduleServiceTests
 
         await act.Should().ThrowAsync<ConflictException>()
             .Where(ex => ex.Code == "Schedule.Session.Overlap");
+        monday.StartDateTime.Should().Be(originalSessionStart);
+        pattern.StartTime.Should().Be(originalPatternStartTime);
+    }
+
+    [Theory]
+    [InlineData("08:00", "09:30")]
+    [InlineData("23:00", "23:30")]
+    public async Task UpdatePattern_GeneratedOccurrenceAtOrBeforeNow_RejectsWholeRequest(
+        string startTime,
+        string endTime)
+    {
+        var now = Utc(2026, 8, 24, 16, 0); // 23:00 Vietnam.
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        var session = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        var originalStart = session.StartDateTime;
+        var originalPatternStartTime = pattern.StartTime;
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetPatternWithClassAsync(pattern.PatternId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(pattern);
+        schedules.Setup(x => x.GetSessionsByPatternIdAsync(pattern.PatternId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([session]);
+        var unitOfWork = CreateTransactionalUnitOfWork();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, pattern.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var act = () => sut.UpdatePatternAsync(
+            pattern.PatternId,
+            SameDowInput(pattern.StartDate, startTime, endTime));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.PastCannotBeScheduled");
+        session.StartDateTime.Should().Be(originalStart);
+        session.IsDeleted.Should().BeFalse();
+        pattern.StartTime.Should().Be(originalPatternStartTime);
+        schedules.Verify(x => x.AddSessions(It.IsAny<IEnumerable<ClassSession>>()), Times.Never);
+        schedules.Verify(x => x.AddPattern(It.IsAny<SchedulePattern>()), Times.Never);
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_KeepsStartedCompletedAndCancelledSessions()
+    {
+        var now = Utc(2026, 8, 24, 9, 0);
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        var started = CreatePatternSession(pattern, pattern.StartDate, SessionStatus.Scheduled);
+        var completed = CreatePatternSession(pattern, pattern.StartDate.AddDays(2), SessionStatus.Completed);
+        var cancelled = CreatePatternSession(pattern, pattern.StartDate.AddDays(7), SessionStatus.Cancelled);
+        var movable = CreatePatternSession(pattern, pattern.StartDate.AddDays(9), SessionStatus.Scheduled);
+        started.Location = "Started room";
+        completed.Location = "Completed room";
+        cancelled.Location = "Cancelled room";
+        cancelled.CancellationReason = "Teacher unavailable";
+        started.Lesson!.Title = "Started lesson";
+        completed.Lesson!.Title = "Completed lesson";
+        cancelled.Lesson!.Title = "Cancelled lesson";
+        var lockedSnapshots = new[] { started, completed, cancelled }
+            .ToDictionary(
+                session => session.SessionId,
+                session => (session.StartDateTime, session.EndDateTime, session.PatternId, session.Location, session.Lesson, session.CancellationReason));
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetPatternWithClassAsync(pattern.PatternId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(pattern);
+        schedules.Setup(x => x.GetSessionsByPatternIdAsync(pattern.PatternId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([started, completed, cancelled, movable]);
+        var unitOfWork = CreateTransactionalUnitOfWork();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, pattern.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var result = await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            SameDowInput(pattern.StartDate, startTime: "18:00", endTime: "19:30"));
+
+        result.KeptCount.Should().Be(3);
+        result.UpdatedCount.Should().Be(1);
+        foreach (var locked in new[] { started, completed, cancelled })
+        {
+            var snapshot = lockedSnapshots[locked.SessionId];
+            (locked.StartDateTime, locked.EndDateTime, locked.PatternId, locked.Location, locked.Lesson, locked.CancellationReason)
+                .Should().Be(snapshot);
+        }
+
+        movable.StartDateTime.Should().BeAfter(now);
+        unitOfWork.Verify(x => x.ExecuteInTransactionAsync(
+            It.IsAny<Func<CancellationToken, Task>>(),
+            It.IsAny<CancellationToken>()), Times.Once);
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdatePattern_TransactionConflict_ReturnsOverlap()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        var unitOfWork = new Mock<IUnitOfWork>();
+        unitOfWork.Setup(x => x.ExecuteInTransactionAsync(
+                It.IsAny<Func<CancellationToken, Task>>(),
+                It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new TransactionConflictException("conflict", new InvalidOperationException()));
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, pattern.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            Mock.Of<IScheduleRepository>(),
+            unitOfWork.Object);
+
+        var act = () => sut.UpdatePatternAsync(pattern.PatternId, SameDowInput(pattern.StartDate));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.Overlap");
     }
 
     [Fact]
@@ -1260,12 +1558,14 @@ public sealed class ScheduleServiceTests
         await act.Should().ThrowAsync<ForbiddenException>();
     }
 
-    [Fact]
-    public async Task ConvertToRecurring_Completed_ThrowsBadRequest()
+    [Theory]
+    [InlineData(SessionStatus.Completed)]
+    [InlineData(SessionStatus.Cancelled)]
+    public async Task ConvertToRecurring_NonScheduledStatus_ThrowsBadRequest(SessionStatus status)
     {
         var userId = Guid.NewGuid();
         var session = CreateSession();
-        session.Status = SessionStatus.Completed.ToString();
+        session.Status = status.ToString();
         var (sut, _) = CreateUpdateSut(userId, session);
 
         var act = () => sut.ConvertToRecurringAsync(session.SessionId, ConvertInput(session.StartDateTime.Date));
@@ -1523,7 +1823,7 @@ public sealed class ScheduleServiceTests
             .ReturnsAsync(pattern);
         schedules.Setup(x => x.GetSessionsByPatternIdAsync(pattern.PatternId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(sessions);
-        var unitOfWork = new Mock<IUnitOfWork>();
+        var unitOfWork = CreateTransactionalUnitOfWork();
         var users = CreateUserRepository(CreateTeacherUser(userId, pattern.Class.TeacherId));
         var sut = CreateSut(
             Mock.Of<IClassRepository>(),
@@ -1717,10 +2017,11 @@ public sealed class ScheduleServiceTests
     [Fact]
     public async Task DeleteSession_SessionPastEndTime_ThrowsBadRequestException()
     {
+        var now = Utc(2026, 8, 24, 16, 0);
         var session = CreateSession();
         session.Status = SessionStatus.Scheduled.ToString();
-        session.StartDateTime = DateTime.UtcNow.AddHours(-2);
-        session.EndDateTime = DateTime.UtcNow.AddHours(-1);
+        session.StartDateTime = now.AddHours(-2);
+        session.EndDateTime = now.AddHours(-1);
 
         var userId = Guid.NewGuid();
         var teacherId = session.Class.TeacherId;
@@ -1735,11 +2036,36 @@ public sealed class ScheduleServiceTests
             Mock.Of<IClassRepository>(),
             users.Object,
             MockCurrentUser.CreateAuthenticated(userId).Object,
-            schedules.Object);
+            schedules.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
 
         var act = () => sut.DeleteSessionAsync(session.SessionId);
 
         await act.Should().ThrowAsync<BadRequestException>();
+    }
+
+    [Fact]
+    public async Task DeleteSession_CancelledSession_ThrowsInvalidStatus()
+    {
+        var now = Utc(2026, 8, 20, 1, 30);
+        var session = CreateSession();
+        session.Status = SessionStatus.Cancelled.ToString();
+        var userId = Guid.NewGuid();
+        var users = CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId));
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            users.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var act = () => sut.DeleteSessionAsync(session.SessionId);
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .Where(exception => exception.Code == "Schedule.Session.InvalidStatus");
     }
 
     [Fact]
@@ -1780,10 +2106,11 @@ public sealed class ScheduleServiceTests
     [Fact]
     public async Task GetSession_PastSession_ReturnsCompletedStatus()
     {
+        var now = Utc(2026, 8, 24, 16, 0);
         var session = CreateSession();
         session.Status = SessionStatus.Scheduled.ToString();
-        session.StartDateTime = DateTime.UtcNow.AddHours(-3);
-        session.EndDateTime = DateTime.UtcNow.AddHours(-1);
+        session.StartDateTime = now.AddHours(-3);
+        session.EndDateTime = now.AddHours(-1);
 
         var userId = Guid.NewGuid();
         var teacherId = session.Class.TeacherId;
@@ -1798,12 +2125,319 @@ public sealed class ScheduleServiceTests
             Mock.Of<IClassRepository>(),
             users.Object,
             MockCurrentUser.CreateAuthenticated(userId).Object,
-            schedules.Object);
+            schedules.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
 
         var result = await sut.GetSessionAsync(session.SessionId);
 
         result.Should().NotBeNull();
         result.Status.Should().Be(SessionStatus.Completed.ToString());
+    }
+
+    [Theory]
+    [InlineData("  Giáo viên bận  ", "Giáo viên bận")]
+    [InlineData("   ", null)]
+    [InlineData(null, null)]
+    public async Task UpdateSessionStatus_ScheduledToCancelled_NormalizesReasonAndPreservesSession(
+        string? reason,
+        string? expectedReason)
+    {
+        var now = Utc(2026, 8, 20, 1, 30);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        var originalSessionId = session.SessionId;
+        var originalPatternId = Guid.NewGuid();
+        session.PatternId = originalPatternId;
+        session.Lesson = new Lesson { LessonId = Guid.NewGuid(), Title = "Lesson" };
+        var originalLesson = session.Lesson;
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var unitOfWork = new Mock<IUnitOfWork>();
+        unitOfWork.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var result = await sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Cancelled.ToString(), reason));
+
+        result.Status.Should().Be(SessionStatus.Cancelled.ToString());
+        result.CancellationReason.Should().Be(expectedReason);
+        session.SessionId.Should().Be(originalSessionId);
+        session.PatternId.Should().Be(originalPatternId);
+        session.Lesson.Should().BeSameAs(originalLesson);
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateSessionStatus_CancelledToScheduled_RestoresAtomicallyAndClearsReason()
+    {
+        var now = Utc(2026, 8, 20, 1, 30);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = SessionStatus.Cancelled.ToString();
+        session.CancellationReason = "Giáo viên bận";
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                session.StartDateTime,
+                session.EndDateTime,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        var unitOfWork = CreateTransactionalUnitOfWork();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var result = await sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Scheduled.ToString(), "ignored"));
+
+        result.Status.Should().Be(SessionStatus.Scheduled.ToString());
+        result.CancellationReason.Should().BeNull();
+        unitOfWork.Verify(x => x.ExecuteInTransactionAsync(
+            It.IsAny<Func<CancellationToken, Task>>(),
+            It.IsAny<CancellationToken>()), Times.Once);
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateSessionStatus_RestoreOverlap_DoesNotChangeSession()
+    {
+        var now = Utc(2026, 8, 20, 1, 30);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = SessionStatus.Cancelled.ToString();
+        session.CancellationReason = "Giáo viên bận";
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                session.StartDateTime,
+                session.EndDateTime,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        var unitOfWork = CreateTransactionalUnitOfWork();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var act = () => sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Scheduled.ToString(), null));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.Overlap");
+        session.Status.Should().Be(SessionStatus.Cancelled.ToString());
+        session.CancellationReason.Should().Be("Giáo viên bận");
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateSessionStatus_SerializationConflict_RestoresTrackedStateAndReturnsOverlap()
+    {
+        var now = Utc(2026, 8, 20, 1, 30);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = SessionStatus.Cancelled.ToString();
+        session.CancellationReason = "Giáo viên bận";
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                session.StartDateTime,
+                session.EndDateTime,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        var unitOfWork = new Mock<IUnitOfWork>();
+        unitOfWork.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
+        unitOfWork.Setup(x => x.ExecuteInTransactionAsync(
+                It.IsAny<Func<CancellationToken, Task>>(),
+                It.IsAny<CancellationToken>()))
+            .Returns(async (Func<CancellationToken, Task> operation, CancellationToken cancellationToken) =>
+            {
+                await operation(cancellationToken);
+                throw new TransactionConflictException(
+                    "Concurrent update",
+                    new InvalidOperationException());
+            });
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var act = () => sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Scheduled.ToString(), null));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.Overlap");
+        session.Status.Should().Be(SessionStatus.Cancelled.ToString());
+        session.CancellationReason.Should().Be("Giáo viên bận");
+    }
+
+    [Fact]
+    public async Task UpdateSessionStatus_SameCancelledStatusAfterEnd_IsIdempotent()
+    {
+        var now = Utc(2026, 8, 20, 3, 0);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = SessionStatus.Cancelled.ToString();
+        session.CancellationReason = "Lý do hiện tại";
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var result = await sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Cancelled.ToString(), "Lý do mới"));
+
+        result.Status.Should().Be(SessionStatus.Cancelled.ToString());
+        result.CancellationReason.Should().Be("Lý do hiện tại");
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData(SessionStatus.Scheduled)]
+    [InlineData(SessionStatus.Completed)]
+    public async Task UpdateSessionStatus_AtOrAfterEnd_ThrowsStatusLocked(SessionStatus storedStatus)
+    {
+        var now = Utc(2026, 8, 20, 2, 30);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = storedStatus.ToString();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var act = () => sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Cancelled.ToString(), null));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(exception => exception.Code == "Schedule.Session.StatusLocked");
+    }
+
+    [Fact]
+    public async Task UpdateSessionStatus_UnsupportedTarget_ThrowsInvalidStatusTransition()
+    {
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            Mock.Of<IUserRepository>(),
+            MockCurrentUser.CreateAuthenticated(Guid.NewGuid()).Object);
+
+        var act = () => sut.UpdateSessionStatusAsync(
+            Guid.NewGuid(),
+            new UpdateSessionStatusInput(SessionStatus.Completed.ToString(), null));
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .Where(exception => exception.Code == "Schedule.Session.InvalidStatusTransition");
+    }
+
+    [Fact]
+    public async Task UpdateSessionStatus_MissingOrSoftDeletedSession_ThrowsNotFound()
+    {
+        var userId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var user = CreateTeacherUser(userId, Guid.NewGuid());
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(sessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ClassSession?)null);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(user).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var act = () => sut.UpdateSessionStatusAsync(
+            sessionId,
+            new UpdateSessionStatusInput(SessionStatus.Cancelled.ToString(), null));
+
+        await act.Should().ThrowAsync<NotFoundException>();
+    }
+
+    [Fact]
+    public async Task UpdateSessionStatus_NonOwnerTeacher_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        var otherTeacher = CreateTeacherUser(userId, Guid.NewGuid());
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(otherTeacher).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+
+        var act = () => sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Cancelled.ToString(), null));
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task GetSession_CancelledAfterEnd_ReturnsCancelledWithReason()
+    {
+        var now = Utc(2026, 8, 20, 3, 0);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = SessionStatus.Cancelled.ToString();
+        session.CancellationReason = "Giáo viên bận";
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now));
+
+        var result = await sut.GetSessionAsync(session.SessionId);
+
+        result.Status.Should().Be(SessionStatus.Cancelled.ToString());
+        result.CancellationReason.Should().Be("Giáo viên bận");
     }
 
     #endregion
@@ -1858,19 +2492,41 @@ public sealed class ScheduleServiceTests
         IScheduleRepository? scheduleRepository = null,
         IUnitOfWork? unitOfWork = null,
         IValidator<UpdateSessionInput>? updateValidator = null,
+        IValidator<UpdateSessionStatusInput>? updateStatusValidator = null,
         IValidator<CreateScheduleInput>? createValidator = null,
         IValidator<UpdatePatternInput>? updatePatternValidator = null,
-        IValidator<ConvertToRecurringInput>? convertValidator = null) =>
-        new(
+        IValidator<ConvertToRecurringInput>? convertValidator = null,
+        IDateTime? dateTime = null)
+    {
+        var clock = dateTime ?? Mock.Of<IDateTime>(value =>
+            value.UtcNow == new DateTime(2026, 8, 1, 0, 0, 0, DateTimeKind.Utc));
+        var persistence = unitOfWork ?? CreateTransactionalUnitOfWork().Object;
+
+        return new ScheduleService(
             scheduleRepository ?? Mock.Of<IScheduleRepository>(),
             classes,
             users,
-            unitOfWork ?? Mock.Of<IUnitOfWork>(),
+            persistence,
             updateValidator ?? new UpdateSessionInputValidator(),
-            updatePatternValidator ?? new UpdatePatternInputValidator(),
+            updateStatusValidator ?? new UpdateSessionStatusInputValidator(),
+            updatePatternValidator ?? new UpdatePatternInputValidator(clock),
             convertValidator ?? new ConvertToRecurringInputValidator(),
             currentUser,
+            clock,
             createValidator ?? new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);
+    }
+
+    private static Mock<IUnitOfWork> CreateTransactionalUnitOfWork()
+    {
+        var unitOfWork = new Mock<IUnitOfWork>();
+        unitOfWork.Setup(x => x.ExecuteInTransactionAsync(
+                It.IsAny<Func<CancellationToken, Task>>(),
+                It.IsAny<CancellationToken>()))
+            .Returns((Func<CancellationToken, Task> operation, CancellationToken cancellationToken) =>
+                operation(cancellationToken));
+        unitOfWork.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
+        return unitOfWork;
+    }
 }
 

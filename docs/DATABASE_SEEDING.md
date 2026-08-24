@@ -205,6 +205,7 @@ Các session không lặp dưới đây thuộc lớp Toán 9A, dùng fixed Guid
 | PATCH session đã xóa trả 404 | `ScheduleTestDeletedSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa04`) | Thứ Tư tuần sau, 08:00–09:30 | `Scheduled`, `IsDeleted = true` | Không |
 | Tạo tình huống overlap | `ScheduleTestOverlapBlockerSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa05`) | Thứ Hai tuần sau, 10:00–11:30 | `Scheduled` | Không |
 | Convert buổi đơn → lịch lặp | `ScheduleTestConvertToRecurringSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06`) | Thứ Sáu tuần sau, 19:00–20:30 | `Scheduled`, `PatternId = null` | Không |
+| GET detail + khôi phục buổi nghỉ | `ScheduleTestCancelledSessionId` (`aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa07`) | Thứ Năm tuần sau, 08:00–09:30 | `Cancelled`, có `CancellationReason` | Không |
 
 Tài khoản test:
 
@@ -215,6 +216,7 @@ student1@tuteclass.local / Password123!
 
 - Teacher dùng GET/PATCH; Student 1 dùng GET để kiểm tra quyền enrollment và nhận `403` khi PATCH.
 - PATCH session editable sang khoảng 10:30–12:00 ICT cùng thứ Hai tuần sau sẽ giao với overlap blocker và trả `409 Schedule.Session.Overlap`.
+- PATCH `/status` trên session cancelled dùng để kiểm tra detail reason và luồng `Cancelled -> Scheduled`.
 - Mọi thời gian được tính theo thứ Hai tuần seed chạy; DB vẫn lưu UTC.
 
 ### 6.9 Dữ liệu test Recurring Edit (PUT pattern)

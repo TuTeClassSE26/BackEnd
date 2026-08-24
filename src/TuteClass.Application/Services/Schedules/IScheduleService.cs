@@ -20,6 +20,11 @@ public interface IScheduleService
         UpdateSessionInput input,
         CancellationToken cancellationToken = default);
 
+    Task<SessionDetailDto> UpdateSessionStatusAsync(
+        Guid sessionId,
+        UpdateSessionStatusInput input,
+        CancellationToken cancellationToken = default);
+
     Task<PatternDetailDto> GetPatternAsync(
         Guid patternId,
         CancellationToken cancellationToken = default);

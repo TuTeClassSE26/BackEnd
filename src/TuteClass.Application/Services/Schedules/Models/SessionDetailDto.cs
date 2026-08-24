@@ -11,6 +11,7 @@ public sealed record SessionDetailDto(
     string Status,
     string? Location,
     string? MeetingLink,
+    string? CancellationReason,
     int SessionDurationMinutes,
     LessonSummaryDto? Lesson);
 
