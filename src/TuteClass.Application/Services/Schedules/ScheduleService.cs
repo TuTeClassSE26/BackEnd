@@ -242,6 +242,9 @@ public sealed class ScheduleService(
             rangeStart,
             rangeEnd,
             cancellationToken) ?? [];
+        affectedSessions = affectedSessions
+            .Where(item => !IsCancelledSession(item))
+            .ToList();
         if (affectedSessions.All(item => item.SessionId != session.SessionId))
         {
             affectedSessions.Add(session);
@@ -250,7 +253,7 @@ public sealed class ScheduleService(
         if (affectedSessions.Any(item => IsLockedSequenceSession(item, utcNow)))
         {
             throw new ConflictException(
-                "Chuỗi buổi học chứa buổi đã hoàn thành hoặc đã nghỉ, không thể sắp xếp lại.",
+                "Khoảng di chuyển chứa buổi đã bắt đầu hoặc đã hoàn thành, không thể sắp xếp lại.",
                 SequenceLockedCode);
         }
 
@@ -303,15 +306,17 @@ public sealed class ScheduleService(
         EnsureSessionId(sessionId);
         await updateSessionStatusInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
 
-        var cancelledStatus = SessionStatus.Cancelled.ToString();
-        var scheduledStatus = SessionStatus.Scheduled.ToString();
-        if (!string.Equals(input.Status, cancelledStatus, StringComparison.Ordinal) &&
-            !string.Equals(input.Status, scheduledStatus, StringComparison.Ordinal))
+        if (!SessionStatusNormalizer.TryNormalize(input.Status, out var targetStatus) ||
+            targetStatus is not (SessionStatus.Cancelled or SessionStatus.Scheduled))
         {
             throw new BadRequestException(
                 "Trạng thái buổi học đích không được hỗ trợ.",
                 InvalidStatusTransitionCode);
         }
+
+        var targetStatusValue = targetStatus.ToString();
+        var cancelledStatus = SessionStatus.Cancelled.ToString();
+        var scheduledStatus = SessionStatus.Scheduled.ToString();
 
         var user = await GetCurrentUserAsync(cancellationToken);
         var session = await scheduleRepository.GetSessionWithDetailsAsync(
@@ -323,7 +328,7 @@ public sealed class ScheduleService(
         EnsureTeacherOwnsSessionClass(user, session);
 
         var effectiveStatus = ResolveEffectiveStatus(session);
-        if (string.Equals(effectiveStatus, input.Status, StringComparison.Ordinal))
+        if (string.Equals(effectiveStatus, targetStatusValue, StringComparison.Ordinal))
         {
             return MapSessionDetail(session);
         }
@@ -337,14 +342,14 @@ public sealed class ScheduleService(
         }
 
         if (string.Equals(session.Status, scheduledStatus, StringComparison.Ordinal) &&
-            string.Equals(input.Status, cancelledStatus, StringComparison.Ordinal))
+            targetStatus == SessionStatus.Cancelled)
         {
             session.Status = cancelledStatus;
             session.CancellationReason = NormalizeNullable(input.CancellationReason);
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
         else if (string.Equals(session.Status, cancelledStatus, StringComparison.Ordinal) &&
-                 string.Equals(input.Status, scheduledStatus, StringComparison.Ordinal))
+                 targetStatus == SessionStatus.Scheduled)
         {
             var originalCancellationReason = session.CancellationReason;
             try
@@ -1196,6 +1201,9 @@ public sealed class ScheduleService(
 
     private static bool IsScheduledSession(ClassSession session)
         => string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.Ordinal);
+
+    private static bool IsCancelledSession(ClassSession session)
+        => string.Equals(session.Status, SessionStatus.Cancelled.ToString(), StringComparison.Ordinal);
 
     private static bool HasLockedStatus(ClassSession session)
         => string.Equals(session.Status, SessionStatus.Completed.ToString(), StringComparison.Ordinal) ||

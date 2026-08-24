@@ -708,11 +708,8 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
-    [Theory]
-    [InlineData(SessionStatus.Completed)]
-    [InlineData(SessionStatus.Cancelled)]
-    public async Task UpdateSession_RangeContainsLockedStatus_ThrowsSequenceLockedWithoutSaving(
-        SessionStatus lockedStatus)
+    [Fact]
+    public async Task UpdateSession_RangeContainsCompleted_ThrowsSequenceLockedWithoutSaving()
     {
         var userId = Guid.NewGuid();
         var selected = CreateSession();
@@ -723,7 +720,7 @@ public sealed class ScheduleServiceTests
         locked.Class = selected.Class;
         locked.StartDateTime = Utc(2026, 8, 22, 1, 0);
         locked.EndDateTime = Utc(2026, 8, 22, 2, 30);
-        locked.Status = lockedStatus.ToString();
+        locked.Status = SessionStatus.Completed.ToString();
         var schedules = new Mock<IScheduleRepository>();
         schedules.Setup(x => x.GetSessionWithDetailsAsync(selected.SessionId, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync(selected);
@@ -1354,6 +1351,50 @@ public sealed class ScheduleServiceTests
         schedules.Verify(x => x.AddSessions(It.IsAny<IEnumerable<ClassSession>>()), Times.Never);
         schedules.Verify(x => x.AddPattern(It.IsAny<SchedulePattern>()), Times.Never);
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateSession_RangeContainsCancelled_IgnoresCancelledAndMovesSelected()
+    {
+        var userId = Guid.NewGuid();
+        var selected = CreateSession();
+        selected.StartDateTime = Utc(2026, 8, 21, 1, 0);
+        selected.EndDateTime = Utc(2026, 8, 21, 2, 30);
+        var cancelled = CreateSession();
+        cancelled.ClassId = selected.ClassId;
+        cancelled.Class = selected.Class;
+        cancelled.StartDateTime = Utc(2026, 8, 22, 1, 0);
+        cancelled.EndDateTime = Utc(2026, 8, 22, 2, 30);
+        cancelled.Status = SessionStatus.Cancelled.ToString();
+        cancelled.CancellationReason = "Giáo viên bận";
+        var originalCancelledStart = cancelled.StartDateTime;
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(selected.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(selected);
+        schedules.Setup(x => x.GetActiveSessionsInClassRangeAsync(
+                selected.ClassId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync([selected, cancelled]);
+        var unitOfWork = CreateTransactionalUnitOfWork();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, selected.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object);
+        var requestedStart = Utc(2026, 8, 23, 1, 0);
+
+        await sut.UpdateSessionAsync(
+            selected.SessionId,
+            new UpdateSessionInput(requestedStart, requestedStart.AddMinutes(90), null, null));
+
+        selected.StartDateTime.Should().Be(requestedStart);
+        cancelled.StartDateTime.Should().Be(originalCancelledStart);
+        cancelled.Status.Should().Be(SessionStatus.Cancelled.ToString());
+        cancelled.CancellationReason.Should().Be("Giáo viên bận");
+        unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -2135,10 +2176,12 @@ public sealed class ScheduleServiceTests
     }
 
     [Theory]
-    [InlineData("  Giáo viên bận  ", "Giáo viên bận")]
-    [InlineData("   ", null)]
-    [InlineData(null, null)]
+    [InlineData("Cancelled", "  Giáo viên bận  ", "Giáo viên bận")]
+    [InlineData("cancelled", "   ", null)]
+    [InlineData("CANCELLED", null, null)]
+    [InlineData(" Cancelled ", "Lý do", "Lý do")]
     public async Task UpdateSessionStatus_ScheduledToCancelled_NormalizesReasonAndPreservesSession(
+        string status,
         string? reason,
         string? expectedReason)
     {
@@ -2165,7 +2208,7 @@ public sealed class ScheduleServiceTests
 
         var result = await sut.UpdateSessionStatusAsync(
             session.SessionId,
-            new UpdateSessionStatusInput(SessionStatus.Cancelled.ToString(), reason));
+            new UpdateSessionStatusInput(status, reason));
 
         result.Status.Should().Be(SessionStatus.Cancelled.ToString());
         result.CancellationReason.Should().Be(expectedReason);
@@ -2175,8 +2218,12 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
-    [Fact]
-    public async Task UpdateSessionStatus_CancelledToScheduled_RestoresAtomicallyAndClearsReason()
+    [Theory]
+    [InlineData("scheduled")]
+    [InlineData("SCHEDULED")]
+    [InlineData(" Scheduled ")]
+    public async Task UpdateSessionStatus_CancelledToScheduled_NormalizesStatusRestoresAtomicallyAndClearsReason(
+        string status)
     {
         var now = Utc(2026, 8, 20, 1, 30);
         var userId = Guid.NewGuid();
@@ -2204,7 +2251,7 @@ public sealed class ScheduleServiceTests
 
         var result = await sut.UpdateSessionStatusAsync(
             session.SessionId,
-            new UpdateSessionStatusInput(SessionStatus.Scheduled.ToString(), "ignored"));
+            new UpdateSessionStatusInput(status, "ignored"));
 
         result.Status.Should().Be(SessionStatus.Scheduled.ToString());
         result.CancellationReason.Should().BeNull();
@@ -2367,6 +2414,29 @@ public sealed class ScheduleServiceTests
         var act = () => sut.UpdateSessionStatusAsync(
             Guid.NewGuid(),
             new UpdateSessionStatusInput(SessionStatus.Completed.ToString(), null));
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .Where(exception => exception.Code == "Schedule.Session.InvalidStatusTransition");
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("Unknown")]
+    [InlineData("0")]
+    [InlineData("1")]
+    [InlineData("2")]
+    public async Task UpdateSessionStatus_InvalidOrNumericTarget_ThrowsInvalidStatusTransition(string? status)
+    {
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            Mock.Of<IUserRepository>(),
+            MockCurrentUser.CreateAuthenticated(Guid.NewGuid()).Object);
+
+        var act = () => sut.UpdateSessionStatusAsync(
+            Guid.NewGuid(),
+            new UpdateSessionStatusInput(status!, null));
 
         await act.Should().ThrowAsync<BadRequestException>()
             .Where(exception => exception.Code == "Schedule.Session.InvalidStatusTransition");

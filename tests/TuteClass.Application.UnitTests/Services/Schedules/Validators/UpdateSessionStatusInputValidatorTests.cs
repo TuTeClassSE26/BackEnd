@@ -19,11 +19,14 @@ public sealed class UpdateSessionStatusInputValidatorTests
         result.IsValid.Should().BeTrue();
     }
 
-    [Fact]
-    public void Cancelled_ReasonOverStorageLimit_IsInvalid()
+    [Theory]
+    [InlineData("cancelled")]
+    [InlineData("CANCELLED")]
+    [InlineData(" Cancelled ")]
+    public void CancelledVariant_ReasonOverStorageLimit_IsInvalid(string status)
     {
         var result = _sut.Validate(new UpdateSessionStatusInput(
-            SessionStatus.Cancelled.ToString(),
+            status,
             new string('a', 501)));
 
         result.IsValid.Should().BeFalse();

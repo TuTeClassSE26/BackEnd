@@ -10,9 +10,8 @@ public sealed class UpdateSessionStatusInputValidator : AbstractValidator<Update
     {
         RuleFor(input => input.CancellationReason)
             .MaximumLength(500)
-            .When(input => string.Equals(
-                input.Status,
-                SessionStatus.Cancelled.ToString(),
-                StringComparison.Ordinal));
+            .When(input =>
+                SessionStatusNormalizer.TryNormalize(input.Status, out var status) &&
+                status == SessionStatus.Cancelled);
     }
 }

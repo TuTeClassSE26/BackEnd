@@ -2176,7 +2176,7 @@ Hai mode trên `POST /api/schedules/patterns`:
 
 `PATCH ClassSession.StartDateTime` / `EndDateTime` / Location / MeetingLink. Session `Completed` không sửa được; session đã soft-delete không được query thấy. Chỉ yêu cầu `EndDateTime > StartDateTime` — **không** bắt duration lớp hay Teacher Time Window. Target phải có `StartDateTime > IDateTime.UtcNow`; target bằng hoặc trước hiện tại trả `409 Schedule.Session.PastCannotBeScheduled`, kể cả request giữ nguyên giờ cũ và chỉ sửa Location/MeetingLink.
 
-Khi đổi ngày làm session vượt qua các session active khác của cùng lớp, backend giữ thứ tự nội dung bằng cách sắp session theo thời gian cũ, sắp lại tập slot đích rồi ghép theo index. Chỉ thời gian được phân phối lại; `SessionId`, `PatternId`, `LessonId` và dữ liệu học tập không đổi. Session `Completed`, `Cancelled` hoặc có `StartDateTime <= UtcNow` bị khóa; nếu khoảng di chuyển chứa một session như vậy, toàn bộ request bị từ chối với `Schedule.Session.SequenceLocked`. Kiểm tra thời gian, sequence, overlap và cập nhật chạy trong cùng transaction `Serializable`.
+Khi đổi ngày làm session vượt qua các session active khác của cùng lớp, backend giữ thứ tự nội dung bằng cách sắp session theo thời gian cũ, sắp lại tập slot đích rồi ghép theo index. Chỉ thời gian được phân phối lại; `SessionId`, `PatternId`, `LessonId` và dữ liệu học tập không đổi. Session `Cancelled` được bỏ khỏi chuỗi phân phối lại, giữ nguyên identity, thời gian, pattern và lý do nghỉ, nhưng vẫn giữ slot khi kiểm tra overlap. Session `Completed` hoặc có `StartDateTime <= UtcNow` bị khóa; nếu khoảng di chuyển chứa một session như vậy, toàn bộ request bị từ chối với `Schedule.Session.SequenceLocked`. Kiểm tra thời gian, sequence, overlap và cập nhật chạy trong cùng transaction `Serializable`.
 
 ### Sửa rule — cùng thứ, đổi giờ / phòng / link
 
@@ -2203,6 +2203,7 @@ Không `UPDATE DaysOfWeek` tại chỗ (mất ngữ cảnh session cũ).
 ### Trạng thái và soft delete của ClassSession
 
 - `Status` có `Scheduled`, `Completed` và `Cancelled`; `Cancelled` là buổi nghỉ nhưng vẫn tồn tại và giữ slot trên lịch.
+- Input đổi trạng thái chấp nhận tên enum không phân biệt hoa thường và bỏ khoảng trắng ở hai đầu; backend luôn lưu và trả về dạng chuẩn `Scheduled`, `Completed`, `Cancelled`. Chuỗi số không được chấp nhận.
 - `CancellationReason` là tùy chọn, tối đa 500 ký tự; khi khôi phục về `Scheduled` phải xóa reason.
 - Chỉ soft-delete khi người dùng xóa buổi. Global query filter loại session soft-deleted khỏi calendar, overlap và API thông thường.
 - Dữ liệu legacy từng được migration thành `Status = Scheduled`, `IsDeleted = true` không được tự động khôi phục.
