@@ -1,4 +1,5 @@
 using FluentValidation;
+using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Time;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Domain.Enums;
@@ -7,8 +8,12 @@ namespace TuteClass.Application.Services.Schedules.Validators;
 
 public sealed class UpdatePatternInputValidator : AbstractValidator<UpdatePatternInput>
 {
-    public UpdatePatternInputValidator()
+    private readonly IDateTime _dateTime;
+
+    public UpdatePatternInputValidator(IDateTime dateTime)
     {
+        _dateTime = dateTime;
+
         RuleFor(x => x.DaysOfWeek)
             .NotEmpty()
             .WithMessage("At least one weekday is required.");
@@ -64,8 +69,10 @@ public sealed class UpdatePatternInputValidator : AbstractValidator<UpdatePatter
             .WithMessage("MeetingLink must be a valid HTTP or HTTPS URL.");
     }
 
-    private static DateTime ResolveGenerationStart(UpdatePatternInput input)
-        => (input.StartDate ?? input.EffectiveFrom ?? DateTime.UtcNow).Date;
+    private DateTime ResolveGenerationStart(UpdatePatternInput input)
+        => (input.StartDate ??
+            input.EffectiveFrom ??
+            VietnamDateTime.ToLocalDateTime(_dateTime.UtcNow)).Date;
 
     private static bool IsEndTimeAfterStartTime(string startTime, string endTime)
     {

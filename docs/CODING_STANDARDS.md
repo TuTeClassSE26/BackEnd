@@ -165,7 +165,7 @@ Ví dụ: `Persistence/Configurations/Classes/ClassEntityConfiguration.cs`.
 
 ### DbContext & Interceptor
 
-- `ApplicationDbContext` implement `IUnitOfWork` (chỉ `SaveChangesAsync`)
+- `ApplicationDbContext` implement `IUnitOfWork` (`SaveChangesAsync` và transaction callback không lộ kiểu EF). Dùng transaction callback khi một use case phải kiểm tra rồi ghi atomically.
 - Soft-delete global query filter đặt ở DbContext
 - `AuditableEntityInterceptor` tự set `CreatedAt`, `UpdatedByUserId` — Service **không** set tay audit field
 - **EF chỉ nằm ở Infrastructure** — Application không reference package EF

@@ -1626,6 +1626,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("CancellationReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<Guid>("ClassId")
                         .HasColumnType("uuid");
 
@@ -1678,7 +1682,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.ToTable("ClassSessions", null, t =>
                         {
-                            t.HasCheckConstraint("CK_ClassSessions_Status", "\"Status\" IN ('Scheduled', 'Completed')");
+                            t.HasCheckConstraint("CK_ClassSessions_Status", "\"Status\" IN ('Scheduled', 'Completed', 'Cancelled')");
                         });
                 });
 
