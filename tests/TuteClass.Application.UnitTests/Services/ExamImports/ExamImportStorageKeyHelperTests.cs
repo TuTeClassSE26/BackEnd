@@ -1,0 +1,55 @@
+using FluentAssertions;
+using TuteClass.Application.Services.ExamImports;
+
+namespace TuteClass.Application.UnitTests.Services.ExamImports;
+
+public sealed class ExamImportStorageKeyHelperTests
+{
+    [Fact]
+    public void BuildOriginalKey_PdfFile_ReturnsDeterministicKey()
+    {
+        var jobId = Guid.Parse("11111111-2222-3333-4444-555555555555");
+        var fileName = "De_Thi_Toan_Hoc_Ky_1_2026.pdf";
+
+        var key = ExamImportStorageKeyHelper.BuildOriginalKey(jobId, fileName);
+
+        key.Should().Be("imports/11111111-2222-3333-4444-555555555555/original/source.pdf");
+        key.Should().NotContain("De_Thi_Toan_Hoc_Ky_1_2026");
+    }
+
+    [Fact]
+    public void BuildOriginalKey_DocxFile_ReturnsDeterministicKey()
+    {
+        var jobId = Guid.Parse("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee");
+        var fileName = "MidtermExamDocument.docx";
+
+        var key = ExamImportStorageKeyHelper.BuildOriginalKey(jobId, fileName);
+
+        key.Should().Be("imports/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/original/source.docx");
+        key.Should().NotContain("MidtermExamDocument");
+    }
+
+    [Fact]
+    public void BuildOriginalKey_SameJobIdAndExtension_ProducesExactSameKey()
+    {
+        var jobId = Guid.NewGuid();
+
+        var key1 = ExamImportStorageKeyHelper.BuildOriginalKey(jobId, "fileA.pdf");
+        var key2 = ExamImportStorageKeyHelper.BuildOriginalKey(jobId, "fileB.PDF");
+
+        key1.Should().Be(key2);
+        key1.Should().Be($"imports/{jobId}/original/source.pdf");
+    }
+
+    [Fact]
+    public void BuildPreviewAndResultKeys_ReturnDeterministicPaths()
+    {
+        var jobId = Guid.Parse("99999999-8888-7777-6666-555555555555");
+
+        var previewKey = ExamImportStorageKeyHelper.BuildPreviewKey(jobId);
+        var resultKey = ExamImportStorageKeyHelper.BuildResultKey(jobId);
+
+        previewKey.Should().Be("imports/99999999-8888-7777-6666-555555555555/preview/preview.pdf");
+        resultKey.Should().Be("imports/99999999-8888-7777-6666-555555555555/result/result.json");
+    }
+}

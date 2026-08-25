@@ -41,5 +41,32 @@
     "RootFolder": "wwwroot/uploads",
     "RequestPath": "/uploads",
     "PublicBaseUrl": "http://localhost:5261"
+  },
+  "ExamImport": {
+    "MaxFileSizeMb": 50
+  },
+  "ObjectStorage": {
+    "BucketName": "tuteclass-exam-imports",
+    "Region": "ap-southeast-1",
+    "ServiceUrl": "http://localhost:9000",
+    "AccessKey": "minioadmin",
+    "SecretKey": "minioadmin",
+    "ForcePathStyle": true,
+    "TimeoutSeconds": 30
+  },
+  "RabbitMQ": {
+    "HostName": "localhost",
+    "Port": 5672,
+    "UserName": "guest",
+    "Password": "guest",
+    "VirtualHost": "/",
+    "ExchangeName": "exam.events",
+    "CommandRoutingKey": "exam.import.process",
+    "EventQueueName": "exam.import.events.queue",
+    "EventRoutingKey": "exam.import.event.#",
+    "MaxRetryCount": 3,
+    "RetryDelaySeconds": 5,
+    "PublisherConfirmTimeoutSeconds": 10,
+    "Enabled": true
   }
 }

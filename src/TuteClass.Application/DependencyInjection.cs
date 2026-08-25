@@ -7,6 +7,7 @@ using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Auth;
 using TuteClass.Application.Services.Classes;
 using TuteClass.Application.Services.Communication;
+using TuteClass.Application.Services.ExamImports;
 using TuteClass.Application.Services.Health;
 using TuteClass.Application.Services.Materials;
 using TuteClass.Application.Services.QuestionBank;
@@ -40,6 +41,9 @@ public static class DependencyInjection
         services.AddScoped<IAnalyticsService, AnalyticsService>();
         services.AddScoped<ICommunicationService, CommunicationService>();
         services.AddScoped<IAiOrchestrationService, AiOrchestrationService>();
+        services.AddScoped<IExamImportFileValidator, ExamImportFileValidator>();
+        services.AddScoped<IExamImportService, ExamImportService>();
+        services.AddScoped<IExamImportEventService, ExamImportEventService>();
 
         return services;
     }

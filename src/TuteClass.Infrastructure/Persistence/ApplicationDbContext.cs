@@ -64,6 +64,9 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<AIRequest> AIRequests => Set<AIRequest>();
     public DbSet<AIUsageLimit> AIUsageLimits => Set<AIUsageLimit>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
+    public DbSet<ExamImportJob> ExamImportJobs => Set<ExamImportJob>();
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+    public DbSet<ProcessedEvent> ProcessedEvents => Set<ProcessedEvent>();
     public DbSet<SeedHistory> SeedHistories => Set<SeedHistory>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -105,6 +108,17 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         }
     }
 
+    public async Task<IApplicationTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
+    {
+        if (!Database.IsRelational())
+        {
+            return new InMemoryTransactionAdapter();
+        }
+
+        var transaction = await Database.BeginTransactionAsync(cancellationToken);
+        return new EfTransactionAdapter(transaction);
+    }
+
     private static bool IsUsersEmailUniqueViolation(DbUpdateException exception)
         => exception.InnerException is PostgresException
         {
@@ -118,4 +132,18 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             SqlState: PostgresErrorCodes.UniqueViolation,
             ConstraintName: ClassesTeacherNormalizedNameUniqueConstraint
         };
+
+    private sealed class EfTransactionAdapter(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction) : IApplicationTransaction
+    {
+        public Task CommitAsync(CancellationToken cancellationToken = default) => transaction.CommitAsync(cancellationToken);
+        public Task RollbackAsync(CancellationToken cancellationToken = default) => transaction.RollbackAsync(cancellationToken);
+        public ValueTask DisposeAsync() => transaction.DisposeAsync();
+    }
+
+    private sealed class InMemoryTransactionAdapter : IApplicationTransaction
+    {
+        public Task CommitAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task RollbackAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
 }

@@ -1,17 +1,23 @@
 using System.Text;
+using Amazon;
+using Amazon.Runtime;
+using Amazon.S3;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.ExamImports;
 using TuteClass.Infrastructure.BackgroundServices;
 using TuteClass.Infrastructure.ExternalServices.Ai;
 using TuteClass.Infrastructure.ExternalServices.Email;
 using TuteClass.Infrastructure.ExternalServices.Google;
 using TuteClass.Infrastructure.FileStorage;
 using TuteClass.Infrastructure.Identity;
+using TuteClass.Infrastructure.Messaging;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Persistence.Interceptors;
 using TuteClass.Infrastructure.Persistence.Seeders;
@@ -32,6 +38,66 @@ public static class DependencyInjection
         services.Configure<AuthLinkOptions>(configuration.GetSection(AuthLinkOptions.SectionName));
         services.Configure<GoogleOAuthOptions>(configuration.GetSection(GoogleOAuthOptions.SectionName));
         services.Configure<LocalFileStorageOptions>(configuration.GetSection(LocalFileStorageOptions.SectionName));
+        services.Configure<ExamImportOptions>(options =>
+        {
+            configuration.GetSection(ExamImportOptions.SectionName).Bind(options);
+            var envMaxMb = configuration["EXAM_IMPORT_MAX_FILE_SIZE_MB"];
+            if (!string.IsNullOrWhiteSpace(envMaxMb) && int.TryParse(envMaxMb, out var maxMb) && maxMb > 0)
+            {
+                options.MaxFileSizeMb = maxMb;
+            }
+        });
+        services.Configure<ObjectStorageOptions>(options =>
+        {
+            configuration.GetSection(ObjectStorageOptions.SectionName).Bind(options);
+            var envBucket = configuration["OBJECT_STORAGE_BUCKET"] ?? configuration["S3_BUCKET"];
+            if (!string.IsNullOrWhiteSpace(envBucket)) options.BucketName = envBucket;
+
+            var envRegion = configuration["OBJECT_STORAGE_REGION"] ?? configuration["AWS_REGION"];
+            if (!string.IsNullOrWhiteSpace(envRegion)) options.Region = envRegion;
+
+            var envEndpoint = configuration["OBJECT_STORAGE_ENDPOINT"] ?? configuration["S3_ENDPOINT"];
+            if (!string.IsNullOrWhiteSpace(envEndpoint)) options.ServiceUrl = envEndpoint;
+
+            var envAccessKey = configuration["OBJECT_STORAGE_ACCESS_KEY"] ?? configuration["AWS_ACCESS_KEY_ID"];
+            if (!string.IsNullOrWhiteSpace(envAccessKey)) options.AccessKey = envAccessKey;
+
+            var envSecretKey = configuration["OBJECT_STORAGE_SECRET_KEY"] ?? configuration["AWS_SECRET_ACCESS_KEY"];
+            if (!string.IsNullOrWhiteSpace(envSecretKey)) options.SecretKey = envSecretKey;
+
+            var envForcePath = configuration["OBJECT_STORAGE_FORCE_PATH_STYLE"];
+            if (!string.IsNullOrWhiteSpace(envForcePath) && bool.TryParse(envForcePath, out var forcePath))
+            {
+                options.ForcePathStyle = forcePath;
+            }
+        });
+        services.Configure<RabbitMqOptions>(options =>
+        {
+            configuration.GetSection(RabbitMqOptions.SectionName).Bind(options);
+            var envHost = configuration["RABBITMQ_HOST"];
+            if (!string.IsNullOrWhiteSpace(envHost)) options.HostName = envHost;
+
+            var envPort = configuration["RABBITMQ_PORT"];
+            if (!string.IsNullOrWhiteSpace(envPort) && int.TryParse(envPort, out var port) && port > 0)
+            {
+                options.Port = port;
+            }
+
+            var envUser = configuration["RABBITMQ_USERNAME"];
+            if (!string.IsNullOrWhiteSpace(envUser)) options.UserName = envUser;
+
+            var envPass = configuration["RABBITMQ_PASSWORD"];
+            if (!string.IsNullOrWhiteSpace(envPass)) options.Password = envPass;
+
+            var envExchange = configuration["RABBITMQ_EXCHANGE"];
+            if (!string.IsNullOrWhiteSpace(envExchange)) options.ExchangeName = envExchange;
+
+            var envEnabled = configuration["RABBITMQ_ENABLED"];
+            if (!string.IsNullOrWhiteSpace(envEnabled) && bool.TryParse(envEnabled, out var enabled))
+            {
+                options.Enabled = enabled;
+            }
+        });
         services.AddOptions<InvitationExpirationOptions>()
             .Bind(configuration.GetSection(InvitationExpirationOptions.SectionName))
             .ValidateDataAnnotations()
@@ -98,6 +164,29 @@ public static class DependencyInjection
         services.AddScoped<ITokenService, JwtTokenService>();
         services.AddScoped<ICurrentUser, HttpContextCurrentUser>();
         services.AddScoped<IFileStorage, LocalFileStorage>();
+        services.AddSingleton<IAmazonS3>(sp =>
+        {
+            var storageOptions = sp.GetRequiredService<IOptions<ObjectStorageOptions>>().Value;
+            var config = new AmazonS3Config
+            {
+                RegionEndpoint = RegionEndpoint.GetBySystemName(storageOptions.Region ?? "ap-southeast-1"),
+                ForcePathStyle = storageOptions.ForcePathStyle,
+                Timeout = TimeSpan.FromSeconds(storageOptions.TimeoutSeconds > 0 ? storageOptions.TimeoutSeconds : 30)
+            };
+
+            if (!string.IsNullOrWhiteSpace(storageOptions.ServiceUrl))
+            {
+                config.ServiceURL = storageOptions.ServiceUrl;
+            }
+
+            if (!string.IsNullOrWhiteSpace(storageOptions.AccessKey) && !string.IsNullOrWhiteSpace(storageOptions.SecretKey))
+            {
+                return new AmazonS3Client(new BasicAWSCredentials(storageOptions.AccessKey, storageOptions.SecretKey), config);
+            }
+
+            return new AmazonS3Client(new AnonymousAWSCredentials(), config);
+        });
+        services.AddScoped<IObjectStorageService, S3ObjectStorageService>();
         services.AddScoped<IEmailSender, SmtpEmailSender>();
         services.AddScoped<IAuthLinkBuilder, AuthLinkBuilder>();
 
@@ -124,8 +213,16 @@ public static class DependencyInjection
         services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
         services.AddScoped<ICommunicationRepository, CommunicationRepository>();
         services.AddScoped<IAiRequestRepository, AiRequestRepository>();
+        services.AddScoped<IExamImportJobRepository, ExamImportJobRepository>();
+        services.AddScoped<IOutboxRepository, OutboxRepository>();
+        services.AddScoped<IProcessedEventRepository, ProcessedEventRepository>();
+
+        services.AddSingleton<IRabbitMqConnection, RabbitMqConnection>();
+        services.AddScoped<IRabbitMqPublisher, RabbitMqPublisher>();
 
         services.AddHostedService<InvitationExpirationBackgroundService>();
+        services.AddHostedService<OutboxPublisherBackgroundService>();
+        services.AddHostedService<ExamImportRabbitMqConsumer>();
 
         services.AddScoped<IDataSeeder, RoleSeeder>();
         services.AddScoped<IDataSeeder, SubjectSeeder>();
