@@ -15,9 +15,17 @@ public sealed class RabbitMqPublisher(
         string routingKey,
         string eventType,
         string payload,
+        Guid messageId,
+        string correlationId,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(payload);
+        ArgumentException.ThrowIfNullOrWhiteSpace(exchange);
+        ArgumentException.ThrowIfNullOrWhiteSpace(routingKey);
+        ArgumentException.ThrowIfNullOrWhiteSpace(eventType);
+        ArgumentException.ThrowIfNullOrWhiteSpace(correlationId);
+        if (messageId == Guid.Empty) throw new ArgumentException("Message ID must not be empty.", nameof(messageId));
+        cancellationToken.ThrowIfCancellationRequested();
 
         if (!connection.IsConnected)
         {
@@ -31,6 +39,16 @@ public sealed class RabbitMqPublisher(
 
         // Enable publisher confirms
         channel.ConfirmSelect();
+
+        var wasReturned = false;
+        ushort returnCode = 0;
+        string? returnText = null;
+        channel.BasicReturn += (_, args) =>
+        {
+            wasReturned = true;
+            returnCode = args.ReplyCode;
+            returnText = args.ReplyText;
+        };
 
         // Ensure exchange exists
         if (!string.IsNullOrWhiteSpace(exchange))
@@ -48,13 +66,14 @@ public sealed class RabbitMqPublisher(
         properties.Persistent = true;
         properties.ContentType = "application/json";
         properties.Type = eventType;
-        properties.MessageId = Guid.NewGuid().ToString();
+        properties.MessageId = messageId.ToString();
+        properties.CorrelationId = correlationId;
         properties.Timestamp = new AmqpTimestamp(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 
         channel.BasicPublish(
             exchange: exchange,
             routingKey: routingKey,
-            mandatory: false,
+            mandatory: true,
             basicProperties: properties,
             body: body);
 
@@ -63,6 +82,12 @@ public sealed class RabbitMqPublisher(
             : 10);
 
         channel.WaitForConfirmsOrDie(timeout);
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (wasReturned)
+        {
+            throw new UnroutableRabbitMqMessageException(returnCode, returnText);
+        }
 
         logger.LogInformation(
             "Message confirmed by broker: Exchange={Exchange}, RoutingKey={RoutingKey}, Type={EventType}, Size={SizeBytes}",

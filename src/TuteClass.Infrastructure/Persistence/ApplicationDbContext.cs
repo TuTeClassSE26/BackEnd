@@ -14,6 +14,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     private const string UsersEmailUniqueConstraint = "UX_Users_Email";
     private const string ClassesTeacherNormalizedNameUniqueConstraint =
         "UX_Classes_TeacherId_NormalizedClassName";
+    private const string ProcessedEventsPrimaryKey = "PK_ProcessedEvents";
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
@@ -92,6 +93,8 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
+        RefreshConcurrencyTokens();
+
         try
         {
             return await base.SaveChangesAsync(cancellationToken);
@@ -106,6 +109,10 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
                 "You already have a class with this name.",
                 "Class.DuplicateName");
         }
+        catch (DbUpdateException exception) when (IsProcessedEventDuplicate(exception))
+        {
+            throw new DuplicateProcessedEventException();
+        }
     }
 
     public async Task<IApplicationTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
@@ -117,6 +124,23 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
 
         var transaction = await Database.BeginTransactionAsync(cancellationToken);
         return new EfTransactionAdapter(transaction);
+    }
+
+    public void ClearTrackedChanges() => ChangeTracker.Clear();
+
+    private void RefreshConcurrencyTokens()
+    {
+        foreach (var entry in ChangeTracker.Entries<ExamImportJob>()
+                     .Where(entry => entry.State == EntityState.Modified))
+        {
+            entry.Property(job => job.ConcurrencyToken).CurrentValue = Guid.NewGuid();
+        }
+
+        foreach (var entry in ChangeTracker.Entries<OutboxMessage>()
+                     .Where(entry => entry.State == EntityState.Modified))
+        {
+            entry.Property(message => message.ConcurrencyToken).CurrentValue = Guid.NewGuid();
+        }
     }
 
     private static bool IsUsersEmailUniqueViolation(DbUpdateException exception)
@@ -131,6 +155,13 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         {
             SqlState: PostgresErrorCodes.UniqueViolation,
             ConstraintName: ClassesTeacherNormalizedNameUniqueConstraint
+        };
+
+    private static bool IsProcessedEventDuplicate(DbUpdateException exception)
+        => exception.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: ProcessedEventsPrimaryKey
         };
 
     private sealed class EfTransactionAdapter(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction) : IApplicationTransaction

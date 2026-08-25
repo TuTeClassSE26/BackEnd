@@ -5,28 +5,47 @@ namespace TuteClass.Application.Services.ExamImports.Mappers;
 
 public static class ExamImportCommandMapper
 {
-    public static ExamImportAiCommand ToAiCommand(ExamImportJob job, string contentType)
+    public static ExamImportAiCommand ToAiCommand(
+        ExamImportJob job,
+        Guid messageId,
+        string contentType,
+        DateTime requestedAtUtc)
     {
         ArgumentNullException.ThrowIfNull(job);
 
-        var bucket = job.OriginalBucket ?? string.Empty;
-        var key = job.OriginalKey ?? string.Empty;
+        if (job.DocumentId == Guid.Empty)
+        {
+            throw new InvalidOperationException("Exam import job must have a document ID before dispatch.");
+        }
+
+        var bucket = !string.IsNullOrWhiteSpace(job.OriginalBucket)
+            ? job.OriginalBucket
+            : throw new InvalidOperationException("Exam import job must have an original bucket before dispatch.");
+        var key = !string.IsNullOrWhiteSpace(job.OriginalKey)
+            ? job.OriginalKey
+            : throw new InvalidOperationException("Exam import job must have an original key before dispatch.");
+        var sourceType = Path.GetExtension(job.OriginalFileName).ToLowerInvariant() switch
+        {
+            ".pdf" => "pdf",
+            ".docx" => "docx",
+            _ => throw new InvalidOperationException("Exam import source type is not supported.")
+        };
 
         return new ExamImportAiCommand(
-            MessageId: Guid.NewGuid().ToString(),
-            CorrelationId: job.JobId.ToString(),
+            SchemaVersion: ExamImportAiContract.SchemaVersion,
+            MessageId: messageId,
             JobId: job.JobId,
+            JobType: ExamImportAiContract.JobType,
+            CorrelationId: job.JobId.ToString(),
+            RequestedAt: DateTime.SpecifyKind(requestedAtUtc, DateTimeKind.Utc),
             DocumentId: job.DocumentId,
-            ExamName: job.ExamName,
-            SubjectId: job.SubjectId,
-            GradeId: job.GradeId,
-            SessionId: job.SessionId,
-            Source: new ExamImportSourceDocument(
-                Bucket: bucket,
+            TenantId: job.TeacherId,
+            Source: new ExamImportObjectStorageReference(
                 Key: key,
-                ContentType: contentType,
-                OriginalFileName: job.OriginalFileName),
-            ContractVersion: "1.0",
-            Timestamp: DateTime.UtcNow);
+                Bucket: bucket,
+                ETag: null,
+                ContentType: contentType),
+            SourceType: sourceType,
+            OriginalFileName: job.OriginalFileName);
     }
 }

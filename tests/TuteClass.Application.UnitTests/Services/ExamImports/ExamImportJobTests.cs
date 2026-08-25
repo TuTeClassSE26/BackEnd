@@ -12,9 +12,11 @@ public sealed class ExamImportJobTests
         var job = new ExamImportJob();
 
         job.JobId.Should().NotBeEmpty();
+        job.DocumentId.Should().NotBeEmpty();
+        job.ConcurrencyToken.Should().NotBeEmpty();
         job.Status.Should().Be(ExamImportStatus.Queued);
         job.Progress.Should().Be(0);
-        job.CurrentStage.Should().Be("Queued");
+        job.CurrentStage.Should().Be("queued");
         job.OriginalBucket.Should().BeNull();
         job.OriginalKey.Should().BeNull();
         job.PreviewBucket.Should().BeNull();
@@ -31,19 +33,26 @@ public sealed class ExamImportJobTests
     {
         var job = new ExamImportJob();
 
-        // 1. Queued -> Uploading
-        job.MarkAsUploading("my-bucket", "raw/exam.pdf");
+        // 1. Queued -> Uploading -> Queued after durable object upload
+        job.MarkAsUploading();
         job.Status.Should().Be(ExamImportStatus.Uploading);
-        job.OriginalBucket.Should().Be("my-bucket");
-        job.OriginalKey.Should().Be("raw/exam.pdf");
+        job.OriginalBucket.Should().BeNull();
+        job.OriginalKey.Should().BeNull();
         job.Progress.Should().Be(5);
-        job.CurrentStage.Should().Be("Uploading");
+        job.CurrentStage.Should().Be("uploading");
 
-        // 2. Uploading -> Processing
-        job.MarkAsProcessing(progress: 30, stage: "Parsing AI");
+        job.MarkAsQueued("my-bucket", "imports/job/original/source.pdf");
+        job.Status.Should().Be(ExamImportStatus.Queued);
+        job.OriginalBucket.Should().Be("my-bucket");
+        job.OriginalKey.Should().Be("imports/job/original/source.pdf");
+        job.Progress.Should().Be(10);
+        job.CurrentStage.Should().Be("queued");
+
+        // 2. Queued -> Processing
+        job.MarkAsProcessing(progress: 30, stage: "parsing");
         job.Status.Should().Be(ExamImportStatus.Processing);
         job.Progress.Should().Be(30);
-        job.CurrentStage.Should().Be("Parsing AI");
+        job.CurrentStage.Should().Be("parsing");
 
         // 3. Processing -> ReviewRequired
         job.MarkAsReviewRequired(
@@ -56,18 +65,23 @@ public sealed class ExamImportJobTests
         job.PreviewKey.Should().Be("preview/exam.pdf");
         job.ResultBucket.Should().Be("my-bucket");
         job.ResultKey.Should().Be("results/exam.json");
-        job.Progress.Should().Be(80);
+        job.Progress.Should().Be(100);
+        job.CurrentStage.Should().Be("reviewRequired");
+        job.CompletedAt.Should().NotBeNull();
+        var completedAt = job.CompletedAt;
 
         // 4. ReviewRequired -> Verified
         job.MarkAsVerified();
         job.Status.Should().Be(ExamImportStatus.Verified);
-        job.Progress.Should().Be(95);
+        job.Progress.Should().Be(100);
+        job.CurrentStage.Should().Be("verified");
 
         // 5. Verified -> Published
         job.MarkAsPublished();
         job.Status.Should().Be(ExamImportStatus.Published);
         job.Progress.Should().Be(100);
-        job.CompletedAt.Should().NotBeNull();
+        job.CurrentStage.Should().Be("published");
+        job.CompletedAt.Should().Be(completedAt);
     }
 
     [Fact]
@@ -81,8 +95,39 @@ public sealed class ExamImportJobTests
         job.Status.Should().Be(ExamImportStatus.Failed);
         job.ErrorCode.Should().Be("AI_PARSING_ERROR");
         job.ErrorMessage.Should().Be("Could not extract questions from document.");
-        job.CurrentStage.Should().Be("Failed");
+        job.CurrentStage.Should().Be("failed");
         job.CompletedAt.Should().NotBeNull();
+    }
+
+    [Theory]
+    [InlineData(ExamImportStatus.Queued, "QUEUED")]
+    [InlineData(ExamImportStatus.Uploading, "UPLOADING")]
+    [InlineData(ExamImportStatus.Processing, "PROCESSING")]
+    [InlineData(ExamImportStatus.ReviewRequired, "REVIEW_REQUIRED")]
+    [InlineData(ExamImportStatus.Verified, "VERIFIED")]
+    [InlineData(ExamImportStatus.Published, "PUBLISHED")]
+    [InlineData(ExamImportStatus.Failed, "FAILED")]
+    public void ToApiValue_MapsEveryStatusToStableContractValue(
+        ExamImportStatus status,
+        string expected)
+    {
+        status.ToApiValue().Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData(null, "key")]
+    [InlineData("", "key")]
+    [InlineData("bucket", null)]
+    [InlineData("bucket", " ")]
+    public void MarkAsQueued_MissingStorageReference_ThrowsArgumentException(string? bucket, string? key)
+    {
+        var job = new ExamImportJob();
+        job.MarkAsUploading();
+
+        var act = () => job.MarkAsQueued(bucket!, key!);
+
+        act.Should().Throw<ArgumentException>();
+        job.Status.Should().Be(ExamImportStatus.Uploading);
     }
 
     [Theory]
@@ -92,6 +137,8 @@ public sealed class ExamImportJobTests
     [InlineData(ExamImportStatus.Published, ExamImportStatus.Queued)]
     [InlineData(ExamImportStatus.Failed, ExamImportStatus.Processing)]
     [InlineData(ExamImportStatus.ReviewRequired, ExamImportStatus.Uploading)]
+    [InlineData(ExamImportStatus.ReviewRequired, ExamImportStatus.Failed)]
+    [InlineData(ExamImportStatus.Verified, ExamImportStatus.Failed)]
     public void InvalidStatusTransitions_ThrowsInvalidOperationException(
         ExamImportStatus initialStatus,
         ExamImportStatus targetStatus)

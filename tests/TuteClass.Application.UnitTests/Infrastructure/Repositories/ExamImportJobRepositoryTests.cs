@@ -19,7 +19,7 @@ public sealed class ExamImportJobRepositoryTests
     }
 
     [Fact]
-    public async Task AddAsync_SavesJobToDatabase_And_GetByIdAsync_RetrievesIt()
+    public async Task AddAsync_WhenUnitOfWorkSaves_GetByIdAsyncRetrievesJob()
     {
         await using var context = CreateDbContext();
         var repository = new ExamImportJobRepository(context);
@@ -40,10 +40,11 @@ public sealed class ExamImportJobRepositoryTests
             OriginalFileName = "toan10.pdf",
             Status = ExamImportStatus.Queued,
             Progress = 0,
-            CurrentStage = "Queued"
+            CurrentStage = "queued"
         };
 
         await repository.AddAsync(job);
+        await context.SaveChangesAsync();
 
         var loaded = await repository.GetByIdAsync(jobId, asNoTracking: true);
 
@@ -57,7 +58,7 @@ public sealed class ExamImportJobRepositoryTests
         loaded.OriginalFileName.Should().Be("toan10.pdf");
         loaded.Status.Should().Be(ExamImportStatus.Queued);
         loaded.Progress.Should().Be(0);
-        loaded.CurrentStage.Should().Be("Queued");
+        loaded.CurrentStage.Should().Be("queued");
         loaded.ErrorCode.Should().BeNull();
         loaded.ErrorMessage.Should().BeNull();
     }
@@ -140,7 +141,7 @@ public sealed class ExamImportJobRepositoryTests
     }
 
     [Fact]
-    public async Task UpdateAsync_UpdatesJobStatusAndErrorDetails()
+    public async Task Update_WhenUnitOfWorkSaves_UpdatesJobAndRefreshesConcurrencyToken()
     {
         await using var context = CreateDbContext();
         var repository = new ExamImportJobRepository(context);
@@ -159,17 +160,55 @@ public sealed class ExamImportJobRepositoryTests
         };
 
         await repository.AddAsync(job);
+        await context.SaveChangesAsync();
 
         var loaded = await repository.GetByIdAsync(jobId);
         loaded.Should().NotBeNull();
-        loaded!.MarkAsFailed("S3_UPLOAD_FAILED", "Connection timeout to S3 bucket");
+        var previousConcurrencyToken = loaded!.ConcurrencyToken;
+        loaded.MarkAsFailed("S3_UPLOAD_FAILED", "Connection timeout to S3 bucket");
 
-        await repository.UpdateAsync(loaded);
+        repository.Update(loaded);
+        await context.SaveChangesAsync();
 
         var updated = await repository.GetByIdAsync(jobId, asNoTracking: true);
         updated!.Status.Should().Be(ExamImportStatus.Failed);
         updated.ErrorCode.Should().Be("S3_UPLOAD_FAILED");
         updated.ErrorMessage.Should().Be("Connection timeout to S3 bucket");
         updated.CompletedAt.Should().NotBeNull();
+        updated.ConcurrencyToken.Should().NotBe(previousConcurrencyToken);
+    }
+
+    [Fact]
+    public async Task AddAsync_WithoutUnitOfWorkSave_DoesNotCommitJob()
+    {
+        var databaseName = Guid.NewGuid().ToString();
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(databaseName)
+            .Options;
+        var jobId = Guid.NewGuid();
+
+        await using (var writeContext = new ApplicationDbContext(options))
+        {
+            var repository = new ExamImportJobRepository(writeContext);
+            await repository.AddAsync(new ExamImportJob
+            {
+                JobId = jobId,
+                TeacherId = Guid.NewGuid(),
+                ExamName = "Uncommitted job",
+                SubjectId = Guid.NewGuid(),
+                GradeId = ClassGradeLevels.Grade10,
+                SessionId = Guid.NewGuid(),
+                OriginalFileName = "source.pdf"
+            });
+
+            writeContext.Entry(writeContext.ExamImportJobs.Local.Single()).State
+                .Should().Be(EntityState.Added);
+        }
+
+        await using var readContext = new ApplicationDbContext(options);
+        var readRepository = new ExamImportJobRepository(readContext);
+        var persisted = await readRepository.GetByIdAsync(jobId, asNoTracking: true);
+
+        persisted.Should().BeNull();
     }
 }

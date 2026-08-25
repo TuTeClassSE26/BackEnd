@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using System.Xml;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
 
@@ -32,6 +33,13 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
         if (stream is null || length <= 0)
         {
             throw new BadRequestException("Tệp đề thi không được để trống.", "EMPTY_EXAM_FILE");
+        }
+
+        if (!stream.CanSeek)
+        {
+            throw new BadRequestException(
+                "Luồng dữ liệu tệp không hỗ trợ kiểm tra an toàn.",
+                "UNSUPPORTED_EXAM_FILE_STREAM");
         }
 
         if (string.IsNullOrWhiteSpace(fileName))
@@ -75,7 +83,8 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
 
     private static void ValidatePdfMime(string contentType)
     {
-        if (!string.IsNullOrWhiteSpace(contentType) && !AllowedPdfMimeTypes.Contains(contentType.Trim()))
+        var normalized = NormalizeContentType(contentType);
+        if (normalized is null || !AllowedPdfMimeTypes.Contains(normalized))
         {
             throw new BadRequestException(
                 "Loại MIME của tệp PDF không hợp lệ.",
@@ -85,7 +94,8 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
 
     private static void ValidateDocxMime(string contentType)
     {
-        if (!string.IsNullOrWhiteSpace(contentType) && !AllowedDocxMimeTypes.Contains(contentType.Trim()))
+        var normalized = NormalizeContentType(contentType);
+        if (normalized is null || !AllowedDocxMimeTypes.Contains(normalized))
         {
             throw new BadRequestException(
                 "Loại MIME của tệp DOCX không hợp lệ.",
@@ -122,7 +132,7 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
         }
     }
 
-    private static void ValidateDocxContent(Stream stream)
+    private void ValidateDocxContent(Stream stream)
     {
         var originalPosition = stream.CanSeek ? stream.Position : 0;
         try
@@ -132,35 +142,50 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
                 stream.Position = 0;
             }
 
-            bool hasContentTypes = false;
-            bool hasDocumentXml = false;
+            ZipArchiveEntry? contentTypesEntry = null;
+            ZipArchiveEntry? documentXmlEntry = null;
 
             using (var archive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true))
             {
+                if (archive.Entries.Count > options.Value.MaxDocxEntryCount)
+                {
+                    throw new BadRequestException(
+                        "Tệp DOCX có quá nhiều thành phần nén.",
+                        "INVALID_EXAM_FILE");
+                }
+
+                long totalUncompressedBytes = 0;
+                var maxUncompressedBytes = (long)options.Value.MaxDocxUncompressedSizeMb * 1024 * 1024;
                 foreach (var entry in archive.Entries)
                 {
+                    totalUncompressedBytes = checked(totalUncompressedBytes + entry.Length);
+                    if (totalUncompressedBytes > maxUncompressedBytes)
+                    {
+                        throw new BadRequestException(
+                            "Kích thước giải nén của tệp DOCX vượt giới hạn an toàn.",
+                            "INVALID_EXAM_FILE");
+                    }
+
                     var normalizedPath = entry.FullName.Replace('\\', '/').TrimStart('/');
                     if (string.Equals(normalizedPath, "[Content_Types].xml", StringComparison.OrdinalIgnoreCase))
                     {
-                        hasContentTypes = true;
+                        contentTypesEntry = entry;
                     }
                     else if (string.Equals(normalizedPath, "word/document.xml", StringComparison.OrdinalIgnoreCase))
                     {
-                        hasDocumentXml = true;
-                    }
-
-                    if (hasContentTypes && hasDocumentXml)
-                    {
-                        break;
+                        documentXmlEntry = entry;
                     }
                 }
-            }
 
-            if (!hasContentTypes || !hasDocumentXml)
-            {
-                throw new BadRequestException(
-                    "Tệp DOCX không hợp lệ hoặc thiếu cấu trúc [Content_Types].xml và word/document.xml.",
-                    "INVALID_EXAM_FILE");
+                if (contentTypesEntry is null || documentXmlEntry is null)
+                {
+                    throw new BadRequestException(
+                        "Tệp DOCX không hợp lệ hoặc thiếu cấu trúc [Content_Types].xml và word/document.xml.",
+                        "INVALID_EXAM_FILE");
+                }
+
+                ValidateXmlEntry(contentTypesEntry);
+                ValidateXmlEntry(documentXmlEntry);
             }
         }
         catch (BadRequestException)
@@ -180,5 +205,36 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
                 stream.Position = originalPosition;
             }
         }
+    }
+
+    private void ValidateXmlEntry(ZipArchiveEntry entry)
+    {
+        if (entry.Length <= 0 || entry.Length > options.Value.MaxDocxXmlPartSizeBytes)
+        {
+            throw new BadRequestException(
+                "Thành phần XML bắt buộc trong tệp DOCX không hợp lệ.",
+                "INVALID_EXAM_FILE");
+        }
+
+        var settings = new XmlReaderSettings
+        {
+            DtdProcessing = DtdProcessing.Prohibit,
+            XmlResolver = null,
+            MaxCharactersInDocument = options.Value.MaxDocxXmlPartSizeBytes,
+            IgnoreComments = true,
+            IgnoreWhitespace = true
+        };
+
+        using var entryStream = entry.Open();
+        using var reader = XmlReader.Create(entryStream, settings);
+        while (reader.Read())
+        {
+        }
+    }
+
+    private static string? NormalizeContentType(string? contentType)
+    {
+        if (string.IsNullOrWhiteSpace(contentType)) return null;
+        return contentType.Split(';', 2)[0].Trim();
     }
 }

@@ -14,7 +14,7 @@ public static class ExamImportStorageKeyHelper
         return $"imports/{jobId}/original/source{normalizedExtension}";
     }
 
-    public static string BuildPreviewKey(Guid jobId) => $"imports/{jobId}/preview/preview.pdf";
+    public static string BuildPreviewKey(Guid jobId) => $"imports/{jobId}/preview.pdf";
 
-    public static string BuildResultKey(Guid jobId) => $"imports/{jobId}/result/result.json";
+    public static string BuildResultKey(Guid jobId) => $"imports/{jobId}/result.json";
 }

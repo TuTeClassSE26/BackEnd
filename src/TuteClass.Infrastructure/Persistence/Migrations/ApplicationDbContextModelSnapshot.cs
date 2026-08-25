@@ -1293,6 +1293,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid>("ConcurrencyToken")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -1309,7 +1313,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("DeletedByUserId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("DocumentId")
+                    b.Property<Guid>("DocumentId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("ErrorCode")
@@ -1407,7 +1411,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_ExamImportJobs_TeacherId_CreatedAt")
                         .HasFilter("\"IsDeleted\" = false");
 
-                    b.ToTable("ExamImportJobs", (string)null);
+                    b.ToTable("ExamImportJobs", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ExamImportJobs_Progress", "\"Progress\" BETWEEN 0 AND 100");
+                        });
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
@@ -1490,6 +1497,16 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<DateTime?>("ClaimExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ClaimId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ConcurrencyToken")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -1524,6 +1541,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("CreatedAt")
                         .HasDatabaseName("IX_OutboxMessages_CreatedAt");
+
+                    b.HasIndex("Status", "ClaimExpiresAt")
+                        .HasDatabaseName("IX_OutboxMessages_Status_ClaimExpiresAt");
 
                     b.HasIndex("Status", "NextRetryAt")
                         .HasDatabaseName("IX_OutboxMessages_Status_NextRetryAt");

@@ -7,5 +7,7 @@ public interface IRabbitMqPublisher
         string routingKey,
         string eventType,
         string payload,
+        Guid messageId,
+        string correlationId,
         CancellationToken cancellationToken = default);
 }

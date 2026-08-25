@@ -6,9 +6,12 @@ public interface IOutboxRepository
 {
     Task AddAsync(OutboxMessage message, CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyList<OutboxMessage>> GetPendingMessagesAsync(
-        int batchSize = 20,
+    Task<IReadOnlyList<OutboxMessage>> ClaimPendingMessagesAsync(
+        Guid claimId,
+        DateTime claimedAtUtc,
+        DateTime claimExpiresAtUtc,
+        int batchSize,
         CancellationToken cancellationToken = default);
 
-    Task UpdateAsync(OutboxMessage message, CancellationToken cancellationToken = default);
+    void Update(OutboxMessage message);
 }

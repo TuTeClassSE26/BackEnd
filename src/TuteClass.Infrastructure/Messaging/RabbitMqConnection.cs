@@ -20,7 +20,7 @@ public sealed class RabbitMqConnection : IRabbitMqConnection
         _logger = logger;
         var opt = options.Value;
 
-        _connectionFactory = new ConnectionFactory
+        var connectionFactory = new ConnectionFactory
         {
             HostName = opt.HostName,
             Port = opt.Port,
@@ -28,9 +28,15 @@ public sealed class RabbitMqConnection : IRabbitMqConnection
             Password = opt.Password,
             VirtualHost = opt.VirtualHost,
             DispatchConsumersAsync = true,
-            AutomaticRecoveryEnabled = true,
-            NetworkRecoveryInterval = TimeSpan.FromSeconds(5)
+            AutomaticRecoveryEnabled = false
         };
+
+        if (!string.IsNullOrWhiteSpace(opt.Url))
+        {
+            connectionFactory.Uri = new Uri(opt.Url, UriKind.Absolute);
+        }
+
+        _connectionFactory = connectionFactory;
     }
 
     public bool IsConnected => _connection is { IsOpen: true } && !_disposed;
@@ -44,6 +50,8 @@ public sealed class RabbitMqConnection : IRabbitMqConnection
             try
             {
                 _logger.LogInformation("Attempting to connect to RabbitMQ broker...");
+                _connection?.Dispose();
+                _connection = null;
                 _connection = _connectionFactory.CreateConnection();
 
                 if (IsConnected)

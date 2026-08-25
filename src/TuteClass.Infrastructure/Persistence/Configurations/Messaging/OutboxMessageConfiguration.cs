@@ -17,11 +17,15 @@ public sealed class OutboxMessageConfiguration : IEntityTypeConfiguration<Outbox
         builder.Property(m => m.Payload).IsRequired();
         builder.Property(m => m.Status).HasMaxLength(30).IsRequired().HasConversion<string>();
         builder.Property(m => m.LastError).HasMaxLength(2000);
+        builder.Property(m => m.ConcurrencyToken).IsRequired().IsConcurrencyToken();
 
         builder.HasIndex(m => new { m.Status, m.NextRetryAt })
             .HasDatabaseName("IX_OutboxMessages_Status_NextRetryAt");
 
         builder.HasIndex(m => m.CreatedAt)
             .HasDatabaseName("IX_OutboxMessages_CreatedAt");
+
+        builder.HasIndex(m => new { m.Status, m.ClaimExpiresAt })
+            .HasDatabaseName("IX_OutboxMessages_Status_ClaimExpiresAt");
     }
 }

@@ -4,7 +4,7 @@ public sealed class ObjectStorageOptions
 {
     public const string SectionName = "ObjectStorage";
 
-    public string BucketName { get; set; } = "tuteclass-exam-imports";
+    public string BucketName { get; set; } = string.Empty;
 
     public string Region { get; set; } = "ap-southeast-1";
 
@@ -14,7 +14,11 @@ public sealed class ObjectStorageOptions
 
     public string? SecretKey { get; set; }
 
-    public bool ForcePathStyle { get; set; } = true;
+    public string? SessionToken { get; set; }
 
-    public int TimeoutSeconds { get; set; } = 30;
+    public bool ForcePathStyle { get; set; }
+
+    public int ReadTimeoutSeconds { get; set; } = 30;
+
+    public int MaxRetryCount { get; set; } = 3;
 }

@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
@@ -6,6 +5,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.ExamImports.Mappers;
 using TuteClass.Application.Services.ExamImports.Models;
+using TuteClass.Application.Services.ExamImports.Models.AiContracts;
 using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
@@ -25,6 +25,8 @@ public sealed class ExamImportService(
     IOptions<ObjectStorageOptions> storageOptions,
     ILogger<ExamImportService> logger) : IExamImportService
 {
+    private const int MaxMetadataLength = 255;
+
     public async Task<ExamImportUploadResultDto> UploadExamImportAsync(
         UploadExamImportInput input,
         CancellationToken cancellationToken = default)
@@ -54,6 +56,14 @@ public sealed class ExamImportService(
             throw new BadRequestException("Tên đề thi không được để trống.", "INVALID_EXAM_NAME");
         }
 
+        var normalizedExamName = input.ExamName.Trim();
+        if (normalizedExamName.Length > MaxMetadataLength)
+        {
+            throw new BadRequestException(
+                $"Tên đề thi không được vượt quá {MaxMetadataLength} ký tự.",
+                "INVALID_EXAM_NAME");
+        }
+
         if (input.SubjectId == Guid.Empty)
         {
             throw new BadRequestException("Mã môn học không hợp lệ.", "INVALID_SUBJECT");
@@ -77,7 +87,8 @@ public sealed class ExamImportService(
 
         // 3. Validate existence of entities in database
         var subject = await subjectRepository.GetByIdAsync(input.SubjectId, cancellationToken);
-        if (subject is null || subject.IsDeleted)
+        if (subject is null || subject.IsDeleted ||
+            !string.Equals(subject.Status, SubjectStatus.Active.ToString(), StringComparison.Ordinal))
         {
             throw new BadRequestException("Môn học không tồn tại hoặc đã bị xóa.", "INVALID_SUBJECT");
         }
@@ -108,21 +119,30 @@ public sealed class ExamImportService(
         }
 
         // 5. Validate file boundary, signature, and OOXML structure
-        fileValidator.Validate(input.Content, input.FileName, input.ContentType, input.Length);
+        var safeFileName = NormalizeClientFileName(input.FileName);
+        fileValidator.Validate(input.Content, safeFileName, input.ContentType, input.Length);
+
+        var bucket = storageOptions.Value.BucketName;
+        if (string.IsNullOrWhiteSpace(bucket))
+        {
+            throw new ServiceUnavailableException("Hệ thống lưu trữ tệp chưa được cấu hình.");
+        }
+
+        var jobId = Guid.NewGuid();
+        var objectKey = ExamImportStorageKeyHelper.BuildOriginalKey(jobId, safeFileName);
+        var standardContentType = ResolveStandardContentType(safeFileName);
 
         // 6. Create ImportJob with initial status UPLOADING and persist in DB
         var job = new ExamImportJob
         {
-            JobId = Guid.NewGuid(),
+            JobId = jobId,
+            DocumentId = Guid.NewGuid(),
             TeacherId = teacherProfile.TeacherId,
-            ExamName = input.ExamName.Trim(),
+            ExamName = normalizedExamName,
             SubjectId = input.SubjectId,
-            GradeId = input.GradeId,
+            GradeId = inputGradeStorage,
             SessionId = input.SessionId,
-            OriginalFileName = input.FileName,
-            Status = ExamImportStatus.Uploading,
-            Progress = 5,
-            CurrentStage = "Uploading",
+            OriginalFileName = safeFileName,
             OriginalBucket = null,
             OriginalKey = null,
             PreviewBucket = null,
@@ -134,17 +154,12 @@ public sealed class ExamImportService(
             CompletedAt = null,
             CreatedByUserId = userId
         };
+        job.MarkAsUploading(bucket, objectKey);
 
         await examImportJobRepository.AddAsync(job, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         // 7. Upload to Object Storage with deterministic key and standard Content-Type
-        var bucket = !string.IsNullOrWhiteSpace(storageOptions.Value?.BucketName)
-            ? storageOptions.Value.BucketName
-            : "tuteclass-exam-imports";
-
-        var objectKey = ExamImportStorageKeyHelper.BuildOriginalKey(job.JobId, input.FileName);
-        var standardContentType = ResolveStandardContentType(input.FileName, input.ContentType);
-
         try
         {
             await objectStorageService.UploadAsync(
@@ -163,42 +178,48 @@ public sealed class ExamImportService(
                 bucket,
                 objectKey);
 
-            job.MarkAsFailed("STORAGE_UPLOAD_FAILED", $"Tải tệp lên lưu trữ thất bại: {ex.Message}");
-            await examImportJobRepository.UpdateAsync(job, cancellationToken);
-            throw;
+            var cleanupSucceeded = await TryDeleteUploadedObjectAsync(job.JobId, bucket, objectKey);
+            await TryMarkJobFailedAsync(
+                job.JobId,
+                ExamImportErrorSanitizer.StorageFailureCode,
+                ExamImportErrorSanitizer.StorageFailureMessage,
+                cleanupSucceeded ? null : bucket,
+                cleanupSucceeded ? null : objectKey,
+                clearOriginalReference: cleanupSucceeded);
+            throw new ServiceUnavailableException(ExamImportErrorSanitizer.StorageFailureMessage);
         }
 
         // 8. Transactional Outbox: Update Job + Insert OutboxMessage in a single atomic transaction
-        job.OriginalBucket = bucket;
-        job.OriginalKey = objectKey;
-        job.Status = ExamImportStatus.Queued;
-        job.CurrentStage = "Queued";
-        job.Progress = 10;
-
-        var aiCommand = ExamImportCommandMapper.ToAiCommand(job, standardContentType);
+        job.MarkAsQueued(bucket, objectKey);
+        var outboxId = Guid.NewGuid();
+        var aiCommand = ExamImportCommandMapper.ToAiCommand(
+            job,
+            outboxId,
+            standardContentType,
+            DateTime.UtcNow);
         var outboxMessage = new OutboxMessage
         {
-            Id = Guid.NewGuid(),
-            EventType = "ExamImport.ProcessRequested",
+            Id = outboxId,
+            EventType = "ExamImportRequested",
             AggregateId = job.JobId.ToString(),
-            Payload = JsonSerializer.Serialize(aiCommand),
+            Payload = ExamImportAiContract.Serialize(aiCommand),
             Status = OutboxMessageStatus.Pending,
             CreatedAt = DateTime.UtcNow
         };
 
-        await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
         try
         {
-            await examImportJobRepository.UpdateAsync(job, cancellationToken);
-            await outboxRepository.AddAsync(outboxMessage, cancellationToken);
-            await unitOfWork.SaveChangesAsync(cancellationToken);
-            await transaction.CommitAsync(cancellationToken);
+            await CommitReadyJobAndOutboxAsync(job, outboxMessage, cancellationToken);
         }
         catch (Exception ex)
         {
-            await transaction.RollbackAsync(cancellationToken);
-            logger.LogError(ex, "Transaction failed while committing Job update and OutboxMessage for JobId={JobId}", job.JobId);
-            throw;
+            logger.LogError(ex, "Failed to finalize exam import job and outbox for JobId={JobId}", job.JobId);
+
+            var transactionCommitted = await ReconcileFinalizationFailureAsync(job.JobId, bucket, objectKey);
+            if (!transactionCommitted)
+            {
+                throw new ServiceUnavailableException("Không thể xếp hàng tệp đề thi để xử lý.");
+            }
         }
 
         logger.LogInformation(
@@ -217,7 +238,7 @@ public sealed class ExamImportService(
             FileName: job.OriginalFileName,
             FileSizeBytes: input.Length,
             ContentType: standardContentType,
-            Status: job.Status.ToString().ToUpperInvariant(),
+            Status: job.Status.ToApiValue(),
             Progress: job.Progress,
             OriginalBucket: job.OriginalBucket,
             OriginalKey: job.OriginalKey,
@@ -265,15 +286,15 @@ public sealed class ExamImportService(
         if (job.Status == ExamImportStatus.Failed && !string.IsNullOrWhiteSpace(job.ErrorCode))
         {
             errorDto = new ExamImportJobErrorDto(
-                job.ErrorCode,
-                job.ErrorMessage ?? "Đã xảy ra lỗi khi xử lý đề thi.");
+                ExamImportErrorSanitizer.SanitizeCode(job.ErrorCode),
+                MapSafeStatusError(job.ErrorCode));
         }
 
         var previewAvailable = !string.IsNullOrWhiteSpace(job.PreviewKey);
 
         return new ExamImportJobStatusDto(
             JobId: job.JobId,
-            Status: job.Status.ToString().ToUpperInvariant(),
+            Status: job.Status.ToApiValue(),
             Progress: job.Progress,
             CurrentStage: job.CurrentStage,
             PreviewAvailable: previewAvailable,
@@ -281,7 +302,178 @@ public sealed class ExamImportService(
             Error: errorDto);
     }
 
-    private static string ResolveStandardContentType(string fileName, string? providedContentType)
+    private async Task CommitReadyJobAndOutboxAsync(
+        ExamImportJob job,
+        OutboxMessage outboxMessage,
+        CancellationToken cancellationToken)
+    {
+        await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            examImportJobRepository.Update(job);
+            await outboxRepository.AddAsync(outboxMessage, cancellationToken);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch
+        {
+            try
+            {
+                await transaction.RollbackAsync(CancellationToken.None);
+            }
+            catch (Exception rollbackException)
+            {
+                logger.LogError(rollbackException, "Failed to roll back exam import finalization for JobId={JobId}", job.JobId);
+            }
+
+            throw;
+        }
+    }
+
+    private async Task<bool> ReconcileFinalizationFailureAsync(Guid jobId, string bucket, string objectKey)
+    {
+        unitOfWork.ClearTrackedChanges();
+
+        ExamImportJob? persistedJob;
+        try
+        {
+            persistedJob = await examImportJobRepository.GetByIdAsync(
+                jobId,
+                asNoTracking: false,
+                CancellationToken.None);
+        }
+        catch (Exception reconciliationException)
+        {
+            logger.LogCritical(
+                reconciliationException,
+                "Could not determine transaction outcome for JobId={JobId}; object cleanup was intentionally skipped.",
+                jobId);
+            return false;
+        }
+
+        if (persistedJob is not null &&
+            persistedJob.Status == ExamImportStatus.Queued &&
+            string.Equals(persistedJob.OriginalBucket, bucket, StringComparison.Ordinal) &&
+            string.Equals(persistedJob.OriginalKey, objectKey, StringComparison.Ordinal))
+        {
+            logger.LogWarning("Recovered an ambiguous commit outcome for JobId={JobId}; job and outbox were committed.", jobId);
+            return true;
+        }
+
+        var cleanupSucceeded = await TryDeleteUploadedObjectAsync(jobId, bucket, objectKey);
+
+        await TryMarkJobFailedAsync(
+            jobId,
+            ExamImportErrorSanitizer.DispatchFailureCode,
+            ExamImportErrorSanitizer.DispatchFailureMessage,
+            cleanupSucceeded ? null : bucket,
+            cleanupSucceeded ? null : objectKey,
+            clearOriginalReference: cleanupSucceeded);
+        return false;
+    }
+
+    private async Task<bool> TryDeleteUploadedObjectAsync(Guid jobId, string bucket, string objectKey)
+    {
+        try
+        {
+            // Delete is intentionally attempted even when PutObject threw: a timeout can mean the
+            // server stored the object but the client never received the response.
+            await objectStorageService.DeleteAsync(bucket, objectKey, CancellationToken.None);
+            return true;
+        }
+        catch (Exception cleanupException)
+        {
+            logger.LogError(
+                cleanupException,
+                "Failed to compensate object storage for JobId={JobId}, Bucket={Bucket}, Key={Key}",
+                jobId,
+                bucket,
+                objectKey);
+            return false;
+        }
+    }
+
+    private async Task TryMarkJobFailedAsync(
+        Guid jobId,
+        string errorCode,
+        string safeMessage,
+        string? possibleOrphanBucket = null,
+        string? possibleOrphanKey = null,
+        bool clearOriginalReference = false)
+    {
+        try
+        {
+            unitOfWork.ClearTrackedChanges();
+            var persistedJob = await examImportJobRepository.GetByIdAsync(
+                jobId,
+                asNoTracking: false,
+                CancellationToken.None);
+
+            if (persistedJob is null ||
+                persistedJob.Status is ExamImportStatus.Failed or ExamImportStatus.ReviewRequired or
+                    ExamImportStatus.Verified or ExamImportStatus.Published)
+            {
+                return;
+            }
+
+            if (clearOriginalReference)
+            {
+                persistedJob.OriginalBucket = null;
+                persistedJob.OriginalKey = null;
+            }
+            else if (!string.IsNullOrWhiteSpace(possibleOrphanBucket) &&
+                !string.IsNullOrWhiteSpace(possibleOrphanKey))
+            {
+                // Retain a cleanup reference when compensation fails so the object is not orphaned
+                // without any durable identifier. FAILED jobs are never dispatched to AI.
+                persistedJob.OriginalBucket = possibleOrphanBucket;
+                persistedJob.OriginalKey = possibleOrphanKey;
+            }
+
+            persistedJob.MarkAsFailed(errorCode, safeMessage);
+            examImportJobRepository.Update(persistedJob);
+            await unitOfWork.SaveChangesAsync(CancellationToken.None);
+        }
+        catch (Exception persistenceException)
+        {
+            logger.LogCritical(
+                persistenceException,
+                "Failed to persist safe failure state for JobId={JobId}, ErrorCode={ErrorCode}",
+                jobId,
+                errorCode);
+        }
+    }
+
+    private static string NormalizeClientFileName(string fileName)
+    {
+        if (string.IsNullOrWhiteSpace(fileName))
+        {
+            throw new BadRequestException("Tên tệp không hợp lệ.", "INVALID_EXAM_FILE_NAME");
+        }
+
+        var normalizedSeparators = fileName.Replace('\\', '/');
+        var safeName = normalizedSeparators[(normalizedSeparators.LastIndexOf('/') + 1)..].Trim();
+        if (string.IsNullOrWhiteSpace(safeName) ||
+            safeName.Length > MaxMetadataLength ||
+            safeName.Any(char.IsControl))
+        {
+            throw new BadRequestException(
+                $"Tên tệp không hợp lệ hoặc vượt quá {MaxMetadataLength} ký tự.",
+                "INVALID_EXAM_FILE_NAME");
+        }
+
+        return safeName;
+    }
+
+    private static string MapSafeStatusError(string? errorCode)
+        => errorCode switch
+        {
+            ExamImportErrorSanitizer.StorageFailureCode => ExamImportErrorSanitizer.StorageFailureMessage,
+            ExamImportErrorSanitizer.DispatchFailureCode => ExamImportErrorSanitizer.DispatchFailureMessage,
+            _ => ExamImportErrorSanitizer.AiFailureMessage
+        };
+
+    private static string ResolveStandardContentType(string fileName)
     {
         var ext = Path.GetExtension(fileName);
         if (string.Equals(ext, ".docx", StringComparison.OrdinalIgnoreCase))

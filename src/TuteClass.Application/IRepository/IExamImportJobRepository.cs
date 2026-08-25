@@ -19,5 +19,5 @@ public interface IExamImportJobRepository
         int pageSize = 20,
         CancellationToken cancellationToken = default);
 
-    Task UpdateAsync(ExamImportJob job, CancellationToken cancellationToken = default);
+    void Update(ExamImportJob job);
 }

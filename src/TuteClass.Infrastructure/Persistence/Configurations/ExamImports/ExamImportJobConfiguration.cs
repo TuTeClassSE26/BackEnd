@@ -8,7 +8,8 @@ public sealed class ExamImportJobConfiguration : IEntityTypeConfiguration<ExamIm
 {
     public void Configure(EntityTypeBuilder<ExamImportJob> builder)
     {
-        builder.ToTable("ExamImportJobs");
+        builder.ToTable("ExamImportJobs", table =>
+            table.HasCheckConstraint("CK_ExamImportJobs_Progress", "\"Progress\" BETWEEN 0 AND 100"));
 
         builder.HasKey(j => j.JobId);
 
@@ -25,6 +26,7 @@ public sealed class ExamImportJobConfiguration : IEntityTypeConfiguration<ExamIm
         builder.Property(j => j.CurrentStage).HasMaxLength(100);
         builder.Property(j => j.ErrorCode).HasMaxLength(100);
         builder.Property(j => j.ErrorMessage).HasMaxLength(1000);
+        builder.Property(j => j.ConcurrencyToken).IsRequired().IsConcurrencyToken();
 
         builder.HasOne(j => j.Teacher)
             .WithMany()

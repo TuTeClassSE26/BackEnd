@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -7,7 +6,6 @@ using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using TuteClass.Application.Services.ExamImports;
-using TuteClass.Application.Services.ExamImports.Models.AiContracts;
 
 namespace TuteClass.Infrastructure.Messaging;
 
@@ -17,138 +15,268 @@ public sealed class ExamImportRabbitMqConsumer(
     IOptions<RabbitMqOptions> options,
     ILogger<ExamImportRabbitMqConsumer> logger) : BackgroundService
 {
+    private const string RetryCountHeader = "x-retry-count";
     private IModel? _channel;
 
-    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         if (!options.Value.Enabled)
         {
-            logger.LogInformation("ExamImportRabbitMqConsumer is disabled in configuration.");
-            return Task.CompletedTask;
+            logger.LogInformation("Exam import RabbitMQ consumer is disabled.");
+            return;
         }
 
-        try
+        while (!stoppingToken.IsCancellationRequested)
         {
-            if (!connection.IsConnected)
+            try
             {
-                connection.TryConnect();
-            }
+                if (!connection.IsConnected && !connection.TryConnect())
+                {
+                    throw new InvalidOperationException("RabbitMQ is unavailable.");
+                }
 
-            if (!connection.IsConnected)
+                var channel = connection.CreateModel();
+                _channel = channel;
+                DeclareTopology(channel, options.Value);
+
+                var channelClosed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                channel.ModelShutdown += (_, args) =>
+                {
+                    if (!stoppingToken.IsCancellationRequested)
+                    {
+                        logger.LogWarning("RabbitMQ consumer channel closed: ReplyCode={ReplyCode}", args.ReplyCode);
+                    }
+
+                    channelClosed.TrySetResult();
+                };
+
+                var consumer = new AsyncEventingBasicConsumer(channel);
+                consumer.Received += (_, args) => HandleDeliveryAsync(channel, args, stoppingToken);
+                channel.BasicConsume(options.Value.EventQueueName, autoAck: false, consumer);
+
+                logger.LogInformation(
+                    "Exam import consumer is listening: Queue={Queue}, Exchange={Exchange}, Binding={Binding}",
+                    options.Value.EventQueueName,
+                    options.Value.EventExchangeName,
+                    options.Value.EventRoutingKey);
+
+                await channelClosed.Task.WaitAsync(stoppingToken);
+            }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {
-                logger.LogWarning("RabbitMQ connection is not established. Consumer will not start immediately.");
-                return Task.CompletedTask;
+                break;
             }
-
-            _channel = connection.CreateModel();
-
-            var opt = options.Value;
-
-            // Declare exchange
-            _channel.ExchangeDeclare(
-                exchange: opt.ExchangeName,
-                type: ExchangeType.Topic,
-                durable: true,
-                autoDelete: false);
-
-            // Declare queue
-            _channel.QueueDeclare(
-                queue: opt.EventQueueName,
-                durable: true,
-                exclusive: false,
-                autoDelete: false,
-                arguments: null);
-
-            // Bind queue to exchange with routing pattern
-            _channel.QueueBind(
-                queue: opt.EventQueueName,
-                exchange: opt.ExchangeName,
-                routingKey: opt.EventRoutingKey);
-
-            // Set QoS prefetch count
-            _channel.BasicQos(prefetchSize: 0, prefetchCount: 10, global: false);
-
-            var consumer = new AsyncEventingBasicConsumer(_channel);
-            consumer.Received += async (_, ea) =>
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Exam import consumer initialization or channel failed; retrying.");
+            }
+            finally
             {
                 try
                 {
-                    await ProcessEventMessageAsync(ea, stoppingToken);
-                    _channel.BasicAck(ea.DeliveryTag, multiple: false);
+                    _channel?.Dispose();
                 }
                 catch (Exception ex)
                 {
-                    logger.LogError(ex, "Error processing RabbitMQ AI event for RoutingKey={RoutingKey}", ea.RoutingKey);
-                    // Nack with requeue
-                    _channel.BasicNack(ea.DeliveryTag, multiple: false, requeue: true);
+                    logger.LogWarning(ex, "Failed to dispose the RabbitMQ consumer channel.");
                 }
-            };
 
-            _channel.BasicConsume(
-                queue: opt.EventQueueName,
-                autoAck: false,
-                consumer: consumer);
+                _channel = null;
+            }
 
-            logger.LogInformation(
-                "ExamImportRabbitMqConsumer started listening on Queue={Queue}, Exchange={Exchange}, RoutingKey={RoutingKey}",
-                opt.EventQueueName,
-                opt.ExchangeName,
-                opt.EventRoutingKey);
+            try
+            {
+                await Task.Delay(TimeSpan.FromSeconds(options.Value.ConsumerReconnectDelaySeconds), stoppingToken);
+            }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+            {
+                break;
+            }
+        }
+    }
+
+    private async Task HandleDeliveryAsync(
+        IModel consumerChannel,
+        BasicDeliverEventArgs delivery,
+        CancellationToken stoppingToken)
+    {
+        try
+        {
+            using var scope = serviceProvider.CreateScope();
+            var processor = scope.ServiceProvider.GetRequiredService<IExamImportEventMessageProcessor>();
+            await processor.ProcessAsync(delivery.RoutingKey, delivery.Body, stoppingToken);
+            consumerChannel.BasicAck(delivery.DeliveryTag, multiple: false);
+        }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            NackForBrokerRedelivery(consumerChannel, delivery.DeliveryTag);
+        }
+        catch (Exception ex) when (IsPermanent(ex))
+        {
+            logger.LogWarning(
+                "Dead-lettering permanent AI event: RoutingKey={RoutingKey}, Reason={Reason}",
+                delivery.RoutingKey,
+                ex.GetType().Name);
+            await RepublishThenAckAsync(
+                consumerChannel,
+                delivery,
+                options.Value.DeadLetterExchangeName,
+                GetRetryCount(delivery.BasicProperties),
+                "permanent-contract-error");
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Failed to initialize ExamImportRabbitMqConsumer.");
-        }
+            var retryCount = GetRetryCount(delivery.BasicProperties);
+            logger.LogError(
+                ex,
+                "Transient AI event processing failure: RoutingKey={RoutingKey}, Attempt={Attempt}/{MaxAttempts}",
+                delivery.RoutingKey,
+                retryCount + 1,
+                options.Value.ConsumerMaxRetryCount + 1);
 
-        return Task.CompletedTask;
+            if (retryCount >= options.Value.ConsumerMaxRetryCount)
+            {
+                await RepublishThenAckAsync(
+                    consumerChannel,
+                    delivery,
+                    options.Value.DeadLetterExchangeName,
+                    retryCount,
+                    "retry-exhausted");
+            }
+            else
+            {
+                await RepublishThenAckAsync(
+                    consumerChannel,
+                    delivery,
+                    options.Value.RetryExchangeName,
+                    retryCount + 1,
+                    null);
+            }
+        }
     }
 
-    private async Task ProcessEventMessageAsync(BasicDeliverEventArgs ea, CancellationToken cancellationToken)
+    private async Task RepublishThenAckAsync(
+        IModel consumerChannel,
+        BasicDeliverEventArgs delivery,
+        string targetExchange,
+        int retryCount,
+        string? deadLetterReason)
     {
-        var body = ea.Body.ToArray();
-        var messageJson = Encoding.UTF8.GetString(body);
-
-        using var doc = JsonDocument.Parse(messageJson);
-        var root = doc.RootElement;
-
-        var eventType = root.TryGetProperty("eventType", out var etProp)
-            ? etProp.GetString()?.ToUpperInvariant()
-            : null;
-
-        using var scope = serviceProvider.CreateScope();
-        var eventService = scope.ServiceProvider.GetRequiredService<IExamImportEventService>();
-
-        var jsonOptions = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-
-        switch (eventType)
+        try
         {
-            case "PROGRESS":
-                var progressEvt = JsonSerializer.Deserialize<ExamImportProgressEvent>(messageJson, jsonOptions);
-                if (progressEvt is not null)
-                {
-                    await eventService.HandleProgressEventAsync(progressEvt, cancellationToken);
-                }
-                break;
+            using var publishChannel = connection.CreateModel();
+            publishChannel.ConfirmSelect();
 
-            case "COMPLETED":
-                var completedEvt = JsonSerializer.Deserialize<ExamImportCompletedEvent>(messageJson, jsonOptions);
-                if (completedEvt is not null)
-                {
-                    await eventService.HandleCompletedEventAsync(completedEvt, cancellationToken);
-                }
-                break;
+            var wasReturned = false;
+            publishChannel.BasicReturn += (_, _) => wasReturned = true;
 
-            case "FAILED":
-                var failedEvt = JsonSerializer.Deserialize<ExamImportFailedEvent>(messageJson, jsonOptions);
-                if (failedEvt is not null)
-                {
-                    await eventService.HandleFailedEventAsync(failedEvt, cancellationToken);
-                }
-                break;
+            var properties = publishChannel.CreateBasicProperties();
+            CopyProperties(delivery.BasicProperties, properties);
+            properties.Persistent = true;
+            properties.Headers = delivery.BasicProperties.Headers is null
+                ? new Dictionary<string, object>()
+                : new Dictionary<string, object>(delivery.BasicProperties.Headers);
+            properties.Headers[RetryCountHeader] = retryCount;
+            if (deadLetterReason is not null) properties.Headers["x-dead-letter-reason"] = deadLetterReason;
 
-            default:
-                logger.LogWarning("Unknown AI event type '{EventType}' received for RoutingKey={RoutingKey}", eventType, ea.RoutingKey);
-                break;
+            publishChannel.BasicPublish(
+                targetExchange,
+                delivery.RoutingKey,
+                mandatory: true,
+                properties,
+                delivery.Body);
+            publishChannel.WaitForConfirmsOrDie(
+                TimeSpan.FromSeconds(options.Value.PublisherConfirmTimeoutSeconds));
+
+            if (wasReturned)
+            {
+                throw new InvalidOperationException("RabbitMQ returned the retry/dead-letter message as unroutable.");
+            }
+
+            consumerChannel.BasicAck(delivery.DeliveryTag, multiple: false);
+            await Task.CompletedTask;
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(
+                ex,
+                "Could not confirm retry/dead-letter publication; original delivery will be requeued. RoutingKey={RoutingKey}",
+                delivery.RoutingKey);
+            NackForBrokerRedelivery(consumerChannel, delivery.DeliveryTag);
+        }
+    }
+
+    private static void DeclareTopology(IModel channel, RabbitMqOptions settings)
+    {
+        channel.ExchangeDeclare(settings.EventExchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
+        channel.ExchangeDeclare(settings.RetryExchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
+        channel.ExchangeDeclare(settings.DeadLetterExchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
+
+        channel.QueueDeclare(settings.EventQueueName, durable: true, exclusive: false, autoDelete: false, arguments: null);
+        channel.QueueBind(settings.EventQueueName, settings.EventExchangeName, settings.EventRoutingKey);
+
+        channel.QueueDeclare(
+            settings.EventRetryQueueName,
+            durable: true,
+            exclusive: false,
+            autoDelete: false,
+            arguments: new Dictionary<string, object>
+            {
+                ["x-message-ttl"] = settings.ConsumerRetryDelayMilliseconds,
+                ["x-dead-letter-exchange"] = settings.EventExchangeName
+            });
+        channel.QueueBind(settings.EventRetryQueueName, settings.RetryExchangeName, settings.EventRoutingKey);
+
+        channel.QueueDeclare(
+            settings.EventDeadLetterQueueName,
+            durable: true,
+            exclusive: false,
+            autoDelete: false,
+            arguments: null);
+        channel.QueueBind(settings.EventDeadLetterQueueName, settings.DeadLetterExchangeName, settings.EventRoutingKey);
+
+        channel.BasicQos(prefetchSize: 0, prefetchCount: settings.ConsumerPrefetchCount, global: false);
+    }
+
+    private static bool IsPermanent(Exception exception)
+        => exception is JsonException or NotSupportedException or ExamImportEventContractException;
+
+    private static int GetRetryCount(IBasicProperties properties)
+    {
+        if (properties.Headers is null ||
+            !properties.Headers.TryGetValue(RetryCountHeader, out var value) ||
+            value is null)
+        {
+            return 0;
+        }
+
+        return value switch
+        {
+            byte number => number,
+            short number => number,
+            int number => number,
+            long number when number <= int.MaxValue => (int)number,
+            byte[] bytes when int.TryParse(System.Text.Encoding.UTF8.GetString(bytes), out var parsed) => parsed,
+            _ => 0
+        };
+    }
+
+    private static void CopyProperties(IBasicProperties source, IBasicProperties target)
+    {
+        target.ContentType = source.ContentType ?? "application/json";
+        target.ContentEncoding = source.ContentEncoding ?? "utf-8";
+        target.MessageId = source.MessageId;
+        target.CorrelationId = source.CorrelationId;
+        target.Type = source.Type;
+        target.AppId = source.AppId;
+        target.Timestamp = source.Timestamp;
+    }
+
+    private static void NackForBrokerRedelivery(IModel channel, ulong deliveryTag)
+    {
+        if (channel.IsOpen)
+        {
+            channel.BasicNack(deliveryTag, multiple: false, requeue: true);
         }
     }
 

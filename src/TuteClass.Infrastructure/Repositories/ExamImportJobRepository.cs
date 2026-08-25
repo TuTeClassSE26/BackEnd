@@ -11,7 +11,6 @@ public sealed class ExamImportJobRepository(ApplicationDbContext context) : IExa
     public async Task AddAsync(ExamImportJob job, CancellationToken cancellationToken = default)
     {
         await context.ExamImportJobs.AddAsync(job, cancellationToken);
-        await context.SaveChangesAsync(cancellationToken);
     }
 
     public async Task<ExamImportJob?> GetByIdAsync(
@@ -52,9 +51,8 @@ public sealed class ExamImportJobRepository(ApplicationDbContext context) : IExa
             .ToListAsync(cancellationToken);
     }
 
-    public async Task UpdateAsync(ExamImportJob job, CancellationToken cancellationToken = default)
+    public void Update(ExamImportJob job)
     {
         context.ExamImportJobs.Update(job);
-        await context.SaveChangesAsync(cancellationToken);
     }
 }

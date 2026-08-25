@@ -43,7 +43,10 @@
     "PublicBaseUrl": "http://localhost:5261"
   },
   "ExamImport": {
-    "MaxFileSizeMb": 50
+    "MaxFileSizeMb": 50,
+    "MaxDocxEntryCount": 5000,
+    "MaxDocxUncompressedSizeMb": 100,
+    "MaxDocxXmlPartSizeBytes": 5242880
   },
   "ObjectStorage": {
     "BucketName": "tuteclass-exam-imports",
@@ -51,22 +54,37 @@
     "ServiceUrl": "http://localhost:9000",
     "AccessKey": "minioadmin",
     "SecretKey": "minioadmin",
+    "SessionToken": "",
     "ForcePathStyle": true,
-    "TimeoutSeconds": 30
+    "ReadTimeoutSeconds": 30,
+    "MaxRetryCount": 2
   },
   "RabbitMQ": {
+    "Url": "amqp://guest:guest@localhost:5672/",
     "HostName": "localhost",
     "Port": 5672,
     "UserName": "guest",
     "Password": "guest",
     "VirtualHost": "/",
-    "ExchangeName": "exam.events",
-    "CommandRoutingKey": "exam.import.process",
-    "EventQueueName": "exam.import.events.queue",
-    "EventRoutingKey": "exam.import.event.#",
-    "MaxRetryCount": 3,
-    "RetryDelaySeconds": 5,
+    "CommandExchangeName": "tuteclass.ai.commands",
+    "EventExchangeName": "tuteclass.ai.events",
+    "RetryExchangeName": "tuteclass.ai.retry",
+    "DeadLetterExchangeName": "tuteclass.ai.dead-letter",
+    "CommandRoutingKey": "exam.import.requested.v1",
+    "EventRoutingKey": "exam.import.*.v1",
+    "EventQueueName": "backend.exam-import.events.v1",
+    "EventRetryQueueName": "backend.exam-import.events.retry.v1",
+    "EventDeadLetterQueueName": "backend.exam-import.dead-letter.v1",
+    "OutboxMaxRetryCount": 10,
+    "OutboxRetryDelaySeconds": 5,
+    "OutboxPollIntervalMilliseconds": 2000,
+    "OutboxBatchSize": 20,
+    "OutboxClaimLeaseSeconds": 300,
     "PublisherConfirmTimeoutSeconds": 10,
+    "ConsumerMaxRetryCount": 3,
+    "ConsumerRetryDelayMilliseconds": 30000,
+    "ConsumerPrefetchCount": 10,
+    "ConsumerReconnectDelaySeconds": 5,
     "Enabled": true
   }
 }

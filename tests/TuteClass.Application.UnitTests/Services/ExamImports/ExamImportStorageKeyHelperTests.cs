@@ -41,6 +41,22 @@ public sealed class ExamImportStorageKeyHelperTests
         key1.Should().Be($"imports/{jobId}/original/source.pdf");
     }
 
+    [Theory]
+    [InlineData("../../../../private/exam.pdf")]
+    [InlineData(@"C:\Users\teacher\Downloads\exam.pdf")]
+    [InlineData("folder/with spaces/client-name.pdf")]
+    public void BuildOriginalKey_ClientPathNeverAppearsInObjectKey(string clientFileName)
+    {
+        var jobId = Guid.NewGuid();
+
+        var key = ExamImportStorageKeyHelper.BuildOriginalKey(jobId, clientFileName);
+
+        key.Should().Be($"imports/{jobId}/original/source.pdf");
+        key.Should().NotContain("private");
+        key.Should().NotContain("teacher");
+        key.Should().NotContain("client-name");
+    }
+
     [Fact]
     public void BuildPreviewAndResultKeys_ReturnDeterministicPaths()
     {
@@ -49,7 +65,7 @@ public sealed class ExamImportStorageKeyHelperTests
         var previewKey = ExamImportStorageKeyHelper.BuildPreviewKey(jobId);
         var resultKey = ExamImportStorageKeyHelper.BuildResultKey(jobId);
 
-        previewKey.Should().Be("imports/99999999-8888-7777-6666-555555555555/preview/preview.pdf");
-        resultKey.Should().Be("imports/99999999-8888-7777-6666-555555555555/result/result.json");
+        previewKey.Should().Be("imports/99999999-8888-7777-6666-555555555555/preview.pdf");
+        resultKey.Should().Be("imports/99999999-8888-7777-6666-555555555555/result.json");
     }
 }

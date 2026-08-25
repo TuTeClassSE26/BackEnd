@@ -137,9 +137,9 @@ public sealed class ExamImportControllerTests
         var jobId = Guid.NewGuid();
         var statusDto = new ExamImportJobStatusDto(
             JobId: jobId,
-            Status: "REVIEWREQUIRED",
+            Status: "REVIEW_REQUIRED",
             Progress: 100,
-            CurrentStage: "ReviewRequired",
+            CurrentStage: "reviewRequired",
             PreviewAvailable: true,
             CompletedAt: DateTime.UtcNow,
             Error: null);
@@ -154,7 +154,7 @@ public sealed class ExamImportControllerTests
         var response = okResult.Value.Should().BeOfType<ExamImportJobStatusResponse>().Subject;
 
         response.JobId.Should().Be(jobId);
-        response.Status.Should().Be("REVIEWREQUIRED");
+        response.Status.Should().Be("REVIEW_REQUIRED");
         response.Progress.Should().Be(100);
         response.PreviewAvailable.Should().BeTrue();
         response.Error.Should().BeNull();

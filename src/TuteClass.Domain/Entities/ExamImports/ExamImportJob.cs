@@ -10,7 +10,7 @@ public class ExamImportJob : AuditableEntity
 {
     public Guid JobId { get; set; } = Guid.NewGuid();
 
-    public Guid? DocumentId { get; set; }
+    public Guid DocumentId { get; set; } = Guid.NewGuid();
 
     public Guid TeacherId { get; set; }
 
@@ -40,13 +40,19 @@ public class ExamImportJob : AuditableEntity
 
     public int Progress { get; set; }
 
-    public string? CurrentStage { get; set; } = "Queued";
+    public string? CurrentStage { get; set; } = "queued";
 
     public string? ErrorCode { get; set; }
 
     public string? ErrorMessage { get; set; }
 
     public DateTime? CompletedAt { get; set; }
+
+    /// <summary>
+    /// Provider-neutral optimistic concurrency token. The persistence layer refreshes it
+    /// for every update so stale RabbitMQ deliveries cannot overwrite a newer job state.
+    /// </summary>
+    public Guid ConcurrencyToken { get; set; } = Guid.NewGuid();
 
     public TeacherProfile Teacher { get; set; } = null!;
 
@@ -64,6 +70,7 @@ public class ExamImportJob : AuditableEntity
             (ExamImportStatus.Queued, ExamImportStatus.Processing) => true,
             (ExamImportStatus.Queued, ExamImportStatus.Failed) => true,
 
+            (ExamImportStatus.Uploading, ExamImportStatus.Queued) => true,
             (ExamImportStatus.Uploading, ExamImportStatus.Processing) => true,
             (ExamImportStatus.Uploading, ExamImportStatus.Failed) => true,
 
@@ -71,10 +78,7 @@ public class ExamImportJob : AuditableEntity
             (ExamImportStatus.Processing, ExamImportStatus.Failed) => true,
 
             (ExamImportStatus.ReviewRequired, ExamImportStatus.Verified) => true,
-            (ExamImportStatus.ReviewRequired, ExamImportStatus.Failed) => true,
-
             (ExamImportStatus.Verified, ExamImportStatus.Published) => true,
-            (ExamImportStatus.Verified, ExamImportStatus.Failed) => true,
 
             _ => false
         };
@@ -99,20 +103,30 @@ public class ExamImportJob : AuditableEntity
             Progress = Math.Clamp(progress.Value, 0, 100);
         }
 
-        if (newStatus is ExamImportStatus.Published or ExamImportStatus.Failed)
+        if (newStatus is ExamImportStatus.ReviewRequired or ExamImportStatus.Published or ExamImportStatus.Failed)
         {
-            CompletedAt = DateTime.UtcNow;
+            CompletedAt ??= DateTime.UtcNow;
         }
     }
 
     public void MarkAsUploading(string? bucket = null, string? key = null)
     {
-        TransitionTo(ExamImportStatus.Uploading, stage: "Uploading", progress: 5);
+        TransitionTo(ExamImportStatus.Uploading, stage: "uploading", progress: 5);
         if (bucket is not null) OriginalBucket = bucket;
         if (key is not null) OriginalKey = key;
     }
 
-    public void MarkAsProcessing(int progress = 20, string stage = "Processing")
+    public void MarkAsQueued(string bucket, string key)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(bucket);
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+
+        OriginalBucket = bucket;
+        OriginalKey = key;
+        TransitionTo(ExamImportStatus.Queued, stage: "queued", progress: 10);
+    }
+
+    public void MarkAsProcessing(int progress = 20, string stage = "processing")
     {
         TransitionTo(ExamImportStatus.Processing, stage: stage, progress: progress);
     }
@@ -123,7 +137,7 @@ public class ExamImportJob : AuditableEntity
         string? resultBucket = null,
         string? resultKey = null)
     {
-        TransitionTo(ExamImportStatus.ReviewRequired, stage: "ReviewRequired", progress: 80);
+        TransitionTo(ExamImportStatus.ReviewRequired, stage: "reviewRequired", progress: 100);
         if (previewBucket is not null) PreviewBucket = previewBucket;
         if (previewKey is not null) PreviewKey = previewKey;
         if (resultBucket is not null) ResultBucket = resultBucket;
@@ -132,17 +146,17 @@ public class ExamImportJob : AuditableEntity
 
     public void MarkAsVerified()
     {
-        TransitionTo(ExamImportStatus.Verified, stage: "Verified", progress: 95);
+        TransitionTo(ExamImportStatus.Verified, stage: "verified", progress: 100);
     }
 
     public void MarkAsPublished()
     {
-        TransitionTo(ExamImportStatus.Published, stage: "Published", progress: 100);
+        TransitionTo(ExamImportStatus.Published, stage: "published", progress: 100);
     }
 
     public void MarkAsFailed(string errorCode, string errorMessage)
     {
-        TransitionTo(ExamImportStatus.Failed, stage: "Failed");
+        TransitionTo(ExamImportStatus.Failed, stage: "failed");
         ErrorCode = errorCode;
         ErrorMessage = errorMessage;
     }

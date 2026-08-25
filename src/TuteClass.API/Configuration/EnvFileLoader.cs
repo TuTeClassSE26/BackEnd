@@ -29,8 +29,9 @@ public static class EnvFileLoader
             var key = line[..separatorIndex].Trim();
             var value = line[(separatorIndex + 1)..].Trim().Trim('"');
 
-            if (!string.IsNullOrWhiteSpace(key))
+            if (!string.IsNullOrWhiteSpace(key) && Environment.GetEnvironmentVariable(key) is null)
             {
+                // Deployment-provided environment variables take precedence over local .env defaults.
                 Environment.SetEnvironmentVariable(key, value);
             }
         }

@@ -141,6 +141,38 @@ public sealed class S3ObjectStorageServiceTests
     }
 
     [Fact]
+    public async Task DeleteAsync_ValidReference_DeletesExactObject()
+    {
+        DeleteObjectRequest? capturedRequest = null;
+        _s3ClientMock
+            .Setup(x => x.DeleteObjectAsync(It.IsAny<DeleteObjectRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<DeleteObjectRequest, CancellationToken>((request, _) => capturedRequest = request)
+            .ReturnsAsync(new DeleteObjectResponse { HttpStatusCode = HttpStatusCode.NoContent });
+
+        await _storageService.DeleteAsync(
+            "exam-bucket",
+            "imports/job-id/original/source.pdf",
+            CancellationToken.None);
+
+        capturedRequest.Should().NotBeNull();
+        capturedRequest!.BucketName.Should().Be("exam-bucket");
+        capturedRequest.Key.Should().Be("imports/job-id/original/source.pdf");
+    }
+
+    [Fact]
+    public async Task DeleteAsync_WhenS3Fails_RethrowsForCallerToHandleCompensationFailure()
+    {
+        _s3ClientMock
+            .Setup(x => x.DeleteObjectAsync(It.IsAny<DeleteObjectRequest>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new AmazonS3Exception("delete unavailable"));
+
+        var act = () => _storageService.DeleteAsync("exam-bucket", "imports/job/source.pdf");
+
+        await act.Should().ThrowAsync<AmazonS3Exception>()
+            .WithMessage("delete unavailable");
+    }
+
+    [Fact]
     public async Task ExistsAsync_ObjectExists_ReturnsTrue()
     {
         // Arrange

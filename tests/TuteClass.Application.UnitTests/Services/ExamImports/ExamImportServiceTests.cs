@@ -1,3 +1,4 @@
+using System.Text.Json;
 using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -83,8 +84,7 @@ public sealed class ExamImportServiceTests
             .Returns(Task.CompletedTask);
 
         _examImportJobRepositoryMock
-            .Setup(x => x.UpdateAsync(It.IsAny<ExamImportJob>(), It.IsAny<CancellationToken>()))
-            .Returns(Task.CompletedTask);
+            .Setup(x => x.Update(It.IsAny<ExamImportJob>()));
 
         OutboxMessage? savedOutbox = null;
         _outboxRepositoryMock
@@ -159,12 +159,30 @@ public sealed class ExamImportServiceTests
 
         savedOutbox.Should().NotBeNull();
         savedOutbox!.AggregateId.Should().Be(result.JobId.ToString());
-        savedOutbox.EventType.Should().Be("ExamImport.ProcessRequested");
+        savedOutbox.EventType.Should().Be("ExamImportRequested");
         savedOutbox.Status.Should().Be(OutboxMessageStatus.Pending);
         savedOutbox.Payload.Should().Contain(result.JobId.ToString());
         savedOutbox.Payload.Should().Contain("test-exam-bucket");
+        using (var payload = JsonDocument.Parse(savedOutbox.Payload))
+        {
+            payload.RootElement.GetProperty("messageId").GetGuid().Should().Be(savedOutbox.Id);
+            payload.RootElement.GetProperty("correlationId").GetString().Should().Be(result.JobId.ToString());
+            payload.RootElement.GetProperty("documentId").GetGuid().Should().Be(savedJob.DocumentId);
+        }
 
+        _unitOfWorkMock.Verify(
+            u => u.SaveChangesAsync(It.IsAny<CancellationToken>()),
+            Times.Exactly(2));
+        _examImportJobRepositoryMock.Verify(
+            x => x.Update(It.Is<ExamImportJob>(job =>
+                job.Status == ExamImportStatus.Queued &&
+                job.OriginalKey == $"imports/{result.JobId}/original/source.pdf")),
+            Times.Once);
+        _outboxRepositoryMock.Verify(
+            x => x.AddAsync(savedOutbox!, It.IsAny<CancellationToken>()),
+            Times.Once);
         _transactionMock.Verify(t => t.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+        _transactionMock.Verify(t => t.RollbackAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Fact]
@@ -188,8 +206,7 @@ public sealed class ExamImportServiceTests
             .Returns(Task.CompletedTask);
 
         _examImportJobRepositoryMock
-            .Setup(x => x.UpdateAsync(It.IsAny<ExamImportJob>(), It.IsAny<CancellationToken>()))
-            .Returns(Task.CompletedTask);
+            .Setup(x => x.Update(It.IsAny<ExamImportJob>()));
 
         using var stream = new MemoryStream("PK\x03\x04"u8.ToArray());
         var input = new UploadExamImportInput(
@@ -220,7 +237,7 @@ public sealed class ExamImportServiceTests
     }
 
     [Fact]
-    public async Task UploadExamImport_StorageUploadFails_MarksJobAsFailed_And_RethrowsException()
+    public async Task UploadExamImport_StorageUploadFails_PersistsOnlySafeErrorAndThrowsSafeException()
     {
         // Arrange
         var userId = Guid.NewGuid();
@@ -240,8 +257,8 @@ public sealed class ExamImportServiceTests
             .Returns(Task.CompletedTask);
 
         _examImportJobRepositoryMock
-            .Setup(x => x.UpdateAsync(It.IsAny<ExamImportJob>(), It.IsAny<CancellationToken>()))
-            .Returns(Task.CompletedTask);
+            .Setup(x => x.GetByIdAsync(It.IsAny<Guid>(), false, CancellationToken.None))
+            .ReturnsAsync(() => savedJob);
 
         _objectStorageServiceMock
             .Setup(x => x.UploadAsync(
@@ -250,7 +267,14 @@ public sealed class ExamImportServiceTests
                 It.IsAny<string>(),
                 It.IsAny<string>(),
                 It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new InvalidOperationException("Connection timeout to S3"));
+            .ThrowsAsync(new InvalidOperationException(
+                "Connection timeout to https://internal-s3:9000?token=do-not-expose"));
+        _objectStorageServiceMock
+            .Setup(x => x.DeleteAsync(
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                CancellationToken.None))
+            .ThrowsAsync(new InvalidOperationException("cleanup token=do-not-expose"));
 
         using var stream = new MemoryStream("%PDF-"u8.ToArray());
         var input = new UploadExamImportInput(
@@ -267,17 +291,32 @@ public sealed class ExamImportServiceTests
         var act = () => _service.UploadExamImportAsync(input);
 
         // Assert
-        await act.Should().ThrowAsync<InvalidOperationException>()
-            .WithMessage("Connection timeout to S3");
+        await act.Should().ThrowAsync<ServiceUnavailableException>()
+            .WithMessage(ExamImportErrorSanitizer.StorageFailureMessage);
 
         savedJob.Should().NotBeNull();
         savedJob!.Status.Should().Be(ExamImportStatus.Failed);
-        savedJob.ErrorCode.Should().Be("STORAGE_UPLOAD_FAILED");
-        savedJob.ErrorMessage.Should().Contain("Connection timeout to S3");
+        savedJob.ErrorCode.Should().Be(ExamImportErrorSanitizer.StorageFailureCode);
+        savedJob.ErrorMessage.Should().Be(ExamImportErrorSanitizer.StorageFailureMessage);
+        savedJob.ErrorMessage.Should().NotContain("internal-s3");
+        savedJob.ErrorMessage.Should().NotContain("token");
         savedJob.CompletedAt.Should().NotBeNull();
+        savedJob.OriginalBucket.Should().Be("test-exam-bucket");
+        savedJob.OriginalKey.Should().Be($"imports/{savedJob.JobId}/original/source.pdf");
 
         _examImportJobRepositoryMock.Verify(
-            x => x.UpdateAsync(It.Is<ExamImportJob>(j => j.Status == ExamImportStatus.Failed), It.IsAny<CancellationToken>()),
+            x => x.Update(It.Is<ExamImportJob>(j =>
+                j.Status == ExamImportStatus.Failed &&
+                j.ErrorMessage == ExamImportErrorSanitizer.StorageFailureMessage)),
+            Times.Once);
+        _outboxRepositoryMock.Verify(
+            x => x.AddAsync(It.IsAny<OutboxMessage>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+        _objectStorageServiceMock.Verify(
+            x => x.DeleteAsync(
+                "test-exam-bucket",
+                $"imports/{savedJob.JobId}/original/source.pdf",
+                CancellationToken.None),
             Times.Once);
     }
 
@@ -432,6 +471,46 @@ public sealed class ExamImportServiceTests
 
         var ex = await act.Should().ThrowAsync<BadRequestException>();
         ex.Which.Code.Should().Be("INVALID_SUBJECT");
+    }
+
+    [Fact]
+    public async Task UploadExamImport_InactiveSubject_RejectsBeforeFileOrStorageWork()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        SetupAuthenticatedTeacher(userId, teacherId);
+        SetupSubject(subjectId, isDeleted: false, status: SubjectStatus.Inactive);
+
+        using var stream = new MemoryStream("%PDF-"u8.ToArray());
+        var input = new UploadExamImportInput(
+            stream,
+            "sample.pdf",
+            "application/pdf",
+            stream.Length,
+            "Math Exam",
+            subjectId,
+            ClassGradeLevels.Grade10,
+            Guid.NewGuid());
+
+        var act = () => _service.UploadExamImportAsync(input);
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("INVALID_SUBJECT");
+        _fileValidatorMock.Verify(
+            x => x.Validate(It.IsAny<Stream>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>()),
+            Times.Never);
+        _examImportJobRepositoryMock.Verify(
+            x => x.AddAsync(It.IsAny<ExamImportJob>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+        _objectStorageServiceMock.Verify(
+            x => x.UploadAsync(
+                It.IsAny<Stream>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
     }
 
     [Theory]
@@ -644,6 +723,54 @@ public sealed class ExamImportServiceTests
         ex.Which.Code.Should().Be("INVALID_EXAM_FILE");
     }
 
+    [Fact]
+    public async Task UploadExamImport_ClientPath_NormalizesToBaseFileNameEverywhere()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        SetupAuthenticatedTeacher(userId, teacherId);
+        SetupSubject(subjectId, isDeleted: false);
+        SetupSession(sessionId, teacherId, subjectId, ClassGradeLevels.Grade10, isDeleted: false);
+
+        ExamImportJob? addedJob = null;
+        _examImportJobRepositoryMock
+            .Setup(x => x.AddAsync(It.IsAny<ExamImportJob>(), It.IsAny<CancellationToken>()))
+            .Callback<ExamImportJob, CancellationToken>((job, _) => addedJob = job)
+            .Returns(Task.CompletedTask);
+        _objectStorageServiceMock
+            .Setup(x => x.UploadAsync(
+                It.IsAny<Stream>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync("stored");
+
+        using var stream = new MemoryStream("%PDF-"u8.ToArray());
+        var input = new UploadExamImportInput(
+            stream,
+            @"C:\fakepath\..\private\semester-exam.pdf",
+            "application/pdf",
+            stream.Length,
+            "Math Exam",
+            subjectId,
+            ClassGradeLevels.Grade10,
+            sessionId);
+
+        var result = await _service.UploadExamImportAsync(input);
+
+        result.FileName.Should().Be("semester-exam.pdf");
+        result.OriginalKey.Should().Be($"imports/{result.JobId}/original/source.pdf");
+        result.OriginalKey.Should().NotContain("private");
+        addedJob.Should().NotBeNull();
+        addedJob!.OriginalFileName.Should().Be("semester-exam.pdf");
+        _fileValidatorMock.Verify(
+            x => x.Validate(stream, "semester-exam.pdf", "application/pdf", stream.Length),
+            Times.Once);
+    }
+
     private void SetupAuthenticatedTeacher(Guid userId, Guid teacherId)
     {
         _currentUserMock.Setup(x => x.IsAuthenticated).Returns(true);
@@ -660,13 +787,17 @@ public sealed class ExamImportServiceTests
             .ReturnsAsync(teacherProfile);
     }
 
-    private void SetupSubject(Guid subjectId, bool isDeleted)
+    private void SetupSubject(
+        Guid subjectId,
+        bool isDeleted,
+        SubjectStatus status = SubjectStatus.Active)
     {
         var subject = new Subject
         {
             SubjectId = subjectId,
             SubjectName = "Toán học",
-            IsDeleted = isDeleted
+            IsDeleted = isDeleted,
+            Status = status.ToString()
         };
 
         _subjectRepositoryMock
@@ -699,9 +830,8 @@ public sealed class ExamImportServiceTests
     }
 
     [Fact]
-    public async Task UploadExamImport_WhenTransactionFails_RollsBackTransactionAndThrows()
+    public async Task UploadExamImport_FinalDatabaseSaveFails_RollsBackDeletesObjectAndMarksJobFailed()
     {
-        // Arrange
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
         var subjectId = Guid.NewGuid();
@@ -712,9 +842,51 @@ public sealed class ExamImportServiceTests
         SetupSubject(subjectId, isDeleted: false);
         SetupSession(sessionId, teacherId, subjectId, gradeLevel, isDeleted: false);
 
+        ExamImportJob? persistedUploadingJob = null;
+        _examImportJobRepositoryMock
+            .Setup(x => x.AddAsync(It.IsAny<ExamImportJob>(), It.IsAny<CancellationToken>()))
+            .Callback<ExamImportJob, CancellationToken>((job, _) =>
+            {
+                persistedUploadingJob = new ExamImportJob
+                {
+                    JobId = job.JobId,
+                    DocumentId = job.DocumentId,
+                    TeacherId = job.TeacherId,
+                    ExamName = job.ExamName,
+                    SubjectId = job.SubjectId,
+                    GradeId = job.GradeId,
+                    SessionId = job.SessionId,
+                    OriginalFileName = job.OriginalFileName,
+                    OriginalBucket = job.OriginalBucket,
+                    OriginalKey = job.OriginalKey,
+                    Status = ExamImportStatus.Uploading,
+                    Progress = 5,
+                    CurrentStage = "uploading"
+                };
+            })
+            .Returns(Task.CompletedTask);
+        _examImportJobRepositoryMock
+            .Setup(x => x.GetByIdAsync(It.IsAny<Guid>(), false, CancellationToken.None))
+            .ReturnsAsync(() => persistedUploadingJob);
+        _outboxRepositoryMock
+            .Setup(x => x.AddAsync(It.IsAny<OutboxMessage>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        _objectStorageServiceMock
+            .Setup(x => x.UploadAsync(
+                It.IsAny<Stream>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync("stored");
         _unitOfWorkMock
             .Setup(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new InvalidOperationException("DB error"));
+            .ReturnsAsync(1);
+        _unitOfWorkMock
+            .SetupSequence(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(1)
+            .ThrowsAsync(new InvalidOperationException("DB finalization failed"))
+            .ReturnsAsync(1);
 
         using var stream = new MemoryStream("%PDF-"u8.ToArray());
         var input = new UploadExamImportInput(
@@ -727,12 +899,83 @@ public sealed class ExamImportServiceTests
             gradeLevel,
             sessionId);
 
-        // Act
         var act = () => _service.UploadExamImportAsync(input);
 
-        // Assert
-        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("DB error");
-        _transactionMock.Verify(t => t.RollbackAsync(It.IsAny<CancellationToken>()), Times.Once);
+        await act.Should().ThrowAsync<ServiceUnavailableException>()
+            .WithMessage("Không thể xếp hàng tệp đề thi để xử lý.");
+
+        persistedUploadingJob.Should().NotBeNull();
+        persistedUploadingJob!.Status.Should().Be(ExamImportStatus.Failed);
+        persistedUploadingJob.ErrorCode.Should().Be(ExamImportErrorSanitizer.DispatchFailureCode);
+        persistedUploadingJob.ErrorMessage.Should().Be(ExamImportErrorSanitizer.DispatchFailureMessage);
+        persistedUploadingJob.OriginalBucket.Should().BeNull();
+        persistedUploadingJob.OriginalKey.Should().BeNull();
+
+        var expectedKey = $"imports/{persistedUploadingJob.JobId}/original/source.pdf";
+        _objectStorageServiceMock.Verify(
+            x => x.DeleteAsync("test-exam-bucket", expectedKey, CancellationToken.None),
+            Times.Once);
+        _transactionMock.Verify(t => t.RollbackAsync(CancellationToken.None), Times.Once);
+        _transactionMock.Verify(t => t.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
+        _unitOfWorkMock.Verify(u => u.ClearTrackedChanges(), Times.Exactly(2));
+        _unitOfWorkMock.Verify(
+            u => u.SaveChangesAsync(It.IsAny<CancellationToken>()),
+            Times.Exactly(3));
+    }
+
+    [Fact]
+    public async Task UploadExamImport_CommitThrowsButDatabaseShowsReady_ReturnsSuccessWithoutDeletingObject()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        SetupAuthenticatedTeacher(userId, teacherId);
+        SetupSubject(subjectId, isDeleted: false);
+        SetupSession(sessionId, teacherId, subjectId, ClassGradeLevels.Grade10, isDeleted: false);
+
+        ExamImportJob? persistedJob = null;
+        _examImportJobRepositoryMock
+            .Setup(x => x.AddAsync(It.IsAny<ExamImportJob>(), It.IsAny<CancellationToken>()))
+            .Callback<ExamImportJob, CancellationToken>((job, _) => persistedJob = job)
+            .Returns(Task.CompletedTask);
+        _examImportJobRepositoryMock
+            .Setup(x => x.GetByIdAsync(It.IsAny<Guid>(), false, CancellationToken.None))
+            .ReturnsAsync(() => persistedJob);
+        _objectStorageServiceMock
+            .Setup(x => x.UploadAsync(
+                It.IsAny<Stream>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync("stored");
+        _transactionMock
+            .Setup(t => t.CommitAsync(It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new InvalidOperationException("commit acknowledgement lost"));
+
+        using var stream = new MemoryStream("%PDF-"u8.ToArray());
+        var input = new UploadExamImportInput(
+            stream,
+            "exam.pdf",
+            "application/pdf",
+            stream.Length,
+            "Math Exam",
+            subjectId,
+            ClassGradeLevels.Grade10,
+            sessionId);
+
+        var result = await _service.UploadExamImportAsync(input);
+
+        persistedJob.Should().NotBeNull();
+        persistedJob!.Status.Should().Be(ExamImportStatus.Queued);
+        result.Status.Should().Be("QUEUED");
+        result.JobId.Should().Be(persistedJob.JobId);
+        _transactionMock.Verify(t => t.RollbackAsync(CancellationToken.None), Times.Once);
+        _objectStorageServiceMock.Verify(
+            x => x.DeleteAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+        _unitOfWorkMock.Verify(u => u.ClearTrackedChanges(), Times.Once);
     }
 
     [Fact]
@@ -752,7 +995,7 @@ public sealed class ExamImportServiceTests
             ExamName = "Đề kiểm tra 1 tiết",
             Status = ExamImportStatus.ReviewRequired,
             Progress = 100,
-            CurrentStage = "ReviewRequired",
+            CurrentStage = "reviewRequired",
             PreviewKey = "imports/preview.pdf",
             CompletedAt = DateTime.UtcNow
         };
@@ -767,12 +1010,58 @@ public sealed class ExamImportServiceTests
         // Assert
         result.Should().NotBeNull();
         result.JobId.Should().Be(jobId);
-        result.Status.Should().Be("REVIEWREQUIRED");
+        result.Status.Should().Be("REVIEW_REQUIRED");
         result.Progress.Should().Be(100);
-        result.CurrentStage.Should().Be("ReviewRequired");
+        result.CurrentStage.Should().Be("reviewRequired");
         result.PreviewAvailable.Should().BeTrue();
         result.Error.Should().BeNull();
         result.CompletedAt.Should().NotBeNull();
+    }
+
+    [Theory]
+    [InlineData(ExamImportStatus.Queued, "QUEUED", 10, "queued")]
+    [InlineData(ExamImportStatus.Processing, "PROCESSING", 55, "extracting")]
+    [InlineData(ExamImportStatus.ReviewRequired, "REVIEW_REQUIRED", 100, "reviewRequired")]
+    [InlineData(ExamImportStatus.Failed, "FAILED", 55, "failed")]
+    public async Task GetJobStatus_PollingStates_ReturnExactApiContract(
+        ExamImportStatus status,
+        string expectedStatus,
+        int progress,
+        string stage)
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var jobId = Guid.NewGuid();
+        SetupAuthenticatedTeacher(userId, teacherId);
+
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = teacherId,
+            Status = status,
+            Progress = progress,
+            CurrentStage = stage,
+            ErrorCode = status == ExamImportStatus.Failed ? "AI_PROCESSING_ERROR" : null,
+            ErrorMessage = status == ExamImportStatus.Failed ? "raw provider detail" : null
+        };
+        _examImportJobRepositoryMock
+            .Setup(repository => repository.GetByIdAsync(jobId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+
+        var result = await _service.GetJobStatusAsync(jobId);
+
+        result.Status.Should().Be(expectedStatus);
+        result.Progress.Should().Be(progress);
+        result.CurrentStage.Should().Be(stage);
+        if (status == ExamImportStatus.Failed)
+        {
+            result.Error.Should().NotBeNull();
+            result.Error!.Message.Should().Be(ExamImportErrorSanitizer.AiFailureMessage);
+        }
+        else
+        {
+            result.Error.Should().BeNull();
+        }
     }
 
     [Fact]
@@ -861,7 +1150,8 @@ public sealed class ExamImportServiceTests
         result.Status.Should().Be("FAILED");
         result.Error.Should().NotBeNull();
         result.Error!.Code.Should().Be("OCR_ERROR");
-        result.Error.Message.Should().Be("Cannot parse scanned image.");
+        result.Error.Message.Should().Be(ExamImportErrorSanitizer.AiFailureMessage);
+        result.Error.Message.Should().NotContain("Cannot parse scanned image");
     }
 
     private static UploadExamImportInput CreateDefaultInput(Stream stream)
