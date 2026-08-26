@@ -14,6 +14,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     private const string UsersEmailUniqueConstraint = "UX_Users_Email";
     private const string ClassesTeacherNormalizedNameUniqueConstraint =
         "UX_Classes_TeacherId_NormalizedClassName";
+    private const string ProcessedEventsPrimaryKey = "PK_ProcessedEvents";
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
@@ -64,6 +65,9 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<AIRequest> AIRequests => Set<AIRequest>();
     public DbSet<AIUsageLimit> AIUsageLimits => Set<AIUsageLimit>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
+    public DbSet<ExamImportJob> ExamImportJobs => Set<ExamImportJob>();
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+    public DbSet<ProcessedEvent> ProcessedEvents => Set<ProcessedEvent>();
     public DbSet<SeedHistory> SeedHistories => Set<SeedHistory>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -89,6 +93,8 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
+        RefreshConcurrencyTokens();
+
         try
         {
             return await base.SaveChangesAsync(cancellationToken);
@@ -102,6 +108,38 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             throw new ConflictException(
                 "You already have a class with this name.",
                 "Class.DuplicateName");
+        }
+        catch (DbUpdateException exception) when (IsProcessedEventDuplicate(exception))
+        {
+            throw new DuplicateProcessedEventException();
+        }
+    }
+
+    public async Task<IApplicationTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
+    {
+        if (!Database.IsRelational())
+        {
+            return new InMemoryTransactionAdapter();
+        }
+
+        var transaction = await Database.BeginTransactionAsync(cancellationToken);
+        return new EfTransactionAdapter(transaction);
+    }
+
+    public void ClearTrackedChanges() => ChangeTracker.Clear();
+
+    private void RefreshConcurrencyTokens()
+    {
+        foreach (var entry in ChangeTracker.Entries<ExamImportJob>()
+                     .Where(entry => entry.State == EntityState.Modified))
+        {
+            entry.Property(job => job.ConcurrencyToken).CurrentValue = Guid.NewGuid();
+        }
+
+        foreach (var entry in ChangeTracker.Entries<OutboxMessage>()
+                     .Where(entry => entry.State == EntityState.Modified))
+        {
+            entry.Property(message => message.ConcurrencyToken).CurrentValue = Guid.NewGuid();
         }
     }
 
@@ -118,4 +156,25 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             SqlState: PostgresErrorCodes.UniqueViolation,
             ConstraintName: ClassesTeacherNormalizedNameUniqueConstraint
         };
+
+    private static bool IsProcessedEventDuplicate(DbUpdateException exception)
+        => exception.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: ProcessedEventsPrimaryKey
+        };
+
+    private sealed class EfTransactionAdapter(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction) : IApplicationTransaction
+    {
+        public Task CommitAsync(CancellationToken cancellationToken = default) => transaction.CommitAsync(cancellationToken);
+        public Task RollbackAsync(CancellationToken cancellationToken = default) => transaction.RollbackAsync(cancellationToken);
+        public ValueTask DisposeAsync() => transaction.DisposeAsync();
+    }
+
+    private sealed class InMemoryTransactionAdapter : IApplicationTransaction
+    {
+        public Task CommitAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task RollbackAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
 }

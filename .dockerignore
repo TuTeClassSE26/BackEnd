@@ -5,6 +5,9 @@
 **/.vscode/
 **/.idea/
 **/.git/
+**/.env
+**/.env.*
+!**/.env.example
 
 **/*.user
 **/*.suo
