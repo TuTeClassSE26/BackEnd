@@ -1,4 +1,6 @@
 using FluentAssertions;
+using Moq;
+using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Application.Services.Schedules.Validators;
 
@@ -6,7 +8,9 @@ namespace TuteClass.Application.UnitTests.Services.Schedules;
 
 public sealed class UpdatePatternInputValidatorTests
 {
-    private readonly UpdatePatternInputValidator _sut = new();
+    private readonly UpdatePatternInputValidator _sut = new(
+        Mock.Of<IDateTime>(value =>
+            value.UtcNow == new DateTime(2026, 8, 24, 16, 0, 0, DateTimeKind.Utc)));
 
     [Fact]
     public void ValidOccurrencesInput_Passes()
@@ -34,6 +38,27 @@ public sealed class UpdatePatternInputValidatorTests
         var result = _sut.Validate(input);
 
         result.IsValid.Should().BeFalse();
+    }
+
+    [Fact]
+    public void UntilDateFallback_UsesVietnamCivilDateNearUtcMidnight()
+    {
+        var validator = new UpdatePatternInputValidator(
+            Mock.Of<IDateTime>(value =>
+                value.UtcNow == new DateTime(2026, 8, 24, 18, 0, 0, DateTimeKind.Utc)));
+        var input = ValidInput() with
+        {
+            RepeatType = "UntilDate",
+            Occurrences = null,
+            EffectiveFrom = null,
+            StartDate = null,
+            EndDate = new DateTime(2026, 8, 25)
+        };
+
+        var result = validator.Validate(input);
+
+        result.IsValid.Should().BeFalse();
+        result.Errors.Should().Contain(error => error.ErrorMessage == "EndDate must be after StartDate.");
     }
 
     private static UpdatePatternInput ValidInput()

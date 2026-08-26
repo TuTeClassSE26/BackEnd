@@ -16,4 +16,8 @@ public interface IUnitOfWork
     Task<IApplicationTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default);
 
     void ClearTrackedChanges();
+
+    Task ExecuteInTransactionAsync(
+        Func<CancellationToken, Task> operation,
+        CancellationToken cancellationToken = default);
 }

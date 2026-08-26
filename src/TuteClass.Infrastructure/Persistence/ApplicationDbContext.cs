@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using TuteClass.Application.Common.Exceptions;
@@ -143,6 +144,53 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         }
     }
 
+    public async Task ExecuteInTransactionAsync(
+        Func<CancellationToken, Task> operation,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(operation);
+
+        if (Database.CurrentTransaction is not null ||
+            string.Equals(
+                Database.ProviderName,
+                "Microsoft.EntityFrameworkCore.InMemory",
+                StringComparison.Ordinal))
+        {
+            await operation(cancellationToken);
+            return;
+        }
+
+        await using var transaction = await Database.BeginTransactionAsync(
+            IsolationLevel.Serializable,
+            cancellationToken);
+
+        try
+        {
+            await operation(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (IsSerializationFailure(exception.InnerException))
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            throw new TransactionConflictException(
+                "The transaction conflicted with another schedule update.",
+                exception);
+        }
+        catch (PostgresException exception) when (
+            exception.SqlState is PostgresErrorCodes.SerializationFailure or PostgresErrorCodes.DeadlockDetected)
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            throw new TransactionConflictException(
+                "The transaction conflicted with another schedule update.",
+                exception);
+        }
+        catch
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            throw;
+        }
+    }
+
     private static bool IsUsersEmailUniqueViolation(DbUpdateException exception)
         => exception.InnerException is PostgresException
         {
@@ -162,6 +210,12 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         {
             SqlState: PostgresErrorCodes.UniqueViolation,
             ConstraintName: ProcessedEventsPrimaryKey
+        };
+
+    private static bool IsSerializationFailure(Exception? exception)
+        => exception is PostgresException
+        {
+            SqlState: PostgresErrorCodes.SerializationFailure or PostgresErrorCodes.DeadlockDetected
         };
 
     private sealed class EfTransactionAdapter(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction) : IApplicationTransaction

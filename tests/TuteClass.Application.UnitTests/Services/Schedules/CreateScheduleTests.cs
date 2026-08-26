@@ -55,9 +55,11 @@ public sealed class CreateScheduleTests
             userRepo.Object,
             Mock.Of<IUnitOfWork>(),
             new UpdateSessionInputValidator(),
-            new UpdatePatternInputValidator(),
+            new UpdateSessionStatusInputValidator(),
+            new UpdatePatternInputValidator(Mock.Of<IDateTime>(value => value.UtcNow == DateTime.UtcNow)),
             new ConvertToRecurringInputValidator(),
             MockCurrentUser.CreateAuthenticated(userId).Object,
+            Mock.Of<IDateTime>(value => value.UtcNow == DateTime.UtcNow),
             new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);
 
@@ -127,9 +129,11 @@ public sealed class CreateScheduleTests
             userRepo.Object,
             Mock.Of<IUnitOfWork>(),
             new UpdateSessionInputValidator(),
-            new UpdatePatternInputValidator(),
+            new UpdateSessionStatusInputValidator(),
+            new UpdatePatternInputValidator(Mock.Of<IDateTime>(value => value.UtcNow == DateTime.UtcNow)),
             new ConvertToRecurringInputValidator(),
             MockCurrentUser.CreateAuthenticated(userId).Object,
+            Mock.Of<IDateTime>(value => value.UtcNow == DateTime.UtcNow),
             new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);
 

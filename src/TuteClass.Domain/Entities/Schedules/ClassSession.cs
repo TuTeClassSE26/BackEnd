@@ -21,6 +21,8 @@ public class ClassSession : SoftDeletableEntity
 
     public string Status { get; set; } = SessionStatus.Scheduled.ToString();
 
+    public string? CancellationReason { get; set; }
+
     public ClassEntity Class { get; set; } = null!;
 
     public SchedulePattern? Pattern { get; set; }

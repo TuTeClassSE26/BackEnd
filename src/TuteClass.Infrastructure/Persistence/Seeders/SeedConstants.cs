@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.08.21.1";
+    public const string CurrentVersion = "2026.08.24.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -80,6 +80,7 @@ public static class SeedConstants
     public static readonly Guid ScheduleTestDeletedSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa04");
     public static readonly Guid ScheduleTestOverlapBlockerSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa05");
     public static readonly Guid ScheduleTestConvertToRecurringSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06");
+    public static readonly Guid ScheduleTestCancelledSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa07");
     public static readonly Guid ScheduleTestEditableLessonId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbb01");
 
     public static readonly Guid[] SeedScheduleTestSessionIds =
@@ -89,7 +90,8 @@ public static class SeedConstants
         ScheduleTestCompletedSessionId,
         ScheduleTestDeletedSessionId,
         ScheduleTestOverlapBlockerSessionId,
-        ScheduleTestConvertToRecurringSessionId
+        ScheduleTestConvertToRecurringSessionId,
+        ScheduleTestCancelledSessionId
     ];
 
     public static readonly Guid[] SeedPatternIds =
