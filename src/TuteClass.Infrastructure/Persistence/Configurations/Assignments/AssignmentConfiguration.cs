@@ -33,6 +33,15 @@ public class AssignmentConfiguration : IEntityTypeConfiguration<Assignment>
             .HasDatabaseName("IX_Assignments_SourceBankItemId")
             .HasFilter("\"SourceBankItemId\" IS NOT NULL AND \"IsDeleted\" = false");
 
+        builder.HasIndex(a => new { a.ClassId, a.SessionId })
+            .HasDatabaseName("IX_Assignments_ClassId_SessionId")
+            .HasFilter("\"IsDeleted\" = false");
+
+        builder.HasOne(a => a.Session)
+            .WithMany()
+            .HasForeignKey(a => a.SessionId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         builder.HasOne(a => a.SourceBankItem)
             .WithMany(q => q.SourceAssignments)
             .HasForeignKey(a => a.SourceBankItemId)

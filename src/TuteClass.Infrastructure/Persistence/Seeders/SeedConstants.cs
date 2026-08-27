@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.08.27.1";
+    public const string CurrentVersion = "2026.08.27.2";
 
     public const string DemoPassword = "Password123!";
 
@@ -101,16 +101,61 @@ public static class SeedConstants
     public static readonly Guid SeedPublishedExamQ3OptionCId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee43");
     public static readonly Guid SeedPublishedExamQ3OptionDId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee44");
 
+    // Draft assignment + ReviewRequired import job (teacher wizard without AI).
+    public static readonly Guid SeedDraftAssignmentId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02");
+    public static readonly Guid SeedDraftAssignmentQuestion1Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee51");
+    public static readonly Guid SeedDraftAssignmentQuestion2Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee52");
+    public static readonly Guid SeedDraftAssignmentQuestion3Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee53");
+    public static readonly Guid SeedDraftAssignmentQ1OptionAId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee61");
+    public static readonly Guid SeedDraftAssignmentQ1OptionBId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee62");
+    public static readonly Guid SeedDraftAssignmentQ1OptionCId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee63");
+    public static readonly Guid SeedDraftAssignmentQ1OptionDId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee64");
+    public static readonly Guid SeedDraftAssignmentQ2OptionAId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee71");
+    public static readonly Guid SeedDraftAssignmentQ2OptionBId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee72");
+    public static readonly Guid SeedDraftAssignmentQ2OptionCId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee73");
+    public static readonly Guid SeedDraftAssignmentQ2OptionDId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee74");
+    public static readonly Guid SeedDraftAssignmentQ3OptionAId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee81");
+    public static readonly Guid SeedDraftAssignmentQ3OptionBId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee82");
+    public static readonly Guid SeedDraftAssignmentQ3OptionCId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee83");
+    public static readonly Guid SeedDraftAssignmentQ3OptionDId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee84");
+
+    public static readonly Guid SeedReviewJobId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff01");
+    public static readonly Guid SeedReviewDocumentId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff02");
+    public static readonly Guid SeedReviewQuestion1Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff11");
+    public static readonly Guid SeedReviewQuestion2Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff12");
+    public static readonly Guid SeedReviewQuestion3Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff13");
+    public static readonly Guid SeedReviewQ1OptionAId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff21");
+    public static readonly Guid SeedReviewQ1OptionBId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff22");
+    public static readonly Guid SeedReviewQ1OptionCId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff23");
+    public static readonly Guid SeedReviewQ1OptionDId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff24");
+    public static readonly Guid SeedReviewQ2OptionAId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff31");
+    public static readonly Guid SeedReviewQ2OptionBId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff32");
+    public static readonly Guid SeedReviewQ2OptionCId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff33");
+    public static readonly Guid SeedReviewQ2OptionDId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff34");
+    public static readonly Guid SeedReviewQ3OptionAId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff41");
+    public static readonly Guid SeedReviewQ3OptionBId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff42");
+    public static readonly Guid SeedReviewQ3OptionCId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff43");
+    public static readonly Guid SeedReviewQ3OptionDId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff44");
+
     public static readonly Guid[] SeedAssignmentIds =
     [
-        SeedPublishedExamId
+        SeedPublishedExamId,
+        SeedDraftAssignmentId
     ];
 
     public static readonly Guid[] SeedAssignmentQuestionIds =
     [
         SeedPublishedExamQuestion1Id,
         SeedPublishedExamQuestion2Id,
-        SeedPublishedExamQuestion3Id
+        SeedPublishedExamQuestion3Id,
+        SeedDraftAssignmentQuestion1Id,
+        SeedDraftAssignmentQuestion2Id,
+        SeedDraftAssignmentQuestion3Id
+    ];
+
+    public static readonly Guid[] SeedExamImportJobIds =
+    [
+        SeedReviewJobId
     ];
 
     public static readonly Guid[] SeedScheduleTestSessionIds =

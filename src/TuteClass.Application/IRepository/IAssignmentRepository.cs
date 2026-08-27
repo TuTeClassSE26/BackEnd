@@ -1,3 +1,4 @@
+using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.IRepository;
@@ -10,6 +11,10 @@ public interface IAssignmentRepository
         Guid assignmentId,
         bool includeQuestions = false,
         bool asNoTracking = false,
+        CancellationToken cancellationToken = default);
+
+    Task<TeacherAssignmentListQueryResult> GetTeacherAssignmentsByClassAsync(
+        Guid classId,
         CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(

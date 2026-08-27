@@ -380,6 +380,7 @@ public sealed class DbSeeder(
             .IgnoreQueryFilters()
             .Where(j =>
                 j.TeacherId == SeedConstants.TeacherProfileId ||
+                SeedConstants.SeedExamImportJobIds.Contains(j.JobId) ||
                 sessionIds.Contains(j.SessionId) ||
                 (j.AssignmentId != null && assignmentIds.Contains(j.AssignmentId.Value)))
             .Select(j => j.JobId)

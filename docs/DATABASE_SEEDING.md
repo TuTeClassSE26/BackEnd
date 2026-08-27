@@ -28,6 +28,7 @@ Infrastructure/Persistence/Seeders/
   ClassSeeder.cs
   ClassWorkspaceSeeder.cs
   ScheduleSeeder.cs
+  ExamImportReviewSeeder.cs
   AssignmentSeeder.cs
   DatabaseOptions.cs
 ```
@@ -48,7 +49,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.27.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.27.2`** (đổi khi sửa data seed).
 
 ---
 
@@ -86,7 +87,8 @@ Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`Teach
 | 40 | `ClassSeeder` | Lớp demo + ClassStudents |
 | 45 | `ClassWorkspaceSeeder` | ClassNotes + ClassTodos (Overview) |
 | 50 | `ScheduleSeeder` | SchedulePatterns + ClassSessions + Lessons + Attendance demo |
-| 60 | `AssignmentSeeder` | Published exam (MCQ) trên Toán 9A cho Student Exam API |
+| 55 | `ExamImportReviewSeeder` | ReviewRequired import job + MinIO `result.json` (wizard không cần AI) |
+| 60 | `AssignmentSeeder` | Published exam + Draft assignment (link `importJobId`) trên Toán 9A |
 
 Thêm seeder mới: tạo class `IDataSeeder`, đăng ký DI, cập nhật bảng này + section 6.
 
@@ -339,11 +341,42 @@ Body lưu đáp án:
 { "selectedOptionId": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeee21", "answerText": null }
 ```
 
-Exam import (upload/review/verify/publish) **không** seed — cần file + S3 + AI. Seeder chỉ tạo exam đã publish để test luồng học sinh.
+Exam import (upload/review/verify/publish) **có** seed ReviewRequired job (section 6.12) để demo wizard khi AI offline. Publish seed job sẽ tạo thêm 1 bài Published mới — chỉ dùng preview/editor, tránh Publish trừ khi chấp nhận 2 bản ghi.
 
-### 6.12 Chưa seed
+### 6.12 Draft assignment + ReviewRequired import job (Teacher wizard)
 
-Tuition, Materials, Notifications, ExamImportJobs demo, … — thêm sau thì ghi vào section này.
+| Mục | Fixed Guid |
+|---|---|
+| Draft AssignmentId | `SeedDraftAssignmentId` (`eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02`) |
+| Import JobId | `SeedReviewJobId` (`ffffffff-ffff-ffff-ffff-ffffffffff01`) |
+| DocumentId | `SeedReviewDocumentId` (`…fff02`) |
+
+| Field | Giá trị |
+|---|---|
+| Draft title | Nháp — Ôn tập phương trình bậc nhất |
+| Draft status | `Draft` |
+| Draft session | `ScheduleTestEditableSessionId` (tab Theo buổi) |
+| Job status | `ReviewRequired` |
+| Job → AssignmentId | = draft id (list API trả `importJobId`) |
+| Artifact | MinIO `imports/{jobId}/result.json` (3 MCQ) |
+
+FE smoke:
+
+```text
+Login: teacher@tuteclass.local / Password123!
+List: /teacher/assignments?classId=55555555-5555-5555-5555-555555555501
+Click draft → /teacher/assignments/imports/ffffffff-ffff-ffff-ffff-ffffffffff01?classId=...&step=editor
+```
+
+Fallback URL trực tiếp (không cần click list):
+
+```text
+http://localhost:8081/teacher/assignments/imports/ffffffff-ffff-ffff-ffff-ffffffffff01?step=editor&classId=55555555-5555-5555-5555-555555555501
+```
+
+### 6.13 Chưa seed
+
+Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
 
 ---
 

@@ -1,8 +1,10 @@
-﻿namespace TuteClass.Application.Services.Assignments;
+﻿using TuteClass.Application.Services.Assignments.Models;
 
-/// <summary>
-/// Skeleton for Assignments use cases. Add methods here — do not create another service for this module.
-/// </summary>
+namespace TuteClass.Application.Services.Assignments;
+
 public interface IAssignmentService
 {
+    Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
 }
