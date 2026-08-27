@@ -54,11 +54,18 @@ public class ExamImportJob : AuditableEntity
     /// </summary>
     public Guid ConcurrencyToken { get; set; } = Guid.NewGuid();
 
+    /// <summary>
+    /// The published AssignmentId once the job has been verified and published.
+    /// </summary>
+    public Guid? AssignmentId { get; set; }
+
     public TeacherProfile Teacher { get; set; } = null!;
 
     public Subject Subject { get; set; } = null!;
 
     public ClassSession Session { get; set; } = null!;
+
+    public ICollection<ExamImportQuestionCorrection> Corrections { get; set; } = [];
 
     public bool CanTransitionTo(ExamImportStatus targetStatus)
     {

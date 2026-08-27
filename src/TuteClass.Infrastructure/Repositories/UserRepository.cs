@@ -86,6 +86,16 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
             .FirstOrDefaultAsync(tp => tp.UserId == userId, cancellationToken);
     }
 
+    public async Task<StudentProfile?> GetStudentProfileByUserIdAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.StudentProfiles
+            .Include(sp => sp.User)
+            .ThenInclude(u => u.Role)
+            .FirstOrDefaultAsync(sp => sp.UserId == userId, cancellationToken);
+    }
+
     public async Task<User?> GetByEmailWithRoleAsync(string email, CancellationToken cancellationToken = default)
     {
         var normalizedEmail = email.Trim().ToLowerInvariant();

@@ -58,5 +58,15 @@ public sealed class ExamImportJobConfiguration : IEntityTypeConfiguration<ExamIm
         builder.HasIndex(j => new { j.TeacherId, j.CreatedAt })
             .HasDatabaseName("IX_ExamImportJobs_TeacherId_CreatedAt")
             .HasFilter("\"IsDeleted\" = false");
+
+        builder.HasIndex(j => j.AssignmentId)
+            .IsUnique()
+            .HasDatabaseName("UX_ExamImportJobs_AssignmentId")
+            .HasFilter("\"AssignmentId\" IS NOT NULL AND \"IsDeleted\" = false");
+
+        builder.HasOne<TuteClass.Domain.Entities.Assignments.Assignment>()
+            .WithOne()
+            .HasForeignKey<ExamImportJob>(j => j.AssignmentId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

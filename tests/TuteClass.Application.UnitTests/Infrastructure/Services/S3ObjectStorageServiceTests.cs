@@ -24,6 +24,19 @@ public sealed class S3ObjectStorageServiceTests
             _loggerMock.Object);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(3601)]
+    public async Task GetPresignedUrlAsync_UnsafeExpiry_IsRejected(int expirySeconds)
+    {
+        var act = () => _storageService.GetPresignedUrlAsync(
+            "test-bucket",
+            "imports/job/preview.pdf",
+            TimeSpan.FromSeconds(expirySeconds));
+
+        await act.Should().ThrowAsync<ArgumentOutOfRangeException>();
+    }
+
     [Fact]
     public async Task UploadAsync_ValidParameters_CallsPutObjectAsyncAndReturnsKey()
     {

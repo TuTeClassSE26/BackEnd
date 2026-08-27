@@ -16,6 +16,14 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     private const string ClassesTeacherNormalizedNameUniqueConstraint =
         "UX_Classes_TeacherId_NormalizedClassName";
     private const string ProcessedEventsPrimaryKey = "PK_ProcessedEvents";
+    private const string ActiveAttemptUniqueConstraint =
+        "UX_AssignmentAttempts_Active_AssignmentId_StudentId";
+    private const string StudentAnswerUniqueConstraint =
+        "UX_StudentAnswers_AttemptId_QuestionId";
+    private const string ImportCorrectionUniqueConstraint =
+        "IX_ExamImportQuestionCorrections_JobId_QuestionId";
+    private const string PublishedAssignmentUniqueConstraint =
+        "UX_ExamImportJobs_AssignmentId";
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
@@ -67,6 +75,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<AIUsageLimit> AIUsageLimits => Set<AIUsageLimit>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
     public DbSet<ExamImportJob> ExamImportJobs => Set<ExamImportJob>();
+    public DbSet<ExamImportQuestionCorrection> ExamImportQuestionCorrections => Set<ExamImportQuestionCorrection>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedEvent> ProcessedEvents => Set<ProcessedEvent>();
     public DbSet<SeedHistory> SeedHistories => Set<SeedHistory>();
@@ -100,6 +109,12 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         {
             return await base.SaveChangesAsync(cancellationToken);
         }
+        catch (DbUpdateConcurrencyException exception)
+        {
+            throw new TransactionConflictException(
+                "The record changed while this operation was in progress.",
+                exception);
+        }
         catch (DbUpdateException exception) when (IsUsersEmailUniqueViolation(exception))
         {
             throw new ConflictException("An account with this email address already exists.");
@@ -113,6 +128,30 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         catch (DbUpdateException exception) when (IsProcessedEventDuplicate(exception))
         {
             throw new DuplicateProcessedEventException();
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ActiveAttemptUniqueConstraint))
+        {
+            throw new ConflictException(
+                "An active attempt already exists for this exam.",
+                "ATTEMPT_ALREADY_EXISTS");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, StudentAnswerUniqueConstraint))
+        {
+            throw new ConflictException(
+                "The answer was saved concurrently.",
+                "ANSWER_WRITE_CONFLICT");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ImportCorrectionUniqueConstraint))
+        {
+            throw new ConflictException(
+                "The question correction was created concurrently.",
+                "IMPORT_CORRECTION_CONFLICT");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, PublishedAssignmentUniqueConstraint))
+        {
+            throw new ConflictException(
+                "The import job has already been published.",
+                "IMPORT_ALREADY_PUBLISHED");
         }
     }
 
@@ -141,6 +180,12 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
                      .Where(entry => entry.State == EntityState.Modified))
         {
             entry.Property(message => message.ConcurrencyToken).CurrentValue = Guid.NewGuid();
+        }
+
+        foreach (var entry in ChangeTracker.Entries<AssignmentAttempt>()
+                     .Where(entry => entry.State == EntityState.Modified))
+        {
+            entry.Property(attempt => attempt.ConcurrencyToken).CurrentValue = Guid.NewGuid();
         }
     }
 
@@ -211,6 +256,13 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             SqlState: PostgresErrorCodes.UniqueViolation,
             ConstraintName: ProcessedEventsPrimaryKey
         };
+
+    private static bool HasUniqueConstraint(DbUpdateException exception, string constraintName)
+        => exception.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: var actualConstraintName
+        } && string.Equals(actualConstraintName, constraintName, StringComparison.Ordinal);
 
     private static bool IsSerializationFailure(Exception? exception)
         => exception is PostgresException

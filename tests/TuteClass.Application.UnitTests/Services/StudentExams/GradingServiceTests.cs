@@ -1,0 +1,168 @@
+using FluentAssertions;
+using TuteClass.Application.Services.StudentExams;
+using TuteClass.Domain.Entities.Assignments;
+
+namespace TuteClass.Application.UnitTests.Services.StudentExams;
+
+public sealed class GradingServiceTests
+{
+    private readonly GradingService _gradingService = new();
+
+    [Fact]
+    public void GradeAttempt_AllCorrectAnswers_ReturnsMaxScoreAndAccurateCounts()
+    {
+        // Arrange
+        var q1 = CreateQuestion(score: 5.0m, correctOptIdx: 0);
+        var q2 = CreateQuestion(score: 5.0m, correctOptIdx: 1);
+
+        var assignment = new Assignment
+        {
+            TotalScore = 10.0m,
+            Questions = [q1, q2]
+        };
+
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = assignment,
+            StudentAnswers =
+            [
+                new StudentAnswer { QuestionId = q1.QuestionId, SelectedOptionId = q1.Options.First(o => o.IsCorrect).OptionId },
+                new StudentAnswer { QuestionId = q2.QuestionId, SelectedOptionId = q2.Options.First(o => o.IsCorrect).OptionId }
+            ]
+        };
+
+        // Act
+        var result = _gradingService.GradeAttempt(attempt);
+
+        // Assert
+        result.Score.Should().Be(10.0m);
+        result.CorrectCount.Should().Be(2);
+        result.WrongCount.Should().Be(0);
+        result.UnansweredCount.Should().Be(0);
+        result.TotalQuestions.Should().Be(2);
+    }
+
+    [Fact]
+    public void GradeAttempt_OneCorrectOneWrongOneUnanswered_ComputesCorrectMetrics()
+    {
+        // Arrange
+        var q1 = CreateQuestion(score: 1.0m, correctOptIdx: 0);
+        var q2 = CreateQuestion(score: 1.0m, correctOptIdx: 0);
+        var q3 = CreateQuestion(score: 1.0m, correctOptIdx: 0);
+
+        var assignment = new Assignment
+        {
+            TotalScore = 10.0m,
+            Questions = [q1, q2, q3]
+        };
+
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = assignment,
+            StudentAnswers =
+            [
+                new StudentAnswer { QuestionId = q1.QuestionId, SelectedOptionId = q1.Options.First(o => o.IsCorrect).OptionId },
+                new StudentAnswer { QuestionId = q2.QuestionId, SelectedOptionId = q2.Options.First(o => !o.IsCorrect).OptionId }
+                // q3 is unanswered
+            ]
+        };
+
+        // Act
+        var result = _gradingService.GradeAttempt(attempt);
+
+        // Assert
+        result.Score.Should().Be(3.33m); // (1/3) * 10 = 3.33
+        result.CorrectCount.Should().Be(1);
+        result.WrongCount.Should().Be(1);
+        result.UnansweredCount.Should().Be(1);
+        result.TotalQuestions.Should().Be(3);
+    }
+
+    [Fact]
+    public void GradeAttempt_AllWrong_ReturnsZeroScore()
+    {
+        // Arrange
+        var q1 = CreateQuestion(score: 2.0m, correctOptIdx: 0);
+        var assignment = new Assignment
+        {
+            TotalScore = 10.0m,
+            Questions = [q1]
+        };
+
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = assignment,
+            StudentAnswers =
+            [
+                new StudentAnswer { QuestionId = q1.QuestionId, SelectedOptionId = q1.Options.First(o => !o.IsCorrect).OptionId }
+            ]
+        };
+
+        // Act
+        var result = _gradingService.GradeAttempt(attempt);
+
+        // Assert
+        result.Score.Should().Be(0.0m);
+        result.CorrectCount.Should().Be(0);
+        result.WrongCount.Should().Be(1);
+        result.UnansweredCount.Should().Be(0);
+    }
+
+    [Fact]
+    public void GradeAttempt_MissingAssignmentTotal_UsesQuestionScoreSumInsteadOfInventingScale()
+    {
+        var q1 = CreateQuestion(score: 2.0m, correctOptIdx: 0);
+        var q2 = CreateQuestion(score: 3.0m, correctOptIdx: 0);
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = new Assignment { TotalScore = null, Questions = [q1, q2] },
+            StudentAnswers =
+            [
+                new StudentAnswer
+                {
+                    QuestionId = q1.QuestionId,
+                    SelectedOptionId = q1.Options.First(option => option.IsCorrect).OptionId
+                }
+            ]
+        };
+
+        var result = _gradingService.GradeAttempt(attempt);
+
+        result.TotalScore.Should().Be(5.0m);
+        result.Score.Should().Be(2.0m);
+        result.CorrectCount.Should().Be(1);
+        result.UnansweredCount.Should().Be(1);
+    }
+
+    [Fact]
+    public void GradeAttempt_NoQuestions_ReturnsZeroWithoutDivisionError()
+    {
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = new Assignment { TotalScore = null, Questions = [] },
+            StudentAnswers = []
+        };
+
+        var result = _gradingService.GradeAttempt(attempt);
+
+        result.Score.Should().Be(0.0m);
+        result.TotalScore.Should().Be(0.0m);
+        result.TotalQuestions.Should().Be(0);
+    }
+
+    private static AssignmentQuestion CreateQuestion(decimal score, int correctOptIdx)
+    {
+        var qId = Guid.NewGuid();
+        var opt1 = new AssignmentQuestionOption { OptionId = Guid.NewGuid(), QuestionId = qId, Content = "A", IsCorrect = correctOptIdx == 0, OrderIndex = 1 };
+        var opt2 = new AssignmentQuestionOption { OptionId = Guid.NewGuid(), QuestionId = qId, Content = "B", IsCorrect = correctOptIdx == 1, OrderIndex = 2 };
+
+        return new AssignmentQuestion
+        {
+            QuestionId = qId,
+            Score = score,
+            QuestionType = "MCQ",
+            Content = "Sample Question",
+            Options = [opt1, opt2]
+        };
+    }
+}
