@@ -37,6 +37,7 @@ public sealed class StudentExamsControllerTests
     {
         // Arrange
         var examId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
         _studentExamServiceMock
             .Setup(s => s.GetPublishedExamsAsync(It.IsAny<CancellationToken>()))
             .ReturnsAsync(
@@ -53,7 +54,8 @@ public sealed class StudentExamsControllerTests
                     AvailableFrom: DateTime.UtcNow,
                     AvailableUntil: null,
                     AttemptStatus: "NotStarted",
-                    LatestAttemptId: null)
+                    LatestAttemptId: null,
+                    ClassId: classId)
             ]);
 
         // Act
@@ -64,6 +66,23 @@ public sealed class StudentExamsControllerTests
         var response = okResult.Value.Should().BeAssignableTo<IReadOnlyList<StudentExamSummaryResponse>>().Subject;
         response.Should().HaveCount(1);
         response[0].ExamId.Should().Be(examId);
+        response[0].ClassId.Should().Be(classId);
+    }
+
+    [Fact]
+    public async Task GetPublishedExams_WithClassId_ForwardsFilterToService()
+    {
+        var classId = Guid.NewGuid();
+        _studentExamServiceMock
+            .Setup(service => service.GetPublishedExamsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
+
+        var result = await _controller.GetPublishedExams(CancellationToken.None, classId);
+
+        result.Result.Should().BeOfType<OkObjectResult>();
+        _studentExamServiceMock.Verify(
+            service => service.GetPublishedExamsAsync(classId, It.IsAny<CancellationToken>()),
+            Times.Once);
     }
 
     [Fact]

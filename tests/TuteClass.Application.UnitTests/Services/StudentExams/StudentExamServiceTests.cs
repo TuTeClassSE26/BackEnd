@@ -56,9 +56,11 @@ public sealed class StudentExamServiceTests
     {
         // Arrange
         var examId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
         var assignment = new Assignment
         {
             AssignmentId = examId,
+            ClassId = classId,
             Title = "Kiểm tra Học kỳ",
             Description = "Mô tả",
             IsExam = true,
@@ -86,6 +88,7 @@ public sealed class StudentExamServiceTests
         // Assert
         result.Should().HaveCount(1);
         result[0].ExamId.Should().Be(examId);
+        result[0].ClassId.Should().Be(classId);
         result[0].Name.Should().Be("Kiểm tra Học kỳ");
         result[0].ClassName.Should().Be("Lớp 10A");
         result[0].SubjectName.Should().Be("Toán");
@@ -135,8 +138,65 @@ public sealed class StudentExamServiceTests
         // Assert
         result.Should().NotBeNull();
         result.ExamId.Should().Be(examId);
+        result.ClassId.Should().Be(classId);
         result.Name.Should().Be("Kiểm tra 1 tiết");
         result.AttemptStatus.Should().Be("NotStarted");
+    }
+
+    [Fact]
+    public async Task GetPublishedExams_WithClassFilter_ReturnsExamsFromRequestedClass()
+    {
+        var classId = Guid.NewGuid();
+        var assignment = new Assignment
+        {
+            AssignmentId = Guid.NewGuid(),
+            ClassId = classId,
+            Title = "Filtered exam",
+            IsExam = true,
+            Status = AssignmentStatuses.Published,
+            Questions = [],
+            Attempts = []
+        };
+
+        _assignmentRepositoryMock
+            .Setup(repository => repository.IsStudentEnrolledInClassAsync(
+                classId,
+                _studentId,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        _assignmentRepositoryMock
+            .Setup(repository => repository.GetPublishedExamsForStudentAsync(
+                _studentId,
+                classId,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync([assignment]);
+
+        var result = await _service.GetPublishedExamsAsync(classId);
+
+        result.Should().ContainSingle();
+        result[0].ClassId.Should().Be(classId);
+    }
+
+    [Fact]
+    public async Task GetPublishedExams_WithUnenrolledClassFilter_ThrowsForbidden()
+    {
+        var classId = Guid.NewGuid();
+        _assignmentRepositoryMock
+            .Setup(repository => repository.IsStudentEnrolledInClassAsync(
+                classId,
+                _studentId,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var act = () => _service.GetPublishedExamsAsync(classId);
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+        _assignmentRepositoryMock.Verify(
+            repository => repository.GetPublishedExamsForStudentAsync(
+                It.IsAny<Guid>(),
+                classId,
+                It.IsAny<CancellationToken>()),
+            Times.Never);
     }
 
     [Fact]

@@ -129,6 +129,18 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
     public async Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(
         Guid studentId,
         CancellationToken cancellationToken = default)
+        => await GetPublishedExamsForStudentCoreAsync(studentId, null, cancellationToken);
+
+    public async Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(
+        Guid studentId,
+        Guid classId,
+        CancellationToken cancellationToken = default)
+        => await GetPublishedExamsForStudentCoreAsync(studentId, classId, cancellationToken);
+
+    private async Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentCoreAsync(
+        Guid studentId,
+        Guid? classId,
+        CancellationToken cancellationToken)
     {
         return await context.Assignments
             .AsNoTracking()
@@ -139,6 +151,7 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
             .Where(a =>
                 a.IsExam &&
                 a.Status == AssignmentStatuses.Published &&
+                (!classId.HasValue || a.ClassId == classId.Value) &&
                 a.Class.ClassStudents.Any(cs => cs.StudentId == studentId && !cs.IsDeleted && cs.Status == ClassStudentStatus.Active.ToString()))
             .OrderByDescending(a => a.CreatedAt)
             .ToListAsync(cancellationToken);
