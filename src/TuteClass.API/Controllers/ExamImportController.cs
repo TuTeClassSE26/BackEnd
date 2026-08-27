@@ -11,7 +11,10 @@ namespace TuteClass.API.Controllers;
 [Authorize(Roles = RoleNames.Teacher)]
 [ApiController]
 [Route("api/exam-imports")]
-public sealed class ExamImportController(IExamImportService examImportService) : ControllerBase
+public sealed class ExamImportController(
+    IExamImportService examImportService,
+    IExamImportReviewService examImportReviewService,
+    IExamPublishService examPublishService) : ControllerBase
 {
     [HttpPost]
     [Consumes("multipart/form-data")]
@@ -82,5 +85,148 @@ public sealed class ExamImportController(IExamImportService examImportService) :
             PreviewAvailable: result.PreviewAvailable,
             CompletedAt: result.CompletedAt,
             Error: errorResponse));
+    }
+
+    [HttpGet("{jobId:guid}/review")]
+    [ProducesResponseType(typeof(ExamImportReviewResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ExamImportReviewResponse>> GetReview(
+        [FromRoute] Guid jobId,
+        CancellationToken cancellationToken)
+    {
+        var review = await examImportReviewService.GetReviewAsync(jobId, cancellationToken);
+
+        var questions = review.Questions.Select(q => new ExamImportReviewQuestionResponse(
+            QuestionId: q.QuestionId,
+            OrderIndex: q.OrderIndex,
+            QuestionType: q.QuestionType,
+            Content: q.Content,
+            Score: q.Score,
+            Explanation: q.Explanation,
+            Choices: q.Choices.Select(c => new ExamImportReviewChoiceResponse(
+                OptionId: c.OptionId,
+                Content: c.Content,
+                IsCorrect: c.IsCorrect,
+                OrderIndex: c.OrderIndex)).ToList(),
+            ReviewIssues: q.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
+                Code: i.Code,
+                Message: i.Message,
+                Severity: i.Severity,
+                Field: i.Field)).ToList())).ToList();
+
+        var globalIssues = review.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
+            Code: i.Code,
+            Message: i.Message,
+            Severity: i.Severity,
+            Field: i.Field)).ToList();
+
+        return Ok(new ExamImportReviewResponse(
+            JobId: review.JobId,
+            Status: review.Status,
+            ExamName: review.ExamName,
+            SubjectId: review.SubjectId,
+            GradeId: review.GradeId,
+            SessionId: review.SessionId,
+            PreviewUrl: review.PreviewUrl,
+            PreviewReference: review.PreviewReference,
+            Questions: questions,
+            ReviewIssues: globalIssues));
+    }
+
+    [HttpPatch("{jobId:guid}/questions/{questionId:guid}")]
+    [ProducesResponseType(typeof(ExamImportReviewQuestionResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ExamImportReviewQuestionResponse>> UpdateQuestion(
+        [FromRoute] Guid jobId,
+        [FromRoute] Guid questionId,
+        [FromBody] UpdateExamImportQuestionRequest request,
+        CancellationToken cancellationToken)
+    {
+        var input = new UpdateExamImportQuestionInput(
+            Content: request.Content,
+            QuestionType: request.QuestionType,
+            Score: request.Score,
+            OrderIndex: request.OrderIndex,
+            Explanation: request.Explanation,
+            Choices: (request.Choices ?? []).Select(c => new UpdateExamImportChoiceInput(
+                OptionId: c.OptionId,
+                Content: c.Content,
+                IsCorrect: c.IsCorrect,
+                OrderIndex: c.OrderIndex)).ToList());
+
+        var updated = await examImportReviewService.UpdateQuestionAsync(jobId, questionId, input, cancellationToken);
+
+        return Ok(new ExamImportReviewQuestionResponse(
+            QuestionId: updated.QuestionId,
+            OrderIndex: updated.OrderIndex,
+            QuestionType: updated.QuestionType,
+            Content: updated.Content,
+            Score: updated.Score,
+            Explanation: updated.Explanation,
+            Choices: updated.Choices.Select(c => new ExamImportReviewChoiceResponse(
+                OptionId: c.OptionId,
+                Content: c.Content,
+                IsCorrect: c.IsCorrect,
+                OrderIndex: c.OrderIndex)).ToList(),
+            ReviewIssues: updated.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
+                Code: i.Code,
+                Message: i.Message,
+                Severity: i.Severity,
+                Field: i.Field)).ToList()));
+    }
+
+    [HttpPost("{jobId:guid}/verify")]
+    [ProducesResponseType(typeof(ExamImportJobStatusResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ExamImportJobStatusResponse>> VerifyImport(
+        [FromRoute] Guid jobId,
+        CancellationToken cancellationToken)
+    {
+        var result = await examImportReviewService.VerifyImportAsync(jobId, cancellationToken);
+
+        return Ok(new ExamImportJobStatusResponse(
+            JobId: result.JobId,
+            Status: result.Status,
+            Progress: result.Progress,
+            CurrentStage: result.CurrentStage,
+            PreviewAvailable: result.PreviewAvailable,
+            CompletedAt: result.CompletedAt,
+            Error: null));
+    }
+
+    [HttpPost("{jobId:guid}/publish")]
+    [ProducesResponseType(typeof(PublishedExamResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<PublishedExamResponse>> PublishExam(
+        [FromRoute] Guid jobId,
+        CancellationToken cancellationToken)
+    {
+        var result = await examPublishService.PublishExamAsync(jobId, cancellationToken);
+
+        return Ok(new PublishedExamResponse(
+            JobId: result.JobId,
+            ExamId: result.ExamId,
+            ExamName: result.ExamName,
+            ClassId: result.ClassId,
+            SessionId: result.SessionId,
+            QuestionCount: result.QuestionCount,
+            TotalScore: result.TotalScore,
+            Status: result.Status,
+            PublishedAt: result.PublishedAt));
     }
 }

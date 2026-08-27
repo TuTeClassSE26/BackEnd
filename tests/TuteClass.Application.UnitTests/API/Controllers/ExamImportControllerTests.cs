@@ -15,11 +15,16 @@ namespace TuteClass.Application.UnitTests.API.Controllers;
 public sealed class ExamImportControllerTests
 {
     private readonly Mock<IExamImportService> _examImportServiceMock = new();
+    private readonly Mock<IExamImportReviewService> _examImportReviewServiceMock = new();
+    private readonly Mock<IExamPublishService> _examPublishServiceMock = new();
     private readonly ExamImportController _controller;
 
     public ExamImportControllerTests()
     {
-        _controller = new ExamImportController(_examImportServiceMock.Object);
+        _controller = new ExamImportController(
+            _examImportServiceMock.Object,
+            _examImportReviewServiceMock.Object,
+            _examPublishServiceMock.Object);
     }
 
     [Fact]

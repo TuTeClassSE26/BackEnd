@@ -147,4 +147,39 @@ public sealed class S3ObjectStorageService(
             return false;
         }
     }
+
+    public Task<string> GetPresignedUrlAsync(
+        string bucketName,
+        string objectKey,
+        TimeSpan expiry,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(bucketName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(objectKey);
+        if (expiry <= TimeSpan.Zero || expiry > TimeSpan.FromHours(1))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(expiry),
+                "Presigned URL expiry must be positive and no longer than one hour.");
+        }
+
+        try
+        {
+            var request = new GetPreSignedUrlRequest
+            {
+                BucketName = bucketName,
+                Key = objectKey,
+                Expires = DateTime.UtcNow.Add(expiry),
+                Verb = HttpVerb.GET
+            };
+
+            var url = s3Client.GetPreSignedURL(request);
+            return Task.FromResult(url);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Failed to generate presigned URL: Bucket={BucketName}, Key={Key}", bucketName, objectKey);
+            throw;
+        }
+    }
 }

@@ -463,6 +463,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("AssignmentId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("ConcurrencyToken")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -471,6 +475,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.Property<Guid?>("DeletedByUserId")
                         .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
@@ -502,9 +509,14 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_AssignmentAttempts_StudentId")
                         .HasFilter("\"IsDeleted\" = false");
 
-                    b.HasIndex("AssignmentId", "StudentId")
+                    b.HasIndex(new[] { "AssignmentId", "StudentId" }, "IX_AssignmentAttempts_AssignmentId_StudentId")
                         .HasDatabaseName("IX_AssignmentAttempts_AssignmentId_StudentId")
                         .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex(new[] { "AssignmentId", "StudentId" }, "UX_AssignmentAttempts_Active_AssignmentId_StudentId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_AssignmentAttempts_Active_AssignmentId_StudentId")
+                        .HasFilter("\"IsDeleted\" = false AND \"Status\" = 'InProgress'");
 
                     b.ToTable("AssignmentAttempts", (string)null);
                 });
@@ -1290,6 +1302,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("AssignmentId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -1391,6 +1406,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.HasKey("JobId");
 
+                    b.HasIndex("AssignmentId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_ExamImportJobs_AssignmentId")
+                        .HasFilter("\"AssignmentId\" IS NOT NULL AND \"IsDeleted\" = false");
+
                     b.HasIndex("CreatedAt")
                         .HasDatabaseName("IX_ExamImportJobs_CreatedAt")
                         .HasFilter("\"IsDeleted\" = false");
@@ -1415,6 +1435,71 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_ExamImportJobs_Progress", "\"Progress\" BETWEEN 0 AND 100");
                         });
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportQuestionCorrection", b =>
+                {
+                    b.Property<Guid>("CorrectionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ChoicesJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Explanation")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("JobId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("QuestionType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<decimal>("Score")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("CorrectionId");
+
+                    b.HasIndex("JobId", "QuestionId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_ExamImportQuestionCorrections_JobId_QuestionId");
+
+                    b.ToTable("ExamImportQuestionCorrections", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
@@ -3100,6 +3185,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportJob", b =>
                 {
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.Assignment", null)
+                        .WithOne()
+                        .HasForeignKey("TuteClass.Domain.Entities.ExamImports.ExamImportJob", "AssignmentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("TuteClass.Domain.Entities.Schedules.ClassSession", "Session")
                         .WithMany()
                         .HasForeignKey("SessionId")
@@ -3123,6 +3213,17 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Subject");
 
                     b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportQuestionCorrection", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.ExamImports.ExamImportJob", "Job")
+                        .WithMany("Corrections")
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Job");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
@@ -3462,6 +3563,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("TuteClass.Domain.Entities.Communication.Comment", b =>
                 {
                     b.Navigation("Replies");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportJob", b =>
+                {
+                    b.Navigation("Corrections");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", b =>

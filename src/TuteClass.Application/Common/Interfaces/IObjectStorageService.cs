@@ -23,4 +23,10 @@ public interface IObjectStorageService
         string bucketName,
         string objectKey,
         CancellationToken cancellationToken = default);
+
+    Task<string> GetPresignedUrlAsync(
+        string bucketName,
+        string objectKey,
+        TimeSpan expiry,
+        CancellationToken cancellationToken = default);
 }

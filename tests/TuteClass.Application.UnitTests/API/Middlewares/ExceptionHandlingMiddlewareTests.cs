@@ -101,6 +101,26 @@ public sealed class ExceptionHandlingMiddlewareTests
         FindLog(logger, LogLevel.Error).Should().BeNull();
     }
 
+    [Fact]
+    public async Task InvokeAsync_OptimisticConcurrencyConflict_ReturnsTyped409()
+    {
+        var logger = new Mock<ILogger<ExceptionHandlingMiddleware>>();
+        var middleware = new ExceptionHandlingMiddleware(
+            _ => throw new TransactionConflictException(
+                "The record changed while this operation was in progress.",
+                new InvalidOperationException()),
+            logger.Object);
+        var context = CreateContext("trace-concurrency");
+
+        await middleware.InvokeAsync(context);
+
+        context.Response.StatusCode.Should().Be(StatusCodes.Status409Conflict);
+        var payload = await ReadResponseAsync(context);
+        payload.GetProperty("code").GetString().Should().Be("ConcurrentUpdate");
+        FindLog(logger, LogLevel.Warning)!.Value.Message.Should().Contain("Outcome=ConcurrentUpdate");
+        FindLog(logger, LogLevel.Error).Should().BeNull();
+    }
+
     private static DefaultHttpContext CreateContext(string traceId)
     {
         var context = new DefaultHttpContext

@@ -1,0 +1,779 @@
+using Microsoft.Extensions.Logging;
+using TuteClass.Application.Common.Exceptions;
+using TuteClass.Application.Common.Interfaces;
+using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.StudentExams.Models;
+using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Users;
+using TuteClass.Domain.Enums;
+
+namespace TuteClass.Application.Services.StudentExams;
+
+public sealed class StudentExamService(
+    ICurrentUser currentUser,
+    IUserRepository userRepository,
+    IAssignmentRepository assignmentRepository,
+    IGradingService gradingService,
+    IUnitOfWork unitOfWork,
+    ILogger<StudentExamService> logger) : IStudentExamService
+{
+    public async Task<IReadOnlyList<StudentExamSummaryDto>> GetPublishedExamsAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var student = await RequireStudentAsync(cancellationToken);
+        var assignments = await assignmentRepository.GetPublishedExamsForStudentAsync(
+            student.StudentId,
+            cancellationToken);
+
+        return assignments
+            .Where(assignment =>
+                !assignment.IsDeleted &&
+                assignment.IsExam &&
+                assignment.Status == AssignmentStatuses.Published)
+            .Select(a =>
+            {
+                var latestAttempt = (a.Attempts ?? []).OrderByDescending(at => at.StartedAt).FirstOrDefault();
+                var attemptStatus = latestAttempt?.Status ?? "NotStarted";
+
+                return new StudentExamSummaryDto(
+                    ExamId: a.AssignmentId,
+                    Name: a.Title,
+                    Description: a.Description,
+                    ClassName: a.Class?.ClassName ?? string.Empty,
+                    SubjectName: a.Class?.Subject?.SubjectName ?? string.Empty,
+                    QuestionCount: a.Questions?.Count ?? 0,
+                    DurationMinutes: a.DurationMinutes,
+                    TotalScore: a.TotalScore,
+                    AvailableFrom: a.CreatedAt,
+                    AvailableUntil: a.Deadline,
+                    AttemptStatus: attemptStatus,
+                    LatestAttemptId: latestAttempt?.AttemptId);
+            }).ToList();
+    }
+
+    public async Task<StudentExamDetailDto> GetExamDetailAsync(
+        Guid examId,
+        CancellationToken cancellationToken = default)
+    {
+        var student = await RequireStudentAsync(cancellationToken);
+        var assignment = await assignmentRepository.GetAssignmentByIdAsync(
+            examId,
+            includeQuestions: true,
+            asNoTracking: true,
+            cancellationToken);
+
+        if (assignment is null || assignment.IsDeleted || !assignment.IsExam ||
+            assignment.Status != AssignmentStatuses.Published)
+        {
+            throw new NotFoundException("Không tìm thấy bài thi hoặc bài thi chưa được phát hành.");
+        }
+
+        var isEnrolled = await assignmentRepository.IsStudentEnrolledInClassAsync(
+            assignment.ClassId,
+            student.StudentId,
+            cancellationToken);
+
+        if (!isEnrolled)
+        {
+            throw new ForbiddenException("Bạn không có quyền truy cập bài thi của lớp học này.");
+        }
+
+        var attempts = await assignmentRepository.GetAttemptsByAssignmentAndStudentAsync(
+            examId,
+            student.StudentId,
+            cancellationToken);
+
+        var latestAttempt = attempts.FirstOrDefault();
+        var attemptStatus = latestAttempt?.Status ?? "NotStarted";
+
+        return new StudentExamDetailDto(
+            ExamId: assignment.AssignmentId,
+            Name: assignment.Title,
+            Description: assignment.Description,
+            ClassName: assignment.Class?.ClassName ?? string.Empty,
+            SubjectName: assignment.Class?.Subject?.SubjectName ?? string.Empty,
+            DurationMinutes: assignment.DurationMinutes,
+            QuestionCount: assignment.Questions?.Count ?? 0,
+            TotalScore: assignment.TotalScore,
+            AvailableFrom: assignment.CreatedAt,
+            AvailableUntil: assignment.Deadline,
+            AttemptStatus: attemptStatus,
+            CurrentAttemptId: latestAttempt?.AttemptId);
+    }
+
+    public async Task<StudentAttemptStartDto> StartAttemptAsync(
+        Guid examId,
+        CancellationToken cancellationToken = default)
+    {
+        var student = await RequireStudentAsync(cancellationToken);
+        var assignment = await assignmentRepository.GetAssignmentByIdAsync(
+            examId,
+            includeQuestions: false,
+            asNoTracking: true,
+            cancellationToken);
+
+        if (assignment is null || assignment.IsDeleted || !assignment.IsExam ||
+            assignment.Status != AssignmentStatuses.Published)
+        {
+            throw new NotFoundException("Không tìm thấy bài thi hoặc bài thi chưa được phát hành.");
+        }
+
+        var isEnrolled = await assignmentRepository.IsStudentEnrolledInClassAsync(
+            assignment.ClassId,
+            student.StudentId,
+            cancellationToken);
+
+        if (!isEnrolled)
+        {
+            throw new ForbiddenException("Bạn không có quyền tham gia bài thi của lớp học này.");
+        }
+
+        var now = DateTime.UtcNow;
+        if (assignment.Deadline.HasValue && now > assignment.Deadline.Value)
+        {
+            throw new BadRequestException("Đã quá hạn thời gian làm bài thi này.", "EXAM_DEADLINE_EXPIRED");
+        }
+
+        var durationMinutes = assignment.DurationMinutes ?? 45;
+        if (durationMinutes <= 0)
+        {
+            throw new BadRequestException("Thời lượng bài thi không hợp lệ.", "INVALID_EXAM_DURATION");
+        }
+
+        // Check for active attempt to resume
+        var activeAttempt = await assignmentRepository.GetActiveAttemptAsync(
+            examId,
+            student.StudentId,
+            cancellationToken);
+
+        if (activeAttempt is not null)
+        {
+            var expiresAt = ResolveExpiresAt(activeAttempt, assignment);
+            if (now <= expiresAt)
+            {
+                logger.LogInformation(
+                    "Resuming active attempt {AttemptId} for student {StudentId}",
+                    activeAttempt.AttemptId,
+                    student.StudentId);
+
+                return new StudentAttemptStartDto(
+                    AttemptId: activeAttempt.AttemptId,
+                    ExamId: assignment.AssignmentId,
+                    ExamName: assignment.Title,
+                    StartedAt: activeAttempt.StartedAt,
+                    ExpiresAt: expiresAt,
+                    DurationMinutes: durationMinutes,
+                    Status: activeAttempt.Status);
+            }
+
+            logger.LogWarning(
+                "Auto-expiring stale attempt {AttemptId} for student {StudentId} on exam {ExamId}. StartedAt={StartedAt}, ExpiredAt={ExpiresAt}",
+                activeAttempt.AttemptId, student.StudentId, examId, activeAttempt.StartedAt, expiresAt);
+
+            var detailedAttempt = await assignmentRepository.GetAttemptByIdAsync(
+                activeAttempt.AttemptId,
+                includeDetails: true,
+                asNoTracking: false,
+                cancellationToken);
+            if (detailedAttempt is not null)
+            {
+                await ExpireAttemptAsync(detailedAttempt, expiresAt, cancellationToken);
+            }
+
+            throw new ConflictException("Bạn đã hết thời gian cho lượt làm bài này.", "ATTEMPT_ALREADY_COMPLETED");
+        }
+
+        // Single attempt check: if student already submitted or graded
+        var previousAttempts = await assignmentRepository.GetAttemptsByAssignmentAndStudentAsync(
+            examId,
+            student.StudentId,
+            cancellationToken);
+
+        if (previousAttempts.Any(at => at.Status is AttemptStatuses.Submitted or AttemptStatuses.Graded or AttemptStatuses.Expired))
+        {
+            throw new ConflictException("Bạn đã hoàn thành lượt làm bài thi này.", "ATTEMPT_ALREADY_COMPLETED");
+        }
+
+        var expiresAtForNewAttempt = Min(
+            now.AddMinutes(durationMinutes),
+            assignment.Deadline);
+        var attempt = new AssignmentAttempt
+        {
+            AttemptId = Guid.NewGuid(),
+            AssignmentId = examId,
+            StudentId = student.StudentId,
+            StartedAt = now,
+            ExpiresAt = expiresAtForNewAttempt,
+            Status = AttemptStatuses.InProgress,
+            CreatedAt = now
+        };
+
+        await assignmentRepository.AddAttemptAsync(attempt, cancellationToken);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (ConflictException exception) when (exception.Code == "ATTEMPT_ALREADY_EXISTS")
+        {
+            unitOfWork.ClearTrackedChanges();
+            var concurrentAttempt = await assignmentRepository.GetActiveAttemptAsync(
+                examId,
+                student.StudentId,
+                cancellationToken);
+            if (concurrentAttempt is not null)
+            {
+                var concurrentExpiresAt = ResolveExpiresAt(concurrentAttempt, assignment);
+                return new StudentAttemptStartDto(
+                    concurrentAttempt.AttemptId,
+                    assignment.AssignmentId,
+                    assignment.Title,
+                    concurrentAttempt.StartedAt,
+                    concurrentExpiresAt,
+                    durationMinutes,
+                    concurrentAttempt.Status);
+            }
+
+            throw;
+        }
+
+        logger.LogInformation(
+            "Created new exam attempt {AttemptId} for exam {ExamId} and student {StudentId}",
+            attempt.AttemptId,
+            examId,
+            student.StudentId);
+
+        return new StudentAttemptStartDto(
+            AttemptId: attempt.AttemptId,
+            ExamId: assignment.AssignmentId,
+            ExamName: assignment.Title,
+            StartedAt: attempt.StartedAt,
+            ExpiresAt: expiresAtForNewAttempt,
+            DurationMinutes: durationMinutes,
+            Status: attempt.Status);
+    }
+
+    public async Task<StudentAttemptDto> GetAttemptQuestionsAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default)
+    {
+        var student = await RequireStudentAsync(cancellationToken);
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId,
+            includeDetails: true,
+            asNoTracking: false,
+            cancellationToken);
+
+        if (attempt is null || attempt.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy lượt làm bài thi.");
+        }
+
+        if (attempt.StudentId != student.StudentId)
+        {
+            logger.LogWarning(
+                "IDOR blocked: Student {StudentId} attempted to access attempt {AttemptId} owned by student {OwnerStudentId}",
+                student.StudentId, attemptId, attempt.StudentId);
+            throw new ForbiddenException("Bạn không có quyền truy cập lượt làm bài của học sinh khác.");
+        }
+
+        var durationMinutes = attempt.Assignment.DurationMinutes ?? 45;
+        var expiresAt = ResolveExpiresAt(attempt, attempt.Assignment);
+
+        if (attempt.Status == AttemptStatuses.InProgress && DateTime.UtcNow > expiresAt)
+        {
+            logger.LogWarning(
+                "Auto-expiring attempt {AttemptId} on questions fetch. StudentId={StudentId}, ExamId={ExamId}",
+                attemptId, student.StudentId, attempt.AssignmentId);
+            attempt = await ExpireAttemptAsync(attempt, expiresAt, cancellationToken);
+        }
+
+        // CRITICAL SECURITY: Questions DTO strictly strips IsCorrect, AnswerKey, AI metadata!
+        var studentQuestions = attempt.Assignment.Questions
+            .OrderBy(q => q.OrderIndex)
+            .Select(q => new StudentQuestionDto(
+                QuestionId: q.QuestionId,
+                OrderIndex: q.OrderIndex,
+                QuestionType: q.QuestionType,
+                Content: q.Content,
+                Score: q.Score,
+                Choices: q.Options
+                    .OrderBy(o => o.OrderIndex)
+                    .Select(o => new StudentChoiceDto(
+                        OptionId: o.OptionId,
+                        Content: o.Content,
+                        OrderIndex: o.OrderIndex))
+                    .ToList()))
+            .ToList();
+
+        var savedAnswers = attempt.StudentAnswers
+            .Select(a => new StudentSavedAnswerDto(
+                QuestionId: a.QuestionId,
+                SelectedOptionId: a.SelectedOptionId,
+                AnswerText: a.AnswerText))
+            .ToList();
+
+        return new StudentAttemptDto(
+            AttemptId: attempt.AttemptId,
+            ExamId: attempt.AssignmentId,
+            ExamTitle: attempt.Assignment.Title,
+            StartedAt: attempt.StartedAt,
+            ExpiresAt: expiresAt,
+            DurationMinutes: durationMinutes,
+            Status: attempt.Status,
+            Questions: studentQuestions,
+            SavedAnswers: savedAnswers);
+    }
+
+    public Task SaveAnswerAsync(
+        Guid attemptId,
+        Guid questionId,
+        SaveStudentAnswerInput input,
+        CancellationToken cancellationToken = default)
+        => SaveAnswerCoreAsync(attemptId, questionId, input, allowConcurrencyRetry: true, cancellationToken);
+
+    private async Task SaveAnswerCoreAsync(
+        Guid attemptId,
+        Guid questionId,
+        SaveStudentAnswerInput input,
+        bool allowConcurrencyRetry,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        var student = await RequireStudentAsync(cancellationToken);
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId,
+            includeDetails: true,
+            asNoTracking: false,
+            cancellationToken);
+
+        if (attempt is null || attempt.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy lượt làm bài thi.");
+        }
+
+        if (attempt.StudentId != student.StudentId)
+        {
+            logger.LogWarning(
+                "IDOR blocked: Student {StudentId} attempted to save answer on attempt {AttemptId} owned by student {OwnerStudentId}",
+                student.StudentId, attemptId, attempt.StudentId);
+            throw new ForbiddenException("Bạn không có quyền lưu câu trả lời cho lượt làm bài của học sinh khác.");
+        }
+
+        if (attempt.Status is AttemptStatuses.Submitted or AttemptStatuses.Graded)
+        {
+            throw new BadRequestException("Bài thi đã được nộp, không thể thay đổi câu trả lời.", "ATTEMPT_SUBMITTED");
+        }
+
+        if (attempt.Status == AttemptStatuses.Expired)
+        {
+            throw new BadRequestException("Thời gian làm bài đã kết thúc.", "ATTEMPT_EXPIRED");
+        }
+
+        if (attempt.Status != AttemptStatuses.InProgress)
+        {
+            throw new BadRequestException("Lượt làm bài không ở trạng thái có thể ghi câu trả lời.", "INVALID_ATTEMPT_STATUS");
+        }
+
+        var expiresAt = ResolveExpiresAt(attempt, attempt.Assignment);
+        if (DateTime.UtcNow > expiresAt)
+        {
+            if (attempt.Status == AttemptStatuses.InProgress)
+            {
+                logger.LogWarning(
+                    "Auto-expiring attempt {AttemptId} on answer save. StudentId={StudentId}, QuestionId={QuestionId}",
+                    attemptId, student.StudentId, questionId);
+                await ExpireAttemptAsync(attempt, expiresAt, cancellationToken);
+            }
+
+            throw new BadRequestException("Thời gian làm bài đã kết thúc.", "ATTEMPT_EXPIRED");
+        }
+
+        var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId);
+        if (question is null)
+        {
+            throw new BadRequestException("Câu hỏi không thuộc đề thi này.", "INVALID_QUESTION");
+        }
+
+        if (input.SelectedOptionId.HasValue)
+        {
+            var choiceExists = question.Options.Any(o => o.OptionId == input.SelectedOptionId.Value);
+            if (!choiceExists)
+            {
+                throw new BadRequestException("Phương án lựa chọn không thuộc câu hỏi này.", "INVALID_CHOICE");
+            }
+        }
+
+        var existingAnswer = await assignmentRepository.GetStudentAnswerAsync(
+            attemptId,
+            questionId,
+            cancellationToken);
+
+        if (existingAnswer is null)
+        {
+            var answer = new StudentAnswer
+            {
+                AnswerId = Guid.NewGuid(),
+                AttemptId = attemptId,
+                QuestionId = questionId,
+                SelectedOptionId = input.SelectedOptionId,
+                AnswerText = input.AnswerText?.Trim(),
+                CreatedAt = DateTime.UtcNow
+            };
+            await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
+        }
+        else
+        {
+            existingAnswer.SelectedOptionId = input.SelectedOptionId;
+            existingAnswer.AnswerText = input.AnswerText?.Trim();
+            existingAnswer.UpdatedAt = DateTime.UtcNow;
+            assignmentRepository.UpdateStudentAnswer(existingAnswer);
+        }
+
+        // Touch the attempt concurrency token in the same transaction as the answer.
+        // A simultaneous submit must either include this answer or win and make the
+        // retry observe a terminal state.
+        attempt.UpdatedAt = DateTime.UtcNow;
+        assignmentRepository.UpdateAttempt(attempt);
+
+        try
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (ConflictException exception) when (
+            exception.Code == "ANSWER_WRITE_CONFLICT" && allowConcurrencyRetry)
+        {
+            unitOfWork.ClearTrackedChanges();
+            await SaveAnswerCoreAsync(
+                attemptId,
+                questionId,
+                input,
+                allowConcurrencyRetry: false,
+                cancellationToken);
+        }
+        catch (TransactionConflictException) when (allowConcurrencyRetry)
+        {
+            unitOfWork.ClearTrackedChanges();
+            await SaveAnswerCoreAsync(
+                attemptId,
+                questionId,
+                input,
+                allowConcurrencyRetry: false,
+                cancellationToken);
+        }
+        catch (ConflictException exception) when (exception.Code == "ANSWER_WRITE_CONFLICT")
+        {
+            throw new ConflictException("Câu trả lời vừa được thay đổi. Vui lòng thử lại.", "ANSWER_WRITE_CONFLICT");
+        }
+        catch (TransactionConflictException)
+        {
+            throw new ConflictException("Lượt làm bài vừa thay đổi. Vui lòng tải lại.", "ANSWER_STATE_CONFLICT");
+        }
+    }
+
+    public Task<StudentAttemptResultDto> SubmitAttemptAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default)
+        => SubmitAttemptCoreAsync(attemptId, allowConcurrencyRetry: true, cancellationToken);
+
+    private async Task<StudentAttemptResultDto> SubmitAttemptCoreAsync(
+        Guid attemptId,
+        bool allowConcurrencyRetry,
+        CancellationToken cancellationToken)
+    {
+        var student = await RequireStudentAsync(cancellationToken);
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId,
+            includeDetails: true,
+            asNoTracking: false,
+            cancellationToken);
+
+        if (attempt is null || attempt.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy lượt làm bài thi.");
+        }
+
+        if (attempt.StudentId != student.StudentId)
+        {
+            logger.LogWarning(
+                "IDOR blocked: Student {StudentId} attempted to submit attempt {AttemptId} owned by student {OwnerStudentId}",
+                student.StudentId, attemptId, attempt.StudentId);
+            throw new ForbiddenException("Bạn không có quyền nộp bài cho lượt làm bài của học sinh khác.");
+        }
+
+        if (attempt.Status is AttemptStatuses.Submitted or AttemptStatuses.Graded or AttemptStatuses.Expired)
+        {
+            logger.LogInformation(
+                "Idempotent submit: Attempt {AttemptId} already in {Status} state. Returning existing result.",
+                attemptId, attempt.Status);
+            return BuildResultDto(attempt);
+        }
+
+        if (attempt.Status != AttemptStatuses.InProgress)
+        {
+            throw new BadRequestException("Bài thi không ở trạng thái có thể nộp.", "INVALID_ATTEMPT_STATUS");
+        }
+
+        var expiresAt = ResolveExpiresAt(attempt, attempt.Assignment);
+        if (DateTime.UtcNow > expiresAt)
+        {
+            var expiredAttempt = await ExpireAttemptAsync(attempt, expiresAt, cancellationToken);
+            return BuildResultDto(expiredAttempt);
+        }
+
+        var gradingResult = gradingService.GradeAttempt(attempt);
+
+        attempt.MarkAsGraded(gradingResult.Score, DateTime.UtcNow);
+        attempt.UpdatedAt = DateTime.UtcNow;
+
+        assignmentRepository.UpdateAttempt(attempt);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (TransactionConflictException) when (allowConcurrencyRetry)
+        {
+            unitOfWork.ClearTrackedChanges();
+            return await SubmitAttemptCoreAsync(
+                attemptId,
+                allowConcurrencyRetry: false,
+                cancellationToken);
+        }
+        catch (TransactionConflictException)
+        {
+            throw new ConflictException("Lượt làm bài vừa thay đổi. Vui lòng thử nộp lại.", "SUBMIT_CONFLICT");
+        }
+
+        logger.LogInformation(
+            "Attempt {AttemptId} submitted and graded: Score={Score}/{TotalScore}, Correct={Correct}/{Total}",
+            attempt.AttemptId,
+            attempt.Score,
+            gradingResult.TotalScore,
+            gradingResult.CorrectCount,
+            gradingResult.TotalQuestions);
+
+        return BuildResultDto(attempt, gradingService, gradingResult);
+    }
+
+    public async Task<StudentAttemptResultDto> GetAttemptResultAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default)
+    {
+        var student = await RequireStudentAsync(cancellationToken);
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId,
+            includeDetails: true,
+            asNoTracking: false,
+            cancellationToken);
+
+        if (attempt is null || attempt.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy lượt làm bài thi.");
+        }
+
+        if (attempt.StudentId != student.StudentId)
+        {
+            throw new ForbiddenException("Bạn không có quyền xem kết quả của học sinh khác.");
+        }
+
+        if (attempt.Status == AttemptStatuses.InProgress)
+        {
+            var expiresAt = ResolveExpiresAt(attempt, attempt.Assignment);
+            if (DateTime.UtcNow > expiresAt)
+            {
+                attempt = await ExpireAttemptAsync(attempt, expiresAt, cancellationToken);
+                return BuildResultDto(attempt);
+            }
+
+            throw new BadRequestException("Bài thi chưa được nộp.", "ATTEMPT_NOT_SUBMITTED");
+        }
+
+        if (attempt.Status is not (AttemptStatuses.Submitted or AttemptStatuses.Graded or AttemptStatuses.Expired))
+        {
+            throw new BadRequestException("Lượt làm bài không có kết quả.", "INVALID_ATTEMPT_STATUS");
+        }
+
+        return BuildResultDto(attempt);
+    }
+
+    /// <summary>
+    /// Builds result DTO from stored attempt data without calling GradingService.
+    /// Used for idempotent returns and result viewing where re-grading is not desired.
+    /// </summary>
+    private static StudentAttemptResultDto BuildResultDto(AssignmentAttempt attempt)
+    {
+        var questions = attempt.Assignment.Questions.ToList();
+        var answerMap = attempt.StudentAnswers.ToDictionary(a => a.QuestionId);
+
+        var correctCount = 0;
+        var wrongCount = 0;
+        var unansweredCount = 0;
+
+        foreach (var q in questions)
+        {
+            if (answerMap.TryGetValue(q.QuestionId, out var ans) && ans.SelectedOptionId.HasValue)
+            {
+                if (q.Options.Any(option => option.IsCorrect && option.OptionId == ans.SelectedOptionId.Value))
+                    correctCount++;
+                else
+                    wrongCount++;
+            }
+            else
+            {
+                unansweredCount++;
+            }
+        }
+
+        var submittedAt = attempt.SubmittedAt ?? attempt.UpdatedAt ?? DateTime.UtcNow;
+        var durationSeconds = (int)Math.Max(0, (submittedAt - attempt.StartedAt).TotalSeconds);
+
+        return new StudentAttemptResultDto(
+            AttemptId: attempt.AttemptId,
+            ExamId: attempt.AssignmentId,
+            ExamTitle: attempt.Assignment.Title,
+            Status: attempt.Status,
+            Score: attempt.Score ?? 0.0m,
+            TotalScore: ResolveTotalScore(attempt.Assignment),
+            CorrectCount: correctCount,
+            WrongCount: wrongCount,
+            UnansweredCount: unansweredCount,
+            TotalQuestions: questions.Count,
+            StartedAt: attempt.StartedAt,
+            SubmittedAt: attempt.SubmittedAt,
+            DurationSeconds: durationSeconds);
+    }
+
+    /// <summary>
+    /// Builds result DTO by reusing GradingService for consistent counting logic.
+    /// Accepts an optional pre-computed GradingResult to avoid redundant computation.
+    /// </summary>
+    private static StudentAttemptResultDto BuildResultDto(
+        AssignmentAttempt attempt,
+        IGradingService gradingService,
+        GradingResult? precomputedResult = null)
+    {
+        var result = precomputedResult ?? gradingService.GradeAttempt(attempt);
+
+        var submittedAt = attempt.SubmittedAt ?? attempt.UpdatedAt ?? DateTime.UtcNow;
+        var durationSeconds = (int)Math.Max(0, (submittedAt - attempt.StartedAt).TotalSeconds);
+
+        return new StudentAttemptResultDto(
+            AttemptId: attempt.AttemptId,
+            ExamId: attempt.AssignmentId,
+            ExamTitle: attempt.Assignment.Title,
+            Status: attempt.Status,
+            Score: attempt.Score ?? 0.0m,
+            TotalScore: result.TotalScore,
+            CorrectCount: result.CorrectCount,
+            WrongCount: result.WrongCount,
+            UnansweredCount: result.UnansweredCount,
+            TotalQuestions: result.TotalQuestions,
+            StartedAt: attempt.StartedAt,
+            SubmittedAt: attempt.SubmittedAt,
+            DurationSeconds: durationSeconds);
+    }
+
+    private async Task<AssignmentAttempt> ExpireAttemptAsync(
+        AssignmentAttempt attempt,
+        DateTime expiresAt,
+        CancellationToken cancellationToken,
+        bool allowConcurrencyRetry = true)
+    {
+        if (attempt.Status != AttemptStatuses.InProgress)
+        {
+            return attempt;
+        }
+
+        var gradingResult = gradingService.GradeAttempt(attempt);
+        attempt.MarkAsExpired(gradingResult.Score, expiresAt);
+        attempt.UpdatedAt = DateTime.UtcNow;
+        assignmentRepository.UpdateAttempt(attempt);
+
+        try
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+            return attempt;
+        }
+        catch (TransactionConflictException) when (allowConcurrencyRetry)
+        {
+            unitOfWork.ClearTrackedChanges();
+            var currentAttempt = await assignmentRepository.GetAttemptByIdAsync(
+                attempt.AttemptId,
+                includeDetails: true,
+                asNoTracking: false,
+                cancellationToken);
+            if (currentAttempt is null)
+            {
+                throw new NotFoundException("Không tìm thấy lượt làm bài thi.");
+            }
+
+            if (currentAttempt.Status is AttemptStatuses.Submitted or AttemptStatuses.Graded or AttemptStatuses.Expired)
+            {
+                return currentAttempt;
+            }
+
+            return await ExpireAttemptAsync(
+                currentAttempt,
+                ResolveExpiresAt(currentAttempt, currentAttempt.Assignment),
+                cancellationToken,
+                allowConcurrencyRetry: false);
+        }
+        catch (TransactionConflictException)
+        {
+            throw new ConflictException(
+                "Lượt làm bài vừa thay đổi trong khi hết giờ.",
+                "ATTEMPT_EXPIRATION_CONFLICT");
+        }
+    }
+
+    private static DateTime ResolveExpiresAt(AssignmentAttempt attempt, Assignment assignment)
+    {
+        if (attempt.ExpiresAt is { } persistedExpiresAt && persistedExpiresAt != default)
+        {
+            return persistedExpiresAt;
+        }
+
+        var durationMinutes = assignment.DurationMinutes is > 0
+            ? assignment.DurationMinutes.Value
+            : 45;
+        return Min(attempt.StartedAt.AddMinutes(durationMinutes), assignment.Deadline);
+    }
+
+    private static decimal ResolveTotalScore(Assignment assignment) =>
+        assignment.TotalScore is > 0
+            ? assignment.TotalScore.Value
+            : assignment.Questions.Sum(question => Math.Max(question.Score, 0.0m));
+
+    private static DateTime Min(DateTime durationExpiry, DateTime? assignmentDeadline)
+        => assignmentDeadline is { } deadline && deadline < durationExpiry
+            ? deadline
+            : durationExpiry;
+
+    private async Task<StudentProfile> RequireStudentAsync(CancellationToken cancellationToken)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+        {
+            throw new UnauthorizedException();
+        }
+
+        var userId = currentUser.UserId.Value;
+        var student = await userRepository.GetStudentProfileByUserIdAsync(userId, cancellationToken);
+        if (student?.User?.Role is { } studentRole && studentRole.RoleName != RoleNames.Student)
+        {
+            throw new ForbiddenException("Định danh hiện tại không có quyền học sinh.");
+        }
+
+        if (student is null)
+        {
+            var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken);
+            if (user is null || user.Role?.RoleName != RoleNames.Student)
+            {
+                throw new ForbiddenException("Chỉ học sinh mới có quyền thực hiện chức năng này.");
+            }
+
+            throw new ForbiddenException("Không tìm thấy hồ sơ học sinh.");
+        }
+
+        return student;
+    }
+}

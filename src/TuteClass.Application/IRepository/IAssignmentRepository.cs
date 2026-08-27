@@ -1,8 +1,52 @@
-﻿namespace TuteClass.Application.IRepository;
+using TuteClass.Domain.Entities.Assignments;
 
-/// <summary>
-/// Persistence port for Assignments. Add query/command methods here — do not create a duplicate repository interface.
-/// </summary>
+namespace TuteClass.Application.IRepository;
+
 public interface IAssignmentRepository
 {
+    Task AddAssignmentAsync(Assignment assignment, CancellationToken cancellationToken = default);
+
+    Task<Assignment?> GetAssignmentByIdAsync(
+        Guid assignmentId,
+        bool includeQuestions = false,
+        bool asNoTracking = false,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> IsStudentEnrolledInClassAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
+    Task<AssignmentAttempt?> GetAttemptByIdAsync(
+        Guid attemptId,
+        bool includeDetails = false,
+        bool asNoTracking = false,
+        CancellationToken cancellationToken = default);
+
+    Task<AssignmentAttempt?> GetActiveAttemptAsync(
+        Guid assignmentId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<AssignmentAttempt>> GetAttemptsByAssignmentAndStudentAsync(
+        Guid assignmentId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
+    Task AddAttemptAsync(AssignmentAttempt attempt, CancellationToken cancellationToken = default);
+
+    void UpdateAttempt(AssignmentAttempt attempt);
+
+    Task<StudentAnswer?> GetStudentAnswerAsync(
+        Guid attemptId,
+        Guid questionId,
+        CancellationToken cancellationToken = default);
+
+    Task AddStudentAnswerAsync(StudentAnswer answer, CancellationToken cancellationToken = default);
+
+    void UpdateStudentAnswer(StudentAnswer answer);
 }

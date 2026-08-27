@@ -20,4 +20,19 @@ public interface IExamImportJobRepository
         CancellationToken cancellationToken = default);
 
     void Update(ExamImportJob job);
+
+    Task<IReadOnlyList<ExamImportQuestionCorrection>> GetCorrectionsByJobIdAsync(
+        Guid jobId,
+        CancellationToken cancellationToken = default);
+
+    Task<ExamImportQuestionCorrection?> GetCorrectionAsync(
+        Guid jobId,
+        Guid questionId,
+        CancellationToken cancellationToken = default);
+
+    Task AddCorrectionAsync(
+        ExamImportQuestionCorrection correction,
+        CancellationToken cancellationToken = default);
+
+    void UpdateCorrection(ExamImportQuestionCorrection correction);
 }

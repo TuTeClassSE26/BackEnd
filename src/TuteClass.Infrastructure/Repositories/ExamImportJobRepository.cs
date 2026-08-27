@@ -55,4 +55,36 @@ public sealed class ExamImportJobRepository(ApplicationDbContext context) : IExa
     {
         context.ExamImportJobs.Update(job);
     }
+
+    public async Task<IReadOnlyList<ExamImportQuestionCorrection>> GetCorrectionsByJobIdAsync(
+        Guid jobId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ExamImportQuestionCorrections
+            .AsNoTracking()
+            .Where(c => c.JobId == jobId)
+            .OrderBy(c => c.OrderIndex)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<ExamImportQuestionCorrection?> GetCorrectionAsync(
+        Guid jobId,
+        Guid questionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ExamImportQuestionCorrections
+            .FirstOrDefaultAsync(c => c.JobId == jobId && c.QuestionId == questionId, cancellationToken);
+    }
+
+    public async Task AddCorrectionAsync(
+        ExamImportQuestionCorrection correction,
+        CancellationToken cancellationToken = default)
+    {
+        await context.ExamImportQuestionCorrections.AddAsync(correction, cancellationToken);
+    }
+
+    public void UpdateCorrection(ExamImportQuestionCorrection correction)
+    {
+        context.ExamImportQuestionCorrections.Update(correction);
+    }
 }
