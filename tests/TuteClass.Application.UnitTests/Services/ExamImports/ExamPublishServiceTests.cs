@@ -159,12 +159,90 @@ public sealed class ExamPublishServiceTests
 
         capturedAssignment.Should().NotBeNull();
         capturedAssignment!.IsExam.Should().BeTrue();
+        capturedAssignment.SessionId.Should().Be(sessionId);
         capturedAssignment.Questions.Should().HaveCount(1);
         capturedAssignment.Questions.First().Content.Should().Be("2 + 2 = ?");
         capturedAssignment.Questions.First().Options.Should().HaveCount(2);
         capturedAssignment.Questions.First().Options.First(o => o.IsCorrect).Content.Should().Be("4");
 
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task PublishExam_SessionWithoutLesson_PersistsSessionIdWithNullLessonId()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            ExamName = "Kiểm tra không có buổi học",
+            SessionId = sessionId,
+            ResultBucket = "result-bucket",
+            ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+
+        var session = new ClassSession
+        {
+            SessionId = sessionId,
+            ClassId = classId,
+            Class = new ClassEntity { ClassId = classId, TeacherId = _teacherId },
+            EndDateTime = DateTime.UtcNow.AddHours(2),
+            Lesson = null
+        };
+
+        var aiResult = new ExamImportParsedResult(
+            ExamName: "Kiểm tra không có buổi học",
+            Subject: "Toán",
+            Grade: "10",
+            DurationMinutes: 15,
+            TotalScore: 10.0m,
+            Questions:
+            [
+                new ExamImportParsedQuestion(
+                    QuestionId: Guid.NewGuid(),
+                    OrderIndex: 1,
+                    QuestionType: "MCQ",
+                    Content: "1 + 1 = ?",
+                    Score: 10.0m,
+                    Explanation: null,
+                    Choices:
+                    [
+                        new ExamImportParsedChoice(Guid.NewGuid(), "2", true, 1),
+                        new ExamImportParsedChoice(Guid.NewGuid(), "3", false, 2)
+                    ],
+                    Options: null,
+                    ReviewIssues: null)
+            ],
+            ReviewIssues: []);
+
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+
+        _scheduleRepositoryMock
+            .Setup(s => s.GetSessionWithDetailsAsync(sessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+
+        var json = JsonSerializer.Serialize(aiResult);
+        _objectStorageServiceMock
+            .Setup(s => s.DownloadAsync("result-bucket", "result.json", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new MemoryStream(Encoding.UTF8.GetBytes(json)));
+
+        Assignment? capturedAssignment = null;
+        _assignmentRepositoryMock
+            .Setup(a => a.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()))
+            .Callback<Assignment, CancellationToken>((a, _) => capturedAssignment = a);
+
+        await _service.PublishExamAsync(jobId);
+
+        capturedAssignment.Should().NotBeNull();
+        capturedAssignment!.SessionId.Should().Be(sessionId);
+        capturedAssignment.LessonId.Should().BeNull();
     }
 
     [Fact]

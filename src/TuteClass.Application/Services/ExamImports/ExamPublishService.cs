@@ -107,6 +107,7 @@ public sealed class ExamPublishService(
             AssignmentId = assignmentId,
             ClassId = session.ClassId,
             Class = session.Class,
+            SessionId = job.SessionId,
             LessonId = session.Lesson?.LessonId,
             Title = job.ExamName,
             Description = "Đề thi chính thức",

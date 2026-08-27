@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
@@ -42,6 +43,66 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
         }
 
         return await query.FirstOrDefaultAsync(a => a.AssignmentId == assignmentId, cancellationToken);
+    }
+
+    public async Task<TeacherAssignmentListQueryResult> GetTeacherAssignmentsByClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var assignments = await context.Assignments
+            .AsNoTracking()
+            .Include(a => a.Session!)
+                .ThenInclude(session => session.Lesson)
+            .Where(a => a.ClassId == classId)
+            .OrderByDescending(a => a.CreatedAt)
+            .ToListAsync(cancellationToken);
+
+        if (assignments.Count == 0)
+        {
+            var emptyClassStudentCount = await context.ClassStudents
+                .AsNoTracking()
+                .CountAsync(
+                    cs => cs.ClassId == classId &&
+                          !cs.IsDeleted &&
+                          cs.Status == ClassStudentStatus.Active.ToString(),
+                    cancellationToken);
+
+            return new TeacherAssignmentListQueryResult([], emptyClassStudentCount, new Dictionary<Guid, TeacherAssignmentAttemptStats>());
+        }
+
+        var assignmentIds = assignments.Select(a => a.AssignmentId).ToList();
+
+        var totalStudentCount = await context.ClassStudents
+            .AsNoTracking()
+            .CountAsync(
+                cs => cs.ClassId == classId &&
+                      !cs.IsDeleted &&
+                      cs.Status == ClassStudentStatus.Active.ToString(),
+                cancellationToken);
+
+        var attemptStats = await context.AssignmentAttempts
+            .AsNoTracking()
+            .Where(at => assignmentIds.Contains(at.AssignmentId))
+            .GroupBy(at => at.AssignmentId)
+            .Select(group => new
+            {
+                AssignmentId = group.Key,
+                SubmittedCount = group
+                    .Where(at => at.Status == AttemptStatuses.Submitted ||
+                                 at.Status == AttemptStatuses.Graded ||
+                                 at.Status == AttemptStatuses.Expired)
+                    .Select(at => at.StudentId)
+                    .Distinct()
+                    .Count(),
+                NeedsGradingCount = group.Count(at => at.Status == AttemptStatuses.Submitted)
+            })
+            .ToListAsync(cancellationToken);
+
+        var statsByAssignmentId = attemptStats.ToDictionary(
+            stat => stat.AssignmentId,
+            stat => new TeacherAssignmentAttemptStats(stat.SubmittedCount, stat.NeedsGradingCount));
+
+        return new TeacherAssignmentListQueryResult(assignments, totalStudentCount, statsByAssignmentId);
     }
 
     public async Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(

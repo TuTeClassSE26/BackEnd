@@ -1,4 +1,5 @@
 ﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Entities.Schedules;
 
 namespace TuteClass.Domain.Entities.Assignments;
 
@@ -9,6 +10,8 @@ public class Assignment : AuditableEntity
     public Guid ClassId { get; set; }
 
     public Guid? LessonId { get; set; }
+
+    public Guid? SessionId { get; set; }
 
     public string Title { get; set; } = string.Empty;
 
@@ -39,6 +42,8 @@ public class Assignment : AuditableEntity
     public ClassEntity Class { get; set; } = null!;
 
     public Lesson? Lesson { get; set; }
+
+    public ClassSession? Session { get; set; }
 
     public TeacherProfile CreatedByTeacher { get; set; } = null!;
 

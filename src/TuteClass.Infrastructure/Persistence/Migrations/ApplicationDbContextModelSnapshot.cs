@@ -362,6 +362,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<string>("Rubric")
                         .HasColumnType("text");
 
+                    b.Property<Guid?>("SessionId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("SourceBankItemId")
                         .HasColumnType("uuid");
 
@@ -391,6 +394,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("LessonId");
 
+                    b.HasIndex("SessionId");
+
                     b.HasIndex("SourceBankItemId")
                         .HasDatabaseName("IX_Assignments_SourceBankItemId")
                         .HasFilter("\"SourceBankItemId\" IS NOT NULL AND \"IsDeleted\" = false");
@@ -401,6 +406,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ClassId", "IsExam")
                         .HasDatabaseName("IX_Assignments_ClassId_IsExam")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex("ClassId", "SessionId")
+                        .HasDatabaseName("IX_Assignments_ClassId_SessionId")
                         .HasFilter("\"IsDeleted\" = false");
 
                     b.ToTable("Assignments", (string)null);
@@ -2895,6 +2904,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasForeignKey("LessonId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("TuteClass.Domain.Entities.Schedules.ClassSession", "Session")
+                        .WithMany()
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", "SourceBankItem")
                         .WithMany("SourceAssignments")
                         .HasForeignKey("SourceBankItemId")
@@ -2905,6 +2919,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("CreatedByTeacher");
 
                     b.Navigation("Lesson");
+
+                    b.Navigation("Session");
 
                     b.Navigation("SourceBankItem");
                 });
