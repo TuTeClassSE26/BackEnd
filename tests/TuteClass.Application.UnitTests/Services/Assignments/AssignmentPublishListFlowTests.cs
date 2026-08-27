@@ -145,7 +145,8 @@ public sealed class AssignmentPublishListFlowTests
                 return new TeacherAssignmentListQueryResult(
                     classAssignments,
                     TotalStudentCount: 1,
-                    new Dictionary<Guid, TeacherAssignmentAttemptStats>());
+                    new Dictionary<Guid, TeacherAssignmentAttemptStats>(),
+                    new Dictionary<Guid, Guid>());
             });
         assignmentRepoMock
             .Setup(repository => repository.GetPublishedExamsForStudentAsync(studentId, It.IsAny<CancellationToken>()))

@@ -51,7 +51,8 @@ public sealed class AssignmentsController(IAssignmentService service) : Controll
                         : new TeacherAssignmentSessionLessonResponse(
                             LessonId: assignment.Session.Lesson.LessonId,
                             LessonNumber: assignment.Session.Lesson.LessonNumber,
-                            Title: assignment.Session.Lesson.Title)))).ToList();
+                            Title: assignment.Session.Lesson.Title)),
+            ImportJobId: assignment.ImportJobId)).ToList();
 
         return Ok(response);
     }

@@ -64,7 +64,8 @@ public sealed class AssignmentsControllerTests
                         StartDateTime: DateTime.UtcNow,
                         EndDateTime: DateTime.UtcNow.AddHours(2),
                         Status: SessionStatus.Scheduled.ToString(),
-                        Lesson: null))
+                        Lesson: null),
+                    ImportJobId: null)
             ]);
 
         var result = await _controller.GetByClass(classId, CancellationToken.None);
@@ -75,5 +76,46 @@ public sealed class AssignmentsControllerTests
         response[0].AssignmentId.Should().Be(assignmentId);
         response[0].SessionId.Should().Be(sessionId);
         response[0].Status.Should().Be(AssignmentStatuses.Published);
+        response[0].ImportJobId.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetByClass_MapsImportJobIdToResponse()
+    {
+        var classId = Guid.NewGuid();
+        var assignmentId = Guid.NewGuid();
+        var importJobId = Guid.NewGuid();
+
+        _assignmentServiceMock
+            .Setup(service => service.GetTeacherAssignmentsByClassAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new TeacherAssignmentListItemDto(
+                    AssignmentId: assignmentId,
+                    ClassId: classId,
+                    SessionId: null,
+                    LessonId: null,
+                    Title: "Nháp — Ôn tập",
+                    AssignmentType: "Exam",
+                    IsExam: true,
+                    Description: null,
+                    Deadline: null,
+                    DurationMinutes: 30,
+                    AllowLateSubmission: false,
+                    Status: AssignmentStatuses.Draft,
+                    SubmittedCount: 0,
+                    TotalStudentCount: 20,
+                    NeedsGradingCount: 0,
+                    Session: null,
+                    ImportJobId: importJobId)
+            ]);
+
+        var result = await _controller.GetByClass(classId, CancellationToken.None);
+
+        var okResult = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+        var response = okResult.Value.Should().BeAssignableTo<IReadOnlyList<TeacherAssignmentListItemResponse>>().Subject;
+        response.Should().ContainSingle();
+        response[0].ImportJobId.Should().Be(importJobId);
+        response[0].Status.Should().Be(AssignmentStatuses.Draft);
     }
 }

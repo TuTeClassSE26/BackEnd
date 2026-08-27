@@ -67,7 +67,11 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
                           cs.Status == ClassStudentStatus.Active.ToString(),
                     cancellationToken);
 
-            return new TeacherAssignmentListQueryResult([], emptyClassStudentCount, new Dictionary<Guid, TeacherAssignmentAttemptStats>());
+            return new TeacherAssignmentListQueryResult(
+                [],
+                emptyClassStudentCount,
+                new Dictionary<Guid, TeacherAssignmentAttemptStats>(),
+                new Dictionary<Guid, Guid>());
         }
 
         var assignmentIds = assignments.Select(a => a.AssignmentId).ToList();
@@ -102,7 +106,24 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
             stat => stat.AssignmentId,
             stat => new TeacherAssignmentAttemptStats(stat.SubmittedCount, stat.NeedsGradingCount));
 
-        return new TeacherAssignmentListQueryResult(assignments, totalStudentCount, statsByAssignmentId);
+        var importJobLinks = await context.ExamImportJobs
+            .AsNoTracking()
+            .Where(j =>
+                j.AssignmentId != null &&
+                assignmentIds.Contains(j.AssignmentId.Value) &&
+                (j.Status == ExamImportStatus.ReviewRequired || j.Status == ExamImportStatus.Verified))
+            .Select(j => new { AssignmentId = j.AssignmentId!.Value, j.JobId })
+            .ToListAsync(cancellationToken);
+
+        var importJobIdByAssignmentId = importJobLinks
+            .GroupBy(link => link.AssignmentId)
+            .ToDictionary(group => group.Key, group => group.First().JobId);
+
+        return new TeacherAssignmentListQueryResult(
+            assignments,
+            totalStudentCount,
+            statsByAssignmentId,
+            importJobIdByAssignmentId);
     }
 
     public async Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(

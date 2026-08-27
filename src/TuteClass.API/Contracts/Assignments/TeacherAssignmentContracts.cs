@@ -28,4 +28,5 @@ public sealed record TeacherAssignmentListItemResponse(
     int SubmittedCount,
     int TotalStudentCount,
     int NeedsGradingCount,
-    TeacherAssignmentSessionResponse? Session);
+    TeacherAssignmentSessionResponse? Session,
+    Guid? ImportJobId);

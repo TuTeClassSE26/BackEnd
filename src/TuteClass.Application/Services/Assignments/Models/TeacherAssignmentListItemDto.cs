@@ -16,4 +16,5 @@ public sealed record TeacherAssignmentListItemDto(
     int SubmittedCount,
     int TotalStudentCount,
     int NeedsGradingCount,
-    TeacherAssignmentSessionDto? Session);
+    TeacherAssignmentSessionDto? Session,
+    Guid? ImportJobId);

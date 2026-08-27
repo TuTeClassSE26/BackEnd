@@ -62,7 +62,11 @@ public sealed class AssignmentServiceTests
     {
         _assignmentRepositoryMock
             .Setup(repository => repository.GetTeacherAssignmentsByClassAsync(_classId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new TeacherAssignmentListQueryResult([], 0, new Dictionary<Guid, TeacherAssignmentAttemptStats>()));
+            .ReturnsAsync(new TeacherAssignmentListQueryResult(
+                [],
+                0,
+                new Dictionary<Guid, TeacherAssignmentAttemptStats>(),
+                new Dictionary<Guid, Guid>()));
 
         var result = await _service.GetTeacherAssignmentsByClassAsync(_classId);
 
@@ -104,7 +108,8 @@ public sealed class AssignmentServiceTests
                 new Dictionary<Guid, TeacherAssignmentAttemptStats>
                 {
                     [assignmentId] = new TeacherAssignmentAttemptStats(SubmittedCount: 5, NeedsGradingCount: 2)
-                }));
+                },
+                new Dictionary<Guid, Guid>()));
 
         var result = await _service.GetTeacherAssignmentsByClassAsync(_classId);
 
@@ -115,8 +120,39 @@ public sealed class AssignmentServiceTests
         result[0].SubmittedCount.Should().Be(5);
         result[0].TotalStudentCount.Should().Be(23);
         result[0].NeedsGradingCount.Should().Be(2);
+        result[0].ImportJobId.Should().BeNull();
         result[0].Session.Should().NotBeNull();
         result[0].Session!.SessionId.Should().Be(sessionId);
+    }
+
+    [Fact]
+    public async Task GetTeacherAssignmentsByClassAsync_MapsImportJobIdWhenLinked()
+    {
+        var assignmentId = Guid.NewGuid();
+        var importJobId = Guid.NewGuid();
+        var assignment = new Assignment
+        {
+            AssignmentId = assignmentId,
+            ClassId = _classId,
+            Title = "Nháp — Ôn tập",
+            AssignmentType = "Exam",
+            IsExam = true,
+            Status = AssignmentStatuses.Draft
+        };
+
+        _assignmentRepositoryMock
+            .Setup(repository => repository.GetTeacherAssignmentsByClassAsync(_classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherAssignmentListQueryResult(
+                [assignment],
+                TotalStudentCount: 20,
+                new Dictionary<Guid, TeacherAssignmentAttemptStats>(),
+                new Dictionary<Guid, Guid> { [assignmentId] = importJobId }));
+
+        var result = await _service.GetTeacherAssignmentsByClassAsync(_classId);
+
+        result.Should().ContainSingle();
+        result[0].ImportJobId.Should().Be(importJobId);
+        result[0].Status.Should().Be(AssignmentStatuses.Draft);
     }
 
     [Fact]

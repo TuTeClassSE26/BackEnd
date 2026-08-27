@@ -49,14 +49,16 @@ public sealed class AssignmentService(
             .Select(assignment => MapTeacherAssignmentListItem(
                 assignment,
                 queryResult.TotalStudentCount,
-                queryResult.AttemptStatsByAssignmentId))
+                queryResult.AttemptStatsByAssignmentId,
+                queryResult.ImportJobIdByAssignmentId))
             .ToList();
     }
 
     private static TeacherAssignmentListItemDto MapTeacherAssignmentListItem(
         Assignment assignment,
         int totalStudentCount,
-        IReadOnlyDictionary<Guid, TeacherAssignmentAttemptStats> attemptStatsByAssignmentId)
+        IReadOnlyDictionary<Guid, TeacherAssignmentAttemptStats> attemptStatsByAssignmentId,
+        IReadOnlyDictionary<Guid, Guid> importJobIdByAssignmentId)
     {
         attemptStatsByAssignmentId.TryGetValue(
             assignment.AssignmentId,
@@ -64,6 +66,9 @@ public sealed class AssignmentService(
 
         var submittedCount = attemptStats?.SubmittedCount ?? 0;
         var needsGradingCount = attemptStats?.NeedsGradingCount ?? 0;
+        Guid? importJobId = importJobIdByAssignmentId.TryGetValue(assignment.AssignmentId, out var linkedJobId)
+            ? linkedJobId
+            : null;
 
         TeacherAssignmentSessionDto? session = null;
         if (assignment.Session is not null)
@@ -101,6 +106,7 @@ public sealed class AssignmentService(
             SubmittedCount: submittedCount,
             TotalStudentCount: totalStudentCount,
             NeedsGradingCount: needsGradingCount,
-            Session: session);
+            Session: session,
+            ImportJobId: importJobId);
     }
 }
