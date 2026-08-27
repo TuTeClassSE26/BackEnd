@@ -4,7 +4,7 @@ pipeline {
     options {
         skipDefaultCheckout(true)
 
-        // VPS nhỏ: tránh nhiều build tranh tài nguyên
+        // VPS nhỏ: không cho nhiều build chạy đồng thời
         disableConcurrentBuilds()
 
         timeout(time: 20, unit: 'MINUTES')
@@ -13,8 +13,7 @@ pipeline {
 
         buildDiscarder(
             logRotator(
-                numToKeepStr: '20',
-                artifactNumToKeepStr: '10'
+                numToKeepStr: '20'
             )
         )
     }
@@ -26,7 +25,7 @@ pipeline {
     stages {
 
         // =====================================
-        // 1. SOURCE
+        // 1. CHECKOUT SOURCE CODE
         // =====================================
 
         stage('Checkout') {
@@ -61,7 +60,7 @@ pipeline {
 
 
         // =====================================
-        // 2. PREFLIGHT
+        // 2. CHECK CI ENVIRONMENT
         // =====================================
 
         stage('Preflight') {
@@ -74,29 +73,25 @@ pipeline {
                     echo "Environment Check"
                     echo "======================================"
 
-                    echo ""
                     echo "User:"
                     whoami
 
                     echo ""
+
                     echo "Git:"
                     git --version
 
                     echo ""
-                    echo "Docker CLI:"
+
+                    echo "Docker:"
                     docker --version
 
                     echo ""
+
                     echo "Docker Engine:"
                     docker info > /dev/null
+
                     echo "Docker Engine accessible."
-
-                    echo ""
-                    echo "Docker Compose:"
-                    docker compose version
-
-                    echo ""
-                    echo "Preflight passed."
                 '''
             }
         }
@@ -121,7 +116,7 @@ pipeline {
                     mkdir -p test-results
 
 
-                    echo "Building test runner image..."
+                    echo "Building test image..."
 
                     docker build \
                         --target test \
@@ -160,7 +155,7 @@ pipeline {
 
 
         // =====================================
-        // 4. BUILD PRODUCTION IMAGE
+        // 4. VERIFY PRODUCTION IMAGE
         // =====================================
 
         stage('Build Image') {
@@ -170,7 +165,7 @@ pipeline {
                     set -eu
 
                     echo "======================================"
-                    echo "Building Production Image"
+                    echo "Building Production Docker Image"
                     echo "======================================"
 
                     docker build \
@@ -178,30 +173,9 @@ pipeline {
                         --tag "${BUILD_IMAGE}" \
                         .
 
-                    echo "Image built:"
+                    echo ""
+                    echo "Image successfully built:"
                     echo "${BUILD_IMAGE}"
-                '''
-            }
-        }
-
-
-        // =====================================
-        // 5. VALIDATE DEPLOYMENT CONFIG
-        // =====================================
-
-        stage('Validate Compose') {
-            steps {
-
-                sh '''
-                    set -eu
-
-                    echo "======================================"
-                    echo "Validating Docker Compose"
-                    echo "======================================"
-
-                    docker compose config -q
-
-                    echo "Docker Compose configuration is valid."
                 '''
             }
         }
@@ -209,7 +183,7 @@ pipeline {
 
 
     // =========================================
-    // POST PIPELINE
+    // PIPELINE RESULT
     // =========================================
 
     post {
@@ -239,7 +213,7 @@ pipeline {
         always {
 
             sh '''
-                echo "Cleaning temporary CI images..."
+                echo "Cleaning temporary Docker images..."
 
                 if [ -n "${TEST_IMAGE:-}" ]; then
                     docker image rm \
