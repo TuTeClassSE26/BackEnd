@@ -138,10 +138,7 @@ public sealed class DbSeeder(
             .Where(m => classIds.Contains(m.ClassId))
             .ExecuteDeleteAsync(cancellationToken);
 
-        await db.Assignments
-            .IgnoreQueryFilters()
-            .Where(a => classIds.Contains(a.ClassId))
-            .ExecuteDeleteAsync(cancellationToken);
+        await WipeExamImportAndAssignmentGraphAsync(classIds, cancellationToken);
 
         await db.Attendances
             .IgnoreQueryFilters()
@@ -359,6 +356,139 @@ public sealed class DbSeeder(
         logger.LogInformation(
             "Wipe of seed-owned data completed. WipedClassCount={WipedClassCount}",
             classIds.Count);
+    }
+
+    private async Task WipeExamImportAndAssignmentGraphAsync(
+        List<Guid> classIds,
+        CancellationToken cancellationToken)
+    {
+        var sessionIds = await db.ClassSessions
+            .IgnoreQueryFilters()
+            .Where(s => classIds.Contains(s.ClassId)
+                        || SeedConstants.SeedScheduleTestSessionIds.Contains(s.SessionId))
+            .Select(s => s.SessionId)
+            .ToListAsync(cancellationToken);
+
+        var assignmentIds = await db.Assignments
+            .IgnoreQueryFilters()
+            .Where(a => classIds.Contains(a.ClassId)
+                        || SeedConstants.SeedAssignmentIds.Contains(a.AssignmentId))
+            .Select(a => a.AssignmentId)
+            .ToListAsync(cancellationToken);
+
+        var jobIds = await db.ExamImportJobs
+            .IgnoreQueryFilters()
+            .Where(j =>
+                j.TeacherId == SeedConstants.TeacherProfileId ||
+                sessionIds.Contains(j.SessionId) ||
+                (j.AssignmentId != null && assignmentIds.Contains(j.AssignmentId.Value)))
+            .Select(j => j.JobId)
+            .ToListAsync(cancellationToken);
+
+        if (jobIds.Count > 0)
+        {
+            var jobIdStrings = jobIds.Select(id => id.ToString()).ToList();
+
+            await db.ExamImportQuestionCorrections
+                .IgnoreQueryFilters()
+                .Where(c => jobIds.Contains(c.JobId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ProcessedEvents
+                .Where(e => jobIds.Contains(e.JobId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.OutboxMessages
+                .Where(m => jobIdStrings.Contains(m.AggregateId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ExamImportJobs
+                .IgnoreQueryFilters()
+                .Where(j => jobIds.Contains(j.JobId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
+
+        if (assignmentIds.Count == 0)
+        {
+            return;
+        }
+
+        await db.Comments
+            .IgnoreQueryFilters()
+            .Where(c => c.AssignmentId != null && assignmentIds.Contains(c.AssignmentId.Value))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        var attemptIds = await db.AssignmentAttempts
+            .IgnoreQueryFilters()
+            .Where(at => assignmentIds.Contains(at.AssignmentId))
+            .Select(at => at.AttemptId)
+            .ToListAsync(cancellationToken);
+
+        if (attemptIds.Count > 0)
+        {
+            await db.StudentAnswers
+                .IgnoreQueryFilters()
+                .Where(sa => attemptIds.Contains(sa.AttemptId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.AssignmentAttempts
+                .IgnoreQueryFilters()
+                .Where(at => attemptIds.Contains(at.AttemptId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
+
+        var questionIds = await db.AssignmentQuestions
+            .IgnoreQueryFilters()
+            .Where(q => assignmentIds.Contains(q.AssignmentId))
+            .Select(q => q.QuestionId)
+            .ToListAsync(cancellationToken);
+
+        if (questionIds.Count > 0)
+        {
+            await db.QuestionTopics
+                .IgnoreQueryFilters()
+                .Where(qt => questionIds.Contains(qt.QuestionId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.AssignmentQuestionOptions
+                .IgnoreQueryFilters()
+                .Where(o => questionIds.Contains(o.QuestionId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.AssignmentQuestions
+                .IgnoreQueryFilters()
+                .Where(q => assignmentIds.Contains(q.AssignmentId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
+
+        await db.AssignmentAttachments
+            .IgnoreQueryFilters()
+            .Where(a => assignmentIds.Contains(a.AssignmentId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        var submissionIds = await db.AssignmentSubmissions
+            .IgnoreQueryFilters()
+            .Where(s => assignmentIds.Contains(s.AssignmentId))
+            .Select(s => s.SubmissionId)
+            .ToListAsync(cancellationToken);
+
+        if (submissionIds.Count > 0)
+        {
+            await db.Grades
+                .IgnoreQueryFilters()
+                .Where(g => submissionIds.Contains(g.SubmissionId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.AssignmentSubmissions
+                .IgnoreQueryFilters()
+                .Where(s => submissionIds.Contains(s.SubmissionId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
+
+        await db.Assignments
+            .IgnoreQueryFilters()
+            .Where(a => assignmentIds.Contains(a.AssignmentId))
+            .ExecuteDeleteAsync(cancellationToken);
     }
 
     private async Task UpsertSeedHistoryAsync(CancellationToken cancellationToken)

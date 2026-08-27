@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.08.24.1";
+    public const string CurrentVersion = "2026.08.27.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -82,6 +82,36 @@ public static class SeedConstants
     public static readonly Guid ScheduleTestConvertToRecurringSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa06");
     public static readonly Guid ScheduleTestCancelledSessionId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa07");
     public static readonly Guid ScheduleTestEditableLessonId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbb01");
+
+    // Published exam for Student Exam API (Toán 9A — Minh Anh + Bảo Khang enrolled).
+    public static readonly Guid SeedPublishedExamId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee01");
+    public static readonly Guid SeedPublishedExamQuestion1Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee11");
+    public static readonly Guid SeedPublishedExamQuestion2Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee12");
+    public static readonly Guid SeedPublishedExamQuestion3Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee13");
+    public static readonly Guid SeedPublishedExamQ1OptionAId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee21");
+    public static readonly Guid SeedPublishedExamQ1OptionBId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee22");
+    public static readonly Guid SeedPublishedExamQ1OptionCId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee23");
+    public static readonly Guid SeedPublishedExamQ1OptionDId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee24");
+    public static readonly Guid SeedPublishedExamQ2OptionAId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee31");
+    public static readonly Guid SeedPublishedExamQ2OptionBId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee32");
+    public static readonly Guid SeedPublishedExamQ2OptionCId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee33");
+    public static readonly Guid SeedPublishedExamQ2OptionDId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee34");
+    public static readonly Guid SeedPublishedExamQ3OptionAId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee41");
+    public static readonly Guid SeedPublishedExamQ3OptionBId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee42");
+    public static readonly Guid SeedPublishedExamQ3OptionCId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee43");
+    public static readonly Guid SeedPublishedExamQ3OptionDId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee44");
+
+    public static readonly Guid[] SeedAssignmentIds =
+    [
+        SeedPublishedExamId
+    ];
+
+    public static readonly Guid[] SeedAssignmentQuestionIds =
+    [
+        SeedPublishedExamQuestion1Id,
+        SeedPublishedExamQuestion2Id,
+        SeedPublishedExamQuestion3Id
+    ];
 
     public static readonly Guid[] SeedScheduleTestSessionIds =
     [
