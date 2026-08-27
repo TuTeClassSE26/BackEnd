@@ -32,14 +32,13 @@ services:
       Database__SeedOnStartup: "${Database__SeedOnStartup:-false}"
       Database__AllowReseed: "${Database__AllowReseed:-false}"
       ExamImport__MaxFileSizeMb: "${EXAM_IMPORT_MAX_FILE_SIZE_MB:-50}"
-      ObjectStorage__BucketName: "${OBJECT_STORAGE_BUCKET:-tuteclass-exam-imports}"
-      ObjectStorage__Region: "${OBJECT_STORAGE_REGION:-ap-southeast-1}"
-      ObjectStorage__ServiceUrl: "http://minio:9000"
-      ObjectStorage__AccessKey: "${OBJECT_STORAGE_ACCESS_KEY:-minioadmin}"
-      ObjectStorage__SecretKey: "${OBJECT_STORAGE_SECRET_KEY:-minioadmin}"
-      ObjectStorage__ForcePathStyle: "true"
-      ObjectStorage__ReadTimeoutSeconds: "${OBJECT_STORAGE_READ_TIMEOUT_SECONDS:-30}"
-      ObjectStorage__MaxRetryCount: "${OBJECT_STORAGE_MAX_RETRIES:-2}"
+      # MỚI (AWS S3):
+      ObjectStorage__BucketName: "${AWS_S3_BUCKET}"
+      ObjectStorage__Region: "${AWS_REGION:-ap-southeast-1}"
+      ObjectStorage__ServiceUrl: ""
+      ObjectStorage__AccessKey: "${AWS_ACCESS_KEY_ID}"
+      ObjectStorage__SecretKey: "${AWS_SECRET_ACCESS_KEY}"
+      ObjectStorage__ForcePathStyle: "false"
       RabbitMQ__HostName: rabbitmq
       RabbitMQ__Port: "5672"
       RabbitMQ__UserName: "${RABBITMQ_USERNAME:-guest}"
@@ -52,8 +51,6 @@ services:
         condition: service_started
       rabbitmq:
         condition: service_healthy
-      minio-createbucket:
-        condition: service_completed_successfully
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
