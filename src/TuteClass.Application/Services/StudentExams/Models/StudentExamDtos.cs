@@ -12,7 +12,8 @@ public sealed record StudentExamSummaryDto(
     DateTime AvailableFrom,
     DateTime? AvailableUntil,
     string AttemptStatus,
-    Guid? LatestAttemptId);
+    Guid? LatestAttemptId,
+    Guid ClassId = default);
 
 public sealed record StudentExamDetailDto(
     Guid ExamId,
@@ -26,7 +27,8 @@ public sealed record StudentExamDetailDto(
     DateTime AvailableFrom,
     DateTime? AvailableUntil,
     string AttemptStatus,
-    Guid? CurrentAttemptId);
+    Guid? CurrentAttemptId,
+    Guid ClassId = default);
 
 public sealed record StudentAttemptStartDto(
     Guid AttemptId,

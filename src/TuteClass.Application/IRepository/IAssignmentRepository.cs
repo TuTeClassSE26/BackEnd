@@ -21,6 +21,11 @@ public interface IAssignmentRepository
         Guid studentId,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(
+        Guid studentId,
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
     Task<bool> IsStudentEnrolledInClassAsync(
         Guid classId,
         Guid studentId,

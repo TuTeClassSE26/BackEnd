@@ -19,11 +19,40 @@ public sealed class StudentExamService(
 {
     public async Task<IReadOnlyList<StudentExamSummaryDto>> GetPublishedExamsAsync(
         CancellationToken cancellationToken = default)
+        => await GetPublishedExamsCoreAsync(null, cancellationToken);
+
+    public async Task<IReadOnlyList<StudentExamSummaryDto>> GetPublishedExamsAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+        => await GetPublishedExamsCoreAsync(classId, cancellationToken);
+
+    private async Task<IReadOnlyList<StudentExamSummaryDto>> GetPublishedExamsCoreAsync(
+        Guid? classId,
+        CancellationToken cancellationToken)
     {
         var student = await RequireStudentAsync(cancellationToken);
-        var assignments = await assignmentRepository.GetPublishedExamsForStudentAsync(
-            student.StudentId,
-            cancellationToken);
+
+        if (classId.HasValue)
+        {
+            var isEnrolled = await assignmentRepository.IsStudentEnrolledInClassAsync(
+                classId.Value,
+                student.StudentId,
+                cancellationToken);
+
+            if (!isEnrolled)
+            {
+                throw new ForbiddenException("Bạn không có quyền xem bài thi của lớp học này.");
+            }
+        }
+
+        var assignments = classId.HasValue
+            ? await assignmentRepository.GetPublishedExamsForStudentAsync(
+                student.StudentId,
+                classId.Value,
+                cancellationToken)
+            : await assignmentRepository.GetPublishedExamsForStudentAsync(
+                student.StudentId,
+                cancellationToken);
 
         return assignments
             .Where(assignment =>
@@ -37,6 +66,7 @@ public sealed class StudentExamService(
 
                 return new StudentExamSummaryDto(
                     ExamId: a.AssignmentId,
+                    ClassId: a.ClassId,
                     Name: a.Title,
                     Description: a.Description,
                     ClassName: a.Class?.ClassName ?? string.Empty,
@@ -88,6 +118,7 @@ public sealed class StudentExamService(
 
         return new StudentExamDetailDto(
             ExamId: assignment.AssignmentId,
+            ClassId: assignment.ClassId,
             Name: assignment.Title,
             Description: assignment.Description,
             ClassName: assignment.Class?.ClassName ?? string.Empty,

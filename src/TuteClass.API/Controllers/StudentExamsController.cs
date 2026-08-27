@@ -17,12 +17,16 @@ public sealed class StudentExamsController(IStudentExamService studentExamServic
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<IReadOnlyList<StudentExamSummaryResponse>>> GetPublishedExams(
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        [FromQuery] Guid? classId = null)
     {
-        var exams = await studentExamService.GetPublishedExamsAsync(cancellationToken);
+        var exams = classId.HasValue
+            ? await studentExamService.GetPublishedExamsAsync(classId.Value, cancellationToken)
+            : await studentExamService.GetPublishedExamsAsync(cancellationToken);
 
         var response = exams.Select(e => new StudentExamSummaryResponse(
             ExamId: e.ExamId,
+            ClassId: e.ClassId,
             Name: e.Name,
             Description: e.Description,
             ClassName: e.ClassName,
@@ -51,6 +55,7 @@ public sealed class StudentExamsController(IStudentExamService studentExamServic
 
         return Ok(new StudentExamDetailResponse(
             ExamId: exam.ExamId,
+            ClassId: exam.ClassId,
             Name: exam.Name,
             Description: exam.Description,
             ClassName: exam.ClassName,

@@ -12,7 +12,8 @@ public sealed record StudentExamSummaryResponse(
     DateTime AvailableFrom,
     DateTime? AvailableUntil,
     string AttemptStatus,
-    Guid? LatestAttemptId);
+    Guid? LatestAttemptId,
+    Guid ClassId = default);
 
 public sealed record StudentExamDetailResponse(
     Guid ExamId,
@@ -26,7 +27,8 @@ public sealed record StudentExamDetailResponse(
     DateTime AvailableFrom,
     DateTime? AvailableUntil,
     string AttemptStatus,
-    Guid? CurrentAttemptId);
+    Guid? CurrentAttemptId,
+    Guid ClassId = default);
 
 public sealed record StudentAttemptStartResponse(
     Guid AttemptId,
