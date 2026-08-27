@@ -2,218 +2,256 @@ pipeline {
     agent any
 
     options {
-        // Không checkout tự động vì bên dưới đã có Checkout riêng
         skipDefaultCheckout(true)
 
-        // Không cho 2 pipeline deploy cùng lúc
+        // VPS nhỏ: tránh nhiều build tranh tài nguyên
         disableConcurrentBuilds()
 
-        // Tránh job treo vô hạn
         timeout(time: 20, unit: 'MINUTES')
 
-        // Log có timestamp
         timestamps()
 
-        // Không giữ log build vô hạn
-        buildDiscarder(logRotator(numToKeepStr: '20'))
+        buildDiscarder(
+            logRotator(
+                numToKeepStr: '20',
+                artifactNumToKeepStr: '10'
+            )
+        )
     }
 
     environment {
         APP_NAME = 'tuteclass-backend'
-
-        TEST_IMAGE = "${APP_NAME}-test:${BUILD_NUMBER}"
-        BUILD_IMAGE = "${APP_NAME}:${BUILD_NUMBER}"
-
-        // Image đang được docker-compose sử dụng
-        DEPLOY_IMAGE = "${APP_NAME}:develop"
     }
 
     stages {
 
         // =====================================
-        // SOURCE
+        // 1. SOURCE
         // =====================================
 
         stage('Checkout') {
             steps {
-                checkout scm
+
+                deleteDir()
+
+                script {
+
+                    def scmVars = checkout scm
+
+                    env.CURRENT_BRANCH = (
+                        scmVars.GIT_BRANCH ?: 'unknown'
+                    ).replaceFirst('^origin/', '')
+
+                    env.GIT_COMMIT_SHORT = sh(
+                        script: 'git rev-parse --short=12 HEAD',
+                        returnStdout: true
+                    ).trim()
+
+                    env.TEST_IMAGE =
+                        "${env.APP_NAME}-test:${env.GIT_COMMIT_SHORT}"
+
+                    env.BUILD_IMAGE =
+                        "${env.APP_NAME}:${env.GIT_COMMIT_SHORT}"
+                }
+
+                echo "Branch : ${env.CURRENT_BRANCH}"
+                echo "Commit : ${env.GIT_COMMIT_SHORT}"
+            }
+        }
+
+
+        // =====================================
+        // 2. PREFLIGHT
+        // =====================================
+
+        stage('Preflight') {
+            steps {
 
                 sh '''
-                    echo "Branch: ${BRANCH_NAME:-unknown}"
-                    echo "Commit: $(git rev-parse --short HEAD)"
+                    set -eu
+
+                    echo "======================================"
+                    echo "Environment Check"
+                    echo "======================================"
+
+                    echo ""
+                    echo "User:"
+                    whoami
+
+                    echo ""
+                    echo "Git:"
+                    git --version
+
+                    echo ""
+                    echo "Docker CLI:"
+                    docker --version
+
+                    echo ""
+                    echo "Docker Engine:"
+                    docker info > /dev/null
+                    echo "Docker Engine accessible."
+
+                    echo ""
+                    echo "Docker Compose:"
+                    docker compose version
+
+                    echo ""
+                    echo "Preflight passed."
                 '''
             }
         }
 
+
         // =====================================
-        // CI
+        // 3. UNIT TEST
         // =====================================
 
         stage('Test') {
+
             steps {
+
                 sh '''
-                    set -e
+                    set -eu
+
+                    echo "======================================"
+                    echo "Preparing Test Environment"
+                    echo "======================================"
+
+                    rm -rf test-results
+                    mkdir -p test-results
+
+
+                    echo "Building test runner image..."
 
                     docker build \
                         --target test \
-                        -t ${TEST_IMAGE} \
+                        --tag "${TEST_IMAGE}" \
                         .
+
+
+                    echo "======================================"
+                    echo "Running Unit Tests"
+                    echo "======================================"
+
+                    docker run \
+                        --rm \
+                        -v "${WORKSPACE}/test-results:/test-results" \
+                        "${TEST_IMAGE}" \
+                        dotnet test \
+                            tests/TuteClass.Application.UnitTests/TuteClass.Application.UnitTests.csproj \
+                            -c Release \
+                            --no-restore \
+                            --logger "junit;LogFilePath=/test-results/backend-tests.xml"
                 '''
             }
+
+            post {
+
+                always {
+
+                    junit(
+                        testResults: 'test-results/*.xml',
+                        allowEmptyResults: true,
+                        keepLongStdio: true
+                    )
+                }
+            }
         }
+
+
+        // =====================================
+        // 4. BUILD PRODUCTION IMAGE
+        // =====================================
 
         stage('Build Image') {
             steps {
+
                 sh '''
-                    set -e
+                    set -eu
+
+                    echo "======================================"
+                    echo "Building Production Image"
+                    echo "======================================"
 
                     docker build \
                         --target final \
-                        -t ${BUILD_IMAGE} \
+                        --tag "${BUILD_IMAGE}" \
                         .
+
+                    echo "Image built:"
+                    echo "${BUILD_IMAGE}"
                 '''
             }
         }
+
+
+        // =====================================
+        // 5. VALIDATE DEPLOYMENT CONFIG
+        // =====================================
 
         stage('Validate Compose') {
             steps {
+
                 sh '''
+                    set -eu
+
+                    echo "======================================"
+                    echo "Validating Docker Compose"
+                    echo "======================================"
+
                     docker compose config -q
-                '''
-            }
-        }
 
-        // =====================================
-        // CD
-        // =====================================
-
-        stage('Deploy') {
-
-            // Chỉ develop mới tự động deploy
-            when {
-                branch 'develop'
-            }
-
-            steps {
-                sh '''
-                    set -e
-
-                    echo "Saving current image for rollback..."
-
-                    docker image inspect ${DEPLOY_IMAGE} \
-                        --format '{{.Id}}' \
-                        > .previous_image_id 2>/dev/null || true
-
-
-                    echo "Promoting build ${BUILD_NUMBER}..."
-
-                    docker tag \
-                        ${BUILD_IMAGE} \
-                        ${DEPLOY_IMAGE}
-
-
-                    echo "Deploying application..."
-
-                    docker compose up \
-                        -d \
-                        --no-build \
-                        --force-recreate \
-                        api
-                '''
-            }
-        }
-
-        stage('Health Check') {
-
-            when {
-                branch 'develop'
-            }
-
-            steps {
-                sh '''
-                    echo "Checking API health..."
-
-                    for i in 1 2 3 4 5 6 7 8 9 10; do
-
-                        if curl \
-                            --fail \
-                            --silent \
-                            http://localhost:8080/api/health/ping > /dev/null
-                        then
-                            echo "API is healthy."
-                            exit 0
-                        fi
-
-                        echo "Attempt ${i}/10 - API not ready."
-                        sleep 5
-                    done
-
-
-                    echo "Health check failed."
-
-
-                    # ==========================
-                    # ROLLBACK
-                    # ==========================
-
-                    if [ -s .previous_image_id ]; then
-
-                        PREVIOUS_IMAGE=$(cat .previous_image_id)
-
-                        echo "Rolling back to ${PREVIOUS_IMAGE}"
-
-                        docker tag \
-                            ${PREVIOUS_IMAGE} \
-                            ${DEPLOY_IMAGE}
-
-                        docker compose up \
-                            -d \
-                            --no-build \
-                            --force-recreate \
-                            api
-
-                        echo "Rollback completed."
-
-                    else
-                        echo "No previous image available."
-                    fi
-
-
-                    exit 1
+                    echo "Docker Compose configuration is valid."
                 '''
             }
         }
     }
 
+
     // =========================================
-    // POST BUILD
+    // POST PIPELINE
     // =========================================
 
     post {
 
         success {
-            echo "CI/CD completed successfully."
+
+            echo "======================================"
+            echo "BACKEND CI SUCCESS"
+            echo "======================================"
+
+            echo "Branch : ${env.CURRENT_BRANCH}"
+            echo "Commit : ${env.GIT_COMMIT_SHORT}"
+            echo "Image  : ${env.BUILD_IMAGE}"
         }
+
 
         failure {
-            echo "CI/CD failed."
 
-            sh '''
-                docker compose logs \
-                    --tail=100 \
-                    api || true
-            '''
+            echo "======================================"
+            echo "BACKEND CI FAILED"
+            echo "======================================"
+
+            echo "Check the failed stage and Test Results."
         }
 
-        always {
-            sh '''
-                docker image rm \
-                    ${TEST_IMAGE} \
-                    2>/dev/null || true
 
-                docker image rm \
-                    ${BUILD_IMAGE} \
-                    2>/dev/null || true
+        always {
+
+            sh '''
+                echo "Cleaning temporary CI images..."
+
+                if [ -n "${TEST_IMAGE:-}" ]; then
+                    docker image rm \
+                        "${TEST_IMAGE}" \
+                        2>/dev/null || true
+                fi
+
+                if [ -n "${BUILD_IMAGE:-}" ]; then
+                    docker image rm \
+                        "${BUILD_IMAGE}" \
+                        2>/dev/null || true
+                fi
             '''
         }
     }

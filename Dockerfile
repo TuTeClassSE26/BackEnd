@@ -22,15 +22,10 @@ COPY tests/ tests/
 
 
 # =========================
-# Test
+# Test Runner
 # =========================
 
 FROM build AS test
-
-RUN dotnet test \
-    tests/TuteClass.Application.UnitTests/TuteClass.Application.UnitTests.csproj \
-    -c Release \
-    --no-restore
 
 
 # =========================
