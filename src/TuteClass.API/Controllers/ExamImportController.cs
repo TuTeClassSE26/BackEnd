@@ -110,12 +110,18 @@ public sealed class ExamImportController(
                 OptionId: c.OptionId,
                 Content: c.Content,
                 IsCorrect: c.IsCorrect,
-                OrderIndex: c.OrderIndex)).ToList(),
+                OrderIndex: c.OrderIndex,
+                Label: c.Label)).ToList(),
             ReviewIssues: q.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
                 Code: i.Code,
                 Message: i.Message,
                 Severity: i.Severity,
-                Field: i.Field)).ToList())).ToList();
+                Field: i.Field)).ToList(),
+            Sequence: q.Sequence,
+            ContentFormat: q.ContentFormat,
+            ImageKey: q.ImageKey,
+            ImageUrl: q.ImageUrl,
+            SourceBlockIds: q.SourceBlockIds)).ToList();
 
         var globalIssues = review.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
             Code: i.Code,
@@ -159,7 +165,8 @@ public sealed class ExamImportController(
                 OptionId: c.OptionId,
                 Content: c.Content,
                 IsCorrect: c.IsCorrect,
-                OrderIndex: c.OrderIndex)).ToList());
+                OrderIndex: c.OrderIndex,
+                Label: c.Label)).ToList());
 
         var updated = await examImportReviewService.UpdateQuestionAsync(jobId, questionId, input, cancellationToken);
 
@@ -174,12 +181,18 @@ public sealed class ExamImportController(
                 OptionId: c.OptionId,
                 Content: c.Content,
                 IsCorrect: c.IsCorrect,
-                OrderIndex: c.OrderIndex)).ToList(),
+                OrderIndex: c.OrderIndex,
+                Label: c.Label)).ToList(),
             ReviewIssues: updated.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
                 Code: i.Code,
                 Message: i.Message,
                 Severity: i.Severity,
-                Field: i.Field)).ToList()));
+                Field: i.Field)).ToList(),
+            Sequence: updated.Sequence,
+            ContentFormat: updated.ContentFormat,
+            ImageKey: updated.ImageKey,
+            ImageUrl: updated.ImageUrl,
+            SourceBlockIds: updated.SourceBlockIds));
     }
 
     [HttpPost("{jobId:guid}/verify")]

@@ -20,13 +20,19 @@ public sealed record ExamImportReviewQuestionDto(
     decimal Score,
     string? Explanation,
     IReadOnlyList<ExamImportReviewChoiceDto> Choices,
-    IReadOnlyList<ExamImportReviewIssueDto> ReviewIssues);
+    IReadOnlyList<ExamImportReviewIssueDto> ReviewIssues,
+    int? Sequence = null,
+    string ContentFormat = "markdown",
+    string? ImageKey = null,
+    string? ImageUrl = null,
+    IReadOnlyList<Guid>? SourceBlockIds = null);
 
 public sealed record ExamImportReviewChoiceDto(
     Guid OptionId,
     string Content,
     bool IsCorrect,
-    int OrderIndex);
+    int OrderIndex,
+    string? Label = null);
 
 public sealed record ExamImportReviewIssueDto(
     string Code,

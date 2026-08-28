@@ -68,4 +68,12 @@ public sealed class ExamImportStorageKeyHelperTests
         previewKey.Should().Be("imports/99999999-8888-7777-6666-555555555555/preview.pdf");
         resultKey.Should().Be("imports/99999999-8888-7777-6666-555555555555/result.json");
     }
+
+    [Fact]
+    public void BuildCropKey_ReturnsDeterministicCropPath()
+    {
+        var jobId = Guid.Parse("11111111-2222-3333-4444-555555555555");
+        var key = ExamImportStorageKeyHelper.BuildCropKey(jobId, "fig_1.png");
+        key.Should().Be("imports/11111111-2222-3333-4444-555555555555/crops/fig_1.png");
+    }
 }

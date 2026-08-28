@@ -20,13 +20,19 @@ public sealed record ExamImportReviewQuestionResponse(
     decimal Score,
     string? Explanation,
     IReadOnlyList<ExamImportReviewChoiceResponse> Choices,
-    IReadOnlyList<ExamImportReviewIssueResponse> ReviewIssues);
+    IReadOnlyList<ExamImportReviewIssueResponse> ReviewIssues,
+    int? Sequence = null,
+    string ContentFormat = "markdown",
+    string? ImageKey = null,
+    string? ImageUrl = null,
+    IReadOnlyList<Guid>? SourceBlockIds = null);
 
 public sealed record ExamImportReviewChoiceResponse(
     Guid OptionId,
     string Content,
     bool IsCorrect,
-    int OrderIndex);
+    int OrderIndex,
+    string? Label = null);
 
 public sealed record ExamImportReviewIssueResponse(
     string Code,
@@ -46,7 +52,8 @@ public sealed record UpdateExamImportChoiceRequest(
     Guid? OptionId,
     string Content,
     bool IsCorrect,
-    int OrderIndex);
+    int OrderIndex,
+    string? Label = null);
 
 public sealed record PublishedExamResponse(
     Guid JobId,
