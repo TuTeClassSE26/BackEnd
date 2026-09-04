@@ -70,6 +70,16 @@ public sealed class ExamImportReviewService(
             logger,
             parsedResult.ReviewIssues);
 
+        var artifactBucket = job.ResultBucket ?? storageOptions.Value.BucketName;
+        mergedQuestions = await ExamImportResultLoader.EnrichQuestionImageUrlsAsync(
+            jobId,
+            artifactBucket,
+            objectStorageService,
+            mergedQuestions,
+            TimeSpan.FromMinutes(15),
+            logger,
+            cancellationToken);
+
         string? previewUrl = null;
         if (!string.IsNullOrWhiteSpace(job.PreviewBucket) && !string.IsNullOrWhiteSpace(job.PreviewKey))
         {
@@ -215,7 +225,10 @@ public sealed class ExamImportReviewService(
                 OptionId: c.OptionId ?? Guid.NewGuid(),
                 Content: c.Content.Trim(),
                 IsCorrect: c.IsCorrect,
-                OrderIndex: c.OrderIndex > 0 ? c.OrderIndex : idx + 1))
+                OrderIndex: c.OrderIndex > 0 ? c.OrderIndex : idx + 1,
+                Label: string.IsNullOrWhiteSpace(c.Label)
+                    ? ((char)('A' + Math.Clamp(idx, 0, 25))).ToString()
+                    : c.Label.Trim().ToUpperInvariant()))
             .ToList();
 
         if (sanitizedChoices.GroupBy(choice => choice.OptionId).Any(group => group.Count() > 1) ||
@@ -292,7 +305,12 @@ public sealed class ExamImportReviewService(
             Score: score,
             Explanation: input.Explanation?.Trim(),
             Choices: sanitizedChoices,
-            ReviewIssues: []);
+            ReviewIssues: [],
+            Sequence: originalQuestion.Sequence ?? orderIndex,
+            ContentFormat: originalQuestion.ContentFormat,
+            ImageKey: originalQuestion.ImageKey,
+            ImageUrl: originalQuestion.ImageUrl,
+            SourceBlockIds: originalQuestion.SourceBlockIds);
     }
 
     public async Task<ExamImportJobStatusDto> VerifyImportAsync(

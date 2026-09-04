@@ -12,4 +12,5 @@ public sealed record UpdateExamImportChoiceInput(
     Guid? OptionId,
     string Content,
     bool IsCorrect,
-    int OrderIndex);
+    int OrderIndex,
+    string? Label = null);

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
@@ -21,6 +22,10 @@ public static class ExamImportResultLoader
     {
         PropertyNameCaseInsensitive = true
     };
+
+    private static readonly Regex ChoiceLabelPrefixRegex = new(
+        @"^([A-D])[\.\)]\s*",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     /// <summary>
     /// Downloads and deserializes the AI result.json from object storage.
@@ -146,9 +151,11 @@ public static class ExamImportResultLoader
             }
 
             var orderIndex = pq.ResolvedOrderIndex > 0 ? pq.ResolvedOrderIndex : i + 1;
+            var sequence = pq.Sequence is > 0 ? pq.Sequence : orderIndex;
             var issues = ResolveQuestionIssues(pq, resultIssues)
                 .Select(ToReviewIssueDto)
                 .ToList();
+            var aiMetadata = MapAiQuestionMetadata(pq);
 
             if (correctionMap.TryGetValue(qId, out var corr))
             {
@@ -168,6 +175,8 @@ public static class ExamImportResultLoader
                         "MALFORMED_CORRECTION_DATA");
                 }
 
+                corrChoices = NormalizeChoiceLabels(corrChoices);
+
                 result.Add(new ExamImportReviewQuestionDto(
                     QuestionId: qId,
                     OrderIndex: corr.OrderIndex > 0 ? corr.OrderIndex : orderIndex,
@@ -176,17 +185,18 @@ public static class ExamImportResultLoader
                     Score: corr.Score,
                     Explanation: corr.Explanation ?? pq.Explanation,
                     Choices: corrChoices,
-                    ReviewIssues: issues));
+                    ReviewIssues: issues,
+                    Sequence: corr.OrderIndex > 0 ? corr.OrderIndex : sequence,
+                    ContentFormat: aiMetadata.ContentFormat,
+                    ImageKey: aiMetadata.ImageKey,
+                    ImageUrl: null,
+                    SourceBlockIds: aiMetadata.SourceBlockIds));
             }
             else
             {
-                var choices = pq.ResolvedChoices.Select((c, cIdx) => new ExamImportReviewChoiceDto(
-                    OptionId: c.OptionId is { } parsedOptionId && parsedOptionId != Guid.Empty
-                        ? parsedOptionId
-                        : CreateDeterministicId(qId, "choice", cIdx),
-                    Content: c.Content ?? string.Empty,
-                    IsCorrect: IsCorrectChoice(pq.Answer, c),
-                    OrderIndex: c.OrderIndex > 0 ? c.OrderIndex : cIdx + 1)).ToList();
+                var choices = pq.ResolvedChoices
+                    .Select((c, cIdx) => MapParsedChoice(pq, c, cIdx, qId))
+                    .ToList();
 
                 if (choices.GroupBy(choice => choice.OptionId).Any(group => group.Count() > 1))
                 {
@@ -198,14 +208,17 @@ public static class ExamImportResultLoader
                 result.Add(new ExamImportReviewQuestionDto(
                     QuestionId: qId,
                     OrderIndex: orderIndex,
-                    QuestionType: string.IsNullOrWhiteSpace(pq.QuestionType)
-                        ? choices.Count > 0 ? "MCQ" : "ESSAY"
-                        : pq.QuestionType.Trim().ToUpperInvariant(),
+                    QuestionType: NormalizeQuestionType(pq.QuestionType, choices.Count),
                     Content: pq.ResolvedContent,
                     Score: pq.Score ?? 1.0m,
                     Explanation: pq.Explanation,
                     Choices: choices,
-                    ReviewIssues: issues));
+                    ReviewIssues: issues,
+                    Sequence: sequence,
+                    ContentFormat: aiMetadata.ContentFormat,
+                    ImageKey: aiMetadata.ImageKey,
+                    ImageUrl: null,
+                    SourceBlockIds: aiMetadata.SourceBlockIds));
             }
         }
 
@@ -223,6 +236,58 @@ public static class ExamImportResultLoader
         }
 
         return result.OrderBy(q => q.OrderIndex).ToList();
+    }
+
+    public static async Task<List<ExamImportReviewQuestionDto>> EnrichQuestionImageUrlsAsync(
+        Guid jobId,
+        string bucket,
+        IObjectStorageService objectStorageService,
+        List<ExamImportReviewQuestionDto> questions,
+        TimeSpan expiry,
+        ILogger? logger = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(bucket) || questions.Count == 0)
+        {
+            return questions;
+        }
+
+        var enriched = new List<ExamImportReviewQuestionDto>(questions.Count);
+        foreach (var question in questions)
+        {
+            if (string.IsNullOrWhiteSpace(question.ImageKey))
+            {
+                enriched.Add(question);
+                continue;
+            }
+
+            string? imageUrl = null;
+            try
+            {
+                var cropKey = ExamImportStorageKeyHelper.BuildCropKey(jobId, question.ImageKey);
+                imageUrl = await objectStorageService.GetPresignedUrlAsync(
+                    bucket,
+                    cropKey,
+                    expiry,
+                    cancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                logger?.LogWarning(
+                    ex,
+                    "Could not presign crop for JobId={JobId}, ImageKey={ImageKey}",
+                    jobId,
+                    question.ImageKey);
+            }
+
+            enriched.Add(question with { ImageUrl = imageUrl });
+        }
+
+        return enriched;
     }
 
     public static void ValidateQuestionsForPublication(
@@ -306,6 +371,72 @@ public static class ExamImportResultLoader
         issue.ResolvedSeverity,
         issue.ResolvedField);
 
+    private static ExamImportReviewChoiceDto MapParsedChoice(
+        ExamImportParsedQuestion question,
+        ExamImportParsedChoice choice,
+        int choiceIndex,
+        Guid questionId)
+    {
+        var orderIndex = choice.OrderIndex > 0 ? choice.OrderIndex : choiceIndex + 1;
+        var label = ResolveChoiceLabel(choice, choiceIndex);
+        return new ExamImportReviewChoiceDto(
+            OptionId: choice.OptionId is { } parsedOptionId && parsedOptionId != Guid.Empty
+                ? parsedOptionId
+                : CreateDeterministicId(questionId, "choice", choiceIndex),
+            Content: choice.Content ?? string.Empty,
+            IsCorrect: IsCorrectChoice(question, choice),
+            OrderIndex: orderIndex,
+            Label: label);
+    }
+
+    private static (string ContentFormat, string? ImageKey, IReadOnlyList<Guid>? SourceBlockIds) MapAiQuestionMetadata(
+        ExamImportParsedQuestion question)
+    {
+        var imageKey = NormalizeImageKey(question.Image);
+        var sourceIds = question.SourceBlockIds is { Count: > 0 }
+            ? question.SourceBlockIds
+            : null;
+        return ("markdown", imageKey, sourceIds);
+    }
+
+    private static string? NormalizeImageKey(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return null;
+        }
+
+        var trimmed = raw.Trim().Replace('\\', '/');
+        var basename = trimmed.Split('/').LastOrDefault() ?? trimmed;
+        if (basename.StartsWith("fig_", StringComparison.OrdinalIgnoreCase) ||
+            basename.StartsWith("table_", StringComparison.OrdinalIgnoreCase))
+        {
+            return basename;
+        }
+
+        return null;
+    }
+
+    private static List<ExamImportReviewChoiceDto> NormalizeChoiceLabels(
+        List<ExamImportReviewChoiceDto> choices)
+    {
+        return choices
+            .Select((choice, index) =>
+            {
+                if (!string.IsNullOrWhiteSpace(choice.Label))
+                {
+                    return choice with { Label = choice.Label.Trim().ToUpperInvariant() };
+                }
+
+                var inferred = InferLabelFromContent(choice.Content);
+                return choice with
+                {
+                    Label = inferred ?? DefaultChoiceLabel(index)
+                };
+            })
+            .ToList();
+    }
+
     private static IReadOnlyList<ExamImportReviewIssue> ResolveQuestionIssues(
         ExamImportParsedQuestion question,
         IReadOnlyList<ExamImportReviewIssue>? resultIssues)
@@ -335,22 +466,104 @@ public static class ExamImportResultLoader
             .ToList();
     }
 
-    private static bool IsCorrectChoice(string? answer, ExamImportParsedChoice choice)
+    private static bool IsCorrectChoice(ExamImportParsedQuestion question, ExamImportParsedChoice choice)
     {
         if (choice.IsCorrect)
         {
             return true;
         }
 
-        if (string.IsNullOrWhiteSpace(answer) || string.IsNullOrWhiteSpace(choice.Label))
+        var answerLabels = ResolveAnswerLabels(question.Answer, question.Answers);
+        if (answerLabels.Count == 0)
         {
             return false;
         }
 
-        return string.Equals(
-            NormalizeAnswerLabel(answer),
-            NormalizeAnswerLabel(choice.Label),
-            StringComparison.OrdinalIgnoreCase);
+        var choiceLabel = ResolveChoiceLabel(choice, 0);
+        if (string.IsNullOrWhiteSpace(choiceLabel))
+        {
+            return false;
+        }
+
+        return answerLabels.Contains(
+            NormalizeAnswerLabel(choiceLabel),
+            StringComparer.OrdinalIgnoreCase);
+    }
+
+    private static HashSet<string> ResolveAnswerLabels(
+        string? answer,
+        IReadOnlyList<string>? answers)
+    {
+        var labels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (answers is not null)
+        {
+            foreach (var item in answers)
+            {
+                if (!string.IsNullOrWhiteSpace(item))
+                {
+                    labels.Add(NormalizeAnswerLabel(item));
+                }
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(answer))
+        {
+            foreach (var part in answer.Split(',', ';', '/', '|', ' '))
+            {
+                if (!string.IsNullOrWhiteSpace(part))
+                {
+                    labels.Add(NormalizeAnswerLabel(part));
+                }
+            }
+        }
+
+        return labels;
+    }
+
+    private static string ResolveChoiceLabel(ExamImportParsedChoice choice, int index)
+    {
+        if (!string.IsNullOrWhiteSpace(choice.Label))
+        {
+            return choice.Label.Trim().ToUpperInvariant();
+        }
+
+        var inferred = InferLabelFromContent(choice.Content);
+        return inferred ?? DefaultChoiceLabel(index);
+    }
+
+    private static string? InferLabelFromContent(string? content)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return null;
+        }
+
+        var match = ChoiceLabelPrefixRegex.Match(content.Trim());
+        return match.Success ? match.Groups[1].Value.ToUpperInvariant() : null;
+    }
+
+    private static string DefaultChoiceLabel(int index) =>
+        ((char)('A' + Math.Clamp(index, 0, 25))).ToString();
+
+    private static string NormalizeQuestionType(string? raw, int choiceCount)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return choiceCount > 0 ? "MCQ" : "ESSAY";
+        }
+
+        var normalized = raw.Trim().ToLowerInvariant();
+        if (normalized is "mcq" or "multiple_choice" or "trac_nghiem")
+        {
+            return "MCQ";
+        }
+
+        if (normalized is "essay" or "tu_luan" or "open" or "open_ended")
+        {
+            return "ESSAY";
+        }
+
+        return raw.Trim().ToUpperInvariant();
     }
 
     private static string NormalizeAnswerLabel(string value) =>

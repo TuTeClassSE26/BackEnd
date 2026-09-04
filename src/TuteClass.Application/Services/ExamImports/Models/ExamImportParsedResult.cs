@@ -39,6 +39,8 @@ public sealed record ExamImportParsedQuestion(
     [property: JsonPropertyName("sequence")] int? Sequence = null,
     [property: JsonPropertyName("stem")] string? Stem = null,
     [property: JsonPropertyName("answer")] string? Answer = null,
+    [property: JsonPropertyName("answers")] IReadOnlyList<string>? Answers = null,
+    [property: JsonPropertyName("image")] string? Image = null,
     [property: JsonPropertyName("sourceBlockIds")] IReadOnlyList<Guid>? SourceBlockIds = null,
     [property: JsonPropertyName("metadata")] IReadOnlyDictionary<string, JsonElement>? Metadata = null)
 {
@@ -56,8 +58,8 @@ public sealed record ExamImportParsedQuestion(
 public sealed record ExamImportParsedChoice(
     [property: JsonPropertyName("optionId")] Guid? OptionId,
     [property: JsonPropertyName("content")] string? Content,
-    [property: JsonPropertyName("isCorrect")] bool IsCorrect,
-    [property: JsonPropertyName("orderIndex")] int OrderIndex,
+    [property: JsonPropertyName("isCorrect")] bool IsCorrect = false,
+    [property: JsonPropertyName("orderIndex")] int OrderIndex = 0,
     [property: JsonPropertyName("label")] string? Label = null,
     [property: JsonPropertyName("sourceBlockIds")] IReadOnlyList<Guid>? SourceBlockIds = null);
 

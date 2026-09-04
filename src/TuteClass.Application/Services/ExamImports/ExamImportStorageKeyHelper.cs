@@ -17,4 +17,15 @@ public static class ExamImportStorageKeyHelper
     public static string BuildPreviewKey(Guid jobId) => $"imports/{jobId}/preview.pdf";
 
     public static string BuildResultKey(Guid jobId) => $"imports/{jobId}/result.json";
+
+    public static string BuildCropKey(Guid jobId, string filename)
+    {
+        var safeName = filename.Trim().Replace('\\', '/').Split('/').LastOrDefault() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(safeName) || safeName is "." or "..")
+        {
+            throw new ArgumentException("Crop filename must be a non-empty basename.", nameof(filename));
+        }
+
+        return $"imports/{jobId}/crops/{safeName}";
+    }
 }
