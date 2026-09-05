@@ -17,6 +17,7 @@ public sealed class ExamImportService(
     IUserRepository userRepository,
     ISubjectRepository subjectRepository,
     IScheduleRepository scheduleRepository,
+    IClassRepository classRepository,
     IExamImportJobRepository examImportJobRepository,
     IOutboxRepository outboxRepository,
     IUnitOfWork unitOfWork,
@@ -300,6 +301,74 @@ public sealed class ExamImportService(
             PreviewAvailable: previewAvailable,
             CompletedAt: job.CompletedAt,
             Error: errorDto);
+    }
+
+    public async Task<IReadOnlyList<ExamImportDraftListItemDto>> GetDraftsByClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        if (classId == Guid.Empty)
+        {
+            throw new BadRequestException("classId không hợp lệ.", "INVALID_CLASS_ID");
+        }
+
+        var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
+            currentUser,
+            userRepository,
+            logger,
+            cancellationToken);
+
+        var classEntity = await classRepository.GetByIdAsync(classId, cancellationToken)
+            ?? throw new NotFoundException("Class", classId);
+
+        if (classEntity.TeacherId != teacher.TeacherId)
+        {
+            logger.LogWarning(
+                "Teacher {TeacherId} attempted to list exam-import drafts for class {ClassId} owned by teacher {OwnerTeacherId}",
+                teacher.TeacherId,
+                classId,
+                classEntity.TeacherId);
+            throw new ForbiddenException("Bạn chỉ có thể xem bản nháp đề thi của lớp do mình quản lý.");
+        }
+
+        var jobs = await examImportJobRepository.GetDraftsByClassIdAsync(
+            classId,
+            teacher.TeacherId,
+            cancellationToken);
+
+        return jobs.Select(job => MapDraftListItem(job, classId)).ToList();
+    }
+
+    private static ExamImportDraftListItemDto MapDraftListItem(ExamImportJob job, Guid classId)
+    {
+        ExamImportDraftSessionDto? sessionDto = null;
+        if (job.Session is not null && !job.Session.IsDeleted)
+        {
+            ExamImportDraftSessionLessonDto? lessonDto = null;
+            if (job.Session.Lesson is not null && !job.Session.Lesson.IsDeleted)
+            {
+                lessonDto = new ExamImportDraftSessionLessonDto(
+                    LessonId: job.Session.Lesson.LessonId,
+                    LessonNumber: null,
+                    Title: job.Session.Lesson.Title);
+            }
+
+            sessionDto = new ExamImportDraftSessionDto(
+                SessionId: job.Session.SessionId,
+                StartDateTime: job.Session.StartDateTime,
+                EndDateTime: job.Session.EndDateTime,
+                Status: job.Session.Status,
+                Lesson: lessonDto);
+        }
+
+        return new ExamImportDraftListItemDto(
+            JobId: job.JobId,
+            ClassId: classId,
+            SessionId: job.SessionId,
+            ExamName: job.ExamName,
+            Status: job.Status.ToString(),
+            CreatedAt: job.CreatedAt,
+            Session: sessionDto);
     }
 
     private async Task CommitReadyJobAndOutboxAsync(

@@ -150,6 +150,7 @@ public sealed class ScheduleServiceIntegrationTests
             new ClassRepository(db),
             new UserRepository(db),
             db,
+            new AssignmentRepository(db),
             new UpdateSessionInputValidator(),
             new UpdateSessionStatusInputValidator(),
             new UpdatePatternInputValidator(clock),

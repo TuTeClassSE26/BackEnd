@@ -51,6 +51,37 @@ public sealed class ExamImportJobRepository(ApplicationDbContext context) : IExa
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<ExamImportJob>> GetDraftsByClassIdAsync(
+        Guid classId,
+        Guid teacherId,
+        CancellationToken cancellationToken = default)
+    {
+        var sessionIdsInClass = await context.ClassSessions
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .Where(session => session.ClassId == classId)
+            .Select(session => session.SessionId)
+            .ToListAsync(cancellationToken);
+
+        if (sessionIdsInClass.Count == 0)
+        {
+            return [];
+        }
+
+        return await context.ExamImportJobs
+            .AsNoTracking()
+            .Include(job => job.Session)
+                .ThenInclude(session => session!.Lesson)
+            .Where(job =>
+                !job.IsDeleted &&
+                job.TeacherId == teacherId &&
+                sessionIdsInClass.Contains(job.SessionId) &&
+                (job.Status == ExamImportStatus.ReviewRequired ||
+                 job.Status == ExamImportStatus.Verified))
+            .OrderByDescending(job => job.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
     public void Update(ExamImportJob job)
     {
         context.ExamImportJobs.Update(job);

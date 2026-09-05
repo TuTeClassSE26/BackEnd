@@ -19,6 +19,15 @@ public interface IExamImportJobRepository
         int pageSize = 20,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Draft exam-import jobs for a class (ReviewRequired / Verified only), newest first.
+    /// Includes Session (+ Lesson) when the linked schedule row is still available.
+    /// </summary>
+    Task<IReadOnlyList<ExamImportJob>> GetDraftsByClassIdAsync(
+        Guid classId,
+        Guid teacherId,
+        CancellationToken cancellationToken = default);
+
     void Update(ExamImportJob job);
 
     Task<IReadOnlyList<ExamImportQuestionCorrection>> GetCorrectionsByJobIdAsync(

@@ -17,6 +17,13 @@ public interface IAssignmentRepository
         Guid classId,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Published, non-deleted assignments linked to a session (no questions/answers).
+    /// </summary>
+    Task<IReadOnlyList<Assignment>> GetPublishedAssignmentsBySessionIdAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(
         Guid studentId,
         CancellationToken cancellationToken = default);

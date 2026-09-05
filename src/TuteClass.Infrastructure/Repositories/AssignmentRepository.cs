@@ -45,6 +45,19 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
         return await query.FirstOrDefaultAsync(a => a.AssignmentId == assignmentId, cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Assignment>> GetPublishedAssignmentsBySessionIdAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.Assignments
+            .AsNoTracking()
+            .Where(a =>
+                a.SessionId == sessionId &&
+                a.Status == AssignmentStatuses.Published)
+            .OrderByDescending(a => a.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<TeacherAssignmentListQueryResult> GetTeacherAssignmentsByClassAsync(
         Guid classId,
         CancellationToken cancellationToken = default)

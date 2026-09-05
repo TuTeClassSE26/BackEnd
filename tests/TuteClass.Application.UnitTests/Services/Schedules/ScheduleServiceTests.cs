@@ -11,6 +11,7 @@ using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Materials;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Subjects;
@@ -201,6 +202,62 @@ public sealed class ScheduleServiceTests
         result.SubjectName.Should().Be(session.Class.Subject.SubjectName);
         result.Lesson.Should().NotBeNull();
         result.Lesson!.Title.Should().Be("Quadratic equations");
+        result.Assignments.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task GetSession_ReturnsOnlyPublishedAssignmentsForSessionOrderedByCreatedAtDesc()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        var older = new Assignment
+        {
+            AssignmentId = Guid.NewGuid(),
+            SessionId = session.SessionId,
+            Title = "Older published",
+            IsExam = true,
+            AssignmentType = "Exam",
+            Deadline = Utc(2026, 8, 20, 4, 0),
+            DurationMinutes = 45,
+            TotalScore = 10,
+            Status = AssignmentStatuses.Published,
+            CreatedAt = Utc(2026, 8, 1, 1, 0)
+        };
+        var newer = new Assignment
+        {
+            AssignmentId = Guid.NewGuid(),
+            SessionId = session.SessionId,
+            Title = "Newer published",
+            IsExam = false,
+            Status = AssignmentStatuses.Published,
+            CreatedAt = Utc(2026, 8, 1, 2, 0)
+        };
+
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var assignments = new Mock<IAssignmentRepository>();
+        assignments
+            .Setup(x => x.GetPublishedAssignmentsBySessionIdAsync(session.SessionId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([newer, older]);
+
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            assignmentRepository: assignments.Object);
+
+        var result = await sut.GetSessionAsync(session.SessionId);
+
+        result.Assignments.Should().HaveCount(2);
+        result.Assignments[0].AssignmentId.Should().Be(newer.AssignmentId);
+        result.Assignments[0].Title.Should().Be("Newer published");
+        result.Assignments[1].AssignmentId.Should().Be(older.AssignmentId);
+        result.Assignments[1].IsExam.Should().BeTrue();
+        result.Assignments[1].AssignmentType.Should().Be("Exam");
+        result.Assignments[1].DurationMinutes.Should().Be(45);
+        result.Assignments[1].Status.Should().Be(AssignmentStatuses.Published);
     }
 
     [Fact]
@@ -229,6 +286,7 @@ public sealed class ScheduleServiceTests
         var result = await sut.GetSessionAsync(session.SessionId);
 
         result.Lesson.Should().BeNull();
+        result.Assignments.Should().BeEmpty();
     }
 
     [Fact]
@@ -2566,7 +2624,8 @@ public sealed class ScheduleServiceTests
         IValidator<CreateScheduleInput>? createValidator = null,
         IValidator<UpdatePatternInput>? updatePatternValidator = null,
         IValidator<ConvertToRecurringInput>? convertValidator = null,
-        IDateTime? dateTime = null)
+        IDateTime? dateTime = null,
+        IAssignmentRepository? assignmentRepository = null)
     {
         var clock = dateTime ?? Mock.Of<IDateTime>(value =>
             value.UtcNow == new DateTime(2026, 8, 1, 0, 0, 0, DateTimeKind.Utc));
@@ -2577,6 +2636,7 @@ public sealed class ScheduleServiceTests
             classes,
             users,
             persistence,
+            assignmentRepository ?? CreateEmptyAssignmentRepository().Object,
             updateValidator ?? new UpdateSessionInputValidator(),
             updateStatusValidator ?? new UpdateSessionStatusInputValidator(),
             updatePatternValidator ?? new UpdatePatternInputValidator(clock),
@@ -2585,6 +2645,15 @@ public sealed class ScheduleServiceTests
             clock,
             createValidator ?? new CreateScheduleInputValidator(),
             NullLogger<ScheduleService>.Instance);
+    }
+
+    private static Mock<IAssignmentRepository> CreateEmptyAssignmentRepository()
+    {
+        var assignments = new Mock<IAssignmentRepository>();
+        assignments
+            .Setup(x => x.GetPublishedAssignmentsBySessionIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
+        return assignments;
     }
 
     private static Mock<IUnitOfWork> CreateTransactionalUnitOfWork()

@@ -60,6 +60,40 @@ public sealed class ExamImportController(
             result.Message));
     }
 
+    [HttpGet]
+    [ProducesResponseType(typeof(IReadOnlyList<ExamImportDraftListItemResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<IReadOnlyList<ExamImportDraftListItemResponse>>> GetDraftsByClass(
+        [FromQuery] Guid classId,
+        CancellationToken cancellationToken)
+    {
+        var drafts = await examImportService.GetDraftsByClassAsync(classId, cancellationToken);
+
+        return Ok(drafts.Select(draft => new ExamImportDraftListItemResponse(
+            JobId: draft.JobId,
+            ClassId: draft.ClassId,
+            SessionId: draft.SessionId,
+            ExamName: draft.ExamName,
+            Status: draft.Status,
+            CreatedAt: draft.CreatedAt,
+            Session: draft.Session is null
+                ? null
+                : new ExamImportDraftSessionResponse(
+                    SessionId: draft.Session.SessionId,
+                    StartDateTime: draft.Session.StartDateTime,
+                    EndDateTime: draft.Session.EndDateTime,
+                    Status: draft.Session.Status,
+                    Lesson: draft.Session.Lesson is null
+                        ? null
+                        : new ExamImportDraftSessionLessonResponse(
+                            LessonId: draft.Session.Lesson.LessonId,
+                            LessonNumber: draft.Session.Lesson.LessonNumber,
+                            Title: draft.Session.Lesson.Title)))).ToList());
+    }
+
     [HttpGet("{jobId:guid}")]
     [ProducesResponseType(typeof(ExamImportJobStatusResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]

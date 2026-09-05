@@ -11,4 +11,8 @@ public interface IExamImportService
     Task<ExamImportJobStatusDto> GetJobStatusAsync(
         Guid jobId,
         CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ExamImportDraftListItemDto>> GetDraftsByClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
 }
