@@ -139,7 +139,8 @@ public sealed class ExamImportController(
             PreviewUrl: review.PreviewUrl,
             PreviewReference: review.PreviewReference,
             Questions: questions,
-            ReviewIssues: globalIssues));
+            ReviewIssues: globalIssues,
+            DurationMinutes: review.DurationMinutes));
     }
 
     [HttpPatch("{jobId:guid}/questions/{questionId:guid}")]
@@ -227,9 +228,15 @@ public sealed class ExamImportController(
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<PublishedExamResponse>> PublishExam(
         [FromRoute] Guid jobId,
+        [FromBody] PublishExamRequest request,
         CancellationToken cancellationToken)
     {
-        var result = await examPublishService.PublishExamAsync(jobId, cancellationToken);
+        var input = new PublishExamInput(
+            SessionId: request.SessionId,
+            Deadline: request.Deadline,
+            DurationMinutes: request.DurationMinutes);
+
+        var result = await examPublishService.PublishExamAsync(jobId, input, cancellationToken);
 
         return Ok(new PublishedExamResponse(
             JobId: result.JobId,
@@ -237,6 +244,8 @@ public sealed class ExamImportController(
             ExamName: result.ExamName,
             ClassId: result.ClassId,
             SessionId: result.SessionId,
+            Deadline: result.Deadline,
+            DurationMinutes: result.DurationMinutes,
             QuestionCount: result.QuestionCount,
             TotalScore: result.TotalScore,
             Status: result.Status,

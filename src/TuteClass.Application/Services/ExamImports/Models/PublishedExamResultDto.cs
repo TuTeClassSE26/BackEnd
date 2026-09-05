@@ -6,6 +6,8 @@ public sealed record PublishedExamResultDto(
     string ExamName,
     Guid ClassId,
     Guid SessionId,
+    DateTime Deadline,
+    int? DurationMinutes,
     int QuestionCount,
     decimal TotalScore,
     string Status,

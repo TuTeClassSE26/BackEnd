@@ -5,6 +5,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.ExamImports.Models;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.ExamImports;
@@ -20,10 +21,15 @@ public sealed class ExamPublishService(
     IOptions<ObjectStorageOptions> storageOptions,
     ILogger<ExamPublishService> logger) : IExamPublishService
 {
+    private static readonly TimeSpan MaxSessionLookahead = TimeSpan.FromDays(180);
+
     public async Task<PublishedExamResultDto> PublishExamAsync(
         Guid jobId,
+        PublishExamInput input,
         CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(input);
+
         var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
             currentUser, userRepository, logger, cancellationToken);
 
@@ -41,7 +47,7 @@ public sealed class ExamPublishService(
             throw new ForbiddenException("Bạn không có quyền phát hành đề thi này.");
         }
 
-        // Idempotency: Double publish returns existing published assignment
+        // Idempotency: Double publish returns existing published assignment (ignore new settings).
         if (job.Status == ExamImportStatus.Published && job.AssignmentId.HasValue)
         {
             var existingAssignment = await assignmentRepository.GetAssignmentByIdAsync(
@@ -56,16 +62,7 @@ public sealed class ExamPublishService(
                     "Idempotent publish: JobId={JobId} already published as AssignmentId={AssignmentId}",
                     jobId, job.AssignmentId.Value);
 
-                return new PublishedExamResultDto(
-                    JobId: job.JobId,
-                    ExamId: existingAssignment.AssignmentId,
-                    ExamName: existingAssignment.Title,
-                    ClassId: existingAssignment.ClassId,
-                    SessionId: job.SessionId,
-                    QuestionCount: existingAssignment.Questions.Count,
-                    TotalScore: existingAssignment.TotalScore ?? 10.0m,
-                    Status: existingAssignment.Status,
-                    PublishedAt: existingAssignment.CreatedAt);
+                return ToPublishedResult(job, existingAssignment);
             }
         }
 
@@ -76,16 +73,24 @@ public sealed class ExamPublishService(
                 "INVALID_STATE_TRANSITION");
         }
 
-        var session = await scheduleRepository.GetSessionWithDetailsAsync(job.SessionId, asNoTracking: true, cancellationToken);
-        if (session is null || session.IsDeleted)
+        ValidatePublicationSettings(input);
+
+        var originalSession = await scheduleRepository.GetSessionWithDetailsAsync(
+            job.SessionId,
+            asNoTracking: true,
+            cancellationToken);
+        if (originalSession is null || originalSession.IsDeleted)
         {
-            throw new BadRequestException("Buổi học liên kết với đề thi không tồn tại.", "SESSION_NOT_FOUND");
+            throw new BadRequestException(
+                "Buổi học gốc của đề thi không tồn tại.",
+                "SESSION_NOT_FOUND");
         }
 
-        if (session.Class is null || session.Class.TeacherId != teacher.TeacherId)
-        {
-            throw new ForbiddenException("Bạn không có quyền phát hành đề thi cho lớp của giáo viên khác.");
-        }
+        var selectedSession = await scheduleRepository.GetSessionWithDetailsAsync(
+            input.SessionId,
+            asNoTracking: true,
+            cancellationToken);
+        ValidateSelectedSession(selectedSession, originalSession, teacher.TeacherId);
 
         var parsedResult = await ExamImportResultLoader.LoadAndParseResultAsync(
             job, objectStorageService, storageOptions.Value.BucketName, logger, cancellationToken);
@@ -101,22 +106,23 @@ public sealed class ExamPublishService(
 
         var assignmentId = Guid.NewGuid();
         var totalScore = mergedQuestions.Sum(q => q.Score);
+        var deadlineUtc = NormalizeUtc(input.Deadline);
 
         var assignment = new Assignment
         {
             AssignmentId = assignmentId,
-            ClassId = session.ClassId,
-            Class = session.Class,
-            SessionId = job.SessionId,
-            LessonId = session.Lesson?.LessonId,
+            ClassId = selectedSession!.ClassId,
+            Class = selectedSession.Class,
+            SessionId = input.SessionId,
+            LessonId = selectedSession.Lesson?.LessonId,
             Title = job.ExamName,
             Description = "Đề thi chính thức",
             IsExam = true,
             AssignmentType = "Exam",
             AllowLateSubmission = false,
             AIGenerated = true,
-            Deadline = session.EndDateTime,
-            DurationMinutes = parsedResult.DurationMinutes ?? 45,
+            Deadline = deadlineUtc,
+            DurationMinutes = input.DurationMinutes,
             TotalScore = totalScore,
             CreatedByTeacherId = teacher.TeacherId,
             Status = AssignmentStatuses.Published,
@@ -225,21 +231,98 @@ public sealed class ExamPublishService(
         }
 
         logger.LogInformation(
-            "Exam published: JobId={JobId}, AssignmentId={AssignmentId}, ClassId={ClassId}, QuestionCount={QuestionCount}, TotalScore={TotalScore}, TeacherId={TeacherId}",
-            job.JobId, assignmentId, session.ClassId,
-            assignment.Questions.Count, totalScore, teacher.TeacherId);
+            "Exam published: JobId={JobId}, AssignmentId={AssignmentId}, ClassId={ClassId}, SessionId={SessionId}, Deadline={Deadline}, DurationMinutes={DurationMinutes}, QuestionCount={QuestionCount}, TotalScore={TotalScore}, TeacherId={TeacherId}",
+            job.JobId,
+            assignmentId,
+            selectedSession.ClassId,
+            input.SessionId,
+            deadlineUtc,
+            input.DurationMinutes,
+            assignment.Questions.Count,
+            totalScore,
+            teacher.TeacherId);
 
-        return new PublishedExamResultDto(
-            JobId: job.JobId,
-            ExamId: assignment.AssignmentId,
-            ExamName: assignment.Title,
-            ClassId: assignment.ClassId,
-            SessionId: job.SessionId,
-            QuestionCount: assignment.Questions.Count,
-            TotalScore: assignment.TotalScore ?? totalScore,
-            Status: assignment.Status,
-            PublishedAt: assignment.CreatedAt);
+        return ToPublishedResult(job, assignment);
     }
+
+    private static void ValidatePublicationSettings(PublishExamInput input)
+    {
+        if (input.SessionId == Guid.Empty)
+        {
+            throw new BadRequestException("Buổi học không hợp lệ.", "INVALID_SESSION");
+        }
+
+        var deadlineUtc = NormalizeUtc(input.Deadline);
+        if (deadlineUtc <= DateTime.UtcNow)
+        {
+            throw new BadRequestException(
+                "Hạn làm bài phải ở thời điểm tương lai.",
+                "INVALID_DEADLINE");
+        }
+
+        if (input.DurationMinutes is <= 0)
+        {
+            throw new BadRequestException(
+                "Thời lượng làm bài phải là số nguyên dương hoặc để trống (không giới hạn).",
+                "INVALID_DURATION");
+        }
+    }
+
+    private static void ValidateSelectedSession(
+        ClassSession? selectedSession,
+        ClassSession originalSession,
+        Guid teacherId)
+    {
+        if (selectedSession is null || selectedSession.IsDeleted)
+        {
+            throw new BadRequestException("Buổi học không tồn tại.", "SESSION_NOT_FOUND");
+        }
+
+        if (!string.Equals(
+                selectedSession.Status,
+                SessionStatus.Scheduled.ToString(),
+                StringComparison.OrdinalIgnoreCase))
+        {
+            throw new ConflictException(
+                "Buổi học không còn ở trạng thái Scheduled.",
+                "SESSION_NOT_AVAILABLE");
+        }
+
+        var startUtc = NormalizeUtc(selectedSession.StartDateTime);
+        if (startUtc <= DateTime.UtcNow)
+        {
+            throw new ConflictException(
+                "Buổi học đã qua thời gian bắt đầu.",
+                "SESSION_NOT_AVAILABLE");
+        }
+
+        if (startUtc > DateTime.UtcNow.Add(MaxSessionLookahead))
+        {
+            throw new BadRequestException(
+                "Chỉ được chọn buổi học trong vòng 180 ngày tới.",
+                "INVALID_SESSION");
+        }
+
+        if (selectedSession.ClassId != originalSession.ClassId)
+        {
+            throw new BadRequestException(
+                "Buổi học phải thuộc cùng lớp với đề thi đã nhập.",
+                "SESSION_CLASS_MISMATCH");
+        }
+
+        if (selectedSession.Class is null || selectedSession.Class.TeacherId != teacherId)
+        {
+            throw new ForbiddenException("Bạn không có quyền phát hành đề thi cho lớp của giáo viên khác.");
+        }
+    }
+
+    private static DateTime NormalizeUtc(DateTime value) =>
+        value.Kind switch
+        {
+            DateTimeKind.Utc => value,
+            DateTimeKind.Local => value.ToUniversalTime(),
+            _ => DateTime.SpecifyKind(value, DateTimeKind.Utc)
+        };
 
     private static PublishedExamResultDto ToPublishedResult(
         TuteClass.Domain.Entities.ExamImports.ExamImportJob job,
@@ -248,7 +331,9 @@ public sealed class ExamPublishService(
         ExamId: assignment.AssignmentId,
         ExamName: assignment.Title,
         ClassId: assignment.ClassId,
-        SessionId: job.SessionId,
+        SessionId: assignment.SessionId ?? job.SessionId,
+        Deadline: assignment.Deadline ?? DateTime.UtcNow,
+        DurationMinutes: assignment.DurationMinutes,
         QuestionCount: assignment.Questions.Count,
         TotalScore: assignment.TotalScore ?? assignment.Questions.Sum(question => question.Score),
         Status: assignment.Status,

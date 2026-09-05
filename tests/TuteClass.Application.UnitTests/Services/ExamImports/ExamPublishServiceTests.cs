@@ -69,42 +69,40 @@ public sealed class ExamPublishServiceTests
             NullLogger<ExamPublishService>.Instance);
     }
 
-    [Fact]
-    public async Task PublishExam_VerifiedJob_CreatesAssignmentAndPersistsQuestionsAndChoices()
-    {
-        // Arrange
-        var jobId = Guid.NewGuid();
-        var sessionId = Guid.NewGuid();
-        var classId = Guid.NewGuid();
+    private static PublishExamInput DefaultInput(
+        Guid sessionId,
+        DateTime? deadline = null,
+        int? durationMinutes = 45) =>
+        new(
+            SessionId: sessionId,
+            Deadline: deadline ?? DateTime.UtcNow.AddHours(3),
+            DurationMinutes: durationMinutes);
 
-        var job = new ExamImportJob
-        {
-            JobId = jobId,
-            TeacherId = _teacherId,
-            ExamName = "Kiểm tra 15 phút Toán",
-            SessionId = sessionId,
-            ResultBucket = "result-bucket",
-            ResultKey = "result.json",
-            Status = ExamImportStatus.Verified
-        };
-
-        var session = new ClassSession
+    private static ClassSession ScheduledSession(
+        Guid sessionId,
+        Guid classId,
+        Guid teacherId,
+        DateTime? start = null) =>
+        new()
         {
             SessionId = sessionId,
             ClassId = classId,
-            Class = new ClassEntity { ClassId = classId, TeacherId = _teacherId },
-            EndDateTime = DateTime.UtcNow.AddHours(2)
+            Class = new ClassEntity { ClassId = classId, TeacherId = teacherId },
+            StartDateTime = start ?? DateTime.UtcNow.AddHours(1),
+            EndDateTime = DateTime.UtcNow.AddHours(2),
+            Status = SessionStatus.Scheduled.ToString()
         };
 
+    private static ExamImportParsedResult SampleAiResult(
+        string examName = "Kiểm tra 15 phút Toán",
+        int? durationMinutes = 15)
+    {
         var q1Id = Guid.NewGuid();
-        var opt1Id = Guid.NewGuid();
-        var opt2Id = Guid.NewGuid();
-
-        var aiResult = new ExamImportParsedResult(
-            ExamName: "Kiểm tra 15 phút Toán",
+        return new ExamImportParsedResult(
+            ExamName: examName,
             Subject: "Toán",
             Grade: "10",
-            DurationMinutes: 15,
+            DurationMinutes: durationMinutes,
             TotalScore: 10.0m,
             Questions:
             [
@@ -117,40 +115,71 @@ public sealed class ExamPublishServiceTests
                     Explanation: null,
                     Choices:
                     [
-                        new ExamImportParsedChoice(opt1Id, "4", true, 1),
-                        new ExamImportParsedChoice(opt2Id, "5", false, 2)
+                        new ExamImportParsedChoice(Guid.NewGuid(), "4", true, 1),
+                        new ExamImportParsedChoice(Guid.NewGuid(), "5", false, 2)
                     ],
                     Options: null,
                     ReviewIssues: null)
             ],
             ReviewIssues: []);
+    }
 
+    private void SetupVerifiedJobWithSession(
+        ExamImportJob job,
+        ClassSession session,
+        ExamImportParsedResult aiResult)
+    {
         _jobRepositoryMock
-            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .Setup(j => j.GetByIdAsync(job.JobId, It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(job);
 
         _scheduleRepositoryMock
-            .Setup(s => s.GetSessionWithDetailsAsync(sessionId, true, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(session);
+            .Setup(s => s.GetSessionWithDetailsAsync(It.IsAny<Guid>(), true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Guid id, bool _, CancellationToken _) =>
+                id == session.SessionId || id == job.SessionId ? session : null);
 
         var json = JsonSerializer.Serialize(aiResult);
         _objectStorageServiceMock
-            .Setup(s => s.DownloadAsync("result-bucket", "result.json", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new MemoryStream(Encoding.UTF8.GetBytes(json)));
+            .Setup(s => s.DownloadAsync(job.ResultBucket!, job.ResultKey!, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => new MemoryStream(Encoding.UTF8.GetBytes(json)));
+    }
+
+    [Fact]
+    public async Task PublishExam_VerifiedJob_CreatesAssignmentAndPersistsQuestionsAndChoices()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var deadline = DateTime.UtcNow.AddHours(4);
+
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            ExamName = "Kiểm tra 15 phút Toán",
+            SessionId = sessionId,
+            ResultBucket = "result-bucket",
+            ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+
+        var session = ScheduledSession(sessionId, classId, _teacherId);
+        SetupVerifiedJobWithSession(job, session, SampleAiResult());
 
         Assignment? capturedAssignment = null;
         _assignmentRepositoryMock
             .Setup(a => a.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()))
             .Callback<Assignment, CancellationToken>((a, _) => capturedAssignment = a);
 
-        // Act
-        var result = await _service.PublishExamAsync(jobId);
+        var result = await _service.PublishExamAsync(jobId, DefaultInput(sessionId, deadline, 45));
 
-        // Assert
         result.Should().NotBeNull();
         result.JobId.Should().Be(jobId);
         result.ExamName.Should().Be("Kiểm tra 15 phút Toán");
         result.ClassId.Should().Be(classId);
+        result.SessionId.Should().Be(sessionId);
+        result.Deadline.Should().Be(deadline);
+        result.DurationMinutes.Should().Be(45);
         result.QuestionCount.Should().Be(1);
         result.Status.Should().Be(AssignmentStatuses.Published);
 
@@ -160,12 +189,105 @@ public sealed class ExamPublishServiceTests
         capturedAssignment.Should().NotBeNull();
         capturedAssignment!.IsExam.Should().BeTrue();
         capturedAssignment.SessionId.Should().Be(sessionId);
+        capturedAssignment.Deadline.Should().Be(deadline);
+        capturedAssignment.DurationMinutes.Should().Be(45);
         capturedAssignment.Questions.Should().HaveCount(1);
         capturedAssignment.Questions.First().Content.Should().Be("2 + 2 = ?");
         capturedAssignment.Questions.First().Options.Should().HaveCount(2);
         capturedAssignment.Questions.First().Options.First(o => o.IsCorrect).Content.Should().Be("4");
 
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task PublishExam_NullDuration_PersistsNullWithoutFallbackTo45()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var deadline = DateTime.UtcNow.AddDays(1);
+
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            ExamName = "Đề không giới hạn thời lượng",
+            SessionId = sessionId,
+            ResultBucket = "result-bucket",
+            ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+
+        var session = ScheduledSession(sessionId, classId, _teacherId);
+        SetupVerifiedJobWithSession(job, session, SampleAiResult(job.ExamName));
+
+        Assignment? capturedAssignment = null;
+        _assignmentRepositoryMock
+            .Setup(a => a.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()))
+            .Callback<Assignment, CancellationToken>((a, _) => capturedAssignment = a);
+
+        var result = await _service.PublishExamAsync(jobId, DefaultInput(sessionId, deadline, null));
+
+        result.DurationMinutes.Should().BeNull();
+        capturedAssignment.Should().NotBeNull();
+        capturedAssignment!.DurationMinutes.Should().BeNull();
+        capturedAssignment.Deadline.Should().Be(deadline);
+    }
+
+    [Fact]
+    public async Task PublishExam_ReselectsSessionSameClass_UpdatesClassAndLesson()
+    {
+        var jobId = Guid.NewGuid();
+        var originalSessionId = Guid.NewGuid();
+        var selectedSessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var lessonId = Guid.NewGuid();
+
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            ExamName = "Đề chọn lại buổi",
+            SessionId = originalSessionId,
+            ResultBucket = "result-bucket",
+            ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+
+        var originalSession = ScheduledSession(originalSessionId, classId, _teacherId);
+        var selectedSession = ScheduledSession(selectedSessionId, classId, _teacherId, DateTime.UtcNow.AddDays(2));
+        selectedSession.Lesson = new Lesson { LessonId = lessonId };
+
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+        _scheduleRepositoryMock
+            .Setup(s => s.GetSessionWithDetailsAsync(originalSessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(originalSession);
+        _scheduleRepositoryMock
+            .Setup(s => s.GetSessionWithDetailsAsync(selectedSessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(selectedSession);
+
+        var json = JsonSerializer.Serialize(SampleAiResult(job.ExamName));
+        _objectStorageServiceMock
+            .Setup(s => s.DownloadAsync("result-bucket", "result.json", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => new MemoryStream(Encoding.UTF8.GetBytes(json)));
+
+        Assignment? capturedAssignment = null;
+        _assignmentRepositoryMock
+            .Setup(a => a.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()))
+            .Callback<Assignment, CancellationToken>((a, _) => capturedAssignment = a);
+
+        var result = await _service.PublishExamAsync(
+            jobId,
+            DefaultInput(selectedSessionId, DateTime.UtcNow.AddDays(3), 60));
+
+        result.SessionId.Should().Be(selectedSessionId);
+        capturedAssignment.Should().NotBeNull();
+        capturedAssignment!.SessionId.Should().Be(selectedSessionId);
+        capturedAssignment.ClassId.Should().Be(classId);
+        capturedAssignment.LessonId.Should().Be(lessonId);
+        capturedAssignment.DurationMinutes.Should().Be(60);
     }
 
     [Fact]
@@ -186,59 +308,16 @@ public sealed class ExamPublishServiceTests
             Status = ExamImportStatus.Verified
         };
 
-        var session = new ClassSession
-        {
-            SessionId = sessionId,
-            ClassId = classId,
-            Class = new ClassEntity { ClassId = classId, TeacherId = _teacherId },
-            EndDateTime = DateTime.UtcNow.AddHours(2),
-            Lesson = null
-        };
-
-        var aiResult = new ExamImportParsedResult(
-            ExamName: "Kiểm tra không có buổi học",
-            Subject: "Toán",
-            Grade: "10",
-            DurationMinutes: 15,
-            TotalScore: 10.0m,
-            Questions:
-            [
-                new ExamImportParsedQuestion(
-                    QuestionId: Guid.NewGuid(),
-                    OrderIndex: 1,
-                    QuestionType: "MCQ",
-                    Content: "1 + 1 = ?",
-                    Score: 10.0m,
-                    Explanation: null,
-                    Choices:
-                    [
-                        new ExamImportParsedChoice(Guid.NewGuid(), "2", true, 1),
-                        new ExamImportParsedChoice(Guid.NewGuid(), "3", false, 2)
-                    ],
-                    Options: null,
-                    ReviewIssues: null)
-            ],
-            ReviewIssues: []);
-
-        _jobRepositoryMock
-            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(job);
-
-        _scheduleRepositoryMock
-            .Setup(s => s.GetSessionWithDetailsAsync(sessionId, true, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(session);
-
-        var json = JsonSerializer.Serialize(aiResult);
-        _objectStorageServiceMock
-            .Setup(s => s.DownloadAsync("result-bucket", "result.json", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new MemoryStream(Encoding.UTF8.GetBytes(json)));
+        var session = ScheduledSession(sessionId, classId, _teacherId);
+        session.Lesson = null;
+        SetupVerifiedJobWithSession(job, session, SampleAiResult(job.ExamName));
 
         Assignment? capturedAssignment = null;
         _assignmentRepositoryMock
             .Setup(a => a.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()))
             .Callback<Assignment, CancellationToken>((a, _) => capturedAssignment = a);
 
-        await _service.PublishExamAsync(jobId);
+        await _service.PublishExamAsync(jobId, DefaultInput(sessionId));
 
         capturedAssignment.Should().NotBeNull();
         capturedAssignment!.SessionId.Should().Be(sessionId);
@@ -248,17 +327,18 @@ public sealed class ExamPublishServiceTests
     [Fact]
     public async Task PublishExam_AlreadyPublished_ReturnsExistingPublishedExamWithoutDuplicate()
     {
-        // Arrange
         var jobId = Guid.NewGuid();
         var assignmentId = Guid.NewGuid();
         var classId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var deadline = DateTime.UtcNow.AddDays(1);
 
         var job = new ExamImportJob
         {
             JobId = jobId,
             TeacherId = _teacherId,
             ExamName = "Kiểm tra 15 phút Toán",
-            SessionId = Guid.NewGuid(),
+            SessionId = sessionId,
             Status = ExamImportStatus.Published,
             AssignmentId = assignmentId
         };
@@ -267,10 +347,13 @@ public sealed class ExamPublishServiceTests
         {
             AssignmentId = assignmentId,
             ClassId = classId,
+            SessionId = sessionId,
             Title = "Kiểm tra 15 phút Toán",
             IsExam = true,
             Status = AssignmentStatuses.Published,
             TotalScore = 10.0m,
+            Deadline = deadline,
+            DurationMinutes = null,
             Questions = [new AssignmentQuestion { QuestionId = Guid.NewGuid() }]
         };
 
@@ -282,21 +365,24 @@ public sealed class ExamPublishServiceTests
             .Setup(a => a.GetAssignmentByIdAsync(assignmentId, true, true, It.IsAny<CancellationToken>()))
             .ReturnsAsync(existingAssignment);
 
-        // Act
-        var result = await _service.PublishExamAsync(jobId);
+        var result = await _service.PublishExamAsync(
+            jobId,
+            DefaultInput(Guid.NewGuid(), DateTime.UtcNow.AddHours(5), 99));
 
-        // Assert
-        result.Should().NotBeNull();
         result.ExamId.Should().Be(assignmentId);
+        result.SessionId.Should().Be(sessionId);
+        result.Deadline.Should().Be(deadline);
+        result.DurationMinutes.Should().BeNull();
         result.QuestionCount.Should().Be(1);
 
-        _assignmentRepositoryMock.Verify(a => a.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()), Times.Never);
+        _assignmentRepositoryMock.Verify(
+            a => a.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()),
+            Times.Never);
     }
 
     [Fact]
     public async Task PublishExam_ReviewRequiredJob_ThrowsBadRequestExamNotVerified()
     {
-        // Arrange
         var jobId = Guid.NewGuid();
         var job = new ExamImportJob
         {
@@ -309,10 +395,8 @@ public sealed class ExamPublishServiceTests
             .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync(job);
 
-        // Act
-        var act = () => _service.PublishExamAsync(jobId);
+        var act = () => _service.PublishExamAsync(jobId, DefaultInput(Guid.NewGuid()));
 
-        // Assert
         var ex = await act.Should().ThrowAsync<BadRequestException>();
         ex.Which.Code.Should().Be("INVALID_STATE_TRANSITION");
     }
@@ -320,7 +404,6 @@ public sealed class ExamPublishServiceTests
     [Fact]
     public async Task PublishExam_OtherTeacher_ThrowsForbiddenException()
     {
-        // Arrange
         var jobId = Guid.NewGuid();
         var otherTeacherId = Guid.NewGuid();
         var job = new ExamImportJob
@@ -334,15 +417,105 @@ public sealed class ExamPublishServiceTests
             .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync(job);
 
-        // Act
-        var act = () => _service.PublishExamAsync(jobId);
+        var act = () => _service.PublishExamAsync(jobId, DefaultInput(Guid.NewGuid()));
 
-        // Assert
         await act.Should().ThrowAsync<ForbiddenException>();
     }
 
     [Fact]
     public async Task PublishExam_SessionOwnedByAnotherTeacher_ThrowsForbidden()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            SessionId = sessionId,
+            Status = ExamImportStatus.Verified
+        };
+
+        var session = ScheduledSession(sessionId, classId, Guid.NewGuid());
+
+        _jobRepositoryMock
+            .Setup(repository => repository.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+        _scheduleRepositoryMock
+            .Setup(repository => repository.GetSessionWithDetailsAsync(sessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+
+        var act = () => _service.PublishExamAsync(jobId, DefaultInput(sessionId));
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+        _assignmentRepositoryMock.Verify(
+            repository => repository.AddAssignmentAsync(
+                It.IsAny<Assignment>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task PublishExam_SessionDifferentClass_ThrowsSessionClassMismatch()
+    {
+        var jobId = Guid.NewGuid();
+        var originalSessionId = Guid.NewGuid();
+        var selectedSessionId = Guid.NewGuid();
+        var originalClassId = Guid.NewGuid();
+        var otherClassId = Guid.NewGuid();
+
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            SessionId = originalSessionId,
+            Status = ExamImportStatus.Verified
+        };
+
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+        _scheduleRepositoryMock
+            .Setup(s => s.GetSessionWithDetailsAsync(originalSessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(ScheduledSession(originalSessionId, originalClassId, _teacherId));
+        _scheduleRepositoryMock
+            .Setup(s => s.GetSessionWithDetailsAsync(selectedSessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(ScheduledSession(selectedSessionId, otherClassId, _teacherId));
+
+        var act = () => _service.PublishExamAsync(jobId, DefaultInput(selectedSessionId));
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("SESSION_CLASS_MISMATCH");
+    }
+
+    [Fact]
+    public async Task PublishExam_PastDeadline_ThrowsInvalidDeadline()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            SessionId = sessionId,
+            Status = ExamImportStatus.Verified
+        };
+
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+
+        var act = () => _service.PublishExamAsync(
+            jobId,
+            DefaultInput(sessionId, DateTime.UtcNow.AddMinutes(-5), 45));
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("INVALID_DEADLINE");
+    }
+
+    [Fact]
+    public async Task PublishExam_InvalidDuration_ThrowsInvalidDuration()
     {
         var jobId = Guid.NewGuid();
         var sessionId = Guid.NewGuid();
@@ -353,25 +526,47 @@ public sealed class ExamPublishServiceTests
             SessionId = sessionId,
             Status = ExamImportStatus.Verified
         };
+
         _jobRepositoryMock
-            .Setup(repository => repository.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+
+        var act = () => _service.PublishExamAsync(
+            jobId,
+            DefaultInput(sessionId, DateTime.UtcNow.AddHours(2), 0));
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("INVALID_DURATION");
+    }
+
+    [Fact]
+    public async Task PublishExam_CompletedSession_ThrowsSessionNotAvailable()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            SessionId = sessionId,
+            Status = ExamImportStatus.Verified
+        };
+
+        var session = ScheduledSession(sessionId, classId, _teacherId);
+        session.Status = SessionStatus.Completed.ToString();
+
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync(job);
         _scheduleRepositoryMock
-            .Setup(repository => repository.GetSessionWithDetailsAsync(sessionId, true, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new ClassSession
-            {
-                SessionId = sessionId,
-                Class = new ClassEntity { TeacherId = Guid.NewGuid() }
-            });
+            .Setup(s => s.GetSessionWithDetailsAsync(sessionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
 
-        var act = () => _service.PublishExamAsync(jobId);
+        var act = () => _service.PublishExamAsync(jobId, DefaultInput(sessionId));
 
-        await act.Should().ThrowAsync<ForbiddenException>();
-        _assignmentRepositoryMock.Verify(
-            repository => repository.AddAssignmentAsync(
-                It.IsAny<Assignment>(),
-                It.IsAny<CancellationToken>()),
-            Times.Never);
+        var ex = await act.Should().ThrowAsync<ConflictException>();
+        ex.Which.Code.Should().Be("SESSION_NOT_AVAILABLE");
     }
 
     [Fact]
@@ -390,29 +585,8 @@ public sealed class ExamPublishServiceTests
             ResultKey = "result.json",
             Status = ExamImportStatus.Verified
         };
-        var session = new ClassSession
-        {
-            SessionId = sessionId,
-            ClassId = classId,
-            Class = new ClassEntity { ClassId = classId, TeacherId = _teacherId },
-            EndDateTime = DateTime.UtcNow.AddHours(1)
-        };
-        var aiResult = new ExamImportParsedResult("Concurrent exam", "Toán", "10", 30, 1,
-            [new ExamImportParsedQuestion(Guid.NewGuid(), 1, "MCQ", "Question", 1, null,
-                [
-                    new ExamImportParsedChoice(Guid.NewGuid(), "A", true, 1),
-                    new ExamImportParsedChoice(Guid.NewGuid(), "B", false, 2)
-                ], null, null)], []);
-
-        _jobRepositoryMock
-            .Setup(repository => repository.GetByIdAsync(jobId, It.IsAny<bool>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(job);
-        _scheduleRepositoryMock
-            .Setup(repository => repository.GetSessionWithDetailsAsync(sessionId, true, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(session);
-        _objectStorageServiceMock
-            .Setup(storage => storage.DownloadAsync("result-bucket", "result.json", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(() => new MemoryStream(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(aiResult))));
+        var session = ScheduledSession(sessionId, classId, _teacherId);
+        SetupVerifiedJobWithSession(job, session, SampleAiResult("Concurrent exam", 30));
 
         Assignment? committedAssignment = null;
         _assignmentRepositoryMock
@@ -429,10 +603,11 @@ public sealed class ExamPublishServiceTests
             .Setup(unitOfWork => unitOfWork.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .ThrowsAsync(new TransactionConflictException("stale", new InvalidOperationException()));
 
-        var result = await _service.PublishExamAsync(jobId);
+        var result = await _service.PublishExamAsync(jobId, DefaultInput(sessionId, durationMinutes: 30));
 
         result.ExamId.Should().Be(job.AssignmentId!.Value);
         result.QuestionCount.Should().Be(1);
+        result.DurationMinutes.Should().Be(30);
         _unitOfWorkMock.Verify(unitOfWork => unitOfWork.ClearTrackedChanges(), Times.Once);
     }
 }

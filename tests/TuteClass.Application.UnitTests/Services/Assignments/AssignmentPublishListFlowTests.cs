@@ -179,7 +179,12 @@ public sealed class AssignmentPublishListFlowTests
             Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
             NullLogger<ExamPublishService>.Instance);
 
-        var publishedExam = await publishService.PublishExamAsync(jobId);
+        var publishedExam = await publishService.PublishExamAsync(
+            jobId,
+            new PublishExamInput(
+                SessionId: sessionId,
+                Deadline: DateTime.UtcNow.AddHours(4),
+                DurationMinutes: 45));
 
         var createdAssignment = assignments[publishedExam.ExamId];
         createdAssignment.SessionId.Should().Be(sessionId);

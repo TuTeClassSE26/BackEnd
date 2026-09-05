@@ -4,5 +4,8 @@ namespace TuteClass.Application.Services.ExamImports;
 
 public interface IExamPublishService
 {
-    Task<PublishedExamResultDto> PublishExamAsync(Guid jobId, CancellationToken cancellationToken = default);
+    Task<PublishedExamResultDto> PublishExamAsync(
+        Guid jobId,
+        PublishExamInput input,
+        CancellationToken cancellationToken = default);
 }

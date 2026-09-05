@@ -576,12 +576,15 @@ public sealed class StudentExamServiceTests
             AssignmentId = examId,
             StudentId = _studentId,
             StartedAt = DateTime.UtcNow.AddMinutes(-20),
+            ExpiresAt = DateTime.UtcNow.AddMinutes(25),
             Status = AttemptStatuses.InProgress,
             Assignment = new Assignment
             {
                 AssignmentId = examId,
                 Title = "Bài kiểm tra Toán",
                 TotalScore = 10.0m,
+                DurationMinutes = 45,
+                Deadline = DateTime.UtcNow.AddHours(2),
                 Questions = []
             },
             StudentAnswers = []
@@ -723,6 +726,46 @@ public sealed class StudentExamServiceTests
 
         result.ExpiresAt.Should().Be(deadline);
         savedAttempt!.ExpiresAt.Should().Be(deadline);
+    }
+
+    [Fact]
+    public async Task StartAttempt_NullDuration_ExpiresAtDeadlineOnly()
+    {
+        var examId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var deadline = DateTime.UtcNow.AddHours(2);
+        var assignment = new Assignment
+        {
+            AssignmentId = examId,
+            ClassId = classId,
+            Title = "Unlimited duration",
+            IsExam = true,
+            Status = AssignmentStatuses.Published,
+            DurationMinutes = null,
+            Deadline = deadline
+        };
+        _assignmentRepositoryMock
+            .Setup(repository => repository.GetAssignmentByIdAsync(examId, false, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+        _assignmentRepositoryMock
+            .Setup(repository => repository.IsStudentEnrolledInClassAsync(classId, _studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        _assignmentRepositoryMock
+            .Setup(repository => repository.GetAttemptsByAssignmentAndStudentAsync(examId, _studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
+
+        AssignmentAttempt? savedAttempt = null;
+        _assignmentRepositoryMock
+            .Setup(repository => repository.AddAttemptAsync(It.IsAny<AssignmentAttempt>(), It.IsAny<CancellationToken>()))
+            .Callback<AssignmentAttempt, CancellationToken>((attempt, _) => savedAttempt = attempt);
+
+        var result = await _service.StartAttemptAsync(examId);
+
+        result.DurationMinutes.Should().BeNull();
+        result.ExpiresAt.Should().Be(deadline);
+        savedAttempt!.ExpiresAt.Should().Be(deadline);
+        // Must not expire after a hard-coded 45 minutes.
+        savedAttempt.ExpiresAt.Should().NotBeCloseTo(DateTime.UtcNow.AddMinutes(45), TimeSpan.FromMinutes(2));
     }
 
     [Fact]

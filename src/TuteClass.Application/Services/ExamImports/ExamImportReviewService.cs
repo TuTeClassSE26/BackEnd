@@ -119,7 +119,10 @@ public sealed class ExamImportReviewService(
             PreviewUrl: previewUrl,
             PreviewReference: job.PreviewKey,
             Questions: mergedQuestions,
-            ReviewIssues: globalIssues);
+            ReviewIssues: globalIssues,
+            DurationMinutes: parsedResult.DurationMinutes is > 0
+                ? parsedResult.DurationMinutes
+                : null);
     }
 
     public async Task<ExamImportReviewQuestionDto> UpdateQuestionAsync(

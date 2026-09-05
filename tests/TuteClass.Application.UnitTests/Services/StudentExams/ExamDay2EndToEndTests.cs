@@ -79,7 +79,9 @@ public sealed class ExamDay2EndToEndTests
                 ClassName = "Lớp 10 Chuyên Toán",
                 Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" }
             },
-            EndDateTime = DateTime.UtcNow.AddDays(7)
+            StartDateTime = DateTime.UtcNow.AddHours(1),
+            EndDateTime = DateTime.UtcNow.AddDays(7),
+            Status = SessionStatus.Scheduled.ToString()
         };
 
         var q1Id = Guid.NewGuid();
@@ -243,7 +245,12 @@ public sealed class ExamDay2EndToEndTests
             storageOptions,
             NullLogger<ExamPublishService>.Instance);
 
-        var publishedExam = await publishService.PublishExamAsync(jobId);
+        var publishedExam = await publishService.PublishExamAsync(
+            jobId,
+            new PublishExamInput(
+                SessionId: sessionId,
+                Deadline: DateTime.UtcNow.AddDays(7),
+                DurationMinutes: 45));
         publishedExam.Should().NotBeNull();
         publishedExam.Status.Should().Be(AssignmentStatuses.Published);
         publishedExam.QuestionCount.Should().Be(2);

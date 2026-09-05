@@ -36,7 +36,7 @@ public sealed record StudentAttemptStartDto(
     string ExamName,
     DateTime StartedAt,
     DateTime ExpiresAt,
-    int DurationMinutes,
+    int? DurationMinutes,
     string Status);
 
 public sealed record StudentAttemptDto(
@@ -45,7 +45,7 @@ public sealed record StudentAttemptDto(
     string ExamTitle,
     DateTime StartedAt,
     DateTime ExpiresAt,
-    int DurationMinutes,
+    int? DurationMinutes,
     string Status,
     IReadOnlyList<StudentQuestionDto> Questions,
     IReadOnlyList<StudentSavedAnswerDto> SavedAnswers);

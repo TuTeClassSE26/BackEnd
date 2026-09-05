@@ -10,7 +10,8 @@ public sealed record ExamImportReviewResponse(
     string? PreviewUrl,
     string? PreviewReference,
     IReadOnlyList<ExamImportReviewQuestionResponse> Questions,
-    IReadOnlyList<ExamImportReviewIssueResponse> ReviewIssues);
+    IReadOnlyList<ExamImportReviewIssueResponse> ReviewIssues,
+    int? DurationMinutes = null);
 
 public sealed record ExamImportReviewQuestionResponse(
     Guid QuestionId,
@@ -61,7 +62,14 @@ public sealed record PublishedExamResponse(
     string ExamName,
     Guid ClassId,
     Guid SessionId,
+    DateTime Deadline,
+    int? DurationMinutes,
     int QuestionCount,
     decimal TotalScore,
     string Status,
     DateTime PublishedAt);
+
+public sealed record PublishExamRequest(
+    Guid SessionId,
+    DateTime Deadline,
+    int? DurationMinutes);

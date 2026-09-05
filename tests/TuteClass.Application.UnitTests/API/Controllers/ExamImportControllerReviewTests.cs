@@ -137,20 +137,30 @@ public sealed class ExamImportControllerReviewTests
         var sessionId = Guid.NewGuid();
 
         _publishServiceMock
-            .Setup(p => p.PublishExamAsync(jobId, It.IsAny<CancellationToken>()))
+            .Setup(p => p.PublishExamAsync(
+                jobId,
+                It.IsAny<PublishExamInput>(),
+                It.IsAny<CancellationToken>()))
             .ReturnsAsync(new PublishedExamResultDto(
                 JobId: jobId,
                 ExamId: examId,
                 ExamName: "Đề thi chính thức",
                 ClassId: classId,
                 SessionId: sessionId,
+                Deadline: DateTime.UtcNow.AddDays(1),
+                DurationMinutes: 45,
                 QuestionCount: 20,
                 TotalScore: 10.0m,
                 Status: AssignmentStatuses.Published,
                 PublishedAt: DateTime.UtcNow));
 
+        var request = new PublishExamRequest(
+            SessionId: sessionId,
+            Deadline: DateTime.UtcNow.AddDays(1),
+            DurationMinutes: 45);
+
         // Act
-        var result = await _controller.PublishExam(jobId, CancellationToken.None);
+        var result = await _controller.PublishExam(jobId, request, CancellationToken.None);
 
         // Assert
         var okResult = result.Result.Should().BeOfType<OkObjectResult>().Subject;
@@ -158,5 +168,7 @@ public sealed class ExamImportControllerReviewTests
         response.JobId.Should().Be(jobId);
         response.ExamId.Should().Be(examId);
         response.Status.Should().Be(AssignmentStatuses.Published);
+        response.Deadline.Should().NotBe(default);
+        response.DurationMinutes.Should().Be(45);
     }
 }
