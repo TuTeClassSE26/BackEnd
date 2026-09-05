@@ -26,6 +26,8 @@ public sealed class AssignmentSeederTests
             .ThenInclude(q => q.Options)
             .SingleAsync(a => a.AssignmentId == SeedConstants.SeedPublishedExamId);
         published.Status.Should().Be(AssignmentStatuses.Published);
+        published.SessionId.Should().Be(SeedConstants.ScheduleTestEditableSessionId);
+        published.LessonId.Should().Be(SeedConstants.ScheduleTestEditableLessonId);
         published.TotalScore.Should().Be(10.0m);
         published.Questions.Should().HaveCount(3);
         published.Questions.Sum(q => q.Score).Should().Be(10.0m);
@@ -34,6 +36,30 @@ public sealed class AssignmentSeederTests
 
         var job = await db.ExamImportJobs.SingleAsync(j => j.JobId == SeedConstants.SeedReviewJobId);
         job.AssignmentId.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task SeedAsync_RepairsMissingSessionIdOnExistingPublishedExam()
+    {
+        await using var db = CreateDbContext();
+        db.Assignments.Add(new Assignment
+        {
+            AssignmentId = SeedConstants.SeedPublishedExamId,
+            ClassId = SeedConstants.ClassToan9Id,
+            LessonId = SeedConstants.ScheduleTestEditableLessonId,
+            Title = "legacy published without session",
+            Status = AssignmentStatuses.Published,
+            CreatedByTeacherId = SeedConstants.TeacherProfileId,
+            CreatedAt = DateTime.UtcNow,
+            SessionId = null
+        });
+        await db.SaveChangesAsync();
+
+        var sut = new AssignmentSeeder(NullLogger<AssignmentSeeder>.Instance);
+        await sut.SeedAsync(db, CancellationToken.None);
+
+        var published = await db.Assignments.SingleAsync(a => a.AssignmentId == SeedConstants.SeedPublishedExamId);
+        published.SessionId.Should().Be(SeedConstants.ScheduleTestEditableSessionId);
     }
 
     [Fact]

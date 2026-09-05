@@ -7,6 +7,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 /// <summary>
 /// Seeds a published MCQ exam on Toán 9A for student attempt demos.
 /// Exam-import drafts are represented only by ExamImportReviewSeeder (no draft Assignment).
+/// Idempotent: safe to re-run for targeted repairs without wiping user data.
 /// </summary>
 public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSeeder
 {
@@ -24,12 +25,15 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
         DateTime now,
         CancellationToken cancellationToken)
     {
-        var exists = await db.Assignments
+        var existing = await db.Assignments
             .IgnoreQueryFilters()
-            .AnyAsync(a => a.AssignmentId == SeedConstants.SeedPublishedExamId, cancellationToken);
-        if (exists)
+            .SingleOrDefaultAsync(
+                a => a.AssignmentId == SeedConstants.SeedPublishedExamId,
+                cancellationToken);
+
+        if (existing is not null)
         {
-            logger.LogInformation("AssignmentSeeder: published exam already present.");
+            await RepairPublishedExamSessionLinkAsync(db, existing, cancellationToken);
             return;
         }
 
@@ -37,6 +41,7 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
         {
             AssignmentId = SeedConstants.SeedPublishedExamId,
             ClassId = SeedConstants.ClassToan9Id,
+            SessionId = SeedConstants.ScheduleTestEditableSessionId,
             LessonId = SeedConstants.ScheduleTestEditableLessonId,
             Title = "Kiểm tra 15 phút — Đại số lớp 9",
             Description = "Đề thi demo (3 câu MCQ). Học sinh Toán 9A dùng để test start / autosave / submit.",
@@ -101,8 +106,42 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
         db.Assignments.Add(assignment);
         await db.SaveChangesAsync(cancellationToken);
         logger.LogInformation(
-            "AssignmentSeeder: published exam {AssignmentId} with 3 MCQ questions ready.",
-            SeedConstants.SeedPublishedExamId);
+            "AssignmentSeeder: published exam {AssignmentId} linked to session {SessionId}.",
+            SeedConstants.SeedPublishedExamId,
+            SeedConstants.ScheduleTestEditableSessionId);
+    }
+
+    private async Task RepairPublishedExamSessionLinkAsync(
+        ApplicationDbContext db,
+        Assignment existing,
+        CancellationToken cancellationToken)
+    {
+        var changed = false;
+
+        if (existing.SessionId != SeedConstants.ScheduleTestEditableSessionId)
+        {
+            existing.SessionId = SeedConstants.ScheduleTestEditableSessionId;
+            changed = true;
+            logger.LogInformation(
+                "AssignmentSeeder: repaired SessionId on seed published exam {AssignmentId} → {SessionId}.",
+                existing.AssignmentId,
+                SeedConstants.ScheduleTestEditableSessionId);
+        }
+
+        if (existing.LessonId is null)
+        {
+            existing.LessonId = SeedConstants.ScheduleTestEditableLessonId;
+            changed = true;
+        }
+
+        if (changed)
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        else
+        {
+            logger.LogInformation("AssignmentSeeder: published exam already present with correct SessionId.");
+        }
     }
 
     private async Task RepairLegacySeedDraftAsync(
@@ -111,8 +150,6 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
     {
         var draft = await db.Assignments
             .IgnoreQueryFilters()
-            .Include(a => a.Questions)
-            .ThenInclude(q => q.Options)
             .SingleOrDefaultAsync(
                 a => a.AssignmentId == SeedConstants.SeedDraftAssignmentId,
                 cancellationToken);
@@ -122,6 +159,8 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
             .SingleOrDefaultAsync(j => j.JobId == SeedConstants.SeedReviewJobId, cancellationToken);
 
         var changed = false;
+
+        // Verified (or any non-Published) seed job still linked to the legacy Draft assignment.
         if (job is not null &&
             job.Status != ExamImportStatus.Published &&
             job.AssignmentId == SeedConstants.SeedDraftAssignmentId)
@@ -129,8 +168,9 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
             job.AssignmentId = null;
             changed = true;
             logger.LogInformation(
-                "AssignmentSeeder: cleared legacy draft link from review job {JobId}.",
-                SeedConstants.SeedReviewJobId);
+                "AssignmentSeeder: cleared legacy draft link from review job {JobId} (was status {Status}).",
+                SeedConstants.SeedReviewJobId,
+                job.Status);
         }
 
         if (draft is not null && !draft.IsDeleted)
