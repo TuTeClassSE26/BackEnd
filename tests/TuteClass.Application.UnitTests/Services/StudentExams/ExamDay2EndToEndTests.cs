@@ -195,6 +195,7 @@ public sealed class ExamDay2EndToEndTests
             teacherCurrentUser.Object,
             userRepoMock.Object,
             jobRepoMock.Object,
+            Mock.Of<IAssignmentRepository>(),
             unitOfWorkMock.Object,
             storageMock.Object,
             storageOptions,

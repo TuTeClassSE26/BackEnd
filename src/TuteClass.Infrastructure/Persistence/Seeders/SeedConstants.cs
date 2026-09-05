@@ -101,7 +101,7 @@ public static class SeedConstants
     public static readonly Guid SeedPublishedExamQ3OptionCId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee43");
     public static readonly Guid SeedPublishedExamQ3OptionDId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee44");
 
-    // Draft assignment + ReviewRequired import job (teacher wizard without AI).
+    // Legacy draft Assignment ID — no longer seeded; kept for repair/soft-delete only.
     public static readonly Guid SeedDraftAssignmentId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02");
     public static readonly Guid SeedDraftAssignmentQuestion1Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee51");
     public static readonly Guid SeedDraftAssignmentQuestion2Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee52");
@@ -139,18 +139,14 @@ public static class SeedConstants
 
     public static readonly Guid[] SeedAssignmentIds =
     [
-        SeedPublishedExamId,
-        SeedDraftAssignmentId
+        SeedPublishedExamId
     ];
 
     public static readonly Guid[] SeedAssignmentQuestionIds =
     [
         SeedPublishedExamQuestion1Id,
         SeedPublishedExamQuestion2Id,
-        SeedPublishedExamQuestion3Id,
-        SeedDraftAssignmentQuestion1Id,
-        SeedDraftAssignmentQuestion2Id,
-        SeedDraftAssignmentQuestion3Id
+        SeedPublishedExamQuestion3Id
     ];
 
     public static readonly Guid[] SeedExamImportJobIds =

@@ -10,6 +10,7 @@ using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.ExamImports;
 using TuteClass.Application.Services.ExamImports.Models;
 using TuteClass.Application.UnitTests.TestHelpers;
+using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
@@ -51,6 +52,7 @@ public sealed class ExamImportReviewServiceTests
             _currentUserMock.Object,
             _userRepositoryMock.Object,
             _jobRepositoryMock.Object,
+            Mock.Of<IAssignmentRepository>(),
             _unitOfWorkMock.Object,
             _objectStorageServiceMock.Object,
             _storageOptions,
@@ -529,6 +531,7 @@ public sealed class ExamImportReviewServiceTests
         var job = CreateReviewRequiredJob(jobId, _teacherId);
         job.Status = ExamImportStatus.Verified;
         job.CurrentStage = "verified";
+        job.AssignmentId = null;
         _jobRepositoryMock
             .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync(job);
@@ -538,6 +541,45 @@ public sealed class ExamImportReviewServiceTests
         result.Status.Should().Be("REVIEW_REQUIRED");
         job.Status.Should().Be(ExamImportStatus.ReviewRequired);
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ReopenReview_LegacyVerifiedLinkedToDraft_ClearsAssignmentIdAndReopens()
+    {
+        var jobId = Guid.NewGuid();
+        var draftAssignmentId = Guid.NewGuid();
+        var job = CreateReviewRequiredJob(jobId, _teacherId);
+        job.Status = ExamImportStatus.Verified;
+        job.AssignmentId = draftAssignmentId;
+
+        var assignmentRepository = new Mock<IAssignmentRepository>();
+        assignmentRepository
+            .Setup(a => a.GetAssignmentByIdAsync(draftAssignmentId, false, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Assignment
+            {
+                AssignmentId = draftAssignmentId,
+                Status = AssignmentStatuses.Draft
+            });
+
+        var service = new ExamImportReviewService(
+            _currentUserMock.Object,
+            _userRepositoryMock.Object,
+            _jobRepositoryMock.Object,
+            assignmentRepository.Object,
+            _unitOfWorkMock.Object,
+            _objectStorageServiceMock.Object,
+            _storageOptions,
+            NullLogger<ExamImportReviewService>.Instance);
+
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+
+        var result = await service.ReopenReviewAsync(jobId);
+
+        result.Status.Should().Be("REVIEW_REQUIRED");
+        job.AssignmentId.Should().BeNull();
+        job.Status.Should().Be(ExamImportStatus.ReviewRequired);
     }
 
     [Fact]
@@ -552,6 +594,44 @@ public sealed class ExamImportReviewServiceTests
             .ReturnsAsync(job);
 
         var act = () => _service.ReopenReviewAsync(jobId);
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("ASSIGNMENT_ALREADY_PUBLISHED");
+    }
+
+    [Fact]
+    public async Task ReopenReview_VerifiedLinkedToPublishedAssignment_Throws()
+    {
+        var jobId = Guid.NewGuid();
+        var publishedAssignmentId = Guid.NewGuid();
+        var job = CreateReviewRequiredJob(jobId, _teacherId);
+        job.Status = ExamImportStatus.Verified;
+        job.AssignmentId = publishedAssignmentId;
+
+        var assignmentRepository = new Mock<IAssignmentRepository>();
+        assignmentRepository
+            .Setup(a => a.GetAssignmentByIdAsync(publishedAssignmentId, false, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Assignment
+            {
+                AssignmentId = publishedAssignmentId,
+                Status = AssignmentStatuses.Published
+            });
+
+        var service = new ExamImportReviewService(
+            _currentUserMock.Object,
+            _userRepositoryMock.Object,
+            _jobRepositoryMock.Object,
+            assignmentRepository.Object,
+            _unitOfWorkMock.Object,
+            _objectStorageServiceMock.Object,
+            _storageOptions,
+            NullLogger<ExamImportReviewService>.Instance);
+
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+
+        var act = () => service.ReopenReviewAsync(jobId);
 
         var ex = await act.Should().ThrowAsync<BadRequestException>();
         ex.Which.Code.Should().Be("ASSIGNMENT_ALREADY_PUBLISHED");

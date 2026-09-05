@@ -13,7 +13,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 /// <summary>
 /// Seeds a ReviewRequired exam-import job + canned result.json so the teacher wizard
-/// can be opened without AI / PDF upload.
+/// can be opened without AI / PDF upload. Does not create an Assignment until Publish.
 /// </summary>
 public sealed class ExamImportReviewSeeder(
     IObjectStorageService objectStorage,
@@ -52,6 +52,7 @@ public sealed class ExamImportReviewSeeder(
                 OriginalFileName = "seed-review.pdf",
                 ResultBucket = bucket,
                 ResultKey = resultKey,
+                AssignmentId = null,
                 Status = ExamImportStatus.ReviewRequired,
                 Progress = 100,
                 CurrentStage = "reviewRequired",
@@ -65,19 +66,39 @@ public sealed class ExamImportReviewSeeder(
                 "ExamImportReviewSeeder: created ReviewRequired job {JobId}.",
                 SeedConstants.SeedReviewJobId);
         }
+        else if (job.Status == ExamImportStatus.Published)
+        {
+            // Idempotent: never demote a published seed job.
+            logger.LogInformation(
+                "ExamImportReviewSeeder: job {JobId} already Published; leaving status and AssignmentId unchanged.",
+                SeedConstants.SeedReviewJobId);
+        }
         else
         {
+            await RepairLegacyDraftLinkAsync(db, job, cancellationToken);
+
             job.ResultBucket = bucket;
             job.ResultKey = resultKey;
-            job.Status = ExamImportStatus.ReviewRequired;
-            job.Progress = 100;
-            job.CurrentStage = "reviewRequired";
             job.ErrorCode = null;
             job.ErrorMessage = null;
+            if (job.Status is not (ExamImportStatus.ReviewRequired or ExamImportStatus.Verified))
+            {
+                job.Status = ExamImportStatus.ReviewRequired;
+                job.Progress = 100;
+                job.CurrentStage = "reviewRequired";
+                job.CompletedAt ??= now;
+            }
+
             await db.SaveChangesAsync(cancellationToken);
             logger.LogInformation(
-                "ExamImportReviewSeeder: refreshed ReviewRequired job {JobId}.",
-                SeedConstants.SeedReviewJobId);
+                "ExamImportReviewSeeder: refreshed job {JobId} at status {Status}.",
+                SeedConstants.SeedReviewJobId,
+                job.Status);
+        }
+
+        if (job.Status != ExamImportStatus.Published)
+        {
+            await EnsureNormalizedScoreCorrectionsAsync(db, job, now, cancellationToken);
         }
 
         var artifact = BuildParsedResult();
@@ -96,13 +117,84 @@ public sealed class ExamImportReviewSeeder(
             resultKey);
     }
 
+    private async Task RepairLegacyDraftLinkAsync(
+        ApplicationDbContext db,
+        ExamImportJob job,
+        CancellationToken cancellationToken)
+    {
+        if (job.AssignmentId != SeedConstants.SeedDraftAssignmentId)
+        {
+            return;
+        }
+
+        job.AssignmentId = null;
+        await db.SaveChangesAsync(cancellationToken);
+        logger.LogInformation(
+            "ExamImportReviewSeeder: cleared legacy draft AssignmentId from job {JobId}.",
+            job.JobId);
+    }
+
+    private async Task EnsureNormalizedScoreCorrectionsAsync(
+        ApplicationDbContext db,
+        ExamImportJob job,
+        DateTime now,
+        CancellationToken cancellationToken)
+    {
+        var corrections = await db.ExamImportQuestionCorrections
+            .Where(c => c.JobId == job.JobId)
+            .ToListAsync(cancellationToken);
+
+        var seedQuestionIds = new HashSet<Guid>
+        {
+            SeedConstants.SeedReviewQuestion1Id,
+            SeedConstants.SeedReviewQuestion2Id,
+            SeedConstants.SeedReviewQuestion3Id
+        };
+
+        var onlySeedQuestions = corrections.Count == 0 ||
+            corrections.All(c => seedQuestionIds.Contains(c.QuestionId));
+        var totalScore = corrections.Sum(c => c.Score);
+        var needsRepair = corrections.Count == 0 ||
+            (onlySeedQuestions && totalScore != ExamImportScoreRules.RequiredTotalScore);
+
+        if (!needsRepair)
+        {
+            // Preserve teacher-edited corrections (extra questions or already totaling 10).
+            return;
+        }
+
+        if (corrections.Count > 0)
+        {
+            db.ExamImportQuestionCorrections.RemoveRange(corrections);
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        var artifact = BuildParsedResult();
+        var normalized = ExamImportResultLoader.BuildNormalizedScoreCorrections(
+            job.JobId,
+            SeedConstants.TeacherUserId,
+            artifact.Questions ?? []);
+
+        foreach (var correction in normalized)
+        {
+            correction.CreatedAt = now;
+            db.ExamImportQuestionCorrections.Add(correction);
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+        logger.LogInformation(
+            "ExamImportReviewSeeder: ensured score corrections totaling {Total} for job {JobId}.",
+            ExamImportScoreRules.RequiredTotalScore,
+            job.JobId);
+    }
+
     private static ExamImportParsedResult BuildParsedResult() =>
         new(
             ExamName: "Nháp review — Đại số lớp 9 (seed)",
             Subject: "Toán",
             Grade: "9",
             DurationMinutes: 30,
-            TotalScore: 3.0m,
+            TotalScore: ExamImportScoreRules.RequiredTotalScore,
             Questions:
             [
                 new ExamImportParsedQuestion(
@@ -110,7 +202,7 @@ public sealed class ExamImportReviewSeeder(
                     OrderIndex: 1,
                     QuestionType: "MCQ",
                     Content: "Giá trị của biểu thức 2x + 3 khi x = 4 là:",
-                    Score: 1.0m,
+                    Score: 4.0m,
                     Explanation: null,
                     Choices:
                     [
@@ -126,7 +218,7 @@ public sealed class ExamImportReviewSeeder(
                     OrderIndex: 2,
                     QuestionType: "MCQ",
                     Content: "Nghiệm của phương trình 3x − 6 = 0 là:",
-                    Score: 1.0m,
+                    Score: 3.0m,
                     Explanation: null,
                     Choices:
                     [
@@ -142,7 +234,7 @@ public sealed class ExamImportReviewSeeder(
                     OrderIndex: 3,
                     QuestionType: "MCQ",
                     Content: "Trong các số sau, số nào là số chính phương?",
-                    Score: 1.0m,
+                    Score: 3.0m,
                     Explanation: null,
                     Choices:
                     [

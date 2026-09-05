@@ -37,6 +37,7 @@ public sealed class ExamImportEssayQuestionTests
             currentUser.Object,
             userRepository.Object,
             _jobRepositoryMock.Object,
+            Mock.Of<IAssignmentRepository>(),
             _unitOfWorkMock.Object,
             _objectStorageServiceMock.Object,
             Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),

@@ -14,6 +14,7 @@ public sealed class ExamImportReviewService(
     ICurrentUser currentUser,
     IUserRepository userRepository,
     IExamImportJobRepository examImportJobRepository,
+    IAssignmentRepository assignmentRepository,
     IUnitOfWork unitOfWork,
     IObjectStorageService objectStorageService,
     IOptions<ObjectStorageOptions> storageOptions,
@@ -577,11 +578,38 @@ public sealed class ExamImportReviewService(
             throw new ForbiddenException("Bạn không có quyền mở lại đề thi này để chỉnh sửa.");
         }
 
-        if (job.Status == ExamImportStatus.Published || job.AssignmentId is not null)
+        if (job.Status == ExamImportStatus.Published)
         {
             throw new BadRequestException(
                 "Đề thi đã được xuất bản và không thể mở lại để chỉnh sửa.",
                 "ASSIGNMENT_ALREADY_PUBLISHED");
+        }
+
+        if (job.AssignmentId is { } linkedAssignmentId)
+        {
+            var linkedAssignment = await assignmentRepository.GetAssignmentByIdAsync(
+                linkedAssignmentId,
+                includeQuestions: false,
+                asNoTracking: true,
+                cancellationToken);
+
+            if (linkedAssignment is not null &&
+                string.Equals(linkedAssignment.Status, AssignmentStatuses.Published, StringComparison.Ordinal))
+            {
+                throw new BadRequestException(
+                    "Đề thi đã được xuất bản và không thể mở lại để chỉnh sửa.",
+                    "ASSIGNMENT_ALREADY_PUBLISHED");
+            }
+
+            // Legacy seed/link to a Draft assignment: clear the link so Verified can reopen.
+            if (job.Status == ExamImportStatus.Verified)
+            {
+                logger.LogInformation(
+                    "Clearing non-published AssignmentId {AssignmentId} from job {JobId} before reopen.",
+                    linkedAssignmentId,
+                    jobId);
+                job.AssignmentId = null;
+            }
         }
 
         if (job.Status != ExamImportStatus.Verified)
