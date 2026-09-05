@@ -10,7 +10,8 @@ public sealed record ExamImportReviewDto(
     string? PreviewUrl,
     string? PreviewReference,
     IReadOnlyList<ExamImportReviewQuestionDto> Questions,
-    IReadOnlyList<ExamImportReviewIssueDto> ReviewIssues);
+    IReadOnlyList<ExamImportReviewIssueDto> ReviewIssues,
+    int? DurationMinutes = null);
 
 public sealed record ExamImportReviewQuestionDto(
     Guid QuestionId,

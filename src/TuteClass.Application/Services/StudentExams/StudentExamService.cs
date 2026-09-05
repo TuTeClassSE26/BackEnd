@@ -165,11 +165,19 @@ public sealed class StudentExamService(
             throw new BadRequestException("Đã quá hạn thời gian làm bài thi này.", "EXAM_DEADLINE_EXPIRED");
         }
 
-        var durationMinutes = assignment.DurationMinutes ?? 45;
-        if (durationMinutes <= 0)
+        if (assignment.DurationMinutes is <= 0)
         {
             throw new BadRequestException("Thời lượng bài thi không hợp lệ.", "INVALID_EXAM_DURATION");
         }
+
+        if (assignment.DurationMinutes is null && assignment.Deadline is null)
+        {
+            throw new BadRequestException(
+                "Bài thi không có hạn làm bài hoặc thời lượng hợp lệ.",
+                "INVALID_EXAM_DURATION");
+        }
+
+        var durationMinutes = assignment.DurationMinutes;
 
         // Check for active attempt to resume
         var activeAttempt = await assignmentRepository.GetActiveAttemptAsync(
@@ -225,9 +233,7 @@ public sealed class StudentExamService(
             throw new ConflictException("Bạn đã hoàn thành lượt làm bài thi này.", "ATTEMPT_ALREADY_COMPLETED");
         }
 
-        var expiresAtForNewAttempt = Min(
-            now.AddMinutes(durationMinutes),
-            assignment.Deadline);
+        var expiresAtForNewAttempt = ResolveExpiresAtFromStart(now, assignment);
         var attempt = new AssignmentAttempt
         {
             AttemptId = Guid.NewGuid(),
@@ -307,7 +313,7 @@ public sealed class StudentExamService(
             throw new ForbiddenException("Bạn không có quyền truy cập lượt làm bài của học sinh khác.");
         }
 
-        var durationMinutes = attempt.Assignment.DurationMinutes ?? 45;
+        var durationMinutes = attempt.Assignment.DurationMinutes;
         var expiresAt = ResolveExpiresAt(attempt, attempt.Assignment);
 
         if (attempt.Status == AttemptStatuses.InProgress && DateTime.UtcNow > expiresAt)
@@ -764,10 +770,24 @@ public sealed class StudentExamService(
             return persistedExpiresAt;
         }
 
-        var durationMinutes = assignment.DurationMinutes is > 0
-            ? assignment.DurationMinutes.Value
-            : 45;
-        return Min(attempt.StartedAt.AddMinutes(durationMinutes), assignment.Deadline);
+        return ResolveExpiresAtFromStart(attempt.StartedAt, assignment);
+    }
+
+    private static DateTime ResolveExpiresAtFromStart(DateTime startedAt, Assignment assignment)
+    {
+        if (assignment.DurationMinutes is > 0)
+        {
+            return Min(startedAt.AddMinutes(assignment.DurationMinutes.Value), assignment.Deadline);
+        }
+
+        if (assignment.Deadline is { } deadline)
+        {
+            return deadline;
+        }
+
+        throw new BadRequestException(
+            "Bài thi không có hạn làm bài hoặc thời lượng hợp lệ.",
+            "INVALID_EXAM_DURATION");
     }
 
     private static decimal ResolveTotalScore(Assignment assignment) =>
