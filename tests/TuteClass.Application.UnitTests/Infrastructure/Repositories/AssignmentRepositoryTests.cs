@@ -67,6 +67,72 @@ public sealed class AssignmentRepositoryTests
         result.ImportJobIdByAssignmentId.Values.Should().NotContain(publishedJobId);
     }
 
+    [Fact]
+    public async Task GetPublishedAssignmentsBySessionIdAsync_ReturnsOnlyPublishedForSessionOrderedByCreatedAtDesc()
+    {
+        await using var context = CreateDbContext();
+        var repository = new AssignmentRepository(context);
+
+        var sessionId = Guid.NewGuid();
+        var otherSessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var newer = new Assignment
+        {
+            AssignmentId = Guid.NewGuid(),
+            ClassId = classId,
+            SessionId = sessionId,
+            Title = "Newer",
+            Status = AssignmentStatuses.Published,
+            CreatedAt = DateTime.UtcNow.AddHours(-1)
+        };
+        var older = new Assignment
+        {
+            AssignmentId = Guid.NewGuid(),
+            ClassId = classId,
+            SessionId = sessionId,
+            Title = "Older",
+            Status = AssignmentStatuses.Published,
+            CreatedAt = DateTime.UtcNow.AddHours(-3)
+        };
+
+        context.Assignments.AddRange(
+            newer,
+            older,
+            new Assignment
+            {
+                AssignmentId = Guid.NewGuid(),
+                ClassId = classId,
+                SessionId = sessionId,
+                Title = "Draft",
+                Status = AssignmentStatuses.Draft,
+                CreatedAt = DateTime.UtcNow
+            },
+            new Assignment
+            {
+                AssignmentId = Guid.NewGuid(),
+                ClassId = classId,
+                SessionId = sessionId,
+                Title = "Closed",
+                Status = AssignmentStatuses.Closed,
+                CreatedAt = DateTime.UtcNow
+            },
+            new Assignment
+            {
+                AssignmentId = Guid.NewGuid(),
+                ClassId = classId,
+                SessionId = otherSessionId,
+                Title = "Other session",
+                Status = AssignmentStatuses.Published,
+                CreatedAt = DateTime.UtcNow
+            });
+
+        await context.SaveChangesAsync();
+
+        var result = await repository.GetPublishedAssignmentsBySessionIdAsync(sessionId);
+
+        result.Select(a => a.AssignmentId).Should().Equal(newer.AssignmentId, older.AssignmentId);
+    }
+
     private static ApplicationDbContext CreateDbContext()
     {
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()

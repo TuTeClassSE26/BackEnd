@@ -24,6 +24,7 @@ public sealed class ScheduleService(
     IClassRepository classRepository,
     IUserRepository userRepository,
     IUnitOfWork unitOfWork,
+    IAssignmentRepository assignmentRepository,
     IValidator<UpdateSessionInput> updateSessionInputValidator,
     IValidator<UpdateSessionStatusInput> updateSessionStatusInputValidator,
     IValidator<UpdatePatternInput> updatePatternInputValidator,
@@ -109,7 +110,7 @@ public sealed class ScheduleService(
             session.SessionId,
             session.ClassId);
 
-        return MapSessionDetail(session);
+        return await MapSessionDetailAsync(session, cancellationToken);
     }
 
     public async Task<DeleteSessionResultDto> DeleteSessionAsync(
@@ -295,7 +296,7 @@ public sealed class ScheduleService(
             session.StartDateTime,
             session.EndDateTime);
 
-        return MapSessionDetail(session);
+        return await MapSessionDetailAsync(session, cancellationToken);
     }
 
     public async Task<SessionDetailDto> UpdateSessionStatusAsync(
@@ -330,7 +331,7 @@ public sealed class ScheduleService(
         var effectiveStatus = ResolveEffectiveStatus(session);
         if (string.Equals(effectiveStatus, targetStatusValue, StringComparison.Ordinal))
         {
-            return MapSessionDetail(session);
+            return await MapSessionDetailAsync(session, cancellationToken);
         }
 
         if (string.Equals(effectiveStatus, SessionStatus.Completed.ToString(), StringComparison.Ordinal) ||
@@ -398,7 +399,7 @@ public sealed class ScheduleService(
             session.ClassId,
             session.Status);
 
-        return MapSessionDetail(session);
+        return await MapSessionDetailAsync(session, cancellationToken);
     }
 
     #endregion
@@ -1678,8 +1679,15 @@ public sealed class ScheduleService(
 
     #region Ánh xạ DTO và chuẩn hóa dữ liệu
 
-    private SessionDetailDto MapSessionDetail(ClassSession session)
-        => new(
+    private async Task<SessionDetailDto> MapSessionDetailAsync(
+        ClassSession session,
+        CancellationToken cancellationToken)
+    {
+        var assignments = await assignmentRepository.GetPublishedAssignmentsBySessionIdAsync(
+            session.SessionId,
+            cancellationToken);
+
+        return new SessionDetailDto(
             session.SessionId,
             session.ClassId,
             session.Class.ClassName,
@@ -1699,7 +1707,17 @@ public sealed class ScheduleService(
                     session.Lesson.LessonId,
                     session.Lesson.Title,
                     session.Lesson.ContentSummary,
-                    session.Lesson.TeacherNote));
+                    session.Lesson.TeacherNote),
+            assignments.Select(assignment => new SessionAssignmentSummaryDto(
+                AssignmentId: assignment.AssignmentId,
+                Title: assignment.Title,
+                IsExam: assignment.IsExam,
+                AssignmentType: assignment.AssignmentType,
+                Deadline: assignment.Deadline,
+                DurationMinutes: assignment.DurationMinutes,
+                TotalScore: assignment.TotalScore,
+                Status: assignment.Status)).ToList());
+    }
 
     private string ResolveEffectiveStatus(ClassSession session)
     {

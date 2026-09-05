@@ -24,6 +24,7 @@ public sealed class ExamImportServiceTests
     private readonly Mock<IUserRepository> _userRepositoryMock = new();
     private readonly Mock<ISubjectRepository> _subjectRepositoryMock = new();
     private readonly Mock<IScheduleRepository> _scheduleRepositoryMock = new();
+    private readonly Mock<IClassRepository> _classRepositoryMock = new();
     private readonly Mock<IExamImportJobRepository> _examImportJobRepositoryMock = new();
     private readonly Mock<IOutboxRepository> _outboxRepositoryMock = new();
     private readonly Mock<IUnitOfWork> _unitOfWorkMock = new();
@@ -54,6 +55,7 @@ public sealed class ExamImportServiceTests
             _userRepositoryMock.Object,
             _subjectRepositoryMock.Object,
             _scheduleRepositoryMock.Object,
+            _classRepositoryMock.Object,
             _examImportJobRepositoryMock.Object,
             _outboxRepositoryMock.Object,
             _unitOfWorkMock.Object,
@@ -1016,6 +1018,110 @@ public sealed class ExamImportServiceTests
         result.PreviewAvailable.Should().BeTrue();
         result.Error.Should().BeNull();
         result.CompletedAt.Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task GetDraftsByClass_EmptyClassId_ThrowsBadRequest()
+    {
+        var act = () => _service.GetDraftsByClassAsync(Guid.Empty);
+
+        await act.Should().ThrowAsync<BadRequestException>();
+    }
+
+    [Fact]
+    public async Task GetDraftsByClass_ClassNotFound_ThrowsNotFound()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        SetupAuthenticatedTeacher(userId, teacherId);
+        _classRepositoryMock
+            .Setup(repository => repository.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ClassEntity?)null);
+
+        var act = () => _service.GetDraftsByClassAsync(classId);
+
+        await act.Should().ThrowAsync<NotFoundException>();
+    }
+
+    [Fact]
+    public async Task GetDraftsByClass_ClassOwnedByOtherTeacher_ThrowsForbidden()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        SetupAuthenticatedTeacher(userId, teacherId);
+        _classRepositoryMock
+            .Setup(repository => repository.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                TeacherId = Guid.NewGuid(),
+                ClassName = "Other class"
+            });
+
+        var act = () => _service.GetDraftsByClassAsync(classId);
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task GetDraftsByClass_ReturnsMappedDraftsWithoutQuestions()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var jobId = Guid.NewGuid();
+        var createdAt = DateTime.UtcNow.AddHours(-2);
+        SetupAuthenticatedTeacher(userId, teacherId);
+        _classRepositoryMock
+            .Setup(repository => repository.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                TeacherId = teacherId,
+                ClassName = "Lớp Toán 10A"
+            });
+
+        _examImportJobRepositoryMock
+            .Setup(repository => repository.GetDraftsByClassIdAsync(
+                classId,
+                teacherId,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new ExamImportJob
+                {
+                    JobId = jobId,
+                    TeacherId = teacherId,
+                    SessionId = sessionId,
+                    ExamName = "Kiểm tra chương 3",
+                    Status = ExamImportStatus.ReviewRequired,
+                    CreatedAt = createdAt,
+                    Session = new ClassSession
+                    {
+                        SessionId = sessionId,
+                        ClassId = classId,
+                        StartDateTime = DateTime.UtcNow.AddDays(1),
+                        EndDateTime = DateTime.UtcNow.AddDays(1).AddHours(1),
+                        Status = SessionStatus.Scheduled.ToString()
+                    }
+                }
+            ]);
+
+        var result = await _service.GetDraftsByClassAsync(classId);
+
+        result.Should().ContainSingle();
+        result[0].JobId.Should().Be(jobId);
+        result[0].ClassId.Should().Be(classId);
+        result[0].SessionId.Should().Be(sessionId);
+        result[0].ExamName.Should().Be("Kiểm tra chương 3");
+        result[0].Status.Should().Be(nameof(ExamImportStatus.ReviewRequired));
+        result[0].CreatedAt.Should().Be(createdAt);
+        result[0].Session.Should().NotBeNull();
+        result[0].Session!.Status.Should().Be(SessionStatus.Scheduled.ToString());
+        result[0].Session.Lesson.Should().BeNull();
     }
 
     [Theory]

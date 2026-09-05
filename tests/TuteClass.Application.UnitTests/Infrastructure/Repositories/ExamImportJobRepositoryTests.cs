@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Domain.Entities.ExamImports;
+using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Repositories;
@@ -210,5 +211,108 @@ public sealed class ExamImportJobRepositoryTests
         var persisted = await readRepository.GetByIdAsync(jobId, asNoTracking: true);
 
         persisted.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetDraftsByClassIdAsync_ReturnsOnlyReviewRequiredAndVerifiedForTeacherOrderedByCreatedAtDesc()
+    {
+        await using var context = CreateDbContext();
+        var repository = new ExamImportJobRepository(context);
+
+        var teacherId = Guid.NewGuid();
+        var otherTeacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var otherClassId = Guid.NewGuid();
+        var sessionInClass = Guid.NewGuid();
+        var otherSessionInClass = Guid.NewGuid();
+        var sessionOtherClass = Guid.NewGuid();
+
+        context.ClassSessions.AddRange(
+            new ClassSession { SessionId = sessionInClass, ClassId = classId },
+            new ClassSession { SessionId = otherSessionInClass, ClassId = classId },
+            new ClassSession { SessionId = sessionOtherClass, ClassId = otherClassId });
+
+        var newest = new ExamImportJob
+        {
+            JobId = Guid.NewGuid(),
+            TeacherId = teacherId,
+            ExamName = "Verified newest",
+            SubjectId = Guid.NewGuid(),
+            GradeId = ClassGradeLevels.Grade10,
+            SessionId = sessionInClass,
+            OriginalFileName = "a.pdf",
+            Status = ExamImportStatus.Verified,
+            CreatedAt = DateTime.UtcNow.AddHours(-1)
+        };
+        var olderReview = new ExamImportJob
+        {
+            JobId = Guid.NewGuid(),
+            TeacherId = teacherId,
+            ExamName = "Review older",
+            SubjectId = Guid.NewGuid(),
+            GradeId = ClassGradeLevels.Grade10,
+            SessionId = otherSessionInClass,
+            OriginalFileName = "b.pdf",
+            Status = ExamImportStatus.ReviewRequired,
+            CreatedAt = DateTime.UtcNow.AddHours(-3)
+        };
+
+        context.ExamImportJobs.AddRange(
+            newest,
+            olderReview,
+            new ExamImportJob
+            {
+                JobId = Guid.NewGuid(),
+                TeacherId = teacherId,
+                ExamName = "Published",
+                SubjectId = Guid.NewGuid(),
+                GradeId = ClassGradeLevels.Grade10,
+                SessionId = sessionInClass,
+                OriginalFileName = "c.pdf",
+                Status = ExamImportStatus.Published,
+                CreatedAt = DateTime.UtcNow
+            },
+            new ExamImportJob
+            {
+                JobId = Guid.NewGuid(),
+                TeacherId = teacherId,
+                ExamName = "Processing",
+                SubjectId = Guid.NewGuid(),
+                GradeId = ClassGradeLevels.Grade10,
+                SessionId = sessionInClass,
+                OriginalFileName = "d.pdf",
+                Status = ExamImportStatus.Processing,
+                CreatedAt = DateTime.UtcNow
+            },
+            new ExamImportJob
+            {
+                JobId = Guid.NewGuid(),
+                TeacherId = otherTeacherId,
+                ExamName = "Other teacher",
+                SubjectId = Guid.NewGuid(),
+                GradeId = ClassGradeLevels.Grade10,
+                SessionId = sessionInClass,
+                OriginalFileName = "e.pdf",
+                Status = ExamImportStatus.ReviewRequired,
+                CreatedAt = DateTime.UtcNow
+            },
+            new ExamImportJob
+            {
+                JobId = Guid.NewGuid(),
+                TeacherId = teacherId,
+                ExamName = "Other class",
+                SubjectId = Guid.NewGuid(),
+                GradeId = ClassGradeLevels.Grade10,
+                SessionId = sessionOtherClass,
+                OriginalFileName = "f.pdf",
+                Status = ExamImportStatus.ReviewRequired,
+                CreatedAt = DateTime.UtcNow
+            });
+
+        await context.SaveChangesAsync();
+
+        var drafts = await repository.GetDraftsByClassIdAsync(classId, teacherId);
+
+        drafts.Select(job => job.JobId).Should().Equal(newest.JobId, olderReview.JobId);
     }
 }
