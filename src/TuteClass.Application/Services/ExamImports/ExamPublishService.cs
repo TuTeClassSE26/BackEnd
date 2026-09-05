@@ -105,7 +105,6 @@ public sealed class ExamPublishService(
         ExamImportResultLoader.ValidateQuestionsForPublication(mergedQuestions);
 
         var assignmentId = Guid.NewGuid();
-        var totalScore = mergedQuestions.Sum(q => q.Score);
         var deadlineUtc = NormalizeUtc(input.Deadline);
 
         var assignment = new Assignment
@@ -123,7 +122,7 @@ public sealed class ExamPublishService(
             AIGenerated = true,
             Deadline = deadlineUtc,
             DurationMinutes = input.DurationMinutes,
-            TotalScore = totalScore,
+            TotalScore = ExamImportScoreRules.RequiredTotalScore,
             CreatedByTeacherId = teacher.TeacherId,
             Status = AssignmentStatuses.Published,
             CreatedAt = DateTime.UtcNow,
@@ -145,6 +144,11 @@ public sealed class ExamPublishService(
 
             foreach (var opt in mq.Choices)
             {
+                if (!string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                {
+                    break;
+                }
+
                 var questionOption = new AssignmentQuestionOption
                 {
                     OptionId = Guid.NewGuid(),
@@ -239,7 +243,7 @@ public sealed class ExamPublishService(
             deadlineUtc,
             input.DurationMinutes,
             assignment.Questions.Count,
-            totalScore,
+            ExamImportScoreRules.RequiredTotalScore,
             teacher.TeacherId);
 
         return ToPublishedResult(job, assignment);

@@ -410,7 +410,7 @@ public sealed class ExamImportReviewServiceTests
         var input = new UpdateExamImportQuestionInput(
             Content: "Updated question content",
             QuestionType: "MCQ",
-            Score: 2.0m,
+            Score: 1.0m,
             OrderIndex: 1,
             Explanation: "Updated explanation",
             Choices:
@@ -425,16 +425,151 @@ public sealed class ExamImportReviewServiceTests
         // Assert
         result.Should().NotBeNull();
         result.Content.Should().Be("Updated question content");
-        result.Score.Should().Be(2.0m);
+        result.Score.Should().Be(1.0m);
         result.Choices.Should().HaveCount(2);
 
         _jobRepositoryMock.Verify(j => j.AddCorrectionAsync(It.Is<ExamImportQuestionCorrection>(c =>
             c.JobId == jobId &&
             c.QuestionId == qId &&
             c.Content == "Updated question content" &&
-            c.Score == 2.0m), It.IsAny<CancellationToken>()), Times.Once);
+            c.Score == 1.0m), It.IsAny<CancellationToken>()), Times.Once);
 
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateQuestion_ChangingScore_ThrowsScoreUpdateRequiresBatch()
+    {
+        var jobId = Guid.NewGuid();
+        var qId = Guid.NewGuid();
+        var job = CreateReviewRequiredJob(jobId, _teacherId);
+        var aiResult = new ExamImportParsedResult("Exam", "Toán", "10", 45, 10,
+            [new ExamImportParsedQuestion(qId, 1, "MCQ", "Old content", 1.0m, null,
+                [
+                    new ExamImportParsedChoice(Guid.NewGuid(), "A", true, 1),
+                    new ExamImportParsedChoice(Guid.NewGuid(), "B", false, 2)
+                ], [], null)], []);
+        SetupJobAndStorage(job, aiResult);
+
+        var input = new UpdateExamImportQuestionInput(
+            Content: "Updated",
+            QuestionType: "MCQ",
+            Score: 2.0m,
+            OrderIndex: 1,
+            Explanation: null,
+            Choices:
+            [
+                new UpdateExamImportChoiceInput(Guid.NewGuid(), "Option 1", true, 1),
+                new UpdateExamImportChoiceInput(Guid.NewGuid(), "Option 2", false, 2)
+            ]);
+
+        var act = () => _service.UpdateQuestionAsync(jobId, qId, input);
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("SCORE_UPDATE_REQUIRES_BATCH");
+    }
+
+    [Fact]
+    public async Task UpdateQuestionScores_ValidBatch_UpdatesAllScoresInOneSave()
+    {
+        var jobId = Guid.NewGuid();
+        var q1 = Guid.NewGuid();
+        var q2 = Guid.NewGuid();
+        var job = CreateReviewRequiredJob(jobId, _teacherId);
+        var aiResult = new ExamImportParsedResult("Exam", "Toán", "10", 45, 10,
+            [
+                new ExamImportParsedQuestion(q1, 1, "MCQ", "Q1", 1.0m, null,
+                    [new ExamImportParsedChoice(Guid.NewGuid(), "A", true, 1), new ExamImportParsedChoice(Guid.NewGuid(), "B", false, 2)], [], null),
+                new ExamImportParsedQuestion(q2, 2, "MCQ", "Q2", 1.0m, null,
+                    [new ExamImportParsedChoice(Guid.NewGuid(), "A", true, 1), new ExamImportParsedChoice(Guid.NewGuid(), "B", false, 2)], [], null)
+            ], []);
+        SetupJobAndStorage(job, aiResult);
+
+        var result = await _service.UpdateQuestionScoresAsync(
+            jobId,
+            new UpdateExamImportQuestionScoresInput(
+            [
+                new UpdateExamImportQuestionScoreItemInput(q1, 4.0m),
+                new UpdateExamImportQuestionScoreItemInput(q2, 6.0m)
+            ]));
+
+        result.TotalScore.Should().Be(10.0m);
+        result.Questions.Should().HaveCount(2);
+        _jobRepositoryMock.Verify(
+            j => j.AddCorrectionAsync(It.IsAny<ExamImportQuestionCorrection>(), It.IsAny<CancellationToken>()),
+            Times.Exactly(2));
+        _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateQuestionScores_TotalNotTen_ThrowsAndDoesNotSave()
+    {
+        var jobId = Guid.NewGuid();
+        var q1 = Guid.NewGuid();
+        var job = CreateReviewRequiredJob(jobId, _teacherId);
+        var aiResult = new ExamImportParsedResult("Exam", "Toán", "10", 45, 10,
+            [new ExamImportParsedQuestion(q1, 1, "MCQ", "Q1", 1.0m, null,
+                [new ExamImportParsedChoice(Guid.NewGuid(), "A", true, 1), new ExamImportParsedChoice(Guid.NewGuid(), "B", false, 2)], [], null)], []);
+        SetupJobAndStorage(job, aiResult);
+
+        var act = () => _service.UpdateQuestionScoresAsync(
+            jobId,
+            new UpdateExamImportQuestionScoresInput(
+            [new UpdateExamImportQuestionScoreItemInput(q1, 9.0m)]));
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("TOTAL_SCORE_MUST_EQUAL_TEN");
+        _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ReopenReview_VerifiedJob_TransitionsToReviewRequired()
+    {
+        var jobId = Guid.NewGuid();
+        var job = CreateReviewRequiredJob(jobId, _teacherId);
+        job.Status = ExamImportStatus.Verified;
+        job.CurrentStage = "verified";
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+
+        var result = await _service.ReopenReviewAsync(jobId);
+
+        result.Status.Should().Be("REVIEW_REQUIRED");
+        job.Status.Should().Be(ExamImportStatus.ReviewRequired);
+        _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ReopenReview_PublishedJob_ThrowsAssignmentAlreadyPublished()
+    {
+        var jobId = Guid.NewGuid();
+        var job = CreateReviewRequiredJob(jobId, _teacherId);
+        job.Status = ExamImportStatus.Published;
+        job.AssignmentId = Guid.NewGuid();
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+
+        var act = () => _service.ReopenReviewAsync(jobId);
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("ASSIGNMENT_ALREADY_PUBLISHED");
+    }
+
+    [Fact]
+    public async Task ReopenReview_ReviewRequired_ThrowsInvalidStateTransition()
+    {
+        var jobId = Guid.NewGuid();
+        var job = CreateReviewRequiredJob(jobId, _teacherId);
+        _jobRepositoryMock
+            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(job);
+
+        var act = () => _service.ReopenReviewAsync(jobId);
+
+        var ex = await act.Should().ThrowAsync<BadRequestException>();
+        ex.Which.Code.Should().Be("INVALID_STATE_TRANSITION");
     }
 
     [Fact]
@@ -472,10 +607,13 @@ public sealed class ExamImportReviewServiceTests
         var jobId = Guid.NewGuid();
         var qId = Guid.NewGuid();
         var job = CreateReviewRequiredJob(jobId, _teacherId);
-
-        _jobRepositoryMock
-            .Setup(j => j.GetByIdAsync(jobId, false, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(job);
+        var aiResult = new ExamImportParsedResult("Exam", "Toán", "10", 45, 10,
+            [new ExamImportParsedQuestion(qId, 1, "MCQ", "Question content", 1.0m, null,
+                [
+                    new ExamImportParsedChoice(Guid.NewGuid(), "A", true, 1),
+                    new ExamImportParsedChoice(Guid.NewGuid(), "B", false, 2)
+                ], [], null)], []);
+        SetupJobAndStorage(job, aiResult);
 
         var input = new UpdateExamImportQuestionInput(
             Content: "Question content",
@@ -530,7 +668,7 @@ public sealed class ExamImportReviewServiceTests
 
         var aiResult = new ExamImportParsedResult("Exam", "Toán", "10", 45, 10,
             [
-                new ExamImportParsedQuestion(Guid.NewGuid(), 1, "MCQ", "Câu hỏi 1", 1, null,
+                new ExamImportParsedQuestion(Guid.NewGuid(), 1, "MCQ", "Câu hỏi 1", 10.0m, null,
                     [
                         new ExamImportParsedChoice(Guid.NewGuid(), "A", true, 1),
                         new ExamImportParsedChoice(Guid.NewGuid(), "B", false, 2)
@@ -669,7 +807,7 @@ public sealed class ExamImportReviewServiceTests
             new UpdateExamImportQuestionInput(
                 "Teacher corrected",
                 "MCQ",
-                2,
+                1.0m,
                 1,
                 null,
                 [
@@ -719,7 +857,7 @@ public sealed class ExamImportReviewServiceTests
         var jobId = Guid.NewGuid();
         var job = CreateReviewRequiredJob(jobId, _teacherId);
         var aiResult = new ExamImportParsedResult("Exam", "Toán", "10", 45, 10,
-            [new ExamImportParsedQuestion(Guid.NewGuid(), 1, "MCQ", "Question", 1, null,
+            [new ExamImportParsedQuestion(Guid.NewGuid(), 1, "MCQ", "Question", 10.0m, null,
                 [
                     new ExamImportParsedChoice(Guid.NewGuid(), "A", true, 1),
                     new ExamImportParsedChoice(Guid.NewGuid(), "B", false, 2)
@@ -765,12 +903,16 @@ public sealed class ExamImportReviewServiceTests
         _jobRepositoryMock
             .Setup(j => j.GetByIdAsync(job.JobId, It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(job);
+        _jobRepositoryMock
+            .Setup(j => j.GetCorrectionsByJobIdAsync(job.JobId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
+        _jobRepositoryMock
+            .Setup(j => j.GetCorrectionAsync(job.JobId, It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ExamImportQuestionCorrection?)null);
 
         var json = JsonSerializer.Serialize(parsedResult);
-        var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
-
         _objectStorageServiceMock
             .Setup(s => s.DownloadAsync(job.ResultBucket!, job.ResultKey!, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(stream);
+            .ReturnsAsync(() => new MemoryStream(Encoding.UTF8.GetBytes(json)));
     }
 }

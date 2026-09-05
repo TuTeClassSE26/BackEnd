@@ -230,6 +230,32 @@ public sealed class ExamImportController(
             SourceBlockIds: updated.SourceBlockIds));
     }
 
+    [HttpPut("{jobId:guid}/question-scores")]
+    [ProducesResponseType(typeof(ExamImportQuestionScoresResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ExamImportQuestionScoresResponse>> UpdateQuestionScores(
+        [FromRoute] Guid jobId,
+        [FromBody] UpdateExamImportQuestionScoresRequest request,
+        CancellationToken cancellationToken)
+    {
+        var input = new UpdateExamImportQuestionScoresInput(
+            Questions: (request.Questions ?? []).Select(item =>
+                new UpdateExamImportQuestionScoreItemInput(item.QuestionId, item.Score)).ToList());
+
+        var result = await examImportReviewService.UpdateQuestionScoresAsync(jobId, input, cancellationToken);
+
+        return Ok(new ExamImportQuestionScoresResponse(
+            JobId: result.JobId,
+            TotalScore: result.TotalScore,
+            Questions: result.Questions
+                .Select(item => new ExamImportQuestionScoreItemResponse(item.QuestionId, item.Score))
+                .ToList()));
+    }
+
     [HttpPost("{jobId:guid}/verify")]
     [ProducesResponseType(typeof(ExamImportJobStatusResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -242,6 +268,29 @@ public sealed class ExamImportController(
         CancellationToken cancellationToken)
     {
         var result = await examImportReviewService.VerifyImportAsync(jobId, cancellationToken);
+
+        return Ok(new ExamImportJobStatusResponse(
+            JobId: result.JobId,
+            Status: result.Status,
+            Progress: result.Progress,
+            CurrentStage: result.CurrentStage,
+            PreviewAvailable: result.PreviewAvailable,
+            CompletedAt: result.CompletedAt,
+            Error: null));
+    }
+
+    [HttpPost("{jobId:guid}/reopen-review")]
+    [ProducesResponseType(typeof(ExamImportJobStatusResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ExamImportJobStatusResponse>> ReopenReview(
+        [FromRoute] Guid jobId,
+        CancellationToken cancellationToken)
+    {
+        var result = await examImportReviewService.ReopenReviewAsync(jobId, cancellationToken);
 
         return Ok(new ExamImportJobStatusResponse(
             JobId: result.JobId,

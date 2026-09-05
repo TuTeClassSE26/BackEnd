@@ -20,6 +20,18 @@ public sealed class GradingService : IGradingService
 
         foreach (var question in questions)
         {
+            if (IsEssay(question))
+            {
+                // Essay is never auto-scored; leave Score/Feedback for manual grading.
+                if (!answerMap.TryGetValue(question.QuestionId, out var essayAnswer) ||
+                    string.IsNullOrWhiteSpace(essayAnswer.AnswerText))
+                {
+                    unansweredCount++;
+                }
+
+                continue;
+            }
+
             var questionScore = Math.Max(question.Score, 0.0m);
             totalMaxScore += questionScore;
 
@@ -54,7 +66,8 @@ public sealed class GradingService : IGradingService
 
         var assignmentTotalScore = attempt.Assignment.TotalScore is > 0
             ? attempt.Assignment.TotalScore.Value
-            : totalMaxScore;
+            : questions.Sum(q => Math.Max(q.Score, 0.0m));
+
         decimal finalScore;
         if (totalMaxScore > 0)
         {
@@ -75,4 +88,7 @@ public sealed class GradingService : IGradingService
             UnansweredCount: unansweredCount,
             TotalQuestions: questions.Count);
     }
+
+    private static bool IsEssay(AssignmentQuestion question) =>
+        string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase);
 }

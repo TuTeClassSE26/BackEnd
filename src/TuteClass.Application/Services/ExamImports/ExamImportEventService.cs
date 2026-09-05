@@ -1,7 +1,9 @@
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.ExamImports.Models;
 using TuteClass.Application.Services.ExamImports.Models.AiContracts;
 using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Messaging;
@@ -13,6 +15,8 @@ public sealed class ExamImportEventService(
     IExamImportJobRepository examImportJobRepository,
     IProcessedEventRepository processedEventRepository,
     IUnitOfWork unitOfWork,
+    IObjectStorageService objectStorageService,
+    IOptions<ObjectStorageOptions> storageOptions,
     ILogger<ExamImportEventService> logger) : IExamImportEventService
 {
     private static readonly IReadOnlyDictionary<string, int> StageOrder =
@@ -51,7 +55,7 @@ public sealed class ExamImportEventService(
             evt.JobId,
             evt.DocumentId,
             "PROGRESSED",
-            job => ApplyProgress(job, evt),
+            (job, _) => Task.FromResult(ApplyProgress(job, evt)),
             cancellationToken);
     }
 
@@ -77,7 +81,16 @@ public sealed class ExamImportEventService(
             evt.JobId,
             evt.DocumentId,
             "COMPLETED",
-            job => ApplyCompleted(job, evt),
+            async (job, ct) =>
+            {
+                if (!ApplyCompleted(job, evt))
+                {
+                    return false;
+                }
+
+                await PersistNormalizedScoreCorrectionsAsync(job, ct);
+                return true;
+            },
             cancellationToken);
     }
 
@@ -100,7 +113,7 @@ public sealed class ExamImportEventService(
             evt.JobId,
             evt.DocumentId,
             "FAILED",
-            job => ApplyFailed(job, evt),
+            (job, _) => Task.FromResult(ApplyFailed(job, evt)),
             cancellationToken);
     }
 
@@ -109,7 +122,7 @@ public sealed class ExamImportEventService(
         Guid jobId,
         Guid documentId,
         string eventType,
-        Func<ExamImportJob, bool> apply,
+        Func<ExamImportJob, CancellationToken, Task<bool>> apply,
         CancellationToken cancellationToken)
     {
         await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
@@ -135,7 +148,7 @@ public sealed class ExamImportEventService(
                     throw new ExamImportEventContractException("AI event document ID does not match its import job.");
                 }
 
-                if (apply(job))
+                if (await apply(job, cancellationToken))
                 {
                     examImportJobRepository.Update(job);
                 }
@@ -172,6 +185,73 @@ public sealed class ExamImportEventService(
             await SafeRollbackAsync(transaction, eventId, jobId);
             throw;
         }
+    }
+
+    private async Task PersistNormalizedScoreCorrectionsAsync(
+        ExamImportJob job,
+        CancellationToken cancellationToken)
+    {
+        var existingCorrections = await examImportJobRepository.GetCorrectionsByJobIdAsync(
+            job.JobId,
+            cancellationToken) ?? [];
+        if (existingCorrections.Count > 0)
+        {
+            return;
+        }
+
+        ExamImportParsedResult? parsedResult;
+        try
+        {
+            parsedResult = await ExamImportResultLoader.LoadAndParseResultAsync(
+                job,
+                objectStorageService,
+                storageOptions.Value.BucketName,
+                logger,
+                cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(
+                ex,
+                "Could not load AI result to normalize scores for JobId={JobId}. Review can still proceed after batch score update.",
+                job.JobId);
+            return;
+        }
+
+        var questionCount = parsedResult.Questions?.Count ?? 0;
+        if (questionCount > ExamImportScoreRules.MaxQuestionCount)
+        {
+            // ReviewRequired cannot transition to Failed; overwrite status fields directly
+            // so the teacher sees a terminal failure instead of invalid review scores.
+            job.Status = ExamImportStatus.Failed;
+            job.CurrentStage = "failed";
+            job.Progress = 100;
+            job.ErrorCode = "QUESTION_COUNT_EXCEEDS_SCORE_CAPACITY";
+            job.ErrorMessage =
+                $"Đề thi có {questionCount} câu, vượt quá giới hạn {ExamImportScoreRules.MaxQuestionCount} câu để giữ tổng điểm 10.00 với bước 0.10.";
+            job.CompletedAt ??= DateTime.UtcNow;
+            return;
+        }
+
+        if (questionCount == 0)
+        {
+            return;
+        }
+
+        var corrections = ExamImportResultLoader.BuildNormalizedScoreCorrections(
+            job.JobId,
+            createdByUserId: null,
+            parsedResult.Questions ?? []);
+
+        foreach (var correction in corrections)
+        {
+            await examImportJobRepository.AddCorrectionAsync(correction, cancellationToken);
+        }
+
+        logger.LogInformation(
+            "Normalized exam-import scores persisted: JobId={JobId}, QuestionCount={QuestionCount}",
+            job.JobId,
+            corrections.Count);
     }
 
     private static bool ApplyProgress(ExamImportJob job, ExamImportProgressEvent evt)

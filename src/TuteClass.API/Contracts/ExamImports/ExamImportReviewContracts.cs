@@ -73,3 +73,19 @@ public sealed record PublishExamRequest(
     Guid SessionId,
     DateTime Deadline,
     int? DurationMinutes);
+
+public sealed record UpdateExamImportQuestionScoresRequest(
+    IReadOnlyList<UpdateExamImportQuestionScoreItemRequest> Questions);
+
+public sealed record UpdateExamImportQuestionScoreItemRequest(
+    Guid QuestionId,
+    decimal Score);
+
+public sealed record ExamImportQuestionScoresResponse(
+    Guid JobId,
+    decimal TotalScore,
+    IReadOnlyList<ExamImportQuestionScoreItemResponse> Questions);
+
+public sealed record ExamImportQuestionScoreItemResponse(
+    Guid QuestionId,
+    decimal Score);

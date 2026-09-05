@@ -216,7 +216,7 @@ public sealed class StudentExamService(
                 cancellationToken);
             if (detailedAttempt is not null)
             {
-                await ExpireAttemptAsync(detailedAttempt, expiresAt, cancellationToken);
+                await FinalizeTimedOutAttemptAsync(detailedAttempt, expiresAt, cancellationToken);
             }
 
             throw new ConflictException("Bạn đã hết thời gian cho lượt làm bài này.", "ATTEMPT_ALREADY_COMPLETED");
@@ -321,7 +321,7 @@ public sealed class StudentExamService(
             logger.LogWarning(
                 "Auto-expiring attempt {AttemptId} on questions fetch. StudentId={StudentId}, ExamId={ExamId}",
                 attemptId, student.StudentId, attempt.AssignmentId);
-            attempt = await ExpireAttemptAsync(attempt, expiresAt, cancellationToken);
+            attempt = await FinalizeTimedOutAttemptAsync(attempt, expiresAt, cancellationToken);
         }
 
         // CRITICAL SECURITY: Questions DTO strictly strips IsCorrect, AnswerKey, AI metadata!
@@ -418,9 +418,14 @@ public sealed class StudentExamService(
             if (attempt.Status == AttemptStatuses.InProgress)
             {
                 logger.LogWarning(
-                    "Auto-expiring attempt {AttemptId} on answer save. StudentId={StudentId}, QuestionId={QuestionId}",
+                    "Auto-finalizing attempt {AttemptId} on answer save. StudentId={StudentId}, QuestionId={QuestionId}",
                     attemptId, student.StudentId, questionId);
-                await ExpireAttemptAsync(attempt, expiresAt, cancellationToken);
+                attempt = await FinalizeTimedOutAttemptAsync(attempt, expiresAt, cancellationToken);
+            }
+
+            if (attempt.Status is AttemptStatuses.Submitted or AttemptStatuses.Graded)
+            {
+                throw new BadRequestException("Bài thi đã được nộp, không thể thay đổi câu trả lời.", "ATTEMPT_SUBMITTED");
             }
 
             throw new BadRequestException("Thời gian làm bài đã kết thúc.", "ATTEMPT_EXPIRED");
@@ -432,14 +437,38 @@ public sealed class StudentExamService(
             throw new BadRequestException("Câu hỏi không thuộc đề thi này.", "INVALID_QUESTION");
         }
 
-        if (input.SelectedOptionId.HasValue)
+        var isEssay = string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase);
+        if (isEssay)
         {
-            var choiceExists = question.Options.Any(o => o.OptionId == input.SelectedOptionId.Value);
-            if (!choiceExists)
+            if (input.SelectedOptionId.HasValue)
             {
-                throw new BadRequestException("Phương án lựa chọn không thuộc câu hỏi này.", "INVALID_CHOICE");
+                throw new BadRequestException(
+                    "Câu hỏi tự luận không được chọn phương án.",
+                    "ESSAY_OPTION_NOT_ALLOWED");
             }
         }
+        else
+        {
+            if (!string.IsNullOrWhiteSpace(input.AnswerText))
+            {
+                throw new BadRequestException(
+                    "Câu hỏi trắc nghiệm không được nhập văn bản.",
+                    "MCQ_ANSWER_TEXT_NOT_ALLOWED");
+            }
+
+            if (input.SelectedOptionId.HasValue)
+            {
+                var choiceExists = question.Options.Any(o => o.OptionId == input.SelectedOptionId.Value);
+                if (!choiceExists)
+                {
+                    throw new BadRequestException("Phương án lựa chọn không thuộc câu hỏi này.", "INVALID_CHOICE");
+                }
+            }
+        }
+
+        var normalizedAnswerText = isEssay
+            ? input.AnswerText?.Trim() ?? string.Empty
+            : null;
 
         var existingAnswer = await assignmentRepository.GetStudentAnswerAsync(
             attemptId,
@@ -453,16 +482,16 @@ public sealed class StudentExamService(
                 AnswerId = Guid.NewGuid(),
                 AttemptId = attemptId,
                 QuestionId = questionId,
-                SelectedOptionId = input.SelectedOptionId,
-                AnswerText = input.AnswerText?.Trim(),
+                SelectedOptionId = isEssay ? null : input.SelectedOptionId,
+                AnswerText = normalizedAnswerText,
                 CreatedAt = DateTime.UtcNow
             };
             await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
         }
         else
         {
-            existingAnswer.SelectedOptionId = input.SelectedOptionId;
-            existingAnswer.AnswerText = input.AnswerText?.Trim();
+            existingAnswer.SelectedOptionId = isEssay ? null : input.SelectedOptionId;
+            existingAnswer.AnswerText = normalizedAnswerText;
             existingAnswer.UpdatedAt = DateTime.UtcNow;
             assignmentRepository.UpdateStudentAnswer(existingAnswer);
         }
@@ -554,8 +583,39 @@ public sealed class StudentExamService(
         var expiresAt = ResolveExpiresAt(attempt, attempt.Assignment);
         if (DateTime.UtcNow > expiresAt)
         {
-            var expiredAttempt = await ExpireAttemptAsync(attempt, expiresAt, cancellationToken);
-            return BuildResultDto(expiredAttempt);
+            var expiredOrSubmittedAttempt = await FinalizeTimedOutAttemptAsync(attempt, expiresAt, cancellationToken);
+            return BuildResultDto(expiredOrSubmittedAttempt);
+        }
+
+        if (RequiresManualGrading(attempt.Assignment))
+        {
+            attempt.MarkAsSubmitted(DateTime.UtcNow);
+            attempt.UpdatedAt = DateTime.UtcNow;
+            assignmentRepository.UpdateAttempt(attempt);
+            try
+            {
+                await unitOfWork.SaveChangesAsync(cancellationToken);
+            }
+            catch (TransactionConflictException) when (allowConcurrencyRetry)
+            {
+                unitOfWork.ClearTrackedChanges();
+                return await SubmitAttemptCoreAsync(
+                    attemptId,
+                    allowConcurrencyRetry: false,
+                    cancellationToken);
+            }
+            catch (TransactionConflictException)
+            {
+                throw new ConflictException("Lượt làm bài vừa thay đổi. Vui lòng thử nộp lại.", "SUBMIT_CONFLICT");
+            }
+
+            logger.LogInformation(
+                "Attempt {AttemptId} submitted pending manual grading. StudentId={StudentId}, ExamId={ExamId}",
+                attempt.AttemptId,
+                attempt.StudentId,
+                attempt.AssignmentId);
+
+            return BuildResultDto(attempt);
         }
 
         var gradingResult = gradingService.GradeAttempt(attempt);
@@ -618,7 +678,7 @@ public sealed class StudentExamService(
             var expiresAt = ResolveExpiresAt(attempt, attempt.Assignment);
             if (DateTime.UtcNow > expiresAt)
             {
-                attempt = await ExpireAttemptAsync(attempt, expiresAt, cancellationToken);
+                attempt = await FinalizeTimedOutAttemptAsync(attempt, expiresAt, cancellationToken);
                 return BuildResultDto(attempt);
             }
 
@@ -640,14 +700,46 @@ public sealed class StudentExamService(
     private static StudentAttemptResultDto BuildResultDto(AssignmentAttempt attempt)
     {
         var questions = attempt.Assignment.Questions.ToList();
-        var answerMap = attempt.StudentAnswers.ToDictionary(a => a.QuestionId);
+        var submittedAt = attempt.SubmittedAt ?? attempt.UpdatedAt ?? DateTime.UtcNow;
+        var durationSeconds = (int)Math.Max(0, (submittedAt - attempt.StartedAt).TotalSeconds);
 
+        // Pending manual grading: do not leak scores or correct/wrong breakdowns.
+        if (string.Equals(attempt.Status, AttemptStatuses.Submitted, StringComparison.Ordinal))
+        {
+            return new StudentAttemptResultDto(
+                AttemptId: attempt.AttemptId,
+                ExamId: attempt.AssignmentId,
+                ExamTitle: attempt.Assignment.Title,
+                Status: attempt.Status,
+                Score: null,
+                TotalScore: null,
+                CorrectCount: null,
+                WrongCount: null,
+                UnansweredCount: null,
+                TotalQuestions: questions.Count,
+                StartedAt: attempt.StartedAt,
+                SubmittedAt: attempt.SubmittedAt,
+                DurationSeconds: null);
+        }
+
+        var answerMap = attempt.StudentAnswers.ToDictionary(a => a.QuestionId);
         var correctCount = 0;
         var wrongCount = 0;
         var unansweredCount = 0;
 
         foreach (var q in questions)
         {
+            if (string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!answerMap.TryGetValue(q.QuestionId, out var essayAnswer) ||
+                    string.IsNullOrWhiteSpace(essayAnswer.AnswerText))
+                {
+                    unansweredCount++;
+                }
+
+                continue;
+            }
+
             if (answerMap.TryGetValue(q.QuestionId, out var ans) && ans.SelectedOptionId.HasValue)
             {
                 if (q.Options.Any(option => option.IsCorrect && option.OptionId == ans.SelectedOptionId.Value))
@@ -660,9 +752,6 @@ public sealed class StudentExamService(
                 unansweredCount++;
             }
         }
-
-        var submittedAt = attempt.SubmittedAt ?? attempt.UpdatedAt ?? DateTime.UtcNow;
-        var durationSeconds = (int)Math.Max(0, (submittedAt - attempt.StartedAt).TotalSeconds);
 
         return new StudentAttemptResultDto(
             AttemptId: attempt.AttemptId,
@@ -689,6 +778,11 @@ public sealed class StudentExamService(
         IGradingService gradingService,
         GradingResult? precomputedResult = null)
     {
+        if (string.Equals(attempt.Status, AttemptStatuses.Submitted, StringComparison.Ordinal))
+        {
+            return BuildResultDto(attempt);
+        }
+
         var result = precomputedResult ?? gradingService.GradeAttempt(attempt);
 
         var submittedAt = attempt.SubmittedAt ?? attempt.UpdatedAt ?? DateTime.UtcNow;
@@ -708,6 +802,52 @@ public sealed class StudentExamService(
             StartedAt: attempt.StartedAt,
             SubmittedAt: attempt.SubmittedAt,
             DurationSeconds: durationSeconds);
+    }
+
+    private async Task<AssignmentAttempt> FinalizeTimedOutAttemptAsync(
+        AssignmentAttempt attempt,
+        DateTime expiresAt,
+        CancellationToken cancellationToken,
+        bool allowConcurrencyRetry = true)
+    {
+        if (attempt.Status != AttemptStatuses.InProgress)
+        {
+            return attempt;
+        }
+
+        if (RequiresManualGrading(attempt.Assignment))
+        {
+            attempt.MarkAsSubmitted(expiresAt);
+            attempt.UpdatedAt = DateTime.UtcNow;
+            assignmentRepository.UpdateAttempt(attempt);
+
+            try
+            {
+                await unitOfWork.SaveChangesAsync(cancellationToken);
+                return attempt;
+            }
+            catch (TransactionConflictException) when (allowConcurrencyRetry)
+            {
+                unitOfWork.ClearTrackedChanges();
+                var reloaded = await assignmentRepository.GetAttemptByIdAsync(
+                    attempt.AttemptId,
+                    includeDetails: true,
+                    asNoTracking: false,
+                    cancellationToken);
+                if (reloaded is null)
+                {
+                    throw;
+                }
+
+                return await FinalizeTimedOutAttemptAsync(
+                    reloaded,
+                    expiresAt,
+                    cancellationToken,
+                    allowConcurrencyRetry: false);
+            }
+        }
+
+        return await ExpireAttemptAsync(attempt, expiresAt, cancellationToken, allowConcurrencyRetry);
     }
 
     private async Task<AssignmentAttempt> ExpireAttemptAsync(
@@ -789,6 +929,10 @@ public sealed class StudentExamService(
             "Bài thi không có hạn làm bài hoặc thời lượng hợp lệ.",
             "INVALID_EXAM_DURATION");
     }
+
+    private static bool RequiresManualGrading(Assignment assignment) =>
+        assignment.Questions.Any(question =>
+            string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase));
 
     private static decimal ResolveTotalScore(Assignment assignment) =>
         assignment.TotalScore is > 0
