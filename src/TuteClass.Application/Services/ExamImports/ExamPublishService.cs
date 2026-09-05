@@ -107,11 +107,12 @@ public sealed class ExamPublishService(
         var assignmentId = Guid.NewGuid();
         var deadlineUtc = NormalizeUtc(input.Deadline);
 
+        // Only set FKs — do not attach Class/Teacher navigations. Those entities may already
+        // be tracked (teacher auth / session load) and AddAssignmentAsync would identity-conflict.
         var assignment = new Assignment
         {
             AssignmentId = assignmentId,
             ClassId = selectedSession!.ClassId,
-            Class = selectedSession.Class,
             SessionId = input.SessionId,
             LessonId = selectedSession.Lesson?.LessonId,
             Title = job.ExamName,
