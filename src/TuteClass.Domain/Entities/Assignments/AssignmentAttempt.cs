@@ -54,6 +54,13 @@ public class AssignmentAttempt : SoftDeletableEntity
         };
     }
 
+    public void MarkAsSubmitted(DateTime submittedAt)
+    {
+        TransitionTo(AttemptStatuses.Submitted);
+        SubmittedAt = submittedAt;
+        Score = null;
+    }
+
     public void MarkAsGraded(decimal score, DateTime submittedAt)
     {
         TransitionTo(AttemptStatuses.Submitted);

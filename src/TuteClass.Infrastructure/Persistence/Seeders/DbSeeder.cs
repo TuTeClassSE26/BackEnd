@@ -46,8 +46,9 @@ public sealed class DbSeeder(
         if (history is not null && history.Version == SeedConstants.CurrentVersion)
         {
             logger.LogInformation(
-                "Seed version {Version} already applied. Skipping.",
+                "Seed version {Version} already applied. Running targeted seed repairs only.",
                 history.Version);
+            await RunTargetedSeedRepairsAsync(cancellationToken);
             return;
         }
 
@@ -56,17 +57,20 @@ public sealed class DbSeeder(
             if (!settings.AllowReseed)
             {
                 logger.LogWarning(
-                    "Seed version mismatch (db={DbVersion}, code={CodeVersion}) but AllowReseed=false. Skipping reseed.",
+                    "Seed version mismatch (db={DbVersion}, code={CodeVersion}) but AllowReseed=false. Running targeted seed repairs only (no wipe).",
                     history.Version,
                     SeedConstants.CurrentVersion);
+                await RunTargetedSeedRepairsAsync(cancellationToken);
+                await UpsertSeedHistoryAsync(cancellationToken);
                 return;
             }
 
+            // Incremental reseed: re-run idempotent seeders without wiping seed-owned rows.
+            // Avoids deleting teacher/student demo progress when only seed metadata (e.g. SessionId) changed.
             logger.LogWarning(
-                "Seed version mismatch (db={DbVersion}, code={CodeVersion}). Wiping seed-owned data and reseeding.",
+                "Seed version mismatch (db={DbVersion}, code={CodeVersion}). AllowReseed=true — applying incremental seeders without wipe.",
                 history.Version,
                 SeedConstants.CurrentVersion);
-            await WipeSeedOwnedDataAsync(cancellationToken);
         }
         else
         {
@@ -83,6 +87,19 @@ public sealed class DbSeeder(
 
         await UpsertSeedHistoryAsync(cancellationToken);
         logger.LogInformation("Database seed completed. Version={Version}", SeedConstants.CurrentVersion);
+    }
+
+    /// <summary>
+    /// Idempotent repairs for fixed seed IDs only (e.g. SessionId on published demo exam).
+    /// Does not upload AI artifacts or wipe tables — safe on every startup when version already applied.
+    /// </summary>
+    private async Task RunTargetedSeedRepairsAsync(CancellationToken cancellationToken)
+    {
+        foreach (var seeder in seeders.OfType<AssignmentSeeder>().OrderBy(s => s.Order))
+        {
+            logger.LogInformation("Running targeted repair via {Seeder}...", seeder.GetType().Name);
+            await seeder.SeedAsync(db, cancellationToken);
+        }
     }
 
     private async Task WipeSeedOwnedDataAsync(CancellationToken cancellationToken)

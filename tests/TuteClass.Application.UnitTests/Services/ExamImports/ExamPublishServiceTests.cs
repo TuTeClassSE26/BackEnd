@@ -111,7 +111,7 @@ public sealed class ExamPublishServiceTests
                     OrderIndex: 1,
                     QuestionType: "MCQ",
                     Content: "2 + 2 = ?",
-                    Score: 5.0m,
+                    Score: 10.0m,
                     Explanation: null,
                     Choices:
                     [
@@ -132,6 +132,9 @@ public sealed class ExamPublishServiceTests
         _jobRepositoryMock
             .Setup(j => j.GetByIdAsync(job.JobId, It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(job);
+        _jobRepositoryMock
+            .Setup(j => j.GetCorrectionsByJobIdAsync(job.JobId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
 
         _scheduleRepositoryMock
             .Setup(s => s.GetSessionWithDetailsAsync(It.IsAny<Guid>(), true, It.IsAny<CancellationToken>()))

@@ -146,6 +146,8 @@ public sealed class ExamDay2EndToEndTests
             .ReturnsAsync((Guid jId, Guid qId, CancellationToken _) => corrections.FirstOrDefault(c => c.JobId == jId && c.QuestionId == qId));
         jobRepoMock.Setup(j => j.AddCorrectionAsync(It.IsAny<ExamImportQuestionCorrection>(), It.IsAny<CancellationToken>()))
             .Callback<ExamImportQuestionCorrection, CancellationToken>((c, _) => corrections.Add(c));
+        jobRepoMock.Setup(j => j.UpdateCorrection(It.IsAny<ExamImportQuestionCorrection>()));
+        jobRepoMock.Setup(j => j.Update(It.IsAny<ExamImportJob>()));
 
         var scheduleRepoMock = new Mock<IScheduleRepository>();
         scheduleRepoMock.Setup(s => s.GetSessionWithDetailsAsync(sessionId, It.IsAny<bool>(), It.IsAny<CancellationToken>()))
@@ -193,6 +195,7 @@ public sealed class ExamDay2EndToEndTests
             teacherCurrentUser.Object,
             userRepoMock.Object,
             jobRepoMock.Object,
+            Mock.Of<IAssignmentRepository>(),
             unitOfWorkMock.Object,
             storageMock.Object,
             storageOptions,
@@ -223,6 +226,14 @@ public sealed class ExamDay2EndToEndTests
 
         var updatedQ2 = await reviewService.UpdateQuestionAsync(jobId, q2Id, updateQ2Input);
         updatedQ2.Choices.First(c => c.Content.Contains("0, +")).IsCorrect.Should().BeTrue();
+
+        await reviewService.UpdateQuestionScoresAsync(
+            jobId,
+            new UpdateExamImportQuestionScoresInput(
+            [
+                new UpdateExamImportQuestionScoreItemInput(q1Id, 5.0m),
+                new UpdateExamImportQuestionScoreItemInput(q2Id, 5.0m)
+            ]));
 
         // -------------------------------------------------------------
         // Step 3: Teacher Verify
@@ -318,11 +329,11 @@ public sealed class ExamDay2EndToEndTests
         reloadedAttempt.SavedAnswers.First(a => a.QuestionId == publishedQ1.QuestionId).SelectedOptionId.Should().Be(publishedQ1CorrectChoice);
 
         // -------------------------------------------------------------
-        // Step 10: Student Submits Attempt & Auto-Grades (2/2 Score)
+        // Step 10: Student Submits Attempt & Auto-Grades (10/10 Score)
         // -------------------------------------------------------------
         var submitResult = await studentExamService.SubmitAttemptAsync(attemptId);
         submitResult.Status.Should().Be(AttemptStatuses.Graded);
-        submitResult.Score.Should().Be(2.0m);
+        submitResult.Score.Should().Be(10.0m);
         submitResult.CorrectCount.Should().Be(2);
         submitResult.WrongCount.Should().Be(0);
         submitResult.UnansweredCount.Should().Be(0);
@@ -331,14 +342,14 @@ public sealed class ExamDay2EndToEndTests
         // Step 11: Idempotent Double Submit
         // -------------------------------------------------------------
         var doubleSubmitResult = await studentExamService.SubmitAttemptAsync(attemptId);
-        doubleSubmitResult.Score.Should().Be(2.0m);
+        doubleSubmitResult.Score.Should().Be(10.0m);
         doubleSubmitResult.Status.Should().Be(AttemptStatuses.Graded);
 
         // -------------------------------------------------------------
         // Step 12: Student Views Result API
         // -------------------------------------------------------------
         var finalResult = await studentExamService.GetAttemptResultAsync(attemptId);
-        finalResult.Score.Should().Be(2.0m);
+        finalResult.Score.Should().Be(10.0m);
         finalResult.TotalQuestions.Should().Be(2);
         finalResult.CorrectCount.Should().Be(2);
     }

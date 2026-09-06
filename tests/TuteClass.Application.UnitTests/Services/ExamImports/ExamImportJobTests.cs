@@ -76,6 +76,13 @@ public sealed class ExamImportJobTests
         job.Progress.Should().Be(100);
         job.CurrentStage.Should().Be("verified");
 
+        // 4b. Verified -> ReviewRequired (reopen)
+        job.MarkAsReopenedForReview();
+        job.Status.Should().Be(ExamImportStatus.ReviewRequired);
+        job.CurrentStage.Should().Be("reviewRequired");
+
+        job.MarkAsVerified();
+
         // 5. Verified -> Published
         job.MarkAsPublished();
         job.Status.Should().Be(ExamImportStatus.Published);

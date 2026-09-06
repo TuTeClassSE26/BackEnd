@@ -279,6 +279,8 @@ public sealed class ExamImportEventMessageProcessorTests
             Mock.Of<IExamImportJobRepository>(),
             Mock.Of<IProcessedEventRepository>(),
             Mock.Of<IUnitOfWork>(),
+            Mock.Of<IObjectStorageService>(),
+            Microsoft.Extensions.Options.Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
             Mock.Of<ILogger<ExamImportEventService>>());
         return new ExamImportEventMessageProcessor(eventService);
     }

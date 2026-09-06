@@ -105,14 +105,14 @@ public sealed class ExamPublishService(
         ExamImportResultLoader.ValidateQuestionsForPublication(mergedQuestions);
 
         var assignmentId = Guid.NewGuid();
-        var totalScore = mergedQuestions.Sum(q => q.Score);
         var deadlineUtc = NormalizeUtc(input.Deadline);
 
+        // Only set FKs — do not attach Class/Teacher navigations. Those entities may already
+        // be tracked (teacher auth / session load) and AddAssignmentAsync would identity-conflict.
         var assignment = new Assignment
         {
             AssignmentId = assignmentId,
             ClassId = selectedSession!.ClassId,
-            Class = selectedSession.Class,
             SessionId = input.SessionId,
             LessonId = selectedSession.Lesson?.LessonId,
             Title = job.ExamName,
@@ -123,7 +123,7 @@ public sealed class ExamPublishService(
             AIGenerated = true,
             Deadline = deadlineUtc,
             DurationMinutes = input.DurationMinutes,
-            TotalScore = totalScore,
+            TotalScore = ExamImportScoreRules.RequiredTotalScore,
             CreatedByTeacherId = teacher.TeacherId,
             Status = AssignmentStatuses.Published,
             CreatedAt = DateTime.UtcNow,
@@ -145,6 +145,11 @@ public sealed class ExamPublishService(
 
             foreach (var opt in mq.Choices)
             {
+                if (!string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                {
+                    break;
+                }
+
                 var questionOption = new AssignmentQuestionOption
                 {
                     OptionId = Guid.NewGuid(),
@@ -239,7 +244,7 @@ public sealed class ExamPublishService(
             deadlineUtc,
             input.DurationMinutes,
             assignment.Questions.Count,
-            totalScore,
+            ExamImportScoreRules.RequiredTotalScore,
             teacher.TeacherId);
 
         return ToPublishedResult(job, assignment);

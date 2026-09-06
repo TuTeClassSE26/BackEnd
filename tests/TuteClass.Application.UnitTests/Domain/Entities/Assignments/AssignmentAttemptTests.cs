@@ -7,6 +7,20 @@ namespace TuteClass.Application.UnitTests.Domain.Entities.Assignments;
 public sealed class AssignmentAttemptTests
 {
     [Fact]
+    public void MarkAsSubmitted_InProgress_ClearsScoreAndKeepsSubmitted()
+    {
+        var submittedAt = DateTime.UtcNow;
+        var attempt = new AssignmentAttempt { Status = AttemptStatuses.InProgress };
+
+        attempt.MarkAsSubmitted(submittedAt);
+
+        attempt.Status.Should().Be(AttemptStatuses.Submitted);
+        attempt.Score.Should().BeNull();
+        attempt.SubmittedAt.Should().Be(submittedAt);
+        attempt.CanTransitionTo(AttemptStatuses.Graded).Should().BeTrue();
+    }
+
+    [Fact]
     public void MarkAsGraded_InProgress_UsesSubmittedThenGradedWorkflow()
     {
         var submittedAt = DateTime.UtcNow;

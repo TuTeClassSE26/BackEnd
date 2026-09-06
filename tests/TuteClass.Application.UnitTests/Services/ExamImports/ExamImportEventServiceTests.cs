@@ -44,11 +44,18 @@ public sealed class ExamImportEventServiceTests
         _transactionMock
             .Setup(transaction => transaction.RollbackAsync(It.IsAny<CancellationToken>()))
             .Returns(Task.CompletedTask);
+        _jobRepositoryMock
+            .Setup(repository => repository.GetCorrectionsByJobIdAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
 
         _service = new ExamImportEventService(
             _jobRepositoryMock.Object,
             _processedEventRepositoryMock.Object,
             _unitOfWorkMock.Object,
+            Mock.Of<IObjectStorageService>(),
+            Microsoft.Extensions.Options.Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
             _loggerMock.Object);
     }
 

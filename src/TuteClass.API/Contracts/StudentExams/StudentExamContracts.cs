@@ -77,12 +77,12 @@ public sealed record StudentAttemptResultResponse(
     Guid ExamId,
     string ExamTitle,
     string Status,
-    decimal Score,
-    decimal TotalScore,
-    int CorrectCount,
-    int WrongCount,
-    int UnansweredCount,
+    decimal? Score,
+    decimal? TotalScore,
+    int? CorrectCount,
+    int? WrongCount,
+    int? UnansweredCount,
     int TotalQuestions,
     DateTime StartedAt,
     DateTime? SubmittedAt,
-    int DurationSeconds);
+    int? DurationSeconds);

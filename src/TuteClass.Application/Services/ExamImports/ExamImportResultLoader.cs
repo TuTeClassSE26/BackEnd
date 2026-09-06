@@ -298,6 +298,8 @@ public static class ExamImportResultLoader
             throw new BadRequestException("Đề thi không có câu hỏi nào để xác nhận.", "NO_QUESTIONS");
         }
 
+        ExamImportScoreRules.EnsureQuestionCountWithinCapacity(questions.Count);
+
         if (questions.GroupBy(question => question.OrderIndex).Any(group => group.Count() > 1))
         {
             throw new BadRequestException("Thứ tự câu hỏi bị trùng lặp.", "DUPLICATE_QUESTION_ORDER");
@@ -313,50 +315,96 @@ public static class ExamImportResultLoader
                     "INVALID_QUESTION");
             }
 
-            if (!string.Equals(question.QuestionType, "MCQ", StringComparison.Ordinal))
+            if (string.Equals(question.QuestionType, "ESSAY", StringComparison.Ordinal))
+            {
+                if (question.Choices.Count > 0)
+                {
+                    throw new BadRequestException(
+                        $"Câu hỏi tự luận thứ {question.OrderIndex} không được có phương án lựa chọn.",
+                        "ESSAY_CHOICES_NOT_ALLOWED");
+                }
+            }
+            else if (string.Equals(question.QuestionType, "MCQ", StringComparison.Ordinal))
+            {
+                if (question.Choices.Count < 2 || question.Choices.Any(choice => string.IsNullOrWhiteSpace(choice.Content)))
+                {
+                    throw new BadRequestException(
+                        $"Câu hỏi thứ {question.OrderIndex} phải có ít nhất 2 phương án hợp lệ.",
+                        "INVALID_CHOICES");
+                }
+
+                if (question.Choices.GroupBy(choice => choice.OptionId).Any(group => group.Count() > 1) ||
+                    question.Choices.GroupBy(choice => choice.OrderIndex).Any(group => group.Count() > 1) ||
+                    question.Choices.Any(choice => choice.OrderIndex <= 0))
+                {
+                    throw new BadRequestException(
+                        $"Phương án của câu hỏi thứ {question.OrderIndex} có mã hoặc thứ tự không hợp lệ.",
+                        "INVALID_CHOICE_ID_OR_ORDER");
+                }
+
+                if (question.Choices.Count(choice => choice.IsCorrect) != 1)
+                {
+                    throw new BadRequestException(
+                        $"Câu hỏi thứ {question.OrderIndex} phải có đúng một đáp án đúng.",
+                        "INVALID_CORRECT_ANSWER_COUNT");
+                }
+            }
+            else
             {
                 throw new BadRequestException(
-                    $"Câu hỏi thứ {question.OrderIndex} có loại chưa được hỗ trợ chấm tự động.",
+                    $"Câu hỏi thứ {question.OrderIndex} có loại chưa được hỗ trợ.",
                     "UNSUPPORTED_QUESTION_TYPE");
             }
 
-            if (question.Score is <= 0 or > 999.99m)
+            if (!ExamImportScoreRules.IsValidScoreIncrement(question.Score))
             {
                 throw new BadRequestException(
-                    $"Điểm của câu hỏi thứ {question.OrderIndex} không hợp lệ.",
-                    "INVALID_QUESTION_SCORE");
-            }
-
-            if (question.Choices.Count < 2 || question.Choices.Any(choice => string.IsNullOrWhiteSpace(choice.Content)))
-            {
-                throw new BadRequestException(
-                    $"Câu hỏi thứ {question.OrderIndex} phải có ít nhất 2 phương án hợp lệ.",
-                    "INVALID_CHOICES");
-            }
-
-            if (question.Choices.GroupBy(choice => choice.OptionId).Any(group => group.Count() > 1) ||
-                question.Choices.GroupBy(choice => choice.OrderIndex).Any(group => group.Count() > 1) ||
-                question.Choices.Any(choice => choice.OrderIndex <= 0))
-            {
-                throw new BadRequestException(
-                    $"Phương án của câu hỏi thứ {question.OrderIndex} có mã hoặc thứ tự không hợp lệ.",
-                    "INVALID_CHOICE_ID_OR_ORDER");
-            }
-
-            if (question.Choices.Count(choice => choice.IsCorrect) != 1)
-            {
-                throw new BadRequestException(
-                    $"Câu hỏi thứ {question.OrderIndex} phải có đúng một đáp án đúng.",
-                    "INVALID_CORRECT_ANSWER_COUNT");
+                    $"Điểm của câu hỏi thứ {question.OrderIndex} phải lớn hơn 0, không vượt quá {ExamImportScoreRules.RequiredTotalScore:0.00} và là bội số của {ExamImportScoreRules.ScoreIncrement:0.00}.",
+                    "INVALID_SCORE_INCREMENT");
             }
 
             totalScore += question.Score;
         }
 
-        if (totalScore > 999.99m)
+        ExamImportScoreRules.EnsureTotalEqualsTen(totalScore);
+    }
+
+    /// <summary>
+    /// Builds score-seed corrections from the AI snapshot so normalized scores are durable.
+    /// </summary>
+    public static IReadOnlyList<ExamImportQuestionCorrection> BuildNormalizedScoreCorrections(
+        Guid jobId,
+        Guid? createdByUserId,
+        IReadOnlyList<ExamImportParsedQuestion> parsedQuestions)
+    {
+        var merged = MergeQuestionsWithCorrections(jobId, parsedQuestions, [], resultIssues: null);
+        ExamImportScoreRules.EnsureQuestionCountWithinCapacity(merged.Count);
+
+        var normalizedScores = ExamImportScoreRules.NormalizeScoresToTen(
+            merged.Select(q => (q.QuestionId, q.OrderIndex, q.Score)).ToList());
+
+        var now = DateTime.UtcNow;
+        var corrections = new List<ExamImportQuestionCorrection>(merged.Count);
+        for (var i = 0; i < merged.Count; i++)
         {
-            throw new BadRequestException("Tổng điểm đề thi vượt quá giới hạn cho phép.", "INVALID_TOTAL_SCORE");
+            var question = merged[i];
+            corrections.Add(new ExamImportQuestionCorrection
+            {
+                CorrectionId = Guid.NewGuid(),
+                JobId = jobId,
+                QuestionId = question.QuestionId,
+                Content = question.Content,
+                QuestionType = question.QuestionType,
+                Score = normalizedScores[i],
+                OrderIndex = question.OrderIndex,
+                ChoicesJson = JsonSerializer.Serialize(question.Choices, JsonOptions),
+                Explanation = question.Explanation,
+                CreatedAt = now,
+                CreatedByUserId = createdByUserId
+            });
         }
+
+        return corrections;
     }
 
     private static Guid CreateDeterministicId(Guid namespaceId, string scope, int index)

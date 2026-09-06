@@ -12,5 +12,12 @@ public interface IExamImportReviewService
         UpdateExamImportQuestionInput input,
         CancellationToken cancellationToken = default);
 
+    Task<ExamImportQuestionScoresDto> UpdateQuestionScoresAsync(
+        Guid jobId,
+        UpdateExamImportQuestionScoresInput input,
+        CancellationToken cancellationToken = default);
+
     Task<ExamImportJobStatusDto> VerifyImportAsync(Guid jobId, CancellationToken cancellationToken = default);
+
+    Task<ExamImportJobStatusDto> ReopenReviewAsync(Guid jobId, CancellationToken cancellationToken = default);
 }

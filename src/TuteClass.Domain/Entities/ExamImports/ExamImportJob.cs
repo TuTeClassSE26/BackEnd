@@ -85,6 +85,7 @@ public class ExamImportJob : AuditableEntity
             (ExamImportStatus.Processing, ExamImportStatus.Failed) => true,
 
             (ExamImportStatus.ReviewRequired, ExamImportStatus.Verified) => true,
+            (ExamImportStatus.Verified, ExamImportStatus.ReviewRequired) => true,
             (ExamImportStatus.Verified, ExamImportStatus.Published) => true,
 
             _ => false
@@ -154,6 +155,11 @@ public class ExamImportJob : AuditableEntity
     public void MarkAsVerified()
     {
         TransitionTo(ExamImportStatus.Verified, stage: "verified", progress: 100);
+    }
+
+    public void MarkAsReopenedForReview()
+    {
+        TransitionTo(ExamImportStatus.ReviewRequired, stage: "reviewRequired", progress: 100);
     }
 
     public void MarkAsPublished()
