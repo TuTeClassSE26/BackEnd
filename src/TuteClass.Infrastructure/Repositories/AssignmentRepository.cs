@@ -45,17 +45,60 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
         return await query.FirstOrDefaultAsync(a => a.AssignmentId == assignmentId, cancellationToken);
     }
 
-    public async Task<IReadOnlyList<Assignment>> GetPublishedAssignmentsBySessionIdAsync(
+    public async Task<SessionAssignmentProgressQueryResult> GetPublishedAssignmentProgressBySessionAsync(
+        Guid classId,
         Guid sessionId,
         CancellationToken cancellationToken = default)
     {
-        return await context.Assignments
+        var assignments = await context.Assignments
             .AsNoTracking()
             .Where(a =>
+                a.ClassId == classId &&
                 a.SessionId == sessionId &&
                 a.Status == AssignmentStatuses.Published)
             .OrderByDescending(a => a.CreatedAt)
             .ToListAsync(cancellationToken);
+
+        var totalStudentCount = await context.ClassStudents
+            .AsNoTracking()
+            .CountAsync(
+                classStudent =>
+                    classStudent.ClassId == classId &&
+                    !classStudent.IsDeleted &&
+                    classStudent.Status == ClassStudentStatus.Active.ToString(),
+                cancellationToken);
+
+        if (assignments.Count == 0)
+        {
+            return new SessionAssignmentProgressQueryResult(
+                [],
+                totalStudentCount,
+                new Dictionary<Guid, int>());
+        }
+
+        var assignmentIds = assignments.Select(assignment => assignment.AssignmentId).ToList();
+        var submittedCountByAssignmentId = await context.AssignmentAttempts
+            .AsNoTracking()
+            .Where(attempt => assignmentIds.Contains(attempt.AssignmentId))
+            .GroupBy(attempt => attempt.AssignmentId)
+            .Select(group => new
+            {
+                AssignmentId = group.Key,
+                SubmittedCount = group
+                    .Where(attempt =>
+                        attempt.Status == AttemptStatuses.Submitted ||
+                        attempt.Status == AttemptStatuses.Graded ||
+                        attempt.Status == AttemptStatuses.Expired)
+                    .Select(attempt => attempt.StudentId)
+                    .Distinct()
+                    .Count(),
+            })
+            .ToDictionaryAsync(item => item.AssignmentId, item => item.SubmittedCount, cancellationToken);
+
+        return new SessionAssignmentProgressQueryResult(
+            assignments,
+            totalStudentCount,
+            submittedCountByAssignmentId);
     }
 
     public async Task<TeacherAssignmentListQueryResult> GetTeacherAssignmentsByClassAsync(

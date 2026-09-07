@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
@@ -68,7 +69,7 @@ public sealed class AssignmentRepositoryTests
     }
 
     [Fact]
-    public async Task GetPublishedAssignmentsBySessionIdAsync_ReturnsOnlyPublishedForSessionOrderedByCreatedAtDesc()
+    public async Task GetPublishedAssignmentProgressBySessionAsync_ReturnsPublishedAssignmentsAndSubmissionProgress()
     {
         await using var context = CreateDbContext();
         var repository = new AssignmentRepository(context);
@@ -126,11 +127,25 @@ public sealed class AssignmentRepositoryTests
                 CreatedAt = DateTime.UtcNow
             });
 
+        var submittedStudentId = Guid.NewGuid();
+        context.ClassStudents.AddRange(
+            new ClassStudent { ClassId = classId, StudentId = submittedStudentId, Status = ClassStudentStatus.Active.ToString() },
+            new ClassStudent { ClassId = classId, StudentId = Guid.NewGuid(), Status = ClassStudentStatus.Active.ToString() },
+            new ClassStudent { ClassId = classId, StudentId = Guid.NewGuid(), Status = "Inactive" });
+        context.AssignmentAttempts.AddRange(
+            new AssignmentAttempt { AssignmentId = newer.AssignmentId, StudentId = submittedStudentId, Status = AttemptStatuses.Submitted },
+            new AssignmentAttempt { AssignmentId = newer.AssignmentId, StudentId = submittedStudentId, Status = AttemptStatuses.Graded },
+            new AssignmentAttempt { AssignmentId = newer.AssignmentId, StudentId = Guid.NewGuid(), Status = AttemptStatuses.InProgress },
+            new AssignmentAttempt { AssignmentId = older.AssignmentId, StudentId = Guid.NewGuid(), Status = AttemptStatuses.Expired });
+
         await context.SaveChangesAsync();
 
-        var result = await repository.GetPublishedAssignmentsBySessionIdAsync(sessionId);
+        var result = await repository.GetPublishedAssignmentProgressBySessionAsync(classId, sessionId);
 
-        result.Select(a => a.AssignmentId).Should().Equal(newer.AssignmentId, older.AssignmentId);
+        result.Assignments.Select(a => a.AssignmentId).Should().Equal(newer.AssignmentId, older.AssignmentId);
+        result.TotalStudentCount.Should().Be(2);
+        result.SubmittedCountByAssignmentId[newer.AssignmentId].Should().Be(1);
+        result.SubmittedCountByAssignmentId[older.AssignmentId].Should().Be(1);
     }
 
     private static ApplicationDbContext CreateDbContext()

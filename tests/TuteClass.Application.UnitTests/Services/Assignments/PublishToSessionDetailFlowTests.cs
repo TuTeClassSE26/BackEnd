@@ -132,11 +132,14 @@ public sealed class PublishToSessionDetailFlowTests
             .Callback<Assignment, CancellationToken>((assignment, _) =>
                 assignments[assignment.AssignmentId] = assignment);
         assignmentRepoMock
-            .Setup(r => r.GetPublishedAssignmentsBySessionIdAsync(sessionId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(() => assignments.Values
-                .Where(a => a.SessionId == sessionId && a.Status == AssignmentStatuses.Published)
-                .OrderByDescending(a => a.CreatedAt)
-                .ToList());
+            .Setup(r => r.GetPublishedAssignmentProgressBySessionAsync(classId, sessionId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => new SessionAssignmentProgressQueryResult(
+                assignments.Values
+                    .Where(a => a.SessionId == sessionId && a.Status == AssignmentStatuses.Published)
+                    .OrderByDescending(a => a.CreatedAt)
+                    .ToList(),
+                0,
+                new Dictionary<Guid, int>()));
 
         var unitOfWorkMock = new Mock<IUnitOfWork>();
         unitOfWorkMock
