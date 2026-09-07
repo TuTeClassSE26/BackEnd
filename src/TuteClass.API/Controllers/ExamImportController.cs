@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.API.Contracts.ExamImports;
 using TuteClass.Application.Common.Exceptions;
-using TuteClass.Application.Services.ExamImports;
-using TuteClass.Application.Services.ExamImports.Models;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.API.Controllers;
@@ -11,10 +11,7 @@ namespace TuteClass.API.Controllers;
 [Authorize(Roles = RoleNames.Teacher)]
 [ApiController]
 [Route("api/exam-imports")]
-public sealed class ExamImportController(
-    IExamImportService examImportService,
-    IExamImportReviewService examImportReviewService,
-    IExamPublishService examPublishService) : ControllerBase
+public sealed class ExamImportController(IAssignmentService assignmentService) : ControllerBase
 {
     [HttpPost]
     [Consumes("multipart/form-data")]
@@ -42,7 +39,7 @@ public sealed class ExamImportController(
             request.GradeId,
             request.SessionId);
 
-        var result = await examImportService.UploadExamImportAsync(input, cancellationToken);
+        var result = await assignmentService.UploadExamImportAsync(input, cancellationToken);
 
         return Ok(new ExamImportUploadResponse(
             result.JobId,
@@ -70,7 +67,7 @@ public sealed class ExamImportController(
         [FromQuery] Guid classId,
         CancellationToken cancellationToken)
     {
-        var drafts = await examImportService.GetDraftsByClassAsync(classId, cancellationToken);
+        var drafts = await assignmentService.GetDraftsByClassAsync(classId, cancellationToken);
 
         return Ok(drafts.Select(draft => new ExamImportDraftListItemResponse(
             JobId: draft.JobId,
@@ -103,7 +100,7 @@ public sealed class ExamImportController(
         [FromRoute] Guid jobId,
         CancellationToken cancellationToken)
     {
-        var result = await examImportService.GetJobStatusAsync(jobId, cancellationToken);
+        var result = await assignmentService.GetJobStatusAsync(jobId, cancellationToken);
 
         ExamImportJobErrorResponse? errorResponse = null;
         if (result.Error is not null)
@@ -131,7 +128,7 @@ public sealed class ExamImportController(
         [FromRoute] Guid jobId,
         CancellationToken cancellationToken)
     {
-        var review = await examImportReviewService.GetReviewAsync(jobId, cancellationToken);
+        var review = await assignmentService.GetReviewAsync(jobId, cancellationToken);
 
         var questions = review.Questions.Select(q => new ExamImportReviewQuestionResponse(
             QuestionId: q.QuestionId,
@@ -203,7 +200,7 @@ public sealed class ExamImportController(
                 OrderIndex: c.OrderIndex,
                 Label: c.Label)).ToList());
 
-        var updated = await examImportReviewService.UpdateQuestionAsync(jobId, questionId, input, cancellationToken);
+        var updated = await assignmentService.UpdateQuestionAsync(jobId, questionId, input, cancellationToken);
 
         return Ok(new ExamImportReviewQuestionResponse(
             QuestionId: updated.QuestionId,
@@ -246,7 +243,7 @@ public sealed class ExamImportController(
             Questions: (request.Questions ?? []).Select(item =>
                 new UpdateExamImportQuestionScoreItemInput(item.QuestionId, item.Score)).ToList());
 
-        var result = await examImportReviewService.UpdateQuestionScoresAsync(jobId, input, cancellationToken);
+        var result = await assignmentService.UpdateQuestionScoresAsync(jobId, input, cancellationToken);
 
         return Ok(new ExamImportQuestionScoresResponse(
             JobId: result.JobId,
@@ -267,7 +264,7 @@ public sealed class ExamImportController(
         [FromRoute] Guid jobId,
         CancellationToken cancellationToken)
     {
-        var result = await examImportReviewService.VerifyImportAsync(jobId, cancellationToken);
+        var result = await assignmentService.VerifyImportAsync(jobId, cancellationToken);
 
         return Ok(new ExamImportJobStatusResponse(
             JobId: result.JobId,
@@ -290,7 +287,7 @@ public sealed class ExamImportController(
         [FromRoute] Guid jobId,
         CancellationToken cancellationToken)
     {
-        var result = await examImportReviewService.ReopenReviewAsync(jobId, cancellationToken);
+        var result = await assignmentService.ReopenReviewAsync(jobId, cancellationToken);
 
         return Ok(new ExamImportJobStatusResponse(
             JobId: result.JobId,
@@ -319,7 +316,7 @@ public sealed class ExamImportController(
             Deadline: request.Deadline,
             DurationMinutes: request.DurationMinutes);
 
-        var result = await examPublishService.PublishExamAsync(jobId, input, cancellationToken);
+        var result = await assignmentService.PublishExamAsync(jobId, input, cancellationToken);
 
         return Ok(new PublishedExamResponse(
             JobId: result.JobId,

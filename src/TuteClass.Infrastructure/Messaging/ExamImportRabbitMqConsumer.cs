@@ -5,7 +5,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-using TuteClass.Application.Services.ExamImports;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Helpers;
 
 namespace TuteClass.Infrastructure.Messaging;
 

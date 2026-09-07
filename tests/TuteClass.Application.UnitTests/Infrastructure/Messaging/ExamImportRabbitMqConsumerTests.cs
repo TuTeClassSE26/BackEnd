@@ -7,8 +7,9 @@ using Microsoft.Extensions.Options;
 using Moq;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-using TuteClass.Application.Services.ExamImports;
-using TuteClass.Application.Services.ExamImports.Models.AiContracts;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Infrastructure.Messaging;
 
 namespace TuteClass.Application.UnitTests.Infrastructure.Messaging;

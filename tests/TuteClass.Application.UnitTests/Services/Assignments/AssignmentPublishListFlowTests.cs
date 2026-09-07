@@ -1,16 +1,12 @@
 using System.Text;
 using System.Text.Json;
 using FluentAssertions;
-using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
-using TuteClass.Application.Services.ExamImports;
-using TuteClass.Application.Services.ExamImports.Models;
-using TuteClass.Application.Services.StudentExams;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Classes;
@@ -168,18 +164,18 @@ public sealed class AssignmentPublishListFlowTests
             .ReturnsAsync(new MemoryStream(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(aiResult))));
 
         var teacherCurrentUser = MockCurrentUser.CreateAuthenticated(teacherUserId);
-        var publishService = new ExamPublishService(
+        var assignmentService = AssignmentServiceFactory.Create(
             teacherCurrentUser.Object,
             userRepoMock.Object,
-            scheduleRepoMock.Object,
-            jobRepoMock.Object,
             assignmentRepoMock.Object,
-            unitOfWorkMock.Object,
-            storageMock.Object,
-            Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
-            NullLogger<ExamPublishService>.Instance);
+            classRepository: classRepoMock.Object,
+            scheduleRepository: scheduleRepoMock.Object,
+            examImportJobRepository: jobRepoMock.Object,
+            unitOfWork: unitOfWorkMock.Object,
+            objectStorageService: storageMock.Object,
+            storageOptions: Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }));
 
-        var publishedExam = await publishService.PublishExamAsync(
+        var publishedExam = await assignmentService.PublishExamAsync(
             jobId,
             new PublishExamInput(
                 SessionId: sessionId,
@@ -191,13 +187,6 @@ public sealed class AssignmentPublishListFlowTests
         createdAssignment.LessonId.Should().BeNull();
         createdAssignment.Status.Should().Be(AssignmentStatuses.Published);
 
-        var assignmentService = new AssignmentService(
-            teacherCurrentUser.Object,
-            userRepoMock.Object,
-            classRepoMock.Object,
-            assignmentRepoMock.Object,
-            NullLogger<AssignmentService>.Instance);
-
         var teacherAssignments = await assignmentService.GetTeacherAssignmentsByClassAsync(classId);
         teacherAssignments.Should().ContainSingle();
         teacherAssignments[0].SessionId.Should().Be(sessionId);
@@ -207,25 +196,21 @@ public sealed class AssignmentPublishListFlowTests
         teacherAssignments[0].TotalStudentCount.Should().Be(1);
 
         var studentCurrentUser = MockCurrentUser.CreateAuthenticated(studentUserId);
-        var studentExamService = new StudentExamService(
+        var studentExamService = AssignmentServiceFactory.Create(
             studentCurrentUser.Object,
             userRepoMock.Object,
             assignmentRepoMock.Object,
-            new GradingService(),
-            unitOfWorkMock.Object,
-            NullLogger<StudentExamService>.Instance);
+            unitOfWork: unitOfWorkMock.Object);
 
         var enrolledStudentExams = await studentExamService.GetPublishedExamsAsync();
         enrolledStudentExams.Should().ContainSingle(exam => exam.ExamId == publishedExam.ExamId);
 
         var outsiderCurrentUser = MockCurrentUser.CreateAuthenticated(outsiderStudentUserId);
-        var outsiderStudentExamService = new StudentExamService(
+        var outsiderStudentExamService = AssignmentServiceFactory.Create(
             outsiderCurrentUser.Object,
             userRepoMock.Object,
             assignmentRepoMock.Object,
-            new GradingService(),
-            unitOfWorkMock.Object,
-            NullLogger<StudentExamService>.Instance);
+            unitOfWork: unitOfWorkMock.Object);
 
         var outsiderStudentExams = await outsiderStudentExamService.GetPublishedExamsAsync();
         outsiderStudentExams.Should().BeEmpty();

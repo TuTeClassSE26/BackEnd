@@ -6,25 +6,20 @@ using Moq;
 using TuteClass.API.Contracts.ExamImports;
 using TuteClass.API.Controllers;
 using TuteClass.Application.Common.Exceptions;
-using TuteClass.Application.Services.ExamImports;
-using TuteClass.Application.Services.ExamImports.Models;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.UnitTests.API.Controllers;
 
 public sealed class ExamImportControllerTests
 {
-    private readonly Mock<IExamImportService> _examImportServiceMock = new();
-    private readonly Mock<IExamImportReviewService> _examImportReviewServiceMock = new();
-    private readonly Mock<IExamPublishService> _examPublishServiceMock = new();
+    private readonly Mock<IAssignmentService> _assignmentServiceMock = new();
     private readonly ExamImportController _controller;
 
     public ExamImportControllerTests()
     {
-        _controller = new ExamImportController(
-            _examImportServiceMock.Object,
-            _examImportReviewServiceMock.Object,
-            _examPublishServiceMock.Object);
+        _controller = new ExamImportController(_assignmentServiceMock.Object);
     }
 
     [Fact]
@@ -62,7 +57,7 @@ public sealed class ExamImportControllerTests
             GradeId: "Grade10",
             SessionId: sessionId);
 
-        _examImportServiceMock
+        _assignmentServiceMock
             .Setup(s => s.UploadExamImportAsync(It.IsAny<UploadExamImportInput>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ExamImportUploadResultDto(
                 JobId: jobId,
@@ -149,7 +144,7 @@ public sealed class ExamImportControllerTests
             CompletedAt: DateTime.UtcNow,
             Error: null);
 
-        _examImportServiceMock
+        _assignmentServiceMock
             .Setup(s => s.GetJobStatusAsync(jobId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(statusDto);
 

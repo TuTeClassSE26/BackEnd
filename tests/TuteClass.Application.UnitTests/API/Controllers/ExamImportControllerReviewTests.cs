@@ -3,25 +3,20 @@ using Microsoft.AspNetCore.Mvc;
 using Moq;
 using TuteClass.API.Contracts.ExamImports;
 using TuteClass.API.Controllers;
-using TuteClass.Application.Services.ExamImports;
-using TuteClass.Application.Services.ExamImports.Models;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.UnitTests.API.Controllers;
 
 public sealed class ExamImportControllerReviewTests
 {
-    private readonly Mock<IExamImportService> _examImportServiceMock = new();
-    private readonly Mock<IExamImportReviewService> _reviewServiceMock = new();
-    private readonly Mock<IExamPublishService> _publishServiceMock = new();
+    private readonly Mock<IAssignmentService> _assignmentServiceMock = new();
     private readonly ExamImportController _controller;
 
     public ExamImportControllerReviewTests()
     {
-        _controller = new ExamImportController(
-            _examImportServiceMock.Object,
-            _reviewServiceMock.Object,
-            _publishServiceMock.Object);
+        _controller = new ExamImportController(_assignmentServiceMock.Object);
     }
 
     [Fact]
@@ -29,7 +24,7 @@ public sealed class ExamImportControllerReviewTests
     {
         // Arrange
         var jobId = Guid.NewGuid();
-        _reviewServiceMock
+        _assignmentServiceMock
             .Setup(r => r.GetReviewAsync(jobId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ExamImportReviewDto(
                 JobId: jobId,
@@ -72,7 +67,7 @@ public sealed class ExamImportControllerReviewTests
         var questionId = Guid.NewGuid();
         var choiceId = Guid.NewGuid();
 
-        _reviewServiceMock
+        _assignmentServiceMock
             .Setup(r => r.UpdateQuestionAsync(jobId, questionId, It.IsAny<UpdateExamImportQuestionInput>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ExamImportReviewQuestionDto(
                 QuestionId: questionId,
@@ -107,7 +102,7 @@ public sealed class ExamImportControllerReviewTests
     {
         // Arrange
         var jobId = Guid.NewGuid();
-        _reviewServiceMock
+        _assignmentServiceMock
             .Setup(r => r.VerifyImportAsync(jobId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ExamImportJobStatusDto(
                 JobId: jobId,
@@ -136,7 +131,7 @@ public sealed class ExamImportControllerReviewTests
         var classId = Guid.NewGuid();
         var sessionId = Guid.NewGuid();
 
-        _publishServiceMock
+        _assignmentServiceMock
             .Setup(p => p.PublishExamAsync(
                 jobId,
                 It.IsAny<PublishExamInput>(),

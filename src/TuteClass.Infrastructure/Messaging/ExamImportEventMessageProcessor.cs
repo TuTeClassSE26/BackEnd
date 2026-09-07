@@ -1,6 +1,7 @@
 using System.Text.Json;
-using TuteClass.Application.Services.ExamImports;
-using TuteClass.Application.Services.ExamImports.Models.AiContracts;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 
 namespace TuteClass.Infrastructure.Messaging;
 

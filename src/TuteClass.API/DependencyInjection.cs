@@ -1,7 +1,7 @@
 using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
-using TuteClass.Application.Services.ExamImports;
+using TuteClass.Application.Services.Assignments.Models;
 
 namespace TuteClass.API;
 

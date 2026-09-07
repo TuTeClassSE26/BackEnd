@@ -4,15 +4,15 @@ using Microsoft.AspNetCore.Mvc;
 using Moq;
 using TuteClass.API.Contracts.StudentExams;
 using TuteClass.API.Controllers;
-using TuteClass.Application.Services.StudentExams;
-using TuteClass.Application.Services.StudentExams.Models;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.UnitTests.API.Controllers;
 
 public sealed class StudentExamsControllerTests
 {
-    private readonly Mock<IStudentExamService> _studentExamServiceMock = new();
+    private readonly Mock<IAssignmentService> _studentExamServiceMock = new();
     private readonly StudentExamsController _controller;
 
     public StudentExamsControllerTests()
