@@ -10,6 +10,8 @@ Database được thiết kế theo hướng:
 
 - Hỗ trợ quản lý lớp học, lịch học, buổi học, điểm danh, học phí, bài tập/kiểm tra, tài liệu, thông báo.
 - **Bài tập và kiểm tra dùng chung model `Assignments`**, phân biệt bằng cờ `IsExam` (không tách bảng `Tests`).
+- **Nhập đề AI** dùng `ExamImportJobs` + `ExamImportQuestionCorrections`; khi giáo viên publish thì tạo `Assignment` (`IsExam = true`, `Status = Published`) — học sinh chỉ làm bài đã publish, không đọc `result.json` trên object storage.
+- Tích hợp AI qua **Outbox** (`OutboxMessages`) và **inbox** (`ProcessedEvents`); file lớn nằm object storage, queue chỉ mang metadata.
 - Mỗi giáo viên có **ngân hàng đề (`QuestionBankItems`)** để tái sử dụng cho nhiều lớp.
 - Có bảng `Subjects` để gom dữ liệu theo môn học, phục vụ AI và analytics.
 - Giáo viên dạy nhiều môn qua `TeacherSubjects`; môn mới qua `SubjectRequests` (admin duyệt).
@@ -187,6 +189,7 @@ TeacherProfiles (1) ---- (N) TeacherSubjects
 TeacherProfiles (1) ---- (N) SubjectRequests
 TeacherProfiles (1) ---- (N) QuestionBankItems
 TeacherProfiles (1) ---- (N) Assignments
+TeacherProfiles (1) ---- (N) ExamImportJobs
 ```
 
 ### Index
@@ -538,6 +541,7 @@ Classes (1) ---- (N) ClassTodos
 Classes (1) ---- (N) SchedulePatterns
 Classes (1) ---- (N) ClassSessions
 Classes (1) ---- (N) Assignments          -- IsExam phân biệt bài tập / kiểm tra
+Classes (1) ---- (N) ExamImportJobs       -- gián tiếp qua ClassSessions.SessionId
 Classes (1) ---- (N) LearningMaterials
 Classes (1) ---- (N) TuitionInvoices
 Classes (1) ---- (N) StudentRiskAlerts
@@ -804,6 +808,7 @@ Buổi học cụ thể trên lịch — có thể sinh từ pattern hoặc tạ
 Classes (1) ---- (N) ClassSessions
 SchedulePatterns (1) ---- (N) ClassSessions
 ClassSessions (1) ---- (0..1) Lessons
+ClassSessions (1) ---- (N) ExamImportJobs
 ```
 
 ### Index
@@ -1082,6 +1087,7 @@ Assignments (1) ---- (N) AssignmentAttachments
 Assignments (1) ---- (N) AssignmentQuestions
 Assignments (1) ---- (N) AssignmentSubmissions
 Assignments (1) ---- (N) AssignmentAttempts
+Assignments (1) ---- (0..1) ExamImportJobs   -- AssignmentId sau khi publish (nullable, unique)
 ```
 
 ### Index
@@ -1105,6 +1111,7 @@ WHERE "SourceBankItemId" IS NOT NULL AND "IsDeleted" = false;
 - Không unique `(ClassId, Title, Deadline)` — giáo viên có thể tạo nhiều bài trùng tên.
 - Khi `IsExam = true`: nên có `DurationMinutes`, `TotalScore`, và/hoặc danh sách `AssignmentQuestions`.
 - Khi `IsExam = false`: thường dùng nộp file qua `AssignmentSubmissions`; câu hỏi là tùy chọn.
+- Exam import publish tạo `Assignment` với `IsExam = true`, `AssignmentType = Exam`, `AI_Generated = true`, `Status = Published`. Học sinh chỉ thấy bài `Published`.
 
 ---
 
@@ -1270,9 +1277,11 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 | AssignmentId | uuid FK | Bài kiểm tra / bài có câu hỏi |
 | StudentId | uuid FK | Học sinh |
 | StartedAt | timestamptz | Bắt đầu |
+| ExpiresAt | timestamptz null | Hết giờ làm bài (server-authoritative; chốt lúc start, không đổi khi sửa Deadline bài) |
 | SubmittedAt | timestamptz null | Nộp |
 | Score | decimal(5,2) null | Tổng điểm attempt |
 | Status | varchar(30) | InProgress, Submitted, Graded, Expired |
+| ConcurrencyToken | uuid | Optimistic concurrency khi lưu đáp án / nộp / hết giờ |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
@@ -1297,7 +1306,13 @@ WHERE "IsDeleted" = false;
 CREATE INDEX IX_AssignmentAttempts_StudentId
 ON "AssignmentAttempts"("StudentId")
 WHERE "IsDeleted" = false;
+
+CREATE UNIQUE INDEX UX_AssignmentAttempts_Active_AssignmentId_StudentId
+ON "AssignmentAttempts"("AssignmentId", "StudentId")
+WHERE "IsDeleted" = false AND "Status" = 'InProgress';
 ```
+
+Mỗi học sinh chỉ có **một** attempt `InProgress` trên cùng một bài (unique partial index).
 
 ---
 
@@ -1364,6 +1379,132 @@ CREATE UNIQUE INDEX UX_Grades_SubmissionId
 ON "Grades"("SubmissionId")
 WHERE "IsDeleted" = false;
 ```
+
+---
+
+## 9.9 ExamImportJobs
+
+### Mục đích
+
+Job nhập đề thi từ PDF/DOCX: giáo viên upload → Backend lưu original lên object storage → Outbox publish `ExamImportRequested` → AI xử lý → Backend nhận progress/completed/failed → giáo viên review/verify/publish thành `Assignment`.
+
+Student **không** đọc artifact AI (`preview.pdf` / `result.json`) trực tiếp.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| JobId | uuid PK | Khóa chính |
+| DocumentId | uuid | Id tài liệu (correlation với AI; bắt buộc) |
+| TeacherId | uuid FK | Giáo viên import (`TeacherProfiles`) |
+| ExamName | varchar(255) | Tên đề |
+| SubjectId | uuid FK | Môn |
+| GradeId | varchar(50) | Khối/cấp (cùng convention `ClassGradeLevel`) |
+| SessionId | uuid FK | Buổi học gắn đề (`ClassSessions`) |
+| OriginalFileName | varchar(255) | Tên file client |
+| OriginalBucket | varchar(100) null | Bucket file gốc |
+| OriginalKey | varchar(500) null | Key file gốc (`imports/{jobId}/original/source.pdf\|.docx`) |
+| PreviewBucket | varchar(100) null | Bucket preview AI |
+| PreviewKey | varchar(500) null | Key `preview.pdf` |
+| ResultBucket | varchar(100) null | Bucket `result.json` |
+| ResultKey | varchar(500) null | Key `result.json` |
+| Status | varchar(30) | Enum `ExamImportStatus` (string): Queued, Uploading, Processing, ReviewRequired, Verified, Published, Failed |
+| Progress | int | 0–100 (`CK_ExamImportJobs_Progress`) |
+| CurrentStage | varchar(100) null | Stage pipeline AI (queued, downloading, extracting, …) |
+| ErrorCode | varchar(100) null | Mã lỗi an toàn cho FE |
+| ErrorMessage | varchar(1000) null | Thông báo lỗi |
+| CompletedAt | timestamptz null | Khi vào ReviewRequired / Published / Failed |
+| ConcurrencyToken | uuid | Chống ghi đè khi event RabbitMQ stale |
+| AssignmentId | uuid FK null | Assignment đã publish (1 job ↔ 1 exam) |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| CreatedByUserId | uuid null | Audit |
+| UpdatedAt | timestamptz null | Cập nhật |
+| UpdatedByUserId | uuid null | Audit |
+
+### Quan hệ
+
+```text
+TeacherProfiles (1) ---- (N) ExamImportJobs
+Subjects (1) ---- (N) ExamImportJobs
+ClassSessions (1) ---- (N) ExamImportJobs
+Assignments (1) ---- (0..1) ExamImportJobs
+ExamImportJobs (1) ---- (N) ExamImportQuestionCorrections
+```
+
+FK `AssignmentId` → `Assignments` **Restrict**. FK `JobId` trên corrections **Cascade**.
+
+### Index
+
+```sql
+CREATE INDEX IX_ExamImportJobs_TeacherId
+ON "ExamImportJobs"("TeacherId") WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_ExamImportJobs_Status
+ON "ExamImportJobs"("Status") WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_ExamImportJobs_CreatedAt
+ON "ExamImportJobs"("CreatedAt") WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_ExamImportJobs_TeacherId_CreatedAt
+ON "ExamImportJobs"("TeacherId", "CreatedAt") WHERE "IsDeleted" = false;
+
+CREATE UNIQUE INDEX UX_ExamImportJobs_AssignmentId
+ON "ExamImportJobs"("AssignmentId")
+WHERE "AssignmentId" IS NOT NULL AND "IsDeleted" = false;
+```
+
+### Transition
+
+```text
+Queued → Uploading | Processing | Failed
+Uploading → Queued | Processing | Failed
+Processing → ReviewRequired | Failed
+ReviewRequired → Verified
+Verified → Published
+```
+
+Publish idempotent: job đã `Published` + có `AssignmentId` thì trả exam sẵn có, không tạo bản sao.
+
+---
+
+## 9.10 ExamImportQuestionCorrections
+
+### Mục đích
+
+Lưu **chỉnh sửa của giáo viên** trên từng câu AI (không ghi đè `result.json` trên S3). Khi publish, Backend merge correction lên câu AI rồi copy sang `AssignmentQuestions` / `AssignmentQuestionOptions`.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| CorrectionId | uuid PK | Khóa chính |
+| JobId | uuid FK | Job import |
+| QuestionId | uuid | Id câu trong `result.json` (không phải `AssignmentQuestions.QuestionId`) |
+| Content | text | Nội dung câu đã sửa |
+| QuestionType | varchar(30) | Thường `MCQ` |
+| Score | decimal(5,2) | Điểm câu |
+| OrderIndex | int | Thứ tự |
+| ChoicesJson | text | JSON options: OptionId, Content, IsCorrect, OrderIndex |
+| Explanation | text null | Giải thích |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| CreatedByUserId | uuid null | Audit |
+| UpdatedAt | timestamptz null | Cập nhật |
+| UpdatedByUserId | uuid null | Audit |
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX IX_ExamImportQuestionCorrections_JobId_QuestionId
+ON "ExamImportQuestionCorrections"("JobId", "QuestionId");
+```
+
+Một câu trong một job chỉ có một correction (upsert).
 
 ---
 
@@ -1897,6 +2038,77 @@ Users (1) ---- (N) ActivityLogs   -- UserId nullable
 CREATE INDEX IX_ActivityLogs_UserId_CreatedAt ON "ActivityLogs"("UserId", "CreatedAt");
 CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName", "EntityId");
 ```
+
+---
+
+# 15.2 OutboxMessages
+
+### Mục đích
+
+Transactional outbox: cùng transaction với `ExamImportJobs` insert message `ExamImportRequested`. Worker publish RabbitMQ rồi đánh dấu Published. Retry / claim lease tránh mất message hoặc double-publish vô hạn.
+
+**Không** chứa file; payload là JSON metadata (jobId, bucket/key).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| Id | uuid PK | Khóa chính |
+| EventType | varchar(150) | Ví dụ `ExamImportRequested` |
+| AggregateId | varchar(100) | Thường `JobId` |
+| Payload | text | JSON command gửi AI |
+| Status | varchar(30) | Enum `OutboxMessageStatus`: Pending, Publishing, Failed, Published |
+| RetryCount | int | Số lần retry |
+| LastError | varchar(2000) null | Lỗi publish (đã sanitize) |
+| CreatedAt | timestamptz | Tạo |
+| PublishedAt | timestamptz null | Publish thành công |
+| NextRetryAt | timestamptz null | Lần retry kế |
+| ClaimId | uuid null | Worker đang claim |
+| ClaimExpiresAt | timestamptz null | Hết hạn lease |
+| ConcurrencyToken | uuid | Optimistic concurrency |
+
+Bảng này **không** soft-delete (không có `IsDeleted`).
+
+### Index
+
+```sql
+CREATE INDEX IX_OutboxMessages_Status_NextRetryAt
+ON "OutboxMessages"("Status", "NextRetryAt");
+
+CREATE INDEX IX_OutboxMessages_CreatedAt ON "OutboxMessages"("CreatedAt");
+
+CREATE INDEX IX_OutboxMessages_Status_ClaimExpiresAt
+ON "OutboxMessages"("Status", "ClaimExpiresAt");
+```
+
+---
+
+# 15.3 ProcessedEvents
+
+### Mục đích
+
+Inbox idempotency cho event từ AI (`progress` / `completed` / `failed`). `EventId` là PK: event trùng → bỏ qua, không cập nhật job lần hai.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| EventId | varchar(150) PK | Id event từ AI |
+| JobId | uuid | Job liên quan |
+| EventType | varchar(100) | PROGRESSED, COMPLETED, FAILED, … |
+| ProcessedAt | timestamptz | Thời điểm xử lý |
+
+Không soft-delete.
+
+### Index
+
+```sql
+CREATE INDEX IX_ProcessedEvents_JobId ON "ProcessedEvents"("JobId");
+CREATE INDEX IX_ProcessedEvents_ProcessedAt ON "ProcessedEvents"("ProcessedAt");
+```
+
+---
+
 # 16. Tổng hợp Index / Unique Index
 
 ## 16.1 Unique Index
@@ -1922,6 +2134,9 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 | UX_AssignmentSubmissions_AssignmentId_StudentId | AssignmentSubmissions | AssignmentId, StudentId | 1 bài nộp / HS / bài |
 | UX_Grades_SubmissionId | Grades | SubmissionId | 1 điểm / bài nộp |
 | UX_StudentAnswers_AttemptId_QuestionId | StudentAnswers | AttemptId, QuestionId | 1 đáp án / câu / attempt |
+| UX_AssignmentAttempts_Active_AssignmentId_StudentId | AssignmentAttempts | AssignmentId, StudentId | 1 attempt InProgress / HS / bài |
+| UX_ExamImportJobs_AssignmentId | ExamImportJobs | AssignmentId | 1 job publish tối đa 1 Assignment |
+| IX_ExamImportQuestionCorrections_JobId_QuestionId | ExamImportQuestionCorrections | JobId, QuestionId | 1 correction / câu / job |
 | UX_Topics_SubjectId_TopicName | Topics | SubjectId, TopicName | Không trùng topic trong môn |
 | UX_QuestionTopics_QuestionId_TopicId | QuestionTopics | QuestionId, TopicId | Không map trùng topic |
 | UX_StudentTopicPerformance_StudentId_TopicId | StudentTopicPerformance | StudentId, TopicId | 1 phân tích / HS / topic |
@@ -1957,6 +2172,15 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 | IX_AssignmentQuestionOptions_QuestionId | AssignmentQuestionOptions | QuestionId | Options theo câu |
 | IX_AssignmentAttempts_AssignmentId_StudentId | AssignmentAttempts | AssignmentId, StudentId | Attempt theo bài+HS |
 | IX_AssignmentAttempts_StudentId | AssignmentAttempts | StudentId | Attempt theo HS |
+| IX_ExamImportJobs_TeacherId | ExamImportJobs | TeacherId | Job theo GV |
+| IX_ExamImportJobs_Status | ExamImportJobs | Status | Lọc trạng thái import |
+| IX_ExamImportJobs_CreatedAt | ExamImportJobs | CreatedAt | Job theo thời gian |
+| IX_ExamImportJobs_TeacherId_CreatedAt | ExamImportJobs | TeacherId, CreatedAt | Job của GV theo thời gian |
+| IX_OutboxMessages_Status_NextRetryAt | OutboxMessages | Status, NextRetryAt | Worker lấy pending |
+| IX_OutboxMessages_CreatedAt | OutboxMessages | CreatedAt | Audit outbox |
+| IX_OutboxMessages_Status_ClaimExpiresAt | OutboxMessages | Status, ClaimExpiresAt | Reclaim lease hết hạn |
+| IX_ProcessedEvents_JobId | ProcessedEvents | JobId | Event theo job |
+| IX_ProcessedEvents_ProcessedAt | ProcessedEvents | ProcessedAt | Dọn inbox cũ |
 | IX_QuestionBankItems_TeacherId | QuestionBankItems | TeacherId | Ngân hàng theo GV |
 | IX_QuestionBankItems_TeacherId_SubjectId | QuestionBankItems | TeacherId, SubjectId | Lọc bank theo môn |
 | IX_QuestionBankAttachments_BankItemId | QuestionBankAttachments | BankItemId | File trong bank |
@@ -2045,7 +2269,25 @@ CREATE UNIQUE INDEX UX_AssignmentSubmissions_AssignmentId_StudentId ON "Assignme
 CREATE UNIQUE INDEX UX_Grades_SubmissionId ON "Grades"("SubmissionId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_AssignmentAttempts_AssignmentId_StudentId ON "AssignmentAttempts"("AssignmentId", "StudentId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_AssignmentAttempts_StudentId ON "AssignmentAttempts"("StudentId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_AssignmentAttempts_Active_AssignmentId_StudentId
+ON "AssignmentAttempts"("AssignmentId", "StudentId")
+WHERE "IsDeleted" = false AND "Status" = 'InProgress';
 CREATE UNIQUE INDEX UX_StudentAnswers_AttemptId_QuestionId ON "StudentAnswers"("AttemptId", "QuestionId") WHERE "IsDeleted" = false;
+
+-- Exam import + messaging
+CREATE INDEX IX_ExamImportJobs_TeacherId ON "ExamImportJobs"("TeacherId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ExamImportJobs_Status ON "ExamImportJobs"("Status") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ExamImportJobs_CreatedAt ON "ExamImportJobs"("CreatedAt") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ExamImportJobs_TeacherId_CreatedAt ON "ExamImportJobs"("TeacherId", "CreatedAt") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ExamImportJobs_AssignmentId ON "ExamImportJobs"("AssignmentId")
+WHERE "AssignmentId" IS NOT NULL AND "IsDeleted" = false;
+CREATE UNIQUE INDEX IX_ExamImportQuestionCorrections_JobId_QuestionId
+ON "ExamImportQuestionCorrections"("JobId", "QuestionId");
+CREATE INDEX IX_OutboxMessages_Status_NextRetryAt ON "OutboxMessages"("Status", "NextRetryAt");
+CREATE INDEX IX_OutboxMessages_CreatedAt ON "OutboxMessages"("CreatedAt");
+CREATE INDEX IX_OutboxMessages_Status_ClaimExpiresAt ON "OutboxMessages"("Status", "ClaimExpiresAt");
+CREATE INDEX IX_ProcessedEvents_JobId ON "ProcessedEvents"("JobId");
+CREATE INDEX IX_ProcessedEvents_ProcessedAt ON "ProcessedEvents"("ProcessedAt");
 
 -- Question bank
 CREATE INDEX IX_QuestionBankItems_TeacherId ON "QuestionBankItems"("TeacherId") WHERE "IsDeleted" = false;
@@ -2103,6 +2345,8 @@ Roles
     │   │   │           │   └── Grades
     │   │   │           └── AssignmentAttempts
     │   │   │               └── StudentAnswers
+    │   │   ├── ExamImportJobs        -- SessionId; publish → AssignmentId
+    │   │   │   └── ExamImportQuestionCorrections
     │   │   ├── StudentRiskAlerts
     │   │   └── TuitionInvoices
     │   │       └── TuitionPayments
@@ -2123,6 +2367,9 @@ Roles
     ├── AIUsageLimits
     └── ActivityLogs
 
+OutboxMessages          -- không gắn User; worker publish
+ProcessedEvents         -- inbox idempotency theo EventId
+
 Subjects
 ├── Classes
 ├── Topics
@@ -2138,7 +2385,9 @@ Subjects
 
 ## 19.1 Không dùng ON DELETE CASCADE cho dữ liệu nghiệp vụ
 
-Vì soft delete, không cascade delete trên Classes, SchedulePatterns, ClassSessions, Lessons, Attendance, Assignments, QuestionBankItems, TuitionInvoices… — xử lý ở service layer.
+Vì soft delete, không cascade delete trên Classes, SchedulePatterns, ClassSessions, Lessons, Attendance, Assignments, QuestionBankItems, TuitionInvoices, ExamImportJobs… — xử lý ở service layer.
+
+Ngoại lệ: `ExamImportQuestionCorrections.JobId` **Cascade** khi xóa job (correction không tồn tại độc lập).
 
 ## 19.2 Business Logic quan trọng
 
@@ -2218,6 +2467,17 @@ Không unique `(ClassId, Title, Deadline)`.
 - `IsExam = false`: bài tập thường (nộp file/text là chính).
 - `IsExam = true`: bài kiểm tra (ưu tiên `DurationMinutes`, câu hỏi, `AssignmentAttempts`).
 
+### Exam import → Published exam
+
+- AI chỉ tạo draft (`result.json` trên object storage). Giáo viên sửa qua `ExamImportQuestionCorrections`.
+- `POST verify` chỉ khi `ReviewRequired`. `POST publish` chỉ khi `Verified`; tạo `Assignment` Published + copy câu hỏi; gán `ExamImportJobs.AssignmentId`.
+- Student API (`GET /api/student/exams`, start/save/submit) chỉ đọc `Assignments` `IsExam = true` và `Status = Published`. Response attempt **không** chứa `IsCorrect` / answer key.
+
+### Attempt exam
+
+- `ExpiresAt` chốt lúc start: `min(now + DurationMinutes, Deadline)`.
+- Unique một attempt `InProgress` / (AssignmentId, StudentId). Submit idempotent; double-submit không tạo hai kết quả.
+
 ### Ngân hàng đề
 
 - Bank thuộc `TeacherId`, không thuộc Class.
@@ -2267,6 +2527,10 @@ Dùng `NormalizedName` + admin duyệt `SubjectRequests`.
 - AssignmentAttempts
 - StudentAnswers
 - Grades
+- ExamImportJobs
+- ExamImportQuestionCorrections
+- OutboxMessages
+- ProcessedEvents
 - QuestionBankItems
 - QuestionBankAttachments
 - QuestionBankQuestions

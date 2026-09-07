@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using TuteClass.Application.Services.Ai;
 using TuteClass.Application.Services.Analytics;
 using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Validators;
 using TuteClass.Application.Services.Auth;
 using TuteClass.Application.Services.Classes;
 using TuteClass.Application.Services.Communication;
@@ -40,6 +41,9 @@ public static class DependencyInjection
         services.AddScoped<IAnalyticsService, AnalyticsService>();
         services.AddScoped<ICommunicationService, CommunicationService>();
         services.AddScoped<IAiOrchestrationService, AiOrchestrationService>();
+        services.AddScoped<IExamImportFileValidator, ExamImportFileValidator>();
+        services.AddScoped<IExamImportEventService, ExamImportEventService>();
+        services.AddScoped<IGradingService, GradingService>();
 
         return services;
     }

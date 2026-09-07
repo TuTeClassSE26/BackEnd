@@ -1,0 +1,212 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using TuteClass.API.Contracts.StudentExams;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Domain.Enums;
+
+namespace TuteClass.API.Controllers;
+
+[Authorize(Roles = RoleNames.Student)]
+[ApiController]
+[Route("api/student")]
+public sealed class StudentExamsController(IAssignmentService studentExamService) : ControllerBase
+{
+    [HttpGet("exams")]
+    [ProducesResponseType(typeof(IReadOnlyList<StudentExamSummaryResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<IReadOnlyList<StudentExamSummaryResponse>>> GetPublishedExams(
+        CancellationToken cancellationToken,
+        [FromQuery] Guid? classId = null)
+    {
+        var exams = classId.HasValue
+            ? await studentExamService.GetPublishedExamsAsync(classId.Value, cancellationToken)
+            : await studentExamService.GetPublishedExamsAsync(cancellationToken);
+
+        var response = exams.Select(e => new StudentExamSummaryResponse(
+            ExamId: e.ExamId,
+            ClassId: e.ClassId,
+            Name: e.Name,
+            Description: e.Description,
+            ClassName: e.ClassName,
+            SubjectName: e.SubjectName,
+            QuestionCount: e.QuestionCount,
+            DurationMinutes: e.DurationMinutes,
+            TotalScore: e.TotalScore,
+            AvailableFrom: e.AvailableFrom,
+            AvailableUntil: e.AvailableUntil,
+            AttemptStatus: e.AttemptStatus,
+            LatestAttemptId: e.LatestAttemptId)).ToList();
+
+        return Ok(response);
+    }
+
+    [HttpGet("exams/{examId:guid}")]
+    [ProducesResponseType(typeof(StudentExamDetailResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<StudentExamDetailResponse>> GetExamDetail(
+        [FromRoute] Guid examId,
+        CancellationToken cancellationToken)
+    {
+        var exam = await studentExamService.GetExamDetailAsync(examId, cancellationToken);
+
+        return Ok(new StudentExamDetailResponse(
+            ExamId: exam.ExamId,
+            ClassId: exam.ClassId,
+            Name: exam.Name,
+            Description: exam.Description,
+            ClassName: exam.ClassName,
+            SubjectName: exam.SubjectName,
+            DurationMinutes: exam.DurationMinutes,
+            QuestionCount: exam.QuestionCount,
+            TotalScore: exam.TotalScore,
+            AvailableFrom: exam.AvailableFrom,
+            AvailableUntil: exam.AvailableUntil,
+            AttemptStatus: exam.AttemptStatus,
+            CurrentAttemptId: exam.CurrentAttemptId));
+    }
+
+    [HttpPost("exams/{examId:guid}/attempts")]
+    [ProducesResponseType(typeof(StudentAttemptStartResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<StudentAttemptStartResponse>> StartAttempt(
+        [FromRoute] Guid examId,
+        CancellationToken cancellationToken)
+    {
+        var result = await studentExamService.StartAttemptAsync(examId, cancellationToken);
+
+        return Ok(new StudentAttemptStartResponse(
+            AttemptId: result.AttemptId,
+            ExamId: result.ExamId,
+            ExamName: result.ExamName,
+            StartedAt: result.StartedAt,
+            ExpiresAt: result.ExpiresAt,
+            DurationMinutes: result.DurationMinutes,
+            Status: result.Status));
+    }
+
+    [HttpGet("attempts/{attemptId:guid}")]
+    [ProducesResponseType(typeof(StudentAttemptResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<StudentAttemptResponse>> GetAttemptQuestions(
+        [FromRoute] Guid attemptId,
+        CancellationToken cancellationToken)
+    {
+        var attempt = await studentExamService.GetAttemptQuestionsAsync(attemptId, cancellationToken);
+
+        var questions = attempt.Questions.Select(q => new StudentQuestionResponse(
+            QuestionId: q.QuestionId,
+            OrderIndex: q.OrderIndex,
+            QuestionType: q.QuestionType,
+            Content: q.Content,
+            Score: q.Score,
+            Choices: q.Choices.Select(c => new StudentChoiceResponse(
+                OptionId: c.OptionId,
+                Content: c.Content,
+                OrderIndex: c.OrderIndex)).ToList())).ToList();
+
+        var savedAnswers = attempt.SavedAnswers.Select(a => new StudentSavedAnswerResponse(
+            QuestionId: a.QuestionId,
+            SelectedOptionId: a.SelectedOptionId,
+            AnswerText: a.AnswerText)).ToList();
+
+        return Ok(new StudentAttemptResponse(
+            AttemptId: attempt.AttemptId,
+            ExamId: attempt.ExamId,
+            ExamTitle: attempt.ExamTitle,
+            StartedAt: attempt.StartedAt,
+            ExpiresAt: attempt.ExpiresAt,
+            DurationMinutes: attempt.DurationMinutes,
+            Status: attempt.Status,
+            Questions: questions,
+            SavedAnswers: savedAnswers));
+    }
+
+    [HttpPut("attempts/{attemptId:guid}/answers/{questionId:guid}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult> SaveAnswer(
+        [FromRoute] Guid attemptId,
+        [FromRoute] Guid questionId,
+        [FromBody] SaveStudentAnswerRequest request,
+        CancellationToken cancellationToken)
+    {
+        var input = new SaveStudentAnswerInput(
+            SelectedOptionId: request.SelectedOptionId,
+            AnswerText: request.AnswerText);
+
+        await studentExamService.SaveAnswerAsync(attemptId, questionId, input, cancellationToken);
+
+        return Ok(new { Message = "Câu trả lời đã được lưu thành công." });
+    }
+
+    [HttpPost("attempts/{attemptId:guid}/submit")]
+    [ProducesResponseType(typeof(StudentAttemptResultResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<StudentAttemptResultResponse>> SubmitAttempt(
+        [FromRoute] Guid attemptId,
+        CancellationToken cancellationToken)
+    {
+        var result = await studentExamService.SubmitAttemptAsync(attemptId, cancellationToken);
+
+        return Ok(new StudentAttemptResultResponse(
+            AttemptId: result.AttemptId,
+            ExamId: result.ExamId,
+            ExamTitle: result.ExamTitle,
+            Status: result.Status,
+            Score: result.Score,
+            TotalScore: result.TotalScore,
+            CorrectCount: result.CorrectCount,
+            WrongCount: result.WrongCount,
+            UnansweredCount: result.UnansweredCount,
+            TotalQuestions: result.TotalQuestions,
+            StartedAt: result.StartedAt,
+            SubmittedAt: result.SubmittedAt,
+            DurationSeconds: result.DurationSeconds));
+    }
+
+    [HttpGet("attempts/{attemptId:guid}/result")]
+    [ProducesResponseType(typeof(StudentAttemptResultResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<StudentAttemptResultResponse>> GetAttemptResult(
+        [FromRoute] Guid attemptId,
+        CancellationToken cancellationToken)
+    {
+        var result = await studentExamService.GetAttemptResultAsync(attemptId, cancellationToken);
+
+        return Ok(new StudentAttemptResultResponse(
+            AttemptId: result.AttemptId,
+            ExamId: result.ExamId,
+            ExamTitle: result.ExamTitle,
+            Status: result.Status,
+            Score: result.Score,
+            TotalScore: result.TotalScore,
+            CorrectCount: result.CorrectCount,
+            WrongCount: result.WrongCount,
+            UnansweredCount: result.UnansweredCount,
+            TotalQuestions: result.TotalQuestions,
+            StartedAt: result.StartedAt,
+            SubmittedAt: result.SubmittedAt,
+            DurationSeconds: result.DurationSeconds));
+    }
+}

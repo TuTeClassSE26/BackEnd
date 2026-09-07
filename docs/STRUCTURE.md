@@ -64,7 +64,7 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 |---|---|
 | `Persistence/` | DbContext (= Unit of Work), migrations, configurations |
 | `Persistence/Configurations/{Module}/` | Fluent API map entity ↔ bảng (theo module như Domain) |
-| `Persistence/Seeders/` | Runtime seed: `DbSeeder` + `Role`/`Subject`/`User`/`Class`/`ClassWorkspace`/`Schedule`Seeder; marker `__SeedHistory`. Chi tiết inventory: [DATABASE_SEEDING.md](DATABASE_SEEDING.md) |
+| `Persistence/Seeders/` | Runtime seed: `DbSeeder` + `Role`/`Subject`/`User`/`Class`/`ClassWorkspace`/`Schedule`/`Assignment`Seeder; marker `__SeedHistory`. Chi tiết inventory: [DATABASE_SEEDING.md](DATABASE_SEEDING.md) |
 | `Repositories/` | Implement `IUserRepository`… — EF `Include`/query chỉ ở đây |
 | `Persistence/Interceptors/` | AuditableEntityInterceptor |
 | `Persistence/Migrations/` | EF migrations |

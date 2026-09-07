@@ -15,6 +15,15 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     private const string UsersEmailUniqueConstraint = "UX_Users_Email";
     private const string ClassesTeacherNormalizedNameUniqueConstraint =
         "UX_Classes_TeacherId_NormalizedClassName";
+    private const string ProcessedEventsPrimaryKey = "PK_ProcessedEvents";
+    private const string ActiveAttemptUniqueConstraint =
+        "UX_AssignmentAttempts_Active_AssignmentId_StudentId";
+    private const string StudentAnswerUniqueConstraint =
+        "UX_StudentAnswers_AttemptId_QuestionId";
+    private const string ImportCorrectionUniqueConstraint =
+        "IX_ExamImportQuestionCorrections_JobId_QuestionId";
+    private const string PublishedAssignmentUniqueConstraint =
+        "UX_ExamImportJobs_AssignmentId";
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
@@ -65,6 +74,10 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<AIRequest> AIRequests => Set<AIRequest>();
     public DbSet<AIUsageLimit> AIUsageLimits => Set<AIUsageLimit>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
+    public DbSet<ExamImportJob> ExamImportJobs => Set<ExamImportJob>();
+    public DbSet<ExamImportQuestionCorrection> ExamImportQuestionCorrections => Set<ExamImportQuestionCorrection>();
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+    public DbSet<ProcessedEvent> ProcessedEvents => Set<ProcessedEvent>();
     public DbSet<SeedHistory> SeedHistories => Set<SeedHistory>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -90,9 +103,17 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
+        RefreshConcurrencyTokens();
+
         try
         {
             return await base.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException exception)
+        {
+            throw new TransactionConflictException(
+                "The record changed while this operation was in progress.",
+                exception);
         }
         catch (DbUpdateException exception) when (IsUsersEmailUniqueViolation(exception))
         {
@@ -103,6 +124,68 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             throw new ConflictException(
                 "You already have a class with this name.",
                 "Class.DuplicateName");
+        }
+        catch (DbUpdateException exception) when (IsProcessedEventDuplicate(exception))
+        {
+            throw new DuplicateProcessedEventException();
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ActiveAttemptUniqueConstraint))
+        {
+            throw new ConflictException(
+                "An active attempt already exists for this exam.",
+                "ATTEMPT_ALREADY_EXISTS");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, StudentAnswerUniqueConstraint))
+        {
+            throw new ConflictException(
+                "The answer was saved concurrently.",
+                "ANSWER_WRITE_CONFLICT");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ImportCorrectionUniqueConstraint))
+        {
+            throw new ConflictException(
+                "The question correction was created concurrently.",
+                "IMPORT_CORRECTION_CONFLICT");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, PublishedAssignmentUniqueConstraint))
+        {
+            throw new ConflictException(
+                "The import job has already been published.",
+                "IMPORT_ALREADY_PUBLISHED");
+        }
+    }
+
+    public async Task<IApplicationTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
+    {
+        if (!Database.IsRelational())
+        {
+            return new InMemoryTransactionAdapter();
+        }
+
+        var transaction = await Database.BeginTransactionAsync(cancellationToken);
+        return new EfTransactionAdapter(transaction);
+    }
+
+    public void ClearTrackedChanges() => ChangeTracker.Clear();
+
+    private void RefreshConcurrencyTokens()
+    {
+        foreach (var entry in ChangeTracker.Entries<ExamImportJob>()
+                     .Where(entry => entry.State == EntityState.Modified))
+        {
+            entry.Property(job => job.ConcurrencyToken).CurrentValue = Guid.NewGuid();
+        }
+
+        foreach (var entry in ChangeTracker.Entries<OutboxMessage>()
+                     .Where(entry => entry.State == EntityState.Modified))
+        {
+            entry.Property(message => message.ConcurrencyToken).CurrentValue = Guid.NewGuid();
+        }
+
+        foreach (var entry in ChangeTracker.Entries<AssignmentAttempt>()
+                     .Where(entry => entry.State == EntityState.Modified))
+        {
+            entry.Property(attempt => attempt.ConcurrencyToken).CurrentValue = Guid.NewGuid();
         }
     }
 
@@ -167,9 +250,37 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             ConstraintName: ClassesTeacherNormalizedNameUniqueConstraint
         };
 
+    private static bool IsProcessedEventDuplicate(DbUpdateException exception)
+        => exception.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: ProcessedEventsPrimaryKey
+        };
+
+    private static bool HasUniqueConstraint(DbUpdateException exception, string constraintName)
+        => exception.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: var actualConstraintName
+        } && string.Equals(actualConstraintName, constraintName, StringComparison.Ordinal);
+
     private static bool IsSerializationFailure(Exception? exception)
         => exception is PostgresException
         {
             SqlState: PostgresErrorCodes.SerializationFailure or PostgresErrorCodes.DeadlockDetected
         };
+
+    private sealed class EfTransactionAdapter(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction) : IApplicationTransaction
+    {
+        public Task CommitAsync(CancellationToken cancellationToken = default) => transaction.CommitAsync(cancellationToken);
+        public Task RollbackAsync(CancellationToken cancellationToken = default) => transaction.RollbackAsync(cancellationToken);
+        public ValueTask DisposeAsync() => transaction.DisposeAsync();
+    }
+
+    private sealed class InMemoryTransactionAdapter : IApplicationTransaction
+    {
+        public Task CommitAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task RollbackAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
 }

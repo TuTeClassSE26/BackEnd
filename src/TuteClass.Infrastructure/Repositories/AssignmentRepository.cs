@@ -1,13 +1,273 @@
-﻿using TuteClass.Application.IRepository;
+using Microsoft.EntityFrameworkCore;
+using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 
 namespace TuteClass.Infrastructure.Repositories;
 
-/// <summary>
-/// EF implementation for IAssignmentRepository. Put Include/query logic only here.
-/// </summary>
 public sealed class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
 {
-    // Keep context for upcoming queries.
-    private readonly ApplicationDbContext _context = context;
+    public async Task AddAssignmentAsync(Assignment assignment, CancellationToken cancellationToken = default)
+    {
+        await context.Assignments.AddAsync(assignment, cancellationToken);
+    }
+
+    public async Task<Assignment?> GetAssignmentByIdAsync(
+        Guid assignmentId,
+        bool includeQuestions = false,
+        bool asNoTracking = false,
+        CancellationToken cancellationToken = default)
+    {
+        IQueryable<Assignment> query = context.Assignments;
+
+        if (asNoTracking)
+        {
+            query = query.AsNoTracking();
+        }
+
+        if (includeQuestions)
+        {
+            query = query
+                .Include(a => a.Class)
+                    .ThenInclude(c => c.Subject)
+                .Include(a => a.Questions.OrderBy(q => q.OrderIndex))
+                    .ThenInclude(q => q.Options.OrderBy(o => o.OrderIndex));
+        }
+        else
+        {
+            query = query
+                .Include(a => a.Class)
+                    .ThenInclude(c => c.Subject);
+        }
+
+        return await query.FirstOrDefaultAsync(a => a.AssignmentId == assignmentId, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Assignment>> GetPublishedAssignmentsBySessionIdAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.Assignments
+            .AsNoTracking()
+            .Where(a =>
+                a.SessionId == sessionId &&
+                a.Status == AssignmentStatuses.Published)
+            .OrderByDescending(a => a.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<TeacherAssignmentListQueryResult> GetTeacherAssignmentsByClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var assignments = await context.Assignments
+            .AsNoTracking()
+            .Include(a => a.Session!)
+                .ThenInclude(session => session.Lesson)
+            .Where(a => a.ClassId == classId)
+            .OrderByDescending(a => a.CreatedAt)
+            .ToListAsync(cancellationToken);
+
+        if (assignments.Count == 0)
+        {
+            var emptyClassStudentCount = await context.ClassStudents
+                .AsNoTracking()
+                .CountAsync(
+                    cs => cs.ClassId == classId &&
+                          !cs.IsDeleted &&
+                          cs.Status == ClassStudentStatus.Active.ToString(),
+                    cancellationToken);
+
+            return new TeacherAssignmentListQueryResult(
+                [],
+                emptyClassStudentCount,
+                new Dictionary<Guid, TeacherAssignmentAttemptStats>(),
+                new Dictionary<Guid, Guid>());
+        }
+
+        var assignmentIds = assignments.Select(a => a.AssignmentId).ToList();
+
+        var totalStudentCount = await context.ClassStudents
+            .AsNoTracking()
+            .CountAsync(
+                cs => cs.ClassId == classId &&
+                      !cs.IsDeleted &&
+                      cs.Status == ClassStudentStatus.Active.ToString(),
+                cancellationToken);
+
+        var attemptStats = await context.AssignmentAttempts
+            .AsNoTracking()
+            .Where(at => assignmentIds.Contains(at.AssignmentId))
+            .GroupBy(at => at.AssignmentId)
+            .Select(group => new
+            {
+                AssignmentId = group.Key,
+                SubmittedCount = group
+                    .Where(at => at.Status == AttemptStatuses.Submitted ||
+                                 at.Status == AttemptStatuses.Graded ||
+                                 at.Status == AttemptStatuses.Expired)
+                    .Select(at => at.StudentId)
+                    .Distinct()
+                    .Count(),
+                NeedsGradingCount = group.Count(at => at.Status == AttemptStatuses.Submitted)
+            })
+            .ToListAsync(cancellationToken);
+
+        var statsByAssignmentId = attemptStats.ToDictionary(
+            stat => stat.AssignmentId,
+            stat => new TeacherAssignmentAttemptStats(stat.SubmittedCount, stat.NeedsGradingCount));
+
+        var importJobLinks = await context.ExamImportJobs
+            .AsNoTracking()
+            .Where(j =>
+                j.AssignmentId != null &&
+                assignmentIds.Contains(j.AssignmentId.Value) &&
+                (j.Status == ExamImportStatus.ReviewRequired || j.Status == ExamImportStatus.Verified))
+            .Select(j => new { AssignmentId = j.AssignmentId!.Value, j.JobId })
+            .ToListAsync(cancellationToken);
+
+        var importJobIdByAssignmentId = importJobLinks
+            .GroupBy(link => link.AssignmentId)
+            .ToDictionary(group => group.Key, group => group.First().JobId);
+
+        return new TeacherAssignmentListQueryResult(
+            assignments,
+            totalStudentCount,
+            statsByAssignmentId,
+            importJobIdByAssignmentId);
+    }
+
+    public async Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+        => await GetPublishedExamsForStudentCoreAsync(studentId, null, cancellationToken);
+
+    public async Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentAsync(
+        Guid studentId,
+        Guid classId,
+        CancellationToken cancellationToken = default)
+        => await GetPublishedExamsForStudentCoreAsync(studentId, classId, cancellationToken);
+
+    private async Task<IReadOnlyList<Assignment>> GetPublishedExamsForStudentCoreAsync(
+        Guid studentId,
+        Guid? classId,
+        CancellationToken cancellationToken)
+    {
+        return await context.Assignments
+            .AsNoTracking()
+            .Include(a => a.Class)
+                .ThenInclude(c => c.Subject)
+            .Include(a => a.Questions)
+            .Include(a => a.Attempts.Where(at => at.StudentId == studentId && !at.IsDeleted))
+            .Where(a =>
+                a.IsExam &&
+                a.Status == AssignmentStatuses.Published &&
+                (!classId.HasValue || a.ClassId == classId.Value) &&
+                a.Class.ClassStudents.Any(cs => cs.StudentId == studentId && !cs.IsDeleted && cs.Status == ClassStudentStatus.Active.ToString()))
+            .OrderByDescending(a => a.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<bool> IsStudentEnrolledInClassAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ClassStudents
+            .AsNoTracking()
+            .AnyAsync(cs =>
+                cs.ClassId == classId &&
+                cs.StudentId == studentId &&
+                !cs.IsDeleted &&
+                cs.Status == ClassStudentStatus.Active.ToString(), cancellationToken);
+    }
+
+    public async Task<AssignmentAttempt?> GetAttemptByIdAsync(
+        Guid attemptId,
+        bool includeDetails = false,
+        bool asNoTracking = false,
+        CancellationToken cancellationToken = default)
+    {
+        IQueryable<AssignmentAttempt> query = context.AssignmentAttempts;
+
+        if (asNoTracking)
+        {
+            query = query.AsNoTracking();
+        }
+
+        if (includeDetails)
+        {
+            query = query
+                .Include(at => at.Assignment)
+                    .ThenInclude(a => a.Questions.OrderBy(q => q.OrderIndex))
+                        .ThenInclude(q => q.Options.OrderBy(o => o.OrderIndex))
+                .Include(at => at.Assignment)
+                    .ThenInclude(a => a.Class)
+                        .ThenInclude(c => c.Subject)
+                .Include(at => at.StudentAnswers);
+        }
+        else
+        {
+            query = query
+                .Include(at => at.Assignment);
+        }
+
+        return await query.FirstOrDefaultAsync(at => at.AttemptId == attemptId, cancellationToken);
+    }
+
+    public async Task<AssignmentAttempt?> GetActiveAttemptAsync(
+        Guid assignmentId,
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.AssignmentAttempts
+            .Include(at => at.Assignment)
+            .FirstOrDefaultAsync(at =>
+                at.AssignmentId == assignmentId &&
+                at.StudentId == studentId &&
+                at.Status == AttemptStatuses.InProgress, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<AssignmentAttempt>> GetAttemptsByAssignmentAndStudentAsync(
+        Guid assignmentId,
+        Guid studentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.AssignmentAttempts
+            .AsNoTracking()
+            .Where(at => at.AssignmentId == assignmentId && at.StudentId == studentId)
+            .OrderByDescending(at => at.StartedAt)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task AddAttemptAsync(AssignmentAttempt attempt, CancellationToken cancellationToken = default)
+    {
+        await context.AssignmentAttempts.AddAsync(attempt, cancellationToken);
+    }
+
+    public void UpdateAttempt(AssignmentAttempt attempt)
+    {
+        context.AssignmentAttempts.Update(attempt);
+    }
+
+    public async Task<StudentAnswer?> GetStudentAnswerAsync(
+        Guid attemptId,
+        Guid questionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.StudentAnswers
+            .FirstOrDefaultAsync(sa => sa.AttemptId == attemptId && sa.QuestionId == questionId, cancellationToken);
+    }
+
+    public async Task AddStudentAnswerAsync(StudentAnswer answer, CancellationToken cancellationToken = default)
+    {
+        await context.StudentAnswers.AddAsync(answer, cancellationToken);
+    }
+
+    public void UpdateStudentAnswer(StudentAnswer answer)
+    {
+        context.StudentAnswers.Update(answer);
+    }
 }

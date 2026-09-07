@@ -1,17 +1,25 @@
 using System.Text;
+using Amazon;
+using Amazon.Runtime;
+using Amazon.S3;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Infrastructure.BackgroundServices;
 using TuteClass.Infrastructure.ExternalServices.Ai;
 using TuteClass.Infrastructure.ExternalServices.Email;
 using TuteClass.Infrastructure.ExternalServices.Google;
 using TuteClass.Infrastructure.FileStorage;
 using TuteClass.Infrastructure.Identity;
+using TuteClass.Infrastructure.Messaging;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Persistence.Interceptors;
 using TuteClass.Infrastructure.Persistence.Seeders;
@@ -32,6 +40,202 @@ public static class DependencyInjection
         services.Configure<AuthLinkOptions>(configuration.GetSection(AuthLinkOptions.SectionName));
         services.Configure<GoogleOAuthOptions>(configuration.GetSection(GoogleOAuthOptions.SectionName));
         services.Configure<LocalFileStorageOptions>(configuration.GetSection(LocalFileStorageOptions.SectionName));
+        services.Configure<ExamImportOptions>(options =>
+        {
+            configuration.GetSection(ExamImportOptions.SectionName).Bind(options);
+            var envMaxMb = configuration["EXAM_IMPORT_MAX_FILE_SIZE_MB"];
+            if (!string.IsNullOrWhiteSpace(envMaxMb) && int.TryParse(envMaxMb, out var maxMb) && maxMb > 0)
+            {
+                options.MaxFileSizeMb = maxMb;
+            }
+        });
+        services.Configure<ObjectStorageOptions>(options =>
+        {
+            configuration.GetSection(ObjectStorageOptions.SectionName).Bind(options);
+            var envBucket = configuration["OBJECT_STORAGE_BUCKET"] ?? configuration["AWS_S3_BUCKET"];
+            if (!string.IsNullOrWhiteSpace(envBucket)) options.BucketName = envBucket;
+
+            var envRegion = configuration["OBJECT_STORAGE_REGION"] ?? configuration["AWS_REGION"];
+            if (!string.IsNullOrWhiteSpace(envRegion)) options.Region = envRegion;
+
+            var envEndpoint = configuration["OBJECT_STORAGE_ENDPOINT"] ?? configuration["AWS_S3_ENDPOINT_URL"];
+            if (!string.IsNullOrWhiteSpace(envEndpoint)) options.ServiceUrl = envEndpoint;
+
+            var envAccessKey = configuration["OBJECT_STORAGE_ACCESS_KEY"] ?? configuration["AWS_ACCESS_KEY_ID"];
+            if (!string.IsNullOrWhiteSpace(envAccessKey)) options.AccessKey = envAccessKey;
+
+            var envSecretKey = configuration["OBJECT_STORAGE_SECRET_KEY"] ?? configuration["AWS_SECRET_ACCESS_KEY"];
+            if (!string.IsNullOrWhiteSpace(envSecretKey)) options.SecretKey = envSecretKey;
+
+            var envSessionToken = configuration["OBJECT_STORAGE_SESSION_TOKEN"] ?? configuration["AWS_SESSION_TOKEN"];
+            if (!string.IsNullOrWhiteSpace(envSessionToken)) options.SessionToken = envSessionToken;
+
+            var envForcePath = configuration["OBJECT_STORAGE_FORCE_PATH_STYLE"];
+            if (!string.IsNullOrWhiteSpace(envForcePath) && bool.TryParse(envForcePath, out var forcePath))
+            {
+                options.ForcePathStyle = forcePath;
+            }
+
+            if (int.TryParse(configuration["OBJECT_STORAGE_READ_TIMEOUT_SECONDS"] ?? configuration["AWS_S3_READ_TIMEOUT_SECONDS"], out var readTimeout))
+            {
+                options.ReadTimeoutSeconds = readTimeout;
+            }
+
+            if (int.TryParse(configuration["OBJECT_STORAGE_MAX_RETRIES"], out var maxRetryCount))
+            {
+                options.MaxRetryCount = Math.Max(0, maxRetryCount);
+            }
+            else if (int.TryParse(configuration["AWS_S3_MAX_ATTEMPTS"], out var maxAttempts))
+            {
+                // AWS_MAX_ATTEMPTS includes the initial attempt; the SDK option counts retries only.
+                options.MaxRetryCount = Math.Max(0, maxAttempts - 1);
+            }
+        });
+        services.AddOptions<ExamImportOptions>()
+            .Validate(options => options.MaxFileSizeMb > 0, "ExamImport:MaxFileSizeMb must be positive.")
+            .Validate(options => options.MaxDocxEntryCount > 0, "ExamImport:MaxDocxEntryCount must be positive.")
+            .Validate(options => options.MaxDocxUncompressedSizeMb > 0, "ExamImport:MaxDocxUncompressedSizeMb must be positive.")
+            .Validate(options => options.MaxDocxXmlPartSizeBytes > 0, "ExamImport:MaxDocxXmlPartSizeBytes must be positive.")
+            .ValidateOnStart();
+        services.AddOptions<ObjectStorageOptions>()
+            .Validate(options => !string.IsNullOrWhiteSpace(options.BucketName), "ObjectStorage:BucketName is required.")
+            .Validate(options => !string.IsNullOrWhiteSpace(options.Region), "ObjectStorage:Region is required.")
+            .Validate(options => string.IsNullOrWhiteSpace(options.ServiceUrl) ||
+                                 (Uri.TryCreate(options.ServiceUrl, UriKind.Absolute, out var endpoint) &&
+                                  (endpoint.Scheme == Uri.UriSchemeHttp ||
+                                   endpoint.Scheme == Uri.UriSchemeHttps)),
+                "ObjectStorage:ServiceUrl must be an absolute HTTP(S) URI.")
+            .Validate(options => options.ReadTimeoutSeconds > 0,
+                "ObjectStorage:ReadTimeoutSeconds must be positive.")
+            .Validate(options => options.MaxRetryCount >= 0, "ObjectStorage:MaxRetryCount must not be negative.")
+            .Validate(options => string.IsNullOrWhiteSpace(options.AccessKey) == string.IsNullOrWhiteSpace(options.SecretKey),
+                "Object storage access key and secret key must be configured together.")
+            .Validate(options => string.IsNullOrWhiteSpace(options.SessionToken) || !string.IsNullOrWhiteSpace(options.AccessKey),
+                "An object storage session token requires explicit access credentials.")
+            .ValidateOnStart();
+        services.Configure<RabbitMqOptions>(options =>
+        {
+            configuration.GetSection(RabbitMqOptions.SectionName).Bind(options);
+            var envUrl = configuration["RABBITMQ_URL"];
+            if (!string.IsNullOrWhiteSpace(envUrl)) options.Url = envUrl;
+
+            var envHost = configuration["RABBITMQ_HOST"];
+            if (!string.IsNullOrWhiteSpace(envHost)) options.HostName = envHost;
+
+            var envPort = configuration["RABBITMQ_PORT"];
+            if (!string.IsNullOrWhiteSpace(envPort) && int.TryParse(envPort, out var port) && port > 0)
+            {
+                options.Port = port;
+            }
+
+            var envUser = configuration["RABBITMQ_USERNAME"];
+            if (!string.IsNullOrWhiteSpace(envUser)) options.UserName = envUser;
+
+            var envPass = configuration["RABBITMQ_PASSWORD"];
+            if (!string.IsNullOrWhiteSpace(envPass)) options.Password = envPass;
+
+            var commandExchange = configuration["RABBITMQ_COMMAND_EXCHANGE"];
+            if (!string.IsNullOrWhiteSpace(commandExchange)) options.CommandExchangeName = commandExchange;
+
+            var eventExchange = configuration["RABBITMQ_EVENT_EXCHANGE"];
+            if (!string.IsNullOrWhiteSpace(eventExchange)) options.EventExchangeName = eventExchange;
+
+            var retryExchange = configuration["RABBITMQ_RETRY_EXCHANGE"];
+            if (!string.IsNullOrWhiteSpace(retryExchange)) options.RetryExchangeName = retryExchange;
+
+            var deadLetterExchange = configuration["RABBITMQ_DEAD_LETTER_EXCHANGE"];
+            if (!string.IsNullOrWhiteSpace(deadLetterExchange)) options.DeadLetterExchangeName = deadLetterExchange;
+
+            var eventQueue = configuration["RABBITMQ_BACKEND_EVENT_QUEUE"];
+            if (!string.IsNullOrWhiteSpace(eventQueue)) options.EventQueueName = eventQueue;
+
+            var retryQueue = configuration["RABBITMQ_BACKEND_EVENT_RETRY_QUEUE"];
+            if (!string.IsNullOrWhiteSpace(retryQueue)) options.EventRetryQueueName = retryQueue;
+
+            var deadLetterQueue = configuration["RABBITMQ_BACKEND_DEAD_LETTER_QUEUE"];
+            if (!string.IsNullOrWhiteSpace(deadLetterQueue)) options.EventDeadLetterQueueName = deadLetterQueue;
+
+            var commandRoutingKey = configuration["RABBITMQ_COMMAND_ROUTING_KEY"];
+            if (!string.IsNullOrWhiteSpace(commandRoutingKey)) options.CommandRoutingKey = commandRoutingKey;
+
+            var eventRoutingKey = configuration["RABBITMQ_EVENT_ROUTING_KEY"];
+            if (!string.IsNullOrWhiteSpace(eventRoutingKey)) options.EventRoutingKey = eventRoutingKey;
+
+            if (int.TryParse(configuration["RABBITMQ_OUTBOX_MAX_RETRIES"], out var outboxMaxRetries))
+                options.OutboxMaxRetryCount = outboxMaxRetries;
+            if (int.TryParse(configuration["RABBITMQ_OUTBOX_RETRY_DELAY_SECONDS"], out var outboxRetryDelay))
+                options.OutboxRetryDelaySeconds = outboxRetryDelay;
+            if (int.TryParse(configuration["RABBITMQ_OUTBOX_POLL_INTERVAL_MS"], out var pollInterval))
+                options.OutboxPollIntervalMilliseconds = pollInterval;
+            if (int.TryParse(configuration["RABBITMQ_OUTBOX_BATCH_SIZE"], out var batchSize))
+                options.OutboxBatchSize = batchSize;
+            if (int.TryParse(configuration["RABBITMQ_OUTBOX_CLAIM_LEASE_SECONDS"], out var leaseSeconds))
+                options.OutboxClaimLeaseSeconds = leaseSeconds;
+            if (int.TryParse(configuration["RABBITMQ_PUBLISHER_CONFIRM_TIMEOUT_SECONDS"], out var confirmTimeout))
+                options.PublisherConfirmTimeoutSeconds = confirmTimeout;
+            if (int.TryParse(configuration["RABBITMQ_MAX_RETRIES"], out var consumerMaxRetries))
+                options.ConsumerMaxRetryCount = consumerMaxRetries;
+            if (int.TryParse(configuration["RABBITMQ_RETRY_DELAY_MS"], out var retryDelayMs))
+                options.ConsumerRetryDelayMilliseconds = retryDelayMs;
+            if (ushort.TryParse(configuration["RABBITMQ_PREFETCH_COUNT"], out var prefetchCount))
+                options.ConsumerPrefetchCount = prefetchCount;
+            if (int.TryParse(configuration["RABBITMQ_RECONNECT_DELAY_SECONDS"], out var reconnectDelay))
+                options.ConsumerReconnectDelaySeconds = reconnectDelay;
+
+            var envEnabled = configuration["RABBITMQ_ENABLED"];
+            if (!string.IsNullOrWhiteSpace(envEnabled) && bool.TryParse(envEnabled, out var enabled))
+            {
+                options.Enabled = enabled;
+            }
+        });
+        services.AddOptions<RabbitMqOptions>()
+            .Validate(options => string.IsNullOrWhiteSpace(options.Url) ||
+                                 (Uri.TryCreate(options.Url, UriKind.Absolute, out var brokerUri) &&
+                                  brokerUri.Scheme is "amqp" or "amqps"),
+                "RabbitMQ:Url must be an absolute AMQP(S) URI.")
+            .Validate(options => !string.IsNullOrWhiteSpace(options.Url) ||
+                                 (!string.IsNullOrWhiteSpace(options.HostName) &&
+                                  options.Port is > 0 and <= 65535 &&
+                                  !string.IsNullOrWhiteSpace(options.UserName) &&
+                                  !string.IsNullOrWhiteSpace(options.VirtualHost)),
+                "RabbitMQ host, port, username, and virtual host are required when URL is not configured.")
+            .Validate(options => !string.IsNullOrWhiteSpace(options.CommandExchangeName) &&
+                                 !string.IsNullOrWhiteSpace(options.EventExchangeName) &&
+                                 !string.IsNullOrWhiteSpace(options.RetryExchangeName) &&
+                                 !string.IsNullOrWhiteSpace(options.DeadLetterExchangeName) &&
+                                 !string.IsNullOrWhiteSpace(options.EventQueueName) &&
+                                 !string.IsNullOrWhiteSpace(options.EventRetryQueueName) &&
+                                 !string.IsNullOrWhiteSpace(options.EventDeadLetterQueueName),
+                "RabbitMQ exchange and queue names are required.")
+            .Validate(options => new[]
+                {
+                    options.CommandExchangeName,
+                    options.EventExchangeName,
+                    options.RetryExchangeName,
+                    options.DeadLetterExchangeName
+                }.Distinct(StringComparer.Ordinal).Count() == 4,
+                "RabbitMQ command, event, retry, and dead-letter exchanges must be distinct.")
+            .Validate(options => new[]
+                {
+                    options.EventQueueName,
+                    options.EventRetryQueueName,
+                    options.EventDeadLetterQueueName
+                }.Distinct(StringComparer.Ordinal).Count() == 3,
+                "RabbitMQ event, retry, and dead-letter queues must be distinct.")
+            .Validate(options => options.CommandRoutingKey == ExamImportAiContract.RequestedRoutingKey &&
+                                 options.EventRoutingKey == ExamImportAiContract.EventBindingPattern,
+                "RabbitMQ routing keys must match the exam import v1 contract.")
+            .Validate(options => options.OutboxMaxRetryCount > 0 && options.OutboxRetryDelaySeconds > 0 &&
+                                 options.OutboxPollIntervalMilliseconds > 0 && options.OutboxBatchSize > 0 &&
+                                 options.OutboxClaimLeaseSeconds > 0 && options.PublisherConfirmTimeoutSeconds > 0,
+                "RabbitMQ outbox settings must be positive.")
+            .Validate(options => options.OutboxClaimLeaseSeconds >
+                                 (long)options.OutboxBatchSize * options.PublisherConfirmTimeoutSeconds,
+                "RabbitMQ outbox claim lease must exceed the worst-case confirm time for one batch.")
+            .Validate(options => options.ConsumerMaxRetryCount >= 0 && options.ConsumerRetryDelayMilliseconds >= 1000 &&
+                                 options.ConsumerPrefetchCount > 0 && options.ConsumerReconnectDelaySeconds > 0,
+                "RabbitMQ consumer settings are invalid.")
+            .ValidateOnStart();
         services.AddOptions<InvitationExpirationOptions>()
             .Bind(configuration.GetSection(InvitationExpirationOptions.SectionName))
             .ValidateDataAnnotations()
@@ -98,6 +302,41 @@ public static class DependencyInjection
         services.AddScoped<ITokenService, JwtTokenService>();
         services.AddScoped<ICurrentUser, HttpContextCurrentUser>();
         services.AddScoped<IFileStorage, LocalFileStorage>();
+        services.AddSingleton<IAmazonS3>(sp =>
+        {
+            var storageOptions = sp.GetRequiredService<IOptions<ObjectStorageOptions>>().Value;
+            var config = new AmazonS3Config
+            {
+                ForcePathStyle = storageOptions.ForcePathStyle,
+                Timeout = TimeSpan.FromSeconds(storageOptions.ReadTimeoutSeconds),
+                MaxErrorRetry = storageOptions.MaxRetryCount
+            };
+
+            if (!string.IsNullOrWhiteSpace(storageOptions.ServiceUrl))
+            {
+                config.ServiceURL = storageOptions.ServiceUrl;
+                config.AuthenticationRegion = storageOptions.Region;
+            }
+            else
+            {
+                config.RegionEndpoint = RegionEndpoint.GetBySystemName(storageOptions.Region);
+            }
+
+            if (!string.IsNullOrWhiteSpace(storageOptions.AccessKey) && !string.IsNullOrWhiteSpace(storageOptions.SecretKey))
+            {
+                if (!string.IsNullOrWhiteSpace(storageOptions.SessionToken))
+                {
+                    return new AmazonS3Client(
+                        new SessionAWSCredentials(storageOptions.AccessKey, storageOptions.SecretKey, storageOptions.SessionToken),
+                        config);
+                }
+
+                return new AmazonS3Client(new BasicAWSCredentials(storageOptions.AccessKey, storageOptions.SecretKey), config);
+            }
+
+            return new AmazonS3Client(config);
+        });
+        services.AddScoped<IObjectStorageService, S3ObjectStorageService>();
         services.AddScoped<IEmailSender, SmtpEmailSender>();
         services.AddScoped<IAuthLinkBuilder, AuthLinkBuilder>();
 
@@ -124,8 +363,18 @@ public static class DependencyInjection
         services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
         services.AddScoped<ICommunicationRepository, CommunicationRepository>();
         services.AddScoped<IAiRequestRepository, AiRequestRepository>();
+        services.AddScoped<IExamImportJobRepository, ExamImportJobRepository>();
+        services.AddScoped<IOutboxRepository, OutboxRepository>();
+        services.AddScoped<IProcessedEventRepository, ProcessedEventRepository>();
+
+        services.AddSingleton<IRabbitMqConnection, RabbitMqConnection>();
+        services.AddScoped<IRabbitMqPublisher, RabbitMqPublisher>();
+        services.AddScoped<IOutboxProcessor, OutboxProcessor>();
+        services.AddScoped<IExamImportEventMessageProcessor, ExamImportEventMessageProcessor>();
 
         services.AddHostedService<InvitationExpirationBackgroundService>();
+        services.AddHostedService<OutboxPublisherBackgroundService>();
+        services.AddHostedService<ExamImportRabbitMqConsumer>();
 
         services.AddScoped<IDataSeeder, RoleSeeder>();
         services.AddScoped<IDataSeeder, SubjectSeeder>();
@@ -133,6 +382,8 @@ public static class DependencyInjection
         services.AddScoped<IDataSeeder, ClassSeeder>();
         services.AddScoped<IDataSeeder, ClassWorkspaceSeeder>();
         services.AddScoped<IDataSeeder, ScheduleSeeder>();
+        services.AddScoped<IDataSeeder, ExamImportReviewSeeder>();
+        services.AddScoped<IDataSeeder, AssignmentSeeder>();
         services.AddScoped<DbSeeder>();
 
         return services;

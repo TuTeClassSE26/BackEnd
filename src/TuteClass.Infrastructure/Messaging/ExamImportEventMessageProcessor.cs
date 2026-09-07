@@ -1,0 +1,47 @@
+using System.Text.Json;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
+
+namespace TuteClass.Infrastructure.Messaging;
+
+public sealed class ExamImportEventMessageProcessor(IExamImportEventService eventService)
+    : IExamImportEventMessageProcessor
+{
+    public async Task ProcessAsync(
+        string routingKey,
+        ReadOnlyMemory<byte> body,
+        CancellationToken cancellationToken = default)
+    {
+        if (body.IsEmpty) throw new JsonException("RabbitMQ event body is empty.");
+
+        switch (routingKey)
+        {
+            case ExamImportAiContract.ProgressRoutingKey:
+                await eventService.HandleProgressEventAsync(
+                    DeserializeRequired<ExamImportProgressEvent>(body),
+                    cancellationToken);
+                break;
+
+            case ExamImportAiContract.CompletedRoutingKey:
+                await eventService.HandleCompletedEventAsync(
+                    DeserializeRequired<ExamImportCompletedEvent>(body),
+                    cancellationToken);
+                break;
+
+            case ExamImportAiContract.FailedRoutingKey:
+                await eventService.HandleFailedEventAsync(
+                    DeserializeRequired<ExamImportFailedEvent>(body),
+                    cancellationToken);
+                break;
+
+            default:
+                throw new ExamImportEventContractException("RabbitMQ routing key is not part of the exam import v1 contract.");
+        }
+    }
+
+    private static T DeserializeRequired<T>(ReadOnlyMemory<byte> body)
+        where T : class
+        => JsonSerializer.Deserialize<T>(body.Span, ExamImportAiContract.JsonOptions)
+           ?? throw new JsonException($"RabbitMQ payload could not be deserialized as {typeof(T).Name}.");
+}

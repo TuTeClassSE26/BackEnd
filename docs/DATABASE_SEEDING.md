@@ -28,6 +28,8 @@ Infrastructure/Persistence/Seeders/
   ClassSeeder.cs
   ClassWorkspaceSeeder.cs
   ScheduleSeeder.cs
+  ExamImportReviewSeeder.cs
+  AssignmentSeeder.cs
   DatabaseOptions.cs
 ```
 
@@ -47,7 +49,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.21.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.08.27.2`** (đổi khi sửa data seed).
 
 ---
 
@@ -69,6 +71,8 @@ Start API
 Wipe chỉ xóa row thuộc fixed Guid/email trong `SeedConstants` (không xóa Roles hệ thống).
 Trước khi xóa `Classes`, wipe phải xóa các bảng con FK `Restrict` (vd. `ClassInvitations`, sessions, lessons, assignments…).
 `Attendance` và `Lessons` không còn `ClassId`: wipe theo `Lesson → ClassSession.ClassId` (xóa Attendance trước, rồi Lesson, rồi ClassSession / SchedulePattern).
+`ExamImportJobs` FK `SessionId` + optional `AssignmentId`: wipe corrections / processed events / outbox / jobs **trước** Assignments và ClassSessions.
+Assignments: xóa StudentAnswers → Attempts → QuestionOptions → Questions → Attachments → Grades → Submissions → Assignments.
 Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`TeacherProfileId`) — lớp tạo qua API Create Class — để không chặn xóa `TeacherProfiles`.
 
 ---
@@ -83,6 +87,8 @@ Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`Teach
 | 40 | `ClassSeeder` | Lớp demo + ClassStudents |
 | 45 | `ClassWorkspaceSeeder` | ClassNotes + ClassTodos (Overview) |
 | 50 | `ScheduleSeeder` | SchedulePatterns + ClassSessions + Lessons + Attendance demo |
+| 55 | `ExamImportReviewSeeder` | ReviewRequired import job + MinIO `result.json` (wizard không cần AI) |
+| 60 | `AssignmentSeeder` | Published exam + Draft assignment (link `importJobId`) trên Toán 9A |
 
 Thêm seeder mới: tạo class `IDataSeeder`, đăng ký DI, cập nhật bảng này + section 6.
 
@@ -280,9 +286,97 @@ GET /api/schedules/patterns/99999999-9999-9999-9999-999999999904
 Authorization: Bearer {teacher or enrolled student token}
 ```
 
-### 6.11 Chưa seed
+### 6.11 Published exam (Student Exam API)
 
-Assignments, Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
+Một bài `IsExam = true`, `Status = Published` trên lớp **Toán 9A** (Minh Anh + Bảo Khang enrolled). Không seed attempt — student start mới khi test.
+
+| Mục | Fixed Guid |
+|---|---|
+| AssignmentId (examId) | `SeedPublishedExamId` (`eeeeeeee-eeee-eeee-eeee-eeeeeeeeee01`) |
+| Question 1 (đáp án A = 11) | `SeedPublishedExamQuestion1Id` (`…ee11`) |
+| Question 2 (đáp án B = x = 2) | `SeedPublishedExamQuestion2Id` (`…ee12`) |
+| Question 3 (đáp án C = 16) | `SeedPublishedExamQuestion3Id` (`…ee13`) |
+
+| Field | Giá trị |
+|---|---|
+| Title | Kiểm tra 15 phút — Đại số lớp 9 |
+| Class | Toán 9A |
+| Lesson | `ScheduleTestEditableLessonId` |
+| DurationMinutes | 45 |
+| TotalScore | 3.0 (1 điểm / câu) |
+| Deadline | UtcNow + 30 ngày lúc seed |
+| AssignmentType | `Exam` |
+
+Tài khoản:
+
+```text
+student1@tuteclass.local / Password123!   # Minh Anh — thấy bài, start/submit
+student2@tuteclass.local / Password123!   # Bảo Khang — cùng lớp Toán 9A
+student3@tuteclass.local / Password123!   # Thảo Vy — không enrolled Toán 9A → 403
+teacher@tuteclass.local / Password123!    # Student APIs trả 403 (role Teacher)
+```
+
+```http
+POST /api/auth/login
+GET  /api/student/exams
+GET  /api/student/exams/eeeeeeee-eeee-eeee-eeee-eeeeeeeeee01
+POST /api/student/exams/eeeeeeee-eeee-eeee-eeee-eeeeeeeeee01/attempts
+GET  /api/student/attempts/{attemptId}
+PUT  /api/student/attempts/{attemptId}/answers/{questionId}
+POST /api/student/attempts/{attemptId}/submit
+GET  /api/student/attempts/{attemptId}/result
+```
+
+Đáp án đúng để ra 3/3:
+
+| Câu | OptionId đúng |
+|---|---|
+| 1 | `eeeeeeee-eeee-eeee-eeee-eeeeeeeeee21` |
+| 2 | `eeeeeeee-eeee-eeee-eeee-eeeeeeeeee32` |
+| 3 | `eeeeeeee-eeee-eeee-eeee-eeeeeeeeee43` |
+
+Body lưu đáp án:
+
+```json
+{ "selectedOptionId": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeee21", "answerText": null }
+```
+
+Exam import (upload/review/verify/publish) **có** seed ReviewRequired job (section 6.12) để demo wizard khi AI offline. Publish seed job sẽ tạo thêm 1 bài Published mới — chỉ dùng preview/editor, tránh Publish trừ khi chấp nhận 2 bản ghi.
+
+### 6.12 Draft assignment + ReviewRequired import job (Teacher wizard)
+
+| Mục | Fixed Guid |
+|---|---|
+| Draft AssignmentId | `SeedDraftAssignmentId` (`eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02`) |
+| Import JobId | `SeedReviewJobId` (`ffffffff-ffff-ffff-ffff-ffffffffff01`) |
+| DocumentId | `SeedReviewDocumentId` (`…fff02`) |
+
+| Field | Giá trị |
+|---|---|
+| Draft title | Nháp — Ôn tập phương trình bậc nhất |
+| Draft status | `Draft` |
+| Draft session | `ScheduleTestEditableSessionId` (tab Theo buổi) |
+| Job status | `ReviewRequired` |
+| Job → AssignmentId | = draft id (list API trả `importJobId`) |
+| Artifact | MinIO `imports/{jobId}/result.json` (3 MCQ) |
+
+FE smoke:
+
+```text
+Login: teacher@tuteclass.local / Password123!
+List: /teacher/assignments?classId=55555555-5555-5555-5555-555555555501
+Click draft → /teacher/assignments/imports/ffffffff-ffff-ffff-ffff-ffffffffff01?classId=...&step=editor
+```
+
+Fallback URL trực tiếp (không cần click list):
+
+```text
+http://localhost:8081/teacher/assignments/imports/ffffffff-ffff-ffff-ffff-ffffffffff01?step=editor&classId=55555555-5555-5555-5555-555555555501
+```
+
+### 6.13 Chưa seed
+
+Tuition, Materials, Notifications, … — thêm sau thì ghi vào section này.
 
 ---
 

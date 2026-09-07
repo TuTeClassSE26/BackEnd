@@ -1,4 +1,7 @@
 using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+using TuteClass.Application.Services.Assignments.Models;
 
 namespace TuteClass.API;
 
@@ -8,6 +11,16 @@ public static class DependencyInjection
     {
         services.AddControllers();
         services.AddAuthorization();
+
+        var configuredMaxMb = configuration.GetValue<int?>($"{ExamImportOptions.SectionName}:MaxFileSizeMb") ?? 50;
+        if (int.TryParse(configuration["EXAM_IMPORT_MAX_FILE_SIZE_MB"], out var environmentMaxMb) && environmentMaxMb > 0)
+        {
+            configuredMaxMb = environmentMaxMb;
+        }
+
+        var multipartLimitBytes = checked((long)(configuredMaxMb + 1) * 1024 * 1024);
+        services.Configure<FormOptions>(options => options.MultipartBodyLengthLimit = multipartLimitBytes);
+        services.Configure<KestrelServerOptions>(options => options.Limits.MaxRequestBodySize = multipartLimitBytes);
 
         var frontendOrigin = configuration["AuthLinks:FrontendBaseUrl"] ?? "http://localhost:8081";
         services.AddCors(options =>

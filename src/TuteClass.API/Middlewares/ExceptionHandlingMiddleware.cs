@@ -66,6 +66,11 @@ public sealed class ExceptionHandlingMiddleware(
                 conflictException.Message,
                 conflictException.Code,
                 (IDictionary<string, string[]>?)null),
+            TransactionConflictException transactionConflictException => (
+                (int)HttpStatusCode.Conflict,
+                transactionConflictException.Message,
+                "ConcurrentUpdate",
+                (IDictionary<string, string[]>?)null),
             UnauthorizedException unauthorizedException => (
                 (int)HttpStatusCode.Unauthorized,
                 unauthorizedException.Message,
@@ -180,6 +185,11 @@ public sealed class ExceptionHandlingMiddleware(
         if (exception is ConflictException conflictException)
         {
             return conflictException.Code;
+        }
+
+        if (exception is TransactionConflictException)
+        {
+            return "ConcurrentUpdate";
         }
 
         if (exception is not null)

@@ -14,10 +14,20 @@ public class AssignmentAttemptConfiguration : IEntityTypeConfiguration<Assignmen
 
         builder.Property(a => a.Score).HasPrecision(5, 2);
         builder.Property(a => a.Status).HasMaxLength(30).IsRequired();
+        builder.Property(a => a.ConcurrencyToken).IsRequired().IsConcurrencyToken();
 
-        builder.HasIndex(a => new { a.AssignmentId, a.StudentId })
+        builder.HasIndex(
+                a => new { a.AssignmentId, a.StudentId },
+                "IX_AssignmentAttempts_AssignmentId_StudentId")
             .HasDatabaseName("IX_AssignmentAttempts_AssignmentId_StudentId")
             .HasFilter("\"IsDeleted\" = false");
+
+        builder.HasIndex(
+                a => new { a.AssignmentId, a.StudentId },
+                "UX_AssignmentAttempts_Active_AssignmentId_StudentId")
+            .IsUnique()
+            .HasDatabaseName("UX_AssignmentAttempts_Active_AssignmentId_StudentId")
+            .HasFilter("\"IsDeleted\" = false AND \"Status\" = 'InProgress'");
 
         builder.HasIndex(a => a.StudentId)
             .HasDatabaseName("IX_AssignmentAttempts_StudentId")
