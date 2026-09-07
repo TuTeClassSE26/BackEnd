@@ -5,7 +5,6 @@ using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
-using TuteClass.Application.Services.ExamImports;
 using TuteClass.Infrastructure.FileStorage;
 
 namespace TuteClass.Application.UnitTests.Infrastructure.Services;

@@ -4,15 +4,14 @@ using Microsoft.Extensions.DependencyInjection;
 using TuteClass.Application.Services.Ai;
 using TuteClass.Application.Services.Analytics;
 using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Validators;
 using TuteClass.Application.Services.Auth;
 using TuteClass.Application.Services.Classes;
 using TuteClass.Application.Services.Communication;
-using TuteClass.Application.Services.ExamImports;
 using TuteClass.Application.Services.Health;
 using TuteClass.Application.Services.Materials;
 using TuteClass.Application.Services.QuestionBank;
 using TuteClass.Application.Services.Schedules;
-using TuteClass.Application.Services.StudentExams;
 using TuteClass.Application.Services.Subjects;
 using TuteClass.Application.Services.Tuition;
 using TuteClass.Application.Services.Users;
@@ -43,12 +42,8 @@ public static class DependencyInjection
         services.AddScoped<ICommunicationService, CommunicationService>();
         services.AddScoped<IAiOrchestrationService, AiOrchestrationService>();
         services.AddScoped<IExamImportFileValidator, ExamImportFileValidator>();
-        services.AddScoped<IExamImportService, ExamImportService>();
         services.AddScoped<IExamImportEventService, ExamImportEventService>();
-        services.AddScoped<IExamImportReviewService, ExamImportReviewService>();
-        services.AddScoped<IExamPublishService, ExamPublishService>();
         services.AddScoped<IGradingService, GradingService>();
-        services.AddScoped<IStudentExamService, StudentExamService>();
 
         return services;
     }

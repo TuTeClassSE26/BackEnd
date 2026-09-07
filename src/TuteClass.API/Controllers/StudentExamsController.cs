@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.API.Contracts.StudentExams;
-using TuteClass.Application.Services.StudentExams;
-using TuteClass.Application.Services.StudentExams.Models;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.API.Controllers;
@@ -10,7 +10,7 @@ namespace TuteClass.API.Controllers;
 [Authorize(Roles = RoleNames.Student)]
 [ApiController]
 [Route("api/student")]
-public sealed class StudentExamsController(IStudentExamService studentExamService) : ControllerBase
+public sealed class StudentExamsController(IAssignmentService studentExamService) : ControllerBase
 {
     [HttpGet("exams")]
     [ProducesResponseType(typeof(IReadOnlyList<StudentExamSummaryResponse>), StatusCodes.Status200OK)]

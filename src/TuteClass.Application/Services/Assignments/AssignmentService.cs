@@ -1,18 +1,32 @@
 ﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
-using TuteClass.Application.Services.ExamImports;
+using TuteClass.Application.Services.Assignments.Validators;
 using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.Services.Assignments;
 
-public sealed class AssignmentService(
+/// <summary>
+/// Service implementation for Assignments use cases.
+/// </summary>
+public sealed partial class AssignmentService(
     ICurrentUser currentUser,
     IUserRepository userRepository,
     IClassRepository classRepository,
     IAssignmentRepository assignmentRepository,
+    IScheduleRepository scheduleRepository,
+    IExamImportJobRepository examImportJobRepository,
+    ISubjectRepository subjectRepository,
+    IOutboxRepository outboxRepository,
+    IExamImportFileValidator fileValidator,
+    IGradingService gradingService,
+    IUnitOfWork unitOfWork,
+    IObjectStorageService objectStorageService,
+    IOptions<ObjectStorageOptions> storageOptions,
     ILogger<AssignmentService> logger) : IAssignmentService
 {
     public async Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(

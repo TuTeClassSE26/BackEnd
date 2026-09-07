@@ -5,8 +5,10 @@ using Microsoft.Extensions.Logging;
 using Moq;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
-using TuteClass.Application.Services.ExamImports;
-using TuteClass.Application.Services.ExamImports.Models.AiContracts;
+using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Infrastructure.Messaging;
 
 namespace TuteClass.Application.UnitTests.Infrastructure.Messaging;

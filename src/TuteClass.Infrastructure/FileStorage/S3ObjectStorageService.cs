@@ -4,7 +4,6 @@ using Amazon.S3.Model;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Interfaces;
-using TuteClass.Application.Services.ExamImports;
 
 namespace TuteClass.Infrastructure.FileStorage;
 

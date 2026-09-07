@@ -1,5 +1,4 @@
 ﻿using FluentAssertions;
-using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
@@ -49,12 +48,11 @@ public sealed class AssignmentServiceTests
                 TeacherId = _teacherId
             });
 
-        _service = new AssignmentService(
+        _service = AssignmentServiceFactory.Create(
             _currentUserMock.Object,
             _userRepositoryMock.Object,
-            _classRepositoryMock.Object,
             _assignmentRepositoryMock.Object,
-            NullLogger<AssignmentService>.Instance);
+            classRepository: _classRepositoryMock.Object);
     }
 
     [Fact]
