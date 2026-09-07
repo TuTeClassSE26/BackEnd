@@ -110,7 +110,11 @@ public sealed class ScheduleService(
             session.SessionId,
             session.ClassId);
 
-        return await MapSessionDetailAsync(session, cancellationToken);
+        return await MapSessionDetailAsync(
+            session,
+            includeAssignmentProgress: user.TeacherProfile is not null &&
+                session.Class.TeacherId == user.TeacherProfile.TeacherId,
+            cancellationToken: cancellationToken);
     }
 
     public async Task<DeleteSessionResultDto> DeleteSessionAsync(
@@ -296,7 +300,7 @@ public sealed class ScheduleService(
             session.StartDateTime,
             session.EndDateTime);
 
-        return await MapSessionDetailAsync(session, cancellationToken);
+        return await MapSessionDetailAsync(session, includeAssignmentProgress: true, cancellationToken: cancellationToken);
     }
 
     public async Task<SessionDetailDto> UpdateSessionStatusAsync(
@@ -331,7 +335,7 @@ public sealed class ScheduleService(
         var effectiveStatus = ResolveEffectiveStatus(session);
         if (string.Equals(effectiveStatus, targetStatusValue, StringComparison.Ordinal))
         {
-            return await MapSessionDetailAsync(session, cancellationToken);
+            return await MapSessionDetailAsync(session, includeAssignmentProgress: true, cancellationToken: cancellationToken);
         }
 
         if (string.Equals(effectiveStatus, SessionStatus.Completed.ToString(), StringComparison.Ordinal) ||
@@ -399,7 +403,7 @@ public sealed class ScheduleService(
             session.ClassId,
             session.Status);
 
-        return await MapSessionDetailAsync(session, cancellationToken);
+        return await MapSessionDetailAsync(session, includeAssignmentProgress: true, cancellationToken: cancellationToken);
     }
 
     #endregion
@@ -1681,9 +1685,11 @@ public sealed class ScheduleService(
 
     private async Task<SessionDetailDto> MapSessionDetailAsync(
         ClassSession session,
+        bool includeAssignmentProgress,
         CancellationToken cancellationToken)
     {
-        var assignments = await assignmentRepository.GetPublishedAssignmentsBySessionIdAsync(
+        var assignmentProgress = await assignmentRepository.GetPublishedAssignmentProgressBySessionAsync(
+            session.ClassId,
             session.SessionId,
             cancellationToken);
 
@@ -1708,7 +1714,7 @@ public sealed class ScheduleService(
                     session.Lesson.Title,
                     session.Lesson.ContentSummary,
                     session.Lesson.TeacherNote),
-            assignments.Select(assignment => new SessionAssignmentSummaryDto(
+            assignmentProgress.Assignments.Select(assignment => new SessionAssignmentSummaryDto(
                 AssignmentId: assignment.AssignmentId,
                 Title: assignment.Title,
                 IsExam: assignment.IsExam,
@@ -1716,7 +1722,13 @@ public sealed class ScheduleService(
                 Deadline: assignment.Deadline,
                 DurationMinutes: assignment.DurationMinutes,
                 TotalScore: assignment.TotalScore,
-                Status: assignment.Status)).ToList());
+                Status: assignment.Status,
+                SubmittedCount: includeAssignmentProgress
+                    ? assignmentProgress.SubmittedCountByAssignmentId.GetValueOrDefault(assignment.AssignmentId)
+                    : null,
+                TotalStudentCount: includeAssignmentProgress
+                    ? assignmentProgress.TotalStudentCount
+                    : null)).ToList());
     }
 
     private string ResolveEffectiveStatus(ClassSession session)
