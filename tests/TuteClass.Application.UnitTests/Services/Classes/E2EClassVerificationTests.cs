@@ -33,7 +33,7 @@ public sealed class E2EClassVerificationTests
         }
 
         var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
-        optionsBuilder.UseNpgsql(ConnectionString);
+        optionsBuilder.UseNpgsql(ConnectionString, o => o.UseVector());
         using var db = new ApplicationDbContext(optionsBuilder.Options);
 
         // 1. Ensure Roles
