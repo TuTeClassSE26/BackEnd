@@ -8,6 +8,10 @@ public static class ExamImportStorageKeyHelper
         var normalizedExtension = extension switch
         {
             ".docx" => ".docx",
+            ".pptx" => ".pptx",
+            ".doc" => ".doc",
+            ".wpd" => ".wpd",
+            ".odt" => ".odt",
             _ => ".pdf"
         };
 
@@ -27,5 +31,16 @@ public static class ExamImportStorageKeyHelper
         }
 
         return $"imports/{jobId}/crops/{safeName}";
+    }
+
+    public static string BuildFigureKey(Guid jobId, string filename)
+    {
+        var safeName = filename.Trim().Replace('\\', '/').Split('/').LastOrDefault() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(safeName) || safeName is "." or "..")
+        {
+            throw new ArgumentException("Figure filename must be a non-empty basename.", nameof(filename));
+        }
+
+        return $"imports/{jobId}/figures/{safeName}";
     }
 }

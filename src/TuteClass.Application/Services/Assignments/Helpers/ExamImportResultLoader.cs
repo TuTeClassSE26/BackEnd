@@ -28,6 +28,19 @@ public static class ExamImportResultLoader
         @"^([A-D])[\.\)]\s*",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
+    private static readonly Regex MarkdownImage = new(
+        @"!\[[^\]]*]\(([^)\s]+)(?:\s+['""][^'""]*['""])?\)",
+        RegexOptions.Compiled);
+
+    private static readonly HashSet<string> ImageExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".webp",
+        ".gif"
+    };
+
     /// <summary>
     /// Downloads and deserializes the AI result.json from object storage.
     /// Handles null streams, malformed JSON, and download failures uniformly.
@@ -265,10 +278,10 @@ public static class ExamImportResultLoader
             string? imageUrl = null;
             try
             {
-                var cropKey = ExamImportStorageKeyHelper.BuildCropKey(jobId, question.ImageKey);
+                var figureKey = ExamImportStorageKeyHelper.BuildFigureKey(jobId, question.ImageKey);
                 imageUrl = await objectStorageService.GetPresignedUrlAsync(
                     bucket,
-                    cropKey,
+                    figureKey,
                     expiry,
                     cancellationToken);
             }
@@ -280,7 +293,7 @@ public static class ExamImportResultLoader
             {
                 logger?.LogWarning(
                     ex,
-                    "Could not presign crop for JobId={JobId}, ImageKey={ImageKey}",
+                    "Could not presign figure for JobId={JobId}, ImageKey={ImageKey}",
                     jobId,
                     question.ImageKey);
             }
@@ -441,11 +454,23 @@ public static class ExamImportResultLoader
     private static (string ContentFormat, string? ImageKey, IReadOnlyList<Guid>? SourceBlockIds) MapAiQuestionMetadata(
         ExamImportParsedQuestion question)
     {
-        var imageKey = NormalizeImageKey(question.Image);
+        var imageKey = NormalizeImageKey(question.Image)
+            ?? NormalizeImageKey(FirstMarkdownImage(question.ResolvedContent));
         var sourceIds = question.SourceBlockIds is { Count: > 0 }
             ? question.SourceBlockIds
             : null;
         return ("markdown", imageKey, sourceIds);
+    }
+
+    private static string? FirstMarkdownImage(string? content)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return null;
+        }
+
+        var match = MarkdownImage.Match(content);
+        return match.Success ? match.Groups[1].Value : null;
     }
 
     private static string? NormalizeImageKey(string? raw)
@@ -457,6 +482,17 @@ public static class ExamImportResultLoader
 
         var trimmed = raw.Trim().Replace('\\', '/');
         var basename = trimmed.Split('/').LastOrDefault() ?? trimmed;
+        if (string.IsNullOrWhiteSpace(basename) || basename is "." or "..")
+        {
+            return null;
+        }
+
+        var extension = Path.GetExtension(basename);
+        if (ImageExtensions.Contains(extension))
+        {
+            return basename;
+        }
+
         if (basename.StartsWith("fig_", StringComparison.OrdinalIgnoreCase) ||
             basename.StartsWith("table_", StringComparison.OrdinalIgnoreCase))
         {

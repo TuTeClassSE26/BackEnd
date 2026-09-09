@@ -29,6 +29,20 @@ public sealed class ExamImportStorageKeyHelperTests
         key.Should().NotContain("MidtermExamDocument");
     }
 
+    [Theory]
+    [InlineData("slides.pptx", "source.pptx")]
+    [InlineData("legacy.doc", "source.doc")]
+    [InlineData("paper.wpd", "source.wpd")]
+    [InlineData("notes.odt", "source.odt")]
+    public void BuildOriginalKey_OfficeFormats_PreserveExtension(string fileName, string expectedSuffix)
+    {
+        var jobId = Guid.Parse("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee");
+
+        var key = ExamImportStorageKeyHelper.BuildOriginalKey(jobId, fileName);
+
+        key.Should().Be($"imports/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/original/{expectedSuffix}");
+    }
+
     [Fact]
     public void BuildOriginalKey_SameJobIdAndExtension_ProducesExactSameKey()
     {
@@ -75,5 +89,15 @@ public sealed class ExamImportStorageKeyHelperTests
         var jobId = Guid.Parse("11111111-2222-3333-4444-555555555555");
         var key = ExamImportStorageKeyHelper.BuildCropKey(jobId, "fig_1.png");
         key.Should().Be("imports/11111111-2222-3333-4444-555555555555/crops/fig_1.png");
+    }
+
+    [Fact]
+    public void BuildFigureKey_ReturnsDeterministicFiguresPath()
+    {
+        var jobId = Guid.Parse("11111111-2222-3333-4444-555555555555");
+        var key = ExamImportStorageKeyHelper.BuildFigureKey(
+            jobId, "3cc88786-8e49-4bd6-b52f-ae17c558d271-1.jpg");
+        key.Should().Be(
+            "imports/11111111-2222-3333-4444-555555555555/figures/3cc88786-8e49-4bd6-b52f-ae17c558d271-1.jpg");
     }
 }
