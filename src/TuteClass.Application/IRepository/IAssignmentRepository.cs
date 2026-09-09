@@ -18,9 +18,10 @@ public interface IAssignmentRepository
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Published, non-deleted assignments linked to a session (no questions/answers).
+    /// Published assignments linked to a session and the class-wide submission progress.
     /// </summary>
-    Task<IReadOnlyList<Assignment>> GetPublishedAssignmentsBySessionIdAsync(
+    Task<SessionAssignmentProgressQueryResult> GetPublishedAssignmentProgressBySessionAsync(
+        Guid classId,
         Guid sessionId,
         CancellationToken cancellationToken = default);
 

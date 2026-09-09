@@ -30,4 +30,6 @@ public sealed record SessionAssignmentSummaryDto(
     DateTime? Deadline,
     int? DurationMinutes,
     decimal? TotalScore,
-    string Status);
+    string Status,
+    int? SubmittedCount,
+    int? TotalStudentCount);

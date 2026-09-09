@@ -8,6 +8,7 @@ using TuteClass.Application.Common.Time;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Schedules;
 using TuteClass.Application.Services.Schedules.Models;
+using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Classes;
@@ -238,8 +239,11 @@ public sealed class ScheduleServiceTests
             .ReturnsAsync(session);
         var assignments = new Mock<IAssignmentRepository>();
         assignments
-            .Setup(x => x.GetPublishedAssignmentsBySessionIdAsync(session.SessionId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync([newer, older]);
+            .Setup(x => x.GetPublishedAssignmentProgressBySessionAsync(session.ClassId, session.SessionId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new SessionAssignmentProgressQueryResult(
+                [newer, older],
+                2,
+                new Dictionary<Guid, int> { [newer.AssignmentId] = 1, [older.AssignmentId] = 2 }));
 
         var sut = CreateSut(
             Mock.Of<IClassRepository>(),
@@ -258,6 +262,8 @@ public sealed class ScheduleServiceTests
         result.Assignments[1].AssignmentType.Should().Be("Exam");
         result.Assignments[1].DurationMinutes.Should().Be(45);
         result.Assignments[1].Status.Should().Be(AssignmentStatuses.Published);
+        result.Assignments[0].SubmittedCount.Should().Be(1);
+        result.Assignments[0].TotalStudentCount.Should().Be(2);
     }
 
     [Fact]
@@ -277,16 +283,34 @@ public sealed class ScheduleServiceTests
         var classes = new Mock<IClassRepository>();
         classes.Setup(x => x.ActiveEnrollmentExistsAsync(session.ClassId, studentId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
+        var assignment = new Assignment
+        {
+            AssignmentId = Guid.NewGuid(),
+            ClassId = session.ClassId,
+            SessionId = session.SessionId,
+            Title = "Published assignment",
+            Status = AssignmentStatuses.Published,
+        };
+        var assignments = new Mock<IAssignmentRepository>();
+        assignments
+            .Setup(x => x.GetPublishedAssignmentProgressBySessionAsync(session.ClassId, session.SessionId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new SessionAssignmentProgressQueryResult(
+                [assignment],
+                20,
+                new Dictionary<Guid, int> { [assignment.AssignmentId] = 3 }));
         var sut = CreateSut(
             classes.Object,
             users.Object,
             MockCurrentUser.CreateAuthenticated(userId).Object,
-            schedules.Object);
+            schedules.Object,
+            assignmentRepository: assignments.Object);
 
         var result = await sut.GetSessionAsync(session.SessionId);
 
         result.Lesson.Should().BeNull();
-        result.Assignments.Should().BeEmpty();
+        result.Assignments.Should().ContainSingle();
+        result.Assignments[0].SubmittedCount.Should().BeNull();
+        result.Assignments[0].TotalStudentCount.Should().BeNull();
     }
 
     [Fact]
@@ -2651,8 +2675,8 @@ public sealed class ScheduleServiceTests
     {
         var assignments = new Mock<IAssignmentRepository>();
         assignments
-            .Setup(x => x.GetPublishedAssignmentsBySessionIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync([]);
+            .Setup(x => x.GetPublishedAssignmentProgressBySessionAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new SessionAssignmentProgressQueryResult([], 0, new Dictionary<Guid, int>()));
         return assignments;
     }
 
