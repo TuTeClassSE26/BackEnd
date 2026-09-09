@@ -60,4 +60,39 @@ public sealed class ExamImportResultLoaderMappingTests
         question.Choices[1].Label.Should().Be("B");
         question.Choices[1].IsCorrect.Should().BeTrue();
     }
+
+    [Fact]
+    public void MergeQuestions_AcceptsMathpixImageBasenameFromStem()
+    {
+        var jobId = Guid.NewGuid();
+        var filename = "3cc88786-8e49-4bd6-b52f-ae17c558d271-1.jpg";
+        var parsed = new ExamImportParsedQuestion(
+            QuestionId: Guid.NewGuid(),
+            OrderIndex: 1,
+            QuestionType: "mcq",
+            Content: null,
+            Score: null,
+            Explanation: null,
+            Choices:
+            [
+                new ExamImportParsedChoice(OptionId: null, Content: "A. 1", Label: "A"),
+                new ExamImportParsedChoice(OptionId: null, Content: "B. 2", Label: "B"),
+                new ExamImportParsedChoice(OptionId: null, Content: "C. 3", Label: "C"),
+                new ExamImportParsedChoice(OptionId: null, Content: "D. 4", Label: "D")
+            ],
+            Options: null,
+            ReviewIssues: null,
+            Sequence: 2,
+            Stem: $"Câu 2. Cho hàm số $y=f(x)$. ![đồ thị]({filename})",
+            Image: null);
+
+        var merged = ExamImportResultLoader.MergeQuestionsWithCorrections(
+            jobId,
+            [parsed],
+            [],
+            null);
+
+        merged.Should().ContainSingle();
+        merged[0].ImageKey.Should().Be(filename);
+    }
 }

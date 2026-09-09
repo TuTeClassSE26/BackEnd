@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using System.Linq;
 using System.Xml;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
@@ -28,6 +29,38 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
         "application/zip",
         "application/octet-stream"
     };
+
+    private static readonly HashSet<string> AllowedPptxMimeTypes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application/x-zip-compressed",
+        "application/zip",
+        "application/octet-stream"
+    };
+
+    private static readonly HashSet<string> AllowedOdtMimeTypes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "application/vnd.oasis.opendocument.text",
+        "application/x-vnd.oasis.opendocument.text",
+        "application/zip",
+        "application/octet-stream"
+    };
+
+    private static readonly HashSet<string> AllowedDocMimeTypes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "application/msword",
+        "application/octet-stream"
+    };
+
+    private static readonly HashSet<string> AllowedWpdMimeTypes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "application/vnd.wordperfect",
+        "application/wordperfect",
+        "application/x-wordperfect",
+        "application/octet-stream"
+    };
+
+    private static readonly byte[] OleCompoundMagicBytes = [0xD0, 0xCF, 0x11, 0xE0];
 
     public void Validate(Stream stream, string fileName, string contentType, long length)
     {
@@ -60,7 +93,7 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
         if (string.IsNullOrEmpty(extension))
         {
             throw new BadRequestException(
-                "Định dạng tệp không được hỗ trợ. Chỉ chấp nhận tệp .pdf hoặc .docx.",
+                "Định dạng tệp không được hỗ trợ. Chỉ chấp nhận tệp .pdf, .docx, .pptx, .doc, .wpd hoặc .odt.",
                 "UNSUPPORTED_EXAM_FILE_TYPE");
         }
 
@@ -74,10 +107,36 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
             ValidateDocxMime(contentType);
             ValidateDocxContent(stream);
         }
+        else if (string.Equals(extension, ".pptx", StringComparison.OrdinalIgnoreCase))
+        {
+            ValidatePptxMime(contentType);
+            ValidateOoxmlContent(
+                stream,
+                requiredEntries: ["[Content_Types].xml", "ppt/presentation.xml"],
+                invalidMessage: "Tệp PPTX không hợp lệ hoặc thiếu cấu trúc [Content_Types].xml và ppt/presentation.xml.");
+        }
+        else if (string.Equals(extension, ".odt", StringComparison.OrdinalIgnoreCase))
+        {
+            ValidateOdtMime(contentType);
+            ValidateOoxmlContent(
+                stream,
+                requiredEntries: ["mimetype"],
+                invalidMessage: "Tệp ODT không phải là định dạng OpenDocument ZIP hợp lệ.");
+        }
+        else if (string.Equals(extension, ".doc", StringComparison.OrdinalIgnoreCase))
+        {
+            ValidateDocMime(contentType);
+            ValidateOleCompoundContent(stream, "Tệp DOC không hợp lệ hoặc bị hỏng (thiếu chữ ký OLE).");
+        }
+        else if (string.Equals(extension, ".wpd", StringComparison.OrdinalIgnoreCase))
+        {
+            ValidateWpdMime(contentType);
+            ValidateNonEmptyContent(stream, "Tệp WPD không được để trống.");
+        }
         else
         {
             throw new BadRequestException(
-                "Định dạng tệp không được hỗ trợ. Chỉ chấp nhận tệp .pdf hoặc .docx.",
+                "Định dạng tệp không được hỗ trợ. Chỉ chấp nhận tệp .pdf, .docx, .pptx, .doc, .wpd hoặc .odt.",
                 "UNSUPPORTED_EXAM_FILE_TYPE");
         }
     }
@@ -101,6 +160,27 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
             throw new BadRequestException(
                 "Loại MIME của tệp DOCX không hợp lệ.",
                 "UNSUPPORTED_EXAM_FILE_TYPE");
+        }
+    }
+
+    private static void ValidatePptxMime(string contentType)
+        => ValidateMime(contentType, AllowedPptxMimeTypes, "Loại MIME của tệp PPTX không hợp lệ.");
+
+    private static void ValidateOdtMime(string contentType)
+        => ValidateMime(contentType, AllowedOdtMimeTypes, "Loại MIME của tệp ODT không hợp lệ.");
+
+    private static void ValidateDocMime(string contentType)
+        => ValidateMime(contentType, AllowedDocMimeTypes, "Loại MIME của tệp DOC không hợp lệ.");
+
+    private static void ValidateWpdMime(string contentType)
+        => ValidateMime(contentType, AllowedWpdMimeTypes, "Loại MIME của tệp WPD không hợp lệ.");
+
+    private static void ValidateMime(string contentType, HashSet<string> allowed, string message)
+    {
+        var normalized = NormalizeContentType(contentType);
+        if (normalized is null || !allowed.Contains(normalized))
+        {
+            throw new BadRequestException(message, "UNSUPPORTED_EXAM_FILE_TYPE");
         }
     }
 
@@ -230,6 +310,105 @@ public sealed class ExamImportFileValidator(IOptions<ExamImportOptions> options)
         using var reader = XmlReader.Create(entryStream, settings);
         while (reader.Read())
         {
+        }
+    }
+
+    private void ValidateOoxmlContent(Stream stream, string[] requiredEntries, string invalidMessage)
+    {
+        var originalPosition = stream.CanSeek ? stream.Position : 0;
+        try
+        {
+            if (stream.CanSeek)
+            {
+                stream.Position = 0;
+            }
+
+            using var archive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true);
+            if (archive.Entries.Count > options.Value.MaxDocxEntryCount)
+            {
+                throw new BadRequestException(
+                    "Tệp có quá nhiều thành phần nén.",
+                    "INVALID_EXAM_FILE");
+            }
+
+            var names = archive.Entries
+                .Select(entry => entry.FullName.Replace('\\', '/').TrimStart('/'))
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            if (requiredEntries.Any(required => !names.Contains(required)))
+            {
+                throw new BadRequestException(invalidMessage, "INVALID_EXAM_FILE");
+            }
+        }
+        catch (BadRequestException)
+        {
+            throw;
+        }
+        catch (Exception)
+        {
+            throw new BadRequestException(invalidMessage, "INVALID_EXAM_FILE");
+        }
+        finally
+        {
+            if (stream.CanSeek)
+            {
+                stream.Position = originalPosition;
+            }
+        }
+    }
+
+    private static void ValidateOleCompoundContent(Stream stream, string invalidMessage)
+    {
+        ValidateMagicBytes(stream, OleCompoundMagicBytes, invalidMessage);
+    }
+
+    private static void ValidateNonEmptyContent(Stream stream, string emptyMessage)
+    {
+        var originalPosition = stream.CanSeek ? stream.Position : 0;
+        try
+        {
+            if (stream.CanSeek)
+            {
+                stream.Position = 0;
+            }
+
+            var buffer = new byte[1];
+            if (stream.Read(buffer, 0, 1) < 1)
+            {
+                throw new BadRequestException(emptyMessage, "INVALID_EXAM_FILE");
+            }
+        }
+        finally
+        {
+            if (stream.CanSeek)
+            {
+                stream.Position = originalPosition;
+            }
+        }
+    }
+
+    private static void ValidateMagicBytes(Stream stream, byte[] magic, string invalidMessage)
+    {
+        var originalPosition = stream.CanSeek ? stream.Position : 0;
+        try
+        {
+            if (stream.CanSeek)
+            {
+                stream.Position = 0;
+            }
+
+            var buffer = new byte[magic.Length];
+            var bytesRead = stream.Read(buffer, 0, buffer.Length);
+            if (bytesRead < magic.Length || !buffer.SequenceEqual(magic))
+            {
+                throw new BadRequestException(invalidMessage, "INVALID_EXAM_FILE");
+            }
+        }
+        finally
+        {
+            if (stream.CanSeek)
+            {
+                stream.Position = originalPosition;
+            }
         }
     }
 

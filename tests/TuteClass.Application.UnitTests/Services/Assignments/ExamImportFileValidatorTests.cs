@@ -59,6 +59,62 @@ public sealed class ExamImportFileValidatorTests
     }
 
     [Fact]
+    public void Validate_ValidPptx_ShouldSucceed()
+    {
+        using var stream = CreateOoxmlStream("ppt/presentation.xml");
+
+        var act = () => _validator.Validate(
+            stream,
+            "slides.pptx",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            stream.Length);
+
+        act.Should().NotThrow();
+    }
+
+    [Fact]
+    public void Validate_ValidOdt_ShouldSucceed()
+    {
+        using var stream = CreateOdtStream();
+
+        var act = () => _validator.Validate(
+            stream,
+            "exam.odt",
+            "application/vnd.oasis.opendocument.text",
+            stream.Length);
+
+        act.Should().NotThrow();
+    }
+
+    [Fact]
+    public void Validate_ValidDoc_ShouldSucceed()
+    {
+        using var stream = new MemoryStream([0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1]);
+
+        var act = () => _validator.Validate(
+            stream,
+            "legacy.doc",
+            "application/msword",
+            stream.Length);
+
+        act.Should().NotThrow();
+    }
+
+    [Fact]
+    public void Validate_ValidWpd_ShouldSucceed()
+    {
+        using var stream = new MemoryStream("WPD"u8.ToArray());
+
+        var act = () => _validator.Validate(
+            stream,
+            "exam.wpd",
+            "application/vnd.wordperfect",
+            stream.Length);
+
+        act.Should().NotThrow();
+    }
+
+    [Fact]
     public void Validate_EmptyStream_ShouldThrowEmptyExamFile()
     {
         using var stream = new MemoryStream();
@@ -123,7 +179,6 @@ public sealed class ExamImportFileValidatorTests
     [InlineData("file.txt", "text/plain")]
     [InlineData("script.exe", "application/x-msdownload")]
     [InlineData("photo.png", "image/png")]
-    [InlineData("legacy.doc", "application/msword")]
     [InlineData("table.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")]
     public void Validate_UnsupportedExtension_ShouldThrowUnsupportedExamFileType(string fileName, string contentType)
     {
@@ -323,6 +378,40 @@ public sealed class ExamImportFileValidatorTests
     private static MemoryStream CreateValidDocxStream()
     {
         return CreateDocxStream(includeContentTypes: true, includeDocumentXml: true);
+    }
+
+    private static MemoryStream CreateOoxmlStream(string documentEntry)
+    {
+        var memoryStream = new MemoryStream();
+        using (var archive = new ZipArchive(memoryStream, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            var contentTypes = archive.CreateEntry("[Content_Types].xml");
+            using (var writer = new StreamWriter(contentTypes.Open()))
+            {
+                writer.Write(ValidContentTypesXml);
+            }
+
+            var entry = archive.CreateEntry(documentEntry);
+            using var documentWriter = new StreamWriter(entry.Open());
+            documentWriter.Write("<root />");
+        }
+
+        memoryStream.Position = 0;
+        return memoryStream;
+    }
+
+    private static MemoryStream CreateOdtStream()
+    {
+        var memoryStream = new MemoryStream();
+        using (var archive = new ZipArchive(memoryStream, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            var mime = archive.CreateEntry("mimetype");
+            using var writer = new StreamWriter(mime.Open());
+            writer.Write("application/vnd.oasis.opendocument.text");
+        }
+
+        memoryStream.Position = 0;
+        return memoryStream;
     }
 
     private static MemoryStream CreateDocxStream(bool includeContentTypes, bool includeDocumentXml)

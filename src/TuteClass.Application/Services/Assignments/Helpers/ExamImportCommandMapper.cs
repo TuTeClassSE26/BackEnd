@@ -28,6 +28,10 @@ public static class ExamImportCommandMapper
         {
             ".pdf" => "pdf",
             ".docx" => "docx",
+            ".pptx" => "pptx",
+            ".doc" => "doc",
+            ".wpd" => "wpd",
+            ".odt" => "odt",
             _ => throw new InvalidOperationException("Exam import source type is not supported.")
         };
 
