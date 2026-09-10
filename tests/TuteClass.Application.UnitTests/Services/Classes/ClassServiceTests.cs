@@ -59,7 +59,8 @@ public sealed class ClassServiceTests
             _tokenGeneratorMock.Object,
             _authLinkBuilderMock.Object,
             _dateTimeMock.Object,
-            _loggerMock.Object);
+            _loggerMock.Object,
+            Mock.Of<INotificationOutboxWriter>());
     }
 
     [Fact]
@@ -3811,6 +3812,7 @@ public sealed class ClassServiceTests
             tokenGenerator ?? Mock.Of<ISecureTokenGenerator>(),
             authLinkBuilder ?? Mock.Of<IAuthLinkBuilder>(),
             dateTime,
-            Mock.Of<ILogger<ClassService>>());
+            Mock.Of<ILogger<ClassService>>(),
+            Mock.Of<INotificationOutboxWriter>());
     }
 }

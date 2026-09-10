@@ -6,6 +6,7 @@ using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Notifications;
 using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.Services.Assignments;
@@ -27,7 +28,8 @@ public sealed partial class AssignmentService(
     IUnitOfWork unitOfWork,
     IObjectStorageService objectStorageService,
     IOptions<ObjectStorageOptions> storageOptions,
-    ILogger<AssignmentService> logger) : IAssignmentService
+    ILogger<AssignmentService> logger,
+    INotificationOutboxWriter notificationOutboxWriter) : IAssignmentService
 {
     public async Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(
         Guid classId,

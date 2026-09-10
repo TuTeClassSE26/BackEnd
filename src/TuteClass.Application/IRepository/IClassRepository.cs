@@ -145,4 +145,17 @@ public interface IClassRepository
     Task<ClassEntity?> GetByIdWithSettingsAsync(
         Guid classId,
         CancellationToken cancellationToken = default);
+
+    Task<Guid?> GetTeacherUserIdForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Guid>> GetActiveStudentUserIdsForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> UserCanViewClassNotificationsAsync(
+        Guid userId,
+        Guid classId,
+        CancellationToken cancellationToken = default);
 }

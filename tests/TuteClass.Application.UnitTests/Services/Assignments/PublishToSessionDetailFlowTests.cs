@@ -185,7 +185,8 @@ public sealed class PublishToSessionDetailFlowTests
             currentUser.Object,
             clock,
             new CreateScheduleInputValidator(),
-            NullLogger<ScheduleService>.Instance);
+            NullLogger<ScheduleService>.Instance,
+            Mock.Of<INotificationOutboxWriter>());
 
         var detail = await scheduleService.GetSessionAsync(sessionId);
 

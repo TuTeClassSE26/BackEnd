@@ -3,6 +3,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Notifications;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Enums;
@@ -157,6 +158,20 @@ public sealed partial class AssignmentService
 
         job.AssignmentId = assignmentId;
         job.MarkAsPublished();
+
+        var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(
+            assignment.ClassId,
+            cancellationToken) ?? [];
+        await notificationOutboxWriter.EnqueueAsync(
+            NotificationEvents.AssignmentPublished(
+                assignment.AssignmentId,
+                assignment.ClassId,
+                assignment.Title,
+                selectedSession.StartDateTime,
+                selectedSession.EndDateTime,
+                deadlineUtc,
+                studentUserIds),
+            cancellationToken);
 
         await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
         try

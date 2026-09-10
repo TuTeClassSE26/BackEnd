@@ -46,6 +46,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHub<TuteClass.API.Hubs.AppHub>("/hubs/app");
 
 await DbSeeder.InitializeAsync(app.Services);
 

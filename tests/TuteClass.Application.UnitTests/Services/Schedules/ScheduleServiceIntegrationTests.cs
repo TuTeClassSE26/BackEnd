@@ -158,7 +158,8 @@ public sealed class ScheduleServiceIntegrationTests
             MockCurrentUser.CreateAuthenticated(userId).Object,
             clock,
             new CreateScheduleInputValidator(),
-            NullLogger<ScheduleService>.Instance);
+            NullLogger<ScheduleService>.Instance,
+            Mock.Of<INotificationOutboxWriter>());
     }
 
     private static ApplicationDbContext CreateDbContext()
