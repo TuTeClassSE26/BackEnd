@@ -6,7 +6,6 @@ using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Validators;
-using TuteClass.Application.Services.Notifications;
 using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.Services.Assignments;

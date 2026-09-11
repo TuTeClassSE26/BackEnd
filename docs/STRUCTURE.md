@@ -42,9 +42,10 @@ Use case qua **Application Services** theo module. Không chứa EF/SQL.
 
 | Folder | Vai trò |
 |---|---|
-| `Services/{Module}/` | `IUserProfileService`, `IAuthService`, `IClassService`, `INotificationService`… (1 service / module) |
+| `Services/{Module}/` | `IUserProfileService`, `IAuthService`, `IClassService`… (1 service / module) |
 | `Services/{Module}/Models/` | Input records + response DTO |
 | `Services/{Module}/Validators/` | FluentValidation cho input |
+| `Services/Notifications/` | Inbox (API hộp thư), Outbox (enqueue/policy), Dispatch (worker fan-out) |
 | `Common/Interfaces/` | Port: `IUnitOfWork`, `ICurrentUser`, `IPasswordHasher`, `IEmailSender`… |
 | `IRepository/` | Repository interfaces — **1 interface / aggregate**, **không** expose EF |
 | `Common/Exceptions/` | Lỗi use case (Validation, NotFound, Unauthorized…) |
@@ -53,7 +54,7 @@ Use case qua **Application Services** theo module. Không chứa EF/SQL.
 | `DependencyInjection.cs` | Đăng ký Services + FluentValidation |
 | `GlobalUsings.cs` | Import Domain entities |
 
-**Module skeletons (đã tạo sẵn):** Classes, Schedules, Subjects, Tuition, Materials, Assignments, QuestionBank, Analytics, Communication, Notifications, Ai — mỗi module có Service + Repo + Controller. Communication giữ comment/template; inbox in-app nằm ở module Notifications (ngoại lệ so với skeleton ban đầu, không triển khai song song trong Communication). Thành viên **chỉ thêm method / Models / Validators / Contracts**, không tạo file Service/Controller/Repository trùng.
+**Module skeletons (đã tạo sẵn):** Classes, Schedules, Subjects, Tuition, Materials, Assignments, QuestionBank, Analytics, Communication, Notifications, Ai — mỗi module có Service + Repo + Controller. Communication giữ comment/template; inbox in-app nằm ở module Notifications (ngoại lệ so với skeleton ban đầu, không triển khai song song trong Communication). Notifications chia `Inbox/`, `Outbox/`, `Dispatch/` — Models/Validators của hộp thư nằm trong Inbox. Thành viên **chỉ thêm method / Models / Validators / Contracts**, không tạo file Service/Controller/Repository trùng.
 
 ---
 

@@ -1,4 +1,4 @@
-namespace TuteClass.Application.Services.Notifications.Models;
+namespace TuteClass.Application.Services.Notifications.Inbox.Models;
 
 public sealed record ListNotificationsInput(
     int Page,

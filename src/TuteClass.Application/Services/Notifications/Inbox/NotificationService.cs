@@ -3,11 +3,11 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
-using TuteClass.Application.Services.Notifications.Models;
+using TuteClass.Application.Services.Notifications.Inbox.Models;
 using TuteClass.Domain.Entities.Notifications;
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Application.Services.Notifications;
+namespace TuteClass.Application.Services.Notifications.Inbox;
 
 public sealed class NotificationService(
     INotificationRepository notificationRepository,

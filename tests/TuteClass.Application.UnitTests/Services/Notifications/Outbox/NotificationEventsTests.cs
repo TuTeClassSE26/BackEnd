@@ -1,7 +1,7 @@
 using FluentAssertions;
-using TuteClass.Application.Services.Notifications;
+using TuteClass.Application.Services.Notifications.Outbox;
 
-namespace TuteClass.Application.UnitTests.Services.Notifications;
+namespace TuteClass.Application.UnitTests.Services.Notifications.Outbox;
 
 public sealed class NotificationEventsTests
 {
@@ -140,6 +140,17 @@ public sealed class NotificationEventsTests
         var body = NotificationEvents.BuildScheduleCancelledBody(ClassName, start, end);
 
         body.Should().Be("Buổi học lớp Toán Demo 12:00–13:30 Thứ 6 11/09/2026 đã bị hủy.");
+    }
+
+    [Fact]
+    public void BuildScheduleRestoredBody_IncludesVietnamSlotAndWeekday()
+    {
+        var start = Utc(2026, 9, 11, 5, 0);
+        var end = Utc(2026, 9, 11, 6, 30);
+
+        var body = NotificationEvents.BuildScheduleRestoredBody(ClassName, start, end);
+
+        body.Should().Be("Buổi học lớp Toán Demo 12:00–13:30 Thứ 6 11/09/2026 đã được khôi phục.");
     }
 
     [Fact]

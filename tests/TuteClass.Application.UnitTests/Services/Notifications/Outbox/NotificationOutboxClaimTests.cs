@@ -5,7 +5,7 @@ using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Repositories;
 
-namespace TuteClass.Application.UnitTests.Services.Notifications;
+namespace TuteClass.Application.UnitTests.Services.Notifications.Outbox;
 
 public sealed class NotificationOutboxClaimTests
 {

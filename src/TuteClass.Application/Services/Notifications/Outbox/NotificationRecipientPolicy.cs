@@ -1,6 +1,6 @@
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Application.Services.Notifications;
+namespace TuteClass.Application.Services.Notifications.Outbox;
 
 public static class NotificationRecipientPolicy
 {
@@ -21,7 +21,8 @@ public static class NotificationRecipientPolicy
             NotificationEventTypes.MembershipApproved or NotificationEventTypes.MembershipRejected
                 => snapshot.ToList(),
             NotificationEventTypes.ScheduleCreated or NotificationEventTypes.ScheduleUpdated
-                or NotificationEventTypes.ScheduleCancelled or NotificationEventTypes.AssignmentPublished
+                or NotificationEventTypes.ScheduleCancelled or NotificationEventTypes.ScheduleRestored
+                or NotificationEventTypes.AssignmentPublished
                 => Intersect(snapshot, activeStudentUserIds),
             NotificationEventTypes.SubmissionSubmitted
                 => Intersect(snapshot, teacherUserId is null ? [] : [teacherUserId.Value]),

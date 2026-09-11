@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using TuteClass.Application.Services.Notifications;
-using TuteClass.Application.Services.Notifications.Models;
+using TuteClass.Application.Services.Notifications.Inbox;
+using TuteClass.Application.Services.Notifications.Inbox.Models;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.API.Controllers;

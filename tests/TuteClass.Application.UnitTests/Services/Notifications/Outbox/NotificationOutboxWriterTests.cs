@@ -2,11 +2,11 @@ using FluentAssertions;
 using Moq;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
-using TuteClass.Application.Services.Notifications;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Notifications;
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Application.UnitTests.Services.Notifications;
+namespace TuteClass.Application.UnitTests.Services.Notifications.Outbox;
 
 public sealed class NotificationOutboxWriterTests
 {

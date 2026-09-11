@@ -8,6 +8,7 @@ public static class NotificationEventTypes
     public const string ScheduleCreated = "schedule.created";
     public const string ScheduleUpdated = "schedule.updated";
     public const string ScheduleCancelled = "schedule.cancelled";
+    public const string ScheduleRestored = "schedule.restored";
     public const string AssignmentPublished = "assignment.published";
     public const string SubmissionSubmitted = "submission.submitted";
 }

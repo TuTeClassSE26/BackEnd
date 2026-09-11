@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Models;
-using TuteClass.Application.Services.Notifications;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;

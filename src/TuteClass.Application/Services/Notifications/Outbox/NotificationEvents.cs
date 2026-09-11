@@ -2,7 +2,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Time;
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Application.Services.Notifications;
+namespace TuteClass.Application.Services.Notifications.Outbox;
 
 public static class NotificationEvents
 {
@@ -116,6 +116,12 @@ public static class NotificationEvents
         DateTime startUtc,
         DateTime endUtc)
         => $"Buổi học lớp {className} {FormatVietnamRange(startUtc, endUtc)} đã bị hủy.";
+
+    public static string BuildScheduleRestoredBody(
+        string className,
+        DateTime startUtc,
+        DateTime endUtc)
+        => $"Buổi học lớp {className} {FormatVietnamRange(startUtc, endUtc)} đã được khôi phục.";
 
     public static string BuildAssignmentPublishedBody(
         string assignmentTitle,

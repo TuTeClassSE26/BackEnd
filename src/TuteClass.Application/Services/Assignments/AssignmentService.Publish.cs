@@ -3,7 +3,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Validators;
-using TuteClass.Application.Services.Notifications;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Enums;

@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
-using TuteClass.Application.Services.Notifications;
+using TuteClass.Application.Services.Notifications.Dispatch;
 
 namespace TuteClass.Infrastructure.BackgroundServices;
 

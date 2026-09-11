@@ -1,8 +1,8 @@
 using FluentAssertions;
-using TuteClass.Application.Services.Notifications;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Application.UnitTests.Services.Notifications;
+namespace TuteClass.Application.UnitTests.Services.Notifications.Outbox;
 
 public sealed class NotificationRecipientPolicyTests
 {
@@ -29,6 +29,21 @@ public sealed class NotificationRecipientPolicyTests
 
         var result = NotificationRecipientPolicy.FilterEligible(
             NotificationEventTypes.AssignmentPublished,
+            [active, pending],
+            Guid.NewGuid(),
+            [active]);
+
+        result.Should().Equal(active);
+    }
+
+    [Fact]
+    public void ScheduleRestored_OnlyActiveStudents()
+    {
+        var active = Guid.NewGuid();
+        var pending = Guid.NewGuid();
+
+        var result = NotificationRecipientPolicy.FilterEligible(
+            NotificationEventTypes.ScheduleRestored,
             [active, pending],
             Guid.NewGuid(),
             [active]);

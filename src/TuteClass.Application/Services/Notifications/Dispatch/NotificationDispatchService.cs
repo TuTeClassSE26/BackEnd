@@ -2,10 +2,11 @@ using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Notifications;
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Application.Services.Notifications;
+namespace TuteClass.Application.Services.Notifications.Dispatch;
 
 public interface INotificationDispatchService
 {

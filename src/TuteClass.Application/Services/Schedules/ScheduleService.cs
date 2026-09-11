@@ -5,7 +5,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Time;
 using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
-using TuteClass.Application.Services.Notifications;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Domain.Entities.Classes;
@@ -387,7 +387,7 @@ public sealed class ScheduleService(
             await notificationOutboxWriter.EnqueueAsync(
                 NotificationEvents.ScheduleChanged(
                     NotificationEventTypes.ScheduleCancelled,
-                    $"schedule.cancelled:{session.SessionId:D}",
+                    $"schedule.cancelled:{session.SessionId:D}:{dateTime.UtcNow.Ticks}",
                     session.ClassId,
                     session.Class.ClassName,
                     studentUserIds,
@@ -422,6 +422,22 @@ public sealed class ScheduleService(
 
                         session.Status = scheduledStatus;
                         session.CancellationReason = null;
+                        var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(
+                            session.ClassId,
+                            transactionCancellationToken) ?? [];
+                        await notificationOutboxWriter.EnqueueAsync(
+                            NotificationEvents.ScheduleChanged(
+                                NotificationEventTypes.ScheduleRestored,
+                                $"schedule.restored:{session.SessionId:D}:{dateTime.UtcNow.Ticks}",
+                                session.ClassId,
+                                session.Class.ClassName,
+                                studentUserIds,
+                                "Buổi học đã khôi phục",
+                                NotificationEvents.BuildScheduleRestoredBody(
+                                    session.Class.ClassName,
+                                    session.StartDateTime,
+                                    session.EndDateTime)),
+                            transactionCancellationToken);
                         await unitOfWork.SaveChangesAsync(transactionCancellationToken);
                     },
                     cancellationToken);

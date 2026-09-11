@@ -3,7 +3,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Domain.Entities.Notifications;
 
-namespace TuteClass.Application.Services.Notifications;
+namespace TuteClass.Application.Services.Notifications.Outbox;
 
 public sealed class NotificationOutboxWriter(
     INotificationOutboxRepository outboxRepository,

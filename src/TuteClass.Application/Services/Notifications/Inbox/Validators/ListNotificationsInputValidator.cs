@@ -1,8 +1,8 @@
 using FluentValidation;
-using TuteClass.Application.Services.Notifications.Models;
+using TuteClass.Application.Services.Notifications.Inbox.Models;
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Application.Services.Notifications.Validators;
+namespace TuteClass.Application.Services.Notifications.Inbox.Validators;
 
 public sealed class ListNotificationsInputValidator : AbstractValidator<ListNotificationsInput>
 {

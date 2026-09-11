@@ -1,6 +1,6 @@
-using TuteClass.Application.Services.Notifications.Models;
+using TuteClass.Application.Services.Notifications.Inbox.Models;
 
-namespace TuteClass.Application.Services.Notifications;
+namespace TuteClass.Application.Services.Notifications.Inbox;
 
 public interface INotificationService
 {

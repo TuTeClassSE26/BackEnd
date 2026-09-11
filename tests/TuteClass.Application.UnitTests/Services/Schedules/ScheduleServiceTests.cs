@@ -6,7 +6,6 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Time;
 using TuteClass.Application.IRepository;
-using TuteClass.Application.Services.Notifications;
 using TuteClass.Application.Services.Schedules;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Application.Services.Assignments.Models;
@@ -2332,6 +2331,39 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
+    [Fact]
+    public async Task UpdateSessionStatus_ScheduledToCancelled_EnqueuesCancelledSummaryWithUniqueOperationKey()
+    {
+        var now = Utc(2026, 8, 20, 1, 30);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        var outbox = new Mock<INotificationOutboxWriter>();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now),
+            notificationOutboxWriter: outbox.Object);
+
+        await sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Cancelled.ToString(), null));
+
+        var expectedKey = $"schedule.cancelled:{session.SessionId:D}:{now.Ticks}";
+        outbox.Verify(
+            x => x.EnqueueAsync(
+                It.Is<NotificationOutboxEnqueueCommand>(command =>
+                    command.OperationKey == expectedKey &&
+                    command.Title == "Buổi học đã hủy" &&
+                    command.Summary == "Buổi học lớp Math 9A 08:00–09:30 Thứ 5 20/08/2026 đã bị hủy."),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
     [Theory]
     [InlineData("scheduled")]
     [InlineData("SCHEDULED")]
@@ -2373,6 +2405,47 @@ public sealed class ScheduleServiceTests
             It.IsAny<Func<CancellationToken, Task>>(),
             It.IsAny<CancellationToken>()), Times.Once);
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateSessionStatus_CancelledToScheduled_EnqueuesRestoredSummary()
+    {
+        var now = Utc(2026, 8, 20, 1, 30);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = SessionStatus.Cancelled.ToString();
+        session.CancellationReason = "Giáo viên bận";
+        var outbox = new Mock<INotificationOutboxWriter>();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                session.StartDateTime,
+                session.EndDateTime,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now),
+            notificationOutboxWriter: outbox.Object);
+
+        await sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Scheduled.ToString(), null));
+
+        outbox.Verify(
+            x => x.EnqueueAsync(
+                It.Is<NotificationOutboxEnqueueCommand>(command =>
+                    command.Title == "Buổi học đã khôi phục" &&
+                    command.Summary == "Buổi học lớp Math 9A 08:00–09:30 Thứ 5 20/08/2026 đã được khôi phục." &&
+                    command.OperationKey == $"schedule.restored:{session.SessionId:D}:{now.Ticks}"),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
     }
 
     [Fact]
