@@ -9,6 +9,45 @@ namespace TuteClass.Infrastructure.Repositories;
 
 public sealed class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
 {
+    public async Task LockAttemptAsync(Guid attemptId, CancellationToken cancellationToken = default)
+    {
+        if (!context.Database.IsRelational()) return; // Unit-test provider only.
+        if (context.Database.CurrentTransaction is null)
+            throw new InvalidOperationException("Attempt locking requires a transaction.");
+        await context.Database.ExecuteSqlInterpolatedAsync(
+            $"SELECT 1 FROM \"AssignmentAttempts\" WHERE \"AttemptId\" = {attemptId} FOR UPDATE", cancellationToken);
+        // A scoped context may have read this aggregate earlier. Read the committed state
+        // after acquiring the lock instead of returning EF's previously tracked instance.
+        foreach (var entry in context.ChangeTracker.Entries<StudentAnswer>()
+                     .Where(e => e.Entity.AttemptId == attemptId).ToList())
+            entry.State = EntityState.Detached;
+        foreach (var entry in context.ChangeTracker.Entries<AssignmentAttempt>()
+                     .Where(e => e.Entity.AttemptId == attemptId).ToList())
+            entry.State = EntityState.Detached;
+    }
+
+    public async Task LockAttemptStartAsync(Guid assignmentId, Guid studentId, CancellationToken cancellationToken = default)
+    {
+        if (!context.Database.IsRelational()) return;
+        if (context.Database.CurrentTransaction is null)
+            throw new InvalidOperationException("Start locking requires a transaction.");
+        // Before an attempt exists, serialize the assignment/student pair across instances.
+        var key = $"attempt-start:{assignmentId}:{studentId}";
+        await context.Database.ExecuteSqlInterpolatedAsync(
+            $"SELECT pg_advisory_xact_lock(hashtextextended({key}, 0))", cancellationToken);
+    }
+
+    public Task<ExamViolation?> GetViolationReceiptAsync(Guid attemptId, Guid key, CancellationToken cancellationToken = default)
+        => context.Set<ExamViolation>().AsNoTracking()
+            .SingleOrDefaultAsync(v => v.AttemptId == attemptId && v.IdempotencyKey == key, cancellationToken);
+
+    public Task<bool> HasRecentIncidentAsync(Guid attemptId, Guid incidentId, DateTime since, CancellationToken cancellationToken = default)
+        => context.Set<ExamViolation>().AsNoTracking().AnyAsync(v => v.AttemptId == attemptId
+            && v.IncidentId == incidentId && v.IsCounted && v.OccurredAt > since, cancellationToken);
+
+    public async Task AddViolationAsync(ExamViolation violation, CancellationToken cancellationToken = default)
+        => await context.Set<ExamViolation>().AddAsync(violation, cancellationToken);
+
     public async Task AddAssignmentAsync(Assignment assignment, CancellationToken cancellationToken = default)
     {
         await context.Assignments.AddAsync(assignment, cancellationToken);
@@ -266,6 +305,7 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
         CancellationToken cancellationToken = default)
     {
         return await context.AssignmentAttempts
+            .AsNoTracking()
             .Include(at => at.Assignment)
             .FirstOrDefaultAsync(at =>
                 at.AssignmentId == assignmentId &&

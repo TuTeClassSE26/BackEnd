@@ -37,7 +37,10 @@ public sealed record StudentAttemptStartDto(
     DateTime StartedAt,
     DateTime ExpiresAt,
     int? DurationMinutes,
-    string Status);
+    string Status,
+    int ViolationCount = 0,
+    string SessionStatus = "ACTIVE",
+    string? SubmitReason = null);
 
 public sealed record StudentAttemptDto(
     Guid AttemptId,
@@ -48,7 +51,10 @@ public sealed record StudentAttemptDto(
     int? DurationMinutes,
     string Status,
     IReadOnlyList<StudentQuestionDto> Questions,
-    IReadOnlyList<StudentSavedAnswerDto> SavedAnswers);
+    IReadOnlyList<StudentSavedAnswerDto> SavedAnswers,
+    int ViolationCount = 0,
+    string SessionStatus = "ACTIVE",
+    string? SubmitReason = null);
 
 public sealed record StudentQuestionDto(
     Guid QuestionId,
@@ -85,4 +91,7 @@ public sealed record StudentAttemptResultDto(
     int TotalQuestions,
     DateTime StartedAt,
     DateTime? SubmittedAt,
-    int? DurationSeconds);
+    int? DurationSeconds,
+    int ViolationCount = 0,
+    string SessionStatus = "SUBMITTED",
+    string? SubmitReason = null);

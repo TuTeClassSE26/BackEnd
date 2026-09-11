@@ -37,7 +37,10 @@ public sealed record StudentAttemptStartResponse(
     DateTime StartedAt,
     DateTime ExpiresAt,
     int? DurationMinutes,
-    string Status);
+    string Status,
+    int ViolationCount = 0,
+    string SessionStatus = "ACTIVE",
+    string? SubmitReason = null);
 
 public sealed record StudentAttemptResponse(
     Guid AttemptId,
@@ -48,7 +51,10 @@ public sealed record StudentAttemptResponse(
     int? DurationMinutes,
     string Status,
     IReadOnlyList<StudentQuestionResponse> Questions,
-    IReadOnlyList<StudentSavedAnswerResponse> SavedAnswers);
+    IReadOnlyList<StudentSavedAnswerResponse> SavedAnswers,
+    int ViolationCount = 0,
+    string SessionStatus = "ACTIVE",
+    string? SubmitReason = null);
 
 public sealed record StudentQuestionResponse(
     Guid QuestionId,
@@ -85,4 +91,7 @@ public sealed record StudentAttemptResultResponse(
     int TotalQuestions,
     DateTime StartedAt,
     DateTime? SubmittedAt,
-    int? DurationSeconds);
+    int? DurationSeconds,
+    int ViolationCount = 0,
+    string SessionStatus = "SUBMITTED",
+    string? SubmitReason = null);

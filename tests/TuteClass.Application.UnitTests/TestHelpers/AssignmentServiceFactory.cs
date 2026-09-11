@@ -27,7 +27,14 @@ internal static class AssignmentServiceFactory
         IObjectStorageService? objectStorageService = null,
         IOptions<ObjectStorageOptions>? storageOptions = null,
         ILogger<AssignmentService>? logger = null)
-        => new(
+    {
+        unitOfWork ??= Mock.Of<IUnitOfWork>();
+        if (unitOfWork is IMocked<IUnitOfWork> mocked &&
+            !mocked.Mock.Setups.Any(setup => setup.Expression.Body is System.Linq.Expressions.MethodCallExpression call &&
+                call.Method.Name == nameof(IUnitOfWork.BeginTransactionAsync)))
+            mocked.Mock.Setup(x => x.BeginTransactionAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync(() => Mock.Of<IApplicationTransaction>());
+        return new(
             currentUser,
             userRepository,
             classRepository ?? Mock.Of<IClassRepository>(),
@@ -38,8 +45,9 @@ internal static class AssignmentServiceFactory
             outboxRepository ?? Mock.Of<IOutboxRepository>(),
             fileValidator ?? Mock.Of<IExamImportFileValidator>(),
             gradingService ?? new GradingService(),
-            unitOfWork ?? Mock.Of<IUnitOfWork>(),
+            unitOfWork,
             objectStorageService ?? Mock.Of<IObjectStorageService>(),
             storageOptions ?? Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
             logger ?? NullLogger<AssignmentService>.Instance);
+    }
 }

@@ -9,6 +9,9 @@ public class AssignmentAttemptConfiguration : IEntityTypeConfiguration<Assignmen
     public void Configure(EntityTypeBuilder<AssignmentAttempt> builder)
     {
         builder.ToTable("AssignmentAttempts");
+        builder.Ignore(a => a.SessionStatus);
+        builder.Property(a => a.ViolationCount).HasDefaultValue(0);
+        builder.Property(a => a.SubmitReason).HasMaxLength(30);
 
         builder.HasKey(a => a.AttemptId);
 

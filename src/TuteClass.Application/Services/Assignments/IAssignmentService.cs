@@ -7,6 +7,8 @@ namespace TuteClass.Application.Services.Assignments;
 /// </summary>
 public interface IAssignmentService
 {
+    Task<ViolationResultDto> ReportViolationAsync(Guid attemptId, ReportViolationInput input,
+        CancellationToken cancellationToken = default);
     Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(
         Guid classId,
         CancellationToken cancellationToken = default);

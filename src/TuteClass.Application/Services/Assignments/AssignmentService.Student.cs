@@ -124,7 +124,7 @@ public sealed partial class AssignmentService
             CurrentAttemptId: latestAttempt?.AttemptId);
     }
 
-    public async Task<StudentAttemptStartDto> StartAttemptAsync(
+    private async Task<StudentAttemptStartDto> StartAttemptCoreAsync(
         Guid examId,
         CancellationToken cancellationToken = default)
     {
@@ -179,6 +179,11 @@ public sealed partial class AssignmentService
 
         if (activeAttempt is not null)
         {
+            await assignmentRepository.LockAttemptAsync(activeAttempt.AttemptId, cancellationToken);
+            activeAttempt = await assignmentRepository.GetActiveAttemptAsync(examId, student.StudentId, cancellationToken);
+            if (activeAttempt is null)
+                throw new ConflictException("Attempt already completed.", "ATTEMPT_ALREADY_COMPLETED");
+            now = DateTime.UtcNow;
             var expiresAt = ResolveExpiresAt(activeAttempt, assignment);
             if (now <= expiresAt)
             {
@@ -194,7 +199,8 @@ public sealed partial class AssignmentService
                     StartedAt: activeAttempt.StartedAt,
                     ExpiresAt: expiresAt,
                     DurationMinutes: durationMinutes,
-                    Status: activeAttempt.Status);
+                    Status: activeAttempt.Status,
+                    ViolationCount: activeAttempt.ViolationCount, SessionStatus: activeAttempt.SessionStatus, SubmitReason: activeAttempt.SubmitReason);
             }
 
             logger.LogWarning(
@@ -259,7 +265,7 @@ public sealed partial class AssignmentService
                     concurrentAttempt.StartedAt,
                     concurrentExpiresAt,
                     durationMinutes,
-                    concurrentAttempt.Status);
+                    concurrentAttempt.Status, concurrentAttempt.ViolationCount, concurrentAttempt.SessionStatus, concurrentAttempt.SubmitReason);
             }
 
             throw;
@@ -281,7 +287,7 @@ public sealed partial class AssignmentService
             Status: attempt.Status);
     }
 
-    public async Task<StudentAttemptDto> GetAttemptQuestionsAsync(
+    private async Task<StudentAttemptDto> GetAttemptQuestionsCoreAsync(
         Guid attemptId,
         CancellationToken cancellationToken = default)
     {
@@ -350,7 +356,8 @@ public sealed partial class AssignmentService
             DurationMinutes: durationMinutes,
             Status: attempt.Status,
             Questions: studentQuestions,
-            SavedAnswers: savedAnswers);
+            SavedAnswers: savedAnswers,
+            ViolationCount: attempt.ViolationCount, SessionStatus: attempt.SessionStatus, SubmitReason: attempt.SubmitReason);
     }
 
     public Task SaveAnswerAsync(
@@ -358,7 +365,11 @@ public sealed partial class AssignmentService
         Guid questionId,
         SaveStudentAnswerInput input,
         CancellationToken cancellationToken = default)
-        => SaveAnswerCoreAsync(attemptId, questionId, input, allowConcurrencyRetry: true, cancellationToken);
+        => WithAttemptLockAsync(attemptId, async () =>
+        {
+            await SaveAnswerCoreAsync(attemptId, questionId, input, allowConcurrencyRetry: true, cancellationToken);
+            return true;
+        }, cancellationToken);
 
     private async Task SaveAnswerCoreAsync(
         Guid attemptId,
@@ -532,7 +543,7 @@ public sealed partial class AssignmentService
     public Task<StudentAttemptResultDto> SubmitAttemptAsync(
         Guid attemptId,
         CancellationToken cancellationToken = default)
-        => SubmitAttemptCoreAsync(attemptId, allowConcurrencyRetry: true, cancellationToken);
+        => WithAttemptLockAsync(attemptId, () => SubmitAttemptCoreAsync(attemptId, allowConcurrencyRetry: true, cancellationToken), cancellationToken);
 
     private async Task<StudentAttemptResultDto> SubmitAttemptCoreAsync(
         Guid attemptId,
@@ -579,42 +590,7 @@ public sealed partial class AssignmentService
             return BuildResultDto(expiredOrSubmittedAttempt);
         }
 
-        if (RequiresManualGrading(attempt.Assignment))
-        {
-            attempt.MarkAsSubmitted(DateTime.UtcNow);
-            attempt.UpdatedAt = DateTime.UtcNow;
-            assignmentRepository.UpdateAttempt(attempt);
-            try
-            {
-                await unitOfWork.SaveChangesAsync(cancellationToken);
-            }
-            catch (TransactionConflictException) when (allowConcurrencyRetry)
-            {
-                unitOfWork.ClearTrackedChanges();
-                return await SubmitAttemptCoreAsync(
-                    attemptId,
-                    allowConcurrencyRetry: false,
-                    cancellationToken);
-            }
-            catch (TransactionConflictException)
-            {
-                throw new ConflictException("Lượt làm bài vừa thay đổi. Vui lòng thử nộp lại.", "SUBMIT_CONFLICT");
-            }
-
-            logger.LogInformation(
-                "Attempt {AttemptId} submitted pending manual grading. StudentId={StudentId}, ExamId={ExamId}",
-                attempt.AttemptId,
-                attempt.StudentId,
-                attempt.AssignmentId);
-
-            return BuildResultDto(attempt);
-        }
-
-        var gradingResult = gradingService.GradeAttempt(attempt);
-
-        attempt.MarkAsGraded(gradingResult.Score, DateTime.UtcNow);
-        attempt.UpdatedAt = DateTime.UtcNow;
-
+        var gradingResult = FinalizeAttempt(attempt, AttemptSubmitReasons.StudentSubmit, DateTime.UtcNow);
         assignmentRepository.UpdateAttempt(attempt);
         try
         {
@@ -623,28 +599,16 @@ public sealed partial class AssignmentService
         catch (TransactionConflictException) when (allowConcurrencyRetry)
         {
             unitOfWork.ClearTrackedChanges();
-            return await SubmitAttemptCoreAsync(
-                attemptId,
-                allowConcurrencyRetry: false,
-                cancellationToken);
+            return await SubmitAttemptCoreAsync(attemptId, false, cancellationToken);
         }
         catch (TransactionConflictException)
         {
-            throw new ConflictException("Lượt làm bài vừa thay đổi. Vui lòng thử nộp lại.", "SUBMIT_CONFLICT");
+            throw new ConflictException("Attempt changed. Retry submission.", "SUBMIT_CONFLICT");
         }
-
-        logger.LogInformation(
-            "Attempt {AttemptId} submitted and graded: Score={Score}/{TotalScore}, Correct={Correct}/{Total}",
-            attempt.AttemptId,
-            attempt.Score,
-            gradingResult.TotalScore,
-            gradingResult.CorrectCount,
-            gradingResult.TotalQuestions);
-
-        return BuildResultDto(attempt, gradingService, gradingResult);
+        return gradingResult is null ? BuildResultDto(attempt) : BuildResultDto(attempt, gradingService, gradingResult);
     }
 
-    public async Task<StudentAttemptResultDto> GetAttemptResultAsync(
+    private async Task<StudentAttemptResultDto> GetAttemptResultCoreAsync(
         Guid attemptId,
         CancellationToken cancellationToken = default)
     {
@@ -711,7 +675,8 @@ public sealed partial class AssignmentService
                 TotalQuestions: questions.Count,
                 StartedAt: attempt.StartedAt,
                 SubmittedAt: attempt.SubmittedAt,
-                DurationSeconds: null);
+                DurationSeconds: null,
+                ViolationCount: attempt.ViolationCount, SessionStatus: attempt.SessionStatus, SubmitReason: attempt.SubmitReason);
         }
 
         var answerMap = attempt.StudentAnswers.ToDictionary(a => a.QuestionId);
@@ -758,7 +723,8 @@ public sealed partial class AssignmentService
             TotalQuestions: questions.Count,
             StartedAt: attempt.StartedAt,
             SubmittedAt: attempt.SubmittedAt,
-            DurationSeconds: durationSeconds);
+            DurationSeconds: durationSeconds,
+            ViolationCount: attempt.ViolationCount, SessionStatus: attempt.SessionStatus, SubmitReason: attempt.SubmitReason);
     }
 
     /// <summary>
@@ -793,7 +759,8 @@ public sealed partial class AssignmentService
             TotalQuestions: result.TotalQuestions,
             StartedAt: attempt.StartedAt,
             SubmittedAt: attempt.SubmittedAt,
-            DurationSeconds: durationSeconds);
+            DurationSeconds: durationSeconds,
+            ViolationCount: attempt.ViolationCount, SessionStatus: attempt.SessionStatus, SubmitReason: attempt.SubmitReason);
     }
 
     private async Task<AssignmentAttempt> FinalizeTimedOutAttemptAsync(
@@ -807,55 +774,7 @@ public sealed partial class AssignmentService
             return attempt;
         }
 
-        if (RequiresManualGrading(attempt.Assignment))
-        {
-            attempt.MarkAsSubmitted(expiresAt);
-            attempt.UpdatedAt = DateTime.UtcNow;
-            assignmentRepository.UpdateAttempt(attempt);
-
-            try
-            {
-                await unitOfWork.SaveChangesAsync(cancellationToken);
-                return attempt;
-            }
-            catch (TransactionConflictException) when (allowConcurrencyRetry)
-            {
-                unitOfWork.ClearTrackedChanges();
-                var reloaded = await assignmentRepository.GetAttemptByIdAsync(
-                    attempt.AttemptId,
-                    includeDetails: true,
-                    asNoTracking: false,
-                    cancellationToken);
-                if (reloaded is null)
-                {
-                    throw;
-                }
-
-                return await FinalizeTimedOutAttemptAsync(
-                    reloaded,
-                    expiresAt,
-                    cancellationToken,
-                    allowConcurrencyRetry: false);
-            }
-        }
-
-        return await ExpireAttemptAsync(attempt, expiresAt, cancellationToken, allowConcurrencyRetry);
-    }
-
-    private async Task<AssignmentAttempt> ExpireAttemptAsync(
-        AssignmentAttempt attempt,
-        DateTime expiresAt,
-        CancellationToken cancellationToken,
-        bool allowConcurrencyRetry = true)
-    {
-        if (attempt.Status != AttemptStatuses.InProgress)
-        {
-            return attempt;
-        }
-
-        var gradingResult = gradingService.GradeAttempt(attempt);
-        attempt.MarkAsExpired(gradingResult.Score, expiresAt);
-        attempt.UpdatedAt = DateTime.UtcNow;
+        FinalizeAttempt(attempt, AttemptSubmitReasons.TimeExpired, expiresAt);
         assignmentRepository.UpdateAttempt(attempt);
 
         try
@@ -881,7 +800,7 @@ public sealed partial class AssignmentService
                 return currentAttempt;
             }
 
-            return await ExpireAttemptAsync(
+            return await FinalizeTimedOutAttemptAsync(
                 currentAttempt,
                 ResolveExpiresAt(currentAttempt, currentAttempt.Assignment),
                 cancellationToken,
@@ -893,6 +812,26 @@ public sealed partial class AssignmentService
                 "Lượt làm bài vừa thay đổi trong khi hết giờ.",
                 "ATTEMPT_EXPIRATION_CONFLICT");
         }
+    }
+
+    // Caller holds the attempt row lock until the transaction commits.
+    private GradingResult? FinalizeAttempt(AssignmentAttempt attempt, string reason, DateTime submittedAt)
+    {
+        if (attempt.Status != AttemptStatuses.InProgress) return null;
+        GradingResult? result = null;
+        if (RequiresManualGrading(attempt.Assignment))
+            attempt.MarkAsSubmitted(submittedAt);
+        else
+        {
+            result = gradingService.GradeAttempt(attempt);
+            if (reason == AttemptSubmitReasons.TimeExpired)
+                attempt.MarkAsExpired(result.Score, submittedAt);
+            else
+                attempt.MarkAsGraded(result.Score, submittedAt);
+        }
+        attempt.SubmitReason = reason;
+        attempt.UpdatedAt = DateTime.UtcNow;
+        return result;
     }
 
     private static DateTime ResolveExpiresAt(AssignmentAttempt attempt, Assignment assignment)

@@ -5,6 +5,11 @@ namespace TuteClass.Application.IRepository;
 
 public interface IAssignmentRepository
 {
+    Task LockAttemptAsync(Guid attemptId, CancellationToken cancellationToken = default);
+    Task LockAttemptStartAsync(Guid assignmentId, Guid studentId, CancellationToken cancellationToken = default);
+    Task<ExamViolation?> GetViolationReceiptAsync(Guid attemptId, Guid key, CancellationToken cancellationToken = default);
+    Task<bool> HasRecentIncidentAsync(Guid attemptId, Guid incidentId, DateTime since, CancellationToken cancellationToken = default);
+    Task AddViolationAsync(ExamViolation violation, CancellationToken cancellationToken = default);
     Task AddAssignmentAsync(Assignment assignment, CancellationToken cancellationToken = default);
 
     Task<Assignment?> GetAssignmentByIdAsync(
