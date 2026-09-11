@@ -21,9 +21,9 @@
 | **Soft Delete + Audit Fields** | Xóa mềm; lưu Created/Modified (ai, lúc nào) |
 | **Specific repositories** | `IUserRepository`… trong Application; impl + EF trong Infrastructure |
 | **IUnitOfWork** | `SaveChangesAsync` — DbContext implement, không expose `DbSet` lên Application |
-| **SignalR** | Realtime (thông báo, cập nhật lịch…) |
-| **Hangfire** | Background job (nhắc học phí, báo cáo…) |
-| **RabbitMQ** | Message broker — hàng đợi sự kiện/async (domain event, gửi email, đồng bộ AI…) |
+| **SignalR** | Realtime in-app: `AppHub` `/hubs/app`, sự kiện `NotificationsChanged` (không chat trong phiên bản này) |
+| **Hangfire** | Background job (nhắc học phí, báo cáo…) — chưa dùng cho notifications |
+| **RabbitMQ** | Message broker cho **import đề thi** (outbox `OutboxMessages`). Notifications in-app **không** dùng RabbitMQ; dùng bảng `NotificationOutbox` + BackgroundService |
 | **Redis** | Cache, tối ưu đọc thường xuyên |
 | **Cloudinary** | Lưu file (tài liệu, bài nộp…) |
 | **HttpClient (`IAiService`)** | Gọi AI Service (repo Git riêng) qua HTTP |

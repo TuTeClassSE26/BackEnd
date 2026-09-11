@@ -404,6 +404,37 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
+    [Fact]
+    public async Task UpdateSession_TimeAndLocationChange_EnqueuesConcreteSummary()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Location = "Phòng cũ";
+        var start = Utc(2026, 8, 21, 2, 0);
+        var outbox = new Mock<INotificationOutboxWriter>();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            notificationOutboxWriter: outbox.Object);
+
+        await sut.UpdateSessionAsync(
+            session.SessionId,
+            new UpdateSessionInput(start, start.AddMinutes(90), "Phòng B101", null));
+
+        outbox.Verify(
+            x => x.EnqueueAsync(
+                It.Is<NotificationOutboxEnqueueCommand>(command =>
+                    command.Title == "Lịch học đã thay đổi" &&
+                    command.Summary == "Buổi học lớp Math 9A chuyển sang 09:00–10:30 Thứ 6 21/08/2026, địa điểm: Phòng B101."),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
     [Theory]
     [InlineData("Draft")]
     [InlineData("Cancelled")]
@@ -2300,6 +2331,39 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
+    [Fact]
+    public async Task UpdateSessionStatus_ScheduledToCancelled_EnqueuesCancelledSummaryWithUniqueOperationKey()
+    {
+        var now = Utc(2026, 8, 20, 1, 30);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        var outbox = new Mock<INotificationOutboxWriter>();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now),
+            notificationOutboxWriter: outbox.Object);
+
+        await sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Cancelled.ToString(), null));
+
+        var expectedKey = $"schedule.cancelled:{session.SessionId:D}:{now.Ticks}";
+        outbox.Verify(
+            x => x.EnqueueAsync(
+                It.Is<NotificationOutboxEnqueueCommand>(command =>
+                    command.OperationKey == expectedKey &&
+                    command.Title == "Buổi học đã hủy" &&
+                    command.Summary == "Buổi học lớp Math 9A 08:00–09:30 Thứ 5 20/08/2026 đã bị hủy."),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
     [Theory]
     [InlineData("scheduled")]
     [InlineData("SCHEDULED")]
@@ -2341,6 +2405,47 @@ public sealed class ScheduleServiceTests
             It.IsAny<Func<CancellationToken, Task>>(),
             It.IsAny<CancellationToken>()), Times.Once);
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateSessionStatus_CancelledToScheduled_EnqueuesRestoredSummary()
+    {
+        var now = Utc(2026, 8, 20, 1, 30);
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.Status = SessionStatus.Cancelled.ToString();
+        session.CancellationReason = "Giáo viên bận";
+        var outbox = new Mock<INotificationOutboxWriter>();
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                session.StartDateTime,
+                session.EndDateTime,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == now),
+            notificationOutboxWriter: outbox.Object);
+
+        await sut.UpdateSessionStatusAsync(
+            session.SessionId,
+            new UpdateSessionStatusInput(SessionStatus.Scheduled.ToString(), null));
+
+        outbox.Verify(
+            x => x.EnqueueAsync(
+                It.Is<NotificationOutboxEnqueueCommand>(command =>
+                    command.Title == "Buổi học đã khôi phục" &&
+                    command.Summary == "Buổi học lớp Math 9A 08:00–09:30 Thứ 5 20/08/2026 đã được khôi phục." &&
+                    command.OperationKey == $"schedule.restored:{session.SessionId:D}:{now.Ticks}"),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
     }
 
     [Fact]
@@ -2649,7 +2754,8 @@ public sealed class ScheduleServiceTests
         IValidator<UpdatePatternInput>? updatePatternValidator = null,
         IValidator<ConvertToRecurringInput>? convertValidator = null,
         IDateTime? dateTime = null,
-        IAssignmentRepository? assignmentRepository = null)
+        IAssignmentRepository? assignmentRepository = null,
+        INotificationOutboxWriter? notificationOutboxWriter = null)
     {
         var clock = dateTime ?? Mock.Of<IDateTime>(value =>
             value.UtcNow == new DateTime(2026, 8, 1, 0, 0, 0, DateTimeKind.Utc));
@@ -2668,7 +2774,8 @@ public sealed class ScheduleServiceTests
             currentUser,
             clock,
             createValidator ?? new CreateScheduleInputValidator(),
-            NullLogger<ScheduleService>.Instance);
+            NullLogger<ScheduleService>.Instance,
+            notificationOutboxWriter ?? Mock.Of<INotificationOutboxWriter>());
     }
 
     private static Mock<IAssignmentRepository> CreateEmptyAssignmentRepository()

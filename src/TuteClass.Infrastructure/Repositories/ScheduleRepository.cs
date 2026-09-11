@@ -204,7 +204,6 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
         CancellationToken cancellationToken = default)
     {
         await _context.ClassSessions.AddRangeAsync(sessions, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
     }
 
     public async Task AddPatternAsync(
@@ -212,7 +211,6 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
         CancellationToken cancellationToken = default)
     {
         await _context.SchedulePatterns.AddAsync(pattern, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
     }
 }
 

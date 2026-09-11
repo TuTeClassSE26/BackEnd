@@ -396,4 +396,51 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
             .Include(c => c.ClassSettings)
             .FirstOrDefaultAsync(c => c.ClassId == classId, cancellationToken);
     }
+
+    public async Task<Guid?> GetTeacherUserIdForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.Classes
+            .AsNoTracking()
+            .Where(c => c.ClassId == classId)
+            .Select(c => (Guid?)c.Teacher.UserId)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Guid>> GetActiveStudentUserIdsForClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var active = ClassStudentStatus.Active.ToString();
+        return await context.ClassStudents
+            .AsNoTracking()
+            .Where(cs => cs.ClassId == classId && cs.Status == active)
+            .Select(cs => cs.Student.UserId)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<bool> UserCanViewClassNotificationsAsync(
+        Guid userId,
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var isTeacher = await context.Classes
+            .AsNoTracking()
+            .AnyAsync(c => c.ClassId == classId && c.Teacher.UserId == userId, cancellationToken);
+        if (isTeacher)
+        {
+            return true;
+        }
+
+        var pending = ClassStudentStatus.Pending.ToString();
+        var active = ClassStudentStatus.Active.ToString();
+        return await context.ClassStudents
+            .AsNoTracking()
+            .AnyAsync(
+                cs => cs.ClassId == classId
+                      && cs.Student.UserId == userId
+                      && (cs.Status == active || cs.Status == pending),
+                cancellationToken);
+    }
 }

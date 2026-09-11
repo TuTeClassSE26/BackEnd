@@ -7,6 +7,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Classes.Models;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Enums;
 
@@ -36,7 +37,8 @@ public sealed class ClassService(
     ISecureTokenGenerator tokenGenerator,
     IAuthLinkBuilder authLinkBuilder,
     IDateTime dateTime,
-    ILogger<ClassService> logger) : IClassService
+    ILogger<ClassService> logger,
+    INotificationOutboxWriter notificationOutboxWriter) : IClassService
 {
     private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB
     private const string DuplicateClassNameCode = "Class.DuplicateName";
@@ -823,6 +825,19 @@ public sealed class ClassService(
 
         var updatedAt = dateTime.UtcNow;
         enrollment.Status = targetStatus.ToString();
+
+        var studentUserId = enrollment.Student?.UserId;
+        if (studentUserId is Guid resolvedStudentUserId)
+        {
+            await notificationOutboxWriter.EnqueueAsync(
+                NotificationEvents.MembershipResolved(
+                    enrollment.ClassStudentId,
+                    classEntity.ClassId,
+                    classEntity.ClassName,
+                    resolvedStudentUserId,
+                    approved: targetStatus == ClassStudentStatus.Active),
+                cancellationToken);
+        }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
@@ -1784,6 +1799,22 @@ public sealed class ClassService(
             enrollment.Status);
 
         await classRepository.AddEnrollmentAsync(enrollment, cancellationToken);
+
+        if (enrollmentStatus == ClassStudentStatus.Pending)
+        {
+            var teacherUserId = classEntity.Teacher?.UserId;
+            if (teacherUserId is Guid resolvedTeacherUserId)
+            {
+                await notificationOutboxWriter.EnqueueAsync(
+                    NotificationEvents.MembershipRequested(
+                        enrollment.ClassStudentId,
+                        classEntity.ClassId,
+                        classEntity.ClassName,
+                        resolvedTeacherUserId),
+                    cancellationToken);
+            }
+        }
+
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(

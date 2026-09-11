@@ -4,6 +4,7 @@ global using TuteClass.Domain.Entities.Assignments;
 global using TuteClass.Domain.Entities.Audit;
 global using TuteClass.Domain.Entities.Classes;
 global using TuteClass.Domain.Entities.Communication;
+global using TuteClass.Domain.Entities.Notifications;
 global using TuteClass.Domain.Entities.ExamImports;
 global using TuteClass.Domain.Entities.Materials;
 global using TuteClass.Domain.Entities.Messaging;
