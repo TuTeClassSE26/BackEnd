@@ -7,6 +7,8 @@ namespace TuteClass.Application.Services.Assignments;
 /// </summary>
 public interface IAssignmentService
 {
+    Task<AntiCheatPage<TeacherAntiCheatAttemptDto>> GetAntiCheatReportAsync(Guid assignmentId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
+    Task<AntiCheatPage<TeacherViolationDto>> GetAttemptViolationsAsync(Guid assignmentId, Guid attemptId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
     Task<ViolationResultDto> ReportViolationAsync(Guid attemptId, ReportViolationInput input,
         CancellationToken cancellationToken = default);
     Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(

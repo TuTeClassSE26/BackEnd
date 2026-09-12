@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using TuteClass.API.Contracts.Assignments;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Domain.Enums;
+using TuteClass.Application.Services.Assignments.Models;
 
 namespace TuteClass.API.Controllers;
 
@@ -11,6 +12,16 @@ namespace TuteClass.API.Controllers;
 [Route("api/assignments")]
 public sealed class AssignmentsController(IAssignmentService service) : ControllerBase
 {
+    [HttpGet("{assignmentId:guid}/anti-cheat-report")]
+    public async Task<ActionResult<AntiCheatPage<TeacherAntiCheatAttemptDto>>> GetAntiCheatReport(
+        Guid assignmentId, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default)
+        => Ok(await service.GetAntiCheatReportAsync(assignmentId, page, pageSize, cancellationToken));
+
+    [HttpGet("{assignmentId:guid}/attempts/{attemptId:guid}/violations")]
+    public async Task<ActionResult<AntiCheatPage<TeacherViolationDto>>> GetAttemptViolations(
+        Guid assignmentId, Guid attemptId, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default)
+        => Ok(await service.GetAttemptViolationsAsync(assignmentId, attemptId, page, pageSize, cancellationToken));
+
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<TeacherAssignmentListItemResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

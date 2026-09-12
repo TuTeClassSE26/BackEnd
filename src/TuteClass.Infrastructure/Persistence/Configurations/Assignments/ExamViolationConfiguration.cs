@@ -13,6 +13,8 @@ public sealed class ExamViolationConfiguration : IEntityTypeConfiguration<ExamVi
         builder.HasKey(v => v.Id);
         builder.HasQueryFilter(v => !v.Attempt.IsDeleted);
         builder.Property(v => v.Type).HasMaxLength(30).IsRequired();
+        builder.Property(v => v.RepresentativeType).HasMaxLength(30);
+        builder.HasOne<ExamViolation>().WithMany().HasForeignKey(v => v.CountedViolationId).OnDelete(DeleteBehavior.Restrict);
         builder.Property(v => v.Metadata).HasMaxLength(2048);
         builder.Property(v => v.ResultAction).HasMaxLength(30).IsRequired();
         builder.Property(v => v.ResultSessionStatus).HasMaxLength(30).IsRequired();

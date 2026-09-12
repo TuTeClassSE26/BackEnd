@@ -46,11 +46,14 @@ public sealed partial class AssignmentService
                 receipt.ClientOccurredAt != clientOccurredAt)
                 throw new ConflictException("Idempotency-Key was used with a different request.", "IDEMPOTENCY_KEY_REUSED");
             logger.LogInformation("Violation deduplicated by request key: Attempt {AttemptId}", attemptId);
-            return new(receipt.ResultViolationCount, 2, receipt.ResultAction, receipt.ResultSessionStatus, receipt.ResultSubmitReason);
+            return new(receipt.ResultViolationCount, null, receipt.ResultAction, receipt.ResultSessionStatus, receipt.ResultSubmitReason,
+                receipt.IsCounted, receipt.CountedViolationId);
         }
 
         var now = DateTime.UtcNow;
         var counted = false;
+        var eventId = Guid.NewGuid();
+        Guid? countedViolationId = null;
         if (attempt.Status == AttemptStatuses.InProgress)
         {
             if (attempt.Assignment.IsDeleted || !attempt.Assignment.IsExam || attempt.Assignment.Status != AssignmentStatuses.Published)
@@ -64,22 +67,23 @@ public sealed partial class AssignmentService
             else
             {
                 // Only counted events anchor the window; raw duplicates never extend it.
-                var duplicate = await assignmentRepository.HasRecentIncidentAsync(
+                var duplicate = await assignmentRepository.GetRecentIncidentAsync(
                     attemptId, input.IncidentId, now - IncidentWindow, cancellationToken);
-                if (duplicate)
+                if (duplicate is not null && CanGroup(duplicate.Type, input.Type))
+                {
+                    countedViolationId = duplicate.Id;
+                    if (FocusPriority(input.Type) > FocusPriority(duplicate.RepresentativeType ?? duplicate.Type))
+                        duplicate.RepresentativeType = input.Type;
                     logger.LogInformation("Violation deduplicated by incident: Attempt {AttemptId}, Incident {IncidentId}", attemptId, input.IncidentId);
+                }
                 else
                 {
                     counted = true;
-                    attempt.ViolationCount = Math.Min(attempt.ViolationCount + 1, 2);
+                    attempt.ViolationCount = checked(attempt.ViolationCount + 1);
+                    countedViolationId = eventId;
                     attempt.LastViolationAt = now;
                     attempt.UpdatedAt = now;
                     logger.LogInformation("Violation counted: Attempt {AttemptId}, Count {Count}", attemptId, attempt.ViolationCount);
-                    if (attempt.ViolationCount >= 2)
-                    {
-                        logger.LogInformation("Anti-cheat auto submit triggered: Attempt {AttemptId}", attemptId);
-                        FinalizeAttempt(attempt, AttemptSubmitReasons.AntiCheatViolation, now);
-                    }
                     assignmentRepository.UpdateAttempt(attempt);
                 }
             }
@@ -87,12 +91,14 @@ public sealed partial class AssignmentService
         else
             logger.LogInformation("Concurrent or late violation report: Attempt {AttemptId} already {Status}", attemptId, attempt.Status);
 
-        var result = new ViolationResultDto(attempt.ViolationCount, 2,
+        var result = new ViolationResultDto(attempt.ViolationCount, null,
             attempt.SessionStatus == "ACTIVE" ? "WARNING" : attempt.SessionStatus,
-            attempt.SessionStatus, attempt.SubmitReason);
+            attempt.SessionStatus, attempt.SubmitReason, counted, countedViolationId);
         // Keep raw deduplicated/late reports as non-counted receipts. No client metadata accepted.
         await assignmentRepository.AddViolationAsync(new ExamViolation
         {
+            Id = eventId, CountedViolationId = countedViolationId,
+            RepresentativeType = counted ? input.Type : null,
             AttemptId = attemptId, Type = input.Type, IncidentId = input.IncidentId,
             IdempotencyKey = input.IdempotencyKey, OccurredAt = now,
             ClientOccurredAt = clientOccurredAt, IsCounted = counted,
@@ -102,4 +108,15 @@ public sealed partial class AssignmentService
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return result;
     }
+
+    private static int FocusPriority(string type) => type switch
+    {
+        ExamViolationTypes.TabSwitch => 3,
+        ExamViolationTypes.FullscreenExit => 2,
+        ExamViolationTypes.WindowBlur => 1,
+        _ => 0
+    };
+
+    private static bool CanGroup(string first, string next) => first == next
+        || (FocusPriority(first) > 0 && FocusPriority(next) > 0);
 }

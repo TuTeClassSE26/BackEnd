@@ -714,6 +714,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<DateTime?>("ClientOccurredAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid?>("CountedViolationId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid>("IdempotencyKey")
                         .HasColumnType("uuid");
 
@@ -729,6 +732,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.Property<DateTime>("OccurredAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("RepresentativeType")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
 
                     b.Property<string>("ResultAction")
                         .IsRequired()
@@ -753,6 +760,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(30)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CountedViolationId");
 
                     b.HasIndex("AttemptId", "IdempotencyKey")
                         .IsUnique();
@@ -3081,6 +3090,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasForeignKey("AttemptId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.ExamViolation", null)
+                        .WithMany()
+                        .HasForeignKey("CountedViolationId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Attempt");
                 });

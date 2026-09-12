@@ -1,6 +1,6 @@
 namespace TuteClass.Domain.Entities.Assignments;
 
-/// <summary>Append-only event and durable response receipt, including deduplicated/late reports.</summary>
+/// <summary>Immutable event/receipt fields; a counted root's representative type may be refined within its incident window.</summary>
 public sealed class ExamViolation
 {
     public Guid Id { get; set; } = Guid.NewGuid();
@@ -12,6 +12,8 @@ public sealed class ExamViolation
     public string? Metadata { get; set; }
     public Guid IdempotencyKey { get; set; }
 
+    public Guid? CountedViolationId { get; set; }
+    public string? RepresentativeType { get; set; }
     public bool IsCounted { get; set; }
     // Frozen logical response: replay must not drift after a later submit or violation.
     public int ResultViolationCount { get; set; }

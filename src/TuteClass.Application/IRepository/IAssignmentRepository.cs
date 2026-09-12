@@ -5,10 +5,12 @@ namespace TuteClass.Application.IRepository;
 
 public interface IAssignmentRepository
 {
+    Task<AntiCheatPage<TeacherAntiCheatAttemptDto>> GetAntiCheatReportAsync(Guid assignmentId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
+    Task<AntiCheatPage<TeacherViolationDto>> GetAttemptViolationsAsync(Guid assignmentId, Guid attemptId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
     Task LockAttemptAsync(Guid attemptId, CancellationToken cancellationToken = default);
     Task LockAttemptStartAsync(Guid assignmentId, Guid studentId, CancellationToken cancellationToken = default);
     Task<ExamViolation?> GetViolationReceiptAsync(Guid attemptId, Guid key, CancellationToken cancellationToken = default);
-    Task<bool> HasRecentIncidentAsync(Guid attemptId, Guid incidentId, DateTime since, CancellationToken cancellationToken = default);
+    Task<ExamViolation?> GetRecentIncidentAsync(Guid attemptId, Guid incidentId, DateTime since, CancellationToken cancellationToken = default);
     Task AddViolationAsync(ExamViolation violation, CancellationToken cancellationToken = default);
     Task AddAssignmentAsync(Assignment assignment, CancellationToken cancellationToken = default);
 

@@ -9,6 +9,38 @@ namespace TuteClass.Infrastructure.Repositories;
 
 public sealed class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
 {
+    public async Task<AntiCheatPage<TeacherAntiCheatAttemptDto>> GetAntiCheatReportAsync(Guid assignmentId,
+        int page = 1, int pageSize = 20, CancellationToken cancellationToken = default)
+    {
+        var query = context.AssignmentAttempts.AsNoTracking().Where(a => a.AssignmentId == assignmentId);
+        var total = await query.CountAsync(cancellationToken);
+        var items = await query.OrderBy(a => a.Student.User.FullName).ThenBy(a => a.AttemptId)
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(a => new TeacherAntiCheatAttemptDto(a.AttemptId, a.StudentId, a.Student.User.FullName,
+                a.ViolationCount, a.Status, a.StartedAt, a.SubmittedAt, a.LastViolationAt,
+                context.Set<ExamViolation>().Where(v => v.AttemptId == a.AttemptId && v.IsCounted)
+                    .GroupBy(v => v.RepresentativeType ?? v.Type)
+                    .Select(g => new ViolationTypeCountDto(g.Key, g.Count())).ToList()))
+            .ToListAsync(cancellationToken);
+        return new(items, total, page, pageSize);
+    }
+
+    public async Task<AntiCheatPage<TeacherViolationDto>> GetAttemptViolationsAsync(Guid assignmentId, Guid attemptId,
+        int page = 1, int pageSize = 20, CancellationToken cancellationToken = default)
+    {
+        var query = context.Set<ExamViolation>().AsNoTracking()
+            .Where(v => v.AttemptId == attemptId && v.Attempt.AssignmentId == assignmentId && v.IsCounted);
+        var total = await query.CountAsync(cancellationToken);
+        var items = await query.OrderByDescending(v => v.OccurredAt).ThenBy(v => v.Id)
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(v => new TeacherViolationDto(v.Id, v.ResultViolationCount, v.RepresentativeType ?? v.Type, v.OccurredAt,
+                context.Set<ExamViolation>().Where(e => e.CountedViolationId == v.Id || e.Id == v.Id)
+                    .OrderBy(e => e.OccurredAt).ThenBy(e => e.Id)
+                    .Select(e => new ViolationEventDto(e.Id, e.Type, e.OccurredAt, e.ClientOccurredAt)).ToList()))
+            .ToListAsync(cancellationToken);
+        return new(items, total, page, pageSize);
+    }
+
     public async Task LockAttemptAsync(Guid attemptId, CancellationToken cancellationToken = default)
     {
         if (!context.Database.IsRelational()) return; // Unit-test provider only.
@@ -18,6 +50,9 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
             $"SELECT 1 FROM \"AssignmentAttempts\" WHERE \"AttemptId\" = {attemptId} FOR UPDATE", cancellationToken);
         // A scoped context may have read this aggregate earlier. Read the committed state
         // after acquiring the lock instead of returning EF's previously tracked instance.
+        foreach (var entry in context.ChangeTracker.Entries<ExamViolation>()
+                     .Where(e => e.Entity.AttemptId == attemptId).ToList())
+            entry.State = EntityState.Detached;
         foreach (var entry in context.ChangeTracker.Entries<StudentAnswer>()
                      .Where(e => e.Entity.AttemptId == attemptId).ToList())
             entry.State = EntityState.Detached;
@@ -41,9 +76,10 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
         => context.Set<ExamViolation>().AsNoTracking()
             .SingleOrDefaultAsync(v => v.AttemptId == attemptId && v.IdempotencyKey == key, cancellationToken);
 
-    public Task<bool> HasRecentIncidentAsync(Guid attemptId, Guid incidentId, DateTime since, CancellationToken cancellationToken = default)
-        => context.Set<ExamViolation>().AsNoTracking().AnyAsync(v => v.AttemptId == attemptId
-            && v.IncidentId == incidentId && v.IsCounted && v.OccurredAt > since, cancellationToken);
+    public Task<ExamViolation?> GetRecentIncidentAsync(Guid attemptId, Guid incidentId, DateTime since, CancellationToken cancellationToken = default)
+        => context.Set<ExamViolation>().Where(v => v.AttemptId == attemptId
+            && v.IncidentId == incidentId && v.IsCounted && v.OccurredAt > since)
+            .OrderByDescending(v => v.OccurredAt).FirstOrDefaultAsync(cancellationToken);
 
     public async Task AddViolationAsync(ExamViolation violation, CancellationToken cancellationToken = default)
         => await context.Set<ExamViolation>().AddAsync(violation, cancellationToken);
