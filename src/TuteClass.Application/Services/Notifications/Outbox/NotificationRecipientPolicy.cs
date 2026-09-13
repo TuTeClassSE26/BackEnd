@@ -1,0 +1,38 @@
+using TuteClass.Domain.Enums;
+
+namespace TuteClass.Application.Services.Notifications.Outbox;
+
+public static class NotificationRecipientPolicy
+{
+    public static IReadOnlyList<Guid> FilterEligible(
+        string eventType,
+        IReadOnlyList<Guid> snapshotUserIds,
+        Guid? teacherUserId,
+        IReadOnlyCollection<Guid> activeStudentUserIds)
+    {
+        var snapshot = snapshotUserIds
+            .Where(id => id != Guid.Empty)
+            .Distinct()
+            .ToHashSet();
+
+        return eventType switch
+        {
+            NotificationEventTypes.MembershipRequested => Intersect(snapshot, teacherUserId is null ? [] : [teacherUserId.Value]),
+            NotificationEventTypes.MembershipApproved or NotificationEventTypes.MembershipRejected
+                => snapshot.ToList(),
+            NotificationEventTypes.ScheduleCreated or NotificationEventTypes.ScheduleUpdated
+                or NotificationEventTypes.ScheduleCancelled or NotificationEventTypes.ScheduleRestored
+                or NotificationEventTypes.AssignmentPublished
+                => Intersect(snapshot, activeStudentUserIds),
+            NotificationEventTypes.SubmissionSubmitted
+                => Intersect(snapshot, teacherUserId is null ? [] : [teacherUserId.Value]),
+            _ => []
+        };
+    }
+
+    public static bool ShouldEnqueue(string eventType, IReadOnlyList<Guid> recipients)
+        => recipients.Count > 0 && eventType is not "";
+
+    private static List<Guid> Intersect(HashSet<Guid> snapshot, IEnumerable<Guid> eligible)
+        => eligible.Where(snapshot.Contains).Distinct().ToList();
+}

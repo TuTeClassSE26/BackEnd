@@ -1,6 +1,7 @@
 using System.Reflection;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Services.Ai;
 using TuteClass.Application.Services.Analytics;
 using TuteClass.Application.Services.Assignments;
@@ -10,6 +11,9 @@ using TuteClass.Application.Services.Classes;
 using TuteClass.Application.Services.Communication;
 using TuteClass.Application.Services.Health;
 using TuteClass.Application.Services.Materials;
+using TuteClass.Application.Services.Notifications.Dispatch;
+using TuteClass.Application.Services.Notifications.Inbox;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.QuestionBank;
 using TuteClass.Application.Services.Schedules;
 using TuteClass.Application.Services.Subjects;
@@ -40,6 +44,9 @@ public static class DependencyInjection
         services.AddScoped<IQuestionBankService, QuestionBankService>();
         services.AddScoped<IAnalyticsService, AnalyticsService>();
         services.AddScoped<ICommunicationService, CommunicationService>();
+        services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<INotificationOutboxWriter, NotificationOutboxWriter>();
+        services.AddScoped<INotificationDispatchService, NotificationDispatchService>();
         services.AddScoped<IAiOrchestrationService, AiOrchestrationService>();
         services.AddScoped<IExamImportFileValidator, ExamImportFileValidator>();
         services.AddScoped<IExamImportEventService, ExamImportEventService>();

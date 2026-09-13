@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
@@ -588,6 +589,7 @@ public sealed partial class AssignmentService
         assignmentRepository.UpdateAttempt(attempt);
         try
         {
+            await EnqueueSubmissionNotificationAsync(attempt, cancellationToken);
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
         catch (TransactionConflictException) when (allowConcurrencyRetry)
@@ -597,8 +599,18 @@ public sealed partial class AssignmentService
         }
         catch (TransactionConflictException)
         {
-            throw new ConflictException("Attempt changed. Retry submission.", "SUBMIT_CONFLICT");
+            throw new ConflictException("Lượt làm bài vừa thay đổi. Vui lòng thử nộp lại.", "SUBMIT_CONFLICT");
         }
+
+        if (attempt.Status == AttemptStatuses.Submitted)
+        {
+            logger.LogInformation(
+                "Attempt {AttemptId} submitted pending manual grading. StudentId={StudentId}, ExamId={ExamId}",
+                attempt.AttemptId,
+                attempt.StudentId,
+                attempt.AssignmentId);
+        }
+
         return await BuildVisibleResultAsync(attempt, cancellationToken);
     }
 
@@ -895,5 +907,26 @@ public sealed partial class AssignmentService
         }
 
         return student;
+    }
+
+    private async Task EnqueueSubmissionNotificationAsync(
+        AssignmentAttempt attempt,
+        CancellationToken cancellationToken)
+    {
+        var teacherUserId = await classRepository.GetTeacherUserIdForClassAsync(
+            attempt.Assignment.ClassId,
+            cancellationToken);
+        if (teacherUserId is not Guid resolvedTeacherUserId)
+        {
+            return;
+        }
+
+        await notificationOutboxWriter.EnqueueAsync(
+            NotificationEvents.SubmissionSubmitted(
+                attempt.AttemptId,
+                attempt.Assignment.ClassId,
+                attempt.Assignment.Title,
+                resolvedTeacherUserId),
+            cancellationToken);
     }
 }

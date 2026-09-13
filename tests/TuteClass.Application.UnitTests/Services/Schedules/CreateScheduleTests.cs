@@ -62,7 +62,8 @@ public sealed class CreateScheduleTests
             MockCurrentUser.CreateAuthenticated(userId).Object,
             Mock.Of<IDateTime>(value => value.UtcNow == DateTime.UtcNow),
             new CreateScheduleInputValidator(),
-            NullLogger<ScheduleService>.Instance);
+            NullLogger<ScheduleService>.Instance,
+            Mock.Of<INotificationOutboxWriter>());
 
         var input = new CreateScheduleInput(
             ClassId: classId,
@@ -137,7 +138,8 @@ public sealed class CreateScheduleTests
             MockCurrentUser.CreateAuthenticated(userId).Object,
             Mock.Of<IDateTime>(value => value.UtcNow == DateTime.UtcNow),
             new CreateScheduleInputValidator(),
-            NullLogger<ScheduleService>.Instance);
+            NullLogger<ScheduleService>.Instance,
+            Mock.Of<INotificationOutboxWriter>());
 
         var input = new CreateScheduleInput(
             ClassId: classId,

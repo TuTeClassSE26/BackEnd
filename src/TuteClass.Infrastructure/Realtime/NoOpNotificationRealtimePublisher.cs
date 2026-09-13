@@ -1,0 +1,12 @@
+using TuteClass.Application.Common.Interfaces;
+
+namespace TuteClass.Infrastructure.Realtime;
+
+public sealed class NoOpNotificationRealtimePublisher : INotificationRealtimePublisher
+{
+    public Task PublishInboxChangedAsync(
+        Guid userId,
+        Guid eventId,
+        CancellationToken cancellationToken = default)
+        => Task.CompletedTask;
+}

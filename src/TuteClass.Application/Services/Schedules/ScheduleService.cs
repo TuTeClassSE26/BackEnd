@@ -5,6 +5,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Time;
 using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Domain.Entities.Classes;
@@ -32,7 +33,8 @@ public sealed class ScheduleService(
     ICurrentUser currentUser,
     IDateTime dateTime,
     IValidator<CreateScheduleInput> createScheduleValidator,
-    ILogger<ScheduleService> logger) : IScheduleService
+    ILogger<ScheduleService> logger,
+    INotificationOutboxWriter notificationOutboxWriter) : IScheduleService
 {
     private const string InvalidSessionIdCode = "Schedule.Session.SessionIdRequired";
     private const string InvalidPatternIdCode = "Schedule.Pattern.PatternIdRequired";
@@ -280,6 +282,11 @@ public sealed class ScheduleService(
             targetSlots,
             cancellationToken);
 
+        var oldStart = session.StartDateTime;
+        var oldEnd = session.EndDateTime;
+        var oldLocation = session.Location;
+        var oldMeetingLink = session.MeetingLink;
+
         for (var index = 0; index < orderedSessions.Count; index++)
         {
             orderedSessions[index].StartDateTime = targetSlots[index].StartDateTime;
@@ -288,6 +295,29 @@ public sealed class ScheduleService(
 
         session.Location = NormalizeNullable(input.Location);
         session.MeetingLink = NormalizeNullable(input.MeetingLink);
+
+        var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(
+            session.ClassId,
+            cancellationToken) ?? [];
+        await notificationOutboxWriter.EnqueueAsync(
+            NotificationEvents.ScheduleChanged(
+                NotificationEventTypes.ScheduleUpdated,
+                $"schedule.updated:{session.SessionId:D}:{utcNow.Ticks}",
+                session.ClassId,
+                session.Class.ClassName,
+                studentUserIds,
+                "Lịch học đã thay đổi",
+                NotificationEvents.BuildScheduleUpdatedBody(
+                    session.Class.ClassName,
+                    oldStart,
+                    oldEnd,
+                    session.StartDateTime,
+                    session.EndDateTime,
+                    oldLocation,
+                    session.Location,
+                    oldMeetingLink,
+                    session.MeetingLink)),
+            cancellationToken);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
@@ -351,6 +381,22 @@ public sealed class ScheduleService(
         {
             session.Status = cancelledStatus;
             session.CancellationReason = NormalizeNullable(input.CancellationReason);
+            var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(
+                session.ClassId,
+                cancellationToken) ?? [];
+            await notificationOutboxWriter.EnqueueAsync(
+                NotificationEvents.ScheduleChanged(
+                    NotificationEventTypes.ScheduleCancelled,
+                    $"schedule.cancelled:{session.SessionId:D}:{dateTime.UtcNow.Ticks}",
+                    session.ClassId,
+                    session.Class.ClassName,
+                    studentUserIds,
+                    "Buổi học đã hủy",
+                    NotificationEvents.BuildScheduleCancelledBody(
+                        session.Class.ClassName,
+                        session.StartDateTime,
+                        session.EndDateTime)),
+                cancellationToken);
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
         else if (string.Equals(session.Status, cancelledStatus, StringComparison.Ordinal) &&
@@ -376,6 +422,22 @@ public sealed class ScheduleService(
 
                         session.Status = scheduledStatus;
                         session.CancellationReason = null;
+                        var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(
+                            session.ClassId,
+                            transactionCancellationToken) ?? [];
+                        await notificationOutboxWriter.EnqueueAsync(
+                            NotificationEvents.ScheduleChanged(
+                                NotificationEventTypes.ScheduleRestored,
+                                $"schedule.restored:{session.SessionId:D}:{dateTime.UtcNow.Ticks}",
+                                session.ClassId,
+                                session.Class.ClassName,
+                                studentUserIds,
+                                "Buổi học đã khôi phục",
+                                NotificationEvents.BuildScheduleRestoredBody(
+                                    session.Class.ClassName,
+                                    session.StartDateTime,
+                                    session.EndDateTime)),
+                            transactionCancellationToken);
                         await unitOfWork.SaveChangesAsync(transactionCancellationToken);
                     },
                     cancellationToken);
@@ -1415,6 +1477,8 @@ public sealed class ScheduleService(
         }
 
         await scheduleRepository.AddSessionsAsync(sessionsToCreate, cancellationToken);
+        await EnqueueScheduleCreatedAsync(input.ClassId, sessionsToCreate, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
             "Single schedule sessions created; ClassId={ClassId}, CreatedCount={Count}",
@@ -1536,6 +1600,8 @@ public sealed class ScheduleService(
 
         await scheduleRepository.AddPatternAsync(pattern, cancellationToken);
         await scheduleRepository.AddSessionsAsync(sessionsToCreate, cancellationToken);
+        await EnqueueScheduleCreatedAsync(input.ClassId, sessionsToCreate, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
             "Recurring schedule created; PatternId={PatternId}, ClassId={ClassId}, SessionsCount={Count}",
@@ -1547,6 +1613,34 @@ public sealed class ScheduleService(
             sessionsToCreate.Count,
             PatternId: pattern.PatternId,
             Message: "Tạo lịch học lặp lại thành công!");
+    }
+
+    private async Task EnqueueScheduleCreatedAsync(
+        Guid classId,
+        IReadOnlyList<ClassSession> sessions,
+        CancellationToken cancellationToken)
+    {
+        if (sessions.Count == 0)
+        {
+            return;
+        }
+
+        var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(
+            classId,
+            cancellationToken) ?? [];
+        var classEntity = await classRepository.GetByIdAsync(classId, cancellationToken);
+        var className = classEntity?.ClassName ?? "lớp học";
+        var operationId = sessions.Min(s => s.SessionId);
+        await notificationOutboxWriter.EnqueueAsync(
+            NotificationEvents.ScheduleChanged(
+                NotificationEventTypes.ScheduleCreated,
+                $"schedule.created:{operationId:D}",
+                classId,
+                className,
+                studentUserIds,
+                "Lịch học mới",
+                $"Lớp {className} vừa có lịch học mới."),
+            cancellationToken);
     }
 
     #endregion
