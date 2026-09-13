@@ -26,7 +26,8 @@ public sealed record ExamImportReviewQuestionResponse(
     string ContentFormat = "markdown",
     string? ImageKey = null,
     string? ImageUrl = null,
-    IReadOnlyList<Guid>? SourceBlockIds = null);
+    IReadOnlyList<Guid>? SourceBlockIds = null,
+    int? PageNumber = null);
 
 public sealed record ExamImportReviewChoiceResponse(
     Guid OptionId,

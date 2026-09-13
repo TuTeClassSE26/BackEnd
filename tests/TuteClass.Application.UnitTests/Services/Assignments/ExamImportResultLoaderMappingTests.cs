@@ -49,16 +49,57 @@ public sealed class ExamImportResultLoaderMappingTests
         merged.Should().ContainSingle();
         var question = merged[0];
         question.Sequence.Should().Be(2);
-        question.OrderIndex.Should().Be(2);
+        question.OrderIndex.Should().Be(1);
         question.QuestionType.Should().Be("MCQ");
         question.Content.Should().Contain("$y=f(x)$");
         question.ContentFormat.Should().Be("markdown");
         question.ImageKey.Should().Be("fig_1.png");
         question.SourceBlockIds.Should().ContainSingle().Which.Should().Be(blockId);
+        question.PageNumber.Should().BeNull();
         question.Choices.Should().HaveCount(2);
         question.Choices[0].Label.Should().Be("A");
         question.Choices[1].Label.Should().Be("B");
         question.Choices[1].IsCorrect.Should().BeTrue();
+    }
+
+    [Fact]
+    public void MergeQuestions_MapsMinPageNumberFromSourceBlocks()
+    {
+        var jobId = Guid.NewGuid();
+        var firstBlock = Guid.NewGuid();
+        var secondBlock = Guid.NewGuid();
+        var parsed = new ExamImportParsedQuestion(
+            QuestionId: Guid.NewGuid(),
+            OrderIndex: 1,
+            QuestionType: "mcq",
+            Content: "Pin điện hóa",
+            Score: 0.4m,
+            Explanation: null,
+            Choices:
+            [
+                new ExamImportParsedChoice(OptionId: null, Content: "A. Zn", Label: "A"),
+                new ExamImportParsedChoice(OptionId: null, Content: "B. Fe", Label: "B")
+            ],
+            Options: null,
+            ReviewIssues: null,
+            Sequence: 17,
+            Stem: "Câu 17. Pin điện hóa",
+            SourceBlockIds: [secondBlock, firstBlock]);
+
+        var merged = ExamImportResultLoader.MergeQuestionsWithCorrections(
+            jobId,
+            [parsed],
+            [],
+            null,
+            blocks:
+            [
+                new ExamImportParsedBlock(firstBlock, 4, "text", "Câu 17"),
+                new ExamImportParsedBlock(secondBlock, 5, "table", "tabular"),
+                new ExamImportParsedBlock(Guid.NewGuid(), 1, "text", "unrelated"),
+            ]);
+
+        merged.Should().ContainSingle();
+        merged[0].PageNumber.Should().Be(4);
     }
 
     [Fact]
@@ -94,5 +135,92 @@ public sealed class ExamImportResultLoaderMappingTests
 
         merged.Should().ContainSingle();
         merged[0].ImageKey.Should().Be(filename);
+    }
+
+    [Fact]
+    public void MergeQuestions_KeepsDocumentArrayOrder_WhenSequenceRepeatsAcrossSections()
+    {
+        var jobId = Guid.NewGuid();
+        var phanI = Guid.NewGuid();
+        var phanIi = Guid.NewGuid();
+
+        var questions = new[]
+        {
+            new ExamImportParsedQuestion(
+                QuestionId: phanI,
+                OrderIndex: 0,
+                QuestionType: "mcq",
+                Content: null,
+                Score: null,
+                Explanation: null,
+                Choices:
+                [
+                    new ExamImportParsedChoice(OptionId: null, Content: "1", Label: "A"),
+                    new ExamImportParsedChoice(OptionId: null, Content: "2", Label: "B")
+                ],
+                Options: null,
+                ReviewIssues: null,
+                Sequence: 1,
+                Stem: "PHẦN I Câu 1"),
+            new ExamImportParsedQuestion(
+                QuestionId: phanIi,
+                OrderIndex: 0,
+                QuestionType: "mcq",
+                Content: null,
+                Score: null,
+                Explanation: null,
+                Choices:
+                [
+                    new ExamImportParsedChoice(OptionId: null, Content: "đúng", Label: "a"),
+                    new ExamImportParsedChoice(OptionId: null, Content: "sai", Label: "b")
+                ],
+                Options: null,
+                ReviewIssues: null,
+                Sequence: 1,
+                Stem: "PHẦN II Câu 1")
+        };
+
+        var merged = ExamImportResultLoader.MergeQuestionsWithCorrections(
+            jobId,
+            questions,
+            [],
+            null);
+
+        merged.Should().HaveCount(2);
+        merged[0].QuestionId.Should().Be(phanI);
+        merged[0].OrderIndex.Should().Be(1);
+        merged[0].Sequence.Should().Be(1);
+        merged[0].Content.Should().Be("PHẦN I Câu 1");
+        merged[1].QuestionId.Should().Be(phanIi);
+        merged[1].OrderIndex.Should().Be(2);
+        merged[1].Sequence.Should().Be(1);
+        merged[1].Content.Should().Be("PHẦN II Câu 1");
+    }
+
+    [Fact]
+    public void ValidateQuestionsForPublication_AllowsMultipleCorrectMcqChoices()
+    {
+        var questions = new[]
+        {
+            new ExamImportReviewQuestionDto(
+                QuestionId: Guid.NewGuid(),
+                OrderIndex: 1,
+                QuestionType: "MCQ",
+                Content: "Chọn các phát biểu đúng",
+                Score: 10m,
+                Explanation: null,
+                Choices:
+                [
+                    new ExamImportReviewChoiceDto(Guid.NewGuid(), "A", true, 1, "A"),
+                    new ExamImportReviewChoiceDto(Guid.NewGuid(), "B", true, 2, "B"),
+                    new ExamImportReviewChoiceDto(Guid.NewGuid(), "C", false, 3, "C"),
+                    new ExamImportReviewChoiceDto(Guid.NewGuid(), "D", false, 4, "D")
+                ],
+                ReviewIssues: [])
+        };
+
+        var act = () => ExamImportResultLoader.ValidateQuestionsForPublication(questions);
+
+        act.Should().NotThrow();
     }
 }

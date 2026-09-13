@@ -63,7 +63,8 @@ public sealed partial class AssignmentService
             parsedResult.Questions ?? [],
             corrections,
             logger,
-            parsedResult.ReviewIssues);
+            parsedResult.ReviewIssues,
+            parsedResult.Blocks);
 
         var artifactBucket = job.ResultBucket ?? storageOptions.Value.BucketName;
         mergedQuestions = await ExamImportResultLoader.EnrichQuestionImageUrlsAsync(
@@ -165,7 +166,8 @@ public sealed partial class AssignmentService
             jobId,
             parsedResult.Questions ?? [],
             existingCorrections,
-            logger);
+            logger,
+            blocks: parsedResult.Blocks);
         var originalQuestion = mergedQuestions.FirstOrDefault(question => question.QuestionId == questionId);
         if (originalQuestion is null)
         {
@@ -208,7 +210,7 @@ public sealed partial class AssignmentService
             }
 
             sanitizedChoices = [];
-            explanation = null;
+            explanation = string.IsNullOrWhiteSpace(input.Explanation) ? null : input.Explanation.Trim();
         }
         else
         {
@@ -230,15 +232,8 @@ public sealed partial class AssignmentService
             if (correctAnswerCount == 0)
             {
                 throw new BadRequestException(
-                    "Câu hỏi MCQ phải có một đáp án đúng.",
+                    "Câu hỏi MCQ phải có ít nhất một đáp án đúng.",
                     "NO_CORRECT_ANSWER");
-            }
-
-            if (correctAnswerCount > 1)
-            {
-                throw new BadRequestException(
-                    "Câu hỏi MCQ chỉ được có một đáp án đúng.",
-                    "MULTIPLE_CORRECT_ANSWERS");
             }
 
             sanitizedChoices = input.Choices
@@ -334,7 +329,8 @@ public sealed partial class AssignmentService
             ContentFormat: originalQuestion.ContentFormat,
             ImageKey: originalQuestion.ImageKey,
             ImageUrl: originalQuestion.ImageUrl,
-            SourceBlockIds: originalQuestion.SourceBlockIds);
+            SourceBlockIds: originalQuestion.SourceBlockIds,
+            PageNumber: originalQuestion.PageNumber);
     }
 
     public async Task<ExamImportQuestionScoresDto> UpdateQuestionScoresAsync(
