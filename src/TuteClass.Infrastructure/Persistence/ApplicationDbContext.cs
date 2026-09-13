@@ -53,6 +53,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<TuitionPayment> TuitionPayments => Set<TuitionPayment>();
     public DbSet<LearningMaterial> LearningMaterials => Set<LearningMaterial>();
     public DbSet<Assignment> Assignments => Set<Assignment>();
+    public DbSet<AssignmentFolder> AssignmentFolders => Set<AssignmentFolder>();
     public DbSet<AssignmentAttachment> AssignmentAttachments => Set<AssignmentAttachment>();
     public DbSet<AssignmentQuestion> AssignmentQuestions => Set<AssignmentQuestion>();
     public DbSet<AssignmentQuestionOption> AssignmentQuestionOptions => Set<AssignmentQuestionOption>();
@@ -115,6 +116,12 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
                 "The record changed while this operation was in progress.",
                 exception);
         }
+        catch (DbUpdateException exception) when (
+            HasUniqueConstraint(exception, "UX_AssignmentFolders_RootName") ||
+            HasUniqueConstraint(exception, "UX_AssignmentFolders_ChildName"))
+        {
+            throw new ConflictException("A folder with this name already exists at this location.", "FOLDER_NAME_CONFLICT");
+        }
         catch (DbUpdateException exception) when (IsUsersEmailUniqueViolation(exception))
         {
             throw new ConflictException("An account with this email address already exists.");
@@ -170,6 +177,10 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
 
     private void RefreshConcurrencyTokens()
     {
+        foreach (var entry in ChangeTracker.Entries<Assignment>().Where(e => e.State == EntityState.Modified))
+            entry.Property(e => e.ConcurrencyToken).CurrentValue = Guid.NewGuid();
+        foreach (var entry in ChangeTracker.Entries<AssignmentFolder>().Where(e => e.State == EntityState.Modified))
+            entry.Property(e => e.ConcurrencyToken).CurrentValue = Guid.NewGuid();
         foreach (var entry in ChangeTracker.Entries<ExamImportJob>()
                      .Where(entry => entry.State == EntityState.Modified))
         {

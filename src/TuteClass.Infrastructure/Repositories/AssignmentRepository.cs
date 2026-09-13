@@ -7,8 +7,12 @@ using TuteClass.Infrastructure.Persistence;
 
 namespace TuteClass.Infrastructure.Repositories;
 
-public sealed class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
+public sealed partial class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
 {
+    public Task<bool> IsClassScoreVisibleAsync(Guid classId, CancellationToken cancellationToken = default)
+        => context.Set<TuteClass.Domain.Entities.Classes.ClassSettings>().AsNoTracking()
+            .AnyAsync(settings => settings.ClassId == classId && !settings.Class.IsDeleted && settings.AllowStudentViewGrades, cancellationToken);
+
     public async Task<AntiCheatPage<TeacherAntiCheatAttemptDto>> GetAntiCheatReportAsync(Guid assignmentId,
         int page = 1, int pageSize = 20, CancellationToken cancellationToken = default)
     {
@@ -174,6 +178,14 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
             assignments,
             totalStudentCount,
             submittedCountByAssignmentId);
+    }
+
+    public async Task<bool> HaveAllStudentsSubmittedAsync(Guid assignmentId, Guid classId, CancellationToken cancellationToken = default)
+    {
+        var students = context.ClassStudents.Where(cs => cs.ClassId == classId && !cs.IsDeleted && cs.Status == ClassStudentStatus.Active.ToString());
+        return await students.AnyAsync(cancellationToken) && !await students.AnyAsync(cs =>
+            !context.AssignmentAttempts.Any(at => at.AssignmentId == assignmentId && at.StudentId == cs.StudentId && !at.IsDeleted &&
+                at.SubmittedAt != null && (at.Status == AttemptStatuses.Submitted || at.Status == AttemptStatuses.Graded || at.Status == AttemptStatuses.Expired)), cancellationToken);
     }
 
     public async Task<TeacherAssignmentListQueryResult> GetTeacherAssignmentsByClassAsync(

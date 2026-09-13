@@ -319,11 +319,26 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<bool>("AllowLateSubmission")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("AllowViewScore")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
                     b.Property<string>("AssignmentType")
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<DateTime?>("BankRemovedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("BankRemovedByUserId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ConcurrencyToken")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
@@ -350,11 +365,19 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<int?>("DurationMinutes")
                         .HasColumnType("integer");
 
+                    b.Property<Guid?>("FolderId")
+                        .HasColumnType("uuid");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
                     b.Property<bool>("IsExam")
                         .HasColumnType("boolean");
+
+                    b.Property<bool>("IsRemovedFromBank")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
 
                     b.Property<Guid?>("LessonId")
                         .HasColumnType("uuid");
@@ -392,6 +415,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("CreatedByTeacherId");
 
+                    b.HasIndex("FolderId");
+
                     b.HasIndex("LessonId");
 
                     b.HasIndex("SessionId");
@@ -411,6 +436,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.HasIndex("ClassId", "SessionId")
                         .HasDatabaseName("IX_Assignments_ClassId_SessionId")
                         .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex("CreatedByTeacherId", "FolderId", "CreatedAt", "AssignmentId")
+                        .HasDatabaseName("IX_Assignments_BankListing")
+                        .HasFilter("\"IsDeleted\" = false AND \"IsRemovedFromBank\" = false");
 
                     b.ToTable("Assignments", (string)null);
                 });
@@ -540,6 +569,73 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasFilter("\"IsDeleted\" = false AND \"Status\" = 'InProgress'");
 
                     b.ToTable("AssignmentAttempts", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentFolder", b =>
+                {
+                    b.Property<Guid>("FolderId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ConcurrencyToken")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("NormalizedName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<Guid?>("ParentFolderId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("FolderId");
+
+                    b.HasIndex("ParentFolderId");
+
+                    b.HasIndex("TeacherId", "NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("UX_AssignmentFolders_RootName")
+                        .HasFilter("\"IsDeleted\" = false AND \"ParentFolderId\" IS NULL");
+
+                    b.HasIndex("TeacherId", "ParentFolderId", "NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("UX_AssignmentFolders_ChildName")
+                        .HasFilter("\"IsDeleted\" = false AND \"ParentFolderId\" IS NOT NULL");
+
+                    b.ToTable("AssignmentFolders", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AssignmentFolders_NotOwnParent", "\"ParentFolderId\" IS NULL OR \"ParentFolderId\" <> \"FolderId\"");
+                        });
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", b =>
@@ -2986,6 +3082,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentFolder", "Folder")
+                        .WithMany()
+                        .HasForeignKey("FolderId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("TuteClass.Domain.Entities.Schedules.Lesson", "Lesson")
                         .WithMany("Assignments")
                         .HasForeignKey("LessonId")
@@ -3004,6 +3105,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Class");
 
                     b.Navigation("CreatedByTeacher");
+
+                    b.Navigation("Folder");
 
                     b.Navigation("Lesson");
 
@@ -3040,6 +3143,24 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Assignment");
 
                     b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentFolder", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentFolder", "ParentFolder")
+                        .WithMany()
+                        .HasForeignKey("ParentFolderId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", "Teacher")
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ParentFolder");
+
+                    b.Navigation("Teacher");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", b =>

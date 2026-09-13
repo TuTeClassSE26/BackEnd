@@ -13,7 +13,9 @@ public sealed record StudentExamSummaryDto(
     DateTime? AvailableUntil,
     string AttemptStatus,
     Guid? LatestAttemptId,
-    Guid ClassId = default);
+    Guid ClassId = default,
+    bool AllStudentsCompleted = false,
+    bool AllowViewScore = false);
 
 public sealed record StudentExamDetailDto(
     Guid ExamId,
@@ -94,4 +96,13 @@ public sealed record StudentAttemptResultDto(
     int? DurationSeconds,
     int ViolationCount = 0,
     string SessionStatus = "SUBMITTED",
-    string? SubmitReason = null);
+    string? SubmitReason = null,
+    bool AllStudentsCompleted = false,
+    bool AllowViewScore = false,
+    IReadOnlyList<StudentQuestionResultDto>? Questions = null);
+
+public sealed record StudentQuestionResultDto(
+    Guid QuestionId, int OrderIndex, string QuestionType, string Content, decimal Score,
+    IReadOnlyList<StudentChoiceDto> Choices, Guid? SelectedOptionId, string? AnswerText,
+    decimal? EarnedScore, IReadOnlyList<Guid>? CorrectOptionIds, bool? IsCorrect);
+

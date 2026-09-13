@@ -86,6 +86,40 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture) : I
         => AssignmentServiceFactory.Create(MockCurrentUser.CreateAuthenticated(userId).Object,
             new UserRepository(db), new AssignmentRepository(db), unitOfWork: db, gradingService: grading);
 
+    [PostgresFact]
+    public async Task ReviewVisibility_WaitsForEveryActiveStudent_ThenReleasesOnlyWhenTeacherAllows()
+    {
+        var scenario = await Seed();
+        await using var db = fixture.Context();
+        var assignment = await db.Assignments.SingleAsync(a => a.AssignmentId == scenario.AssignmentId);
+        var roleId = await db.Users.Where(u => u.UserId == scenario.UserId).Select(u => u.RoleId).SingleAsync();
+        var other = new StudentProfile { User = new User { RoleId = roleId, FullName = "Review student", Email = $"{Guid.NewGuid()}@test.invalid", Status = "Active", Provider = "Local" } };
+        db.ClassStudents.Add(new ClassStudent { ClassId = assignment.ClassId, Student = other, Status = ClassStudentStatus.Active.ToString(), JoinedAt = DateTime.UtcNow });
+        await db.SaveChangesAsync();
+        var service = Service(db, scenario.UserId);
+        await service.SaveAnswerAsync(scenario.AttemptId, scenario.QuestionId, new SaveStudentAnswerInput(scenario.OptionId));
+        var first = await service.SubmitAttemptAsync(scenario.AttemptId);
+        first.AllStudentsCompleted.Should().BeFalse();
+        first.Questions.Should().BeEmpty();
+        first.Score.Should().BeNull();
+        db.AssignmentAttempts.Add(new AssignmentAttempt { AssignmentId = assignment.AssignmentId, StudentId = other.StudentId,
+            Status = AttemptStatuses.Submitted, StartedAt = DateTime.UtcNow.AddMinutes(-1), SubmittedAt = DateTime.UtcNow, ExpiresAt = DateTime.UtcNow.AddMinutes(20) });
+        await db.SaveChangesAsync();
+        var review = await service.GetAttemptResultAsync(scenario.AttemptId);
+        review.AllStudentsCompleted.Should().BeTrue();
+        review.Questions.Should().ContainSingle();
+        review.Questions![0].CorrectOptionIds.Should().BeNull();
+        var settings = new ClassSettings { ClassId = assignment.ClassId, AllowStudentViewGrades = true };
+        db.Set<ClassSettings>().Add(settings);
+        await db.SaveChangesAsync();
+        var released = await service.GetAttemptResultAsync(scenario.AttemptId);
+        released.Score.Should().Be(10);
+        released.Questions![0].CorrectOptionIds.Should().Contain(scenario.OptionId);
+        settings.AllowStudentViewGrades = false;
+        await db.SaveChangesAsync();
+        (await service.GetAttemptResultAsync(scenario.AttemptId)).Score.Should().BeNull();
+    }
+
     private static ReportViolationInput Report(string type = ExamViolationTypes.TabSwitch, Guid? incident = null, Guid? key = null)
         => new(type, incident ?? Guid.NewGuid(), key ?? Guid.NewGuid());
 

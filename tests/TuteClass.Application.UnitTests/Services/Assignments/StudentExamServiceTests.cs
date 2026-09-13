@@ -608,8 +608,9 @@ public sealed class StudentExamServiceTests
         // Assert
         result.Should().NotBeNull();
         result.AttemptId.Should().Be(attemptId);
-        result.Score.Should().Be(8.5m);
-        result.CorrectCount.Should().Be(8);
+        result.Score.Should().BeNull();
+        attempt.Score.Should().Be(8.5m);
+        result.CorrectCount.Should().BeNull();
         result.Status.Should().Be(AttemptStatuses.Graded);
 
         attempt.Status.Should().Be(AttemptStatuses.Graded);
@@ -655,7 +656,8 @@ public sealed class StudentExamServiceTests
 
         // Assert
         result.Should().NotBeNull();
-        result.Score.Should().Be(9.0m);
+        result.Score.Should().BeNull();
+        attempt.Score.Should().Be(9.0m);
         result.Status.Should().Be(AttemptStatuses.Graded);
 
         _gradingServiceMock.Verify(g => g.GradeAttempt(It.IsAny<AssignmentAttempt>()), Times.Never);
@@ -890,7 +892,8 @@ public sealed class StudentExamServiceTests
         var result = await _service.SubmitAttemptAsync(attemptId);
 
         result.Status.Should().Be(AttemptStatuses.Expired);
-        result.Score.Should().Be(4);
+        result.Score.Should().BeNull();
+        attempt.Score.Should().Be(4);
         attempt.SubmittedAt.Should().Be(expiresAt);
         _gradingServiceMock.Verify(service => service.GradeAttempt(attempt), Times.Once);
     }
@@ -936,7 +939,8 @@ public sealed class StudentExamServiceTests
 
         var result = await _service.SubmitAttemptAsync(attemptId);
 
-        result.Score.Should().Be(8);
+        result.Score.Should().BeNull();
+        committed.Score.Should().Be(8);
         result.Status.Should().Be(AttemptStatuses.Graded);
         _gradingServiceMock.Verify(service => service.GradeAttempt(inProgress), Times.Once);
         _unitOfWorkMock.Verify(unitOfWork => unitOfWork.ClearTrackedChanges(), Times.Once);

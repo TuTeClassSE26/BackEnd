@@ -5,6 +5,16 @@ namespace TuteClass.Application.IRepository;
 
 public interface IAssignmentRepository
 {
+    Task<bool> IsClassScoreVisibleAsync(Guid classId, CancellationToken cancellationToken = default);
+    Task<bool> HaveAllStudentsSubmittedAsync(Guid assignmentId, Guid classId, CancellationToken cancellationToken = default);
+    Task LockAssignmentBankAsync(Guid teacherId, CancellationToken cancellationToken = default);
+    Task<List<AssignmentFolder>> GetBankFoldersAsync(Guid teacherId, CancellationToken cancellationToken = default);
+    Task<AssignmentFolder?> GetBankFolderAsync(Guid folderId, CancellationToken cancellationToken = default);
+    Task AddBankFolderAsync(AssignmentFolder folder, CancellationToken cancellationToken = default);
+    Task<Assignment?> GetBankAssignmentAsync(Guid assignmentId, CancellationToken cancellationToken = default);
+    Task<AssignmentBankPage> GetBankPageAsync(Guid teacherId, Guid? folderId, string? search, int page, int pageSize, CancellationToken cancellationToken = default);
+    Task<Dictionary<Guid, int>> GetBankFolderCountsAsync(Guid teacherId, CancellationToken cancellationToken = default);
+    Task<List<Assignment>> GetAssignmentsInBankFoldersAsync(Guid teacherId, IReadOnlyCollection<Guid> folderIds, CancellationToken cancellationToken = default);
     Task<AntiCheatPage<TeacherAntiCheatAttemptDto>> GetAntiCheatReportAsync(Guid assignmentId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
     Task<AntiCheatPage<TeacherViolationDto>> GetAttemptViolationsAsync(Guid assignmentId, Guid attemptId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
     Task LockAttemptAsync(Guid attemptId, CancellationToken cancellationToken = default);

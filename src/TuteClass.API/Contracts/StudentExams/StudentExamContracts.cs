@@ -13,7 +13,9 @@ public sealed record StudentExamSummaryResponse(
     DateTime? AvailableUntil,
     string AttemptStatus,
     Guid? LatestAttemptId,
-    Guid ClassId = default);
+    Guid ClassId = default,
+    bool AllStudentsCompleted = false,
+    bool AllowViewScore = false);
 
 public sealed record StudentExamDetailResponse(
     Guid ExamId,
@@ -94,4 +96,7 @@ public sealed record StudentAttemptResultResponse(
     int? DurationSeconds,
     int ViolationCount = 0,
     string SessionStatus = "SUBMITTED",
-    string? SubmitReason = null);
+    string? SubmitReason = null,
+    bool AllStudentsCompleted = false,
+    bool AllowViewScore = false,
+    IReadOnlyList<TuteClass.Application.Services.Assignments.Models.StudentQuestionResultDto>? Questions = null);
