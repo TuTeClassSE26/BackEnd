@@ -130,10 +130,25 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture) : I
     }
 
     [PostgresFact]
+    public async Task ClipboardProtection_DoesNotRecordOrCountEvents()
+    {
+        var scenario = await Seed();
+        foreach (var type in new[] { ExamViolationTypes.CopyAttempt, ExamViolationTypes.PasteAttempt })
+        {
+            var result = await Send(scenario, Report(type));
+            result.Action.Should().Be("IGNORED");
+            result.ViolationCount.Should().Be(0);
+            result.Counted.Should().BeFalse();
+        }
+        await using var db = fixture.Context();
+        (await db.Set<ExamViolation>().CountAsync(v => v.AttemptId == scenario.AttemptId)).Should().Be(0);
+    }
+
+    [PostgresFact]
     public async Task RepeatedIncidents_CountWithoutLimit_AndResumeKeepsSameAttempt()
     {
         var s = await Seed();
-        var first = await Send(s, Report(ExamViolationTypes.CopyAttempt));
+        var first = await Send(s, Report(ExamViolationTypes.CutAttempt));
         first.ViolationCount.Should().Be(1);
         first.Action.Should().Be("WARNING");
         first.Counted.Should().BeTrue();

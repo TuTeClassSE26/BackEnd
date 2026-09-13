@@ -51,13 +51,26 @@ public sealed partial class AssignmentService
         }
 
         var now = DateTime.UtcNow;
+        if (attempt.Status == AttemptStatuses.InProgress &&
+            (attempt.Assignment.IsDeleted || !attempt.Assignment.IsExam || attempt.Assignment.Status != AssignmentStatuses.Published))
+            throw new BadRequestException("Invalid exam assignment.", "INVALID_EXAM");
+        // Clipboard protection is enforced in the browser, not recorded as misconduct.
+        // Keep accepting these legacy types so older clients cannot inflate the count.
+        if (input.Type is ExamViolationTypes.CopyAttempt or ExamViolationTypes.PasteAttempt)
+        {
+            if (attempt.Status == AttemptStatuses.InProgress && now >= ResolveExpiresAt(attempt, attempt.Assignment))
+            {
+                FinalizeAttempt(attempt, AttemptSubmitReasons.TimeExpired, ResolveExpiresAt(attempt, attempt.Assignment));
+                assignmentRepository.UpdateAttempt(attempt);
+                await unitOfWork.SaveChangesAsync(cancellationToken);
+            }
+            return new(attempt.ViolationCount, null, "IGNORED", attempt.SessionStatus, attempt.SubmitReason);
+        }
         var counted = false;
         var eventId = Guid.NewGuid();
         Guid? countedViolationId = null;
         if (attempt.Status == AttemptStatuses.InProgress)
         {
-            if (attempt.Assignment.IsDeleted || !attempt.Assignment.IsExam || attempt.Assignment.Status != AssignmentStatuses.Published)
-                throw new BadRequestException("Invalid exam assignment.", "INVALID_EXAM");
             var expiresAt = ResolveExpiresAt(attempt, attempt.Assignment);
             if (now >= expiresAt)
             {
