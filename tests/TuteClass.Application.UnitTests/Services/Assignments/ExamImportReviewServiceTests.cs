@@ -183,7 +183,8 @@ public sealed class ExamImportReviewServiceTests
 
         result.Questions.Should().ContainSingle();
         result.Questions[0].QuestionId.Should().Be(questionId);
-        result.Questions[0].OrderIndex.Should().Be(3);
+        result.Questions[0].OrderIndex.Should().Be(1);
+        result.Questions[0].Sequence.Should().Be(3);
         result.Questions[0].Content.Should().Be("2 + 2 = ?");
         result.Questions[0].QuestionType.Should().Be("MCQ");
         result.Questions[0].Choices.Should().HaveCount(2);
@@ -710,6 +711,44 @@ public sealed class ExamImportReviewServiceTests
         // Assert
         var ex = await act.Should().ThrowAsync<BadRequestException>();
         ex.Which.Code.Should().Be("NO_CORRECT_ANSWER");
+    }
+
+    [Fact]
+    public async Task UpdateQuestion_MultipleCorrectChoices_PersistsCorrection()
+    {
+        var jobId = Guid.NewGuid();
+        var qId = Guid.NewGuid();
+        var job = CreateReviewRequiredJob(jobId, _teacherId);
+        var aiResult = new ExamImportParsedResult("Exam", "Toán", "10", 45, 10,
+            [new ExamImportParsedQuestion(qId, 1, "MCQ", "Question content", 1.0m, null,
+                [
+                    new ExamImportParsedChoice(Guid.NewGuid(), "A", true, 1),
+                    new ExamImportParsedChoice(Guid.NewGuid(), "B", false, 2)
+                ], [], null)], []);
+        SetupJobAndStorage(job, aiResult);
+
+        var input = new UpdateExamImportQuestionInput(
+            Content: "Chọn các phát biểu đúng",
+            QuestionType: "MCQ",
+            Score: 1.0m,
+            OrderIndex: 1,
+            Explanation: null,
+            Choices:
+            [
+                new UpdateExamImportChoiceInput(Guid.NewGuid(), "A", true, 1),
+                new UpdateExamImportChoiceInput(Guid.NewGuid(), "B", true, 2),
+                new UpdateExamImportChoiceInput(Guid.NewGuid(), "C", false, 3),
+                new UpdateExamImportChoiceInput(Guid.NewGuid(), "D", false, 4)
+            ]);
+
+        var result = await _service.UpdateQuestionAsync(jobId, qId, input);
+
+        result.Choices.Should().HaveCount(4);
+        result.Choices.Count(choice => choice.IsCorrect).Should().Be(2);
+        result.Choices.Where(choice => choice.IsCorrect).Select(choice => choice.Content)
+            .Should().BeEquivalentTo("A", "B");
+        _jobRepositoryMock.Verify(j => j.AddCorrectionAsync(It.IsAny<ExamImportQuestionCorrection>(), It.IsAny<CancellationToken>()), Times.Once);
+        _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]

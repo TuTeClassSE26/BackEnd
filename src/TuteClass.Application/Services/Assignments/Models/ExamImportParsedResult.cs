@@ -44,7 +44,13 @@ public sealed record ExamImportParsedQuestion(
     [property: JsonPropertyName("sourceBlockIds")] IReadOnlyList<Guid>? SourceBlockIds = null,
     [property: JsonPropertyName("metadata")] IReadOnlyDictionary<string, JsonElement>? Metadata = null)
 {
-    public int ResolvedOrderIndex => Sequence is > 0 ? Sequence.Value : OrderIndex;
+    /// <summary>
+    /// Document position in the exam. AI <c>result.json</c> does not send
+    /// <c>orderIndex</c>; callers must fall back to the questions array order.
+    /// <see cref="Sequence"/> is the printed Câu number inside a section
+    /// (PHẦN I Câu 1 and PHẦN II Câu 1 are both 1) and must not be used here.
+    /// </summary>
+    public int ResolvedOrderIndex => OrderIndex > 0 ? OrderIndex : 0;
 
     public string ResolvedContent => !string.IsNullOrWhiteSpace(Stem)
         ? Stem

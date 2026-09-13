@@ -135,7 +135,8 @@ public static class ExamImportResultLoader
         IReadOnlyList<ExamImportParsedQuestion> parsedQuestions,
         IReadOnlyList<ExamImportQuestionCorrection> corrections,
         ILogger? logger = null,
-        IReadOnlyList<ExamImportReviewIssue>? resultIssues = null)
+        IReadOnlyList<ExamImportReviewIssue>? resultIssues = null,
+        IReadOnlyList<ExamImportParsedBlock>? blocks = null)
     {
         var correctionList = corrections ?? [];
         if (correctionList.GroupBy(c => c.QuestionId).Any(group => group.Count() > 1))
@@ -165,11 +166,12 @@ public static class ExamImportResultLoader
             }
 
             var orderIndex = pq.ResolvedOrderIndex > 0 ? pq.ResolvedOrderIndex : i + 1;
-            var sequence = pq.Sequence is > 0 ? pq.Sequence : orderIndex;
+            var sequence = pq.Sequence is > 0 ? pq.Sequence.Value : orderIndex;
             var issues = ResolveQuestionIssues(pq, resultIssues)
                 .Select(ToReviewIssueDto)
                 .ToList();
             var aiMetadata = MapAiQuestionMetadata(pq);
+            var pageNumber = ResolvePageNumber(aiMetadata.SourceBlockIds, blocks);
 
             if (correctionMap.TryGetValue(qId, out var corr))
             {
@@ -204,7 +206,8 @@ public static class ExamImportResultLoader
                     ContentFormat: aiMetadata.ContentFormat,
                     ImageKey: aiMetadata.ImageKey,
                     ImageUrl: null,
-                    SourceBlockIds: aiMetadata.SourceBlockIds));
+                    SourceBlockIds: aiMetadata.SourceBlockIds,
+                    PageNumber: pageNumber));
             }
             else
             {
@@ -232,7 +235,8 @@ public static class ExamImportResultLoader
                     ContentFormat: aiMetadata.ContentFormat,
                     ImageKey: aiMetadata.ImageKey,
                     ImageUrl: null,
-                    SourceBlockIds: aiMetadata.SourceBlockIds));
+                    SourceBlockIds: aiMetadata.SourceBlockIds,
+                    PageNumber: pageNumber));
             }
         }
 
@@ -356,10 +360,10 @@ public static class ExamImportResultLoader
                         "INVALID_CHOICE_ID_OR_ORDER");
                 }
 
-                if (question.Choices.Count(choice => choice.IsCorrect) != 1)
+                if (question.Choices.Count(choice => choice.IsCorrect) < 1)
                 {
                     throw new BadRequestException(
-                        $"Câu hỏi thứ {question.OrderIndex} phải có đúng một đáp án đúng.",
+                        $"Câu hỏi thứ {question.OrderIndex} phải có ít nhất một đáp án đúng.",
                         "INVALID_CORRECT_ANSWER_COUNT");
                 }
             }
@@ -449,6 +453,22 @@ public static class ExamImportResultLoader
             IsCorrect: IsCorrectChoice(question, choice),
             OrderIndex: orderIndex,
             Label: label);
+    }
+
+    private static int? ResolvePageNumber(
+        IReadOnlyList<Guid>? sourceBlockIds,
+        IReadOnlyList<ExamImportParsedBlock>? blocks)
+    {
+        if (sourceBlockIds is not { Count: > 0 } || blocks is not { Count: > 0 })
+        {
+            return null;
+        }
+
+        var pages = blocks
+            .Where(block => sourceBlockIds.Contains(block.BlockId) && block.PageNumber > 0)
+            .Select(block => block.PageNumber)
+            .ToList();
+        return pages.Count == 0 ? null : pages.Min();
     }
 
     private static (string ContentFormat, string? ImageKey, IReadOnlyList<Guid>? SourceBlockIds) MapAiQuestionMetadata(
