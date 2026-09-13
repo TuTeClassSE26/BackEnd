@@ -27,7 +27,9 @@ jobs:
         run: dotnet build TuteClass.sln --no-restore -c Release
 
       - name: Run Unit Tests
-        run: dotnet test TuteClass.sln --no-build -c Release --verbosity normal
+        env:
+          SKIP_POSTGRES_TESTS: "1"
+        run: dotnet test TuteClass.sln --no-build -c Release --verbosity normal -- xunit.parallelizeAssembly=false xunit.parallelizeTestCollections=false
 
   docker-build:
     name: Docker Build Check
