@@ -2,6 +2,9 @@ using System.Text.Json;
 using FluentAssertions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using TuteClass.API.Contracts.StudentExams;
 using TuteClass.API.Controllers;
@@ -13,6 +16,22 @@ namespace TuteClass.Application.UnitTests.API.Controllers;
 
 public sealed class AntiCheatContractTests
 {
+    [Theory]
+    [InlineData("TAB_SWITCH", true)]
+    [InlineData("", false)]
+    [InlineData(null, false)]
+    [InlineData("ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890", false)]
+    public void MvcValidation_HandlesRecordWithoutThrowing(string? type, bool valid)
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddMvc();
+        using var provider = services.BuildServiceProvider();
+        var context = new ActionContext { HttpContext = new DefaultHttpContext { RequestServices = provider } };
+        var validator = provider.GetRequiredService<IObjectModelValidator>();
+        validator.Validate(context, null, "", new ReportViolationRequest(type!, Guid.NewGuid()));
+        context.ModelState.IsValid.Should().Be(valid);
+    }
     [Theory]
     [InlineData("studentId", "\"00000000-0000-0000-0000-000000000000\"")]
     [InlineData("violationCount", "0")]
