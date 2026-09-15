@@ -28,6 +28,19 @@ public static class ExamImportResultLoader
         @"^([A-D])[\.\)]\s*",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
+    private static readonly Regex MarkdownImage = new(
+        @"!\[[^\]]*]\(([^)\s]+)(?:\s+['""][^'""]*['""])?\)",
+        RegexOptions.Compiled);
+
+    private static readonly HashSet<string> ImageExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".webp",
+        ".gif"
+    };
+
     /// <summary>
     /// Downloads and deserializes the AI result.json from object storage.
     /// Handles null streams, malformed JSON, and download failures uniformly.
@@ -122,7 +135,8 @@ public static class ExamImportResultLoader
         IReadOnlyList<ExamImportParsedQuestion> parsedQuestions,
         IReadOnlyList<ExamImportQuestionCorrection> corrections,
         ILogger? logger = null,
-        IReadOnlyList<ExamImportReviewIssue>? resultIssues = null)
+        IReadOnlyList<ExamImportReviewIssue>? resultIssues = null,
+        IReadOnlyList<ExamImportParsedBlock>? blocks = null)
     {
         var correctionList = corrections ?? [];
         if (correctionList.GroupBy(c => c.QuestionId).Any(group => group.Count() > 1))
@@ -152,11 +166,12 @@ public static class ExamImportResultLoader
             }
 
             var orderIndex = pq.ResolvedOrderIndex > 0 ? pq.ResolvedOrderIndex : i + 1;
-            var sequence = pq.Sequence is > 0 ? pq.Sequence : orderIndex;
+            var sequence = pq.Sequence is > 0 ? pq.Sequence.Value : orderIndex;
             var issues = ResolveQuestionIssues(pq, resultIssues)
                 .Select(ToReviewIssueDto)
                 .ToList();
             var aiMetadata = MapAiQuestionMetadata(pq);
+            var pageNumber = ResolvePageNumber(aiMetadata.SourceBlockIds, blocks);
 
             if (correctionMap.TryGetValue(qId, out var corr))
             {
@@ -191,7 +206,8 @@ public static class ExamImportResultLoader
                     ContentFormat: aiMetadata.ContentFormat,
                     ImageKey: aiMetadata.ImageKey,
                     ImageUrl: null,
-                    SourceBlockIds: aiMetadata.SourceBlockIds));
+                    SourceBlockIds: aiMetadata.SourceBlockIds,
+                    PageNumber: pageNumber));
             }
             else
             {
@@ -219,7 +235,8 @@ public static class ExamImportResultLoader
                     ContentFormat: aiMetadata.ContentFormat,
                     ImageKey: aiMetadata.ImageKey,
                     ImageUrl: null,
-                    SourceBlockIds: aiMetadata.SourceBlockIds));
+                    SourceBlockIds: aiMetadata.SourceBlockIds,
+                    PageNumber: pageNumber));
             }
         }
 
@@ -265,10 +282,10 @@ public static class ExamImportResultLoader
             string? imageUrl = null;
             try
             {
-                var cropKey = ExamImportStorageKeyHelper.BuildCropKey(jobId, question.ImageKey);
+                var figureKey = ExamImportStorageKeyHelper.BuildFigureKey(jobId, question.ImageKey);
                 imageUrl = await objectStorageService.GetPresignedUrlAsync(
                     bucket,
-                    cropKey,
+                    figureKey,
                     expiry,
                     cancellationToken);
             }
@@ -280,7 +297,7 @@ public static class ExamImportResultLoader
             {
                 logger?.LogWarning(
                     ex,
-                    "Could not presign crop for JobId={JobId}, ImageKey={ImageKey}",
+                    "Could not presign figure for JobId={JobId}, ImageKey={ImageKey}",
                     jobId,
                     question.ImageKey);
             }
@@ -343,10 +360,10 @@ public static class ExamImportResultLoader
                         "INVALID_CHOICE_ID_OR_ORDER");
                 }
 
-                if (question.Choices.Count(choice => choice.IsCorrect) != 1)
+                if (question.Choices.Count(choice => choice.IsCorrect) < 1)
                 {
                     throw new BadRequestException(
-                        $"Câu hỏi thứ {question.OrderIndex} phải có đúng một đáp án đúng.",
+                        $"Câu hỏi thứ {question.OrderIndex} phải có ít nhất một đáp án đúng.",
                         "INVALID_CORRECT_ANSWER_COUNT");
                 }
             }
@@ -438,14 +455,42 @@ public static class ExamImportResultLoader
             Label: label);
     }
 
+    private static int? ResolvePageNumber(
+        IReadOnlyList<Guid>? sourceBlockIds,
+        IReadOnlyList<ExamImportParsedBlock>? blocks)
+    {
+        if (sourceBlockIds is not { Count: > 0 } || blocks is not { Count: > 0 })
+        {
+            return null;
+        }
+
+        var pages = blocks
+            .Where(block => sourceBlockIds.Contains(block.BlockId) && block.PageNumber > 0)
+            .Select(block => block.PageNumber)
+            .ToList();
+        return pages.Count == 0 ? null : pages.Min();
+    }
+
     private static (string ContentFormat, string? ImageKey, IReadOnlyList<Guid>? SourceBlockIds) MapAiQuestionMetadata(
         ExamImportParsedQuestion question)
     {
-        var imageKey = NormalizeImageKey(question.Image);
+        var imageKey = NormalizeImageKey(question.Image)
+            ?? NormalizeImageKey(FirstMarkdownImage(question.ResolvedContent));
         var sourceIds = question.SourceBlockIds is { Count: > 0 }
             ? question.SourceBlockIds
             : null;
         return ("markdown", imageKey, sourceIds);
+    }
+
+    private static string? FirstMarkdownImage(string? content)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return null;
+        }
+
+        var match = MarkdownImage.Match(content);
+        return match.Success ? match.Groups[1].Value : null;
     }
 
     private static string? NormalizeImageKey(string? raw)
@@ -457,6 +502,17 @@ public static class ExamImportResultLoader
 
         var trimmed = raw.Trim().Replace('\\', '/');
         var basename = trimmed.Split('/').LastOrDefault() ?? trimmed;
+        if (string.IsNullOrWhiteSpace(basename) || basename is "." or "..")
+        {
+            return null;
+        }
+
+        var extension = Path.GetExtension(basename);
+        if (ImageExtensions.Contains(extension))
+        {
+            return basename;
+        }
+
         if (basename.StartsWith("fig_", StringComparison.OrdinalIgnoreCase) ||
             basename.StartsWith("table_", StringComparison.OrdinalIgnoreCase))
         {

@@ -152,7 +152,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ContentFormat: q.ContentFormat,
             ImageKey: q.ImageKey,
             ImageUrl: q.ImageUrl,
-            SourceBlockIds: q.SourceBlockIds)).ToList();
+            SourceBlockIds: q.SourceBlockIds,
+            PageNumber: q.PageNumber)).ToList();
 
         var globalIssues = review.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
             Code: i.Code,
@@ -224,7 +225,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ContentFormat: updated.ContentFormat,
             ImageKey: updated.ImageKey,
             ImageUrl: updated.ImageUrl,
-            SourceBlockIds: updated.SourceBlockIds));
+            SourceBlockIds: updated.SourceBlockIds,
+            PageNumber: updated.PageNumber));
     }
 
     [HttpPut("{jobId:guid}/question-scores")]

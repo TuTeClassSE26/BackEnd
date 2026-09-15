@@ -103,6 +103,10 @@ public sealed class ExamImportCommandMapperTests
     [InlineData("math.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "docx")]
     [InlineData("MATH.DOCX", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "docx")]
     [InlineData("math.pdf", "application/pdf", "pdf")]
+    [InlineData("slides.pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation", "pptx")]
+    [InlineData("legacy.doc", "application/msword", "doc")]
+    [InlineData("paper.wpd", "application/vnd.wordperfect", "wpd")]
+    [InlineData("notes.odt", "application/vnd.oasis.opendocument.text", "odt")]
     public void ToAiCommand_MapsSourceTypeFromValidatedExtension(
         string fileName,
         string contentType,

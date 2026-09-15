@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Messaging;
@@ -654,6 +655,7 @@ public sealed partial class AssignmentService
 
             try
             {
+                await EnqueueSubmissionNotificationAsync(attempt, cancellationToken);
                 await unitOfWork.SaveChangesAsync(cancellationToken);
             }
             catch (TransactionConflictException) when (allowConcurrencyRetry)
@@ -687,6 +689,7 @@ public sealed partial class AssignmentService
         assignmentRepository.UpdateAttempt(attempt);
         try
         {
+            await EnqueueSubmissionNotificationAsync(attempt, cancellationToken);
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
         catch (TransactionConflictException) when (allowConcurrencyRetry)
@@ -1031,5 +1034,26 @@ public sealed partial class AssignmentService
         }
 
         return student;
+    }
+
+    private async Task EnqueueSubmissionNotificationAsync(
+        AssignmentAttempt attempt,
+        CancellationToken cancellationToken)
+    {
+        var teacherUserId = await classRepository.GetTeacherUserIdForClassAsync(
+            attempt.Assignment.ClassId,
+            cancellationToken);
+        if (teacherUserId is not Guid resolvedTeacherUserId)
+        {
+            return;
+        }
+
+        await notificationOutboxWriter.EnqueueAsync(
+            NotificationEvents.SubmissionSubmitted(
+                attempt.AttemptId,
+                attempt.Assignment.ClassId,
+                attempt.Assignment.Title,
+                resolvedTeacherUserId),
+            cancellationToken);
     }
 }

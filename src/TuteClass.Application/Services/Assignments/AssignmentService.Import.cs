@@ -538,6 +538,26 @@ public sealed partial class AssignmentService
             return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
         }
 
+        if (string.Equals(ext, ".pptx", StringComparison.OrdinalIgnoreCase))
+        {
+            return "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+        }
+
+        if (string.Equals(ext, ".doc", StringComparison.OrdinalIgnoreCase))
+        {
+            return "application/msword";
+        }
+
+        if (string.Equals(ext, ".wpd", StringComparison.OrdinalIgnoreCase))
+        {
+            return "application/vnd.wordperfect";
+        }
+
+        if (string.Equals(ext, ".odt", StringComparison.OrdinalIgnoreCase))
+        {
+            return "application/vnd.oasis.opendocument.text";
+        }
+
         return "application/pdf";
     }
 }

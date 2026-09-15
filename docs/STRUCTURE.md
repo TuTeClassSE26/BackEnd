@@ -27,7 +27,8 @@ Lõi nghiệp vụ: entity, rule, không biết EF/HTTP.
 | `Entities/Assignments/` | Assignment (IsExam), questions, submissions, grades… |
 | `Entities/QuestionBank/` | Ngân hàng đề giáo viên |
 | `Entities/Analytics/` | Topic mastery, risk alert |
-| `Entities/Communication/` | Comment, Notification, templates |
+| `Entities/Communication/` | Comment, NotificationTemplate |
+| `Entities/Notifications/` | Notification inbox, NotificationOutbox |
 | `Entities/Ai/` | AIRequest, AIUsageLimit (log/quota), KnowledgeChunk, KnowledgeChunkEmbedding (RAG & Vector Search) |
 | `Entities/Audit/` | ActivityLog |
 | `Enums/` / `ValueObjects/` / `Events/` / `Exceptions/` / `Services/` | Enum status/type đóng (`UserStatus`, `ClassGradeLevel`…); VO/event/exception khi cần |
@@ -44,6 +45,7 @@ Use case qua **Application Services** theo module. Không chứa EF/SQL.
 | `Services/{Module}/` | `IUserProfileService`, `IAuthService`, `IClassService`… (1 service / module) |
 | `Services/{Module}/Models/` | Input records + response DTO |
 | `Services/{Module}/Validators/` | FluentValidation cho input |
+| `Services/Notifications/` | Inbox (API hộp thư), Outbox (enqueue/policy), Dispatch (worker fan-out) |
 | `Common/Interfaces/` | Port: `IUnitOfWork`, `ICurrentUser`, `IPasswordHasher`, `IEmailSender`… |
 | `IRepository/` | Repository interfaces — **1 interface / aggregate**, **không** expose EF |
 | `Common/Exceptions/` | Lỗi use case (Validation, NotFound, Unauthorized…) |
@@ -52,7 +54,7 @@ Use case qua **Application Services** theo module. Không chứa EF/SQL.
 | `DependencyInjection.cs` | Đăng ký Services + FluentValidation |
 | `GlobalUsings.cs` | Import Domain entities |
 
-**Module skeletons (đã tạo sẵn):** Classes, Schedules, Subjects, Tuition, Materials, Assignments, QuestionBank, Analytics, Communication, Ai — mỗi module có Service + Repo + Controller. Thành viên **chỉ thêm method / Models / Validators / Contracts**, không tạo file Service/Controller/Repository trùng.
+**Module skeletons (đã tạo sẵn):** Classes, Schedules, Subjects, Tuition, Materials, Assignments, QuestionBank, Analytics, Communication, Notifications, Ai — mỗi module có Service + Repo + Controller. Communication giữ comment/template; inbox in-app nằm ở module Notifications (ngoại lệ so với skeleton ban đầu, không triển khai song song trong Communication). Notifications chia `Inbox/`, `Outbox/`, `Dispatch/` — Models/Validators của hộp thư nằm trong Inbox. Thành viên **chỉ thêm method / Models / Validators / Contracts**, không tạo file Service/Controller/Repository trùng.
 
 ---
 
@@ -75,8 +77,8 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 | `Caching/` | Redis (sau) |
 | `FileStorage/` | Local disk upload (`LocalFileStorage`) — Cloudinary sau |
 | `BackgroundJobs/` | Hangfire (sau) |
-| `Messaging/` | RabbitMQ — publish/consume message (sau) |
-| `Realtime/` | SignalR registration (sau) |
+| `Messaging/` | RabbitMQ — import đề thi (outbox `OutboxMessages`) |
+| `Realtime/` | SignalR không đăng ký ở Infrastructure; adapter `IHubContext<AppHub>` nằm API |
 | `Services/` | Stub: CurrentUser, DateTime, FileStorage |
 | `DependencyInjection.cs` | AddDbContext, HttpClient, repos… |
 | `GlobalUsings.cs` | Import Domain entities |
@@ -89,10 +91,10 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 
 | Folder / file | Vai trò |
 |---|---|
-| `Controllers/` | Endpoint REST — **1 controller / module** (Users, Auth, Classes…) |
+| `Controllers/` | Endpoint REST — **1 controller / module** (Users, Auth, Classes, Notifications…) |
 | `Contracts/{Module}/` | Request body HTTP — bind JSON, map sang Service input |
 | `Middlewares/` | ExceptionHandlingMiddleware |
-| `Hubs/` | SignalR hubs (sau) |
+| `Hubs/` | `AppHub` tại `/hubs/app` (JWT, `IUserIdProvider` = NameIdentifier) |
 | `Program.cs` | Pipeline host: AddApplication, AddInfrastructure |
 | `DependencyInjection.cs` | Swagger, Controllers |
 | `.env` | Config local chứa secret, API tự load khi chạy local (gitignore) |

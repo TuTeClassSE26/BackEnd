@@ -59,18 +59,18 @@ public sealed class ExamImportEssayQuestionTests
                 QuestionType: "ESSAY",
                 Score: 10.0m,
                 OrderIndex: 1,
-                Explanation: "should be ignored",
+                Explanation: "Cách giải mẫu",
                 Choices: []));
 
         result.QuestionType.Should().Be("ESSAY");
         result.Choices.Should().BeEmpty();
-        result.Explanation.Should().BeNull();
+        result.Explanation.Should().Be("Cách giải mẫu");
         _jobRepositoryMock.Verify(
             j => j.AddCorrectionAsync(
                 It.Is<ExamImportQuestionCorrection>(c =>
                     c.QuestionType == "ESSAY" &&
                     c.ChoicesJson == "[]" &&
-                    c.Explanation == null),
+                    c.Explanation == "Cách giải mẫu"),
                 It.IsAny<CancellationToken>()),
             Times.Once);
     }

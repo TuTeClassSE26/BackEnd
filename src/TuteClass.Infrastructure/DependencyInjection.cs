@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using TuteClass.Application.Common.Interfaces;
@@ -23,6 +24,7 @@ using TuteClass.Infrastructure.Messaging;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Persistence.Interceptors;
 using TuteClass.Infrastructure.Persistence.Seeders;
+using TuteClass.Infrastructure.Realtime;
 using TuteClass.Infrastructure.Repositories;
 using TuteClass.Infrastructure.Services;
 
@@ -305,6 +307,20 @@ public static class DependencyInjection
                 IssuerSigningKey = signingKey,
                 ClockSkew = TimeSpan.FromSeconds(30)
             };
+            options.Events = new JwtBearerEvents
+            {
+                OnMessageReceived = context =>
+                {
+                    var accessToken = context.Request.Query["access_token"];
+                    var path = context.HttpContext.Request.Path;
+                    if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs/app"))
+                    {
+                        context.Token = accessToken;
+                    }
+
+                    return Task.CompletedTask;
+                }
+            };
         });
 
         services.AddHttpContextAccessor();
@@ -364,6 +380,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ApplicationDbContext>());
+        services.TryAddScoped<INotificationRealtimePublisher, NoOpNotificationRealtimePublisher>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IUserTokenRepository, UserTokenRepository>();
 
@@ -377,6 +394,8 @@ public static class DependencyInjection
         services.AddScoped<IQuestionBankRepository, QuestionBankRepository>();
         services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
         services.AddScoped<ICommunicationRepository, CommunicationRepository>();
+        services.AddScoped<INotificationRepository, NotificationRepository>();
+        services.AddScoped<INotificationOutboxRepository, NotificationOutboxRepository>();
         services.AddScoped<IAiRequestRepository, AiRequestRepository>();
         services.AddScoped<IExamImportJobRepository, ExamImportJobRepository>();
         services.AddScoped<IOutboxRepository, OutboxRepository>();
@@ -391,6 +410,9 @@ public static class DependencyInjection
         services.AddHostedService<InvitationExpirationBackgroundService>();
         services.AddHostedService<OutboxPublisherBackgroundService>();
         services.AddHostedService<ExamImportRabbitMqConsumer>();
+        services.Configure<NotificationWorkerOptions>(
+            configuration.GetSection(NotificationWorkerOptions.SectionName));
+        services.AddHostedService<NotificationOutboxProcessor>();
         services.AddHostedService<EssayGradingRabbitMqConsumer>();
 
         services.AddScoped<IDataSeeder, RoleSeeder>();

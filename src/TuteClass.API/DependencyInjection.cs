@@ -1,6 +1,10 @@
 using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.AspNetCore.SignalR;
+using TuteClass.API.Hubs;
+using TuteClass.API.Realtime;
+using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Services.Assignments.Models;
 
 namespace TuteClass.API;
@@ -23,13 +27,28 @@ public static class DependencyInjection
         services.Configure<KestrelServerOptions>(options => options.Limits.MaxRequestBodySize = multipartLimitBytes);
 
         var frontendOrigin = configuration["AuthLinks:FrontendBaseUrl"] ?? "http://localhost:8081";
+        var corsOrigins = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            frontendOrigin.TrimEnd('/'),
+            "http://localhost:3000",
+            "http://localhost:8081"
+        };
         services.AddCors(options =>
         {
             options.AddDefaultPolicy(policy =>
-                policy.WithOrigins(frontendOrigin.TrimEnd('/'))
+                policy.WithOrigins(corsOrigins.ToArray())
                     .AllowAnyHeader()
-                    .AllowAnyMethod());
+                    .AllowAnyMethod()
+                    .AllowCredentials());
         });
+
+        services.AddSingleton<IUserIdProvider, NameIdentifierUserIdProvider>();
+        services.AddSignalR(options =>
+        {
+            options.KeepAliveInterval = TimeSpan.FromSeconds(15);
+            options.ClientTimeoutInterval = TimeSpan.FromSeconds(30);
+        });
+        services.AddScoped<INotificationRealtimePublisher, NotificationRealtimePublisher>();
 
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(options =>

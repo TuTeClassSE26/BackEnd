@@ -1862,7 +1862,7 @@ WHERE "ParentCommentId" IS NOT NULL AND "IsDeleted" = false;
 
 ### Mục đích
 
-Thông báo in-app cho user — đọc/chưa đọc.
+Thông báo in-app cho Teacher/Student. Bảng `Notifications` được module Notifications dùng lại (không tạo inbox thứ hai). Dòng mới có `EventId`; unique `(EventId, UserId)` không lọc xóa mềm (chỉ bỏ EventId null của legacy).
 
 ### Fields
 
@@ -1870,11 +1870,18 @@ Thông báo in-app cho user — đọc/chưa đọc.
 |---|---|---|
 | NotificationId | uuid PK | Khóa chính |
 | UserId | uuid FK | Người nhận |
+| EventId | uuid null | Sự kiện outbox; bắt buộc với dòng mới |
 | Title | varchar(255) | Tiêu đề |
-| Content | text | Nội dung |
-| Type | varchar(50) | Assignment, Tuition, Alert, System… |
+| Summary | varchar(500) | Tóm tắt |
+| Content | text | Nội dung ngắn |
+| Category | varchar(30) | membership, schedule, assignment, submission, result |
+| Type | varchar(50) | Giữ tương thích dữ liệu cũ |
+| RelatedName | varchar(255) null | Tên lớp/bài liên quan |
+| RelatedEntityType | varchar(50) null | Loại thực thể liên quan |
+| RelatedEntityId | uuid null | Id thực thể liên quan |
+| ClassId | uuid null | Lớp để kiểm tra quyền xem lại |
 | IsRead | boolean | Đã đọc |
-| ReadAt | timestamptz null | Thời điểm đọc |
+| ReadAt | timestamptz null | Thời điểm đọc lần đầu |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
 | DeletedByUserId | uuid null | Người xóa mềm |
@@ -1890,8 +1897,48 @@ Users (1) ---- (N) Notifications
 ### Index
 
 ```sql
+CREATE UNIQUE INDEX UX_Notifications_EventId_UserId
+ON "Notifications"("EventId", "UserId") WHERE "EventId" IS NOT NULL;
+CREATE INDEX IX_Notifications_UserId_CreatedAt_NotificationId
+ON "Notifications"("UserId", "CreatedAt" DESC, "NotificationId" DESC) WHERE "IsDeleted" = false;
+CREATE INDEX IX_Notifications_UserId_Unread
+ON "Notifications"("UserId") WHERE "IsRead" = false AND "IsDeleted" = false;
 CREATE INDEX IX_Notifications_UserId_IsRead
 ON "Notifications"("UserId", "IsRead") WHERE "IsDeleted" = false;
+```
+
+---
+
+## 13.2b NotificationOutbox
+
+Bảng công việc fan-out inbox, tách khỏi `OutboxMessages` (RabbitMQ import).
+
+| Field | Type | Description |
+|---|---|---|
+| NotificationOutboxId | uuid PK | Khóa chính |
+| EventId | uuid unique | Id sự kiện |
+| EventType | varchar(80) | membership.requested, schedule.created, … |
+| SchemaVersion | int | Hiện = 1 |
+| OperationKey | varchar(200) unique | Chống trùng HTTP retry |
+| EntityVersion | varchar(100) null | Version nghiệp vụ nếu có |
+| RelatedEntityId | uuid null | Thực thể nguồn |
+| ClassId | uuid null | Lớp liên quan |
+| RecipientUserIdsJson | text | Snapshot user id |
+| PayloadJson | text | Title/summary/content ngắn |
+| OccurredAt | timestamptz | UTC |
+| Status | varchar(30) | Pending, Processing, Completed, Failed |
+| AttemptCount | int | Số lần thử |
+| NextAttemptAt | timestamptz null | Lần thử kế |
+| ClaimId | uuid null | Worker đang giữ |
+| LeaseExpiresAt | timestamptz null | Hết hạn lease |
+| ErrorCode | varchar(80) null | Mã lỗi an toàn |
+| CreatedAt | timestamptz | Tạo |
+| UpdatedAt | timestamptz null | Cập nhật |
+
+```sql
+CREATE UNIQUE INDEX UX_NotificationOutbox_EventId ON "NotificationOutbox"("EventId");
+CREATE UNIQUE INDEX UX_NotificationOutbox_OperationKey ON "NotificationOutbox"("OperationKey");
+CREATE INDEX IX_NotificationOutbox_Claim ON "NotificationOutbox"("Status", "NextAttemptAt", "OccurredAt");
 ```
 
 ---

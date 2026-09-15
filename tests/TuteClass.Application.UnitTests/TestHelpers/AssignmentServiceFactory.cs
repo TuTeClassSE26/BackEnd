@@ -27,7 +27,8 @@ internal static class AssignmentServiceFactory
         IUnitOfWork? unitOfWork = null,
         IObjectStorageService? objectStorageService = null,
         IOptions<ObjectStorageOptions>? storageOptions = null,
-        ILogger<AssignmentService>? logger = null)
+        ILogger<AssignmentService>? logger = null,
+        INotificationOutboxWriter? notificationOutboxWriter = null)
         => new(
             currentUser,
             userRepository,
@@ -43,5 +44,6 @@ internal static class AssignmentServiceFactory
             unitOfWork ?? Mock.Of<IUnitOfWork>(),
             objectStorageService ?? Mock.Of<IObjectStorageService>(),
             storageOptions ?? Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
-            logger ?? NullLogger<AssignmentService>.Instance);
+            logger ?? NullLogger<AssignmentService>.Instance,
+            notificationOutboxWriter ?? Mock.Of<INotificationOutboxWriter>());
 }

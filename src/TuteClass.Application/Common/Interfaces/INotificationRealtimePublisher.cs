@@ -1,0 +1,6 @@
+namespace TuteClass.Application.Common.Interfaces;
+
+public interface INotificationRealtimePublisher
+{
+    Task PublishInboxChangedAsync(Guid userId, Guid eventId, CancellationToken cancellationToken = default);
+}
