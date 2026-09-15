@@ -1,5 +1,3 @@
-using Pgvector;
-
 namespace TuteClass.Domain.Entities.Ai;
 
 public class KnowledgeChunk
@@ -7,8 +5,6 @@ public class KnowledgeChunk
     public Guid Id { get; set; } = Guid.NewGuid();
 
     public string Content { get; set; } = string.Empty;
-
-    public Vector? Embedding { get; set; }
 
     public string ContentHash { get; set; } = string.Empty;
 
@@ -29,4 +25,6 @@ public class KnowledgeChunk
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+    public ICollection<KnowledgeChunkEmbedding> Embeddings { get; set; } = new List<KnowledgeChunkEmbedding>();
 }

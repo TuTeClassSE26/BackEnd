@@ -18,9 +18,6 @@ public class KnowledgeChunkConfiguration : IEntityTypeConfiguration<KnowledgeChu
         builder.Property(x => x.Content)
             .IsRequired();
 
-        builder.Property(x => x.Embedding)
-            .HasColumnType("vector(1024)");
-
         builder.Property(x => x.ContentHash)
             .HasMaxLength(64)
             .IsRequired();
@@ -72,11 +69,6 @@ public class KnowledgeChunkConfiguration : IEntityTypeConfiguration<KnowledgeChu
 
         builder.HasIndex(x => x.RawTextHash)
             .HasDatabaseName("idx_knowledge_chunks_raw_text_hash");
-
-        builder.HasIndex(x => x.Embedding)
-            .HasMethod("hnsw")
-            .HasOperators("vector_cosine_ops")
-            .HasDatabaseName("idx_knowledge_chunks_embedding_hnsw");
     }
 }
 

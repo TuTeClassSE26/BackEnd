@@ -1,4 +1,4 @@
-﻿using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Assignments.Models;
 
 namespace TuteClass.Application.Services.Assignments;
 
@@ -67,4 +67,28 @@ public interface IAssignmentService
     Task<ExamImportJobStatusDto> VerifyImportAsync(Guid jobId, CancellationToken cancellationToken = default);
 
     Task<ExamImportJobStatusDto> ReopenReviewAsync(Guid jobId, CancellationToken cancellationToken = default);
+
+    // Teacher On-demand Assisted Grading (Action 1, 2, 3)
+    Task<SingleQuestionAiEvaluationResultDto> EvaluateSingleQuestionWithAiAsync(
+        Guid attemptId,
+        Guid questionId,
+        CancellationToken cancellationToken = default);
+
+    Task<SubmissionAiEvaluationResultDto> EvaluateSubmissionQuestionsWithAiAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default);
+
+    Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(
+        Guid attemptId,
+        Guid questionId,
+        ConfirmGradeAnswerInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentAttemptResultDto> FinalizeAttemptGradingAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default);
 }

@@ -28,7 +28,7 @@ Lõi nghiệp vụ: entity, rule, không biết EF/HTTP.
 | `Entities/QuestionBank/` | Ngân hàng đề giáo viên |
 | `Entities/Analytics/` | Topic mastery, risk alert |
 | `Entities/Communication/` | Comment, Notification, templates |
-| `Entities/Ai/` | AIRequest, AIUsageLimit (log/quota) |
+| `Entities/Ai/` | AIRequest, AIUsageLimit (log/quota), KnowledgeChunk, KnowledgeChunkEmbedding (RAG & Vector Search) |
 | `Entities/Audit/` | ActivityLog |
 | `Enums/` / `ValueObjects/` / `Events/` / `Exceptions/` / `Services/` | Enum status/type đóng (`UserStatus`, `ClassGradeLevel`…); VO/event/exception khi cần |
 | `GlobalUsings.cs` | Import nhanh các namespace Entities.* trong Domain |

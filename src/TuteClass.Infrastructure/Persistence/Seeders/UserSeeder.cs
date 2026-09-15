@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Interfaces;
+using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Infrastructure.Persistence.Seeders;
@@ -19,48 +20,45 @@ public sealed class UserSeeder(
             .Select(u => u.UserId)
             .ToListAsync(cancellationToken);
 
-        if (existingUserIds.Count == SeedConstants.SeedUserIds.Length)
-        {
-            logger.LogInformation("UserSeeder: demo users already present.");
-            return;
-        }
-
         var passwordHash = passwordHasher.Hash(SeedConstants.DemoPassword);
         var now = DateTime.UtcNow;
 
-        void AddUserIfMissing(
-            Guid userId,
-            int roleId,
-            string fullName,
-            string email)
+        if (existingUserIds.Count < SeedConstants.SeedUserIds.Length)
         {
-            if (existingUserIds.Contains(userId))
+            void AddUserIfMissing(
+                Guid userId,
+                int roleId,
+                string fullName,
+                string email)
             {
-                return;
+                if (existingUserIds.Contains(userId))
+                {
+                    return;
+                }
+
+                db.Users.Add(new User
+                {
+                    UserId = userId,
+                    RoleId = roleId,
+                    FullName = fullName,
+                    Email = email,
+                    Provider = AuthProvider.Local.ToString(),
+                    EmailVerified = true,
+                    PasswordHash = passwordHash,
+                    Status = UserStatus.Active.ToString(),
+                    CreatedAt = now,
+                    IsDeleted = false
+                });
             }
 
-            db.Users.Add(new User
-            {
-                UserId = userId,
-                RoleId = roleId,
-                FullName = fullName,
-                Email = email,
-                Provider = AuthProvider.Local.ToString(),
-                EmailVerified = true,
-                PasswordHash = passwordHash,
-                Status = UserStatus.Active.ToString(),
-                CreatedAt = now,
-                IsDeleted = false
-            });
+            AddUserIfMissing(SeedConstants.AdminUserId, RoleNames.AdminRoleId, "System Admin", SeedConstants.AdminEmail);
+            AddUserIfMissing(SeedConstants.TeacherUserId, RoleNames.TeacherRoleId, "Nguyễn Lan", SeedConstants.TeacherEmail);
+            AddUserIfMissing(SeedConstants.Student1UserId, RoleNames.StudentRoleId, "Minh Anh", SeedConstants.Student1Email);
+            AddUserIfMissing(SeedConstants.Student2UserId, RoleNames.StudentRoleId, "Bảo Khang", SeedConstants.Student2Email);
+            AddUserIfMissing(SeedConstants.Student3UserId, RoleNames.StudentRoleId, "Thảo Vy", SeedConstants.Student3Email);
+
+            await db.SaveChangesAsync(cancellationToken);
         }
-
-        AddUserIfMissing(SeedConstants.AdminUserId, RoleNames.AdminRoleId, "System Admin", SeedConstants.AdminEmail);
-        AddUserIfMissing(SeedConstants.TeacherUserId, RoleNames.TeacherRoleId, "Nguyễn Lan", SeedConstants.TeacherEmail);
-        AddUserIfMissing(SeedConstants.Student1UserId, RoleNames.StudentRoleId, "Minh Anh", SeedConstants.Student1Email);
-        AddUserIfMissing(SeedConstants.Student2UserId, RoleNames.StudentRoleId, "Bảo Khang", SeedConstants.Student2Email);
-        AddUserIfMissing(SeedConstants.Student3UserId, RoleNames.StudentRoleId, "Thảo Vy", SeedConstants.Student3Email);
-
-        await db.SaveChangesAsync(cancellationToken);
 
         var existingTeacherProfile = await db.TeacherProfiles
             .IgnoreQueryFilters()
@@ -77,6 +75,7 @@ public sealed class UserSeeder(
                 CreatedAt = now,
                 IsDeleted = false
             });
+            await db.SaveChangesAsync(cancellationToken);
         }
 
         async Task AddStudentIfMissing(Guid profileId, Guid userId, string? school)

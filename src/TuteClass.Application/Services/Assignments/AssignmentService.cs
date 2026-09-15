@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
@@ -24,6 +24,7 @@ public sealed partial class AssignmentService(
     IOutboxRepository outboxRepository,
     IExamImportFileValidator fileValidator,
     IGradingService gradingService,
+    IEssayGradingAiClient essayGradingAiClient,
     IUnitOfWork unitOfWork,
     IObjectStorageService objectStorageService,
     IOptions<ObjectStorageOptions> storageOptions,

@@ -32,7 +32,7 @@ public sealed class AssignmentSeederTests
         published.Questions.Should().HaveCount(3);
         published.Questions.Sum(q => q.Score).Should().Be(10.0m);
 
-        (await db.Assignments.CountAsync(a => !a.IsDeleted)).Should().Be(1);
+        (await db.Assignments.CountAsync(a => !a.IsDeleted)).Should().Be(2);
 
         var job = await db.ExamImportJobs.SingleAsync(j => j.JobId == SeedConstants.SeedReviewJobId);
         job.AssignmentId.Should().BeNull();
@@ -101,8 +101,8 @@ public sealed class AssignmentSeederTests
         await sut.SeedAsync(db, CancellationToken.None);
         await sut.SeedAsync(db, CancellationToken.None);
 
-        (await db.Assignments.CountAsync(a => !a.IsDeleted)).Should().Be(1);
-        (await db.AssignmentQuestions.CountAsync()).Should().Be(3);
+        (await db.Assignments.CountAsync(a => !a.IsDeleted)).Should().Be(2);
+        (await db.AssignmentQuestions.CountAsync()).Should().Be(8); // 3 MCQ + 5 Essay
         (await db.AssignmentQuestionOptions.CountAsync()).Should().Be(12);
     }
 

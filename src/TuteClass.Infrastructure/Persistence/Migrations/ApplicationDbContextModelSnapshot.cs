@@ -134,9 +134,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
-                    b.Property<Vector>("Embedding")
-                        .HasColumnType("vector(1024)");
-
                     b.Property<string>("GovernanceStatus")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -180,12 +177,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.HasIndex("DocType")
                         .HasDatabaseName("idx_knowledge_chunks_doc_type");
 
-                    b.HasIndex("Embedding")
-                        .HasDatabaseName("idx_knowledge_chunks_embedding_hnsw");
-
-                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Embedding"), "hnsw");
-                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("Embedding"), new[] { "vector_cosine_ops" });
-
                     b.HasIndex("Metadata")
                         .HasDatabaseName("idx_knowledge_chunks_metadata_gin");
 
@@ -198,6 +189,60 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("idx_knowledge_chunks_subject_grade");
 
                     b.ToTable("knowledge_chunks", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunkEmbedding", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<int>("Dimensions")
+                        .HasColumnType("integer");
+
+                    b.Property<Vector>("Embedding")
+                        .HasColumnType("vector(1024)");
+
+                    b.Property<string>("EmbeddingVersion")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<Guid>("KnowledgeChunkId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ModelName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Embedding")
+                        .HasDatabaseName("idx_knowledge_chunk_embeddings_hnsw");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Embedding"), "hnsw");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("Embedding"), new[] { "vector_cosine_ops" });
+
+                    b.HasIndex("EmbeddingVersion", "ModelName")
+                        .HasDatabaseName("idx_knowledge_chunk_embeddings_version_model");
+
+                    b.HasIndex("KnowledgeChunkId", "EmbeddingVersion")
+                        .IsUnique()
+                        .HasDatabaseName("ux_knowledge_chunk_embeddings_chunk_version");
+
+                    b.ToTable("knowledge_chunk_embeddings", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.QuestionTopic", b =>
@@ -842,6 +887,13 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("AiFeedbackJson")
+                        .HasColumnType("jsonb");
+
+                    b.Property<decimal?>("AiSuggestedScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
                     b.Property<string>("AnswerText")
                         .HasColumnType("text");
 
@@ -859,6 +911,17 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("Feedback")
                         .HasColumnType("text");
+
+                    b.Property<string>("GradedBy")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("GradingStatus")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasDefaultValue("UNGRADED");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
@@ -2910,6 +2973,17 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunkEmbedding", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Ai.KnowledgeChunk", "KnowledgeChunk")
+                        .WithMany("Embeddings")
+                        .HasForeignKey("KnowledgeChunkId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("KnowledgeChunk");
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.QuestionTopic", b =>
                 {
                     b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", "Question")
@@ -3598,6 +3672,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunk", b =>
+                {
+                    b.Navigation("Embeddings");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.Topic", b =>

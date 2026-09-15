@@ -55,6 +55,11 @@ public interface IAssignmentRepository
         Guid studentId,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<AssignmentAttempt>> GetAttemptsByAssignmentIdAsync(
+        Guid assignmentId,
+        bool includeDetails = false,
+        CancellationToken cancellationToken = default);
+
     Task AddAttemptAsync(AssignmentAttempt attempt, CancellationToken cancellationToken = default);
 
     void UpdateAttempt(AssignmentAttempt attempt);

@@ -43,6 +43,7 @@ public static class DependencyInjection
         services.AddScoped<IAiOrchestrationService, AiOrchestrationService>();
         services.AddScoped<IExamImportFileValidator, ExamImportFileValidator>();
         services.AddScoped<IExamImportEventService, ExamImportEventService>();
+        services.AddScoped<IEssayGradingEventService, EssayGradingEventService>();
         services.AddScoped<IGradingService, GradingService>();
 
         return services;

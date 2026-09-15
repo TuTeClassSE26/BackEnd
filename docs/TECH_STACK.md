@@ -15,17 +15,17 @@
 | **SMTP Email Integration** | Gửi email xác minh bằng link và password-reset OTP qua `IEmailSender` |
 | **User Token Hashing** | Token một lần dùng sinh bằng CSPRNG, PostgreSQL chỉ lưu SHA-256 hash |
 | **Role-based Authorization** | Phân quyền Teacher / Student / Admin |
-| **EF Core 8** | ORM — chỉ dùng trong Infrastructure |
-| **PostgreSQL 17.10** | Database chính |
-| **Npgsql** | Provider EF Core / ADO.NET cho PostgreSQL |
+| **PostgreSQL 17.10 & pgvector** | Database chính & Vector Database lưu trữ Embedding HNSW |
+| **Npgsql & Pgvector.EntityFrameworkCore** | Provider EF Core / ADO.NET cho PostgreSQL và Vector Search |
 | **Soft Delete + Audit Fields** | Xóa mềm; lưu Created/Modified (ai, lúc nào) |
 | **Specific repositories** | `IUserRepository`… trong Application; impl + EF trong Infrastructure |
 | **IUnitOfWork** | `SaveChangesAsync` — DbContext implement, không expose `DbSet` lên Application |
 | **SignalR** | Realtime (thông báo, cập nhật lịch…) |
 | **Hangfire** | Background job (nhắc học phí, báo cáo…) |
-| **RabbitMQ** | Message broker — hàng đợi sự kiện/async (domain event, gửi email, đồng bộ AI…) |
+| **RabbitMQ** | Message broker — hàng đợi sự kiện/async (Exam Import, Essay Grading, AI sync…) |
 | **Redis** | Cache, tối ưu đọc thường xuyên |
-| **Cloudinary** | Lưu file (tài liệu, bài nộp…) |
+| **Object Storage (AWS S3 / MinIO)** | Lưu trữ file (đề thi docx/pdf, tài liệu, bài nộp…) |
+| **Cloudinary** | Lưu file ảnh / media công khai |
 | **HttpClient (`IAiService`)** | Gọi AI Service (repo Git riêng) qua HTTP |
 | **Docker / Docker Compose** | Đóng gói và chạy local (API + DB + Redis + RabbitMQ) |
 | **Swagger / OpenAPI** | Tài liệu và thử API khi dev |

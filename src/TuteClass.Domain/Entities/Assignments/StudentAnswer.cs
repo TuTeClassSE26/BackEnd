@@ -1,4 +1,4 @@
-﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Common;
 
 namespace TuteClass.Domain.Entities.Assignments;
 
@@ -17,6 +17,14 @@ public class StudentAnswer : SoftDeletableEntity
     public decimal? Score { get; set; }
 
     public string? Feedback { get; set; }
+
+    public decimal? AiSuggestedScore { get; set; }
+
+    public string? AiFeedbackJson { get; set; }
+
+    public string GradingStatus { get; set; } = "UNGRADED";
+
+    public string? GradedBy { get; set; }
 
     public AssignmentAttempt Attempt { get; set; } = null!;
 

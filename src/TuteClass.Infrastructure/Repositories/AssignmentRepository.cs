@@ -285,6 +285,27 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<AssignmentAttempt>> GetAttemptsByAssignmentIdAsync(
+        Guid assignmentId,
+        bool includeDetails = false,
+        CancellationToken cancellationToken = default)
+    {
+        IQueryable<AssignmentAttempt> query = context.AssignmentAttempts;
+
+        if (includeDetails)
+        {
+            query = query
+                .Include(at => at.Student)
+                    .ThenInclude(s => s.User)
+                .Include(at => at.StudentAnswers);
+        }
+
+        return await query
+            .Where(at => at.AssignmentId == assignmentId && !at.IsDeleted)
+            .OrderByDescending(at => at.StartedAt)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task AddAttemptAsync(AssignmentAttempt attempt, CancellationToken cancellationToken = default)
     {
         await context.AssignmentAttempts.AddAsync(attempt, cancellationToken);

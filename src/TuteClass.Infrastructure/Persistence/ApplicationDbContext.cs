@@ -6,6 +6,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Domain.Common;
 using TuteClass.Domain.Entities;
+using TuteClass.Domain.Entities.Ai;
 using TuteClass.Infrastructure.Persistence.Seeders;
 
 namespace TuteClass.Infrastructure.Persistence;
@@ -74,6 +75,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<AIRequest> AIRequests => Set<AIRequest>();
     public DbSet<AIUsageLimit> AIUsageLimits => Set<AIUsageLimit>();
     public DbSet<KnowledgeChunk> KnowledgeChunks => Set<KnowledgeChunk>();
+    public DbSet<KnowledgeChunkEmbedding> KnowledgeChunkEmbeddings => Set<KnowledgeChunkEmbedding>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
     public DbSet<ExamImportJob> ExamImportJobs => Set<ExamImportJob>();
     public DbSet<ExamImportQuestionCorrection> ExamImportQuestionCorrections => Set<ExamImportQuestionCorrection>();
@@ -93,7 +95,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         if (!Database.IsNpgsql())
         {
             // InMemory provider doesn't support Npgsql Vector type mapping
-            modelBuilder.Entity<KnowledgeChunk>().Ignore(x => x.Embedding);
+            modelBuilder.Entity<KnowledgeChunkEmbedding>().Ignore(x => x.Embedding);
         }
 
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())

@@ -1,7 +1,9 @@
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
 
@@ -584,6 +586,72 @@ public sealed partial class AssignmentService
             attempt.MarkAsSubmitted(DateTime.UtcNow);
             attempt.UpdatedAt = DateTime.UtcNow;
             assignmentRepository.UpdateAttempt(attempt);
+
+            // Chấm trước các câu hỏi trắc nghiệm (MCQ) nếu có
+            foreach (var q in attempt.Assignment.Questions)
+            {
+                var isMcq = string.Equals(q.QuestionType, "MCQ", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(q.QuestionType, "SINGLE_CHOICE", StringComparison.OrdinalIgnoreCase);
+                if (isMcq)
+                {
+                    var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == q.QuestionId);
+                    if (studentAnswer?.SelectedOptionId != null)
+                    {
+                        var correctOption = q.Options.FirstOrDefault(o => o.IsCorrect);
+                        if (correctOption != null && correctOption.OptionId == studentAnswer.SelectedOptionId.Value)
+                        {
+                            studentAnswer.Score = q.Score;
+                        }
+                        else
+                        {
+                            studentAnswer.Score = 0m;
+                        }
+                    }
+                    else if (studentAnswer != null)
+                    {
+                        studentAnswer.Score = 0m;
+                    }
+                }
+            }
+
+            // Gửi yêu cầu chấm AI cho các câu tự luận (ESSAY)
+            var essayQuestions = attempt.Assignment.Questions
+                .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            foreach (var essayQ in essayQuestions)
+            {
+                var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
+                var answerText = studentAnswer?.AnswerText ?? string.Empty;
+
+                var command = new EssayGradingAiCommand(
+                    SchemaVersion: EssayGradingAiContract.SchemaVersion,
+                    JobId: Guid.NewGuid(),
+                    AttemptId: attempt.AttemptId,
+                    StudentId: attempt.StudentId,
+                    AssignmentId: attempt.AssignmentId,
+                    QuestionId: essayQ.QuestionId,
+                    QuestionText: essayQ.Content,
+                    StudentAnswer: answerText,
+                    MaxScore: essayQ.Score,
+                    Rubric: null,
+                    Subject: attempt.Assignment.Class?.Subject?.SubjectName,
+                    Grade: null,
+                    OccurredAt: DateTime.UtcNow);
+
+                var outboxMessage = new OutboxMessage
+                {
+                    Id = Guid.NewGuid(),
+                    EventType = "EssayGradingRequested",
+                    AggregateId = attempt.AttemptId.ToString(),
+                    Payload = EssayGradingAiContract.Serialize(command),
+                    Status = OutboxMessageStatus.Pending,
+                    CreatedAt = DateTime.UtcNow
+                };
+
+                await outboxRepository.AddAsync(outboxMessage, cancellationToken);
+            }
+
             try
             {
                 await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -602,8 +670,9 @@ public sealed partial class AssignmentService
             }
 
             logger.LogInformation(
-                "Attempt {AttemptId} submitted pending manual grading. StudentId={StudentId}, ExamId={ExamId}",
+                "Attempt {AttemptId} submitted with {EssayCount} essay questions queued for AI grading. StudentId={StudentId}, ExamId={ExamId}",
                 attempt.AttemptId,
+                essayQuestions.Count,
                 attempt.StudentId,
                 attempt.AssignmentId);
 

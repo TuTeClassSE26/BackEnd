@@ -66,7 +66,13 @@ public sealed record StudentChoiceDto(
 public sealed record StudentSavedAnswerDto(
     Guid QuestionId,
     Guid? SelectedOptionId,
-    string? AnswerText);
+    string? AnswerText,
+    decimal? Score = null,
+    string? Feedback = null,
+    decimal? AiSuggestedScore = null,
+    string? AiFeedbackJson = null,
+    string? GradingStatus = null,
+    string? GradedBy = null);
 
 public sealed record SaveStudentAnswerInput(
     Guid? SelectedOptionId,

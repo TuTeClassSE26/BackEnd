@@ -47,9 +47,15 @@ public sealed class OutboxProcessor(
     {
         try
         {
+            var routingKey = message.EventType switch
+            {
+                "EssayGradingRequested" => options.EssayGradingCommandRoutingKey,
+                _ => options.CommandRoutingKey
+            };
+
             await publisher.PublishWithConfirmAsync(
                 options.CommandExchangeName,
-                options.CommandRoutingKey,
+                routingKey,
                 message.EventType,
                 message.Payload,
                 message.Id,

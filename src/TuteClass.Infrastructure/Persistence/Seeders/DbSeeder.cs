@@ -95,7 +95,7 @@ public sealed class DbSeeder(
     /// </summary>
     private async Task RunTargetedSeedRepairsAsync(CancellationToken cancellationToken)
     {
-        foreach (var seeder in seeders.OfType<AssignmentSeeder>().OrderBy(s => s.Order))
+        foreach (var seeder in seeders.Where(s => s is ClassSeeder or AssignmentSeeder).OrderBy(s => s.Order))
         {
             logger.LogInformation("Running targeted repair via {Seeder}...", seeder.GetType().Name);
             await seeder.SeedAsync(db, cancellationToken);
