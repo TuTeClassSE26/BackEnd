@@ -39,6 +39,10 @@ services:
       ObjectStorage__AccessKey: "${AWS_ACCESS_KEY_ID}"
       ObjectStorage__SecretKey: "${AWS_SECRET_ACCESS_KEY}"
       ObjectStorage__ForcePathStyle: "false"
+      ChatStorage__BucketName: "${CHAT_STORAGE_BUCKET:-}"
+      ChatStorage__Region: "${CHAT_STORAGE_REGION:-ap-southeast-1}"
+      ChatStorage__KeyPrefix: "${CHAT_STORAGE_KEY_PREFIX:-chat/}"
+      ChatStorage__TemporaryUploadTtlHours: "24"
       RabbitMQ__HostName: rabbitmq
       RabbitMQ__Port: "5672"
       RabbitMQ__UserName: "${RABBITMQ_USERNAME:-guest}"

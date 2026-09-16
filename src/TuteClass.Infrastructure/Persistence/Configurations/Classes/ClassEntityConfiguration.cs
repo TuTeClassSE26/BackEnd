@@ -82,5 +82,10 @@ public class ClassEntityConfiguration : IEntityTypeConfiguration<ClassEntity>
             .WithOne(a => a.Class)
             .HasForeignKey(a => a.ClassId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(c => c.ChatConversations)
+            .WithOne(conversation => conversation.Class)
+            .HasForeignKey(conversation => conversation.ClassId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

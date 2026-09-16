@@ -72,6 +72,7 @@ Wipe chỉ xóa row thuộc fixed Guid/email trong `SeedConstants` (không xóa 
 Trước khi xóa `Classes`, wipe phải xóa các bảng con FK `Restrict` (vd. `ClassInvitations`, sessions, lessons, assignments…).
 `Attendance` và `Lessons` không còn `ClassId`: wipe theo `Lesson → ClassSession.ClassId` (xóa Attendance trước, rồi Lesson, rồi ClassSession / SchedulePattern).
 `ExamImportJobs` FK `SessionId` + optional `AssignmentId`: wipe corrections / processed events / outbox / jobs **trước** Assignments và ClassSessions.
+Chat (`ChatOutbox` → `ChatMessagePins` / `ChatReactions` / `ChatMessageMentions` / `ChatMessageUserStates` → `ChatAttachments` → `ChatMessages` / `ChatReadStates` / `ChatMembershipPeriods` → `ChatConversations`) phải xóa **trước** `Classes` vì FK Restrict. Wipe theo conversation thuộc seed classes; **không** seed lịch sử chat Removed cũ.
 Assignments: xóa StudentAnswers → Attempts → QuestionOptions → Questions → Attachments → Grades → Submissions → Assignments.
 Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`TeacherProfileId`) — lớp tạo qua API Create Class — để không chặn xóa `TeacherProfiles`.
 

@@ -55,4 +55,6 @@ public class ClassEntity : AuditableEntity
     public ICollection<TuitionInvoice> TuitionInvoices { get; set; } = [];
 
     public ICollection<StudentRiskAlert> StudentRiskAlerts { get; set; } = [];
+
+    public ICollection<ChatConversation> ChatConversations { get; set; } = [];
 }

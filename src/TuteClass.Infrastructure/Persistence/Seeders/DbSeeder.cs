@@ -157,6 +157,64 @@ public sealed class DbSeeder(
 
         await WipeExamImportAndAssignmentGraphAsync(classIds, cancellationToken);
 
+        var chatConversationIds = await db.ChatConversations
+            .IgnoreQueryFilters()
+            .Where(c => classIds.Contains(c.ClassId))
+            .Select(c => c.ConversationId)
+            .ToListAsync(cancellationToken);
+
+        if (chatConversationIds.Count > 0)
+        {
+            await db.ChatOutbox
+                .Where(item => chatConversationIds.Contains(item.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMessagePins
+                .IgnoreQueryFilters()
+                .Where(pin => chatConversationIds.Contains(pin.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatReactions
+                .IgnoreQueryFilters()
+                .Where(reaction => chatConversationIds.Contains(reaction.Message.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMessageMentions
+                .IgnoreQueryFilters()
+                .Where(mention => chatConversationIds.Contains(mention.Message.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMessageUserStates
+                .IgnoreQueryFilters()
+                .Where(state => chatConversationIds.Contains(state.Message.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatAttachments
+                .IgnoreQueryFilters()
+                .Where(a => chatConversationIds.Contains(a.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMessages
+                .IgnoreQueryFilters()
+                .Where(m => chatConversationIds.Contains(m.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatReadStates
+                .IgnoreQueryFilters()
+                .Where(s => chatConversationIds.Contains(s.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMembershipPeriods
+                .IgnoreQueryFilters()
+                .Where(p => chatConversationIds.Contains(p.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatConversations
+                .IgnoreQueryFilters()
+                .Where(c => chatConversationIds.Contains(c.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
+
         await db.Attendances
             .IgnoreQueryFilters()
             .Where(a => db.Lessons
