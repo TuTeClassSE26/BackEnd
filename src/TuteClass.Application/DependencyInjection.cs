@@ -51,6 +51,7 @@ public static class DependencyInjection
         services.AddScoped<IExamImportFileValidator, ExamImportFileValidator>();
         services.AddScoped<IExamImportEventService, ExamImportEventService>();
         services.AddScoped<IGradingService, GradingService>();
+        services.AddScoped<TuteClass.Application.Services.EssayGrading.IEssayGradingService, TuteClass.Application.Services.EssayGrading.EssayGradingService>();
 
         return services;
     }
