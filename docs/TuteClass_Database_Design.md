@@ -15,7 +15,7 @@ Database được thiết kế theo hướng:
 - Mỗi giáo viên có **ngân hàng đề (`QuestionBankItems`)** để tái sử dụng cho nhiều lớp.
 - Có bảng `Subjects` để gom dữ liệu theo môn học, phục vụ AI và analytics.
 - Giáo viên dạy nhiều môn qua `TeacherSubjects`; môn mới qua `SubjectRequests` (admin duyệt).
-- Toàn bộ bảng nghiệp vụ dùng soft delete, không xóa cứng dữ liệu.
+- Các entity nghiệp vụ có kế thừa soft delete dùng cơ chế xóa mềm; không áp dụng bộ field này cho mọi bảng. `ExamViolations` là lịch sử event, không có soft delete riêng (mục 9.12).
 
 ---
 
@@ -1066,6 +1066,11 @@ Lưu bài giáo viên giao cho một lớp (và tùy chọn gắn buổi học) 
 | TotalScore | decimal(5,2) null | Tổng điểm tối đa — khi có câu hỏi / exam |
 | CreatedByTeacherId | uuid FK | Giáo viên tạo (`TeacherProfiles`) |
 | SourceBankItemId | uuid FK null | Copy từ item ngân hàng đề (nullable) |
+| FolderId | uuid FK null | Thư mục trong Assignment Bank; null là Root nếu bài còn thuộc kho |
+| IsRemovedFromBank | boolean | Default false; loại khỏi kho, không xóa Assignment khỏi hệ thống |
+| BankRemovedAt | timestamptz null | Thời điểm loại khỏi kho |
+| BankRemovedByUserId | uuid null | User thực hiện loại khỏi kho |
+| ConcurrencyToken | uuid | Optimistic concurrency khi tổ chức kho |
 | Status | varchar(30) | Draft, Published, Closed |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
@@ -1279,6 +1284,9 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 | StartedAt | timestamptz | Bắt đầu |
 | ExpiresAt | timestamptz null | Hết giờ làm bài (server-authoritative; chốt lúc start, không đổi khi sửa Deadline bài) |
 | SubmittedAt | timestamptz null | Nộp |
+| ViolationCount | integer | Default 0; số incident được tính, không phải số raw event |
+| SubmitReason | varchar(30) null | STUDENT_SUBMIT, TIME_EXPIRED; ANTI_CHEAT_VIOLATION giữ tương thích dữ liệu cũ |
+| LastViolationAt | timestamptz null | Thời gian server của vi phạm được tính gần nhất |
 | Score | decimal(5,2) null | Tổng điểm attempt |
 | Status | varchar(30) | InProgress, Submitted, Graded, Expired |
 | ConcurrencyToken | uuid | Optimistic concurrency khi lưu đáp án / nộp / hết giờ |
@@ -1294,6 +1302,7 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 Assignments (1) ---- (N) AssignmentAttempts
 StudentProfiles (1) ---- (N) AssignmentAttempts
 AssignmentAttempts (1) ---- (N) StudentAnswers
+AssignmentAttempts (1) ---- (N) ExamViolations
 ```
 
 ### Index
@@ -1507,6 +1516,66 @@ ON "ExamImportQuestionCorrections"("JobId", "QuestionId");
 Một câu trong một job chỉ có một correction (upsert).
 
 ---
+
+## 9.11 AssignmentFolders — tổ chức Assignment Bank
+
+Kho này tổ chức các `Assignments` đã tồn tại, khác với mẫu đề `QuestionBankItems` ở mục 10. Di chuyển trong kho không copy Assignment.
+
+| Field | Type | Description |
+|---|---|---|
+| FolderId | uuid PK | Khóa chính |
+| TeacherId | uuid FK | Chủ sở hữu, tham chiếu TeacherProfiles |
+| ParentFolderId | uuid FK null | Thư mục cha; null là Root |
+| Name | varchar(255) | Tên hiển thị |
+| NormalizedName | varchar(255) | Tên chuẩn hóa để kiểm tra trùng |
+| ConcurrencyToken | uuid | Optimistic concurrency |
+| IsDeleted / DeletedAt / DeletedByUserId | boolean / timestamptz null / uuid null | Soft delete |
+| CreatedAt / CreatedByUserId | timestamptz / uuid null | Audit tạo |
+| UpdatedAt / UpdatedByUserId | timestamptz null / uuid null | Audit cập nhật |
+
+FK TeacherId, ParentFolderId và Assignments.FolderId dùng `Restrict`. Check `CK_AssignmentFolders_NotOwnParent` ngăn tự làm cha; vòng lặp nhiều cấp được kiểm tra ở service.
+
+- `UX_AssignmentFolders_RootName`: unique `(TeacherId, NormalizedName)` khi chưa xóa và ParentFolderId null.
+- `UX_AssignmentFolders_ChildName`: unique `(TeacherId, ParentFolderId, NormalizedName)` khi chưa xóa và ParentFolderId khác null.
+- `IX_AssignmentFolders_ParentFolderId`, `IX_Assignments_FolderId`: index FK.
+- `IX_Assignments_BankListing`: `(CreatedByTeacherId, FolderId, CreatedAt, AssignmentId)`, filter `IsDeleted = false AND IsRemovedFromBank = false`.
+
+Root chỉ chứa bài đủ điều kiện thuộc kho có FolderId null, không phải toàn bộ bài của giáo viên. Kho hiển thị Assignment Published/Closed theo ownership và trạng thái chưa xóa/chưa loại khỏi kho.
+
+Xóa chỉ thư mục (`MOVE_TO_ROOT`) đưa Assignment và folder con trực tiếp lên **thư mục cha** của folder bị xóa, sau đó soft delete folder. Chỉ về Root nếu thư mục cha là null. Xóa tất cả khỏi kho (`REMOVE_FROM_BANK`) soft delete cây folder, đánh dấu Assignment bằng IsRemovedFromBank và metadata, đồng thời bỏ FolderId. Các cập nhật liên quan nằm trong transaction.
+
+Không thay đổi AssignmentId, ClassId, SessionId, LessonId, câu hỏi, bài làm, điểm hoặc file vật lý. IsRemovedFromBank khác IsDeleted; không dùng soft delete toàn hệ thống để thay cho loại khỏi kho.
+
+## 9.12 ExamViolations — lịch sử chống gian lận
+
+| Field | Type | Description |
+|---|---|---|
+| Id | uuid PK | Khóa event |
+| AttemptId | uuid FK | AssignmentAttempts |
+| Type | varchar(30) | Loại event đã validate |
+| IncidentId | uuid | Tín hiệu nhóm hành động, scoped theo attempt |
+| OccurredAt | timestamptz | Thời gian server |
+| ClientOccurredAt | timestamptz null | Tham khảo, không quyết định thời gian nghiệp vụ |
+| Metadata | varchar(2048) null | Diagnostics; check octet_length tối đa 2048 byte |
+| IdempotencyKey | uuid | Khóa retry request trong attempt |
+| CountedViolationId | uuid FK null | Liên kết event đại diện được tính; event gốc có thể trỏ chính nó |
+| RepresentativeType | varchar(30) null | Loại đại diện của incident |
+| IsCounted | boolean | Event có tăng tổng vi phạm hay không |
+| ResultViolationCount | integer | Count trả về khi xử lý request |
+| ResultAction | varchar(30) | Action đã trả về |
+| ResultSessionStatus | varchar(30) | SessionStatus đã trả về |
+| ResultSubmitReason | varchar(30) null | Reason đã trả về |
+
+FK AttemptId và CountedViolationId dùng Restrict. Unique `(AttemptId, IdempotencyKey)`; index `(AttemptId, OccurredAt)`, `(AttemptId, IncidentId, OccurredAt)` với filter IsCounted = true, và index CountedViolationId. Không cần thêm index riêng AttemptId vì đã là tiền tố các index ghép.
+
+Entity này **không kế thừa soft delete/audit** ở mục 2.2; query filter dựa vào `!Attempt.IsDeleted`. Student không có API sửa/xóa lịch sử. Các field event và kết quả retry được giữ nguyên; loại đại diện của incident có thể được cập nhật trong cửa sổ nhóm.
+
+- Cùng attempt/incident trong cửa sổ cố định 2 giây chỉ tăng một lần; duplicate không kéo dài cửa sổ. Incident khác vẫn tính riêng; reuse incident sau cửa sổ không miễn tính lỗi.
+- Retry cùng key trả kết quả Result* đã lưu; cùng key khác payload trả 409.
+- Chức năng hiện tại chỉ cảnh báo và báo cáo giáo viên, **không tự nộp khi đủ hai vi phạm**. Copy/paste bị chặn ở FE, không ghi vi phạm mới.
+- AssignmentAttempt vẫn là phiên làm bài; không tạo ExamSession. SessionStatus là giá trị suy ra, không phải cột persisted của attempt (ResultSessionStatus là bản lưu response của event).
+
+Schema được đưa vào qua migrations `20260911075552_AddAttemptAntiCheatLevel1`, `20260912171928_AddViolationIncidentReporting`, `20260912191222_AddAssignmentBankFolders`. Đây là mô tả source/migration, không xác nhận database triển khai đã apply migration.
 
 # 10. Teacher Question Bank (Ngân hàng đề giáo viên)
 
@@ -2158,6 +2227,8 @@ CREATE INDEX IX_ProcessedEvents_ProcessedAt ON "ProcessedEvents"("ProcessedAt");
 
 # 16. Tổng hợp Index / Unique Index
 
+Index bổ sung của Assignment Bank và Anti-Cheat được mô tả tại mục 9.11–9.12: hai unique index tên folder, unique key retry theo attempt, index FK folder/vi phạm đại diện, index listing kho và index lịch sử/incident. Các index này đã có trong migration, không phải đề xuất tạo mới.
+
 ## 16.1 Unique Index
 
 | Index Name | Table | Columns | Purpose |
@@ -2247,6 +2318,8 @@ CREATE INDEX IX_ProcessedEvents_ProcessedAt ON "ProcessedEvents"("ProcessedAt");
 ---
 
 # 17. Script Index đề xuất (PostgreSQL)
+
+Đối với Assignment Bank và Anti-Cheat, lấy DDL từ các migration đã liệt kê ở mục 9.12; không chạy script tạo index lặp lại trên database đã migrate. Mục 9.11–9.12 ghi các cột và filter tương ứng.
 
 ```sql
 -- Roles
@@ -2364,6 +2437,15 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 ---
 
 # 18. Cấu trúc quan hệ tổng quan
+
+Quan hệ bổ sung cho hai chức năng:
+
+```text
+TeacherProfiles → AssignmentFolders → AssignmentFolders (ParentFolderId)
+AssignmentFolders → Assignments (FolderId nullable)
+AssignmentAttempts → ExamViolations
+ExamViolations → ExamViolations (CountedViolationId nullable)
+```
 
 ```text
 Roles
@@ -2546,6 +2628,8 @@ Dùng `NormalizedName` + admin duyệt `SubjectRequests`.
 ---
 
 # 20. MVP Tables
+
+Các bảng đã bổ sung cho kho bài tập và chống gian lận: `AssignmentFolders`, `ExamViolations` (chi tiết mục 9.11–9.12).
 
 - Roles
 - Users
