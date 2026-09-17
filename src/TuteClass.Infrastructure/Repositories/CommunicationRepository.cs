@@ -26,7 +26,8 @@ public sealed class CommunicationRepository(ApplicationDbContext context) : ICom
                 c.Status,
                 c.TeacherId,
                 c.Teacher.UserId,
-                c.Teacher.User.FullName))
+                c.Teacher.User.FullName,
+                c.Teacher.User.AvatarUrl))
             .FirstOrDefaultAsync(cancellationToken);
     }
 
@@ -59,7 +60,8 @@ public sealed class CommunicationRepository(ApplicationDbContext context) : ICom
                 cs.StudentId,
                 cs.Student.UserId,
                 cs.ClassStudentId,
-                cs.Student.User.FullName))
+                cs.Student.User.FullName,
+                cs.Student.User.AvatarUrl))
             .ToListAsync(cancellationToken);
     }
 
@@ -756,6 +758,63 @@ public sealed class CommunicationRepository(ApplicationDbContext context) : ICom
             .OrderByDescending(message => message.Sequence)
             .Take(limit)
             .ToListAsync(cancellationToken);
+    }
+
+    public Task<ChatUserPreferences?> GetUserPreferencesAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        return context.ChatUserPreferences
+            .FirstOrDefaultAsync(item => item.UserId == userId, cancellationToken);
+    }
+
+    public async Task AddUserPreferencesAsync(
+        ChatUserPreferences preferences,
+        CancellationToken cancellationToken = default)
+    {
+        await context.ChatUserPreferences.AddAsync(preferences, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ChatUnreadClassDto>> GetUnreadSummaryAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        var kind = ChatMessageKind.User.ToString();
+        var rows = await (
+            from message in context.ChatMessages
+            join conversation in context.ChatConversations
+                on message.ConversationId equals conversation.ConversationId
+            join cls in context.Classes
+                on conversation.ClassId equals cls.ClassId
+            join period in context.ChatMembershipPeriods
+                on conversation.ConversationId equals period.ConversationId
+            join read in context.ChatReadStates
+                on new { conversation.ConversationId, UserId = userId }
+                equals new { read.ConversationId, read.UserId }
+                into reads
+            from read in reads.DefaultIfEmpty()
+            where period.UserId == userId
+                && period.HistoryRevokedAt == null
+                && message.Kind == kind
+                && message.SenderUserId != userId
+                && message.RetractedAt == null
+                && message.Sequence > (read == null ? 0 : read.LastReadSequence)
+                && message.Sequence >= period.StartSequence
+                && (period.EndSequence == null || message.Sequence < period.EndSequence)
+                && !context.ChatMessageUserStates.Any(state =>
+                    state.MessageId == message.MessageId && state.UserId == userId)
+            select new { conversation.ClassId, cls.ClassName, message.MessageId }
+        ).ToListAsync(cancellationToken);
+
+        return rows
+            .GroupBy(item => new { item.ClassId, item.ClassName })
+            .Select(group => new ChatUnreadClassDto(
+                group.Key.ClassId,
+                group.Key.ClassName,
+                group.Select(item => item.MessageId).Distinct().Count()))
+            .Where(item => item.UnreadCount > 0)
+            .OrderBy(item => item.ClassName)
+            .ToList();
     }
 
     private IQueryable<ChatMessagePin> PinGraph()

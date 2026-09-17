@@ -1909,6 +1909,52 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("ChatReadStates", (string)null);
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Communication.ChatUserPreferences", b =>
+                {
+                    b.Property<Guid>("UserPreferenceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("DoNotDisturb")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("SoundEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("UserPreferenceId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_ChatUserPreferences_UserId")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("ChatUserPreferences", (string)null);
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Communication.Comment", b =>
                 {
                     b.Property<Guid>("CommentId")
@@ -4287,6 +4333,17 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Conversation");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Communication.ChatUserPreferences", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("User");
                 });

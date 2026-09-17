@@ -382,7 +382,8 @@ public sealed class CommunicationPinTests
             new UpdateChatReadStateInputValidator(),
             new ListChatAttachmentsInputValidator(),
             new ListChatLinksInputValidator(),
-            Mock.Of<ILogger<CommunicationService>>());
+            Mock.Of<ILogger<CommunicationService>>(),
+            Mock.Of<INotificationOutboxWriter>());
     }
 
     private void SetupClass(Guid classId, User teacher)

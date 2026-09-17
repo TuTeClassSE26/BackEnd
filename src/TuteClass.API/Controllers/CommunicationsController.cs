@@ -350,6 +350,36 @@ public sealed class CommunicationsController(ICommunicationService service) : Co
             cancellationToken));
     }
 
+    [HttpGet("unread-summary")]
+    [ProducesResponseType(typeof(ChatUnreadSummaryDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ChatUnreadSummaryDto>> GetUnreadSummary(
+        CancellationToken cancellationToken)
+    {
+        return Ok(await service.GetUnreadSummaryAsync(cancellationToken));
+    }
+
+    [HttpGet("preferences")]
+    [ProducesResponseType(typeof(ChatUserPreferencesDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ChatUserPreferencesDto>> GetPreferences(
+        CancellationToken cancellationToken)
+    {
+        return Ok(await service.GetUserPreferencesAsync(cancellationToken));
+    }
+
+    [HttpPut("preferences")]
+    [ProducesResponseType(typeof(ChatUserPreferencesDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<ChatUserPreferencesDto>> UpdatePreferences(
+        [FromBody] UpdateChatUserPreferencesRequest request,
+        CancellationToken cancellationToken)
+    {
+        return Ok(await service.UpdateUserPreferencesAsync(
+            new UpdateChatUserPreferencesInput(request.SoundEnabled, request.DoNotDisturb),
+            cancellationToken));
+    }
+
     private static bool TryParseRange(string header, out long? start, out long? end)
     {
         start = null;

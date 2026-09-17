@@ -434,7 +434,8 @@ public sealed class CommunicationAttachmentTests
             new UpdateChatReadStateInputValidator(),
             new ListChatAttachmentsInputValidator(),
             new ListChatLinksInputValidator(),
-            Mock.Of<ILogger<CommunicationService>>());
+            Mock.Of<ILogger<CommunicationService>>(),
+            Mock.Of<INotificationOutboxWriter>());
     }
 
     private static ChatAttachment ReadyAttachment(Guid attachmentId, Guid conversationId, Guid uploaderUserId)

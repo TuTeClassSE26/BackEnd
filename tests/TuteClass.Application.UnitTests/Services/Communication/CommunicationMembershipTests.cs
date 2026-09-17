@@ -202,7 +202,8 @@ public sealed class CommunicationMembershipTests
             new UpdateChatReadStateInputValidator(),
             new ListChatAttachmentsInputValidator(),
             new ListChatLinksInputValidator(),
-            Mock.Of<ILogger<CommunicationService>>());
+            Mock.Of<ILogger<CommunicationService>>(),
+            Mock.Of<INotificationOutboxWriter>());
     }
 
     private void SetupClass(Guid classId, Guid teacherUserId)

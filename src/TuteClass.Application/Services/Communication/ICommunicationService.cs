@@ -112,4 +112,14 @@ public interface ICommunicationService
         Guid chatOutboxId,
         Guid claimId,
         CancellationToken cancellationToken = default);
+
+    Task<ChatUnreadSummaryDto> GetUnreadSummaryAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<ChatUserPreferencesDto> GetUserPreferencesAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<ChatUserPreferencesDto> UpdateUserPreferencesAsync(
+        UpdateChatUserPreferencesInput input,
+        CancellationToken cancellationToken = default);
 }

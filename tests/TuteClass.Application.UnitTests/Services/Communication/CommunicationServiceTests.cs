@@ -325,6 +325,59 @@ public sealed class CommunicationServiceTests
         await act.Should().ThrowAsync<NotFoundException>();
     }
 
+    [Fact]
+    public async Task ListClassConversations_DirectIncludesPeerAvatarUrl()
+    {
+        var teacher = CreateTeacherUser(Guid.NewGuid());
+        var classId = Guid.NewGuid();
+        var studentUserId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classConversation = ClassConversation(Guid.NewGuid(), classId);
+        var directConversation = DirectConversation(Guid.NewGuid(), classId, teacher.UserId, studentUserId);
+        var avatarUrl = "/uploads/avatars/minh.png";
+
+        SetupClass(classId, teacher.UserId, teacher.TeacherProfile!.TeacherId, "/uploads/avatars/lan.png");
+        _repo.Setup(x => x.GetClassConversationAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(classConversation);
+        _repo.Setup(x => x.GetDirectConversationAsync(
+                classId, teacher.UserId, studentUserId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(directConversation);
+        _repo.Setup(x => x.GetActiveStudentsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new ChatActiveStudentContext(studentId, studentUserId, Guid.NewGuid(), "Minh Anh", avatarUrl)]);
+        _repo.Setup(x => x.GetConversationForUpdateAsync(classConversation.ConversationId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(classConversation);
+        _repo.Setup(x => x.GetConversationForUpdateAsync(directConversation.ConversationId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(directConversation);
+        _repo.Setup(x => x.GetConversationsForClassAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([classConversation, directConversation]);
+        _repo.Setup(x => x.GetPeriodsForUserAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Guid conversationId, Guid userId, CancellationToken _) =>
+                [OpenPeriod(conversationId, userId)]);
+        _repo.Setup(x => x.GetPeriodsAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Guid conversationId, CancellationToken _) =>
+                [OpenPeriod(conversationId, teacher.UserId)]);
+        _repo.Setup(x => x.GetReadStateAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ChatReadState?)null);
+        _repo.Setup(x => x.ListUnreadSequencesAsync(
+                It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<long>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
+        _repo.Setup(x => x.GetLastVisibleUserMessageAsync(
+                It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ChatMessage?)null);
+        _repo.Setup(x => x.AddPeriodAsync(It.IsAny<ChatMembershipPeriod>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        _repo.Setup(x => x.AddConversationAsync(It.IsAny<ChatConversation>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+
+        var result = await CreateSut(teacher).ListClassConversationsAsync(classId);
+
+        var direct = result.Should().ContainSingle(item => item.ConversationId == directConversation.ConversationId).Subject;
+        direct.PeerDisplayName.Should().Be("Minh Anh");
+        direct.PeerAvatarUrl.Should().Be(avatarUrl);
+        result.Should().ContainSingle(item => item.ConversationId == classConversation.ConversationId)
+            .Which.PeerAvatarUrl.Should().BeNull();
+    }
+
     private CommunicationService CreateSut(User user)
     {
         var currentUser = MockCurrentUser.CreateAuthenticated(user.UserId).Object;
@@ -353,10 +406,11 @@ public sealed class CommunicationServiceTests
             new UpdateChatReadStateInputValidator(),
             new ListChatAttachmentsInputValidator(),
             new ListChatLinksInputValidator(),
-            Mock.Of<ILogger<CommunicationService>>());
+            Mock.Of<ILogger<CommunicationService>>(),
+            Mock.Of<INotificationOutboxWriter>());
     }
 
-    private void SetupClass(Guid classId, Guid teacherUserId, Guid? teacherId = null)
+    private void SetupClass(Guid classId, Guid teacherUserId, Guid? teacherId = null, string? teacherAvatarUrl = null)
     {
         _repo.Setup(x => x.GetClassContextAsync(classId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ChatClassContext(
@@ -366,7 +420,8 @@ public sealed class CommunicationServiceTests
                 ClassStatus.Active.ToString(),
                 teacherId ?? Guid.NewGuid(),
                 teacherUserId,
-                "Cô Lan"));
+                "Cô Lan",
+                teacherAvatarUrl));
     }
 
     private static ChatConversation ClassConversation(Guid conversationId, Guid classId)

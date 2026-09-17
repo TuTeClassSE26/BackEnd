@@ -208,4 +208,16 @@ public interface ICommunicationRepository
         Guid conversationId,
         int limit,
         CancellationToken cancellationToken = default);
+
+    Task<ChatUserPreferences?> GetUserPreferencesAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default);
+
+    Task AddUserPreferencesAsync(
+        ChatUserPreferences preferences,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ChatUnreadClassDto>> GetUnreadSummaryAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default);
 }

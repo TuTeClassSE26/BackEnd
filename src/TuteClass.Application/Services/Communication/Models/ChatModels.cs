@@ -7,7 +7,8 @@ public sealed record ChatClassContext(
     string Status,
     Guid TeacherId,
     Guid TeacherUserId,
-    string TeacherDisplayName);
+    string TeacherDisplayName,
+    string? TeacherAvatarUrl = null);
 
 public sealed record ChatEnrollmentContext(
     Guid ClassStudentId,
@@ -19,7 +20,8 @@ public sealed record ChatActiveStudentContext(
     Guid StudentId,
     Guid UserId,
     Guid ClassStudentId,
-    string DisplayName);
+    string DisplayName,
+    string? AvatarUrl = null);
 
 public sealed record ChatConversationSummaryDto(
     Guid ConversationId,
@@ -35,8 +37,26 @@ public sealed record ChatConversationSummaryDto(
     DateTime? LastMessageAt,
     Guid? PeerUserId,
     string? PeerDisplayName,
+    string? PeerAvatarUrl,
     Guid? PeerStudentId,
     int? MemberCount);
+
+public sealed record ChatUnreadClassDto(
+    Guid ClassId,
+    string ClassName,
+    int UnreadCount);
+
+public sealed record ChatUnreadSummaryDto(
+    int TotalUnread,
+    IReadOnlyList<ChatUnreadClassDto> Classes);
+
+public sealed record ChatUserPreferencesDto(
+    bool SoundEnabled,
+    bool DoNotDisturb);
+
+public sealed record UpdateChatUserPreferencesInput(
+    bool SoundEnabled,
+    bool DoNotDisturb);
 
 public sealed record ChatContentPartDto(
     string Type,

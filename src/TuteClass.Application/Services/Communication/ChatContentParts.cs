@@ -9,6 +9,8 @@ public static class ChatContentParts
 {
     public const string TextType = "text";
     public const string MentionType = "mention";
+    public const string MentionAllType = "mentionAll";
+    public const string MentionAllDisplayName = "Tất cả";
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -29,8 +31,26 @@ public static class ChatContentParts
             }
 
             var normalized = new List<ChatContentPartDto>(parts.Count);
+            var hasMentionAll = false;
             foreach (var part in parts)
             {
+                if (string.Equals(part.Type, MentionAllType, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (hasMentionAll)
+                    {
+                        throw new ValidationException(
+                        [
+                            new FluentValidation.Results.ValidationFailure(
+                                nameof(SendChatMessageInput.ContentParts),
+                                "A message can mention everyone at most once.")
+                        ]);
+                    }
+
+                    hasMentionAll = true;
+                    normalized.Add(new ChatContentPartDto(MentionAllType));
+                    continue;
+                }
+
                 if (string.Equals(part.Type, MentionType, StringComparison.OrdinalIgnoreCase))
                 {
                     if (part.UserId is not Guid mentionUserId || mentionUserId == Guid.Empty)
@@ -53,7 +73,7 @@ public static class ChatContentParts
                     [
                         new FluentValidation.Results.ValidationFailure(
                             nameof(SendChatMessageInput.ContentParts),
-                            "Only text and mention parts are supported.")
+                            "Only text, mention, and mentionAll parts are supported.")
                     ]);
                 }
 
@@ -87,6 +107,13 @@ public static class ChatContentParts
         var builder = new System.Text.StringBuilder();
         foreach (var part in parts)
         {
+            if (string.Equals(part.Type, MentionAllType, StringComparison.Ordinal))
+            {
+                builder.Append('@');
+                builder.Append(MentionAllDisplayName);
+                continue;
+            }
+
             if (string.Equals(part.Type, MentionType, StringComparison.Ordinal)
                 && part.UserId is Guid userId)
             {
@@ -104,6 +131,9 @@ public static class ChatContentParts
         var rendered = builder.ToString();
         return string.IsNullOrWhiteSpace(rendered) ? null : rendered;
     }
+
+    public static bool HasMentionAll(IReadOnlyList<ChatContentPartDto> parts)
+        => parts.Any(part => string.Equals(part.Type, MentionAllType, StringComparison.Ordinal));
 
     public static IReadOnlyList<Guid> MentionUserIds(IReadOnlyList<ChatContentPartDto> parts)
         => parts

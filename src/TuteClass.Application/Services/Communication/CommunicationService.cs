@@ -9,6 +9,7 @@ using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Communication.Models;
 using TuteClass.Application.Services.Communication.Validators;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Communication;
 using TuteClass.Domain.Enums;
 
@@ -32,7 +33,8 @@ public sealed partial class CommunicationService(
     IValidator<UpdateChatReadStateInput> updateReadStateValidator,
     IValidator<ListChatAttachmentsInput> listAttachmentsValidator,
     IValidator<ListChatLinksInput> listLinksValidator,
-    ILogger<CommunicationService> logger) : ICommunicationService
+    ILogger<CommunicationService> logger,
+    INotificationOutboxWriter notificationOutboxWriter) : ICommunicationService
 {
     private const int MaxOutboxAttempts = 5;
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
@@ -153,8 +155,8 @@ public sealed partial class CommunicationService(
             .Distinct()
             .ToList();
         var parts = ChatContentParts.Normalize(input.ContentParts, input.Text);
-        var mentionIds = ChatContentParts.MentionUserIds(parts);
-        if (mentionIds.Contains(user.UserId))
+        var namedMentionIds = ChatContentParts.MentionUserIds(parts);
+        if (namedMentionIds.Contains(user.UserId))
         {
             throw new Common.Exceptions.ValidationException(
             [
@@ -164,9 +166,9 @@ public sealed partial class CommunicationService(
             ]);
         }
 
-        var mentionDirectory = mentionIds.Count == 0
+        var mentionDirectory = namedMentionIds.Count == 0
             ? new Dictionary<Guid, (string FullName, string RoleName)>()
-            : await communicationRepository.GetUserDirectoryAsync(mentionIds, cancellationToken);
+            : await communicationRepository.GetUserDirectoryAsync(namedMentionIds, cancellationToken);
         var text = ChatContentParts.RenderPlainText(parts, mentionDirectory);
         if (text is { Length: > SendChatMessageInputValidator.MaxTextLength })
         {
@@ -209,7 +211,25 @@ public sealed partial class CommunicationService(
         }
 
         var access = await RequireSendableConversationAsync(conversation, user, cancellationToken);
-        await EnsureMentionsAllowedAsync(conversation, access, user.UserId, mentionIds, cancellationToken);
+        var mentionTargets = namedMentionIds.ToHashSet();
+        if (ChatContentParts.HasMentionAll(parts))
+        {
+            if (!string.Equals(conversation.Kind, ChatConversationKind.Class.ToString(), StringComparison.Ordinal))
+            {
+                throw new ConflictException(
+                    "Mentioning everyone is only available in class conversations.",
+                    "Chat.MentionAllNotAllowed");
+            }
+
+            var eligible = await GetEligibleMentionUserIdsAsync(conversation, access.ClassContext, cancellationToken);
+            eligible.Remove(user.UserId);
+            foreach (var eligibleUserId in eligible)
+            {
+                mentionTargets.Add(eligibleUserId);
+            }
+        }
+
+        await EnsureMentionsAllowedAsync(conversation, access, user.UserId, mentionTargets, cancellationToken);
         ChatMessage? replySource = null;
         if (input.ReplyToMessageId is Guid replyToId)
         {
@@ -237,7 +257,7 @@ public sealed partial class CommunicationService(
         };
         await communicationRepository.AddMessageAsync(message, cancellationToken);
         await PersistMessageLinksAsync(message, cancellationToken);
-        foreach (var mentionedUserId in mentionIds)
+        foreach (var mentionedUserId in mentionTargets)
         {
             await communicationRepository.AddMentionAsync(
                 new ChatMessageMention
@@ -245,6 +265,20 @@ public sealed partial class CommunicationService(
                     MessageId = message.MessageId,
                     MentionedUserId = mentionedUserId
                 },
+                cancellationToken);
+        }
+
+        if (mentionTargets.Count > 0)
+        {
+            await notificationOutboxWriter.EnqueueAsync(
+                NotificationEvents.ChatMentioned(
+                    message.MessageId,
+                    conversation.ConversationId,
+                    conversation.ClassId,
+                    access.ClassContext.ClassName,
+                    user.FullName,
+                    text,
+                    mentionTargets.ToList()),
                 cancellationToken);
         }
 
@@ -839,6 +873,7 @@ public sealed partial class CommunicationService(
 
             Guid? peerUserId = null;
             string? peerDisplayName = null;
+            string? peerAvatarUrl = null;
             Guid? peerStudentId = null;
             if (conversation.Kind == ChatConversationKind.Direct.ToString())
             {
@@ -847,11 +882,13 @@ public sealed partial class CommunicationService(
                     && activeByUserId.TryGetValue(directStudent, out var student))
                 {
                     peerDisplayName = student.DisplayName;
+                    peerAvatarUrl = student.AvatarUrl;
                     peerStudentId = student.StudentId;
                 }
                 else if (!isTeacher)
                 {
                     peerDisplayName = classContext.TeacherDisplayName;
+                    peerAvatarUrl = classContext.TeacherAvatarUrl;
                 }
                 else if (conversation.StudentUserId is Guid leftoverStudent)
                 {
@@ -879,6 +916,7 @@ public sealed partial class CommunicationService(
                 lastMessage?.SentAt,
                 peerUserId,
                 peerDisplayName,
+                peerAvatarUrl,
                 peerStudentId,
                 conversation.Kind == ChatConversationKind.Class.ToString()
                     ? activeStudents.Count + 1

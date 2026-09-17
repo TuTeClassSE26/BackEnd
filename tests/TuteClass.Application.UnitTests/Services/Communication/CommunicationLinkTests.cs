@@ -241,7 +241,8 @@ public sealed class CommunicationLinkTests
             new UpdateChatReadStateInputValidator(),
             new ListChatAttachmentsInputValidator(),
             new ListChatLinksInputValidator(),
-            Mock.Of<ILogger<CommunicationService>>());
+            Mock.Of<ILogger<CommunicationService>>(),
+            Mock.Of<INotificationOutboxWriter>());
     }
 
     private static ChatMessageLink LinkRow(Guid conversationId, Guid senderUserId, long sequence, string url)

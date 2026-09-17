@@ -22,6 +22,7 @@ public sealed class CommunicationInteractionTests
     private readonly Mock<IUserRepository> _users = new();
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
     private readonly Mock<IDateTime> _dateTime = new();
+    private readonly Mock<INotificationOutboxWriter> _notifications = new();
     private readonly DateTime _now = new(2026, 9, 16, 4, 0, 0, DateTimeKind.Utc);
 
     public CommunicationInteractionTests()
@@ -35,6 +36,10 @@ public sealed class CommunicationInteractionTests
         _unitOfWork.Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
         _repo.Setup(x => x.ListHiddenMessageIdsAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new HashSet<Guid>());
+        _repo.Setup(x => x.AddMentionAsync(It.IsAny<ChatMessageMention>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        _notifications.Setup(x => x.EnqueueAsync(It.IsAny<NotificationOutboxEnqueueCommand>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
     }
 
     [Fact]
@@ -74,6 +79,125 @@ public sealed class CommunicationInteractionTests
 
         var ex = await act.Should().ThrowAsync<ConflictException>();
         ex.Which.Code.Should().Be("Chat.MentionRecipientUnavailable");
+    }
+
+    [Fact]
+    public async Task SendMessage_NamedMention_EnqueuesChatInbox()
+    {
+        var teacherUserId = Guid.NewGuid();
+        var studentUserId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var conversationId = Guid.NewGuid();
+        var teacher = CreateTeacherUser(teacherUserId);
+        var conversation = ClassConversation(conversationId, classId);
+
+        SetupClass(classId, teacher);
+        SetupSendable(conversation, teacherUserId);
+        _repo.Setup(x => x.GetActiveStudentsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new ChatActiveStudentContext(Guid.NewGuid(), studentUserId, Guid.NewGuid(), "Minh")]);
+        _repo.Setup(x => x.GetUserDirectoryAsync(It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<Guid, (string FullName, string RoleName)>
+            {
+                [studentUserId] = ("Minh", RoleNames.Student),
+                [teacherUserId] = ("Cô Lan", RoleNames.Teacher)
+            });
+
+        await CreateSut(teacher).SendMessageAsync(new SendChatMessageInput(
+            conversationId,
+            Guid.NewGuid(),
+            string.Empty,
+            null,
+            [new ChatContentPartDto("text", "Chào "), new ChatContentPartDto("mention", null, studentUserId)]));
+
+        _repo.Verify(x => x.AddMentionAsync(
+            It.Is<ChatMessageMention>(item => item.MentionedUserId == studentUserId),
+            It.IsAny<CancellationToken>()), Times.Once);
+        _notifications.Verify(x => x.EnqueueAsync(
+            It.Is<NotificationOutboxEnqueueCommand>(command =>
+                command.EventType == NotificationEventTypes.ChatMentioned
+                && command.Category == NotificationCategory.Chat
+                && command.ConversationId == conversationId
+                && command.ClassId == classId
+                && command.RecipientUserIds.Single() == studentUserId),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task SendMessage_MentionAllInClass_ExpandsEligibleMembers()
+    {
+        var teacherUserId = Guid.NewGuid();
+        var studentA = Guid.NewGuid();
+        var studentB = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var conversationId = Guid.NewGuid();
+        var teacher = CreateTeacherUser(teacherUserId);
+        var conversation = ClassConversation(conversationId, classId);
+
+        SetupClass(classId, teacher);
+        SetupSendable(conversation, teacherUserId);
+        _repo.Setup(x => x.GetActiveStudentsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                new ChatActiveStudentContext(Guid.NewGuid(), studentA, Guid.NewGuid(), "An"),
+                new ChatActiveStudentContext(Guid.NewGuid(), studentB, Guid.NewGuid(), "Bình")
+            ]);
+        _repo.Setup(x => x.GetUserDirectoryAsync(It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<Guid, (string FullName, string RoleName)>
+            {
+                [teacherUserId] = ("Cô Lan", RoleNames.Teacher)
+            });
+
+        await CreateSut(teacher).SendMessageAsync(new SendChatMessageInput(
+            conversationId,
+            Guid.NewGuid(),
+            string.Empty,
+            null,
+            [new ChatContentPartDto("mentionAll"), new ChatContentPartDto("text", " họp nhé")]));
+
+        _repo.Verify(x => x.AddMentionAsync(It.IsAny<ChatMessageMention>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
+        _repo.Verify(x => x.AddMentionAsync(
+            It.Is<ChatMessageMention>(item => item.MentionedUserId == studentA),
+            It.IsAny<CancellationToken>()), Times.Once);
+        _repo.Verify(x => x.AddMentionAsync(
+            It.Is<ChatMessageMention>(item => item.MentionedUserId == studentB),
+            It.IsAny<CancellationToken>()), Times.Once);
+        _notifications.Verify(x => x.EnqueueAsync(
+            It.Is<NotificationOutboxEnqueueCommand>(command =>
+                command.EventType == NotificationEventTypes.ChatMentioned
+                && command.RecipientUserIds.Count == 2
+                && command.RecipientUserIds.Contains(studentA)
+                && command.RecipientUserIds.Contains(studentB)
+                && !command.RecipientUserIds.Contains(teacherUserId)),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task SendMessage_MentionAllInDirect_ThrowsNotAllowed()
+    {
+        var teacherUserId = Guid.NewGuid();
+        var studentUserId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var conversationId = Guid.NewGuid();
+        var teacher = CreateTeacherUser(teacherUserId);
+        var conversation = DirectConversation(conversationId, classId, teacherUserId, studentUserId);
+
+        SetupClass(classId, teacher);
+        SetupSendable(conversation, teacherUserId);
+        _repo.Setup(x => x.GetActiveStudentsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new ChatActiveStudentContext(Guid.NewGuid(), studentUserId, Guid.NewGuid(), "Minh")]);
+
+        var act = () => CreateSut(teacher).SendMessageAsync(new SendChatMessageInput(
+            conversationId,
+            Guid.NewGuid(),
+            string.Empty,
+            null,
+            [new ChatContentPartDto("mentionAll")]));
+
+        var ex = await act.Should().ThrowAsync<ConflictException>();
+        ex.Which.Code.Should().Be("Chat.MentionAllNotAllowed");
+        _notifications.Verify(
+            x => x.EnqueueAsync(It.IsAny<NotificationOutboxEnqueueCommand>(), It.IsAny<CancellationToken>()),
+            Times.Never);
     }
 
     [Fact]
@@ -221,7 +345,25 @@ public sealed class CommunicationInteractionTests
             new UpdateChatReadStateInputValidator(),
             new ListChatAttachmentsInputValidator(),
             new ListChatLinksInputValidator(),
-            Mock.Of<ILogger<CommunicationService>>());
+            Mock.Of<ILogger<CommunicationService>>(),
+            _notifications.Object);
+    }
+
+    private void SetupSendable(ChatConversation conversation, Guid userId)
+    {
+        _repo.Setup(x => x.GetConversationForUpdateAsync(conversation.ConversationId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(conversation);
+        _repo.Setup(x => x.GetMessageByClientIdAsync(
+                conversation.ConversationId, userId, It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ChatMessage?)null);
+        _repo.Setup(x => x.GetPeriodsForUserAsync(conversation.ConversationId, userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([OpenPeriod(conversation.ConversationId, userId)]);
+        _repo.Setup(x => x.GetPeriodsAsync(conversation.ConversationId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([OpenPeriod(conversation.ConversationId, userId)]);
+        _repo.Setup(x => x.AddMessageAsync(It.IsAny<ChatMessage>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        _repo.Setup(x => x.AddOutboxAsync(It.IsAny<ChatOutbox>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
     }
 
     private void SetupClass(Guid classId, User teacher)
@@ -245,6 +387,22 @@ public sealed class CommunicationInteractionTests
             Kind = ChatConversationKind.Class.ToString(),
             Status = ChatConversationStatus.Open.ToString(),
             LastSequence = 4
+        };
+
+    private static ChatConversation DirectConversation(
+        Guid conversationId,
+        Guid classId,
+        Guid teacherUserId,
+        Guid studentUserId)
+        => new()
+        {
+            ConversationId = conversationId,
+            ClassId = classId,
+            Kind = ChatConversationKind.Direct.ToString(),
+            TeacherUserId = teacherUserId,
+            StudentUserId = studentUserId,
+            Status = ChatConversationStatus.Open.ToString(),
+            LastSequence = 2
         };
 
     private static ChatMembershipPeriod OpenPeriod(Guid conversationId, Guid userId)

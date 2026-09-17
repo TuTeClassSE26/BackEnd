@@ -44,6 +44,8 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         "UX_ChatMessagePins_ConversationId_Slot";
     private const string ChatPinMessageUniqueConstraint =
         "UX_ChatMessagePins_ConversationId_MessageId";
+    private const string ChatUserPreferencesUniqueConstraint =
+        "UX_ChatUserPreferences_UserId";
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
@@ -100,6 +102,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<ChatMessageUserState> ChatMessageUserStates => Set<ChatMessageUserState>();
     public DbSet<ChatMessagePin> ChatMessagePins => Set<ChatMessagePin>();
     public DbSet<ChatMessageLink> ChatMessageLinks => Set<ChatMessageLink>();
+    public DbSet<ChatUserPreferences> ChatUserPreferences => Set<ChatUserPreferences>();
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<NotificationOutbox> NotificationOutbox => Set<NotificationOutbox>();
     public DbSet<NotificationTemplate> NotificationTemplates => Set<NotificationTemplate>();
@@ -239,6 +242,12 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             throw new ConflictException(
                 "This message is already pinned.",
                 "Chat.DuplicatePin");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatUserPreferencesUniqueConstraint))
+        {
+            throw new ConflictException(
+                "Chat preferences already exist.",
+                "Chat.DuplicateUserPreferences");
         }
     }
 

@@ -16,3 +16,7 @@ public sealed record SetChatReactionRequest(string EmojiCode);
 
 public sealed record UpdateChatReadStateRequest(
     long LastReadSequence);
+
+public sealed record UpdateChatUserPreferencesRequest(
+    bool SoundEnabled,
+    bool DoNotDisturb);

@@ -11,4 +11,5 @@ public static class NotificationEventTypes
     public const string ScheduleRestored = "schedule.restored";
     public const string AssignmentPublished = "assignment.published";
     public const string SubmissionSubmitted = "submission.submitted";
+    public const string ChatMentioned = "chat.mentioned";
 }

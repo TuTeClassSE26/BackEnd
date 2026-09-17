@@ -114,6 +114,10 @@ public sealed class SendChatMessageInputValidator : AbstractValidator<SendChatMe
                 || parts.Count(part => string.Equals(part.Type, ChatContentParts.MentionType, StringComparison.OrdinalIgnoreCase)
                     && part.UserId.HasValue) <= MaxMentions)
             .WithMessage($"A message can mention at most {MaxMentions} people.");
+        RuleFor(x => x.ContentParts)
+            .Must(parts => parts is null
+                || parts.Count(part => string.Equals(part.Type, ChatContentParts.MentionAllType, StringComparison.OrdinalIgnoreCase)) <= 1)
+            .WithMessage("A message can mention everyone at most once.");
         RuleFor(x => x)
             .Must(x => !string.IsNullOrWhiteSpace(x.Text)
                 || (x.AttachmentIds is { Count: > 0 })
