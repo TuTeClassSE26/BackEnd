@@ -1,5 +1,14 @@
 # TuteClass Backend — Vai trò từng tầng / folder
 
+## Module Subscriptions (2026-09-18)
+
+- Domain: `Entities/Subscriptions/` — ServicePlan, SubscriptionOrder, SubscriptionPayment, TeacherSubscription; enum trong `Enums/`.
+- Application: `Services/Subscriptions/` gồm SubscriptionService (quyền/gói) và SubscriptionPaymentService (mua/đối soát), Models/Validators. Repository interfaces trong `IRepository/` theo aggregate; payment thuộc order aggregate.
+- Port `Common/Interfaces/IPaymentGateway`; models port tại `Common/Models/Payments/`.
+- Infrastructure: `Configurations/Subscriptions/`, repositories, `ExternalServices/PayOS/`, `BackgroundJobs/SubscriptionPaymentReconciliationWorker` (chỉ gọi Application Service), `ServicePlanSeeder` order 25.
+- API: một `SubscriptionsController`, request contracts ở `Contracts/Subscriptions/`. Không tạo Billing; Tuition giữ VietQR và xác nhận thủ công.
+- Chi tiết vận hành và API: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).
+
 ## Dependency rule
 
 API → Application ← Infrastructure  

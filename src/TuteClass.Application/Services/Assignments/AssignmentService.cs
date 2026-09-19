@@ -28,7 +28,8 @@ public sealed partial class AssignmentService(
     IObjectStorageService objectStorageService,
     IOptions<ObjectStorageOptions> storageOptions,
     ILogger<AssignmentService> logger,
-    INotificationOutboxWriter notificationOutboxWriter) : IAssignmentService
+    INotificationOutboxWriter notificationOutboxWriter,
+    TuteClass.Application.Services.Subscriptions.ISubscriptionService subscriptionService) : IAssignmentService
 {
     public async Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(
         Guid classId,

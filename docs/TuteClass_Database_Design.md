@@ -168,7 +168,7 @@ Hồ sơ mở rộng cho giáo viên — bio, gói VIP, thông tin ngân hàng n
 | TeacherId | uuid PK | Khóa chính |
 | UserId | uuid FK | User tương ứng (1-1) |
 | Bio | text null | Giới thiệu |
-| IsVip | boolean | Gói VIP |
+| IsVip | boolean | Cờ cũ; quyền AI hiện xác định từ TeacherSubscriptions còn hiệu lực (mục 22) |
 | BankAccountNumber | varchar(50) null | Số tài khoản ngân hàng (STK) |
 | BankName | varchar(100) null | Tên ngân hàng |
 | BankAccountHolderName | varchar(255) null | Tên chủ tài khoản |
@@ -2649,6 +2649,10 @@ Các bảng đã bổ sung cho kho bài tập và chống gian lận: `Assignmen
 - Attendance
 - TuitionInvoices
 - TuitionPayments
+- ServicePlans
+- SubscriptionOrders
+- SubscriptionPayments
+- TeacherSubscriptions
 - LearningMaterials
 - Assignments
 - AssignmentAttachments
@@ -2684,3 +2688,134 @@ Các bảng đã bổ sung cho kho bài tập và chống gian lận: `Assignmen
 - PracticeQuizzes / PracticeQuestions / StudentPracticeHistory (quiz tự luyện của học sinh — khác ngân hàng đề GV)
 - GradeHistories
 - SubmissionAttempts (nộp bài tập thường nhiều lần, nếu cần tách khỏi model hiện tại)
+# 22. Teacher Subscriptions — Gói dịch vụ giáo viên
+
+Nguồn schema: migration `20260918043751_AddTeacherSubscriptions`, entity và EF configuration trong module `Subscriptions`. Migration này **chỉ thêm** bốn bảng và một sequence, không thêm/sửa cột của bảng cũ. Tài liệu mô tả schema trong code, không khẳng định migration đã áp dụng vào database đang chạy.
+
+## 22.1 ServicePlans
+
+Danh mục Free/Tháng/Năm. Kế thừa `AuditableEntity`.
+
+| Field | Type | Description |
+|---|---|---|
+| ServicePlanId | uuid PK | Mã gói |
+| Code | varchar(16) | Free, Monthly, Yearly; enum lưu dạng chuỗi |
+| Name | varchar(100) | Tên hiển thị |
+| PriceVnd | integer | Giá VND nguyên |
+| DurationMonths | integer | Free = 0, Monthly = 1, Yearly = 12 |
+| AllowsAi | boolean | Free = false; hai gói trả phí = true |
+| IsAvailable | boolean | Trạng thái mở bán |
+
+`CK_ServicePlans_Values`: PriceVnd >= 0; mã/thời hạn/quyền AI phải đúng tổ hợp trên; gói trả phí mở bán phải có PriceVnd > 0; Free luôn có giá 0. Bản ghi seed và GUID xem mục 6.13 của [DATABASE_SEEDING.md](DATABASE_SEEDING.md).
+
+## 22.2 SubscriptionOrders
+
+Đơn mua/gia hạn của giáo viên. Kế thừa `SoftDeletableEntity`.
+
+| Field | Type | Description |
+|---|---|---|
+| SubscriptionOrderId | uuid PK | Mã đơn nội bộ |
+| TeacherId | uuid FK | TeacherProfiles.TeacherId |
+| ServicePlanId | uuid FK | ServicePlans.ServicePlanId |
+| RequestId | uuid | Khóa retry do client tạo; duy nhất theo giáo viên |
+| OrderCode | bigint | Mã đơn gửi PayOS, lấy từ sequence |
+| PlanCode | varchar(16) | Bản chụp mã gói lúc mua |
+| AmountVnd | integer | Bản chụp giá lúc mua |
+| DurationMonths | integer | Bản chụp thời hạn lúc mua |
+| AllowsAi | boolean | Bản chụp quyền AI lúc mua |
+| Status | varchar(24) | Trạng thái đơn, xem bên dưới |
+| PaymentLinkId | varchar(100) null | Mã link PayOS |
+| CheckoutUrl | varchar(2048) null | URL thanh toán |
+| ExpiresAt | timestamptz | Hạn thanh toán |
+| PaidAt | timestamptz null | Thời điểm thanh toán được chấp nhận |
+| LastCheckedAt | timestamptz null | Lần đối soát gần nhất |
+| ReviewReason | varchar(100) null | Lý do cần đối soát |
+
+`CK_SubscriptionOrders_Values`: AmountVnd > 0, DurationMonths IN (1, 12). Việc không cho mua Free và kiểm tra gói đang mở bán nằm ở Application.
+
+| Status | Ý nghĩa |
+|---|---|
+| Creating | Đơn đã lưu, đang tạo hoặc khôi phục link PayOS |
+| Pending | Đang chờ thanh toán |
+| Paid | Đã xác nhận thanh toán và cấp kỳ sử dụng |
+| Cancelled | Link đã hủy |
+| Expired | Đơn/link hết hạn |
+| NeedsReview | Có tiền nhưng cần đối soát, chưa tự cấp quyền |
+
+Enum nằm ở `Domain/Enums/SubscriptionOrderStatus.cs`; cột lưu chuỗi, chưa có CHECK riêng cho enum. ReviewReason hiện có: LATE_PAYMENT, PAYMENT_AMOUNT_MISMATCH, PARTIAL_OR_UNSETTLED_PAYMENT. Giao dịch hợp lệ có thể được xác nhận sau trạng thái Cancelled/Expired; không xem hai trạng thái này là bằng chứng chưa nhận tiền.
+
+## 22.3 SubscriptionPayments
+
+Các giao dịch ngân hàng của đơn PayOS. Kế thừa `SoftDeletableEntity`; không dùng bảng TuitionPayments.
+
+| Field | Type | Description |
+|---|---|---|
+| SubscriptionPaymentId | uuid PK | Mã bản ghi giao dịch |
+| SubscriptionOrderId | uuid FK | SubscriptionOrders.SubscriptionOrderId |
+| Reference | varchar(150) | Mã tham chiếu giao dịch, duy nhất toàn lịch sử |
+| AmountVnd | bigint | Số tiền thực nhận của giao dịch |
+| Currency | varchar(10) | Tiền tệ; nghiệp vụ hiện chấp nhận VND |
+| PaidAt | timestamptz | Thời điểm giao dịch ngân hàng |
+
+Một đơn có thể có nhiều giao dịch. Bảng giữ số tiền thực nhận để đối soát; kiểm tra tổng tiền, tiền tệ và hạn thanh toán thuộc Application, không phải CHECK constraint của bảng này.
+
+## 22.4 TeacherSubscriptions
+
+Các kỳ sử dụng được cấp từ đơn đã thanh toán. Kế thừa `SoftDeletableEntity`.
+
+| Field | Type | Description |
+|---|---|---|
+| TeacherSubscriptionId | uuid PK | Mã kỳ sử dụng |
+| TeacherId | uuid FK | TeacherProfiles.TeacherId |
+| SubscriptionOrderId | uuid FK, unique | Đơn nguồn; tối đa một kỳ cho mỗi đơn |
+| PlanCode | varchar(16) | Mã gói đã cấp |
+| AllowsAi | boolean | Quyền AI đã cấp |
+| StartsAt | timestamptz | Bắt đầu, tính cả thời điểm này |
+| EndsAt | timestamptz | Kết thúc, không tính thời điểm này |
+
+`CK_TeacherSubscriptions_Period`: EndsAt > StartsAt. Không có cột Status: kỳ hiện tại/tương lai/hết hạn được suy ra từ thời gian. Bắt đầu kỳ mới = max(now UTC, EndsAt cuối cùng còn hiệu lực/đã xếp lịch); kết thúc tính bằng AddMonths(DurationMonths). Không có kỳ đang hiệu lực thì giáo viên dùng Free, không cần bản ghi subscription Free.
+
+## 22.5 Audit và quan hệ
+
+Cả bốn bảng có IsDeleted (boolean), DeletedAt (timestamptz null), DeletedByUserId (uuid null), CreatedAt (timestamptz), UpdatedAt (timestamptz null). **Chỉ ServicePlans** có thêm CreatedByUserId và UpdatedByUserId (uuid null). Các cột user audit không được migration này khai báo FK. Không có API xóa dữ liệu thanh toán.
+
+```text
+TeacherProfiles (1) ── (N) SubscriptionOrders
+ServicePlans (1) ── (N) SubscriptionOrders
+SubscriptionOrders (1) ── (N) SubscriptionPayments
+SubscriptionOrders (1) ── (0..1) TeacherSubscriptions
+TeacherProfiles (1) ── (N) TeacherSubscriptions
+```
+
+Tất cả FK trên dùng DeleteBehavior.Restrict. TeacherSubscriptions không có FK trực tiếp tới ServicePlans; mã gói được chụp từ đơn nguồn. Thời gian lưu UTC, giá dùng số nguyên VND.
+
+## 22.6 Index và sequence
+
+Tên index dưới đây khớp migration:
+
+| Index | Cột | Ràng buộc/filter |
+|---|---|---|
+| IX_ServicePlans_Code | Code | Unique toàn lịch sử |
+| IX_SubscriptionOrders_OrderCode | OrderCode | Unique toàn lịch sử |
+| IX_SubscriptionOrders_PaymentLinkId | PaymentLinkId | Unique khi khác NULL; cho phép nhiều NULL |
+| IX_SubscriptionOrders_TeacherId_RequestId | TeacherId, RequestId | Unique toàn lịch sử |
+| IX_SubscriptionOrders_ServicePlanId | ServicePlanId | Index FK |
+| IX_SubscriptionOrders_Status_LastCheckedAt | Status, LastCheckedAt | Đối soát |
+| IX_SubscriptionPayments_Reference | Reference | Unique toàn lịch sử |
+| IX_SubscriptionPayments_SubscriptionOrderId | SubscriptionOrderId | Index FK |
+| IX_TeacherSubscriptions_SubscriptionOrderId | SubscriptionOrderId | Unique toàn lịch sử |
+| IX_TeacherSubscriptions_TeacherId_EndsAt | TeacherId, EndsAt | WHERE IsDeleted = false |
+
+Unique thanh toán **không lọc IsDeleted**, để xóa mềm không cho tái dùng mã giao dịch hoặc cấp lại cùng đơn. Đây là ngoại lệ có chủ đích của quy ước partial unique index tại mục 2.3.
+
+Sequence PostgreSQL `SubscriptionOrderCodes`: bigint, bắt đầu 1000000000, tăng 1, tối đa 9007199254740991, không cycle. Repository lấy nextval khi tạo đơn; OrderCode không có default nextval trên cột.
+
+## 22.7 Ảnh hưởng tới dữ liệu và nghiệp vụ hiện có
+
+- TeacherProfiles.IsVip giữ nguyên schema; quyền AI dùng TeacherSubscriptions còn hiệu lực, không dùng cờ này.
+- TuitionInvoices/TuitionPayments giữ luồng học phí VietQR, xác nhận thủ công giữa học sinh và giáo viên.
+- AIRequests/AIUsageLimits giữ nguyên schema; chưa triển khai đếm lượt hoặc hạn mức lưu trữ.
+- Migration chỉ tạo schema; ServicePlanSeeder bổ sung catalog. Không tạo đơn, giao dịch hoặc kỳ trả phí giả cho giáo viên hiện có.
+- Transaction Read Committed + khóa TeacherProfiles FOR UPDATE tuần tự hóa việc ghi đơn/cấp kỳ theo giáo viên. Giao dịch và kỳ sử dụng được commit cùng nhau; unique index bảo vệ việc cấp trùng.
+
+Chi tiết API và vận hành: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).

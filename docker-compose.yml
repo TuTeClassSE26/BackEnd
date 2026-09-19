@@ -12,6 +12,12 @@ services:
       - "8080:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
+      PayOS__Enabled: "${PayOS__Enabled:-false}"
+      PayOS__ClientId: "${PayOS__ClientId:-}"
+      PayOS__ApiKey: "${PayOS__ApiKey:-}"
+      PayOS__ChecksumKey: "${PayOS__ChecksumKey:-}"
+      PayOS__ReturnUrl: "${PayOS__ReturnUrl:-}"
+      PayOS__CancelUrl: "${PayOS__CancelUrl:-}"
       ConnectionStrings__DefaultConnection: "${DOCKER_CONNECTION_STRING}"
       ConnectionStrings__Redis: "${DOCKER_REDIS_CONNECTION}"
       AiService__BaseUrl: "${DOCKER_AI_SERVICE_BASE_URL}"
