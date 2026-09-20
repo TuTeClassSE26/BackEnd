@@ -72,4 +72,16 @@ public interface IAssignmentRepository
     Task AddStudentAnswerAsync(StudentAnswer answer, CancellationToken cancellationToken = default);
 
     void UpdateStudentAnswer(StudentAnswer answer);
+
+    Task<AssignmentSubmission?> GetSubmissionByIdAsync(Guid submissionId, CancellationToken cancellationToken = default);
+
+    Task<AssignmentSubmission?> GetSubmissionByAssignmentAndStudentAsync(Guid assignmentId, Guid studentId, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<AssignmentSubmission>> GetSubmissionsByAssignmentAsync(Guid assignmentId, CancellationToken cancellationToken = default);
+
+    Task AddSubmissionAsync(AssignmentSubmission submission, CancellationToken cancellationToken = default);
+
+    void UpdateSubmission(AssignmentSubmission submission);
+
+    Task<IReadOnlyList<AssignmentAttempt>> GetAttemptsByAssignmentAsync(Guid assignmentId, bool includeDetails = false, CancellationToken cancellationToken = default);
 }
