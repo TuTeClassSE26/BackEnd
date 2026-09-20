@@ -88,7 +88,7 @@ Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`Teach
 | 40 | `ClassSeeder` | Lớp demo + ClassStudents |
 | 45 | `ClassWorkspaceSeeder` | ClassNotes + ClassTodos (Overview) |
 | 50 | `ScheduleSeeder` | SchedulePatterns + ClassSessions + Lessons + Attendance demo |
-| 55 | `ExamImportReviewSeeder` | ReviewRequired import job + MinIO `result.json` (wizard không cần AI) |
+| 55 | `ExamImportReviewSeeder` | ReviewRequired import job + S3 `result.json` (wizard không cần AI) |
 | 60 | `AssignmentSeeder` | Published exam + Draft assignment (link `importJobId`) trên Toán 9A |
 
 Thêm seeder mới: tạo class `IDataSeeder`, đăng ký DI, cập nhật bảng này + section 6.
@@ -359,7 +359,7 @@ Exam import (upload/review/verify/publish) **có** seed ReviewRequired job (sect
 | Draft session | `ScheduleTestEditableSessionId` (tab Theo buổi) |
 | Job status | `ReviewRequired` |
 | Job → AssignmentId | = draft id (list API trả `importJobId`) |
-| Artifact | MinIO `imports/{jobId}/result.json` (3 MCQ) |
+| Artifact | S3 `imports/{jobId}/result.json` (3 MCQ) |
 
 FE smoke:
 

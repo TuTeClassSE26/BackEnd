@@ -5,7 +5,7 @@ using TuteClass.Application.Services.Assignments.Models.AiContracts;
 
 namespace TuteClass.Infrastructure.Messaging;
 
-public sealed class ExamImportEventMessageProcessor(IExamImportEventService eventService)
+public sealed class ExamImportEventMessageProcessor(IAssignmentService eventService)
     : IExamImportEventMessageProcessor
 {
     public async Task ProcessAsync(
@@ -32,6 +32,18 @@ public sealed class ExamImportEventMessageProcessor(IExamImportEventService even
             case ExamImportAiContract.FailedRoutingKey:
                 await eventService.HandleFailedEventAsync(
                     DeserializeRequired<ExamImportFailedEvent>(body),
+                    cancellationToken);
+                break;
+
+            case QuestionEditAiContract.CompletedRoutingKey:
+                await eventService.HandleQuestionEditCompletedEventAsync(
+                    DeserializeRequired<QuestionEditCompletedEvent>(body),
+                    cancellationToken);
+                break;
+
+            case QuestionEditAiContract.FailedRoutingKey:
+                await eventService.HandleQuestionEditFailedEventAsync(
+                    DeserializeRequired<QuestionEditFailedEvent>(body),
                     cancellationToken);
                 break;
 

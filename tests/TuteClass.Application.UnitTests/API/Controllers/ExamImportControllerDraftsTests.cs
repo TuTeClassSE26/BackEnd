@@ -1,7 +1,7 @@
 using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
-using TuteClass.API.Contracts.ExamImports;
+using TuteClass.API.Contracts.Assignments;
 using TuteClass.API.Controllers;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;

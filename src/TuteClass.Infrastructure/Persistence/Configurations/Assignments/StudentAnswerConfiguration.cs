@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Assignments;
 
@@ -20,5 +20,10 @@ public class StudentAnswerConfiguration : IEntityTypeConfiguration<StudentAnswer
             .IsUnique()
             .HasDatabaseName("UX_StudentAnswers_AttemptId_QuestionId")
             .HasFilter("\"IsDeleted\" = false");
+
+        builder.HasMany(a => a.Attachments)
+            .WithOne(attachment => attachment.Answer)
+            .HasForeignKey(attachment => attachment.AnswerId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

@@ -23,8 +23,7 @@ public sealed class GradingService : IGradingService
             if (IsEssay(question))
             {
                 // Essay is never auto-scored; leave Score/Feedback for manual grading.
-                if (!answerMap.TryGetValue(question.QuestionId, out var essayAnswer) ||
-                    string.IsNullOrWhiteSpace(essayAnswer.AnswerText))
+                if (!HasEssayResponse(answerMap, question.QuestionId))
                 {
                     unansweredCount++;
                 }
@@ -91,4 +90,21 @@ public sealed class GradingService : IGradingService
 
     private static bool IsEssay(AssignmentQuestion question) =>
         string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase);
+
+    private static bool HasEssayResponse(
+        IReadOnlyDictionary<Guid, StudentAnswer> answerMap,
+        Guid questionId)
+    {
+        if (!answerMap.TryGetValue(questionId, out var essayAnswer))
+        {
+            return false;
+        }
+
+        if (!string.IsNullOrWhiteSpace(essayAnswer.AnswerText))
+        {
+            return true;
+        }
+
+        return essayAnswer.Attachments.Any(attachment => !attachment.IsDeleted);
+    }
 }

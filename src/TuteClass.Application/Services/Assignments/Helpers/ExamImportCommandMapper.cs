@@ -1,5 +1,4 @@
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
-using TuteClass.Domain.Entities.ExamImports;
 
 namespace TuteClass.Application.Services.Assignments.Helpers;
 
