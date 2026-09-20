@@ -8,10 +8,10 @@ using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Validators;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Persistence.Seeders;
+using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.UnitTests.Infrastructure.Persistence.Seeders;
 

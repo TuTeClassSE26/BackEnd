@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using TuteClass.API.Contracts.ExamImports;
+using TuteClass.API.Contracts.Assignments;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;

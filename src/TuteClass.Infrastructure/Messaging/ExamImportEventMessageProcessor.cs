@@ -5,7 +5,7 @@ using TuteClass.Application.Services.Assignments.Models.AiContracts;
 
 namespace TuteClass.Infrastructure.Messaging;
 
-public sealed class ExamImportEventMessageProcessor(IExamImportEventService eventService)
+public sealed class ExamImportEventMessageProcessor(IAssignmentService eventService)
     : IExamImportEventMessageProcessor
 {
     public async Task ProcessAsync(

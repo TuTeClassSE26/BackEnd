@@ -8,19 +8,12 @@ using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Application.Services.Assignments.Validators;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Assignments;
 
-public sealed class ExamImportEventService(
-    IExamImportJobRepository examImportJobRepository,
-    IProcessedEventRepository processedEventRepository,
-    IUnitOfWork unitOfWork,
-    IObjectStorageService objectStorageService,
-    IOptions<ObjectStorageOptions> storageOptions,
-    ILogger<ExamImportEventService> logger) : IExamImportEventService
+public sealed partial class AssignmentService
 {
     private static readonly IReadOnlyDictionary<string, int> StageOrder =
         new Dictionary<string, int>(StringComparer.Ordinal)

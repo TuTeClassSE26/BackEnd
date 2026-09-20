@@ -4,7 +4,6 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
 

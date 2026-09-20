@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace TuteClass.API.Contracts.StudentExams;
+namespace TuteClass.API.Contracts.Assignments;
 
 public sealed record StudentExamSummaryResponse(
     Guid ExamId,

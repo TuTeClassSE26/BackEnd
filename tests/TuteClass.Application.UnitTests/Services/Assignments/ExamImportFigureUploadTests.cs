@@ -9,9 +9,9 @@ using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.UnitTests.TestHelpers;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
+using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.UnitTests.Services.Assignments;
 

@@ -4,7 +4,7 @@ using TuteClass.Domain.Entities.Subjects;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Domain.Entities.ExamImports;
+namespace TuteClass.Domain.Entities.Assignments;
 
 public class ExamImportJob : AuditableEntity
 {

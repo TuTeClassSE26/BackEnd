@@ -7,8 +7,9 @@ using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
-using TuteClass.Domain.Entities.ExamImports;
+using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Messaging;
+using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.UnitTests.Services.Assignments;
 
@@ -18,7 +19,7 @@ public sealed class ExamImportQuestionEditEventTests
     private readonly Mock<IProcessedEventRepository> _processed = new();
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
     private readonly Mock<IApplicationTransaction> _transaction = new();
-    private readonly ExamImportEventService _service;
+    private readonly AssignmentService _service;
 
     public ExamImportQuestionEditEventTests()
     {
@@ -26,13 +27,16 @@ public sealed class ExamImportQuestionEditEventTests
         _unitOfWork.Setup(u => u.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
         _processed.Setup(p => p.AddAsync(It.IsAny<ProcessedEvent>(), It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
         _transaction.Setup(t => t.CommitAsync(It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
-        _service = new ExamImportEventService(
-            _jobs.Object,
-            _processed.Object,
-            _unitOfWork.Object,
-            Mock.Of<IObjectStorageService>(),
-            Microsoft.Extensions.Options.Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
-            Mock.Of<ILogger<ExamImportEventService>>());
+        _service = AssignmentServiceFactory.Create(
+            Mock.Of<ICurrentUser>(),
+            Mock.Of<IUserRepository>(),
+            Mock.Of<IAssignmentRepository>(),
+            examImportJobRepository: _jobs.Object,
+            unitOfWork: _unitOfWork.Object,
+            objectStorageService: Mock.Of<IObjectStorageService>(),
+            storageOptions: Microsoft.Extensions.Options.Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
+            logger: Mock.Of<ILogger<AssignmentService>>(),
+            processedEventRepository: _processed.Object);
     }
 
     [Fact]

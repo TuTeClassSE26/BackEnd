@@ -7,11 +7,11 @@ using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.BackgroundServices;
 using TuteClass.Infrastructure.Messaging;
+using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.UnitTests.Infrastructure.BackgroundServices;
 

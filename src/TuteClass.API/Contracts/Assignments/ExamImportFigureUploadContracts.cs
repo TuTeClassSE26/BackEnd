@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Http;
 
-namespace TuteClass.API.Contracts.ExamImports;
+namespace TuteClass.API.Contracts.Assignments;
 
 public sealed record ExamImportFigureUploadRequest(IFormFile? File);
 

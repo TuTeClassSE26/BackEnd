@@ -79,7 +79,7 @@ public sealed class OutboxProcessor(
                 options.OutboxMaxRetryCount,
                 TimeSpan.FromSeconds(options.OutboxRetryDelaySeconds));
 
-            TuteClass.Domain.Entities.ExamImports.ExamImportJob? job = null;
+            TuteClass.Domain.Entities.Assignments.ExamImportJob? job = null;
             if (message.Status == OutboxMessageStatus.Failed &&
                 !string.Equals(message.EventType, QuestionEditAiContract.EventType, StringComparison.Ordinal) &&
                 !string.Equals(message.EventType, DocumentPreviewAiContract.EventType, StringComparison.Ordinal) &&
@@ -109,7 +109,7 @@ public sealed class OutboxProcessor(
 
     private async Task PersistOutcomeAsync(
         OutboxMessage message,
-        TuteClass.Domain.Entities.ExamImports.ExamImportJob? job,
+        TuteClass.Domain.Entities.Assignments.ExamImportJob? job,
         CancellationToken cancellationToken)
     {
         await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);

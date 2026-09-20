@@ -1,6 +1,6 @@
 using FluentAssertions;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Enums;
+using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.UnitTests.Services.Assignments;
 

@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 

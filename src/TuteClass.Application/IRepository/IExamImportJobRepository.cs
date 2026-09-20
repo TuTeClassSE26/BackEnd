@@ -1,4 +1,3 @@
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.IRepository;

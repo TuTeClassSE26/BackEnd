@@ -9,13 +9,15 @@ using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
+using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Infrastructure.Messaging;
+using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.UnitTests.Infrastructure.Messaging;
 
 public sealed class ExamImportEventMessageProcessorTests
 {
-    private readonly Mock<IExamImportEventService> _eventServiceMock = new();
+    private readonly Mock<IAssignmentService> _eventServiceMock = new();
     private readonly ExamImportEventMessageProcessor _processor;
 
     public ExamImportEventMessageProcessorTests()
@@ -340,13 +342,16 @@ public sealed class ExamImportEventMessageProcessorTests
 
     private static ExamImportEventMessageProcessor CreateValidatingProcessor()
     {
-        var eventService = new ExamImportEventService(
-            Mock.Of<IExamImportJobRepository>(),
-            Mock.Of<IProcessedEventRepository>(),
-            Mock.Of<IUnitOfWork>(),
-            Mock.Of<IObjectStorageService>(),
-            Microsoft.Extensions.Options.Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
-            Mock.Of<ILogger<ExamImportEventService>>());
+        var eventService = AssignmentServiceFactory.Create(
+            Mock.Of<ICurrentUser>(),
+            Mock.Of<IUserRepository>(),
+            Mock.Of<IAssignmentRepository>(),
+            examImportJobRepository: Mock.Of<IExamImportJobRepository>(),
+            unitOfWork: Mock.Of<IUnitOfWork>(),
+            objectStorageService: Mock.Of<IObjectStorageService>(),
+            storageOptions: Microsoft.Extensions.Options.Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
+            logger: Mock.Of<ILogger<AssignmentService>>(),
+            processedEventRepository: Mock.Of<IProcessedEventRepository>());
         return new ExamImportEventMessageProcessor(eventService);
     }
 

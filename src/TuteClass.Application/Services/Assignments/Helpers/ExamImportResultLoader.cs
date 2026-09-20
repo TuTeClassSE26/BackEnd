@@ -8,7 +8,6 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Validators;
-using TuteClass.Domain.Entities.ExamImports;
 
 namespace TuteClass.Application.Services.Assignments.Helpers;
 

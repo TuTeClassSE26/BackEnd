@@ -1,5 +1,5 @@
 using System.Reflection;
-using TuteClass.API.Contracts.StudentExams;
+using TuteClass.API.Contracts.Assignments;
 using FluentAssertions;
 using Moq;
 using TuteClass.Application.Common.Exceptions;
@@ -9,7 +9,6 @@ using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Assignments;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
 

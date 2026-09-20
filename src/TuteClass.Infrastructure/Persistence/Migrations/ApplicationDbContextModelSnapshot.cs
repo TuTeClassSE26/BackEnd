@@ -1315,7 +1315,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("NotificationTemplates", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportJob", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ExamImportJob", b =>
                 {
                     b.Property<Guid>("JobId")
                         .ValueGeneratedOnAdd()
@@ -1456,7 +1456,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportQuestionAiEdit", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ExamImportQuestionAiEdit", b =>
                 {
                     b.Property<Guid>("EditId")
                         .ValueGeneratedOnAdd()
@@ -1517,7 +1517,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("ExamImportQuestionAiEdits", (string)null);
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportQuestionCorrection", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ExamImportQuestionCorrection", b =>
                 {
                     b.Property<Guid>("CorrectionId")
                         .ValueGeneratedOnAdd()
@@ -3450,11 +3450,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportJob", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ExamImportJob", b =>
                 {
                     b.HasOne("TuteClass.Domain.Entities.Assignments.Assignment", null)
                         .WithOne()
-                        .HasForeignKey("TuteClass.Domain.Entities.ExamImports.ExamImportJob", "AssignmentId")
+                        .HasForeignKey("TuteClass.Domain.Entities.Assignments.ExamImportJob", "AssignmentId")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("TuteClass.Domain.Entities.Schedules.ClassSession", "Session")
@@ -3482,9 +3482,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Teacher");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportQuestionAiEdit", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ExamImportQuestionAiEdit", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.ExamImports.ExamImportJob", "Job")
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.ExamImportJob", "Job")
                         .WithMany("AiEdits")
                         .HasForeignKey("JobId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -3493,9 +3493,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Job");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportQuestionCorrection", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ExamImportQuestionCorrection", b =>
                 {
-                    b.HasOne("TuteClass.Domain.Entities.ExamImports.ExamImportJob", "Job")
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.ExamImportJob", "Job")
                         .WithMany("Corrections")
                         .HasForeignKey("JobId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -3859,7 +3859,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Replies");
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.ExamImports.ExamImportJob", b =>
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ExamImportJob", b =>
                 {
                     b.Navigation("AiEdits");
 
