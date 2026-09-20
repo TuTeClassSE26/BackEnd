@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace TuteClass.API.Contracts.StudentExams;
 
 public sealed record StudentExamSummaryResponse(
@@ -48,7 +50,9 @@ public sealed record StudentAttemptResponse(
     int? DurationMinutes,
     string Status,
     IReadOnlyList<StudentQuestionResponse> Questions,
-    IReadOnlyList<StudentSavedAnswerResponse> SavedAnswers);
+    IReadOnlyList<StudentSavedAnswerResponse> SavedAnswers,
+    [property: JsonPropertyName("figureUrls")] IReadOnlyDictionary<string, string>? FigureUrls = null,
+    [property: JsonPropertyName("figurePreviewUrls")] IReadOnlyDictionary<string, string>? FigurePreviewUrls = null);
 
 public sealed record StudentQuestionResponse(
     Guid QuestionId,
@@ -66,7 +70,17 @@ public sealed record StudentChoiceResponse(
 public sealed record StudentSavedAnswerResponse(
     Guid QuestionId,
     Guid? SelectedOptionId,
-    string? AnswerText);
+    string? AnswerText,
+    IReadOnlyList<StudentAnswerAttachmentResponse>? Attachments = null);
+
+public sealed record StudentAnswerAttachmentResponse(
+    Guid AttachmentId,
+    string FileName,
+    string OriginalName,
+    string ContentType,
+    long SizeBytes,
+    string Url,
+    string? PreviewUrl);
 
 public sealed record SaveStudentAnswerRequest(
     Guid? SelectedOptionId,

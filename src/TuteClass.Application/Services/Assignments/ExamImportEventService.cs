@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using System.Text.Json;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
@@ -117,6 +118,214 @@ public sealed class ExamImportEventService(
             "FAILED",
             (job, _) => Task.FromResult(ApplyFailed(job, evt)),
             cancellationToken);
+    }
+
+    public Task HandleQuestionEditCompletedEventAsync(
+        QuestionEditCompletedEvent evt,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(evt);
+        ValidateQuestionEditEvent(evt.SchemaVersion, evt.EventId, evt.JobId, evt.EditId, evt.QuestionId, evt.OccurredAt);
+        if (!string.Equals(evt.Status, "completed", StringComparison.Ordinal) || evt.ResultJson is null)
+        {
+            throw new ExamImportEventContractException("AI question-edit completed event is missing result JSON.");
+        }
+
+        return ProcessQuestionEditEventAsync(
+            evt.EventId,
+            evt.JobId,
+            evt.EditId,
+            "QUESTION_EDIT_COMPLETED",
+            edit => ApplyQuestionEditCompleted(edit, evt),
+            cancellationToken);
+    }
+
+    public Task HandleQuestionEditFailedEventAsync(
+        QuestionEditFailedEvent evt,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(evt);
+        ValidateQuestionEditEvent(evt.SchemaVersion, evt.EventId, evt.JobId, evt.EditId, evt.QuestionId, evt.OccurredAt);
+        if (!string.Equals(evt.Status, "failed", StringComparison.Ordinal) ||
+            string.IsNullOrWhiteSpace(evt.ErrorCode) ||
+            string.IsNullOrWhiteSpace(evt.ErrorMessage))
+        {
+            throw new ExamImportEventContractException("AI question-edit failed event contains invalid error fields.");
+        }
+
+        return ProcessQuestionEditEventAsync(
+            evt.EventId,
+            evt.JobId,
+            evt.EditId,
+            "QUESTION_EDIT_FAILED",
+            edit =>
+            {
+                if (edit.Status is ExamImportQuestionAiEditStatuses.Completed or ExamImportQuestionAiEditStatuses.Failed)
+                {
+                    return false;
+                }
+
+                edit.MarkFailed("AI không thể chỉnh câu hỏi này. Hãy thử lại với mô tả khác.");
+                return true;
+            },
+            cancellationToken);
+    }
+
+    private async Task ProcessQuestionEditEventAsync(
+        Guid eventId,
+        Guid jobId,
+        Guid editId,
+        string eventType,
+        Func<ExamImportQuestionAiEdit, bool> apply,
+        CancellationToken cancellationToken)
+    {
+        await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            var eventIdText = eventId.ToString();
+            if (await processedEventRepository.HasBeenProcessedAsync(eventIdText, cancellationToken))
+            {
+                await transaction.CommitAsync(cancellationToken);
+                logger.LogInformation(
+                    "AI question-edit event already processed: EventId={EventId}, EditId={EditId}",
+                    eventId,
+                    editId);
+                return;
+            }
+
+            var edit = await examImportJobRepository.GetQuestionAiEditAsync(jobId, editId, cancellationToken)
+                ?? throw new InvalidOperationException($"Question AI edit {editId} was not found.");
+
+            if (apply(edit))
+            {
+                examImportJobRepository.UpdateQuestionAiEdit(edit);
+            }
+
+            await processedEventRepository.AddAsync(new ProcessedEvent
+            {
+                EventId = eventIdText,
+                JobId = jobId,
+                EventType = eventType,
+                ProcessedAt = DateTime.UtcNow
+            }, cancellationToken);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+
+            logger.LogInformation(
+                "AI question-edit event committed: EventId={EventId}, JobId={JobId}, EditId={EditId}, EventType={EventType}",
+                eventId,
+                jobId,
+                editId,
+                eventType);
+        }
+        catch (DuplicateProcessedEventException)
+        {
+            await SafeRollbackAsync(transaction, eventId, jobId);
+            logger.LogInformation(
+                "Concurrent duplicate AI question-edit event ignored: EventId={EventId}, EditId={EditId}",
+                eventId,
+                editId);
+        }
+        catch
+        {
+            await SafeRollbackAsync(transaction, eventId, jobId);
+            throw;
+        }
+    }
+
+    private static bool ApplyQuestionEditCompleted(ExamImportQuestionAiEdit edit, QuestionEditCompletedEvent evt)
+    {
+        if (edit.QuestionId != evt.QuestionId)
+        {
+            throw new ExamImportEventContractException("AI question-edit event question ID does not match.");
+        }
+
+        if (edit.Status is ExamImportQuestionAiEditStatuses.Completed or ExamImportQuestionAiEditStatuses.Failed)
+        {
+            return false;
+        }
+
+        var request = JsonSerializer.Deserialize<QuestionEditAiCommand>(
+            edit.RequestJson,
+            QuestionEditAiContract.JsonOptions);
+        var snapshot = request?.Snapshot;
+        var score = snapshot?.Score ?? 0m;
+        var orderIndex = snapshot is { OrderIndex: > 0 } ? snapshot.OrderIndex : 1;
+
+        try
+        {
+            var choices = (evt.ResultJson.Choices ?? [])
+                .Select((choice, index) => new UpdateExamImportChoiceInput(
+                    OptionId: choice.OptionId ?? MatchSnapshotOptionId(snapshot, choice, index),
+                    Content: choice.Content,
+                    IsCorrect: choice.IsCorrect,
+                    OrderIndex: index + 1,
+                    Label: choice.Label))
+                .ToList();
+
+            var patch = ExamImportQuestionPatchSanitizer.Sanitize(
+                evt.ResultJson.Content,
+                evt.ResultJson.QuestionType,
+                evt.ResultJson.Explanation,
+                choices,
+                snapshot?.QuestionType ?? "MCQ");
+
+            var stored = new QuestionEditStoredResult(
+                Content: patch.Content,
+                QuestionType: patch.QuestionType,
+                Explanation: patch.Explanation,
+                Warning: string.IsNullOrWhiteSpace(evt.ResultJson.Warning) ? null : evt.ResultJson.Warning.Trim(),
+                Score: score,
+                OrderIndex: orderIndex,
+                Choices: patch.Choices);
+            edit.MarkCompleted(JsonSerializer.Serialize(stored, QuestionEditAiContract.JsonOptions));
+            return true;
+        }
+        catch (BadRequestException ex)
+        {
+            edit.MarkFailed(ex.Message);
+            return true;
+        }
+    }
+
+    private static Guid? MatchSnapshotOptionId(
+        QuestionEditSnapshot? snapshot,
+        QuestionEditChoiceSnapshot choice,
+        int index)
+    {
+        if (snapshot?.Choices is null || snapshot.Choices.Count == 0)
+        {
+            return null;
+        }
+
+        if (!string.IsNullOrWhiteSpace(choice.Label))
+        {
+            var byLabel = snapshot.Choices.FirstOrDefault(item =>
+                string.Equals(item.Label, choice.Label, StringComparison.OrdinalIgnoreCase));
+            if (byLabel?.OptionId is Guid labeledId)
+            {
+                return labeledId;
+            }
+        }
+
+        return index < snapshot.Choices.Count ? snapshot.Choices[index].OptionId : null;
+    }
+
+    private static void ValidateQuestionEditEvent(
+        int schemaVersion,
+        Guid eventId,
+        Guid jobId,
+        Guid editId,
+        Guid questionId,
+        DateTime occurredAt)
+    {
+        if (schemaVersion != QuestionEditAiContract.SchemaVersion ||
+            eventId == Guid.Empty || jobId == Guid.Empty || editId == Guid.Empty ||
+            questionId == Guid.Empty || occurredAt == default)
+        {
+            throw new ExamImportEventContractException("AI question-edit event is missing required v1 contract fields.");
+        }
     }
 
     private async Task ProcessEventAtomicallyAsync(

@@ -11,7 +11,8 @@ public sealed record ExamImportReviewDto(
     string? PreviewReference,
     IReadOnlyList<ExamImportReviewQuestionDto> Questions,
     IReadOnlyList<ExamImportReviewIssueDto> ReviewIssues,
-    int? DurationMinutes = null);
+    int? DurationMinutes = null,
+    IReadOnlyDictionary<string, string>? FigureUrls = null);
 
 public sealed record ExamImportReviewQuestionDto(
     Guid QuestionId,

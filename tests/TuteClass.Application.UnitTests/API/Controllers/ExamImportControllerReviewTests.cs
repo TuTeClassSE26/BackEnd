@@ -98,6 +98,52 @@ public sealed class ExamImportControllerReviewTests
     }
 
     [Fact]
+    public async Task RequestQuestionAiEdit_ReturnsAccepted()
+    {
+        var jobId = Guid.NewGuid();
+        var questionId = Guid.NewGuid();
+        var editId = Guid.NewGuid();
+        _assignmentServiceMock
+            .Setup(s => s.RequestQuestionAiEditAsync(jobId, questionId, It.IsAny<RequestExamImportQuestionAiEditInput>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ExamImportQuestionAiEditAcceptedDto(editId, "queued"));
+
+        var result = await _controller.RequestQuestionAiEdit(
+            jobId,
+            questionId,
+            new RequestExamImportQuestionAiEditRequest(
+                Prompt: "Rút gọn đề",
+                Content: "Câu hỏi",
+                QuestionType: "MCQ",
+                Explanation: null,
+                Choices: [new UpdateExamImportChoiceRequest(Guid.NewGuid(), "A", true, 1)]),
+            CancellationToken.None);
+
+        var accepted = result.Result.Should().BeOfType<AcceptedResult>().Subject;
+        accepted.StatusCode.Should().Be(202);
+        var response = accepted.Value.Should().BeOfType<ExamImportQuestionAiEditAcceptedResponse>().Subject;
+        response.EditId.Should().Be(editId);
+        response.Status.Should().Be("queued");
+    }
+
+    [Fact]
+    public async Task GetQuestionAiEdit_ReturnsOk()
+    {
+        var jobId = Guid.NewGuid();
+        var editId = Guid.NewGuid();
+        var questionId = Guid.NewGuid();
+        _assignmentServiceMock
+            .Setup(s => s.GetQuestionAiEditAsync(jobId, editId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ExamImportQuestionAiEditDto(editId, jobId, questionId, "queued", null, null, null));
+
+        var result = await _controller.GetQuestionAiEdit(jobId, editId, CancellationToken.None);
+
+        var okResult = result.Result.Should().BeOfType<OkObjectResult>().Subject;
+        var response = okResult.Value.Should().BeOfType<ExamImportQuestionAiEditResponse>().Subject;
+        response.Status.Should().Be("queued");
+        response.ProposedQuestion.Should().BeNull();
+    }
+
+    [Fact]
     public async Task VerifyImport_ReturnsOkWithStatusResponse()
     {
         // Arrange

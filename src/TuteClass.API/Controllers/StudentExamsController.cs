@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TuteClass.API.Contracts.ExamImports;
 using TuteClass.API.Contracts.StudentExams;
+using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
@@ -117,7 +119,15 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
         var savedAnswers = attempt.SavedAnswers.Select(a => new StudentSavedAnswerResponse(
             QuestionId: a.QuestionId,
             SelectedOptionId: a.SelectedOptionId,
-            AnswerText: a.AnswerText)).ToList();
+            AnswerText: a.AnswerText,
+            Attachments: a.Attachments?.Select(file => new StudentAnswerAttachmentResponse(
+                file.AttachmentId,
+                file.FileName,
+                file.OriginalName,
+                file.ContentType,
+                file.SizeBytes,
+                file.Url,
+                file.PreviewUrl)).ToList())).ToList();
 
         return Ok(new StudentAttemptResponse(
             AttemptId: attempt.AttemptId,
@@ -128,7 +138,9 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             DurationMinutes: attempt.DurationMinutes,
             Status: attempt.Status,
             Questions: questions,
-            SavedAnswers: savedAnswers));
+            SavedAnswers: savedAnswers,
+            FigureUrls: attempt.FigureUrls,
+            FigurePreviewUrls: attempt.FigurePreviewUrls));
     }
 
     [HttpPut("attempts/{attemptId:guid}/answers/{questionId:guid}")]
@@ -151,6 +163,68 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
         await studentExamService.SaveAnswerAsync(attemptId, questionId, input, cancellationToken);
 
         return Ok(new { Message = "Câu trả lời đã được lưu thành công." });
+    }
+
+    [HttpPost("attempts/{attemptId:guid}/answers/{questionId:guid}/files")]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(6_000_000)]
+    [ProducesResponseType(typeof(StudentAnswerAttachmentResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<StudentAnswerAttachmentResponse>> UploadEssayAnswerFile(
+        [FromRoute] Guid attemptId,
+        [FromRoute] Guid questionId,
+        [FromForm] ExamImportFigureUploadRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (request.File is null || request.File.Length == 0)
+        {
+            throw new BadRequestException("Tệp đính kèm không được để trống.", "EMPTY_FIGURE_FILE");
+        }
+
+        await using var stream = request.File.OpenReadStream();
+        var result = await studentExamService.UploadEssayAnswerFileAsync(
+            attemptId,
+            questionId,
+            new ExamImportFigureUploadInput(
+                stream,
+                request.File.FileName,
+                request.File.ContentType,
+                request.File.Length),
+            cancellationToken);
+
+        return Ok(new StudentAnswerAttachmentResponse(
+            result.AttachmentId,
+            result.FileName,
+            result.OriginalName,
+            result.ContentType,
+            result.SizeBytes,
+            result.Url,
+            result.PreviewUrl));
+    }
+
+    [HttpDelete("attempts/{attemptId:guid}/answers/{questionId:guid}/files/{attachmentId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> DeleteEssayAnswerFile(
+        [FromRoute] Guid attemptId,
+        [FromRoute] Guid questionId,
+        [FromRoute] Guid attachmentId,
+        CancellationToken cancellationToken)
+    {
+        await studentExamService.DeleteEssayAnswerFileAsync(
+            attemptId,
+            questionId,
+            attachmentId,
+            cancellationToken);
+        return NoContent();
     }
 
     [HttpPost("attempts/{attemptId:guid}/submit")]

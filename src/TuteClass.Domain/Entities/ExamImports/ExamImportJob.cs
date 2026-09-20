@@ -67,6 +67,8 @@ public class ExamImportJob : AuditableEntity
 
     public ICollection<ExamImportQuestionCorrection> Corrections { get; set; } = [];
 
+    public ICollection<ExamImportQuestionAiEdit> AiEdits { get; set; } = [];
+
     public bool CanTransitionTo(ExamImportStatus targetStatus)
     {
         if (Status == targetStatus) return true;
@@ -87,6 +89,7 @@ public class ExamImportJob : AuditableEntity
             (ExamImportStatus.ReviewRequired, ExamImportStatus.Verified) => true,
             (ExamImportStatus.Verified, ExamImportStatus.ReviewRequired) => true,
             (ExamImportStatus.Verified, ExamImportStatus.Published) => true,
+            (ExamImportStatus.Published, ExamImportStatus.ReviewRequired) => true,
 
             _ => false
         };

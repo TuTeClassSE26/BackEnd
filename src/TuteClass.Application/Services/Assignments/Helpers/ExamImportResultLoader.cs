@@ -29,8 +29,16 @@ public static class ExamImportResultLoader
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     private static readonly Regex MarkdownImage = new(
-        @"!\[[^\]]*]\(([^)\s]+)(?:\s+['""][^'""]*['""])?\)",
+        @"!\[[^\]]*]\((?:<)?([^)\s>]+)(?:>)?(?:\s+['""][^'""]*['""])?\)",
         RegexOptions.Compiled);
+
+    private static readonly Regex HtmlAsset = new(
+        @"<(?:img|a)\b[^>]*?(?:src|href)\s*=\s*[""']([^""']+)[""']",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex MarkdownDocumentLink = new(
+        @"(?<!!)\[([^\]]*)]\((?:<)?([^)\s>]+\.(?:pdf|docx))(?:>)?(?:\s+['""][^'""]*['""])?\)",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private static readonly HashSet<string> ImageExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -39,6 +47,12 @@ public static class ExamImportResultLoader
         ".jpeg",
         ".webp",
         ".gif"
+    };
+
+    private static readonly HashSet<string> DocumentExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".pdf",
+        ".docx"
     };
 
     /// <summary>
@@ -308,6 +322,167 @@ public static class ExamImportResultLoader
         return enriched;
     }
 
+    public static IReadOnlyList<string> CollectReviewImageFilenames(
+        IEnumerable<ExamImportReviewQuestionDto> questions)
+    {
+        var names = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        void TryAdd(string? filename)
+        {
+            if (string.IsNullOrWhiteSpace(filename) || !seen.Add(filename))
+            {
+                return;
+            }
+
+            names.Add(filename);
+        }
+
+        foreach (var question in questions)
+        {
+            TryAdd(NormalizeQuestionImageKey(question.ImageKey));
+            foreach (var filename in ExtractMarkdownImageFilenames(question.Content))
+            {
+                TryAdd(filename);
+            }
+
+            foreach (var filename in ExtractMarkdownDocumentFilenames(question.Content))
+            {
+                TryAdd(filename);
+            }
+
+            foreach (var filename in ExtractHtmlAssetFilenames(question.Content))
+            {
+                TryAdd(filename);
+            }
+
+            foreach (var filename in ExtractMarkdownImageFilenames(question.Explanation))
+            {
+                TryAdd(filename);
+            }
+
+            foreach (var filename in ExtractMarkdownDocumentFilenames(question.Explanation))
+            {
+                TryAdd(filename);
+            }
+
+            foreach (var filename in ExtractHtmlAssetFilenames(question.Explanation))
+            {
+                TryAdd(filename);
+            }
+
+            foreach (var choice in question.Choices)
+            {
+                foreach (var filename in ExtractMarkdownImageFilenames(choice.Content))
+                {
+                    TryAdd(filename);
+                }
+
+                foreach (var filename in ExtractMarkdownDocumentFilenames(choice.Content))
+                {
+                    TryAdd(filename);
+                }
+
+                foreach (var filename in ExtractHtmlAssetFilenames(choice.Content))
+                {
+                    TryAdd(filename);
+                }
+            }
+        }
+
+        return names;
+    }
+
+    public static async Task<IReadOnlyDictionary<string, string>> PresignFigureUrlsAsync(
+        Guid jobId,
+        string bucket,
+        IObjectStorageService objectStorageService,
+        IEnumerable<ExamImportReviewQuestionDto> questions,
+        TimeSpan expiry,
+        ILogger? logger = null,
+        CancellationToken cancellationToken = default)
+    {
+        var urls = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(bucket))
+        {
+            return urls;
+        }
+
+        foreach (var filename in CollectReviewImageFilenames(questions))
+        {
+            try
+            {
+                var figureKey = ExamImportStorageKeyHelper.BuildFigureKey(jobId, filename);
+                if (await objectStorageService.ExistsAsync(bucket, figureKey, cancellationToken))
+                {
+                    urls[filename] = await objectStorageService.GetPresignedUrlAsync(
+                        bucket, figureKey, expiry, cancellationToken);
+                    continue;
+                }
+
+                var cropKey = ExamImportStorageKeyHelper.BuildCropKey(jobId, filename);
+                if (await objectStorageService.ExistsAsync(bucket, cropKey, cancellationToken))
+                {
+                    urls[filename] = await objectStorageService.GetPresignedUrlAsync(
+                        bucket, cropKey, expiry, cancellationToken);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                logger?.LogWarning(
+                    ex,
+                    "Could not presign markdown figure for JobId={JobId}, Filename={Filename}",
+                    jobId,
+                    filename);
+            }
+        }
+
+        AliasDocumentLinkTitles(questions, urls);
+        return urls;
+    }
+
+    public static void AliasDocumentLinkTitles(
+        IEnumerable<ExamImportReviewQuestionDto> questions,
+        IDictionary<string, string> urls)
+    {
+        foreach (var text in questions.SelectMany(QuestionTexts))
+        {
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                continue;
+            }
+
+            foreach (Match match in MarkdownDocumentLink.Matches(text))
+            {
+                var title = NormalizeDocumentKey(match.Groups[1].Value);
+                var href = NormalizeDocumentKey(match.Groups[2].Value);
+                if (title is null || href is null || string.Equals(title, href, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                if (urls.TryGetValue(href, out var url) && !urls.ContainsKey(title))
+                {
+                    urls[title] = url;
+                }
+            }
+        }
+    }
+
+    private static IEnumerable<string?> QuestionTexts(ExamImportReviewQuestionDto question)
+    {
+        yield return question.Content;
+        yield return question.Explanation;
+        foreach (var choice in question.Choices)
+        {
+            yield return choice.Content;
+        }
+    }
+
     public static void ValidateQuestionsForPublication(
         IReadOnlyList<ExamImportReviewQuestionDto> questions)
     {
@@ -482,6 +657,84 @@ public static class ExamImportResultLoader
         return ("markdown", imageKey, sourceIds);
     }
 
+    /// <summary>
+    /// Unique image basenames from markdown <c>![]()</c> in the given text, in document order.
+    /// </summary>
+    public static IReadOnlyList<string> ExtractMarkdownImageFilenames(string? content)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return [];
+        }
+
+        var names = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (Match match in MarkdownImage.Matches(content))
+        {
+            var name = NormalizeImageKey(match.Groups[1].Value);
+            if (name is not null && seen.Add(name))
+            {
+                names.Add(name);
+            }
+        }
+
+        return names;
+    }
+
+    public static IReadOnlyList<string> ExtractMarkdownDocumentFilenames(string? content)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return [];
+        }
+
+        var names = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (Match match in MarkdownDocumentLink.Matches(content))
+        {
+            var name = NormalizeDocumentKey(match.Groups[2].Value);
+            if (name is not null && seen.Add(name))
+            {
+                names.Add(name);
+            }
+        }
+
+        foreach (Match match in MarkdownImage.Matches(content))
+        {
+            var name = NormalizeDocumentKey(match.Groups[1].Value);
+            if (name is not null && seen.Add(name))
+            {
+                names.Add(name);
+            }
+        }
+
+        return names;
+    }
+
+    public static IReadOnlyList<string> ExtractHtmlAssetFilenames(string? content)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return [];
+        }
+
+        var names = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (Match match in HtmlAsset.Matches(content))
+        {
+            var raw = match.Groups[1].Value;
+            var name = NormalizeImageKey(raw) ?? NormalizeDocumentKey(raw);
+            if (name is not null && seen.Add(name))
+            {
+                names.Add(name);
+            }
+        }
+
+        return names;
+    }
+
+    public static string? NormalizeQuestionImageKey(string? raw) => NormalizeImageKey(raw);
+
     private static string? FirstMarkdownImage(string? content)
     {
         if (string.IsNullOrWhiteSpace(content))
@@ -500,8 +753,8 @@ public static class ExamImportResultLoader
             return null;
         }
 
-        var trimmed = raw.Trim().Replace('\\', '/');
-        var basename = trimmed.Split('/').LastOrDefault() ?? trimmed;
+        var trimmed = raw.Trim().Replace('\\', '/').Trim('<', '>');
+        var basename = trimmed.Split('?')[0].Split('/').LastOrDefault() ?? trimmed;
         if (string.IsNullOrWhiteSpace(basename) || basename is "." or "..")
         {
             return null;
@@ -520,6 +773,23 @@ public static class ExamImportResultLoader
         }
 
         return null;
+    }
+
+    private static string? NormalizeDocumentKey(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return null;
+        }
+
+        var trimmed = raw.Trim().Replace('\\', '/');
+        var basename = trimmed.Split('?')[0].Split('/').LastOrDefault() ?? trimmed;
+        if (string.IsNullOrWhiteSpace(basename) || basename is "." or "..")
+        {
+            return null;
+        }
+
+        return DocumentExtensions.Contains(Path.GetExtension(basename)) ? basename : null;
     }
 
     private static List<ExamImportReviewChoiceDto> NormalizeChoiceLabels(

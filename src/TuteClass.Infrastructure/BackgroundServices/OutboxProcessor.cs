@@ -4,6 +4,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Messaging;
@@ -49,7 +50,7 @@ public sealed class OutboxProcessor(
         {
             await publisher.PublishWithConfirmAsync(
                 options.CommandExchangeName,
-                options.CommandRoutingKey,
+                OutboxRoutingKeyMapper.For(message.EventType, options.CommandRoutingKey),
                 message.EventType,
                 message.Payload,
                 message.Id,
@@ -80,6 +81,8 @@ public sealed class OutboxProcessor(
 
             TuteClass.Domain.Entities.ExamImports.ExamImportJob? job = null;
             if (message.Status == OutboxMessageStatus.Failed &&
+                !string.Equals(message.EventType, QuestionEditAiContract.EventType, StringComparison.Ordinal) &&
+                !string.Equals(message.EventType, DocumentPreviewAiContract.EventType, StringComparison.Ordinal) &&
                 Guid.TryParse(message.AggregateId, out var jobId))
             {
                 job = await examImportJobRepository.GetByIdAsync(jobId, asNoTracking: false, cancellationToken);

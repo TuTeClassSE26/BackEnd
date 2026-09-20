@@ -1,4 +1,4 @@
-﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Common;
 
 namespace TuteClass.Domain.Entities.Assignments;
 
@@ -23,4 +23,6 @@ public class StudentAnswer : SoftDeletableEntity
     public AssignmentQuestion Question { get; set; } = null!;
 
     public AssignmentQuestionOption? SelectedOption { get; set; }
+
+    public ICollection<StudentAnswerAttachment> Attachments { get; set; } = [];
 }

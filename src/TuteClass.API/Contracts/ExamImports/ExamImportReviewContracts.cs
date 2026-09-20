@@ -11,7 +11,8 @@ public sealed record ExamImportReviewResponse(
     string? PreviewReference,
     IReadOnlyList<ExamImportReviewQuestionResponse> Questions,
     IReadOnlyList<ExamImportReviewIssueResponse> ReviewIssues,
-    int? DurationMinutes = null);
+    int? DurationMinutes = null,
+    IReadOnlyDictionary<string, string>? FigureUrls = null);
 
 public sealed record ExamImportReviewQuestionResponse(
     Guid QuestionId,
@@ -90,3 +91,21 @@ public sealed record ExamImportQuestionScoresResponse(
 public sealed record ExamImportQuestionScoreItemResponse(
     Guid QuestionId,
     decimal Score);
+
+public sealed record RequestExamImportQuestionAiEditRequest(
+    string Prompt,
+    string Content,
+    string? QuestionType,
+    string? Explanation,
+    IReadOnlyList<UpdateExamImportChoiceRequest>? Choices);
+
+public sealed record ExamImportQuestionAiEditAcceptedResponse(Guid EditId, string Status);
+
+public sealed record ExamImportQuestionAiEditResponse(
+    Guid EditId,
+    Guid JobId,
+    Guid QuestionId,
+    string Status,
+    string? Warning,
+    string? ErrorMessage,
+    ExamImportReviewQuestionResponse? ProposedQuestion);

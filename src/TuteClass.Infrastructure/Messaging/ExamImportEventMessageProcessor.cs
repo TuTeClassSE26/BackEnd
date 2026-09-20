@@ -35,6 +35,18 @@ public sealed class ExamImportEventMessageProcessor(IExamImportEventService even
                     cancellationToken);
                 break;
 
+            case QuestionEditAiContract.CompletedRoutingKey:
+                await eventService.HandleQuestionEditCompletedEventAsync(
+                    DeserializeRequired<QuestionEditCompletedEvent>(body),
+                    cancellationToken);
+                break;
+
+            case QuestionEditAiContract.FailedRoutingKey:
+                await eventService.HandleQuestionEditFailedEventAsync(
+                    DeserializeRequired<QuestionEditFailedEvent>(body),
+                    cancellationToken);
+                break;
+
             default:
                 throw new ExamImportEventContractException("RabbitMQ routing key is not part of the exam import v1 contract.");
         }

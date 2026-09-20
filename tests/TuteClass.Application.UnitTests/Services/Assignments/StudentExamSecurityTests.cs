@@ -9,6 +9,7 @@ using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
 
@@ -190,6 +191,108 @@ public sealed class StudentExamSecurityTests
         {
             choice.GetType().GetProperty("IsCorrect").Should().BeNull();
         }
+    }
+
+    [Fact]
+    public async Task GetAttemptQuestions_PresignsFigureUrlsFromPublishedImportJob()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var attemptId = Guid.NewGuid();
+        var examId = Guid.NewGuid();
+        var jobId = Guid.NewGuid();
+
+        var currentUserMock = MockCurrentUser.CreateAuthenticated(userId);
+        var userRepositoryMock = new Mock<IUserRepository>();
+        var assignmentRepositoryMock = new Mock<IAssignmentRepository>();
+        var examImportJobRepository = new Mock<IExamImportJobRepository>();
+        var storage = new Mock<IObjectStorageService>();
+
+        userRepositoryMock
+            .Setup(u => u.GetStudentProfileByUserIdAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new StudentProfile { StudentId = studentId, UserId = userId });
+
+        var question = new AssignmentQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            OrderIndex = 1,
+            QuestionType = "MCQ",
+            Content = "Cho ![h](fig_1.png) và [file](notes.docx)",
+            Score = 1.0m,
+            Options =
+            [
+                new AssignmentQuestionOption { OptionId = Guid.NewGuid(), Content = "A", IsCorrect = true, OrderIndex = 1 }
+            ]
+        };
+
+        assignmentRepositoryMock
+            .Setup(a => a.GetAttemptByIdAsync(attemptId, true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AssignmentAttempt
+            {
+                AttemptId = attemptId,
+                AssignmentId = examId,
+                StudentId = studentId,
+                StartedAt = DateTime.UtcNow.AddMinutes(-5),
+                Status = AttemptStatuses.InProgress,
+                Assignment = new Assignment
+                {
+                    AssignmentId = examId,
+                    Title = "Địa lý",
+                    DurationMinutes = 45,
+                    Questions = [question]
+                },
+                StudentAnswers = []
+            });
+
+        examImportJobRepository
+            .Setup(r => r.GetByAssignmentIdAsync(examId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ExamImportJob
+            {
+                JobId = jobId,
+                AssignmentId = examId,
+                ResultBucket = "result-bucket"
+            });
+
+        storage
+            .Setup(s => s.ExistsAsync("result-bucket", $"imports/{jobId}/figures/fig_1.png", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        storage
+            .Setup(s => s.GetPresignedUrlAsync("result-bucket", $"imports/{jobId}/figures/fig_1.png", It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync("https://signed.example/fig_1.png");
+        storage
+            .Setup(s => s.ExistsAsync("result-bucket", $"imports/{jobId}/figures/notes.docx", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        storage
+            .Setup(s => s.GetPresignedUrlAsync("result-bucket", $"imports/{jobId}/figures/notes.docx", It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync("https://signed.example/notes.docx");
+        storage
+            .Setup(s => s.ExistsAsync("result-bucket", $"imports/{jobId}/figures/notes.preview.pdf", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        storage
+            .Setup(s => s.GetPresignedUrlAsync("result-bucket", $"imports/{jobId}/figures/notes.preview.pdf", It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync("https://signed.example/notes.preview.pdf");
+
+        var service = AssignmentServiceFactory.Create(
+            currentUserMock.Object,
+            userRepositoryMock.Object,
+            assignmentRepositoryMock.Object,
+            examImportJobRepository: examImportJobRepository.Object,
+            objectStorageService: storage.Object);
+
+        var result = await service.GetAttemptQuestionsAsync(attemptId);
+
+        result.FigureUrls.Should().NotBeNull();
+        result.FigureUrls.Should().ContainKey("fig_1.png").WhoseValue.Should().Be("https://signed.example/fig_1.png");
+        result.FigureUrls.Should().ContainKey("notes.docx").WhoseValue.Should().Be("https://signed.example/notes.docx");
+        result.FigurePreviewUrls.Should().ContainKey("notes.docx").WhoseValue.Should().Be("https://signed.example/notes.preview.pdf");
+        result.Questions[0].Choices[0].GetType().GetProperty("IsCorrect").Should().BeNull();
+        storage.Verify(
+            s => s.GetPresignedUrlAsync(
+                "result-bucket",
+                It.IsAny<string>(),
+                It.Is<TimeSpan>(expiry => expiry > TimeSpan.Zero && expiry <= TimeSpan.FromHours(1)),
+                It.IsAny<CancellationToken>()),
+            Times.AtLeastOnce);
     }
 
     [Fact]

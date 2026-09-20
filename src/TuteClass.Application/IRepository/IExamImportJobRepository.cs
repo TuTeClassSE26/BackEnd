@@ -12,6 +12,10 @@ public interface IExamImportJobRepository
         bool asNoTracking = false,
         CancellationToken cancellationToken = default);
 
+    Task<ExamImportJob?> GetByAssignmentIdAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<ExamImportJob>> GetByTeacherIdAsync(
         Guid teacherId,
         ExamImportStatus? status = null,
@@ -44,4 +48,15 @@ public interface IExamImportJobRepository
         CancellationToken cancellationToken = default);
 
     void UpdateCorrection(ExamImportQuestionCorrection correction);
+
+    Task AddQuestionAiEditAsync(
+        ExamImportQuestionAiEdit edit,
+        CancellationToken cancellationToken = default);
+
+    Task<ExamImportQuestionAiEdit?> GetQuestionAiEditAsync(
+        Guid jobId,
+        Guid editId,
+        CancellationToken cancellationToken = default);
+
+    void UpdateQuestionAiEdit(ExamImportQuestionAiEdit edit);
 }

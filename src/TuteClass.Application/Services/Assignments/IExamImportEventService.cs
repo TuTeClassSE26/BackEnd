@@ -9,4 +9,12 @@ public interface IExamImportEventService
     Task HandleCompletedEventAsync(ExamImportCompletedEvent evt, CancellationToken cancellationToken = default);
 
     Task HandleFailedEventAsync(ExamImportFailedEvent evt, CancellationToken cancellationToken = default);
+
+    Task HandleQuestionEditCompletedEventAsync(
+        QuestionEditCompletedEvent evt,
+        CancellationToken cancellationToken = default);
+
+    Task HandleQuestionEditFailedEventAsync(
+        QuestionEditFailedEvent evt,
+        CancellationToken cancellationToken = default);
 }
