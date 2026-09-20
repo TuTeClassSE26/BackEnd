@@ -1,6 +1,6 @@
 using TuteClass.Domain.Common;
 
-namespace TuteClass.Domain.Entities.ExamImports;
+namespace TuteClass.Domain.Entities.Assignments;
 
 public class ExamImportQuestionCorrection : AuditableEntity
 {

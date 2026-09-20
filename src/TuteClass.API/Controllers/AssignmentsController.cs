@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.API.Contracts.Assignments;
 using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.API.Controllers;
@@ -56,4 +57,52 @@ public sealed class AssignmentsController(IAssignmentService service) : Controll
 
         return Ok(response);
     }
+
+    [HttpGet("{assignmentId:guid}/grading")]
+    [ProducesResponseType(typeof(TeacherAssignmentGradingDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<TeacherAssignmentGradingDto>> GetGrading(
+        [FromRoute] Guid assignmentId,
+        CancellationToken cancellationToken)
+        => Ok(await service.GetTeacherGradingAsync(assignmentId, cancellationToken));
+
+    [HttpPut("{assignmentId:guid}/attempts/{attemptId:guid}/grades")]
+    [ProducesResponseType(typeof(TeacherAttemptGradeResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<TeacherAttemptGradeResultDto>> SaveAttemptGrades(
+        [FromRoute] Guid assignmentId,
+        [FromRoute] Guid attemptId,
+        [FromBody] SaveTeacherAttemptGradesRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.SaveTeacherAttemptGradesAsync(
+            assignmentId,
+            attemptId,
+            new SaveTeacherAttemptGradesInput(
+                GeneralComment: request.GeneralComment,
+                QuestionGrades: (request.QuestionGrades ?? [])
+                    .Select(item => new SaveTeacherQuestionGradeInput(item.QuestionId, item.Score, item.Comment))
+                    .ToList()),
+            cancellationToken);
+
+        return Ok(result);
+    }
+
+    [HttpPost("{assignmentId:guid}/unpublish")]
+    [ProducesResponseType(typeof(UnpublishExamResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<UnpublishExamResultDto>> Unpublish(
+        [FromRoute] Guid assignmentId,
+        CancellationToken cancellationToken)
+        => Ok(await service.UnpublishExamAsync(assignmentId, cancellationToken));
 }

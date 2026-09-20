@@ -335,7 +335,7 @@ public sealed partial class AssignmentService
         };
 
     private static PublishedExamResultDto ToPublishedResult(
-        TuteClass.Domain.Entities.ExamImports.ExamImportJob job,
+        TuteClass.Domain.Entities.Assignments.ExamImportJob job,
         Assignment assignment) => new(
         JobId: job.JobId,
         ExamId: assignment.AssignmentId,

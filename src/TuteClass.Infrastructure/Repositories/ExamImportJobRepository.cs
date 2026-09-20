@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 
@@ -26,6 +25,22 @@ public sealed class ExamImportJobRepository(ApplicationDbContext context) : IExa
         }
 
         return await query.FirstOrDefaultAsync(j => j.JobId == jobId, cancellationToken);
+    }
+
+    public async Task<ExamImportJob?> GetByAssignmentIdAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default)
+    {
+        if (assignmentId == Guid.Empty)
+        {
+            return null;
+        }
+
+        return await context.ExamImportJobs
+            .AsNoTracking()
+            .Where(job => !job.IsDeleted && job.AssignmentId == assignmentId)
+            .OrderByDescending(job => job.CreatedAt)
+            .FirstOrDefaultAsync(cancellationToken);
     }
 
     public async Task<IReadOnlyList<ExamImportJob>> GetByTeacherIdAsync(
@@ -117,5 +132,26 @@ public sealed class ExamImportJobRepository(ApplicationDbContext context) : IExa
     public void UpdateCorrection(ExamImportQuestionCorrection correction)
     {
         context.ExamImportQuestionCorrections.Update(correction);
+    }
+
+    public async Task AddQuestionAiEditAsync(
+        ExamImportQuestionAiEdit edit,
+        CancellationToken cancellationToken = default)
+    {
+        await context.ExamImportQuestionAiEdits.AddAsync(edit, cancellationToken);
+    }
+
+    public async Task<ExamImportQuestionAiEdit?> GetQuestionAiEditAsync(
+        Guid jobId,
+        Guid editId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.ExamImportQuestionAiEdits
+            .FirstOrDefaultAsync(edit => edit.JobId == jobId && edit.EditId == editId, cancellationToken);
+    }
+
+    public void UpdateQuestionAiEdit(ExamImportQuestionAiEdit edit)
+    {
+        context.ExamImportQuestionAiEdits.Update(edit);
     }
 }

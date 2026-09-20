@@ -1,4 +1,4 @@
-namespace TuteClass.API.Contracts.ExamImports;
+namespace TuteClass.API.Contracts.Assignments;
 
 public sealed record ExamImportUploadResponse(
     Guid JobId,
