@@ -4,6 +4,7 @@ using TuteClass.API.Contracts.Communication;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Communication;
 using TuteClass.Application.Services.Communication.Models;
+using TuteClass.Application.Services.Communication.Validators;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.API.Controllers;

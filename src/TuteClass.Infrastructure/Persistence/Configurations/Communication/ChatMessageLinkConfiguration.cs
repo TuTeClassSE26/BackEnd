@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using TuteClass.Application.Services.Communication;
+using TuteClass.Application.Services.Communication.Helpers;
 using TuteClass.Domain.Entities.Communication;
 
 namespace TuteClass.Infrastructure.Persistence.Configurations.Communication;

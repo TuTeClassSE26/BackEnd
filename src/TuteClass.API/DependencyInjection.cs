@@ -7,6 +7,7 @@ using TuteClass.API.Realtime;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Communication;
+using TuteClass.Application.Services.Communication.Validators;
 
 namespace TuteClass.API;
 

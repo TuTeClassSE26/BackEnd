@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Communication.Helpers;
 using TuteClass.Application.Services.Communication.Models;
 using TuteClass.Application.Services.Communication.Validators;
 using TuteClass.Domain.Entities.Communication;

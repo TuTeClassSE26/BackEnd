@@ -1,6 +1,6 @@
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Application.Services.Communication;
+namespace TuteClass.Application.Services.Communication.Validators;
 
 public static class ChatAttachmentRules
 {

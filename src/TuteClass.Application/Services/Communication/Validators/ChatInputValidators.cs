@@ -1,6 +1,6 @@
 using FluentValidation;
+using TuteClass.Application.Services.Communication.Helpers;
 using TuteClass.Application.Services.Communication.Models;
-using TuteClass.Application.Services.Communication;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Communication.Validators;

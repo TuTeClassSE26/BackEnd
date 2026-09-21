@@ -7,6 +7,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Communication.Helpers;
 using TuteClass.Application.Services.Communication.Models;
 using TuteClass.Application.Services.Communication.Validators;
 using TuteClass.Application.Services.Notifications.Outbox;

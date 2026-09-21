@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using System.Text;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Communication;
+using TuteClass.Application.Services.Communication.Validators;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Infrastructure.FileStorage;

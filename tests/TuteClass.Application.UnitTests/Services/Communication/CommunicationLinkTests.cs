@@ -5,6 +5,7 @@ using Moq;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Communication;
+using TuteClass.Application.Services.Communication.Helpers;
 using TuteClass.Application.Services.Communication.Models;
 using TuteClass.Application.Services.Communication.Validators;
 using TuteClass.Application.UnitTests.TestHelpers;

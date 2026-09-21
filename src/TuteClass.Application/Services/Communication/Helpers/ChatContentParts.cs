@@ -3,7 +3,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Communication.Models;
 using TuteClass.Application.Services.Communication.Validators;
 
-namespace TuteClass.Application.Services.Communication;
+namespace TuteClass.Application.Services.Communication.Helpers;
 
 public static class ChatContentParts
 {
