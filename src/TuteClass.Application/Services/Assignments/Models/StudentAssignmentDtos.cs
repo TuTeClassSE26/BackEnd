@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace TuteClass.Application.Services.Assignments.Models;
 
 public sealed record StudentExamSummaryDto(
@@ -48,7 +50,9 @@ public sealed record StudentAttemptDto(
     int? DurationMinutes,
     string Status,
     IReadOnlyList<StudentQuestionDto> Questions,
-    IReadOnlyList<StudentSavedAnswerDto> SavedAnswers);
+    IReadOnlyList<StudentSavedAnswerDto> SavedAnswers,
+    [property: JsonPropertyName("figureUrls")] IReadOnlyDictionary<string, string>? FigureUrls = null,
+    [property: JsonPropertyName("figurePreviewUrls")] IReadOnlyDictionary<string, string>? FigurePreviewUrls = null);
 
 public sealed record StudentQuestionDto(
     Guid QuestionId,
@@ -72,7 +76,17 @@ public sealed record StudentSavedAnswerDto(
     decimal? AiSuggestedScore = null,
     string? AiFeedbackJson = null,
     string? GradingStatus = null,
-    string? GradedBy = null);
+    string? GradedBy = null,
+    IReadOnlyList<StudentAnswerAttachmentDto>? Attachments = null);
+
+public sealed record StudentAnswerAttachmentDto(
+    Guid AttachmentId,
+    string FileName,
+    string OriginalName,
+    string ContentType,
+    long SizeBytes,
+    string Url,
+    string? PreviewUrl);
 
 public sealed record SaveStudentAnswerInput(
     Guid? SelectedOptionId,

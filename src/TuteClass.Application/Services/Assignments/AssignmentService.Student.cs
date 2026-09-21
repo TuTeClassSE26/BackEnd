@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
+using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
@@ -341,7 +342,28 @@ public sealed partial class AssignmentService
             .Select(a => new StudentSavedAnswerDto(
                 QuestionId: a.QuestionId,
                 SelectedOptionId: a.SelectedOptionId,
-                AnswerText: a.AnswerText))
+                AnswerText: a.AnswerText,
+                Attachments: null))
+            .ToList();
+
+        var figureMaps = await PresignAttemptFigureUrlsAsync(
+            attempt.AssignmentId,
+            studentQuestions,
+            durationMinutes,
+            cancellationToken);
+
+        var attachmentsByQuestionId = await PresignStudentAnswerAttachmentsAsync(
+            attempt.StudentAnswers,
+            ResolveAttemptPresignExpiry(durationMinutes),
+            cancellationToken);
+
+        savedAnswers = savedAnswers
+            .Select(answer => answer with
+            {
+                Attachments = attachmentsByQuestionId.TryGetValue(answer.QuestionId, out var files)
+                    ? files
+                    : null
+            })
             .ToList();
 
         return new StudentAttemptDto(
@@ -353,7 +375,124 @@ public sealed partial class AssignmentService
             DurationMinutes: durationMinutes,
             Status: attempt.Status,
             Questions: studentQuestions,
-            SavedAnswers: savedAnswers);
+            SavedAnswers: savedAnswers,
+            FigureUrls: figureMaps.FigureUrls.Count == 0 ? null : figureMaps.FigureUrls,
+            FigurePreviewUrls: figureMaps.FigurePreviewUrls.Count == 0 ? null : figureMaps.FigurePreviewUrls);
+    }
+
+    private async Task<(IReadOnlyDictionary<string, string> FigureUrls, IReadOnlyDictionary<string, string> FigurePreviewUrls)> PresignAttemptFigureUrlsAsync(
+        Guid assignmentId,
+        IReadOnlyList<StudentQuestionDto> questions,
+        int? durationMinutes,
+        CancellationToken cancellationToken)
+    {
+        var empty = (
+            FigureUrls: (IReadOnlyDictionary<string, string>)new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
+            FigurePreviewUrls: (IReadOnlyDictionary<string, string>)new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase));
+
+        var importJob = await examImportJobRepository.GetByAssignmentIdAsync(assignmentId, cancellationToken);
+        if (importJob is null)
+        {
+            return empty;
+        }
+
+        var bucket = string.IsNullOrWhiteSpace(importJob.ResultBucket)
+            ? storageOptions.Value.BucketName
+            : importJob.ResultBucket;
+        if (string.IsNullOrWhiteSpace(bucket))
+        {
+            return empty;
+        }
+
+        var reviewQuestions = questions.Select(question => new ExamImportReviewQuestionDto(
+            QuestionId: question.QuestionId,
+            OrderIndex: question.OrderIndex,
+            QuestionType: question.QuestionType,
+            Content: question.Content,
+            Score: question.Score,
+            Explanation: null,
+            Choices: question.Choices.Select(choice => new ExamImportReviewChoiceDto(
+                OptionId: choice.OptionId,
+                Content: choice.Content,
+                IsCorrect: false,
+                OrderIndex: choice.OrderIndex ?? 0)).ToList(),
+            ReviewIssues: [])).ToList();
+
+        var expiry = ResolveAttemptPresignExpiry(durationMinutes);
+        var figureUrls = await ExamImportResultLoader.PresignFigureUrlsAsync(
+            importJob.JobId,
+            bucket,
+            objectStorageService,
+            reviewQuestions,
+            expiry,
+            logger,
+            cancellationToken);
+
+        var previewUrls = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var filename in figureUrls.Keys)
+        {
+            if (!ExamImportStorageKeyHelper.TryBuildSiblingPreviewKey(filename, out var previewName))
+            {
+                continue;
+            }
+
+            var previewKey = ExamImportStorageKeyHelper.BuildFigureKey(importJob.JobId, previewName);
+            var previewUrl = await PresignIfExistsAsync(bucket, previewKey, expiry, cancellationToken);
+            if (!string.IsNullOrWhiteSpace(previewUrl))
+            {
+                previewUrls[filename] = previewUrl;
+            }
+        }
+
+        return (figureUrls, previewUrls);
+    }
+
+    private async Task<IReadOnlyDictionary<Guid, IReadOnlyList<StudentAnswerAttachmentDto>>> PresignStudentAnswerAttachmentsAsync(
+        IEnumerable<StudentAnswer> answers,
+        TimeSpan expiry,
+        CancellationToken cancellationToken)
+    {
+        var bucket = storageOptions.Value.BucketName;
+        var result = new Dictionary<Guid, IReadOnlyList<StudentAnswerAttachmentDto>>();
+        if (string.IsNullOrWhiteSpace(bucket))
+        {
+            return result;
+        }
+
+        foreach (var answer in answers)
+        {
+            var files = new List<StudentAnswerAttachmentDto>();
+            foreach (var attachment in answer.Attachments.Where(item => !item.IsDeleted).OrderBy(item => item.CreatedAt))
+            {
+                var url = await PresignIfExistsAsync(bucket, attachment.ObjectKey, expiry, cancellationToken);
+                if (string.IsNullOrWhiteSpace(url))
+                {
+                    continue;
+                }
+
+                string? previewUrl = null;
+                if (!string.IsNullOrWhiteSpace(attachment.PreviewKey))
+                {
+                    previewUrl = await PresignIfExistsAsync(bucket, attachment.PreviewKey, expiry, cancellationToken);
+                }
+
+                files.Add(new StudentAnswerAttachmentDto(
+                    AttachmentId: attachment.AttachmentId,
+                    FileName: attachment.FileName,
+                    OriginalName: attachment.OriginalName,
+                    ContentType: attachment.ContentType,
+                    SizeBytes: attachment.SizeBytes,
+                    Url: url,
+                    PreviewUrl: previewUrl));
+            }
+
+            if (files.Count > 0)
+            {
+                result[answer.QuestionId] = files;
+            }
+        }
+
+        return result;
     }
 
     public Task SaveAnswerAsync(

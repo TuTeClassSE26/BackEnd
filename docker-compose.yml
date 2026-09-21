@@ -32,7 +32,6 @@ services:
       Database__SeedOnStartup: "${Database__SeedOnStartup:-false}"
       Database__AllowReseed: "${Database__AllowReseed:-false}"
       ExamImport__MaxFileSizeMb: "${EXAM_IMPORT_MAX_FILE_SIZE_MB:-50}"
-      # MỚI (AWS S3):
       ObjectStorage__BucketName: "${AWS_S3_BUCKET}"
       ObjectStorage__Region: "${AWS_REGION:-ap-southeast-1}"
       ObjectStorage__ServiceUrl: ""

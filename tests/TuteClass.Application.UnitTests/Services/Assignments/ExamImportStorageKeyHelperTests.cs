@@ -100,4 +100,33 @@ public sealed class ExamImportStorageKeyHelperTests
         key.Should().Be(
             "imports/11111111-2222-3333-4444-555555555555/figures/3cc88786-8e49-4bd6-b52f-ae17c558d271-1.jpg");
     }
+
+    [Fact]
+    public void TryBuildSiblingPreviewKey_Docx_ReturnsPreviewPdf()
+    {
+        ExamImportStorageKeyHelper.TryBuildSiblingPreviewKey(
+                "imports/job/figures/notes.docx",
+                out var previewKey)
+            .Should().BeTrue();
+        previewKey.Should().Be("imports/job/figures/notes.preview.pdf");
+    }
+
+    [Fact]
+    public void TryBuildSiblingPreviewKey_Png_ReturnsFalse()
+    {
+        ExamImportStorageKeyHelper.TryBuildSiblingPreviewKey("fig.png", out var previewKey)
+            .Should().BeFalse();
+        previewKey.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void BuildAttemptAnswerFileKey_UsesAttemptAndAnswerFolders()
+    {
+        var attemptId = Guid.Parse("11111111-2222-3333-4444-555555555555");
+        var answerId = Guid.Parse("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee");
+
+        var key = ExamImportStorageKeyHelper.BuildAttemptAnswerFileKey(attemptId, answerId, "bai.docx");
+
+        key.Should().Be("attempts/11111111-2222-3333-4444-555555555555/answers/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/bai.docx");
+    }
 }

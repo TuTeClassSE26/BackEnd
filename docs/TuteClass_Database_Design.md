@@ -1282,6 +1282,7 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 | Score | decimal(5,2) null | Tổng điểm attempt |
 | Status | varchar(30) | InProgress, Submitted, Graded, Expired |
 | ConcurrencyToken | uuid | Optimistic concurrency khi lưu đáp án / nộp / hết giờ |
+| TeacherFeedback | text null | Nhận xét chung của GV khi chấm attempt |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
@@ -1329,15 +1330,23 @@ Câu trả lời từng câu trong một attempt.
 | AnswerId | uuid PK | Khóa chính |
 | AttemptId | uuid FK | Lượt làm |
 | QuestionId | uuid FK | Câu hỏi (`AssignmentQuestions`) |
-| AnswerText | text null | Trả lời tự luận / short answer |
+| AnswerText | text null | Trả lời tự luận / short answer (có thể chứa markdown + `$latex$`) |
 | SelectedOptionId | uuid FK null | Lựa chọn MCQ |
 | Score | decimal(5,2) null | Điểm câu |
-| Feedback | text null | Nhận xét |
+| Feedback | text null | Nhận xét theo câu |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
 | CreatedAt | timestamptz | Ngày tạo |
 | UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Quan hệ
+
+```text
+AssignmentAttempts (1) ---- (N) StudentAnswers
+AssignmentQuestions (1) ---- (N) StudentAnswers
+StudentAnswers (1) ---- (N) StudentAnswerAttachments
+```
 
 ### Index
 
@@ -1346,6 +1355,56 @@ CREATE UNIQUE INDEX UX_StudentAnswers_AttemptId_QuestionId
 ON "StudentAnswers"("AttemptId", "QuestionId")
 WHERE "IsDeleted" = false;
 ```
+
+---
+
+## 9.7a StudentAnswerAttachments
+
+### Mục đích
+
+Tệp học sinh nộp kèm câu **tự luận** (ảnh PNG/JPEG/WEBP, PDF, DOCX). Backend lưu object storage; DOCX được enqueue convert → `PreviewKey` (PDF) để GV/HS xem trước.
+
+Giới hạn MVP: tối đa **10** tệp / câu; mỗi tệp ≤ 5 MB.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| AttachmentId | uuid PK | Khóa chính |
+| AnswerId | uuid FK | Câu trả lời (`StudentAnswers`) |
+| FileName | varchar(255) | Tên object (guid + extension) |
+| OriginalName | varchar(255) | Tên file client |
+| ContentType | varchar(100) | MIME type |
+| ObjectKey | varchar(500) | Key S3 file gốc |
+| PreviewKey | varchar(500) null | Key PDF xem trước (DOCX → `.preview.pdf`; null với ảnh/PDF gốc) |
+| SizeBytes | bigint | Kích thước |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Quan hệ
+
+```text
+StudentAnswers (1) ---- (N) StudentAnswerAttachments
+```
+
+FK `AnswerId` → `StudentAnswers` **Cascade**.
+
+### Index
+
+```sql
+CREATE INDEX IX_StudentAnswerAttachments_AnswerId
+ON "StudentAnswerAttachments"("AnswerId")
+WHERE "IsDeleted" = false;
+```
+
+### Ghi chú API
+
+- Upload: `POST /api/student/attempts/{attemptId}/answers/{questionId}/files`
+- Xóa mềm: `DELETE /api/student/attempts/{attemptId}/answers/{questionId}/files/{attachmentId}`
+- Response trả `Url` / `PreviewUrl` (presigned GET, tối đa 1 giờ)
 
 ---
 
@@ -1432,9 +1491,10 @@ Subjects (1) ---- (N) ExamImportJobs
 ClassSessions (1) ---- (N) ExamImportJobs
 Assignments (1) ---- (0..1) ExamImportJobs
 ExamImportJobs (1) ---- (N) ExamImportQuestionCorrections
+ExamImportJobs (1) ---- (N) ExamImportQuestionAiEdits
 ```
 
-FK `AssignmentId` → `Assignments` **Restrict**. FK `JobId` trên corrections **Cascade**.
+FK `AssignmentId` → `Assignments` **Restrict**. FK `JobId` trên corrections / AI edits **Cascade**.
 
 ### Index
 
@@ -1505,6 +1565,47 @@ ON "ExamImportQuestionCorrections"("JobId", "QuestionId");
 ```
 
 Một câu trong một job chỉ có một correction (upsert).
+
+---
+
+## 9.11 ExamImportQuestionAiEdits
+
+### Mục đích
+
+Lưu **lịch sử yêu cầu chỉnh sửa câu hỏi bằng AI** trong wizard import (prompt + request/result JSON). Khác `ExamImportQuestionCorrections` (sửa tay của GV): bảng này theo dõi job AI async qua RabbitMQ (`question.edit.*`).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| EditId | uuid PK | Khóa chính |
+| JobId | uuid FK | Job import |
+| QuestionId | uuid | Id câu trong `result.json` |
+| Prompt | text | Prompt GV gửi AI |
+| RequestJson | text | Payload gửi worker |
+| ResultJson | text null | Kết quả AI (khi completed) |
+| Status | varchar(30) | `queued`, `processing`, `completed`, `failed` |
+| ErrorMessage | varchar(1000) null | Lỗi khi failed |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| CreatedByUserId | uuid null | Audit |
+| UpdatedAt | timestamptz null | Cập nhật |
+| UpdatedByUserId | uuid null | Audit |
+
+### Quan hệ
+
+```text
+ExamImportJobs (1) ---- (N) ExamImportQuestionAiEdits
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_ExamImportQuestionAiEdits_JobId_CreatedAt
+ON "ExamImportQuestionAiEdits"("JobId", "CreatedAt");
+```
 
 ---
 

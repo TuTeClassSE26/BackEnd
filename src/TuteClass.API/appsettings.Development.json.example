@@ -51,11 +51,11 @@
   "ObjectStorage": {
     "BucketName": "tuteclass-exam-imports",
     "Region": "ap-southeast-1",
-    "ServiceUrl": "http://localhost:9000",
-    "AccessKey": "minioadmin",
-    "SecretKey": "minioadmin",
+    "ServiceUrl": "",
+    "AccessKey": "",
+    "SecretKey": "",
     "SessionToken": "",
-    "ForcePathStyle": true,
+    "ForcePathStyle": false,
     "ReadTimeoutSeconds": 30,
     "MaxRetryCount": 2
   },

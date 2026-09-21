@@ -223,4 +223,97 @@ public sealed class ExamImportResultLoaderMappingTests
 
         act.Should().NotThrow();
     }
+
+    [Fact]
+    public void CollectReviewImageFilenames_IncludesImageKeyStemChoicesAndExplanation()
+    {
+        var questions = new List<ExamImportReviewQuestionDto>
+        {
+            new(
+                QuestionId: Guid.NewGuid(),
+                OrderIndex: 1,
+                QuestionType: "MCQ",
+                Content: "Stem ![](fig_stem.png) and again ![](fig_stem.png)",
+                Score: 1m,
+                Explanation: "See ![](fig_explain.webp)",
+                Choices: [new ExamImportReviewChoiceDto(Guid.NewGuid(), "A ![](fig_choice.jpg)", true, 1, "A")],
+                ReviewIssues: [],
+                ImageKey: "fig_cover.png")
+        };
+
+        var names = ExamImportResultLoader.CollectReviewImageFilenames(questions);
+
+        names.Should().Equal("fig_cover.png", "fig_stem.png", "fig_explain.webp", "fig_choice.jpg");
+    }
+
+    [Fact]
+    public void CollectReviewImageFilenames_IncludesPdfAndDocxLinks()
+    {
+        var questions = new List<ExamImportReviewQuestionDto>
+        {
+            new(
+                QuestionId: Guid.NewGuid(),
+                OrderIndex: 1,
+                QuestionType: "MCQ",
+                Content: "Stem [bang.pdf](guid.pdf)",
+                Score: 1m,
+                Explanation: "See [ghi chu.docx](note.docx)",
+                Choices: [new ExamImportReviewChoiceDto(Guid.NewGuid(), "A", true, 1, "A")],
+                ReviewIssues: [],
+                ImageKey: null)
+        };
+
+        var names = ExamImportResultLoader.CollectReviewImageFilenames(questions);
+
+        names.Should().Equal("guid.pdf", "note.docx");
+    }
+
+    [Fact]
+    public void AliasDocumentLinkTitles_MapsOriginalFilenameOntoPresignedHref()
+    {
+        var questions = new List<ExamImportReviewQuestionDto>
+        {
+            new(
+                QuestionId: Guid.NewGuid(),
+                OrderIndex: 1,
+                QuestionType: "MCQ",
+                Content: "Stem [Mathvn_2cot.pdf](d804b0495b5143ed8705bd44e0893383.pdf)",
+                Score: 1m,
+                Explanation: null,
+                Choices: [],
+                ReviewIssues: [],
+                ImageKey: null)
+        };
+        var urls = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["d804b0495b5143ed8705bd44e0893383.pdf"] = "https://signed.example/guid.pdf"
+        };
+
+        ExamImportResultLoader.AliasDocumentLinkTitles(questions, urls);
+
+        urls.Should().ContainKey("Mathvn_2cot.pdf")
+            .WhoseValue.Should().Be("https://signed.example/guid.pdf");
+    }
+
+    [Fact]
+    public void CollectReviewImageFilenames_IncludesHtmlImgAndAnchorAssets()
+    {
+        var questions = new List<ExamImportReviewQuestionDto>
+        {
+            new(
+                QuestionId: Guid.NewGuid(),
+                OrderIndex: 1,
+                QuestionType: "MCQ",
+                Content: """<p>Cho <img src="fig_html.png" alt=""> <a href="notes.docx">file</a></p>""",
+                Score: 1m,
+                Explanation: null,
+                Choices: [],
+                ReviewIssues: [],
+                ImageKey: null)
+        };
+
+        var names = ExamImportResultLoader.CollectReviewImageFilenames(questions);
+
+        names.Should().Equal("fig_html.png", "notes.docx");
+    }
 }

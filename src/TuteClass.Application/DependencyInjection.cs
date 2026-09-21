@@ -40,7 +40,8 @@ public static class DependencyInjection
         services.AddScoped<ISubjectService, SubjectService>();
         services.AddScoped<ITuitionService, TuitionService>();
         services.AddScoped<IMaterialService, MaterialService>();
-        services.AddScoped<IAssignmentService, AssignmentService>();
+        services.AddScoped<AssignmentService>();
+        services.AddScoped<IAssignmentService>(sp => sp.GetRequiredService<AssignmentService>());
         services.AddScoped<IQuestionBankService, QuestionBankService>();
         services.AddScoped<IAnalyticsService, AnalyticsService>();
         services.AddScoped<ICommunicationService, CommunicationService>();
@@ -50,10 +51,10 @@ public static class DependencyInjection
         services.AddScoped<IAiOrchestrationService, AiOrchestrationService>();
         services.AddScoped<IExamImportFileValidator, ExamImportFileValidator>();
         services.AddScoped<IExamImportEventService, ExamImportEventService>();
-        services.AddScoped<IEssayGradingEventService, EssayGradingEventService>();
         services.AddScoped<IGradingService, GradingService>();
         services.AddScoped<TuteClass.Application.Services.EssayGrading.IEssayGradingService, TuteClass.Application.Services.EssayGrading.EssayGradingService>();
 
         return services;
     }
 }
+

@@ -60,6 +60,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<AssignmentSubmission> AssignmentSubmissions => Set<AssignmentSubmission>();
     public DbSet<AssignmentAttempt> AssignmentAttempts => Set<AssignmentAttempt>();
     public DbSet<StudentAnswer> StudentAnswers => Set<StudentAnswer>();
+    public DbSet<StudentAnswerAttachment> StudentAnswerAttachments => Set<StudentAnswerAttachment>();
     public DbSet<Grade> Grades => Set<Grade>();
     public DbSet<QuestionBankItem> QuestionBankItems => Set<QuestionBankItem>();
     public DbSet<QuestionBankAttachment> QuestionBankAttachments => Set<QuestionBankAttachment>();
@@ -80,6 +81,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
     public DbSet<ExamImportJob> ExamImportJobs => Set<ExamImportJob>();
     public DbSet<ExamImportQuestionCorrection> ExamImportQuestionCorrections => Set<ExamImportQuestionCorrection>();
+    public DbSet<ExamImportQuestionAiEdit> ExamImportQuestionAiEdits => Set<ExamImportQuestionAiEdit>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedEvent> ProcessedEvents => Set<ProcessedEvent>();
     public DbSet<SeedHistory> SeedHistories => Set<SeedHistory>();

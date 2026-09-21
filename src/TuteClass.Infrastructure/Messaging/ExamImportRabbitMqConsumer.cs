@@ -7,6 +7,7 @@ using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 
 namespace TuteClass.Infrastructure.Messaging;
 
@@ -214,7 +215,10 @@ public sealed class ExamImportRabbitMqConsumer(
         channel.ExchangeDeclare(settings.DeadLetterExchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
 
         channel.QueueDeclare(settings.EventQueueName, durable: true, exclusive: false, autoDelete: false, arguments: null);
-        channel.QueueBind(settings.EventQueueName, settings.EventExchangeName, settings.EventRoutingKey);
+        foreach (var pattern in EventBindingPatterns(settings))
+        {
+            channel.QueueBind(settings.EventQueueName, settings.EventExchangeName, pattern);
+        }
 
         channel.QueueDeclare(
             settings.EventRetryQueueName,
@@ -226,7 +230,10 @@ public sealed class ExamImportRabbitMqConsumer(
                 ["x-message-ttl"] = settings.ConsumerRetryDelayMilliseconds,
                 ["x-dead-letter-exchange"] = settings.EventExchangeName
             });
-        channel.QueueBind(settings.EventRetryQueueName, settings.RetryExchangeName, settings.EventRoutingKey);
+        foreach (var pattern in EventBindingPatterns(settings))
+        {
+            channel.QueueBind(settings.EventRetryQueueName, settings.RetryExchangeName, pattern);
+        }
 
         channel.QueueDeclare(
             settings.EventDeadLetterQueueName,
@@ -234,9 +241,24 @@ public sealed class ExamImportRabbitMqConsumer(
             exclusive: false,
             autoDelete: false,
             arguments: null);
-        channel.QueueBind(settings.EventDeadLetterQueueName, settings.DeadLetterExchangeName, settings.EventRoutingKey);
+        foreach (var pattern in EventBindingPatterns(settings))
+        {
+            channel.QueueBind(settings.EventDeadLetterQueueName, settings.DeadLetterExchangeName, pattern);
+        }
 
         channel.BasicQos(prefetchSize: 0, prefetchCount: settings.ConsumerPrefetchCount, global: false);
+    }
+
+    internal static IReadOnlyList<string> EventBindingPatterns(RabbitMqOptions settings)
+    {
+        return new[]
+            {
+                settings.EventRoutingKey,
+                QuestionEditAiContract.EventBindingPattern
+            }
+            .Where(pattern => !string.IsNullOrWhiteSpace(pattern))
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
     }
 
     private static bool IsPermanent(Exception exception)

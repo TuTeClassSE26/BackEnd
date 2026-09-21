@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using TuteClass.Domain.Entities.ExamImports;
+using TuteClass.Domain.Entities.Assignments;
 
-namespace TuteClass.Infrastructure.Persistence.Configurations.ExamImports;
+namespace TuteClass.Infrastructure.Persistence.Configurations.Assignments;
 
 public sealed class ExamImportJobConfiguration : IEntityTypeConfiguration<ExamImportJob>
 {

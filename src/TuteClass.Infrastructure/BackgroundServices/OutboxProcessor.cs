@@ -4,6 +4,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Messaging;
@@ -47,11 +48,10 @@ public sealed class OutboxProcessor(
     {
         try
         {
-            var routingKey = message.EventType switch
-            {
-                "EssayGradingRequested" => options.EssayGradingCommandRoutingKey,
-                _ => options.CommandRoutingKey
-            };
+            var routingKey = OutboxRoutingKeyMapper.For(
+                message.EventType,
+                options.CommandRoutingKey,
+                options.EssayGradingCommandRoutingKey);
 
             await publisher.PublishWithConfirmAsync(
                 options.CommandExchangeName,
@@ -84,8 +84,10 @@ public sealed class OutboxProcessor(
                 options.OutboxMaxRetryCount,
                 TimeSpan.FromSeconds(options.OutboxRetryDelaySeconds));
 
-            TuteClass.Domain.Entities.ExamImports.ExamImportJob? job = null;
+            TuteClass.Domain.Entities.Assignments.ExamImportJob? job = null;
             if (message.Status == OutboxMessageStatus.Failed &&
+                !string.Equals(message.EventType, QuestionEditAiContract.EventType, StringComparison.Ordinal) &&
+                !string.Equals(message.EventType, DocumentPreviewAiContract.EventType, StringComparison.Ordinal) &&
                 Guid.TryParse(message.AggregateId, out var jobId))
             {
                 job = await examImportJobRepository.GetByIdAsync(jobId, asNoTracking: false, cancellationToken);
@@ -112,7 +114,7 @@ public sealed class OutboxProcessor(
 
     private async Task PersistOutcomeAsync(
         OutboxMessage message,
-        TuteClass.Domain.Entities.ExamImports.ExamImportJob? job,
+        TuteClass.Domain.Entities.Assignments.ExamImportJob? job,
         CancellationToken cancellationToken)
     {
         await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);

@@ -30,3 +30,12 @@ public sealed record TeacherAssignmentListItemResponse(
     int NeedsGradingCount,
     TeacherAssignmentSessionResponse? Session,
     Guid? ImportJobId);
+
+public sealed record SaveTeacherAttemptGradesRequest(
+    string? GeneralComment,
+    IReadOnlyList<SaveTeacherQuestionGradeRequest>? QuestionGrades);
+
+public sealed record SaveTeacherQuestionGradeRequest(
+    Guid QuestionId,
+    decimal? Score,
+    string? Comment);
