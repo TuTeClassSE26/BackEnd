@@ -45,6 +45,7 @@ artifacts/
 **/appsettings.Development.json
 appsettings.*.local.json
 secrets.json
+**/appsettings.PayOS.json
 .env
 .env.*
 !.env.example

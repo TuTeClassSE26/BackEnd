@@ -15,11 +15,12 @@ namespace TuteClass.Infrastructure.ExternalServices.PayOS;
 
 public sealed class PayOsPaymentGateway(IOptions<PayOsOptions> options, HttpClient httpClient) : IPaymentGateway
 {
+    private PayOSClient? client;
     public bool IsEnabled => options.Value.Enabled;
     private PayOSClient Client()
     {
         if (!IsEnabled) throw new ConflictException("Thanh toán PayOS chưa được bật.", "PAYMENT_UNAVAILABLE");
-        return new PayOSClient(new PayOSOptions
+        return client ??= new PayOSClient(new PayOSOptions
         {
             ClientId = options.Value.ClientId, ApiKey = options.Value.ApiKey,
             ChecksumKey = options.Value.ChecksumKey, MaxRetries = 0, TimeoutMs = 15000, HttpClient = httpClient
@@ -49,7 +50,7 @@ public sealed class PayOsPaymentGateway(IOptions<PayOsOptions> options, HttpClie
     public async Task<PaymentLinkResult?> GetAsync(long orderCode, CancellationToken ct)
     {
         try { return Map(await Client().PaymentRequests.GetAsync(orderCode, new RequestOptions { CancellationToken = ct })); }
-        catch (ApiException ex) when (ex.ErrorCode == "231") { return null; }
+        catch (ApiException ex) when (ex.ErrorCode is "101" or "231") { return null; }
         catch (PayOSException) { throw Unavailable(); }
     }
 
