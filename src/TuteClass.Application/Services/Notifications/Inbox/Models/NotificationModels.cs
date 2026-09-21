@@ -14,7 +14,11 @@ public sealed record NotificationDto(
     string Content,
     string? RelatedName,
     DateTime CreatedAt,
-    DateTime? ReadAt);
+    DateTime? ReadAt,
+    string? RelatedEntityType = null,
+    Guid? RelatedEntityId = null,
+    Guid? ClassId = null,
+    Guid? ConversationId = null);
 
 public sealed record NotificationListDto(
     IReadOnlyList<NotificationDto> Items,

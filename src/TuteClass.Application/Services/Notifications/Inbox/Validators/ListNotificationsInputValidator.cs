@@ -18,7 +18,7 @@ public sealed class ListNotificationsInputValidator : AbstractValidator<ListNoti
 
         RuleFor(x => x.Category)
             .Must(value => string.IsNullOrWhiteSpace(value) || NotificationCategory.IsKnown(value))
-            .WithMessage("category must be one of membership, schedule, assignment, submission, result.");
+            .WithMessage("category must be one of membership, schedule, assignment, submission, result, chat.");
 
         RuleFor(x => x.ReadStatus)
             .Must(value => string.IsNullOrWhiteSpace(value) ||

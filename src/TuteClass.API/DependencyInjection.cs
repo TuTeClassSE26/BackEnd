@@ -6,6 +6,8 @@ using TuteClass.API.Hubs;
 using TuteClass.API.Realtime;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Communication;
+using TuteClass.Application.Services.Communication.Validators;
 
 namespace TuteClass.API;
 
@@ -22,7 +24,9 @@ public static class DependencyInjection
             configuredMaxMb = environmentMaxMb;
         }
 
-        var multipartLimitBytes = checked((long)(configuredMaxMb + 1) * 1024 * 1024);
+        var multipartLimitBytes = Math.Max(
+            checked((long)(configuredMaxMb + 1) * 1024 * 1024),
+            ChatAttachmentRules.MaxMultipartBytes);
         services.Configure<FormOptions>(options => options.MultipartBodyLengthLimit = multipartLimitBytes);
         services.Configure<KestrelServerOptions>(options => options.Limits.MaxRequestBodySize = multipartLimitBytes);
 
@@ -49,6 +53,7 @@ public static class DependencyInjection
             options.ClientTimeoutInterval = TimeSpan.FromSeconds(30);
         });
         services.AddScoped<INotificationRealtimePublisher, NotificationRealtimePublisher>();
+        services.AddScoped<IChatRealtimePublisher, ChatRealtimePublisher>();
 
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(options =>

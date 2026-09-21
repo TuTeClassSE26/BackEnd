@@ -76,6 +76,13 @@ public interface IClassRepository
         Guid studentId,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Locks classes in ascending ClassId order to keep transfer/join/leave deadlock-free.
+    /// </summary>
+    Task LockClassesForUpdateAsync(
+        IReadOnlyCollection<Guid> classIds,
+        CancellationToken cancellationToken = default);
+
     Task<ClassEntity?> GetByIdAsync(Guid classId, CancellationToken cancellationToken = default);
 
     Task<bool> InviteCodeExistsAsync(string inviteCode, CancellationToken cancellationToken = default);
