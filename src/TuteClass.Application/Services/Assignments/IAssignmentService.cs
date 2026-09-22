@@ -1,4 +1,5 @@
-﻿using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 
 namespace TuteClass.Application.Services.Assignments;
 
@@ -64,6 +65,11 @@ public interface IAssignmentService
 
     Task<ExamImportReviewDto> GetReviewAsync(Guid jobId, CancellationToken cancellationToken = default);
 
+    Task<ExamImportFigureUploadResultDto> UploadExamImportFigureAsync(
+        Guid jobId,
+        ExamImportFigureUploadInput input,
+        CancellationToken cancellationToken = default);
+
     Task<ExamImportReviewQuestionDto> UpdateQuestionAsync(
         Guid jobId,
         Guid questionId,
@@ -78,4 +84,55 @@ public interface IAssignmentService
     Task<ExamImportJobStatusDto> VerifyImportAsync(Guid jobId, CancellationToken cancellationToken = default);
 
     Task<ExamImportJobStatusDto> ReopenReviewAsync(Guid jobId, CancellationToken cancellationToken = default);
+
+    Task<ExamImportQuestionAiEditAcceptedDto> RequestQuestionAiEditAsync(
+        Guid jobId,
+        Guid questionId,
+        RequestExamImportQuestionAiEditInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<ExamImportQuestionAiEditDto> GetQuestionAiEditAsync(
+        Guid jobId,
+        Guid editId,
+        CancellationToken cancellationToken = default);
+
+    Task<TeacherAssignmentGradingDto> GetTeacherGradingAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<TeacherAttemptGradeResultDto> SaveTeacherAttemptGradesAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        SaveTeacherAttemptGradesInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<UnpublishExamResultDto> UnpublishExamAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentAnswerAttachmentDto> UploadEssayAnswerFileAsync(
+        Guid attemptId,
+        Guid questionId,
+        ExamImportFigureUploadInput input,
+        CancellationToken cancellationToken = default);
+
+    Task DeleteEssayAnswerFileAsync(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default);
+
+    Task HandleProgressEventAsync(ExamImportProgressEvent evt, CancellationToken cancellationToken = default);
+
+    Task HandleCompletedEventAsync(ExamImportCompletedEvent evt, CancellationToken cancellationToken = default);
+
+    Task HandleFailedEventAsync(ExamImportFailedEvent evt, CancellationToken cancellationToken = default);
+
+    Task HandleQuestionEditCompletedEventAsync(
+        QuestionEditCompletedEvent evt,
+        CancellationToken cancellationToken = default);
+
+    Task HandleQuestionEditFailedEventAsync(
+        QuestionEditFailedEvent evt,
+        CancellationToken cancellationToken = default);
 }

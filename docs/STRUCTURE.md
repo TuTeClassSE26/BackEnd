@@ -36,7 +36,7 @@ Lõi nghiệp vụ: entity, rule, không biết EF/HTTP.
 | `Entities/Assignments/` | Assignment (IsExam), questions, submissions, grades… |
 | `Entities/QuestionBank/` | Ngân hàng đề giáo viên |
 | `Entities/Analytics/` | Topic mastery, risk alert |
-| `Entities/Communication/` | Comment, NotificationTemplate |
+| `Entities/Communication/` | Comment, NotificationTemplate, ChatConversation, ChatMembershipPeriod, ChatMessage, ChatAttachment, ChatReadState, ChatOutbox |
 | `Entities/Notifications/` | Notification inbox, NotificationOutbox |
 | `Entities/Ai/` | AIRequest, AIUsageLimit (log/quota) |
 | `Entities/Audit/` | ActivityLog |
@@ -55,7 +55,7 @@ Use case qua **Application Services** theo module. Không chứa EF/SQL.
 | `Services/{Module}/Models/` | Input records + response DTO |
 | `Services/{Module}/Validators/` | FluentValidation cho input |
 | `Services/Notifications/` | Inbox (API hộp thư), Outbox (enqueue/policy), Dispatch (worker fan-out) |
-| `Common/Interfaces/` | Port: `IUnitOfWork`, `ICurrentUser`, `IPasswordHasher`, `IEmailSender`… |
+| `Common/Interfaces/` | Port: `IUnitOfWork`, `ICurrentUser`, `IPasswordHasher`, `IEmailSender`, `INotificationRealtimePublisher`, `IChatRealtimePublisher`, `IChatAttachmentStorage`… |
 | `IRepository/` | Repository interfaces — **1 interface / aggregate**, **không** expose EF |
 | `Common/Exceptions/` | Lỗi use case (Validation, NotFound, Unauthorized…) |
 | `Common/Models/` | Model dùng chung port (EmailMessage, GoogleUserInfo, AccessTokenResult) |
@@ -63,7 +63,7 @@ Use case qua **Application Services** theo module. Không chứa EF/SQL.
 | `DependencyInjection.cs` | Đăng ký Services + FluentValidation |
 | `GlobalUsings.cs` | Import Domain entities |
 
-**Module skeletons (đã tạo sẵn):** Classes, Schedules, Subjects, Tuition, Materials, Assignments, QuestionBank, Analytics, Communication, Notifications, Ai — mỗi module có Service + Repo + Controller. Communication giữ comment/template; inbox in-app nằm ở module Notifications (ngoại lệ so với skeleton ban đầu, không triển khai song song trong Communication). Notifications chia `Inbox/`, `Outbox/`, `Dispatch/` — Models/Validators của hộp thư nằm trong Inbox. Thành viên **chỉ thêm method / Models / Validators / Contracts**, không tạo file Service/Controller/Repository trùng.
+**Module skeletons (đã tạo sẵn):** Classes, Schedules, Subjects, Tuition, Materials, Assignments, QuestionBank, Analytics, Communication, Notifications, Ai — mỗi module có Service + Repo + Controller. Communication giữ comment/template **và chat lớp/1-1** (mở rộng skeleton, không tạo module chat song song). Inbox in-app nằm ở module Notifications. Notifications chia `Inbox/`, `Outbox/`, `Dispatch/` — Models/Validators của hộp thư nằm trong Inbox. Thành viên **chỉ thêm method / Models / Validators / Contracts**, không tạo file Service/Controller/Repository trùng.
 
 ---
 
@@ -84,10 +84,11 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 | `ExternalServices/Google/` | Google OAuth token verification |
 | `Identity/` | JWT generation/validation và current-user mapping |
 | `Caching/` | Redis (sau) |
-| `FileStorage/` | Local disk upload (`LocalFileStorage`) — Cloudinary sau |
+| `FileStorage/` | Local disk upload (`LocalFileStorage`); S3 exam import (`S3ObjectStorageService`); chat attachments (`S3ChatAttachmentStorage`, `ChatFileInspector`) |
 | `BackgroundJobs/` | Hangfire (sau) |
+| `BackgroundServices/` | `NotificationOutboxProcessor`, `ChatOutboxProcessor`, `ChatAttachmentCleanupProcessor`, `ChatMembershipReconcileProcessor` (lease/retry, không dùng Hangfire) |
 | `Messaging/` | RabbitMQ — import đề thi (outbox `OutboxMessages`) |
-| `Realtime/` | SignalR không đăng ký ở Infrastructure; adapter `IHubContext<AppHub>` nằm API |
+| `Realtime/` | NoOp SignalR publishers; adapter `IHubContext<AppHub>` nằm API (`NotificationRealtimePublisher`, `ChatRealtimePublisher`) |
 | `Services/` | Stub: CurrentUser, DateTime, FileStorage |
 | `DependencyInjection.cs` | AddDbContext, HttpClient, repos… |
 | `GlobalUsings.cs` | Import Domain entities |
@@ -103,7 +104,7 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 | `Controllers/` | Endpoint REST — **1 controller / module** (Users, Auth, Classes, Notifications…) |
 | `Contracts/{Module}/` | Request body HTTP — bind JSON, map sang Service input |
 | `Middlewares/` | ExceptionHandlingMiddleware |
-| `Hubs/` | `AppHub` tại `/hubs/app` (JWT, `IUserIdProvider` = NameIdentifier) |
+| `Hubs/` | `AppHub` tại `/hubs/app` (JWT, `IUserIdProvider` = NameIdentifier); sự kiện `NotificationsChanged`, `ChatChanged`, `ChatReadChanged` |
 | `Program.cs` | Pipeline host: AddApplication, AddInfrastructure |
 | `DependencyInjection.cs` | Swagger, Controllers |
 | `.env` | Config local chứa secret, API tự load khi chạy local (gitignore) |

@@ -202,9 +202,19 @@ public sealed class ExamImportRabbitMqConsumerTests
             _options.EventRoutingKey,
             It.IsAny<IDictionary<string, object>?>()), Times.Once);
         channel.Verify(c => c.QueueBind(
+            _options.EventRetryQueueName,
+            _options.RetryExchangeName,
+            QuestionEditAiContract.EventBindingPattern,
+            It.IsAny<IDictionary<string, object>?>()), Times.Once);
+        channel.Verify(c => c.QueueBind(
             _options.EventDeadLetterQueueName,
             _options.DeadLetterExchangeName,
             _options.EventRoutingKey,
+            It.IsAny<IDictionary<string, object>?>()), Times.Once);
+        channel.Verify(c => c.QueueBind(
+            _options.EventDeadLetterQueueName,
+            _options.DeadLetterExchangeName,
+            QuestionEditAiContract.EventBindingPattern,
             It.IsAny<IDictionary<string, object>?>()), Times.Once);
         channel.Verify(c => c.BasicQos(0, _options.ConsumerPrefetchCount, false), Times.Once);
     }

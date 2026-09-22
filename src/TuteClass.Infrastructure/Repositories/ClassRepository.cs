@@ -186,6 +186,18 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         Guid studentId,
         CancellationToken cancellationToken = default)
     {
+        if (context.Database.IsNpgsql())
+        {
+            await context.Database
+                .SqlQuery<Guid>($"""
+                    SELECT "ClassStudentId" AS "Value"
+                    FROM "ClassStudents"
+                    WHERE "ClassId" = {classId} AND "StudentId" = {studentId} AND "IsDeleted" = false
+                    FOR UPDATE
+                    """)
+                .ToListAsync(cancellationToken);
+        }
+
         return await context.ClassStudents
             .Include(cs => cs.Student)
                 .ThenInclude(s => s.User)
@@ -193,6 +205,19 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
             .FirstOrDefaultAsync(
                 cs => cs.ClassId == classId && cs.StudentId == studentId,
                 cancellationToken);
+    }
+
+    public async Task LockClassesForUpdateAsync(
+        IReadOnlyCollection<Guid> classIds,
+        CancellationToken cancellationToken = default)
+    {
+        foreach (var classId in classIds
+                     .Where(id => id != Guid.Empty)
+                     .Distinct()
+                     .OrderBy(id => id))
+        {
+            await LockClassForUpdateAsync(classId, cancellationToken);
+        }
     }
 
     public async Task<ClassEntity?> GetByIdAsync(
@@ -442,5 +467,22 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                       && cs.Student.UserId == userId
                       && (cs.Status == active || cs.Status == pending),
                 cancellationToken);
+    }
+
+    private async Task LockClassForUpdateAsync(Guid classId, CancellationToken cancellationToken)
+    {
+        if (!context.Database.IsNpgsql())
+        {
+            return;
+        }
+
+        await context.Database
+            .SqlQuery<Guid>($"""
+                SELECT "ClassId" AS "Value"
+                FROM "Classes"
+                WHERE "ClassId" = {classId} AND "IsDeleted" = false
+                FOR UPDATE
+                """)
+            .ToListAsync(cancellationToken);
     }
 }

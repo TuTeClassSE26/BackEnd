@@ -42,7 +42,8 @@ public sealed class NotificationOutboxWriter(
                 command.RelatedName,
                 command.RelatedEntityType,
                 command.RelatedEntityId,
-                command.ClassId),
+                command.ClassId,
+                command.ConversationId),
             JsonOptions);
 
         await outboxRepository.AddAsync(
@@ -71,4 +72,5 @@ public sealed record NotificationInboxPayload(
     string? RelatedName,
     string? RelatedEntityType,
     Guid? RelatedEntityId,
-    Guid? ClassId);
+    Guid? ClassId,
+    Guid? ConversationId = null);

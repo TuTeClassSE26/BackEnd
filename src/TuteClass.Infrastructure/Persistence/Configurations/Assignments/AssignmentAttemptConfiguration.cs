@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Assignments;
 
@@ -16,6 +16,7 @@ public class AssignmentAttemptConfiguration : IEntityTypeConfiguration<Assignmen
         builder.HasKey(a => a.AttemptId);
 
         builder.Property(a => a.Score).HasPrecision(5, 2);
+        builder.Property(a => a.TeacherFeedback);
         builder.Property(a => a.Status).HasMaxLength(30).IsRequired();
         builder.Property(a => a.ConcurrencyToken).IsRequired().IsConcurrencyToken();
 

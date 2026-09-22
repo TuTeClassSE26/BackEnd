@@ -11,7 +11,6 @@ using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Classes;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;

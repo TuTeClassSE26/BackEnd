@@ -336,7 +336,8 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
                 .Include(at => at.Assignment)
                     .ThenInclude(a => a.Class)
                         .ThenInclude(c => c.Subject)
-                .Include(at => at.StudentAnswers);
+                .Include(at => at.StudentAnswers)
+                    .ThenInclude(answer => answer.Attachments);
         }
         else
         {
@@ -389,6 +390,7 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
         CancellationToken cancellationToken = default)
     {
         return await context.StudentAnswers
+            .Include(sa => sa.Attachments)
             .FirstOrDefaultAsync(sa => sa.AttemptId == attemptId && sa.QuestionId == questionId, cancellationToken);
     }
 
@@ -400,5 +402,46 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
     public void UpdateStudentAnswer(StudentAnswer answer)
     {
         context.StudentAnswers.Update(answer);
+    }
+
+    public async Task AddStudentAnswerAttachmentAsync(
+        StudentAnswerAttachment attachment,
+        CancellationToken cancellationToken = default)
+    {
+        await context.StudentAnswerAttachments.AddAsync(attachment, cancellationToken);
+    }
+
+    public async Task<bool> HasAttemptsAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.AssignmentAttempts
+            .AsNoTracking()
+            .AnyAsync(attempt => attempt.AssignmentId == assignmentId, cancellationToken);
+    }
+
+    public async Task<Assignment?> GetAssignmentForTeacherGradingAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.Assignments
+            .AsNoTracking()
+            .Include(assignment => assignment.Class)
+            .Include(assignment => assignment.Questions.OrderBy(question => question.OrderIndex))
+                .ThenInclude(question => question.Options.OrderBy(option => option.OrderIndex))
+            .Include(assignment => assignment.Attempts
+                .Where(attempt =>
+                    attempt.Status == AttemptStatuses.Submitted ||
+                    attempt.Status == AttemptStatuses.Graded ||
+                    attempt.Status == AttemptStatuses.Expired))
+                .ThenInclude(attempt => attempt.Student)
+                    .ThenInclude(student => student.User)
+            .Include(assignment => assignment.Attempts)
+                .ThenInclude(attempt => attempt.StudentAnswers)
+                    .ThenInclude(answer => answer.Attachments)
+            .Include(assignment => assignment.Attempts)
+                .ThenInclude(attempt => attempt.StudentAnswers)
+                    .ThenInclude(answer => answer.SelectedOption)
+            .FirstOrDefaultAsync(assignment => assignment.AssignmentId == assignmentId, cancellationToken);
     }
 }

@@ -11,7 +11,8 @@ public sealed record ExamImportReviewDto(
     string? PreviewReference,
     IReadOnlyList<ExamImportReviewQuestionDto> Questions,
     IReadOnlyList<ExamImportReviewIssueDto> ReviewIssues,
-    int? DurationMinutes = null);
+    int? DurationMinutes = null,
+    IReadOnlyDictionary<string, string>? FigureUrls = null);
 
 public sealed record ExamImportReviewQuestionDto(
     Guid QuestionId,
@@ -26,7 +27,8 @@ public sealed record ExamImportReviewQuestionDto(
     string ContentFormat = "markdown",
     string? ImageKey = null,
     string? ImageUrl = null,
-    IReadOnlyList<Guid>? SourceBlockIds = null);
+    IReadOnlyList<Guid>? SourceBlockIds = null,
+    int? PageNumber = null);
 
 public sealed record ExamImportReviewChoiceDto(
     Guid OptionId,

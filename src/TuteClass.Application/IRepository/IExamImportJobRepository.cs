@@ -1,4 +1,3 @@
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.IRepository;
@@ -10,6 +9,10 @@ public interface IExamImportJobRepository
     Task<ExamImportJob?> GetByIdAsync(
         Guid jobId,
         bool asNoTracking = false,
+        CancellationToken cancellationToken = default);
+
+    Task<ExamImportJob?> GetByAssignmentIdAsync(
+        Guid assignmentId,
         CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<ExamImportJob>> GetByTeacherIdAsync(
@@ -44,4 +47,15 @@ public interface IExamImportJobRepository
         CancellationToken cancellationToken = default);
 
     void UpdateCorrection(ExamImportQuestionCorrection correction);
+
+    Task AddQuestionAiEditAsync(
+        ExamImportQuestionAiEdit edit,
+        CancellationToken cancellationToken = default);
+
+    Task<ExamImportQuestionAiEdit?> GetQuestionAiEditAsync(
+        Guid jobId,
+        Guid editId,
+        CancellationToken cancellationToken = default);
+
+    void UpdateQuestionAiEdit(ExamImportQuestionAiEdit edit);
 }

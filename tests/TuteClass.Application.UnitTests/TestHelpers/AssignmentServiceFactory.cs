@@ -28,7 +28,8 @@ internal static class AssignmentServiceFactory
         IOptions<ObjectStorageOptions>? storageOptions = null,
         ILogger<AssignmentService>? logger = null,
         INotificationOutboxWriter? notificationOutboxWriter = null,
-        TuteClass.Application.Services.Subscriptions.ISubscriptionService? subscriptionService = null)
+        TuteClass.Application.Services.Subscriptions.ISubscriptionService? subscriptionService = null,
+        IProcessedEventRepository? processedEventRepository = null)
     {
         unitOfWork ??= Mock.Of<IUnitOfWork>();
         if (unitOfWork is IMocked<IUnitOfWork> mocked &&
@@ -52,6 +53,7 @@ internal static class AssignmentServiceFactory
             storageOptions ?? Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
             logger ?? NullLogger<AssignmentService>.Instance,
             notificationOutboxWriter ?? Mock.Of<INotificationOutboxWriter>(),
-            subscriptionService ?? Mock.Of<TuteClass.Application.Services.Subscriptions.ISubscriptionService>());
+            subscriptionService ?? Mock.Of<TuteClass.Application.Services.Subscriptions.ISubscriptionService>(),
+            processedEventRepository ?? Mock.Of<IProcessedEventRepository>());
     }
 }

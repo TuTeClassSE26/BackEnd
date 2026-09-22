@@ -21,11 +21,11 @@
 | **Soft Delete + Audit Fields** | Xóa mềm; lưu Created/Modified (ai, lúc nào) |
 | **Specific repositories** | `IUserRepository`… trong Application; impl + EF trong Infrastructure |
 | **IUnitOfWork** | `SaveChangesAsync` — DbContext implement, không expose `DbSet` lên Application |
-| **SignalR** | Realtime in-app: `AppHub` `/hubs/app`, sự kiện `NotificationsChanged` (không chat trong phiên bản này) |
+| **SignalR** | Realtime in-app: `AppHub` `/hubs/app`; `NotificationsChanged` (inbox học tập); `ChatChanged` / `ChatReadChanged` (invalidation chat, không kèm nội dung tin) |
 | **Hangfire** | Background job (nhắc học phí, báo cáo…) — chưa dùng cho notifications |
-| **RabbitMQ** | Message broker cho **import đề thi** (outbox `OutboxMessages`). Notifications in-app **không** dùng RabbitMQ; dùng bảng `NotificationOutbox` + BackgroundService |
+| **RabbitMQ** | Message broker cho **import đề thi** (outbox `OutboxMessages`). Notifications in-app **không** dùng RabbitMQ; dùng bảng `NotificationOutbox` + BackgroundService. Chat dùng bảng `ChatOutbox` + `ChatOutboxProcessor` (tách khỏi inbox học tập). File chat dùng `ChatStorage` + `ChatAttachmentCleanupProcessor` |
 | **Redis** | Cache, tối ưu đọc thường xuyên |
-| **Cloudinary** | Lưu file (tài liệu, bài nộp…) |
+| **Amazon S3 / MinIO** | Object storage: import đề (`ObjectStorage`) và đính kèm chat private (`ChatStorage`, prefix `chat/`) |
 | **HttpClient (`IAiService`)** | Gọi AI Service (repo Git riêng) qua HTTP |
 | **Docker / Docker Compose** | Đóng gói và chạy local (API + DB + Redis + RabbitMQ) |
 | **Swagger / OpenAPI** | Tài liệu và thử API khi dev |

@@ -1290,6 +1290,7 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 | Score | decimal(5,2) null | Tổng điểm attempt |
 | Status | varchar(30) | InProgress, Submitted, Graded, Expired |
 | ConcurrencyToken | uuid | Optimistic concurrency khi lưu đáp án / nộp / hết giờ |
+| TeacherFeedback | text null | Nhận xét chung của GV khi chấm attempt |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
@@ -1338,15 +1339,23 @@ Câu trả lời từng câu trong một attempt.
 | AnswerId | uuid PK | Khóa chính |
 | AttemptId | uuid FK | Lượt làm |
 | QuestionId | uuid FK | Câu hỏi (`AssignmentQuestions`) |
-| AnswerText | text null | Trả lời tự luận / short answer |
+| AnswerText | text null | Trả lời tự luận / short answer (có thể chứa markdown + `$latex$`) |
 | SelectedOptionId | uuid FK null | Lựa chọn MCQ |
 | Score | decimal(5,2) null | Điểm câu |
-| Feedback | text null | Nhận xét |
+| Feedback | text null | Nhận xét theo câu |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
 | CreatedAt | timestamptz | Ngày tạo |
 | UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Quan hệ
+
+```text
+AssignmentAttempts (1) ---- (N) StudentAnswers
+AssignmentQuestions (1) ---- (N) StudentAnswers
+StudentAnswers (1) ---- (N) StudentAnswerAttachments
+```
 
 ### Index
 
@@ -1355,6 +1364,56 @@ CREATE UNIQUE INDEX UX_StudentAnswers_AttemptId_QuestionId
 ON "StudentAnswers"("AttemptId", "QuestionId")
 WHERE "IsDeleted" = false;
 ```
+
+---
+
+## 9.7a StudentAnswerAttachments
+
+### Mục đích
+
+Tệp học sinh nộp kèm câu **tự luận** (ảnh PNG/JPEG/WEBP, PDF, DOCX). Backend lưu object storage; DOCX được enqueue convert → `PreviewKey` (PDF) để GV/HS xem trước.
+
+Giới hạn MVP: tối đa **10** tệp / câu; mỗi tệp ≤ 5 MB.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| AttachmentId | uuid PK | Khóa chính |
+| AnswerId | uuid FK | Câu trả lời (`StudentAnswers`) |
+| FileName | varchar(255) | Tên object (guid + extension) |
+| OriginalName | varchar(255) | Tên file client |
+| ContentType | varchar(100) | MIME type |
+| ObjectKey | varchar(500) | Key S3 file gốc |
+| PreviewKey | varchar(500) null | Key PDF xem trước (DOCX → `.preview.pdf`; null với ảnh/PDF gốc) |
+| SizeBytes | bigint | Kích thước |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Quan hệ
+
+```text
+StudentAnswers (1) ---- (N) StudentAnswerAttachments
+```
+
+FK `AnswerId` → `StudentAnswers` **Cascade**.
+
+### Index
+
+```sql
+CREATE INDEX IX_StudentAnswerAttachments_AnswerId
+ON "StudentAnswerAttachments"("AnswerId")
+WHERE "IsDeleted" = false;
+```
+
+### Ghi chú API
+
+- Upload: `POST /api/student/attempts/{attemptId}/answers/{questionId}/files`
+- Xóa mềm: `DELETE /api/student/attempts/{attemptId}/answers/{questionId}/files/{attachmentId}`
+- Response trả `Url` / `PreviewUrl` (presigned GET, tối đa 1 giờ)
 
 ---
 
@@ -1441,9 +1500,10 @@ Subjects (1) ---- (N) ExamImportJobs
 ClassSessions (1) ---- (N) ExamImportJobs
 Assignments (1) ---- (0..1) ExamImportJobs
 ExamImportJobs (1) ---- (N) ExamImportQuestionCorrections
+ExamImportJobs (1) ---- (N) ExamImportQuestionAiEdits
 ```
 
-FK `AssignmentId` → `Assignments` **Restrict**. FK `JobId` trên corrections **Cascade**.
+FK `AssignmentId` → `Assignments` **Restrict**. FK `JobId` trên corrections / AI edits **Cascade**.
 
 ### Index
 
@@ -1576,6 +1636,49 @@ Entity này **không kế thừa soft delete/audit** ở mục 2.2; query filter
 - AssignmentAttempt vẫn là phiên làm bài; không tạo ExamSession. SessionStatus là giá trị suy ra, không phải cột persisted của attempt (ResultSessionStatus là bản lưu response của event).
 
 Schema được đưa vào qua migrations `20260911075552_AddAttemptAntiCheatLevel1`, `20260912171928_AddViolationIncidentReporting`, `20260912191222_AddAssignmentBankFolders`. Đây là mô tả source/migration, không xác nhận database triển khai đã apply migration.
+
+---
+
+## 9.13 ExamImportQuestionAiEdits
+
+### Mục đích
+
+Lưu **lịch sử yêu cầu chỉnh sửa câu hỏi bằng AI** trong wizard import (prompt + request/result JSON). Khác `ExamImportQuestionCorrections` (sửa tay của GV): bảng này theo dõi job AI async qua RabbitMQ (`question.edit.*`).
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| EditId | uuid PK | Khóa chính |
+| JobId | uuid FK | Job import |
+| QuestionId | uuid | Id câu trong `result.json` |
+| Prompt | text | Prompt GV gửi AI |
+| RequestJson | text | Payload gửi worker |
+| ResultJson | text null | Kết quả AI (khi completed) |
+| Status | varchar(30) | `queued`, `processing`, `completed`, `failed` |
+| ErrorMessage | varchar(1000) null | Lỗi khi failed |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| CreatedByUserId | uuid null | Audit |
+| UpdatedAt | timestamptz null | Cập nhật |
+| UpdatedByUserId | uuid null | Audit |
+
+### Quan hệ
+
+```text
+ExamImportJobs (1) ---- (N) ExamImportQuestionAiEdits
+```
+
+### Index
+
+```sql
+CREATE INDEX IX_ExamImportQuestionAiEdits_JobId_CreatedAt
+ON "ExamImportQuestionAiEdits"("JobId", "CreatedAt");
+```
+
+---
 
 # 10. Teacher Question Bank (Ngân hàng đề giáo viên)
 
@@ -2047,6 +2150,189 @@ ON "NotificationTemplates"("Name") WHERE "IsDeleted" = false;
 
 ---
 
+## 13.4 Chat (lớp + 1-1, tin chữ và đính kèm)
+
+Phòng chat theo lớp (`Kind=Class`, unique `ClassId`) và 1-1 giáo viên–học sinh (`Kind=Direct`, unique `ClassId + TeacherUserId + StudentUserId`). Sequence tăng trong transaction có khóa conversation. Membership dùng khoảng nửa mở `[StartSequence, EndSequence)`; `HistoryRevokedAt` thu hồi quyền đọc (đuổi khỏi lớp). Tin chữ và đính kèm private S3 (`ChatAttachments`); chưa có reaction/mention/pin. `ChatOutbox` tách khỏi `NotificationOutbox` và `OutboxMessages`.
+
+### ChatConversations
+
+| Field | Type | Description |
+|---|---|---|
+| ConversationId | uuid PK | Khóa chính |
+| ClassId | uuid FK | Lớp chứa phòng |
+| Kind | varchar(20) | `Class` hoặc `Direct` |
+| TeacherUserId | uuid FK null | Bắt buộc khi Direct (`Users.UserId`) |
+| StudentUserId | uuid FK null | Bắt buộc khi Direct (`Users.UserId`) |
+| Status | varchar(30) | `Open` / `Closed` |
+| LastSequence | bigint | Sequence tin mới nhất |
+| audit / soft-delete | | Theo base hiện có |
+
+```sql
+CREATE UNIQUE INDEX UX_ChatConversations_Class_ClassId
+ON "ChatConversations"("ClassId") WHERE "Kind" = 'Class' AND "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatConversations_Direct_Pair
+ON "ChatConversations"("ClassId", "TeacherUserId", "StudentUserId")
+WHERE "Kind" = 'Direct' AND "IsDeleted" = false;
+CREATE INDEX IX_ChatConversations_ClassId_Kind
+ON "ChatConversations"("ClassId", "Kind") WHERE "IsDeleted" = false;
+```
+
+### ChatMembershipPeriods
+
+| Field | Type | Description |
+|---|---|---|
+| MembershipPeriodId | uuid PK | Khóa chính |
+| ConversationId | uuid FK | Phòng |
+| UserId | uuid FK | Thành viên (`Users.UserId`) |
+| ClassStudentId | uuid FK null | Enrollment HS; GV không cần |
+| StartSequence | bigint | Inclusive |
+| EndSequence | bigint null | Exclusive; null = khoảng mở |
+| JoinedAt | timestamptz | Vào khoảng |
+| ExitedAt | timestamptz null | Đóng khoảng |
+| ExitReason | varchar(30) null | `Left` / `Removed` / `Transferred` |
+| HistoryRevokedAt | timestamptz null | Thu hồi đọc (đuổi) |
+
+```sql
+CREATE UNIQUE INDEX UX_ChatMembershipPeriods_Open
+ON "ChatMembershipPeriods"("ConversationId", "UserId")
+WHERE "EndSequence" IS NULL AND "IsDeleted" = false;
+CREATE INDEX IX_ChatMembershipPeriods_ConversationId_UserId_StartSequence
+ON "ChatMembershipPeriods"("ConversationId", "UserId", "StartSequence") WHERE "IsDeleted" = false;
+```
+
+### ChatMessages
+
+| Field | Type | Description |
+|---|---|---|
+| MessageId | uuid PK | Khóa chính |
+| ConversationId | uuid FK | Phòng |
+| Sequence | bigint | Tăng theo phòng |
+| SenderUserId | uuid FK | Người gửi |
+| ClientMessageId | uuid | Idempotency key phía client |
+| Text | varchar(4000) null | Tin chữ 1–4000 |
+| Kind | varchar(20) | `User` / `System` |
+| SentAt | timestamptz | Giờ server |
+
+```sql
+CREATE UNIQUE INDEX UX_ChatMessages_ConversationId_Sequence
+ON "ChatMessages"("ConversationId", "Sequence") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatMessages_ConversationId_SenderUserId_ClientMessageId
+ON "ChatMessages"("ConversationId", "SenderUserId", "ClientMessageId") WHERE "IsDeleted" = false;
+```
+
+### ChatMessagePins
+
+Ghim chung của phòng, tối đa 3 tin còn hiệu lực. Slot 1–3 là hạn mức, không phải thứ tự UI. Bỏ ghim dùng soft-delete.
+
+| Field | Type | Description |
+|---|---|---|
+| MessagePinId | uuid PK | Khóa chính |
+| ConversationId | uuid FK | Phòng; Restrict |
+| MessageId | uuid FK | Tin được ghim; Restrict; cùng phòng |
+| Slot | int | 1–3 |
+| PinnedByUserId | uuid FK | Người ghim |
+| PinnedAt | timestamptz | Thời điểm ghim |
+| UnpinnedAt | timestamptz null | Thời điểm bỏ ghim |
+| UnpinnedByUserId | uuid FK null | Người bỏ ghim |
+| audit / soft-delete | | Theo base hiện có |
+
+```sql
+CREATE UNIQUE INDEX UX_ChatMessagePins_ConversationId_Slot
+ON "ChatMessagePins"("ConversationId", "Slot") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatMessagePins_ConversationId_MessageId
+ON "ChatMessagePins"("ConversationId", "MessageId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ChatMessagePins_ConversationId_PinnedAt
+ON "ChatMessagePins"("ConversationId", "PinnedAt") WHERE "IsDeleted" = false;
+```
+
+### ChatAttachments
+
+File đính kèm private (ảnh JPEG/PNG/WebP, PDF/Office/TXT, ZIP/RAR). Object nằm S3/MinIO; bảng chỉ lưu metadata và tham chiếu bucket/key. `MessageId` null khi đã upload chưa gửi. Status: `Pending` / `Scanning` / `Ready` / `Attached` / `Rejected` / `Expired`. Worker xóa object Pending/Ready hết hạn 24h chưa `Attached`. Không giải nén ZIP/RAR trên server.
+
+| Field | Type | Description |
+|---|---|---|
+| AttachmentId | uuid PK | Khóa chính |
+| ConversationId | uuid FK | Phòng; Restrict |
+| UploadedByUserId | uuid FK | Người upload (`Users.UserId`); Restrict |
+| MessageId | uuid FK null | Tin đã gắn; Restrict; null khi chưa gửi |
+| BucketName | varchar(120) | Bucket S3/MinIO |
+| StorageRegion | varchar(40) | Region đã lưu |
+| ObjectKey | varchar(400) | `chat/{conversationId}/{attachmentId}/original.ext` |
+| Sha256 | varchar(64) | Hex SHA-256 nội dung |
+| S3VersionId | varchar(200) null | Version S3 nếu bật versioning |
+| OriginalFileName | varchar(255) | Tên file gốc |
+| MediaKind | varchar(20) | `Image` / `Document` / `Archive` |
+| ContentType | varchar(120) | MIME đã xác thực |
+| SizeBytes | bigint | Kích thước |
+| Width | int null | Ảnh |
+| Height | int null | Ảnh |
+| Status | varchar(20) | Pending/Scanning/Ready/Attached/Rejected/Expired |
+| ExpiresAt | timestamptz null | Hết hạn upload tạm (null khi Attached) |
+| audit / soft-delete | | Theo base hiện có |
+
+```sql
+CREATE UNIQUE INDEX UX_ChatAttachments_MessageId_AttachmentId
+ON "ChatAttachments"("MessageId", "AttachmentId")
+WHERE "MessageId" IS NOT NULL AND "IsDeleted" = false;
+CREATE INDEX IX_ChatAttachments_Status_ExpiresAt
+ON "ChatAttachments"("Status", "ExpiresAt");
+CREATE INDEX IX_ChatAttachments_Conversation_Uploader_Status
+ON "ChatAttachments"("ConversationId", "UploadedByUserId", "Status");
+```
+
+### ChatReadStates
+
+| Field | Type | Description |
+|---|---|---|
+| ReadStateId | uuid PK | Khóa chính |
+| ConversationId | uuid FK | Phòng |
+| UserId | uuid FK | Người đọc |
+| LastReadSequence | bigint | Cursor chỉ tăng |
+
+```sql
+CREATE UNIQUE INDEX UX_ChatReadStates_ConversationId_UserId
+ON "ChatReadStates"("ConversationId", "UserId") WHERE "IsDeleted" = false;
+```
+
+### ChatOutbox
+
+Worker lease/retry giống `NotificationOutbox`. Payload tối thiểu (không body tin). FK Restrict tới `ChatConversations`.
+
+| Field | Type | Description |
+|---|---|---|
+| ChatOutboxId | uuid PK | Khóa chính |
+| EventId | uuid unique | Id sự kiện SignalR |
+| ConversationId | uuid FK | Phòng |
+| EventType | varchar(80) | MessageCreated, ReadStateUpdated, AccessChanged |
+| SchemaVersion | int | Hiện = 1 |
+| OperationKey | varchar(200) unique | Chống trùng |
+| RecipientUserIdsJson | text | User id người nhận |
+| PayloadJson | text | `{}` ở MVP |
+| OccurredAt | timestamptz | UTC |
+| Status | varchar(30) | Pending, Processing, Completed, Failed |
+| AttemptCount | int | Số lần thử |
+| NextAttemptAt | timestamptz null | Lần thử kế |
+| ClaimId | uuid null | Worker đang giữ |
+| LeaseExpiresAt | timestamptz null | Hết hạn lease |
+| ErrorCode | varchar(80) null | Mã lỗi an toàn |
+
+```sql
+CREATE UNIQUE INDEX UX_ChatOutbox_EventId ON "ChatOutbox"("EventId");
+CREATE UNIQUE INDEX UX_ChatOutbox_OperationKey ON "ChatOutbox"("OperationKey");
+CREATE INDEX IX_ChatOutbox_Claim ON "ChatOutbox"("Status", "NextAttemptAt", "OccurredAt");
+```
+
+Quan hệ:
+
+```text
+Classes (1) ---- (N) ChatConversations
+Users (1) ---- (N) ChatConversations (TeacherUserId / StudentUserId, Direct)
+ChatConversations (1) ---- (N) ChatMembershipPeriods / ChatMessages / ChatAttachments / ChatReadStates / ChatOutbox / ChatMessagePins
+ChatMessages (1) ---- (N) ChatAttachments / ChatMessagePins
+```
+
+---
+
 # 14. AI Management
 
 ## 14.1 AIRequests
@@ -2310,6 +2596,20 @@ Index bổ sung của Assignment Bank và Anti-Cheat được mô tả tại m�
 | IX_Comments_LessonId | Comments | LessonId | Comment buổi |
 | IX_Comments_AssignmentId | Comments | AssignmentId | Comment bài |
 | IX_Comments_ParentCommentId | Comments | ParentCommentId | Reply |
+| UX_ChatConversations_Class_ClassId | ChatConversations | ClassId | Một phòng chung / lớp |
+| UX_ChatConversations_Direct_Pair | ChatConversations | ClassId, TeacherUserId, StudentUserId | Một Direct / cặp |
+| UX_ChatMembershipPeriods_Open | ChatMembershipPeriods | ConversationId, UserId | Một khoảng mở / user |
+| IX_ChatMembershipPeriods_ConversationId_UserId_StartSequence | ChatMembershipPeriods | ConversationId, UserId, StartSequence | Lịch sử khoảng |
+| UX_ChatMessages_ConversationId_Sequence | ChatMessages | ConversationId, Sequence | Sequence trong phòng |
+| UX_ChatMessages_ConversationId_SenderUserId_ClientMessageId | ChatMessages | ConversationId, SenderUserId, ClientMessageId | Idempotent gửi |
+| UX_ChatMessagePins_ConversationId_Slot | ChatMessagePins | ConversationId, Slot | Tối đa 3 ghim / phòng |
+| UX_ChatMessagePins_ConversationId_MessageId | ChatMessagePins | ConversationId, MessageId | Một tin một slot |
+| IX_ChatMessagePins_ConversationId_PinnedAt | ChatMessagePins | ConversationId, PinnedAt | Sắp xếp ghim |
+| UX_ChatAttachments_MessageId_AttachmentId | ChatAttachments | MessageId, AttachmentId | File gắn một tin |
+| IX_ChatAttachments_Status_ExpiresAt | ChatAttachments | Status, ExpiresAt | Cleanup upload tạm |
+| UX_ChatReadStates_ConversationId_UserId | ChatReadStates | ConversationId, UserId | Cursor đọc |
+| UX_ChatOutbox_EventId | ChatOutbox | EventId | Dedupe event |
+| IX_ChatOutbox_Claim | ChatOutbox | Status, NextAttemptAt, OccurredAt | Worker claim |
 | IX_Notifications_UserId_IsRead | Notifications | UserId, IsRead | Thông báo |
 | IX_AIRequests_UserId_CreatedAt | AIRequests | UserId, CreatedAt | Lịch sử AI |
 | IX_ActivityLogs_UserId_CreatedAt | ActivityLogs | UserId, CreatedAt | Log theo user |
@@ -2426,6 +2726,22 @@ CREATE INDEX IX_StudentRiskAlerts_StudentId ON "StudentRiskAlerts"("StudentId") 
 CREATE INDEX IX_Comments_LessonId ON "Comments"("LessonId") WHERE "LessonId" IS NOT NULL AND "IsDeleted" = false;
 CREATE INDEX IX_Comments_AssignmentId ON "Comments"("AssignmentId") WHERE "AssignmentId" IS NOT NULL AND "IsDeleted" = false;
 CREATE INDEX IX_Comments_ParentCommentId ON "Comments"("ParentCommentId") WHERE "ParentCommentId" IS NOT NULL AND "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatConversations_Class_ClassId ON "ChatConversations"("ClassId") WHERE "Kind" = 'Class' AND "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatConversations_Direct_Pair ON "ChatConversations"("ClassId", "TeacherUserId", "StudentUserId") WHERE "Kind" = 'Direct' AND "IsDeleted" = false;
+CREATE INDEX IX_ChatConversations_ClassId_Kind ON "ChatConversations"("ClassId", "Kind") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatMembershipPeriods_Open ON "ChatMembershipPeriods"("ConversationId", "UserId") WHERE "EndSequence" IS NULL AND "IsDeleted" = false;
+CREATE INDEX IX_ChatMembershipPeriods_ConversationId_UserId_StartSequence ON "ChatMembershipPeriods"("ConversationId", "UserId", "StartSequence") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatMessages_ConversationId_Sequence ON "ChatMessages"("ConversationId", "Sequence") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatMessages_ConversationId_SenderUserId_ClientMessageId ON "ChatMessages"("ConversationId", "SenderUserId", "ClientMessageId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatMessagePins_ConversationId_Slot ON "ChatMessagePins"("ConversationId", "Slot") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatMessagePins_ConversationId_MessageId ON "ChatMessagePins"("ConversationId", "MessageId") WHERE "IsDeleted" = false;
+CREATE INDEX IX_ChatMessagePins_ConversationId_PinnedAt ON "ChatMessagePins"("ConversationId", "PinnedAt") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatAttachments_MessageId_AttachmentId ON "ChatAttachments"("MessageId", "AttachmentId") WHERE "MessageId" IS NOT NULL AND "IsDeleted" = false;
+CREATE INDEX IX_ChatAttachments_Status_ExpiresAt ON "ChatAttachments"("Status", "ExpiresAt");
+CREATE UNIQUE INDEX UX_ChatReadStates_ConversationId_UserId ON "ChatReadStates"("ConversationId", "UserId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_ChatOutbox_EventId ON "ChatOutbox"("EventId");
+CREATE UNIQUE INDEX UX_ChatOutbox_OperationKey ON "ChatOutbox"("OperationKey");
+CREATE INDEX IX_ChatOutbox_Claim ON "ChatOutbox"("Status", "NextAttemptAt", "OccurredAt");
 CREATE INDEX IX_Notifications_UserId_IsRead ON "Notifications"("UserId", "IsRead") WHERE "IsDeleted" = false;
 CREATE UNIQUE INDEX UX_NotificationTemplates_Name ON "NotificationTemplates"("Name") WHERE "IsDeleted" = false;
 CREATE INDEX IX_AIRequests_UserId_CreatedAt ON "AIRequests"("UserId", "CreatedAt");
@@ -2675,6 +2991,13 @@ Các bảng đã bổ sung cho kho bài tập và chống gian lận: `Assignmen
 - StudentTopicPerformance
 - StudentRiskAlerts
 - Comments
+- ChatConversations
+- ChatMembershipPeriods
+- ChatMessages
+- ChatMessagePins
+- ChatAttachments
+- ChatReadStates
+- ChatOutbox
 - Notifications
 - NotificationTemplates
 - AIRequests

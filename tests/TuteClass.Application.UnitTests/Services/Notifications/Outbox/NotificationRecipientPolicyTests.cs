@@ -86,4 +86,19 @@ public sealed class NotificationRecipientPolicyTests
 
         result.Should().Equal(student);
     }
+
+    [Fact]
+    public void ChatMentioned_KeepsSnapshotIncludingTeacher()
+    {
+        var teacher = Guid.NewGuid();
+        var student = Guid.NewGuid();
+
+        var result = NotificationRecipientPolicy.FilterEligible(
+            NotificationEventTypes.ChatMentioned,
+            [teacher, student],
+            teacher,
+            [student]);
+
+        result.Should().BeEquivalentTo([teacher, student]);
+    }
 }

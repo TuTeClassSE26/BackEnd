@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using TuteClass.API.Contracts.ExamImports;
+using TuteClass.API.Contracts.Assignments;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
@@ -152,7 +152,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ContentFormat: q.ContentFormat,
             ImageKey: q.ImageKey,
             ImageUrl: q.ImageUrl,
-            SourceBlockIds: q.SourceBlockIds)).ToList();
+            SourceBlockIds: q.SourceBlockIds,
+            PageNumber: q.PageNumber)).ToList();
 
         var globalIssues = review.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
             Code: i.Code,
@@ -171,7 +172,39 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             PreviewReference: review.PreviewReference,
             Questions: questions,
             ReviewIssues: globalIssues,
-            DurationMinutes: review.DurationMinutes));
+            DurationMinutes: review.DurationMinutes,
+            FigureUrls: review.FigureUrls));
+    }
+
+    [HttpPost("{jobId:guid}/figures")]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(6_000_000)]
+    [ProducesResponseType(typeof(ExamImportFigureUploadResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ExamImportFigureUploadResponse>> UploadFigure(
+        [FromRoute] Guid jobId,
+        [FromForm] ExamImportFigureUploadRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (request.File is null || request.File.Length == 0)
+        {
+            throw new BadRequestException("Tệp đính kèm không được để trống.", "EMPTY_FIGURE_FILE");
+        }
+
+        await using var stream = request.File.OpenReadStream();
+        var result = await assignmentService.UploadExamImportFigureAsync(
+            jobId,
+            new ExamImportFigureUploadInput(
+                stream,
+                request.File.FileName,
+                request.File.ContentType,
+                request.File.Length),
+            cancellationToken);
+
+        return Ok(new ExamImportFigureUploadResponse(result.Filename, result.ImageUrl));
     }
 
     [HttpPatch("{jobId:guid}/questions/{questionId:guid}")]
@@ -224,7 +257,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ContentFormat: updated.ContentFormat,
             ImageKey: updated.ImageKey,
             ImageUrl: updated.ImageUrl,
-            SourceBlockIds: updated.SourceBlockIds));
+            SourceBlockIds: updated.SourceBlockIds,
+            PageNumber: updated.PageNumber));
     }
 
     [HttpPut("{jobId:guid}/question-scores")]
@@ -331,4 +365,84 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             Status: result.Status,
             PublishedAt: result.PublishedAt));
     }
+
+    [HttpPost("{jobId:guid}/questions/{questionId:guid}/ai-edits")]
+    [ProducesResponseType(typeof(ExamImportQuestionAiEditAcceptedResponse), StatusCodes.Status202Accepted)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ExamImportQuestionAiEditAcceptedResponse>> RequestQuestionAiEdit(
+        [FromRoute] Guid jobId,
+        [FromRoute] Guid questionId,
+        [FromBody] RequestExamImportQuestionAiEditRequest request,
+        CancellationToken cancellationToken)
+    {
+        var input = new RequestExamImportQuestionAiEditInput(
+            Prompt: request.Prompt,
+            Content: request.Content,
+            QuestionType: request.QuestionType,
+            Explanation: request.Explanation,
+            Choices: (request.Choices ?? []).Select(c => new UpdateExamImportChoiceInput(
+                OptionId: c.OptionId,
+                Content: c.Content,
+                IsCorrect: c.IsCorrect,
+                OrderIndex: c.OrderIndex,
+                Label: c.Label)).ToList());
+
+        var result = await assignmentService.RequestQuestionAiEditAsync(jobId, questionId, input, cancellationToken);
+        return Accepted(
+            $"/api/exam-imports/{jobId}/ai-edits/{result.EditId}",
+            new ExamImportQuestionAiEditAcceptedResponse(result.EditId, result.Status));
+    }
+
+    [HttpGet("{jobId:guid}/ai-edits/{editId:guid}")]
+    [ProducesResponseType(typeof(ExamImportQuestionAiEditResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ExamImportQuestionAiEditResponse>> GetQuestionAiEdit(
+        [FromRoute] Guid jobId,
+        [FromRoute] Guid editId,
+        CancellationToken cancellationToken)
+    {
+        var result = await assignmentService.GetQuestionAiEditAsync(jobId, editId, cancellationToken);
+        return Ok(new ExamImportQuestionAiEditResponse(
+            EditId: result.EditId,
+            JobId: result.JobId,
+            QuestionId: result.QuestionId,
+            Status: result.Status,
+            Warning: result.Warning,
+            ErrorMessage: result.ErrorMessage,
+            ProposedQuestion: result.ProposedQuestion is null
+                ? null
+                : ToQuestionResponse(result.ProposedQuestion)));
+    }
+
+    private static ExamImportReviewQuestionResponse ToQuestionResponse(ExamImportReviewQuestionDto updated)
+        => new(
+            QuestionId: updated.QuestionId,
+            OrderIndex: updated.OrderIndex,
+            QuestionType: updated.QuestionType,
+            Content: updated.Content,
+            Score: updated.Score,
+            Explanation: updated.Explanation,
+            Choices: updated.Choices.Select(c => new ExamImportReviewChoiceResponse(
+                OptionId: c.OptionId,
+                Content: c.Content,
+                IsCorrect: c.IsCorrect,
+                OrderIndex: c.OrderIndex,
+                Label: c.Label)).ToList(),
+            ReviewIssues: updated.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
+                Code: i.Code,
+                Message: i.Message,
+                Severity: i.Severity,
+                Field: i.Field)).ToList(),
+            Sequence: updated.Sequence,
+            ContentFormat: updated.ContentFormat,
+            ImageKey: updated.ImageKey,
+            ImageUrl: updated.ImageUrl,
+            SourceBlockIds: updated.SourceBlockIds,
+            PageNumber: updated.PageNumber);
 }

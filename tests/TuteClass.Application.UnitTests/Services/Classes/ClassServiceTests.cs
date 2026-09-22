@@ -8,6 +8,7 @@ using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Classes;
 using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Application.Services.Classes.Validators;
+using TuteClass.Application.Services.Communication;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Subjects;
@@ -36,7 +37,7 @@ public sealed class ClassServiceTests
 
     private readonly UpdateClassSettingsInputValidator _updateClassSettingsValidator = new();
 
-    private ClassService CreateSut(ICurrentUser currentUser)
+    private ClassService CreateSut(ICurrentUser currentUser, ICommunicationService? communication = null)
     {
         return new ClassService(
             _classRepositoryMock.Object,
@@ -60,7 +61,8 @@ public sealed class ClassServiceTests
             _authLinkBuilderMock.Object,
             _dateTimeMock.Object,
             _loggerMock.Object,
-            Mock.Of<INotificationOutboxWriter>());
+            Mock.Of<INotificationOutboxWriter>(),
+            communication ?? CreateChatMock().Object);
     }
 
     [Fact]
@@ -1671,6 +1673,12 @@ public sealed class ClassServiceTests
                     e.Status == ClassStudentStatus.Active.ToString()),
                 It.IsAny<CancellationToken>()),
             Times.Once);
+        _classRepositoryMock.Verify(
+            x => x.LockClassesForUpdateAsync(
+                It.Is<IReadOnlyCollection<Guid>>(ids =>
+                    ids.Contains(sourceClassId) && ids.Contains(targetClassId)),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
         _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -2336,13 +2344,15 @@ public sealed class ClassServiceTests
         var uow = new Mock<IUnitOfWork>();
         var dateTime = new Mock<IDateTime>();
         dateTime.Setup(x => x.UtcNow).Returns(joinedAt);
+        var chat = CreateChatMock();
 
         var sut = CreateSut(
             classes.Object,
             users.Object,
             uow.Object,
             MockCurrentUser.CreateAuthenticated(userId).Object,
-            dateTime: dateTime.Object);
+            dateTime: dateTime.Object,
+            communication: chat.Object);
 
         var result = await sut.JoinClassAsync(new JoinClassInput(" 12345678 "));
 
@@ -2362,6 +2372,13 @@ public sealed class ClassServiceTests
             It.IsAny<CancellationToken>()),
             Times.Once);
         uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+        chat.Verify(
+            x => x.OnStudentBecameActiveAsync(
+                classId,
+                userId,
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
     }
 
     [Fact]
@@ -2423,7 +2440,7 @@ public sealed class ClassServiceTests
                     Status = ClassStatus.Active.ToString()
                 }
             });
-        classes.Setup(x => x.GetEnrollmentAsync(classId, studentId, It.IsAny<CancellationToken>()))
+        classes.Setup(x => x.GetEnrollmentForUpdateAsync(classId, studentId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ClassStudent
             {
                 ClassStudentId = Guid.NewGuid(),
@@ -2450,6 +2467,147 @@ public sealed class ClassServiceTests
 
         var exception = await act.Should().ThrowAsync<ConflictException>();
         exception.Which.Code.Should().Be("ClassStudent.AlreadyJoined");
+    }
+
+    [Fact]
+    public async Task JoinClass_RemovedEnrollment_RestoresActiveAndOpensChat()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var joinedAt = new DateTime(2026, 8, 11, 1, 2, 3, DateTimeKind.Utc);
+        var existing = new ClassStudent
+        {
+            ClassStudentId = Guid.NewGuid(),
+            ClassId = classId,
+            StudentId = studentId,
+            Status = ClassStudentStatus.Removed.ToString(),
+            JoinedAt = joinedAt.AddDays(-10)
+        };
+        var invitation = new ClassInvitation
+        {
+            InvitationId = Guid.NewGuid(),
+            ClassId = classId,
+            InviteCode = "12345678",
+            InviteToken = "token",
+            IsActive = true,
+            UsedCount = 1,
+            Class = new ClassEntity
+            {
+                ClassId = classId,
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString()
+            }
+        };
+
+        var classes = new Mock<IClassRepository>();
+        classes.Setup(x => x.GetInvitationByCodeOrTokenAsync("12345678", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(invitation);
+        classes.Setup(x => x.GetEnrollmentForUpdateAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existing);
+
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                StudentProfile = new StudentProfile { StudentId = studentId, UserId = userId }
+            });
+
+        var uow = new Mock<IUnitOfWork>();
+        var dateTime = new Mock<IDateTime>();
+        dateTime.Setup(x => x.UtcNow).Returns(joinedAt);
+        var chat = CreateChatMock();
+
+        var result = await CreateSut(
+            classes.Object,
+            users.Object,
+            uow.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            dateTime: dateTime.Object,
+            communication: chat.Object)
+            .JoinClassAsync(new JoinClassInput("12345678"));
+
+        result.EnrollmentStatus.Should().Be(ClassStudentStatus.Active.ToString());
+        result.ClassStudentId.Should().Be(existing.ClassStudentId);
+        existing.Status.Should().Be(ClassStudentStatus.Active.ToString());
+        existing.JoinedAt.Should().Be(joinedAt);
+        invitation.UsedCount.Should().Be(2);
+        classes.Verify(
+            x => x.AddEnrollmentAsync(It.IsAny<ClassStudent>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+        chat.Verify(
+            x => x.OnStudentBecameActiveAsync(
+                classId,
+                userId,
+                existing.ClassStudentId,
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+        uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task JoinClass_RemovedEnrollment_RequireApproval_RestoresPendingWithoutChat()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var existing = new ClassStudent
+        {
+            ClassStudentId = Guid.NewGuid(),
+            ClassId = classId,
+            StudentId = studentId,
+            Status = ClassStudentStatus.Removed.ToString()
+        };
+        var invitation = new ClassInvitation
+        {
+            InviteCode = "12345678",
+            IsActive = true,
+            UsedCount = 0,
+            Class = new ClassEntity
+            {
+                ClassId = classId,
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString(),
+                ClassSettings = new ClassSettings
+                {
+                    ClassId = classId,
+                    RequireStudentApproval = true
+                }
+            }
+        };
+
+        var classes = new Mock<IClassRepository>();
+        classes.Setup(x => x.GetInvitationByCodeOrTokenAsync("12345678", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(invitation);
+        classes.Setup(x => x.GetEnrollmentForUpdateAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(existing);
+
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByIdWithProfilesAsync(userId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new User
+            {
+                UserId = userId,
+                StudentProfile = new StudentProfile { StudentId = studentId, UserId = userId }
+            });
+
+        var chat = CreateChatMock();
+        var result = await CreateSut(
+            classes.Object,
+            users.Object,
+            currentUser: MockCurrentUser.CreateAuthenticated(userId).Object,
+            communication: chat.Object)
+            .JoinClassAsync(new JoinClassInput("12345678"));
+
+        result.EnrollmentStatus.Should().Be(ClassStudentStatus.Pending.ToString());
+        existing.Status.Should().Be(ClassStudentStatus.Pending.ToString());
+        chat.Verify(
+            x => x.OnStudentBecameActiveAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<Guid>(),
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
     }
 
     [Fact]
@@ -3651,6 +3809,81 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
+    public async Task LeaveClass_ActiveStudent_SetsLeftAndClosesChatWithoutRevoke()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var now = new DateTime(2026, 8, 17, 11, 0, 0, DateTimeKind.Utc);
+        var enrollment = CreateClassStudentMembership(
+            classId,
+            studentId,
+            "Minh Anh",
+            "student@test.com",
+            ClassStudentStatus.Active);
+
+        SetupStudentUser(userId, studentId);
+        _dateTimeMock.Setup(x => x.UtcNow).Returns(now);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithSettingsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString(),
+                ClassSettings = new ClassSettings { ClassId = classId, AllowStudentLeave = true }
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(enrollment);
+
+        var chat = CreateChatMock();
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object, chat.Object)
+            .LeaveClassAsync(classId);
+
+        result.EnrollmentStatus.Should().Be(ClassStudentStatus.Left.ToString());
+        result.LeftAt.Should().Be(now);
+        enrollment.Status.Should().Be(ClassStudentStatus.Left.ToString());
+        chat.Verify(
+            x => x.OnStudentLeftAsync(classId, userId, It.IsAny<CancellationToken>()),
+            Times.Once);
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task LeaveClass_WhenNotAllowed_ThrowsConflict()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var enrollment = CreateClassStudentMembership(
+            classId,
+            studentId,
+            "Minh Anh",
+            "student@test.com",
+            ClassStudentStatus.Active);
+
+        SetupStudentUser(userId, studentId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithSettingsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                ClassSettings = new ClassSettings { ClassId = classId, AllowStudentLeave = false }
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentForUpdateAsync(classId, studentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(enrollment);
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .LeaveClassAsync(classId);
+
+        var exception = await act.Should().ThrowAsync<ConflictException>();
+        exception.Which.Code.Should().Be("ClassStudent.LeaveNotAllowed");
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
     public async Task RemoveStudentFromClass_TeacherDoesNotOwnClass_ThrowsForbidden()
     {
         var userId = Guid.NewGuid();
@@ -3785,7 +4018,8 @@ public sealed class ClassServiceTests
         ICurrentUser? currentUser = null,
         ISecureTokenGenerator? tokenGenerator = null,
         IAuthLinkBuilder? authLinkBuilder = null,
-        IDateTime? dateTime = null)
+        IDateTime? dateTime = null,
+        ICommunicationService? communication = null)
     {
         var defaultDateTime = new Mock<IDateTime>();
         defaultDateTime.Setup(x => x.UtcNow).Returns(new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc));
@@ -3813,6 +4047,36 @@ public sealed class ClassServiceTests
             authLinkBuilder ?? Mock.Of<IAuthLinkBuilder>(),
             dateTime,
             Mock.Of<ILogger<ClassService>>(),
-            Mock.Of<INotificationOutboxWriter>());
+            Mock.Of<INotificationOutboxWriter>(),
+            communication ?? CreateChatMock().Object);
+    }
+
+    private static Mock<ICommunicationService> CreateChatMock()
+    {
+        var mock = new Mock<ICommunicationService>();
+        mock.Setup(x => x.OnStudentBecameActiveAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<Guid>(),
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        mock.Setup(x => x.OnStudentRemovedAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        mock.Setup(x => x.OnStudentTransferredAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<Guid>(),
+                It.IsAny<Guid>(),
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        mock.Setup(x => x.OnStudentLeftAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        return mock;
     }
 }

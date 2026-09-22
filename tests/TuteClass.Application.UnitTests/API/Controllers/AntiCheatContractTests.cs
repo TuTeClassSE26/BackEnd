@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
-using TuteClass.API.Contracts.StudentExams;
+using TuteClass.API.Contracts.Assignments;
 using TuteClass.API.Controllers;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;

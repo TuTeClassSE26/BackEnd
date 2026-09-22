@@ -7,6 +7,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Classes.Models;
+using TuteClass.Application.Services.Communication;
 using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Enums;
@@ -38,7 +39,8 @@ public sealed class ClassService(
     IAuthLinkBuilder authLinkBuilder,
     IDateTime dateTime,
     ILogger<ClassService> logger,
-    INotificationOutboxWriter notificationOutboxWriter) : IClassService
+    INotificationOutboxWriter notificationOutboxWriter,
+    ICommunicationService communicationService) : IClassService
 {
     private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB
     private const string DuplicateClassNameCode = "Class.DuplicateName";
@@ -700,11 +702,32 @@ public sealed class ClassService(
                 "Class.NotActive");
         }
 
-        var sourceEnrollment = await classRepository.GetEnrollmentForUpdateAsync(
-            classId,
-            studentId,
-            cancellationToken)
-            ?? throw new NotFoundException("Class student enrollment", studentId);
+        await classRepository.LockClassesForUpdateAsync(
+            [sourceClass.ClassId, targetClass.ClassId],
+            cancellationToken);
+
+        ClassStudent? sourceEnrollment = null;
+        ClassStudent? targetEnrollment = null;
+        foreach (var lockedClassId in new[] { sourceClass.ClassId, targetClass.ClassId }.OrderBy(id => id))
+        {
+            var enrollment = await classRepository.GetEnrollmentForUpdateAsync(
+                lockedClassId,
+                studentId,
+                cancellationToken);
+            if (lockedClassId == sourceClass.ClassId)
+            {
+                sourceEnrollment = enrollment;
+            }
+            else
+            {
+                targetEnrollment = enrollment;
+            }
+        }
+
+        if (sourceEnrollment is null)
+        {
+            throw new NotFoundException("Class student enrollment", studentId);
+        }
 
         if (!string.Equals(sourceEnrollment.Status, ClassStudentStatus.Active.ToString(), StringComparison.Ordinal))
         {
@@ -723,11 +746,6 @@ public sealed class ClassService(
         }
 
         var joinedAt = dateTime.UtcNow;
-        var targetEnrollment = await classRepository.GetEnrollmentForUpdateAsync(
-            input.TargetClassId,
-            studentId,
-            cancellationToken);
-
         if (targetEnrollment is null)
         {
             targetEnrollment = new ClassStudent
@@ -764,6 +782,17 @@ public sealed class ClassService(
 
         sourceEnrollment.Status = ClassStudentStatus.Removed.ToString();
         sourceEnrollment.UpdatedAt = joinedAt;
+
+        var transferredUserId = sourceEnrollment.Student?.UserId;
+        if (transferredUserId is Guid studentUserId)
+        {
+            await communicationService.OnStudentTransferredAsync(
+                sourceClass.ClassId,
+                targetClass.ClassId,
+                studentUserId,
+                targetEnrollment.ClassStudentId,
+                cancellationToken);
+        }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
@@ -810,6 +839,7 @@ public sealed class ClassService(
         CancellationToken cancellationToken)
     {
         var classEntity = await EnsureTeacherOwnsClassAsync(input.ClassId, cancellationToken);
+        await classRepository.LockClassesForUpdateAsync([input.ClassId], cancellationToken);
         var enrollment = await classRepository.GetEnrollmentForUpdateAsync(
             input.ClassId,
             input.StudentId,
@@ -837,6 +867,15 @@ public sealed class ClassService(
                     resolvedStudentUserId,
                     approved: targetStatus == ClassStudentStatus.Active),
                 cancellationToken);
+
+            if (targetStatus == ClassStudentStatus.Active)
+            {
+                await communicationService.OnStudentBecameActiveAsync(
+                    classEntity.ClassId,
+                    resolvedStudentUserId,
+                    enrollment.ClassStudentId,
+                    cancellationToken);
+            }
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -1726,8 +1765,10 @@ public sealed class ClassService(
 
         EnsureClassCanBeJoined(classEntity);
 
+        await classRepository.LockClassesForUpdateAsync([classEntity.ClassId], cancellationToken);
+
         var studentId = user.StudentProfile.StudentId;
-        var existingEnrollment = await classRepository.GetEnrollmentAsync(
+        var existingEnrollment = await classRepository.GetEnrollmentForUpdateAsync(
             classEntity.ClassId,
             studentId,
             cancellationToken);
@@ -1757,31 +1798,50 @@ public sealed class ClassService(
                     existingEnrollment.JoinedAt);
             }
 
-            logger.LogWarning(
-                "Join class rejected because enrollment already exists; RequestedByUserId={RequestedByUserId}, " +
-                "StudentId={StudentId}, ClassId={ClassId}, InvitationId={InvitationId}, EnrollmentStatus={EnrollmentStatus}",
-                userId,
-                studentId,
-                classEntity.ClassId,
-                invitation.InvitationId,
-                existingEnrollment.Status);
+            if (string.Equals(
+                existingEnrollment.Status,
+                ClassStudentStatus.Active.ToString(),
+                StringComparison.Ordinal)
+                || !CanRestoreEnrollment(existingEnrollment.Status))
+            {
+                logger.LogWarning(
+                    "Join class rejected because enrollment already exists; RequestedByUserId={RequestedByUserId}, " +
+                    "StudentId={StudentId}, ClassId={ClassId}, InvitationId={InvitationId}, EnrollmentStatus={EnrollmentStatus}",
+                    userId,
+                    studentId,
+                    classEntity.ClassId,
+                    invitation.InvitationId,
+                    existingEnrollment.Status);
 
-            throw new ConflictException(
-                "You have already joined this class.",
-                "ClassStudent.AlreadyJoined");
+                throw new ConflictException(
+                    "You have already joined this class.",
+                    "ClassStudent.AlreadyJoined");
+            }
         }
 
         var joinedAt = dateTime.UtcNow;
         var enrollmentStatus = classEntity.ClassSettings?.RequireStudentApproval == true
             ? ClassStudentStatus.Pending
             : ClassStudentStatus.Active;
-        var enrollment = new ClassStudent
+        ClassStudent enrollment;
+        if (existingEnrollment is null)
         {
-            ClassId = classEntity.ClassId,
-            StudentId = studentId,
-            JoinedAt = joinedAt,
-            Status = enrollmentStatus.ToString()
-        };
+            enrollment = new ClassStudent
+            {
+                ClassId = classEntity.ClassId,
+                StudentId = studentId,
+                JoinedAt = joinedAt,
+                Status = enrollmentStatus.ToString()
+            };
+            await classRepository.AddEnrollmentAsync(enrollment, cancellationToken);
+        }
+        else
+        {
+            enrollment = existingEnrollment;
+            enrollment.Status = enrollmentStatus.ToString();
+            enrollment.JoinedAt = joinedAt;
+            enrollment.UpdatedAt = joinedAt;
+        }
 
         invitation.UsedCount++;
 
@@ -1798,8 +1858,6 @@ public sealed class ClassService(
             classEntity.ClassSettings?.RequireStudentApproval == true,
             enrollment.Status);
 
-        await classRepository.AddEnrollmentAsync(enrollment, cancellationToken);
-
         if (enrollmentStatus == ClassStudentStatus.Pending)
         {
             var teacherUserId = classEntity.Teacher?.UserId;
@@ -1813,6 +1871,14 @@ public sealed class ClassService(
                         resolvedTeacherUserId),
                     cancellationToken);
             }
+        }
+        else
+        {
+            await communicationService.OnStudentBecameActiveAsync(
+                classEntity.ClassId,
+                userId,
+                enrollment.ClassStudentId,
+                cancellationToken);
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -1834,6 +1900,81 @@ public sealed class ClassService(
             enrollment.Status,
             joinedAt);
     }
+
+    public async Task<LeaveClassResultDto> LeaveClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var userId = RequireUserId(currentUser);
+        var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
+            ?? throw new NotFoundException(nameof(User), userId);
+
+        if (user.StudentProfile is null)
+        {
+            throw new ForbiddenException("Only students can leave classes.");
+        }
+
+        await classRepository.LockClassesForUpdateAsync([classId], cancellationToken);
+
+        var classEntity = await classRepository.GetByIdWithSettingsAsync(classId, cancellationToken)
+            ?? throw new NotFoundException(nameof(ClassEntity), classId);
+
+        var studentId = user.StudentProfile.StudentId;
+        var enrollment = await classRepository.GetEnrollmentForUpdateAsync(
+            classId,
+            studentId,
+            cancellationToken)
+            ?? throw new NotFoundException("Class student enrollment", studentId);
+
+        if (string.Equals(enrollment.Status, ClassStudentStatus.Left.ToString(), StringComparison.Ordinal))
+        {
+            throw new ConflictException(
+                "You have already left this class.",
+                "ClassStudent.AlreadyLeft");
+        }
+
+        if (!string.Equals(enrollment.Status, ClassStudentStatus.Active.ToString(), StringComparison.Ordinal))
+        {
+            throw new ConflictException(
+                "Only active students can leave the class.",
+                "ClassStudent.NotActive");
+        }
+
+        if (classEntity.ClassSettings?.AllowStudentLeave == false)
+        {
+            throw new ConflictException(
+                "This class does not allow students to leave on their own.",
+                "ClassStudent.LeaveNotAllowed");
+        }
+
+        var leftAt = dateTime.UtcNow;
+        enrollment.Status = ClassStudentStatus.Left.ToString();
+        enrollment.UpdatedAt = leftAt;
+
+        await communicationService.OnStudentLeftAsync(classEntity.ClassId, userId, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Student left class; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
+            "ClassId={ClassId}, ClassStudentId={ClassStudentId}, EnrollmentStatus={EnrollmentStatus}",
+            userId,
+            studentId,
+            classEntity.ClassId,
+            enrollment.ClassStudentId,
+            enrollment.Status);
+
+        return new LeaveClassResultDto(
+            classEntity.ClassId,
+            enrollment.StudentId,
+            enrollment.ClassStudentId,
+            enrollment.Status,
+            leftAt);
+    }
+
+    private static bool CanRestoreEnrollment(string? status)
+        => string.Equals(status, ClassStudentStatus.Left.ToString(), StringComparison.Ordinal)
+            || string.Equals(status, ClassStudentStatus.Removed.ToString(), StringComparison.Ordinal)
+            || string.Equals(status, ClassStudentStatus.Rejected.ToString(), StringComparison.Ordinal);
 
     private void EnsureInvitationCanBeUsed(ClassInvitation invitation)
     {
@@ -2232,6 +2373,7 @@ public sealed class ClassService(
         CancellationToken cancellationToken = default)
     {
         var classEntity = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        await classRepository.LockClassesForUpdateAsync([classId], cancellationToken);
 
         var enrollment = await classRepository.GetEnrollmentForUpdateAsync(
             classId,
@@ -2256,6 +2398,15 @@ public sealed class ClassService(
         var removedAt = dateTime.UtcNow;
         enrollment.Status = ClassStudentStatus.Removed.ToString();
         enrollment.UpdatedAt = removedAt;
+
+        var removedUserId = enrollment.Student?.UserId;
+        if (removedUserId is Guid studentUserId)
+        {
+            await communicationService.OnStudentRemovedAsync(
+                classEntity.ClassId,
+                studentUserId,
+                cancellationToken);
+        }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 

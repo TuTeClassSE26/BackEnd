@@ -24,6 +24,28 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         "IX_ExamImportQuestionCorrections_JobId_QuestionId";
     private const string PublishedAssignmentUniqueConstraint =
         "UX_ExamImportJobs_AssignmentId";
+    private const string ChatMessageClientIdUniqueConstraint =
+        "UX_ChatMessages_ConversationId_SenderUserId_ClientMessageId";
+    private const string ChatMessageSequenceUniqueConstraint =
+        "UX_ChatMessages_ConversationId_Sequence";
+    private const string ChatClassConversationUniqueConstraint =
+        "UX_ChatConversations_Class_ClassId";
+    private const string ChatDirectConversationUniqueConstraint =
+        "UX_ChatConversations_Direct_Pair";
+    private const string ChatOpenMembershipUniqueConstraint =
+        "UX_ChatMembershipPeriods_Open";
+    private const string ChatReactionUniqueConstraint =
+        "UX_ChatReactions_MessageId_UserId";
+    private const string ChatMentionUniqueConstraint =
+        "UX_ChatMessageMentions_MessageId_MentionedUserId";
+    private const string ChatUserStateUniqueConstraint =
+        "UX_ChatMessageUserStates_MessageId_UserId";
+    private const string ChatPinSlotUniqueConstraint =
+        "UX_ChatMessagePins_ConversationId_Slot";
+    private const string ChatPinMessageUniqueConstraint =
+        "UX_ChatMessagePins_ConversationId_MessageId";
+    private const string ChatUserPreferencesUniqueConstraint =
+        "UX_ChatUserPreferences_UserId";
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
@@ -60,6 +82,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<AssignmentSubmission> AssignmentSubmissions => Set<AssignmentSubmission>();
     public DbSet<AssignmentAttempt> AssignmentAttempts => Set<AssignmentAttempt>();
     public DbSet<StudentAnswer> StudentAnswers => Set<StudentAnswer>();
+    public DbSet<StudentAnswerAttachment> StudentAnswerAttachments => Set<StudentAnswerAttachment>();
     public DbSet<Grade> Grades => Set<Grade>();
     public DbSet<QuestionBankItem> QuestionBankItems => Set<QuestionBankItem>();
     public DbSet<QuestionBankAttachment> QuestionBankAttachments => Set<QuestionBankAttachment>();
@@ -70,6 +93,18 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<StudentTopicPerformance> StudentTopicPerformances => Set<StudentTopicPerformance>();
     public DbSet<StudentRiskAlert> StudentRiskAlerts => Set<StudentRiskAlert>();
     public DbSet<Comment> Comments => Set<Comment>();
+    public DbSet<ChatConversation> ChatConversations => Set<ChatConversation>();
+    public DbSet<ChatMembershipPeriod> ChatMembershipPeriods => Set<ChatMembershipPeriod>();
+    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
+    public DbSet<ChatAttachment> ChatAttachments => Set<ChatAttachment>();
+    public DbSet<ChatReadState> ChatReadStates => Set<ChatReadState>();
+    public DbSet<ChatOutbox> ChatOutbox => Set<ChatOutbox>();
+    public DbSet<ChatReaction> ChatReactions => Set<ChatReaction>();
+    public DbSet<ChatMessageMention> ChatMessageMentions => Set<ChatMessageMention>();
+    public DbSet<ChatMessageUserState> ChatMessageUserStates => Set<ChatMessageUserState>();
+    public DbSet<ChatMessagePin> ChatMessagePins => Set<ChatMessagePin>();
+    public DbSet<ChatMessageLink> ChatMessageLinks => Set<ChatMessageLink>();
+    public DbSet<ChatUserPreferences> ChatUserPreferences => Set<ChatUserPreferences>();
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<NotificationOutbox> NotificationOutbox => Set<NotificationOutbox>();
     public DbSet<NotificationTemplate> NotificationTemplates => Set<NotificationTemplate>();
@@ -78,6 +113,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
     public DbSet<ExamImportJob> ExamImportJobs => Set<ExamImportJob>();
     public DbSet<ExamImportQuestionCorrection> ExamImportQuestionCorrections => Set<ExamImportQuestionCorrection>();
+    public DbSet<ExamImportQuestionAiEdit> ExamImportQuestionAiEdits => Set<ExamImportQuestionAiEdit>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedEvent> ProcessedEvents => Set<ProcessedEvent>();
     public DbSet<SeedHistory> SeedHistories => Set<SeedHistory>();
@@ -161,6 +197,67 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             throw new ConflictException(
                 "The import job has already been published.",
                 "IMPORT_ALREADY_PUBLISHED");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatMessageClientIdUniqueConstraint))
+        {
+            throw new ConflictException(
+                "A message with this client id already exists.",
+                "Chat.DuplicateClientMessage");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatMessageSequenceUniqueConstraint))
+        {
+            throw new ConflictException(
+                "The chat sequence was updated concurrently.",
+                "Chat.SequenceConflict");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatClassConversationUniqueConstraint)
+            || HasUniqueConstraint(exception, ChatDirectConversationUniqueConstraint))
+        {
+            throw new ConflictException(
+                "The chat conversation already exists.",
+                "Chat.DuplicateConversation");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatOpenMembershipUniqueConstraint))
+        {
+            throw new ConflictException(
+                "An open chat membership already exists.",
+                "Chat.DuplicateMembership");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatReactionUniqueConstraint))
+        {
+            throw new ConflictException(
+                "A reaction for this message already exists.",
+                "Chat.DuplicateReaction");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatMentionUniqueConstraint))
+        {
+            throw new ConflictException(
+                "This user is already mentioned.",
+                "Chat.DuplicateMention");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatUserStateUniqueConstraint))
+        {
+            throw new ConflictException(
+                "This message is already hidden.",
+                "Chat.DuplicateUserState");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatPinSlotUniqueConstraint))
+        {
+            throw new ConflictException(
+                "Chỉ được ghim tối đa 3 tin nhắn. Hãy bỏ ghim một tin trước.",
+                "Chat.PinLimitReached");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatPinMessageUniqueConstraint))
+        {
+            throw new ConflictException(
+                "This message is already pinned.",
+                "Chat.DuplicatePin");
+        }
+        catch (DbUpdateException exception) when (HasUniqueConstraint(exception, ChatUserPreferencesUniqueConstraint))
+        {
+            throw new ConflictException(
+                "Chat preferences already exist.",
+                "Chat.DuplicateUserPreferences");
         }
     }
 

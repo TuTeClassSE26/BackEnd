@@ -499,6 +499,21 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         return StatusCode(StatusCodes.Status201Created, result);
     }
 
+    [HttpPost("{classId:guid}/leave")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(LeaveClassResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<LeaveClassResultDto>> LeaveClass(
+        Guid classId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.LeaveClassAsync(classId, cancellationToken);
+        return Ok(result);
+    }
+
     [HttpGet("{classId:guid}/settings")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(ClassSettingsDetailDto), StatusCodes.Status200OK)]

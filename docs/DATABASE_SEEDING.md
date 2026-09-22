@@ -74,6 +74,16 @@ Targeted repairs hiện gọi `ServicePlanSeeder` rồi `AssignmentSeeder`. Vì 
 
 `WipeSeedOwnedDataAsync` và các helper xóa còn tồn tại trong file DbSeeder nhưng **không được RunAsync gọi**. Không cần reset/wipe dữ liệu để bổ sung gói dịch vụ.
 
+Chi tiết helper wipe hiện có (không được RunAsync gọi):
+
+Wipe chỉ xóa row thuộc fixed Guid/email trong `SeedConstants` (không xóa Roles hệ thống).
+Trước khi xóa `Classes`, wipe phải xóa các bảng con FK `Restrict` (vd. `ClassInvitations`, sessions, lessons, assignments…).
+`Attendance` và `Lessons` không còn `ClassId`: wipe theo `Lesson → ClassSession.ClassId` (xóa Attendance trước, rồi Lesson, rồi ClassSession / SchedulePattern).
+`ExamImportJobs` FK `SessionId` + optional `AssignmentId`: wipe corrections / processed events / outbox / jobs **trước** Assignments và ClassSessions.
+Chat (`ChatOutbox` → `ChatMessagePins` / `ChatReactions` / `ChatMessageMentions` / `ChatMessageUserStates` → `ChatAttachments` → `ChatMessages` / `ChatReadStates` / `ChatMembershipPeriods` → `ChatConversations`) phải xóa **trước** `Classes` vì FK Restrict. Wipe theo conversation thuộc seed classes; **không** seed lịch sử chat Removed cũ.
+Assignments: xóa StudentAnswers → Attempts → QuestionOptions → Questions → Attachments → Grades → Submissions → Assignments.
+Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`TeacherProfileId`) — lớp tạo qua API Create Class — để không chặn xóa `TeacherProfiles`.
+
 ---
 ## 5. Danh sách seeder (Order)
 
@@ -86,7 +96,7 @@ Targeted repairs hiện gọi `ServicePlanSeeder` rồi `AssignmentSeeder`. Vì 
 | 40 | `ClassSeeder` | Lớp demo + ClassStudents |
 | 45 | `ClassWorkspaceSeeder` | ClassNotes + ClassTodos (Overview) |
 | 50 | `ScheduleSeeder` | SchedulePatterns + ClassSessions + Lessons + Attendance demo |
-| 55 | `ExamImportReviewSeeder` | ReviewRequired import job + MinIO `result.json` (wizard không cần AI) |
+| 55 | `ExamImportReviewSeeder` | ReviewRequired import job + S3 `result.json` (wizard không cần AI) |
 | 60 | `AssignmentSeeder` | Published exam + Draft assignment (link `importJobId`) trên Toán 9A |
 
 Thêm seeder mới: tạo class `IDataSeeder`, đăng ký DI, cập nhật bảng này + section 6.
@@ -369,7 +379,7 @@ Exam import (upload/review/verify/publish) **có** seed ReviewRequired job (sect
 | Draft session | `ScheduleTestEditableSessionId` (tab Theo buổi) |
 | Job status | `ReviewRequired` |
 | Job → AssignmentId | = draft id (list API trả `importJobId`) |
-| Artifact | MinIO `imports/{jobId}/result.json` (3 MCQ) |
+| Artifact | S3 `imports/{jobId}/result.json` (3 MCQ) |
 
 FE smoke:
 

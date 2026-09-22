@@ -7,7 +7,6 @@ using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Validators;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Assignments;
@@ -63,10 +62,20 @@ public sealed partial class AssignmentService
             parsedResult.Questions ?? [],
             corrections,
             logger,
-            parsedResult.ReviewIssues);
+            parsedResult.ReviewIssues,
+            parsedResult.Blocks);
 
         var artifactBucket = job.ResultBucket ?? storageOptions.Value.BucketName;
         mergedQuestions = await ExamImportResultLoader.EnrichQuestionImageUrlsAsync(
+            jobId,
+            artifactBucket,
+            objectStorageService,
+            mergedQuestions,
+            TimeSpan.FromMinutes(15),
+            logger,
+            cancellationToken);
+
+        var figureUrls = await ExamImportResultLoader.PresignFigureUrlsAsync(
             jobId,
             artifactBucket,
             objectStorageService,
@@ -117,7 +126,8 @@ public sealed partial class AssignmentService
             ReviewIssues: globalIssues,
             DurationMinutes: parsedResult.DurationMinutes is > 0
                 ? parsedResult.DurationMinutes
-                : null);
+                : null,
+            FigureUrls: figureUrls);
     }
 
     public async Task<ExamImportReviewQuestionDto> UpdateQuestionAsync(
@@ -165,7 +175,8 @@ public sealed partial class AssignmentService
             jobId,
             parsedResult.Questions ?? [],
             existingCorrections,
-            logger);
+            logger,
+            blocks: parsedResult.Blocks);
         var originalQuestion = mergedQuestions.FirstOrDefault(question => question.QuestionId == questionId);
         if (originalQuestion is null)
         {
@@ -179,16 +190,6 @@ public sealed partial class AssignmentService
                 "SCORE_UPDATE_REQUIRES_BATCH");
         }
 
-        var questionType = string.IsNullOrWhiteSpace(input.QuestionType)
-            ? originalQuestion.QuestionType
-            : input.QuestionType.Trim().ToUpperInvariant();
-        if (questionType is not ("MCQ" or "ESSAY"))
-        {
-            throw new BadRequestException(
-                "Chỉ hỗ trợ câu hỏi MCQ hoặc ESSAY.",
-                "UNSUPPORTED_QUESTION_TYPE");
-        }
-
         var score = originalQuestion.Score;
         var orderIndex = input.OrderIndex ?? originalQuestion.OrderIndex;
         if (orderIndex <= 0)
@@ -196,73 +197,15 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Thứ tự câu hỏi không hợp lệ.", "INVALID_QUESTION_ORDER");
         }
 
-        List<ExamImportReviewChoiceDto> sanitizedChoices;
-        string? explanation;
-        if (string.Equals(questionType, "ESSAY", StringComparison.Ordinal))
-        {
-            if (input.Choices is { Count: > 0 })
-            {
-                throw new BadRequestException(
-                    "Câu hỏi tự luận không được có phương án lựa chọn.",
-                    "ESSAY_CHOICES_NOT_ALLOWED");
-            }
-
-            sanitizedChoices = [];
-            explanation = null;
-        }
-        else
-        {
-            if (input.Choices is null || input.Choices.Count < 2)
-            {
-                throw new BadRequestException(
-                    "Câu hỏi trắc nghiệm phải có ít nhất 2 phương án lựa chọn.",
-                    "INVALID_CHOICES_COUNT");
-            }
-
-            if (input.Choices.Any(choice => string.IsNullOrWhiteSpace(choice.Content)))
-            {
-                throw new BadRequestException(
-                    "Nội dung các phương án lựa chọn không được để trống.",
-                    "EMPTY_CHOICE_CONTENT");
-            }
-
-            var correctAnswerCount = input.Choices.Count(choice => choice.IsCorrect);
-            if (correctAnswerCount == 0)
-            {
-                throw new BadRequestException(
-                    "Câu hỏi MCQ phải có một đáp án đúng.",
-                    "NO_CORRECT_ANSWER");
-            }
-
-            if (correctAnswerCount > 1)
-            {
-                throw new BadRequestException(
-                    "Câu hỏi MCQ chỉ được có một đáp án đúng.",
-                    "MULTIPLE_CORRECT_ANSWERS");
-            }
-
-            sanitizedChoices = input.Choices
-                .Select((c, idx) => new ExamImportReviewChoiceDto(
-                    OptionId: c.OptionId ?? Guid.NewGuid(),
-                    Content: c.Content.Trim(),
-                    IsCorrect: c.IsCorrect,
-                    OrderIndex: c.OrderIndex > 0 ? c.OrderIndex : idx + 1,
-                    Label: string.IsNullOrWhiteSpace(c.Label)
-                        ? ((char)('A' + Math.Clamp(idx, 0, 25))).ToString()
-                        : c.Label.Trim().ToUpperInvariant()))
-                .ToList();
-
-            if (sanitizedChoices.GroupBy(choice => choice.OptionId).Any(group => group.Count() > 1) ||
-                sanitizedChoices.GroupBy(choice => choice.OrderIndex).Any(group => group.Count() > 1))
-            {
-                throw new BadRequestException(
-                    "Mã hoặc thứ tự phương án không được trùng lặp.",
-                    "DUPLICATE_CHOICE_ID_OR_ORDER");
-            }
-
-            explanation = input.Explanation?.Trim();
-        }
-
+        var patch = ExamImportQuestionPatchSanitizer.Sanitize(
+            input.Content,
+            input.QuestionType,
+            input.Explanation,
+            input.Choices,
+            originalQuestion.QuestionType);
+        var questionType = patch.QuestionType;
+        var sanitizedChoices = patch.Choices;
+        var explanation = patch.Explanation;
         var choicesJson = JsonSerializer.Serialize(sanitizedChoices, JsonOptions);
 
         var existingCorrection = await examImportJobRepository.GetCorrectionAsync(jobId, questionId, cancellationToken);
@@ -275,7 +218,7 @@ public sealed partial class AssignmentService
                 CorrectionId = Guid.NewGuid(),
                 JobId = jobId,
                 QuestionId = questionId,
-                Content = input.Content.Trim(),
+                Content = patch.Content,
                 QuestionType = questionType,
                 Score = score,
                 OrderIndex = orderIndex,
@@ -288,7 +231,7 @@ public sealed partial class AssignmentService
         }
         else
         {
-            existingCorrection!.Content = input.Content.Trim();
+            existingCorrection!.Content = patch.Content;
             existingCorrection.QuestionType = questionType;
             existingCorrection.Score = score;
             existingCorrection.OrderIndex = orderIndex;
@@ -325,7 +268,7 @@ public sealed partial class AssignmentService
             QuestionId: questionId,
             OrderIndex: orderIndex,
             QuestionType: questionType,
-            Content: input.Content.Trim(),
+            Content: patch.Content,
             Score: score,
             Explanation: explanation,
             Choices: sanitizedChoices,
@@ -334,7 +277,8 @@ public sealed partial class AssignmentService
             ContentFormat: originalQuestion.ContentFormat,
             ImageKey: originalQuestion.ImageKey,
             ImageUrl: originalQuestion.ImageUrl,
-            SourceBlockIds: originalQuestion.SourceBlockIds);
+            SourceBlockIds: originalQuestion.SourceBlockIds,
+            PageNumber: originalQuestion.PageNumber);
     }
 
     public async Task<ExamImportQuestionScoresDto> UpdateQuestionScoresAsync(

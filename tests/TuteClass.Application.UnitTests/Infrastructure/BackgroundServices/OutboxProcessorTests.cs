@@ -6,11 +6,12 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Domain.Entities.ExamImports;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.BackgroundServices;
 using TuteClass.Infrastructure.Messaging;
+using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.UnitTests.Infrastructure.BackgroundServices;
 
@@ -66,6 +67,66 @@ public sealed class OutboxProcessorTests
         _outboxRepository.Verify(r => r.Update(message), Times.Once);
         _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
         transaction.Verify(t => t.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ProcessBatchAsync_QuestionEditRequested_UsesQuestionEditRoutingKey()
+    {
+        var message = CreateMessage(eventType: QuestionEditAiContract.EventType);
+        SetupSingleClaim(message);
+        SetupSuccessfulPersistence();
+        _publisher
+            .Setup(p => p.PublishWithConfirmAsync(
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<Guid>(),
+                It.IsAny<string>(),
+                It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        var processor = CreateProcessor();
+
+        await processor.ProcessBatchAsync();
+
+        _publisher.Verify(p => p.PublishWithConfirmAsync(
+            _options.CommandExchangeName,
+            QuestionEditAiContract.RequestedRoutingKey,
+            message.EventType,
+            message.Payload,
+            message.Id,
+            message.AggregateId,
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ProcessBatchAsync_DocumentPreviewRequested_UsesDocumentPreviewRoutingKey()
+    {
+        var message = CreateMessage(eventType: DocumentPreviewAiContract.EventType);
+        SetupSingleClaim(message);
+        SetupSuccessfulPersistence();
+        _publisher
+            .Setup(p => p.PublishWithConfirmAsync(
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<Guid>(),
+                It.IsAny<string>(),
+                It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        var processor = CreateProcessor();
+
+        await processor.ProcessBatchAsync();
+
+        _publisher.Verify(p => p.PublishWithConfirmAsync(
+            _options.CommandExchangeName,
+            DocumentPreviewAiContract.RequestedRoutingKey,
+            message.EventType,
+            message.Payload,
+            message.Id,
+            message.AggregateId,
+            It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -258,12 +319,13 @@ public sealed class OutboxProcessorTests
         Guid? messageId = null,
         Guid? jobId = null,
         string payload = "{}",
-        int retryCount = 0)
+        int retryCount = 0,
+        string eventType = "ExamImport.ProcessRequested")
         => new()
         {
             Id = messageId ?? Guid.NewGuid(),
             AggregateId = (jobId ?? Guid.NewGuid()).ToString(),
-            EventType = "ExamImport.ProcessRequested",
+            EventType = eventType,
             Payload = payload,
             Status = OutboxMessageStatus.Pending,
             RetryCount = retryCount,

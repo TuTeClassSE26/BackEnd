@@ -17,4 +17,6 @@ public class ClassStudent : SoftDeletableEntity
     public ClassEntity Class { get; set; } = null!;
 
     public StudentProfile Student { get; set; } = null!;
+
+    public ICollection<ChatMembershipPeriod> ChatMembershipPeriods { get; set; } = [];
 }

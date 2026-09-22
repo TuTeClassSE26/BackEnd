@@ -1,4 +1,4 @@
-﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Common;
 
 using TuteClass.Domain.Enums;
 
@@ -32,6 +32,8 @@ public class AssignmentAttempt : SoftDeletableEntity
             ? "AUTO_SUBMITTED" : "SUBMITTED";
 
     public decimal? Score { get; set; }
+
+    public string? TeacherFeedback { get; set; }
 
     public string Status { get; set; } = string.Empty;
 

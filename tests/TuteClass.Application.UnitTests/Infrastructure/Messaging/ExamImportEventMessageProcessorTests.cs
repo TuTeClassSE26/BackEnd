@@ -9,13 +9,15 @@ using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
+using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Infrastructure.Messaging;
+using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.UnitTests.Infrastructure.Messaging;
 
 public sealed class ExamImportEventMessageProcessorTests
 {
-    private readonly Mock<IExamImportEventService> _eventServiceMock = new();
+    private readonly Mock<IAssignmentService> _eventServiceMock = new();
     private readonly ExamImportEventMessageProcessor _processor;
 
     public ExamImportEventMessageProcessorTests()
@@ -35,6 +37,16 @@ public sealed class ExamImportEventMessageProcessorTests
                 It.IsAny<ExamImportFailedEvent>(),
                 It.IsAny<CancellationToken>()))
             .Returns(Task.CompletedTask);
+        _eventServiceMock
+            .Setup(service => service.HandleQuestionEditCompletedEventAsync(
+                It.IsAny<QuestionEditCompletedEvent>(),
+                It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        _eventServiceMock
+            .Setup(service => service.HandleQuestionEditFailedEventAsync(
+                It.IsAny<QuestionEditFailedEvent>(),
+                It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
 
         _processor = new ExamImportEventMessageProcessor(_eventServiceMock.Object);
     }
@@ -47,6 +59,12 @@ public sealed class ExamImportEventMessageProcessorTests
         ExamImportAiContract.CompletedRoutingKey.Should().Be("exam.import.completed.v1");
         ExamImportAiContract.FailedRoutingKey.Should().Be("exam.import.failed.v1");
         ExamImportAiContract.EventBindingPattern.Should().Be("exam.import.*.v1");
+        QuestionEditAiContract.RequestedRoutingKey.Should().Be("question.edit.requested.v1");
+        QuestionEditAiContract.CompletedRoutingKey.Should().Be("question.edit.completed.v1");
+        QuestionEditAiContract.FailedRoutingKey.Should().Be("question.edit.failed.v1");
+        QuestionEditAiContract.EventBindingPattern.Should().Be("question.edit.*.v1");
+        DocumentPreviewAiContract.RequestedRoutingKey.Should().Be("document.preview.requested.v1");
+        DocumentPreviewAiContract.EventType.Should().Be("DocumentPreviewRequested");
     }
 
     [Fact]
@@ -183,6 +201,47 @@ public sealed class ExamImportEventMessageProcessorTests
     }
 
     [Fact]
+    public async Task ProcessAsync_QuestionEditCompletedJson_DispatchesCompletedEdit()
+    {
+        var eventId = Guid.NewGuid();
+        var jobId = Guid.NewGuid();
+        var editId = Guid.NewGuid();
+        var questionId = Guid.NewGuid();
+        var body = Utf8($$"""
+            {
+              "schemaVersion": 1,
+              "eventId": "{{eventId}}",
+              "jobId": "{{jobId}}",
+              "editId": "{{editId}}",
+              "questionId": "{{questionId}}",
+              "occurredAt": "2026-08-26T04:05:06Z",
+              "status": "completed",
+              "resultJson": {
+                "content": "Đề mới",
+                "questionType": "MCQ",
+                "explanation": "Vì A",
+                "warning": null,
+                "choices": [
+                  { "label": "A", "content": "1", "isCorrect": true, "orderIndex": 1 },
+                  { "label": "B", "content": "2", "isCorrect": false, "orderIndex": 2 }
+                ]
+              }
+            }
+            """);
+
+        await _processor.ProcessAsync("question.edit.completed.v1", body);
+
+        _eventServiceMock.Verify(service => service.HandleQuestionEditCompletedEventAsync(
+            It.Is<QuestionEditCompletedEvent>(evt =>
+                evt.EditId == editId &&
+                evt.QuestionId == questionId &&
+                evt.ResultJson.Content == "Đề mới" &&
+                evt.ResultJson.QuestionType == "MCQ" &&
+                evt.ResultJson.Choices.Count == 2),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
     public async Task ProcessAsync_UnknownRoutingKey_RejectsWithoutDispatch()
     {
         var act = () => _processor.ProcessAsync("exam.import.unknown.v1", Utf8("{}"));
@@ -273,17 +332,26 @@ public sealed class ExamImportEventMessageProcessorTests
         _eventServiceMock.Verify(service => service.HandleFailedEventAsync(
             It.IsAny<ExamImportFailedEvent>(),
             It.IsAny<CancellationToken>()), Times.Never);
+        _eventServiceMock.Verify(service => service.HandleQuestionEditCompletedEventAsync(
+            It.IsAny<QuestionEditCompletedEvent>(),
+            It.IsAny<CancellationToken>()), Times.Never);
+        _eventServiceMock.Verify(service => service.HandleQuestionEditFailedEventAsync(
+            It.IsAny<QuestionEditFailedEvent>(),
+            It.IsAny<CancellationToken>()), Times.Never);
     }
 
     private static ExamImportEventMessageProcessor CreateValidatingProcessor()
     {
-        var eventService = new ExamImportEventService(
-            Mock.Of<IExamImportJobRepository>(),
-            Mock.Of<IProcessedEventRepository>(),
-            Mock.Of<IUnitOfWork>(),
-            Mock.Of<IObjectStorageService>(),
-            Microsoft.Extensions.Options.Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
-            Mock.Of<ILogger<ExamImportEventService>>());
+        var eventService = AssignmentServiceFactory.Create(
+            Mock.Of<ICurrentUser>(),
+            Mock.Of<IUserRepository>(),
+            Mock.Of<IAssignmentRepository>(),
+            examImportJobRepository: Mock.Of<IExamImportJobRepository>(),
+            unitOfWork: Mock.Of<IUnitOfWork>(),
+            objectStorageService: Mock.Of<IObjectStorageService>(),
+            storageOptions: Microsoft.Extensions.Options.Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
+            logger: Mock.Of<ILogger<AssignmentService>>(),
+            processedEventRepository: Mock.Of<IProcessedEventRepository>());
         return new ExamImportEventMessageProcessor(eventService);
     }
 

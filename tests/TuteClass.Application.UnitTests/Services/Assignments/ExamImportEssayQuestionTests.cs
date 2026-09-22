@@ -10,9 +10,9 @@ using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.UnitTests.TestHelpers;
-using TuteClass.Domain.Entities.ExamImports;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
+using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.UnitTests.Services.Assignments;
 
@@ -59,18 +59,18 @@ public sealed class ExamImportEssayQuestionTests
                 QuestionType: "ESSAY",
                 Score: 10.0m,
                 OrderIndex: 1,
-                Explanation: "should be ignored",
+                Explanation: "Cách giải mẫu",
                 Choices: []));
 
         result.QuestionType.Should().Be("ESSAY");
         result.Choices.Should().BeEmpty();
-        result.Explanation.Should().BeNull();
+        result.Explanation.Should().Be("Cách giải mẫu");
         _jobRepositoryMock.Verify(
             j => j.AddCorrectionAsync(
                 It.Is<ExamImportQuestionCorrection>(c =>
                     c.QuestionType == "ESSAY" &&
                     c.ChoicesJson == "[]" &&
-                    c.Explanation == null),
+                    c.Explanation == "Cách giải mẫu"),
                 It.IsAny<CancellationToken>()),
             Times.Once);
     }
