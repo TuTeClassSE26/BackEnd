@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.09.05.1";
+    public const string CurrentVersion = "2026.09.18.1";
 
     public const string DemoPassword = "Password123!";
 

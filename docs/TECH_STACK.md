@@ -31,3 +31,10 @@
 | **Swagger / OpenAPI** | Tài liệu và thử API khi dev |
 | **IPasswordHasher** | Hash/verify mật khẩu (Identity PasswordHasher) — dùng chung Auth + ChangePassword |
 | **xUnit + Moq** | Unit test |
+# Bổ sung thanh toán gói dịch vụ (2026-09-18)
+
+- NuGet `payOS` **2.1.0**, đặt tại Infrastructure; dùng SDK tạo/lấy/hủy link và xác minh chữ ký webhook.
+- `IPaymentGateway` thuộc Application; options qua `IOptions<PayOsOptions>`; secret lấy từ môi trường.
+- PostgreSQL row lock + transaction Read Committed và unique indexes đảm bảo một đơn chỉ cấp quyền một lần.
+- BackgroundService đối soát mỗi phút; không cần bổ sung Hangfire. Tuition/VietQR độc lập.
+- Hướng dẫn: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).

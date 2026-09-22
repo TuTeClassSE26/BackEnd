@@ -40,6 +40,7 @@ public sealed class ExamImportServiceTests
         Region = "ap-southeast-1"
     });
     private readonly Mock<ILogger<AssignmentService>> _loggerMock = new();
+    private readonly Mock<TuteClass.Application.Services.Subscriptions.ISubscriptionService> _subscriptions = new();
 
     private readonly AssignmentService _service;
 
@@ -66,7 +67,21 @@ public sealed class ExamImportServiceTests
             unitOfWork: _unitOfWorkMock.Object,
             objectStorageService: _objectStorageServiceMock.Object,
             storageOptions: _storageOptions,
-            logger: _loggerMock.Object);
+            logger: _loggerMock.Object,
+            subscriptionService: _subscriptions.Object);
+    }
+
+    [Fact]
+    public async Task UploadExamImport_FreeTeacher_IsRejectedBeforeStorageOrJobCreation()
+    {
+        var userId = Guid.NewGuid(); var teacherId = Guid.NewGuid();
+        SetupAuthenticatedTeacher(userId, teacherId);
+        _subscriptions.Setup(x => x.RequireAiAsync(teacherId, It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new ForbiddenException("Paid subscription required"));
+        await FluentActions.Invoking(() => _service.UploadExamImportAsync(null!)).Should().ThrowAsync<ForbiddenException>();
+        _objectStorageServiceMock.VerifyNoOtherCalls();
+        _examImportJobRepositoryMock.VerifyNoOtherCalls();
+        _outboxRepositoryMock.VerifyNoOtherCalls();
     }
 
     [Fact]

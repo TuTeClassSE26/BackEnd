@@ -28,8 +28,16 @@ internal static class AssignmentServiceFactory
         IOptions<ObjectStorageOptions>? storageOptions = null,
         ILogger<AssignmentService>? logger = null,
         INotificationOutboxWriter? notificationOutboxWriter = null,
+        TuteClass.Application.Services.Subscriptions.ISubscriptionService? subscriptionService = null,
         IProcessedEventRepository? processedEventRepository = null)
-        => new(
+    {
+        unitOfWork ??= Mock.Of<IUnitOfWork>();
+        if (unitOfWork is IMocked<IUnitOfWork> mocked &&
+            !mocked.Mock.Setups.Any(setup => setup.Expression.Body is System.Linq.Expressions.MethodCallExpression call &&
+                call.Method.Name == nameof(IUnitOfWork.BeginTransactionAsync)))
+            mocked.Mock.Setup(x => x.BeginTransactionAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync(() => Mock.Of<IApplicationTransaction>());
+        return new(
             currentUser,
             userRepository,
             classRepository ?? Mock.Of<IClassRepository>(),
@@ -40,10 +48,12 @@ internal static class AssignmentServiceFactory
             outboxRepository ?? Mock.Of<IOutboxRepository>(),
             fileValidator ?? Mock.Of<IExamImportFileValidator>(),
             gradingService ?? new GradingService(),
-            unitOfWork ?? Mock.Of<IUnitOfWork>(),
+            unitOfWork,
             objectStorageService ?? Mock.Of<IObjectStorageService>(),
             storageOptions ?? Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }),
             logger ?? NullLogger<AssignmentService>.Instance,
             notificationOutboxWriter ?? Mock.Of<INotificationOutboxWriter>(),
+            subscriptionService ?? Mock.Of<TuteClass.Application.Services.Subscriptions.ISubscriptionService>(),
             processedEventRepository ?? Mock.Of<IProcessedEventRepository>());
+    }
 }

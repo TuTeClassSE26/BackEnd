@@ -15,7 +15,9 @@ public sealed record StudentExamSummaryResponse(
     DateTime? AvailableUntil,
     string AttemptStatus,
     Guid? LatestAttemptId,
-    Guid ClassId = default);
+    Guid ClassId = default,
+    bool AllStudentsCompleted = false,
+    bool AllowViewScore = false);
 
 public sealed record StudentExamDetailResponse(
     Guid ExamId,
@@ -39,7 +41,10 @@ public sealed record StudentAttemptStartResponse(
     DateTime StartedAt,
     DateTime ExpiresAt,
     int? DurationMinutes,
-    string Status);
+    string Status,
+    int ViolationCount = 0,
+    string SessionStatus = "ACTIVE",
+    string? SubmitReason = null);
 
 public sealed record StudentAttemptResponse(
     Guid AttemptId,
@@ -51,6 +56,9 @@ public sealed record StudentAttemptResponse(
     string Status,
     IReadOnlyList<StudentQuestionResponse> Questions,
     IReadOnlyList<StudentSavedAnswerResponse> SavedAnswers,
+    int ViolationCount = 0,
+    string SessionStatus = "ACTIVE",
+    string? SubmitReason = null,
     [property: JsonPropertyName("figureUrls")] IReadOnlyDictionary<string, string>? FigureUrls = null,
     [property: JsonPropertyName("figurePreviewUrls")] IReadOnlyDictionary<string, string>? FigurePreviewUrls = null);
 
@@ -99,4 +107,10 @@ public sealed record StudentAttemptResultResponse(
     int TotalQuestions,
     DateTime StartedAt,
     DateTime? SubmittedAt,
-    int? DurationSeconds);
+    int? DurationSeconds,
+    int ViolationCount = 0,
+    string SessionStatus = "SUBMITTED",
+    string? SubmitReason = null,
+    bool AllStudentsCompleted = false,
+    bool AllowViewScore = false,
+    IReadOnlyList<TuteClass.Application.Services.Assignments.Models.StudentQuestionResultDto>? Questions = null);

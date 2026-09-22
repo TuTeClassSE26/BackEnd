@@ -12,6 +12,46 @@ namespace TuteClass.API.Controllers;
 [Route("api/assignments")]
 public sealed class AssignmentsController(IAssignmentService service) : ControllerBase
 {
+    [HttpGet("bank")]
+    public async Task<ActionResult<AssignmentBankPage>> GetBank([FromQuery] Guid? folderId,
+        [FromQuery] string? search, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default)
+        => Ok(await service.GetAssignmentBankAsync(folderId, search, page, pageSize, cancellationToken));
+
+    [HttpGet("folders")]
+    public async Task<ActionResult<AssignmentFolderListing>> GetFolders([FromQuery] Guid? parentFolderId, CancellationToken cancellationToken)
+        => Ok(await service.GetAssignmentFoldersAsync(parentFolderId, cancellationToken));
+
+    [HttpPost("folders")]
+    public async Task<ActionResult<AssignmentFolderDto>> CreateFolder([FromBody] CreateAssignmentFolderRequest request, CancellationToken cancellationToken)
+        => StatusCode(StatusCodes.Status201Created, await service.CreateAssignmentFolderAsync(request.Name, request.ParentFolderId, cancellationToken));
+
+    [HttpPatch("folders/{folderId:guid}")]
+    public async Task<ActionResult<AssignmentFolderDto>> RenameFolder(Guid folderId, [FromBody] RenameAssignmentFolderRequest request, CancellationToken cancellationToken)
+        => Ok(await service.RenameAssignmentFolderAsync(folderId, request.Name, request.ExpectedVersion, cancellationToken));
+
+    [HttpPatch("folders/{folderId:guid}/parent")]
+    public async Task<ActionResult<AssignmentFolderDto>> MoveFolder(Guid folderId, [FromBody] MoveAssignmentFolderRequest request, CancellationToken cancellationToken)
+        => Ok(await service.MoveAssignmentFolderAsync(folderId, request.ParentFolderId, request.ExpectedVersion, cancellationToken));
+
+    [HttpPatch("{assignmentId:guid}/folder")]
+    public async Task<ActionResult<BankAssignmentDto>> MoveBankAssignment(Guid assignmentId, [FromBody] MoveBankAssignmentRequest request, CancellationToken cancellationToken)
+        => Ok(await service.MoveBankAssignmentAsync(assignmentId, request.FolderId, request.ExpectedVersion, cancellationToken));
+
+    [HttpDelete("folders/{folderId:guid}")]
+    public async Task<ActionResult<DeleteAssignmentFolderResult>> DeleteFolder(Guid folderId,
+        [FromQuery] string mode, [FromQuery] Guid expectedVersion, CancellationToken cancellationToken)
+        => Ok(await service.DeleteAssignmentFolderAsync(folderId, mode, expectedVersion, cancellationToken));
+
+    [HttpGet("{assignmentId:guid}/anti-cheat-report")]
+    public async Task<ActionResult<AntiCheatPage<TeacherAntiCheatAttemptDto>>> GetAntiCheatReport(
+        Guid assignmentId, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default)
+        => Ok(await service.GetAntiCheatReportAsync(assignmentId, page, pageSize, cancellationToken));
+
+    [HttpGet("{assignmentId:guid}/attempts/{attemptId:guid}/violations")]
+    public async Task<ActionResult<AntiCheatPage<TeacherViolationDto>>> GetAttemptViolations(
+        Guid assignmentId, Guid attemptId, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default)
+        => Ok(await service.GetAttemptViolationsAsync(assignmentId, attemptId, page, pageSize, cancellationToken));
+
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<TeacherAssignmentListItemResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

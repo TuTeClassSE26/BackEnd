@@ -26,11 +26,14 @@ var uploadsRoot = Path.GetFullPath(
 Directory.CreateDirectory(Path.Combine(uploadsRoot, "avatars"));
 Directory.CreateDirectory(Path.Combine(uploadsRoot, "classes"));
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// if (app.Environment.IsDevelopment())
+// {
+//     app.UseSwagger();
+//     app.UseSwaggerUI();
+// }
+
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseHttpsRedirection();

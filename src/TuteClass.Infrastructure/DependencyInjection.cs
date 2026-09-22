@@ -34,11 +34,24 @@ namespace TuteClass.Infrastructure;
 
 public static class DependencyInjection
 {
+    private static bool ValidPaymentUrl(string value) => Uri.TryCreate(value, UriKind.Absolute, out var uri)
+        && (uri.Scheme == "https" || (uri.Scheme == "http" && uri.IsLoopback));
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         IConfiguration configuration)
     {
         services.Configure<DatabaseOptions>(configuration.GetSection(DatabaseOptions.SectionName));
+        services.AddOptions<ExternalServices.PayOS.PayOsOptions>()
+            .Bind(configuration.GetSection("PayOS"))
+            .Validate(o => !o.Enabled || (!string.IsNullOrWhiteSpace(o.ClientId) && !string.IsNullOrWhiteSpace(o.ApiKey) &&
+                !string.IsNullOrWhiteSpace(o.ChecksumKey) && ValidPaymentUrl(o.ReturnUrl) && ValidPaymentUrl(o.CancelUrl)),
+                "Enabled PayOS requires credentials and HTTPS return/cancel URLs (HTTP allowed on loopback).").ValidateOnStart();
+        services.AddHttpClient<IPaymentGateway, ExternalServices.PayOS.PayOsPaymentGateway>(client => client.Timeout = TimeSpan.FromSeconds(15));
+        services.AddScoped<IServicePlanRepository, ServicePlanRepository>();
+        services.AddScoped<ISubscriptionOrderRepository, SubscriptionOrderRepository>();
+        services.AddScoped<ITeacherSubscriptionRepository, TeacherSubscriptionRepository>();
+        services.AddHostedService<BackgroundJobs.SubscriptionPaymentReconciliationWorker>();
+        services.AddScoped<IDataSeeder, ServicePlanSeeder>();
         services.Configure<AiServiceOptions>(configuration.GetSection(AiServiceOptions.SectionName));
         services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
         services.Configure<AuthLinkOptions>(configuration.GetSection(AuthLinkOptions.SectionName));

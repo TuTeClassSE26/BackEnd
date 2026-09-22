@@ -38,6 +38,8 @@ public sealed partial class AssignmentService
             throw new ForbiddenException("Không tìm thấy hồ sơ giáo viên.");
         }
 
+        await subscriptionService.RequireAiAsync(teacherProfile.TeacherId, cancellationToken);
+
         // 2. Validate metadata fields
         if (string.IsNullOrWhiteSpace(input.ExamName))
         {
