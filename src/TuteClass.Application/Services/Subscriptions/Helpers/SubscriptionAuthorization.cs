@@ -3,7 +3,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Domain.Enums;
 
-namespace TuteClass.Application.Services.Subscriptions;
+namespace TuteClass.Application.Services.Subscriptions.Helpers;
 
 internal static class SubscriptionAuthorization
 {
