@@ -33,9 +33,19 @@ public sealed record TeacherAssignmentListItemResponse(
 
 public sealed record SaveTeacherAttemptGradesRequest(
     string? GeneralComment,
-    IReadOnlyList<SaveTeacherQuestionGradeRequest>? QuestionGrades);
+    IReadOnlyList<SaveTeacherQuestionGradeRequest>? QuestionGrades,
+    Guid? ExpectedVersion = null);
 
 public sealed record SaveTeacherQuestionGradeRequest(
     Guid QuestionId,
     decimal? Score,
     string? Comment);
+
+public sealed record SaveAttemptAnnotationsRequest(
+    int ExpectedRevision,
+    IReadOnlyList<AttemptAnnotationLayerRequest>? Layers);
+
+public sealed record AttemptAnnotationLayerRequest(
+    string LayerKey,
+    int PageIndex,
+    System.Text.Json.JsonElement Annotations);

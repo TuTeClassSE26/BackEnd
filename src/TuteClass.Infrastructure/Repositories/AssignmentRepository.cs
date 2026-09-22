@@ -356,4 +356,30 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
                     .ThenInclude(answer => answer.SelectedOption)
             .FirstOrDefaultAsync(assignment => assignment.AssignmentId == assignmentId, cancellationToken);
     }
+
+    public async Task<AttemptAnswerAnnotation?> GetAttemptAnswerAnnotationAsync(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.AttemptAnswerAnnotations
+            .FirstOrDefaultAsync(
+                item => item.AttemptId == attemptId
+                    && item.QuestionId == questionId
+                    && item.AttachmentId == attachmentId,
+                cancellationToken);
+    }
+
+    public async Task AddAttemptAnswerAnnotationAsync(
+        AttemptAnswerAnnotation annotation,
+        CancellationToken cancellationToken = default)
+    {
+        await context.AttemptAnswerAnnotations.AddAsync(annotation, cancellationToken);
+    }
+
+    public void UpdateAttemptAnswerAnnotation(AttemptAnswerAnnotation annotation)
+    {
+        context.AttemptAnswerAnnotations.Update(annotation);
+    }
 }

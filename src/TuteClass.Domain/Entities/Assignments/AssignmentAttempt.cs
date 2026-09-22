@@ -52,6 +52,7 @@ public class AssignmentAttempt : SoftDeletableEntity
             (AttemptStatuses.InProgress, AttemptStatuses.Submitted) => true,
             (AttemptStatuses.InProgress, AttemptStatuses.Expired) => true,
             (AttemptStatuses.Submitted, AttemptStatuses.Graded) => true,
+            (AttemptStatuses.Graded, AttemptStatuses.Submitted) => true,
             _ => false
         };
     }
@@ -76,6 +77,31 @@ public class AssignmentAttempt : SoftDeletableEntity
         TransitionTo(AttemptStatuses.Expired);
         Score = score;
         SubmittedAt = expiresAt;
+    }
+
+    /// <summary>
+    /// Completes teacher grading without changing <see cref="SubmittedAt"/>.
+    /// </summary>
+    public void CompleteGrading(decimal score)
+    {
+        Score = score;
+        if (Status == AttemptStatuses.Submitted)
+        {
+            TransitionTo(AttemptStatuses.Graded);
+        }
+    }
+
+    /// <summary>
+    /// Returns a fully graded attempt to pending teacher grading. Does not change <see cref="SubmittedAt"/>.
+    /// </summary>
+    public void ReopenGrading()
+    {
+        if (Status == AttemptStatuses.Graded)
+        {
+            TransitionTo(AttemptStatuses.Submitted);
+        }
+
+        Score = null;
     }
 
     private void TransitionTo(string targetStatus)

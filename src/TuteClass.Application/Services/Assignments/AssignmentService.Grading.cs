@@ -90,7 +90,11 @@ public sealed partial class AssignmentService
                 attempt.StudentAnswers,
                 expiry,
                 cancellationToken);
-            students.Add(MapTeacherGradingStudent(attempt, questions, attachmentsByQuestion));
+            students.Add(MapTeacherGradingStudent(
+                attempt,
+                questions,
+                attachmentsByQuestion,
+                gradingService.SummarizeAttempt(attempt)));
         }
 
         return new TeacherAssignmentGradingDto(
@@ -138,9 +142,15 @@ public sealed partial class AssignmentService
                 "INVALID_ATTEMPT_STATUS");
         }
 
+        if (input.ExpectedVersion is { } expectedVersion && expectedVersion != attempt.ConcurrencyToken)
+        {
+            throw new ConflictException("Bài nộp vừa thay đổi. Vui lòng tải lại rồi chấm lại.", "GRADE_CONFLICT");
+        }
+
         var questions = attempt.Assignment.Questions.ToList();
+        var questionIds = questions.Select(question => question.QuestionId).ToHashSet();
         var essayIds = questions
-            .Where(question => string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            .Where(AssignmentQuestionTypes.IsEssay)
             .Select(question => question.QuestionId)
             .ToHashSet();
 
@@ -148,6 +158,11 @@ public sealed partial class AssignmentService
         if (grades.GroupBy(item => item.QuestionId).Any(group => group.Count() > 1))
         {
             throw new BadRequestException("Danh sách điểm câu hỏi bị trùng.", "INVALID_GRADE_BATCH");
+        }
+
+        if (grades.Any(grade => !questionIds.Contains(grade.QuestionId)))
+        {
+            throw new BadRequestException("Câu hỏi không thuộc đề này.", "INVALID_QUESTION");
         }
 
         foreach (var grade in grades)
@@ -158,14 +173,15 @@ public sealed partial class AssignmentService
             }
 
             var question = questions.First(item => item.QuestionId == grade.QuestionId);
-            if (grade.Score is { } score && (score < 0 || score > question.Score))
+            var roundedScore = grade.Score is { } score ? Math.Round(score, 2) : (decimal?)null;
+            if (roundedScore is { } scored && (scored < 0 || scored > question.Score))
             {
                 throw new BadRequestException(
                     $"Điểm câu hỏi phải từ 0 đến {question.Score}.",
                     "INVALID_QUESTION_SCORE");
             }
 
-            var answer = attempt.StudentAnswers.FirstOrDefault(item => item.QuestionId == grade.QuestionId);
+            var answer = attempt.StudentAnswers.FirstOrDefault(item => item.QuestionId == grade.QuestionId && !item.IsDeleted);
             if (answer is null)
             {
                 answer = new StudentAnswer
@@ -178,32 +194,33 @@ public sealed partial class AssignmentService
                 attempt.StudentAnswers.Add(answer);
             }
 
-            answer.Score = grade.Score;
-            answer.Feedback = string.IsNullOrWhiteSpace(grade.Comment) ? null : grade.Comment.Trim();
+            answer.Score = roundedScore;
+            if (grade.Comment is not null)
+            {
+                answer.Feedback = string.IsNullOrWhiteSpace(grade.Comment) ? null : grade.Comment.Trim();
+            }
+
             answer.UpdatedAt = DateTime.UtcNow;
             assignmentRepository.UpdateStudentAnswer(answer);
         }
 
-        attempt.TeacherFeedback = string.IsNullOrWhiteSpace(input.GeneralComment)
-            ? null
-            : input.GeneralComment.Trim();
+        if (input.GeneralComment is not null)
+        {
+            attempt.TeacherFeedback = string.IsNullOrWhiteSpace(input.GeneralComment)
+                ? null
+                : input.GeneralComment.Trim();
+        }
+
         attempt.UpdatedAt = DateTime.UtcNow;
 
-        var totalScore = ResolveTotalScore(attempt.Assignment);
-        var earned = questions.Sum(question =>
+        var summary = gradingService.SummarizeAttempt(attempt);
+        if (summary.PendingEssayCount > 0)
         {
-            var answer = attempt.StudentAnswers.FirstOrDefault(item => item.QuestionId == question.QuestionId);
-            return Math.Max(answer?.Score ?? 0m, 0m);
-        });
-        attempt.Score = Math.Clamp(Math.Round(earned, 2), 0m, totalScore);
-
-        var allEssaysGraded = essayIds.Count == 0 ||
-            essayIds.All(questionId =>
-                attempt.StudentAnswers.FirstOrDefault(answer => answer.QuestionId == questionId)?.Score is not null);
-
-        if (allEssaysGraded && attempt.Status == AttemptStatuses.Submitted)
+            attempt.ReopenGrading();
+        }
+        else
         {
-            attempt.MarkAsGraded(attempt.Score ?? 0m, attempt.SubmittedAt ?? DateTime.UtcNow);
+            attempt.CompleteGrading(summary.FinalScore ?? 0m);
         }
 
         assignmentRepository.UpdateAttempt(attempt);
@@ -225,11 +242,22 @@ public sealed partial class AssignmentService
             attempt.Status,
             attempt.Score);
 
+        var attachmentsByQuestion = await PresignStudentAnswerAttachmentsAsync(
+            attempt.StudentAnswers,
+            TimeSpan.FromMinutes(30),
+            cancellationToken);
+        var studentSnapshot = MapTeacherGradingStudent(attempt, questions, attachmentsByQuestion, summary);
+
         return new TeacherAttemptGradeResultDto(
-            attempt.AttemptId,
-            attempt.Status,
-            attempt.Score,
-            totalScore);
+            AttemptId: attempt.AttemptId,
+            Status: attempt.Status,
+            Score: attempt.Score,
+            TotalScore: summary.TotalScore,
+            Subtotal: summary.Subtotal,
+            PendingEssayCount: summary.PendingEssayCount,
+            Version: attempt.ConcurrencyToken,
+            GeneralComment: attempt.TeacherFeedback,
+            Answers: studentSnapshot.Answers);
     }
 
     private async Task EnsureTeacherOwnsAssignmentClassAsync(
@@ -279,9 +307,13 @@ public sealed partial class AssignmentService
     private static TeacherGradingStudentDto MapTeacherGradingStudent(
         AssignmentAttempt attempt,
         IReadOnlyList<AssignmentQuestion> questions,
-        IReadOnlyDictionary<Guid, IReadOnlyList<StudentAnswerAttachmentDto>> attachmentsByQuestion)
+        IReadOnlyDictionary<Guid, IReadOnlyList<StudentAnswerAttachmentDto>> attachmentsByQuestion,
+        GradingResult summary)
     {
-        var answersByQuestion = attempt.StudentAnswers.ToDictionary(answer => answer.QuestionId);
+        var answersByQuestion = attempt.StudentAnswers
+            .Where(answer => !answer.IsDeleted)
+            .GroupBy(answer => answer.QuestionId)
+            .ToDictionary(group => group.Key, group => group.First());
         var name = attempt.Student?.User?.FullName?.Trim();
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -318,7 +350,15 @@ public sealed partial class AssignmentService
                     Score: answer?.Score,
                     Comment: answer?.Feedback,
                     Attachments: MapTeacherGradingAttachments(files));
-            }).ToList());
+            }).ToList(),
+            FinalScore: summary.FinalScore,
+            Subtotal: summary.Subtotal,
+            McqEarned: summary.McqEarned,
+            McqMax: summary.McqMax,
+            EssayEarned: summary.EssayEarned,
+            EssayMax: summary.EssayMax,
+            PendingEssayCount: summary.PendingEssayCount,
+            Version: attempt.ConcurrencyToken);
     }
 
     private static IReadOnlyList<TeacherGradingAttachmentDto> MapTeacherGradingAttachments(

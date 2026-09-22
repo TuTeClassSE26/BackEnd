@@ -1,0 +1,188 @@
+using System.Text.Json;
+using Microsoft.Extensions.Logging;
+using TuteClass.Application.Common.Exceptions;
+using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Enums;
+
+namespace TuteClass.Application.Services.Assignments;
+
+public sealed partial class AssignmentService
+{
+    public async Task<AttemptAnnotationSnapshotDto> GetAttemptAnnotationsAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default)
+    {
+        var attempt = await RequireTeacherGradingAttachmentAsync(
+            assignmentId, attemptId, questionId, attachmentId, cancellationToken);
+        var stored = await assignmentRepository.GetAttemptAnswerAnnotationAsync(
+            attempt.AttemptId, questionId, attachmentId, cancellationToken);
+        return MapAnnotationSnapshot(attemptId, questionId, attachmentId, stored);
+    }
+
+    public async Task<AttemptAnnotationSnapshotDto> SaveAttemptAnnotationsAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        SaveAttemptAnnotationsInput input,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        var attempt = await RequireTeacherGradingAttachmentAsync(
+            assignmentId, attemptId, questionId, attachmentId, cancellationToken);
+
+        var stored = await assignmentRepository.GetAttemptAnswerAnnotationAsync(
+            attempt.AttemptId, questionId, attachmentId, cancellationToken);
+        var currentRevision = stored?.Revision ?? 0;
+        if (input.ExpectedRevision != currentRevision)
+        {
+            throw new ConflictException("Layer chấm vừa thay đổi. Giữ bản nháp rồi tải lại.", "ANNOTATION_CONFLICT");
+        }
+
+        var payload = JsonSerializer.Serialize(new
+        {
+            layers = (input.Layers ?? []).Select(layer => new
+            {
+                layerKey = layer.LayerKey,
+                pageIndex = layer.PageIndex,
+                annotations = layer.Annotations
+            })
+        });
+
+        if (stored is null)
+        {
+            stored = new AttemptAnswerAnnotation
+            {
+                AttemptId = attempt.AttemptId,
+                QuestionId = questionId,
+                AttachmentId = attachmentId,
+                PayloadJson = payload,
+                Revision = 1,
+                CreatedAt = DateTime.UtcNow
+            };
+            await assignmentRepository.AddAttemptAnswerAnnotationAsync(stored, cancellationToken);
+        }
+        else
+        {
+            stored.PayloadJson = payload;
+            stored.Revision += 1;
+            stored.UpdatedAt = DateTime.UtcNow;
+            assignmentRepository.UpdateAttemptAnswerAnnotation(stored);
+        }
+
+        try
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (TransactionConflictException)
+        {
+            throw new ConflictException("Layer chấm vừa thay đổi. Giữ bản nháp rồi tải lại.", "ANNOTATION_CONFLICT");
+        }
+
+        logger.LogInformation(
+            "Saved annotations AttemptId={AttemptId} AttachmentId={AttachmentId} Revision={Revision}",
+            attemptId,
+            attachmentId,
+            stored.Revision);
+
+        return MapAnnotationSnapshot(attemptId, questionId, attachmentId, stored);
+    }
+
+    public async Task<DocxStructuredPreviewDto> GetAttemptDocxPreviewAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default)
+    {
+        var attempt = await RequireTeacherGradingAttachmentAsync(
+            assignmentId, attemptId, questionId, attachmentId, cancellationToken);
+        var attachment = attempt.StudentAnswers
+            .SelectMany(answer => answer.Attachments)
+            .First(item => item.AttachmentId == attachmentId && !item.IsDeleted);
+
+        var isDocx = attachment.ContentType.Contains("wordprocessingml", StringComparison.OrdinalIgnoreCase)
+            || attachment.OriginalName.EndsWith(".docx", StringComparison.OrdinalIgnoreCase)
+            || attachment.FileName.EndsWith(".docx", StringComparison.OrdinalIgnoreCase);
+        if (!isDocx)
+        {
+            throw new BadRequestException("Tệp này không phải DOCX.", "INVALID_ATTACHMENT_TYPE");
+        }
+
+        var bucket = storageOptions.Value.BucketName;
+        await using var stream = await objectStorageService.DownloadAsync(bucket, attachment.ObjectKey, cancellationToken)
+            ?? throw new NotFoundException("Không tìm thấy tệp DOCX.");
+        using var memory = new MemoryStream();
+        await stream.CopyToAsync(memory, cancellationToken);
+        memory.Position = 0;
+        return DocxStructuredPreviewReader.Read(memory, attachment.OriginalName);
+    }
+
+    private async Task<AssignmentAttempt> RequireTeacherGradingAttachmentAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken)
+    {
+        var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
+            currentUser, userRepository, logger, cancellationToken);
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId,
+            includeDetails: true,
+            asNoTracking: true,
+            cancellationToken);
+        if (attempt is null || attempt.IsDeleted || attempt.AssignmentId != assignmentId)
+        {
+            throw new NotFoundException("Không tìm thấy bài nộp.");
+        }
+
+        await EnsureTeacherOwnsAssignmentClassAsync(teacher.TeacherId, attempt.Assignment, cancellationToken);
+
+        var answer = attempt.StudentAnswers.FirstOrDefault(item => item.QuestionId == questionId && !item.IsDeleted)
+            ?? throw new NotFoundException("Không tìm thấy câu trả lời.");
+        if (!answer.Attachments.Any(item => item.AttachmentId == attachmentId && !item.IsDeleted))
+        {
+            throw new NotFoundException("Không tìm thấy tệp bài làm.");
+        }
+
+        return attempt;
+    }
+
+    private static AttemptAnnotationSnapshotDto MapAnnotationSnapshot(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        AttemptAnswerAnnotation? stored)
+    {
+        if (stored is null)
+        {
+            return new AttemptAnnotationSnapshotDto(attemptId, questionId, attachmentId, 0, []);
+        }
+
+        using var document = JsonDocument.Parse(string.IsNullOrWhiteSpace(stored.PayloadJson) ? "{}" : stored.PayloadJson);
+        var layers = new List<AttemptAnnotationLayerDto>();
+        if (document.RootElement.TryGetProperty("layers", out var layersElement)
+            && layersElement.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var layer in layersElement.EnumerateArray())
+            {
+                var layerKey = layer.TryGetProperty("layerKey", out var key) ? key.GetString() ?? "0" : "0";
+                var pageIndex = layer.TryGetProperty("pageIndex", out var page) && page.TryGetInt32(out var parsed)
+                    ? parsed
+                    : 0;
+                var annotations = layer.TryGetProperty("annotations", out var items) && items.ValueKind is JsonValueKind.Array
+                    ? items.Clone()
+                    : JsonSerializer.SerializeToElement(Array.Empty<object>());
+                layers.Add(new AttemptAnnotationLayerDto(layerKey, pageIndex, annotations));
+            }
+        }
+
+        return new AttemptAnnotationSnapshotDto(attemptId, questionId, attachmentId, stored.Revision, layers);
+    }
+}

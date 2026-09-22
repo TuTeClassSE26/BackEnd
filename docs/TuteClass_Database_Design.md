@@ -1408,6 +1408,51 @@ WHERE "IsDeleted" = false;
 
 ---
 
+## 9.7b AttemptAnswerAnnotations
+
+### Mục đích
+
+Layer chấm (nét, ghi chú, shape) của giáo viên trên **một tệp bài làm** (`StudentAnswerAttachments`). Gắn đúng `AttemptId` / `QuestionId` / `AttachmentId`. Không sửa file gốc.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| AnnotationId | uuid PK | Khóa chính |
+| AttemptId | uuid FK | Lượt làm bài |
+| QuestionId | uuid | Câu hỏi |
+| AttachmentId | uuid FK | Tệp bài làm |
+| PayloadJson | jsonb | Snapshot layers (`layerKey`, `pageIndex`, annotations) |
+| Revision | int | Phiên bản optimistic concurrency |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa |
+| DeletedByUserId | uuid null | Người xóa |
+| CreatedAt | timestamptz | Ngày tạo |
+| UpdatedAt | timestamptz null | Ngày cập nhật |
+
+### Quan hệ
+
+```text
+AssignmentAttempts (1) ---- (N) AttemptAnswerAnnotations
+StudentAnswerAttachments (1) ---- (N) AttemptAnswerAnnotations
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX UX_AttemptAnswerAnnotations_Attempt_Question_Attachment
+ON "AttemptAnswerAnnotations"("AttemptId", "QuestionId", "AttachmentId")
+WHERE "IsDeleted" = false;
+```
+
+### Ghi chú API
+
+- GET/PUT `/api/assignments/{assignmentId}/attempts/{attemptId}/questions/{questionId}/attachments/{attachmentId}/annotations`
+- PUT gửi `expectedRevision`; lệch → HTTP 409
+- Chỉ ghi DB khi giáo viên bấm Lưu, không autosave từng nét
+
+---
+
 ## 9.8 Grades
 
 ### Mục đích

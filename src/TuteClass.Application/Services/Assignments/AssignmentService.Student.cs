@@ -719,43 +719,19 @@ public sealed partial class AssignmentService
             return BuildResultDto(expiredOrSubmittedAttempt);
         }
 
-        if (RequiresManualGrading(attempt.Assignment))
+        var submittedAt = DateTime.UtcNow;
+        var gradingResult = await GradeMcqAndSummarizeAsync(attempt, cancellationToken);
+
+        if (gradingResult.PendingEssayCount > 0)
         {
-            attempt.MarkAsSubmitted(DateTime.UtcNow);
-            attempt.UpdatedAt = DateTime.UtcNow;
-            assignmentRepository.UpdateAttempt(attempt);
-            try
-            {
-                await EnqueueSubmissionNotificationAsync(attempt, cancellationToken);
-                await unitOfWork.SaveChangesAsync(cancellationToken);
-            }
-            catch (TransactionConflictException) when (allowConcurrencyRetry)
-            {
-                unitOfWork.ClearTrackedChanges();
-                return await SubmitAttemptCoreAsync(
-                    attemptId,
-                    allowConcurrencyRetry: false,
-                    cancellationToken);
-            }
-            catch (TransactionConflictException)
-            {
-                throw new ConflictException("Lượt làm bài vừa thay đổi. Vui lòng thử nộp lại.", "SUBMIT_CONFLICT");
-            }
-
-            logger.LogInformation(
-                "Attempt {AttemptId} submitted pending manual grading. StudentId={StudentId}, ExamId={ExamId}",
-                attempt.AttemptId,
-                attempt.StudentId,
-                attempt.AssignmentId);
-
-            return BuildResultDto(attempt);
+            attempt.MarkAsSubmitted(submittedAt);
+        }
+        else
+        {
+            attempt.MarkAsGraded(gradingResult.FinalScore ?? gradingResult.Score, submittedAt);
         }
 
-        var gradingResult = gradingService.GradeAttempt(attempt);
-
-        attempt.MarkAsGraded(gradingResult.Score, DateTime.UtcNow);
         attempt.UpdatedAt = DateTime.UtcNow;
-
         assignmentRepository.UpdateAttempt(attempt);
         try
         {
@@ -773,6 +749,17 @@ public sealed partial class AssignmentService
         catch (TransactionConflictException)
         {
             throw new ConflictException("Lượt làm bài vừa thay đổi. Vui lòng thử nộp lại.", "SUBMIT_CONFLICT");
+        }
+
+        if (gradingResult.PendingEssayCount > 0)
+        {
+            logger.LogInformation(
+                "Attempt {AttemptId} submitted pending manual grading. StudentId={StudentId}, ExamId={ExamId}, McqEarned={McqEarned}",
+                attempt.AttemptId,
+                attempt.StudentId,
+                attempt.AssignmentId,
+                gradingResult.McqEarned);
+            return BuildResultDto(attempt);
         }
 
         logger.LogInformation(
@@ -863,10 +850,9 @@ public sealed partial class AssignmentService
 
         foreach (var q in questions)
         {
-            if (string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            if (AssignmentQuestionTypes.IsEssay(q))
             {
-                if (!answerMap.TryGetValue(q.QuestionId, out var essayAnswer) ||
-                    string.IsNullOrWhiteSpace(essayAnswer.AnswerText))
+                if (!AssignmentQuestionTypes.HasEssayResponse(answerMap, q.QuestionId))
                 {
                     unansweredCount++;
                 }
@@ -949,7 +935,8 @@ public sealed partial class AssignmentService
             return attempt;
         }
 
-        if (RequiresManualGrading(attempt.Assignment))
+        var gradingResult = await GradeMcqAndSummarizeAsync(attempt, cancellationToken);
+        if (gradingResult.PendingEssayCount > 0)
         {
             attempt.MarkAsSubmitted(expiresAt);
             attempt.UpdatedAt = DateTime.UtcNow;
@@ -981,22 +968,70 @@ public sealed partial class AssignmentService
             }
         }
 
-        return await ExpireAttemptAsync(attempt, expiresAt, cancellationToken, allowConcurrencyRetry);
+        return await ExpireAttemptAsync(
+            attempt,
+            expiresAt,
+            cancellationToken,
+            allowConcurrencyRetry,
+            gradingResult);
+    }
+
+    private async Task<GradingResult> GradeMcqAndSummarizeAsync(
+        AssignmentAttempt attempt,
+        CancellationToken cancellationToken)
+    {
+        await EnsureMcqAnswerRowsAsync(attempt, cancellationToken);
+        gradingService.GradeMcqAnswers(attempt);
+        foreach (var answer in attempt.StudentAnswers.Where(item => !item.IsDeleted))
+        {
+            assignmentRepository.UpdateStudentAnswer(answer);
+        }
+
+        return gradingService.SummarizeAttempt(attempt);
+    }
+
+    private async Task EnsureMcqAnswerRowsAsync(
+        AssignmentAttempt attempt,
+        CancellationToken cancellationToken)
+    {
+        var existingIds = attempt.StudentAnswers
+            .Where(answer => !answer.IsDeleted)
+            .Select(answer => answer.QuestionId)
+            .ToHashSet();
+
+        foreach (var question in attempt.Assignment.Questions)
+        {
+            if (!AssignmentQuestionTypes.IsMcq(question) || existingIds.Contains(question.QuestionId))
+            {
+                continue;
+            }
+
+            var answer = new StudentAnswer
+            {
+                AttemptId = attempt.AttemptId,
+                QuestionId = question.QuestionId,
+                CreatedAt = DateTime.UtcNow
+            };
+            await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
+            attempt.StudentAnswers.Add(answer);
+            existingIds.Add(question.QuestionId);
+        }
     }
 
     private async Task<AssignmentAttempt> ExpireAttemptAsync(
         AssignmentAttempt attempt,
         DateTime expiresAt,
         CancellationToken cancellationToken,
-        bool allowConcurrencyRetry = true)
+        bool allowConcurrencyRetry = true,
+        GradingResult? precomputedResult = null)
     {
         if (attempt.Status != AttemptStatuses.InProgress)
         {
             return attempt;
         }
 
-        var gradingResult = gradingService.GradeAttempt(attempt);
-        attempt.MarkAsExpired(gradingResult.Score, expiresAt);
+        var gradingResult = precomputedResult ?? gradingService.GradeAttempt(attempt);
+        attempt.MarkAsExpired(gradingResult.FinalScore ?? gradingResult.Score, expiresAt);
         attempt.UpdatedAt = DateTime.UtcNow;
         assignmentRepository.UpdateAttempt(attempt);
 
@@ -1063,10 +1098,6 @@ public sealed partial class AssignmentService
             "Bài thi không có hạn làm bài hoặc thời lượng hợp lệ.",
             "INVALID_EXAM_DURATION");
     }
-
-    private static bool RequiresManualGrading(Assignment assignment) =>
-        assignment.Questions.Any(question =>
-            string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase));
 
     private static decimal ResolveTotalScore(Assignment assignment) =>
         assignment.TotalScore is > 0
