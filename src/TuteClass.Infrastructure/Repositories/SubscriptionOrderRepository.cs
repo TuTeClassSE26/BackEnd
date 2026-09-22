@@ -1,0 +1,36 @@
+using Microsoft.EntityFrameworkCore;
+using TuteClass.Application.IRepository;
+using TuteClass.Domain.Entities.Subscriptions;
+using TuteClass.Domain.Enums;
+using TuteClass.Infrastructure.Persistence;
+
+namespace TuteClass.Infrastructure.Repositories;
+
+public sealed class SubscriptionOrderRepository(ApplicationDbContext db) : ISubscriptionOrderRepository
+{
+    // Financial identities must remain visible to deduplication even after soft deletion.
+    private IQueryable<SubscriptionOrder> Orders => db.Set<SubscriptionOrder>().IgnoreQueryFilters().Include(x => x.Payments);
+    public Task<SubscriptionOrder?> GetAsync(Guid id, CancellationToken ct) => Orders.SingleOrDefaultAsync(x => x.SubscriptionOrderId == id, ct);
+    public Task<SubscriptionOrder?> FindByCodeAsync(long code, CancellationToken ct) => Orders.SingleOrDefaultAsync(x => x.OrderCode == code, ct);
+    public Task<SubscriptionOrder?> FindByRequestAsync(Guid teacherId, Guid requestId, CancellationToken ct)
+        => Orders.SingleOrDefaultAsync(x => x.TeacherId == teacherId && x.RequestId == requestId, ct);
+    public Task<SubscriptionOrder?> FindOpenAsync(Guid teacherId, CancellationToken ct)
+        => Orders.FirstOrDefaultAsync(x => x.TeacherId == teacherId && (x.Status == SubscriptionOrderStatus.Creating ||
+            x.Status == SubscriptionOrderStatus.Pending || x.Status == SubscriptionOrderStatus.NeedsReview), ct);
+    public async Task<IReadOnlyList<SubscriptionOrder>> ListAsync(Guid? teacherId, int skip, int take, CancellationToken ct)
+        => await Orders.AsNoTracking().Where(x => teacherId == null || x.TeacherId == teacherId)
+            .OrderByDescending(x => x.CreatedAt).ThenBy(x => x.SubscriptionOrderId).Skip(skip).Take(take).ToListAsync(ct);
+    public async Task<IReadOnlyList<Guid>> ListForReconciliationAsync(DateTime now, CancellationToken ct)
+        => await db.Set<SubscriptionOrder>().Where(x => x.Status != SubscriptionOrderStatus.Paid &&
+            (x.LastCheckedAt == null || x.LastCheckedAt < now.AddMinutes(-1)) &&
+            (x.Status == SubscriptionOrderStatus.Creating || x.Status == SubscriptionOrderStatus.Pending ||
+             x.Status == SubscriptionOrderStatus.NeedsReview || x.ExpiresAt > now.AddDays(-7)))
+            .OrderBy(x => x.LastCheckedAt).ThenBy(x => x.CreatedAt).Select(x => x.SubscriptionOrderId).Take(50).ToListAsync(ct);
+    public async Task<long> NextOrderCodeAsync(CancellationToken ct)
+        => (await db.Database.SqlQueryRaw<long>("SELECT nextval('\"SubscriptionOrderCodes\"') AS \"Value\"").ToListAsync(ct)).Single();
+    public void Add(SubscriptionOrder order) => db.Add(order);
+    public async Task MarkCheckedAsync(Guid id, DateTime now, CancellationToken ct)
+        => await db.Set<SubscriptionOrder>().Where(x => x.SubscriptionOrderId == id)
+            .ExecuteUpdateAsync(s => s.SetProperty(x => x.LastCheckedAt, now), ct);
+    public void AddPayment(SubscriptionPayment payment) => db.Add(payment);
+}

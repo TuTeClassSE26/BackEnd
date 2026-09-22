@@ -1,3 +1,4 @@
+using TuteClass.Application.UnitTests.TestHelpers;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
@@ -17,8 +18,8 @@ namespace TuteClass.Application.UnitTests.Services.Classes;
 
 public sealed class E2EClassSettingsVerificationTests
 {
-    private const string ApiBaseUrl = "http://localhost:8080";
-    private const string ConnectionString = "Host=localhost;Port=5434;Database=TuteClassDb;Username=postgres;Password=12345678";
+    private static string ApiBaseUrl => LocalIntegrationSettings.ClassesApiUrl;
+    private static string ConnectionString => LocalIntegrationSettings.ClassesConnection;
 
     [Fact]
     public async Task Run_Full_PostgreSQL_And_Api_ClassSettings_And_SoftDelete_E2E_Flow()

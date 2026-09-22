@@ -327,21 +327,24 @@ public sealed class ExamDay2EndToEndTests
         // -------------------------------------------------------------
         var submitResult = await studentExamService.SubmitAttemptAsync(attemptId);
         submitResult.Status.Should().Be(AttemptStatuses.Graded);
-        submitResult.Score.Should().Be(10.0m);
-        submitResult.CorrectCount.Should().Be(2);
-        submitResult.WrongCount.Should().Be(0);
-        submitResult.UnansweredCount.Should().Be(0);
+        attempts[attemptId].Score.Should().Be(10.0m);
+        submitResult.Score.Should().BeNull();
+        submitResult.CorrectCount.Should().BeNull();
+        submitResult.WrongCount.Should().BeNull();
+        submitResult.UnansweredCount.Should().BeNull();
 
         // -------------------------------------------------------------
         // Step 11: Idempotent Double Submit
         // -------------------------------------------------------------
         var doubleSubmitResult = await studentExamService.SubmitAttemptAsync(attemptId);
-        doubleSubmitResult.Score.Should().Be(10.0m);
+        doubleSubmitResult.Score.Should().BeNull();
         doubleSubmitResult.Status.Should().Be(AttemptStatuses.Graded);
 
         // -------------------------------------------------------------
         // Step 12: Student Views Result API
         // -------------------------------------------------------------
+        assignmentRepoMock.Setup(a => a.IsClassScoreVisibleAsync(classId, It.IsAny<CancellationToken>())).ReturnsAsync(true);
+        assignmentRepoMock.Setup(a => a.HaveAllStudentsSubmittedAsync(createdExamId, classId, It.IsAny<CancellationToken>())).ReturnsAsync(true);
         var finalResult = await studentExamService.GetAttemptResultAsync(attemptId);
         finalResult.Score.Should().Be(10.0m);
         finalResult.TotalQuestions.Should().Be(2);

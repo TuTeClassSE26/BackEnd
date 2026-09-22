@@ -15,7 +15,7 @@ Database được thiết kế theo hướng:
 - Mỗi giáo viên có **ngân hàng đề (`QuestionBankItems`)** để tái sử dụng cho nhiều lớp.
 - Có bảng `Subjects` để gom dữ liệu theo môn học, phục vụ AI và analytics.
 - Giáo viên dạy nhiều môn qua `TeacherSubjects`; môn mới qua `SubjectRequests` (admin duyệt).
-- Toàn bộ bảng nghiệp vụ dùng soft delete, không xóa cứng dữ liệu.
+- Các entity nghiệp vụ có kế thừa soft delete dùng cơ chế xóa mềm; không áp dụng bộ field này cho mọi bảng. `ExamViolations` là lịch sử event, không có soft delete riêng (mục 9.12).
 
 ---
 
@@ -168,7 +168,7 @@ Hồ sơ mở rộng cho giáo viên — bio, gói VIP, thông tin ngân hàng n
 | TeacherId | uuid PK | Khóa chính |
 | UserId | uuid FK | User tương ứng (1-1) |
 | Bio | text null | Giới thiệu |
-| IsVip | boolean | Gói VIP |
+| IsVip | boolean | Cờ cũ; quyền AI hiện xác định từ TeacherSubscriptions còn hiệu lực (mục 22) |
 | BankAccountNumber | varchar(50) null | Số tài khoản ngân hàng (STK) |
 | BankName | varchar(100) null | Tên ngân hàng |
 | BankAccountHolderName | varchar(255) null | Tên chủ tài khoản |
@@ -1066,6 +1066,11 @@ Lưu bài giáo viên giao cho một lớp (và tùy chọn gắn buổi học) 
 | TotalScore | decimal(5,2) null | Tổng điểm tối đa — khi có câu hỏi / exam |
 | CreatedByTeacherId | uuid FK | Giáo viên tạo (`TeacherProfiles`) |
 | SourceBankItemId | uuid FK null | Copy từ item ngân hàng đề (nullable) |
+| FolderId | uuid FK null | Thư mục trong Assignment Bank; null là Root nếu bài còn thuộc kho |
+| IsRemovedFromBank | boolean | Default false; loại khỏi kho, không xóa Assignment khỏi hệ thống |
+| BankRemovedAt | timestamptz null | Thời điểm loại khỏi kho |
+| BankRemovedByUserId | uuid null | User thực hiện loại khỏi kho |
+| ConcurrencyToken | uuid | Optimistic concurrency khi tổ chức kho |
 | Status | varchar(30) | Draft, Published, Closed |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
@@ -1279,6 +1284,9 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 | StartedAt | timestamptz | Bắt đầu |
 | ExpiresAt | timestamptz null | Hết giờ làm bài (server-authoritative; chốt lúc start, không đổi khi sửa Deadline bài) |
 | SubmittedAt | timestamptz null | Nộp |
+| ViolationCount | integer | Default 0; số incident được tính, không phải số raw event |
+| SubmitReason | varchar(30) null | STUDENT_SUBMIT, TIME_EXPIRED; ANTI_CHEAT_VIOLATION giữ tương thích dữ liệu cũ |
+| LastViolationAt | timestamptz null | Thời gian server của vi phạm được tính gần nhất |
 | Score | decimal(5,2) null | Tổng điểm attempt |
 | Status | varchar(30) | InProgress, Submitted, Graded, Expired |
 | ConcurrencyToken | uuid | Optimistic concurrency khi lưu đáp án / nộp / hết giờ |
@@ -1295,6 +1303,7 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 Assignments (1) ---- (N) AssignmentAttempts
 StudentProfiles (1) ---- (N) AssignmentAttempts
 AssignmentAttempts (1) ---- (N) StudentAnswers
+AssignmentAttempts (1) ---- (N) ExamViolations
 ```
 
 ### Index
@@ -1613,7 +1622,69 @@ Một câu trong một job chỉ có một correction (upsert).
 
 ---
 
-## 9.11 ExamImportQuestionAiEdits
+## 9.11 AssignmentFolders — tổ chức Assignment Bank
+
+Kho này tổ chức các `Assignments` đã tồn tại, khác với mẫu đề `QuestionBankItems` ở mục 10. Di chuyển trong kho không copy Assignment.
+
+| Field | Type | Description |
+|---|---|---|
+| FolderId | uuid PK | Khóa chính |
+| TeacherId | uuid FK | Chủ sở hữu, tham chiếu TeacherProfiles |
+| ParentFolderId | uuid FK null | Thư mục cha; null là Root |
+| Name | varchar(255) | Tên hiển thị |
+| NormalizedName | varchar(255) | Tên chuẩn hóa để kiểm tra trùng |
+| ConcurrencyToken | uuid | Optimistic concurrency |
+| IsDeleted / DeletedAt / DeletedByUserId | boolean / timestamptz null / uuid null | Soft delete |
+| CreatedAt / CreatedByUserId | timestamptz / uuid null | Audit tạo |
+| UpdatedAt / UpdatedByUserId | timestamptz null / uuid null | Audit cập nhật |
+
+FK TeacherId, ParentFolderId và Assignments.FolderId dùng `Restrict`. Check `CK_AssignmentFolders_NotOwnParent` ngăn tự làm cha; vòng lặp nhiều cấp được kiểm tra ở service.
+
+- `UX_AssignmentFolders_RootName`: unique `(TeacherId, NormalizedName)` khi chưa xóa và ParentFolderId null.
+- `UX_AssignmentFolders_ChildName`: unique `(TeacherId, ParentFolderId, NormalizedName)` khi chưa xóa và ParentFolderId khác null.
+- `IX_AssignmentFolders_ParentFolderId`, `IX_Assignments_FolderId`: index FK.
+- `IX_Assignments_BankListing`: `(CreatedByTeacherId, FolderId, CreatedAt, AssignmentId)`, filter `IsDeleted = false AND IsRemovedFromBank = false`.
+
+Root chỉ chứa bài đủ điều kiện thuộc kho có FolderId null, không phải toàn bộ bài của giáo viên. Kho hiển thị Assignment Published/Closed theo ownership và trạng thái chưa xóa/chưa loại khỏi kho.
+
+Xóa chỉ thư mục (`MOVE_TO_ROOT`) đưa Assignment và folder con trực tiếp lên **thư mục cha** của folder bị xóa, sau đó soft delete folder. Chỉ về Root nếu thư mục cha là null. Xóa tất cả khỏi kho (`REMOVE_FROM_BANK`) soft delete cây folder, đánh dấu Assignment bằng IsRemovedFromBank và metadata, đồng thời bỏ FolderId. Các cập nhật liên quan nằm trong transaction.
+
+Không thay đổi AssignmentId, ClassId, SessionId, LessonId, câu hỏi, bài làm, điểm hoặc file vật lý. IsRemovedFromBank khác IsDeleted; không dùng soft delete toàn hệ thống để thay cho loại khỏi kho.
+
+## 9.12 ExamViolations — lịch sử chống gian lận
+
+| Field | Type | Description |
+|---|---|---|
+| Id | uuid PK | Khóa event |
+| AttemptId | uuid FK | AssignmentAttempts |
+| Type | varchar(30) | Loại event đã validate |
+| IncidentId | uuid | Tín hiệu nhóm hành động, scoped theo attempt |
+| OccurredAt | timestamptz | Thời gian server |
+| ClientOccurredAt | timestamptz null | Tham khảo, không quyết định thời gian nghiệp vụ |
+| Metadata | varchar(2048) null | Diagnostics; check octet_length tối đa 2048 byte |
+| IdempotencyKey | uuid | Khóa retry request trong attempt |
+| CountedViolationId | uuid FK null | Liên kết event đại diện được tính; event gốc có thể trỏ chính nó |
+| RepresentativeType | varchar(30) null | Loại đại diện của incident |
+| IsCounted | boolean | Event có tăng tổng vi phạm hay không |
+| ResultViolationCount | integer | Count trả về khi xử lý request |
+| ResultAction | varchar(30) | Action đã trả về |
+| ResultSessionStatus | varchar(30) | SessionStatus đã trả về |
+| ResultSubmitReason | varchar(30) null | Reason đã trả về |
+
+FK AttemptId và CountedViolationId dùng Restrict. Unique `(AttemptId, IdempotencyKey)`; index `(AttemptId, OccurredAt)`, `(AttemptId, IncidentId, OccurredAt)` với filter IsCounted = true, và index CountedViolationId. Không cần thêm index riêng AttemptId vì đã là tiền tố các index ghép.
+
+Entity này **không kế thừa soft delete/audit** ở mục 2.2; query filter dựa vào `!Attempt.IsDeleted`. Student không có API sửa/xóa lịch sử. Các field event và kết quả retry được giữ nguyên; loại đại diện của incident có thể được cập nhật trong cửa sổ nhóm.
+
+- Cùng attempt/incident trong cửa sổ cố định 2 giây chỉ tăng một lần; duplicate không kéo dài cửa sổ. Incident khác vẫn tính riêng; reuse incident sau cửa sổ không miễn tính lỗi.
+- Retry cùng key trả kết quả Result* đã lưu; cùng key khác payload trả 409.
+- Chức năng hiện tại chỉ cảnh báo và báo cáo giáo viên, **không tự nộp khi đủ hai vi phạm**. Copy/paste bị chặn ở FE, không ghi vi phạm mới.
+- AssignmentAttempt vẫn là phiên làm bài; không tạo ExamSession. SessionStatus là giá trị suy ra, không phải cột persisted của attempt (ResultSessionStatus là bản lưu response của event).
+
+Schema được đưa vào qua migrations `20260911075552_AddAttemptAntiCheatLevel1`, `20260912171928_AddViolationIncidentReporting`, `20260912191222_AddAssignmentBankFolders`. Đây là mô tả source/migration, không xác nhận database triển khai đã apply migration.
+
+---
+
+## 9.13 ExamImportQuestionAiEdits
 
 ### Mục đích
 
@@ -2487,6 +2558,8 @@ CREATE INDEX IX_ProcessedEvents_ProcessedAt ON "ProcessedEvents"("ProcessedAt");
 
 # 16. Tổng hợp Index / Unique Index
 
+Index bổ sung của Assignment Bank và Anti-Cheat được mô tả tại mục 9.11–9.12: hai unique index tên folder, unique key retry theo attempt, index FK folder/vi phạm đại diện, index listing kho và index lịch sử/incident. Các index này đã có trong migration, không phải đề xuất tạo mới.
+
 ## 16.1 Unique Index
 
 | Index Name | Table | Columns | Purpose |
@@ -2590,6 +2663,8 @@ CREATE INDEX IX_ProcessedEvents_ProcessedAt ON "ProcessedEvents"("ProcessedAt");
 ---
 
 # 17. Script Index đề xuất (PostgreSQL)
+
+Đối với Assignment Bank và Anti-Cheat, lấy DDL từ các migration đã liệt kê ở mục 9.12; không chạy script tạo index lặp lại trên database đã migrate. Mục 9.11–9.12 ghi các cột và filter tương ứng.
 
 ```sql
 -- Roles
@@ -2723,6 +2798,15 @@ CREATE INDEX IX_ActivityLogs_EntityName_EntityId ON "ActivityLogs"("EntityName",
 ---
 
 # 18. Cấu trúc quan hệ tổng quan
+
+Quan hệ bổ sung cho hai chức năng:
+
+```text
+TeacherProfiles → AssignmentFolders → AssignmentFolders (ParentFolderId)
+AssignmentFolders → Assignments (FolderId nullable)
+AssignmentAttempts → ExamViolations
+ExamViolations → ExamViolations (CountedViolationId nullable)
+```
 
 ```text
 Roles
@@ -2906,6 +2990,8 @@ Dùng `NormalizedName` + admin duyệt `SubjectRequests`.
 
 # 20. MVP Tables
 
+Các bảng đã bổ sung cho kho bài tập và chống gian lận: `AssignmentFolders`, `ExamViolations` (chi tiết mục 9.11–9.12).
+
 - Roles
 - Users
 - RefreshTokens
@@ -2924,6 +3010,10 @@ Dùng `NormalizedName` + admin duyệt `SubjectRequests`.
 - Attendance
 - TuitionInvoices
 - TuitionPayments
+- ServicePlans
+- SubscriptionOrders
+- SubscriptionPayments
+- TeacherSubscriptions
 - LearningMaterials
 - Assignments
 - AssignmentAttachments
@@ -2966,3 +3056,134 @@ Dùng `NormalizedName` + admin duyệt `SubjectRequests`.
 - PracticeQuizzes / PracticeQuestions / StudentPracticeHistory (quiz tự luyện của học sinh — khác ngân hàng đề GV)
 - GradeHistories
 - SubmissionAttempts (nộp bài tập thường nhiều lần, nếu cần tách khỏi model hiện tại)
+# 22. Teacher Subscriptions — Gói dịch vụ giáo viên
+
+Nguồn schema: migration `20260918043751_AddTeacherSubscriptions`, entity và EF configuration trong module `Subscriptions`. Migration này **chỉ thêm** bốn bảng và một sequence, không thêm/sửa cột của bảng cũ. Tài liệu mô tả schema trong code, không khẳng định migration đã áp dụng vào database đang chạy.
+
+## 22.1 ServicePlans
+
+Danh mục Free/Tháng/Năm. Kế thừa `AuditableEntity`.
+
+| Field | Type | Description |
+|---|---|---|
+| ServicePlanId | uuid PK | Mã gói |
+| Code | varchar(16) | Free, Monthly, Yearly; enum lưu dạng chuỗi |
+| Name | varchar(100) | Tên hiển thị |
+| PriceVnd | integer | Giá VND nguyên |
+| DurationMonths | integer | Free = 0, Monthly = 1, Yearly = 12 |
+| AllowsAi | boolean | Free = false; hai gói trả phí = true |
+| IsAvailable | boolean | Trạng thái mở bán |
+
+`CK_ServicePlans_Values`: PriceVnd >= 0; mã/thời hạn/quyền AI phải đúng tổ hợp trên; gói trả phí mở bán phải có PriceVnd > 0; Free luôn có giá 0. Bản ghi seed và GUID xem mục 6.13 của [DATABASE_SEEDING.md](DATABASE_SEEDING.md).
+
+## 22.2 SubscriptionOrders
+
+Đơn mua/gia hạn của giáo viên. Kế thừa `SoftDeletableEntity`.
+
+| Field | Type | Description |
+|---|---|---|
+| SubscriptionOrderId | uuid PK | Mã đơn nội bộ |
+| TeacherId | uuid FK | TeacherProfiles.TeacherId |
+| ServicePlanId | uuid FK | ServicePlans.ServicePlanId |
+| RequestId | uuid | Khóa retry do client tạo; duy nhất theo giáo viên |
+| OrderCode | bigint | Mã đơn gửi PayOS, lấy từ sequence |
+| PlanCode | varchar(16) | Bản chụp mã gói lúc mua |
+| AmountVnd | integer | Bản chụp giá lúc mua |
+| DurationMonths | integer | Bản chụp thời hạn lúc mua |
+| AllowsAi | boolean | Bản chụp quyền AI lúc mua |
+| Status | varchar(24) | Trạng thái đơn, xem bên dưới |
+| PaymentLinkId | varchar(100) null | Mã link PayOS |
+| CheckoutUrl | varchar(2048) null | URL thanh toán |
+| ExpiresAt | timestamptz | Hạn thanh toán |
+| PaidAt | timestamptz null | Thời điểm thanh toán được chấp nhận |
+| LastCheckedAt | timestamptz null | Lần đối soát gần nhất |
+| ReviewReason | varchar(100) null | Lý do cần đối soát |
+
+`CK_SubscriptionOrders_Values`: AmountVnd > 0, DurationMonths IN (1, 12). Việc không cho mua Free và kiểm tra gói đang mở bán nằm ở Application.
+
+| Status | Ý nghĩa |
+|---|---|
+| Creating | Đơn đã lưu, đang tạo hoặc khôi phục link PayOS |
+| Pending | Đang chờ thanh toán |
+| Paid | Đã xác nhận thanh toán và cấp kỳ sử dụng |
+| Cancelled | Link đã hủy |
+| Expired | Đơn/link hết hạn |
+| NeedsReview | Có tiền nhưng cần đối soát, chưa tự cấp quyền |
+
+Enum nằm ở `Domain/Enums/SubscriptionOrderStatus.cs`; cột lưu chuỗi, chưa có CHECK riêng cho enum. ReviewReason hiện có: LATE_PAYMENT, PAYMENT_AMOUNT_MISMATCH, PARTIAL_OR_UNSETTLED_PAYMENT. Giao dịch hợp lệ có thể được xác nhận sau trạng thái Cancelled/Expired; không xem hai trạng thái này là bằng chứng chưa nhận tiền.
+
+## 22.3 SubscriptionPayments
+
+Các giao dịch ngân hàng của đơn PayOS. Kế thừa `SoftDeletableEntity`; không dùng bảng TuitionPayments.
+
+| Field | Type | Description |
+|---|---|---|
+| SubscriptionPaymentId | uuid PK | Mã bản ghi giao dịch |
+| SubscriptionOrderId | uuid FK | SubscriptionOrders.SubscriptionOrderId |
+| Reference | varchar(150) | Mã tham chiếu giao dịch, duy nhất toàn lịch sử |
+| AmountVnd | bigint | Số tiền thực nhận của giao dịch |
+| Currency | varchar(10) | Tiền tệ; nghiệp vụ hiện chấp nhận VND |
+| PaidAt | timestamptz | Thời điểm giao dịch ngân hàng |
+
+Một đơn có thể có nhiều giao dịch. Bảng giữ số tiền thực nhận để đối soát; kiểm tra tổng tiền, tiền tệ và hạn thanh toán thuộc Application, không phải CHECK constraint của bảng này.
+
+## 22.4 TeacherSubscriptions
+
+Các kỳ sử dụng được cấp từ đơn đã thanh toán. Kế thừa `SoftDeletableEntity`.
+
+| Field | Type | Description |
+|---|---|---|
+| TeacherSubscriptionId | uuid PK | Mã kỳ sử dụng |
+| TeacherId | uuid FK | TeacherProfiles.TeacherId |
+| SubscriptionOrderId | uuid FK, unique | Đơn nguồn; tối đa một kỳ cho mỗi đơn |
+| PlanCode | varchar(16) | Mã gói đã cấp |
+| AllowsAi | boolean | Quyền AI đã cấp |
+| StartsAt | timestamptz | Bắt đầu, tính cả thời điểm này |
+| EndsAt | timestamptz | Kết thúc, không tính thời điểm này |
+
+`CK_TeacherSubscriptions_Period`: EndsAt > StartsAt. Không có cột Status: kỳ hiện tại/tương lai/hết hạn được suy ra từ thời gian. Bắt đầu kỳ mới = max(now UTC, EndsAt cuối cùng còn hiệu lực/đã xếp lịch); kết thúc tính bằng AddMonths(DurationMonths). Không có kỳ đang hiệu lực thì giáo viên dùng Free, không cần bản ghi subscription Free.
+
+## 22.5 Audit và quan hệ
+
+Cả bốn bảng có IsDeleted (boolean), DeletedAt (timestamptz null), DeletedByUserId (uuid null), CreatedAt (timestamptz), UpdatedAt (timestamptz null). **Chỉ ServicePlans** có thêm CreatedByUserId và UpdatedByUserId (uuid null). Các cột user audit không được migration này khai báo FK. Không có API xóa dữ liệu thanh toán.
+
+```text
+TeacherProfiles (1) ── (N) SubscriptionOrders
+ServicePlans (1) ── (N) SubscriptionOrders
+SubscriptionOrders (1) ── (N) SubscriptionPayments
+SubscriptionOrders (1) ── (0..1) TeacherSubscriptions
+TeacherProfiles (1) ── (N) TeacherSubscriptions
+```
+
+Tất cả FK trên dùng DeleteBehavior.Restrict. TeacherSubscriptions không có FK trực tiếp tới ServicePlans; mã gói được chụp từ đơn nguồn. Thời gian lưu UTC, giá dùng số nguyên VND.
+
+## 22.6 Index và sequence
+
+Tên index dưới đây khớp migration:
+
+| Index | Cột | Ràng buộc/filter |
+|---|---|---|
+| IX_ServicePlans_Code | Code | Unique toàn lịch sử |
+| IX_SubscriptionOrders_OrderCode | OrderCode | Unique toàn lịch sử |
+| IX_SubscriptionOrders_PaymentLinkId | PaymentLinkId | Unique khi khác NULL; cho phép nhiều NULL |
+| IX_SubscriptionOrders_TeacherId_RequestId | TeacherId, RequestId | Unique toàn lịch sử |
+| IX_SubscriptionOrders_ServicePlanId | ServicePlanId | Index FK |
+| IX_SubscriptionOrders_Status_LastCheckedAt | Status, LastCheckedAt | Đối soát |
+| IX_SubscriptionPayments_Reference | Reference | Unique toàn lịch sử |
+| IX_SubscriptionPayments_SubscriptionOrderId | SubscriptionOrderId | Index FK |
+| IX_TeacherSubscriptions_SubscriptionOrderId | SubscriptionOrderId | Unique toàn lịch sử |
+| IX_TeacherSubscriptions_TeacherId_EndsAt | TeacherId, EndsAt | WHERE IsDeleted = false |
+
+Unique thanh toán **không lọc IsDeleted**, để xóa mềm không cho tái dùng mã giao dịch hoặc cấp lại cùng đơn. Đây là ngoại lệ có chủ đích của quy ước partial unique index tại mục 2.3.
+
+Sequence PostgreSQL `SubscriptionOrderCodes`: bigint, bắt đầu 1000000000, tăng 1, tối đa 9007199254740991, không cycle. Repository lấy nextval khi tạo đơn; OrderCode không có default nextval trên cột.
+
+## 22.7 Ảnh hưởng tới dữ liệu và nghiệp vụ hiện có
+
+- TeacherProfiles.IsVip giữ nguyên schema; quyền AI dùng TeacherSubscriptions còn hiệu lực, không dùng cờ này.
+- TuitionInvoices/TuitionPayments giữ luồng học phí VietQR, xác nhận thủ công giữa học sinh và giáo viên.
+- AIRequests/AIUsageLimits giữ nguyên schema; chưa triển khai đếm lượt hoặc hạn mức lưu trữ.
+- Migration chỉ tạo schema; ServicePlanSeeder bổ sung catalog. Không tạo đơn, giao dịch hoặc kỳ trả phí giả cho giáo viên hiện có.
+- Transaction Read Committed + khóa TeacherProfiles FOR UPDATE tuần tự hóa việc ghi đơn/cấp kỳ theo giáo viên. Giao dịch và kỳ sử dụng được commit cùng nhau; unique index bảo vệ việc cấp trùng.
+
+Chi tiết API và vận hành: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).

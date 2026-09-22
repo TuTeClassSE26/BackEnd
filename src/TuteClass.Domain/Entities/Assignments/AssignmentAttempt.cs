@@ -22,6 +22,15 @@ public class AssignmentAttempt : SoftDeletableEntity
 
     public DateTime? SubmittedAt { get; set; }
 
+    public int ViolationCount { get; set; }
+    public string? SubmitReason { get; set; }
+    public DateTime? LastViolationAt { get; set; }
+
+    // Keep session lifecycle separate from the existing grading workflow.
+    public string SessionStatus => Status == AttemptStatuses.InProgress ? "ACTIVE"
+        : SubmitReason is AttemptSubmitReasons.TimeExpired or AttemptSubmitReasons.AntiCheatViolation
+            ? "AUTO_SUBMITTED" : "SUBMITTED";
+
     public decimal? Score { get; set; }
 
     public string? TeacherFeedback { get; set; }
