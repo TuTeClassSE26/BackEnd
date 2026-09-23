@@ -86,6 +86,63 @@ public sealed class TeacherAnnotationTests
         await act.Should().ThrowAsync<ConflictException>().Where(exception => exception.Code == "ANNOTATION_CONFLICT");
     }
 
+    [Fact]
+    public async Task GetAttemptAttachmentFile_DownloadsObjectKeyWhenPreviewMissing()
+    {
+        var storage = new Mock<IObjectStorageService>();
+        var payload = new byte[] { 37, 80, 68, 70 };
+        storage
+            .Setup(service => service.DownloadAsync("test-bucket", "attempts/a/bai.docx", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new MemoryStream(payload));
+        var service = CreateService(storage.Object);
+        _assignments
+            .Setup(repository => repository.GetAttemptByIdAsync(_attemptId, true, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(CreateAttempt());
+
+        var result = await service.GetAttemptAttachmentFileAsync(_assignmentId, _attemptId, _essayId, _attachmentId);
+
+        result.FileName.Should().Be("bai.docx");
+        result.ContentType.Should().Contain("wordprocessingml");
+        using var buffer = new MemoryStream();
+        await result.Content.CopyToAsync(buffer);
+        buffer.ToArray().Should().Equal(payload);
+    }
+
+    [Fact]
+    public async Task GetAttemptAttachmentFile_WhenObjectMissing_ThrowsNotFound()
+    {
+        var storage = new Mock<IObjectStorageService>();
+        storage
+            .Setup(service => service.DownloadAsync("test-bucket", "attempts/a/bai.docx", It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Stream?)null);
+        var service = CreateService(storage.Object);
+        _assignments
+            .Setup(repository => repository.GetAttemptByIdAsync(_attemptId, true, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(CreateAttempt());
+
+        var act = () => service.GetAttemptAttachmentFileAsync(_assignmentId, _attemptId, _essayId, _attachmentId);
+
+        await act.Should().ThrowAsync<NotFoundException>().WithMessage("*storage*");
+    }
+
+    private AssignmentService CreateService(IObjectStorageService storage)
+        => AssignmentServiceFactory.Create(
+            MockCurrentUser.CreateAuthenticated(_userId).Object,
+            CreateUsers().Object,
+            _assignments.Object,
+            unitOfWork: _unitOfWork.Object,
+            objectStorageService: storage,
+            storageOptions: Options.Create(new ObjectStorageOptions { BucketName = "test-bucket" }));
+
+    private Mock<IUserRepository> CreateUsers()
+    {
+        var users = new Mock<IUserRepository>();
+        users
+            .Setup(repository => repository.GetTeacherProfileByUserIdAsync(_userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = _teacherId, UserId = _userId });
+        return users;
+    }
+
     private AssignmentAttempt CreateAttempt()
     {
         var assignment = new Assignment

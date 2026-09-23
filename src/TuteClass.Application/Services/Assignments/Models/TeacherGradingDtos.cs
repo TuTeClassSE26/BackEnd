@@ -107,3 +107,8 @@ public sealed record AttemptAnnotationSnapshotDto(
 public sealed record SaveAttemptAnnotationsInput(
     int ExpectedRevision,
     IReadOnlyList<AttemptAnnotationLayerDto> Layers);
+
+public sealed record TeacherAttachmentFileDto(
+    Stream Content,
+    string ContentType,
+    string FileName);

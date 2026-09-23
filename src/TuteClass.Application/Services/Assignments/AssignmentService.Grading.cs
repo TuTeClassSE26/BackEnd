@@ -391,6 +391,7 @@ public sealed partial class AssignmentService
                 Kind: kind,
                 Url: url,
                 PreviewUrl: file.PreviewUrl,
+                // Viewer đọc số trang thật từ file; 1 chỉ là fallback khi API chưa biết.
                 PageCount: 1);
         }).ToList();
     }

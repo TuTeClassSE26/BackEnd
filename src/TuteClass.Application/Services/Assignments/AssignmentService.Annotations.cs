@@ -116,11 +116,57 @@ public sealed partial class AssignmentService
 
         var bucket = storageOptions.Value.BucketName;
         await using var stream = await objectStorageService.DownloadAsync(bucket, attachment.ObjectKey, cancellationToken)
-            ?? throw new NotFoundException("Không tìm thấy tệp DOCX.");
+            ?? throw new NotFoundException("Không tìm thấy tệp trên storage.");
         using var memory = new MemoryStream();
         await stream.CopyToAsync(memory, cancellationToken);
         memory.Position = 0;
         return DocxStructuredPreviewReader.Read(memory, attachment.OriginalName);
+    }
+
+    public async Task<TeacherAttachmentFileDto> GetAttemptAttachmentFileAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default)
+    {
+        var attempt = await RequireTeacherGradingAttachmentAsync(
+            assignmentId, attemptId, questionId, attachmentId, cancellationToken);
+        var attachment = attempt.StudentAnswers
+            .SelectMany(answer => answer.Attachments)
+            .First(item => item.AttachmentId == attachmentId && !item.IsDeleted);
+
+        var bucket = storageOptions.Value.BucketName;
+        var usedPreview = !string.IsNullOrWhiteSpace(attachment.PreviewKey);
+        var objectKey = usedPreview ? attachment.PreviewKey! : attachment.ObjectKey;
+        var stream = await objectStorageService.DownloadAsync(bucket, objectKey, cancellationToken);
+        if (stream is null && usedPreview)
+        {
+            usedPreview = false;
+            stream = await objectStorageService.DownloadAsync(bucket, attachment.ObjectKey, cancellationToken);
+        }
+
+        if (stream is null)
+        {
+            throw new NotFoundException("Không tìm thấy tệp trên storage.");
+        }
+
+        var memory = new MemoryStream();
+        await using (stream)
+        {
+            await stream.CopyToAsync(memory, cancellationToken);
+        }
+
+        memory.Position = 0;
+        var contentType = usedPreview
+            ? "application/pdf"
+            : string.IsNullOrWhiteSpace(attachment.ContentType)
+                ? "application/octet-stream"
+                : attachment.ContentType;
+        var fileName = string.IsNullOrWhiteSpace(attachment.OriginalName)
+            ? attachment.FileName
+            : attachment.OriginalName;
+        return new TeacherAttachmentFileDto(memory, contentType, fileName);
     }
 
     private async Task<AssignmentAttempt> RequireTeacherGradingAttachmentAsync(

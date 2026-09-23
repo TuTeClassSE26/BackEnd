@@ -5,22 +5,31 @@ using TuteClass.Application.Services.Assignments.Models;
 
 namespace TuteClass.Application.Services.Assignments.Helpers;
 
+/// <summary>
+/// Parser preview chấm bài: DOCX là file ZIP. Hàm này mở zip, đọc word/document.xml,
+/// rồi tách thành block JSON (đoạn / bảng / ảnh / công thức) để frontend render.
+/// Không dùng Word, LibreOffice hay Mammoth — chỉ ZipArchive + XDocument.
+/// </summary>
 internal static class DocxStructuredPreviewReader
 {
+    /// <summary>
+    /// Điểm vào: nhận stream file .docx, trả DTO structured preview.
+    /// </summary>
     public static DocxStructuredPreviewDto Read(Stream docxStream, string fileName)
     {
         var started = DateTime.UtcNow;
+        // DOCX = ZIP; leaveOpen để còn hash toàn bộ file ở cuối.
         using var archive = new System.IO.Compression.ZipArchive(docxStream, System.IO.Compression.ZipArchiveMode.Read, leaveOpen: true);
         var documentEntry = archive.GetEntry("word/document.xml")
             ?? throw new InvalidOperationException("DOCX thiếu word/document.xml.");
 
         using var documentStream = documentEntry.Open();
         var document = XDocument.Load(documentStream);
-        XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-        XNamespace a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+        XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"; // chữ, đoạn, bảng
+        XNamespace a = "http://schemas.openxmlformats.org/drawingml/2006/main"; // ảnh DrawingML
 
-        var relationships = ReadRelationships(archive);
-        var mediaByTarget = ReadMedia(archive);
+        var relationships = ReadRelationships(archive); // rId → đường dẫn word/media/...
+        var mediaByTarget = ReadMedia(archive); // bytes ảnh → data URL
         var blocks = new List<DocxPreviewBlockDto>();
         var warnings = new List<string>();
         var paragraphs = 0;
@@ -29,6 +38,7 @@ internal static class DocxStructuredPreviewReader
         var images = 0;
         var equations = 0;
 
+        // Descendants() đi hết cây XML: gặp bảng thì map hàng/cột; gặp đoạn ngoài ô thì đọc chữ + OMML.
         foreach (var element in document.Root?.Descendants() ?? [])
         {
             if (element.Name == w + "tbl")
@@ -38,7 +48,7 @@ internal static class DocxStructuredPreviewReader
                 foreach (var row in element.Elements(w + "tr"))
                 {
                     var cells = row.Elements(w + "tc")
-                        .Select(cell => MapCell(cell, w, a, relationships, mediaByTarget, ref images, warnings))
+                        .Select(cell => MapCell(cell, w, a, relationships, mediaByTarget, ref images, ref equations, warnings))
                         .ToList();
                     rows.Add(new DocxPreviewTableRowDto(cells));
                     if (rows.Count > 1)
@@ -51,9 +61,10 @@ internal static class DocxStructuredPreviewReader
                 continue;
             }
 
+            // Bỏ đoạn nằm trong ô bảng — MapCell đã đọc rồi, tránh nhân đôi.
             if (element.Name == w + "p" && element.Parent?.Name != w + "tc")
             {
-                var inlines = ReadInlines(element, w, ref equations);
+                var inlines = ReadInlines(element, w, ref equations, warnings);
                 var image = FindImage(element, w, a, relationships, mediaByTarget, warnings);
                 if (image is not null)
                 {
@@ -61,16 +72,13 @@ internal static class DocxStructuredPreviewReader
                     blocks.Add(new DocxPreviewBlockDto("image", Image: image));
                 }
 
-                if (inlines.Count > 0)
-                {
-                    paragraphs++;
-                    blocks.Add(new DocxPreviewBlockDto("paragraph", Inlines: inlines));
-                }
+                AppendParagraphBlocks(blocks, inlines, ref paragraphs);
             }
         }
 
         using var sha = SHA256.Create();
         docxStream.Position = 0;
+        // Hash cả file để FE/cache biết preview này thuộc đúng bản nộp nào.
         var hash = Convert.ToHexString(sha.ComputeHash(docxStream)).ToLowerInvariant();
 
         return new DocxStructuredPreviewDto(
@@ -87,6 +95,10 @@ internal static class DocxStructuredPreviewReader
             Warnings: warnings);
     }
 
+    /// <summary>
+    /// Đọc word/_rels/document.xml.rels: map Id (rId1, …) sang Target (media/image1.png).
+    /// Ảnh trong document.xml chỉ lưu rId, cần file này mới tìm được file thật trong zip.
+    /// </summary>
     private static Dictionary<string, string> ReadRelationships(System.IO.Compression.ZipArchive archive)
     {
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -112,6 +124,9 @@ internal static class DocxStructuredPreviewReader
         return map;
     }
 
+    /// <summary>
+    /// Đọc mọi file trong word/media/, encode base64 thành data URL để FE hiện ảnh không cần S3 lần nữa.
+    /// </summary>
     private static Dictionary<string, (string ContentType, string DataUrl, string Sha256)> ReadMedia(
         System.IO.Compression.ZipArchive archive)
     {
@@ -134,31 +149,94 @@ internal static class DocxStructuredPreviewReader
         return media;
     }
 
-    private static IReadOnlyList<DocxPreviewInlineDto> ReadInlines(XElement paragraph, XNamespace w, ref int equations)
+    /// <summary>
+    /// Đưa nội dung đoạn vào danh sách block:
+    /// - Chỉ có công thức (không chữ) → block type "equation" để FE KaTeX căn giữa như Word.
+    /// - Có chữ (kèm hoặc không kèm công thức) → block type "paragraph" với inlines xen kẽ.
+    /// </summary>
+    private static void AppendParagraphBlocks(
+        List<DocxPreviewBlockDto> blocks,
+        IReadOnlyList<DocxPreviewInlineDto> inlines,
+        ref int paragraphs)
+    {
+        if (inlines.Count == 0)
+        {
+            return;
+        }
+
+        if (inlines.All(inline => inline.Type == "equation"))
+        {
+            foreach (var equation in inlines)
+            {
+                blocks.Add(new DocxPreviewBlockDto("equation", Latex: equation.Latex));
+            }
+
+            return;
+        }
+
+        paragraphs++;
+        blocks.Add(new DocxPreviewBlockDto("paragraph", Inlines: inlines));
+    }
+
+    /// <summary>
+    /// Đi từng con trực tiếp của w:p theo đúng thứ tự Word:
+    /// w:r = chữ; m:oMath / m:oMathPara = công thức → OmmlToLatexConverter ra LaTeX.
+    /// Convert fail thì vẫn giữ chỗ bằng \text{công thức} và ghi warning.
+    /// </summary>
+    private static IReadOnlyList<DocxPreviewInlineDto> ReadInlines(
+        XElement paragraph,
+        XNamespace w,
+        ref int equations,
+        List<string> warnings)
     {
         var inlines = new List<DocxPreviewInlineDto>();
-        foreach (var run in paragraph.Elements(w + "r"))
+        foreach (var child in paragraph.Elements())
         {
-            var text = string.Concat(run.Elements(w + "t").Select(item => item.Value));
-            if (string.IsNullOrEmpty(text))
+            if (child.Name == w + "r")
+            {
+                AppendRun(inlines, child, w);
+                continue;
+            }
+
+            if (!OmmlToLatexConverter.IsMathElement(child))
             {
                 continue;
             }
 
-            var bold = run.Element(w + "rPr")?.Element(w + "b") is not null;
-            var italic = run.Element(w + "rPr")?.Element(w + "i") is not null;
-            inlines.Add(new DocxPreviewInlineDto("text", Text: text, Bold: bold, Italic: italic));
-        }
-
-        if (paragraph.Descendants().Any(item => item.Name.LocalName.Contains("oMath", StringComparison.OrdinalIgnoreCase)))
-        {
             equations++;
-            inlines.Add(new DocxPreviewInlineDto("equation", Latex: "\\text{công thức}"));
+            var latex = OmmlToLatexConverter.TryConvert(child);
+            if (latex is null)
+            {
+                warnings.Add("Không chuyển được công thức.");
+                latex = OmmlToLatexConverter.FallbackLatex;
+            }
+
+            inlines.Add(new DocxPreviewInlineDto("equation", Latex: latex));
         }
 
         return inlines;
     }
 
+    /// <summary>
+    /// Gom w:t trong một run thành inline type "text", kèm đậm/nghiêng từ w:rPr.
+    /// </summary>
+    private static void AppendRun(List<DocxPreviewInlineDto> inlines, XElement run, XNamespace w)
+    {
+        var text = string.Concat(run.Elements(w + "t").Select(item => item.Value));
+        if (string.IsNullOrEmpty(text))
+        {
+            return;
+        }
+
+        var bold = run.Element(w + "rPr")?.Element(w + "b") is not null;
+        var italic = run.Element(w + "rPr")?.Element(w + "i") is not null;
+        inlines.Add(new DocxPreviewInlineDto("text", Text: text, Bold: bold, Italic: italic));
+    }
+
+    /// <summary>
+    /// Một ô bảng: đọc từng đoạn bên trong (chữ + công thức) và ảnh nếu có.
+    /// Text là bản phẳng (chỉ w:t); Inlines giữ công thức để FE render KaTeX trong ô.
+    /// </summary>
     private static DocxPreviewTableCellDto MapCell(
         XElement cell,
         XNamespace w,
@@ -166,8 +244,15 @@ internal static class DocxStructuredPreviewReader
         IReadOnlyDictionary<string, string> relationships,
         IReadOnlyDictionary<string, (string ContentType, string DataUrl, string Sha256)> media,
         ref int images,
+        ref int equations,
         List<string> warnings)
     {
+        var inlines = new List<DocxPreviewInlineDto>();
+        foreach (var paragraph in cell.Elements(w + "p"))
+        {
+            inlines.AddRange(ReadInlines(paragraph, w, ref equations, warnings));
+        }
+
         var text = string.Concat(cell.Descendants(w + "t").Select(item => item.Value));
         var image = FindImage(cell, w, a, relationships, media, warnings);
         if (image is not null)
@@ -175,9 +260,16 @@ internal static class DocxStructuredPreviewReader
             images++;
         }
 
-        return new DocxPreviewTableCellDto(text, Image: image);
+        return new DocxPreviewTableCellDto(
+            text,
+            Inlines: inlines.Count > 0 ? inlines : null,
+            Image: image);
     }
 
+    /// <summary>
+    /// Tìm r:embed trong phạm vi XML, đổi rId → file media, trả DTO ảnh (data URL).
+    /// Không có embed hoặc thiếu file trong zip thì trả null.
+    /// </summary>
     private static DocxPreviewImageDto? FindImage(
         XElement scope,
         XNamespace w,

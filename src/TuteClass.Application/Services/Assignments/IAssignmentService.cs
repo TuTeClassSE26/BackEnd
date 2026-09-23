@@ -157,4 +157,11 @@ public interface IAssignmentService
         Guid questionId,
         Guid attachmentId,
         CancellationToken cancellationToken = default);
+
+    Task<TeacherAttachmentFileDto> GetAttemptAttachmentFileAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default);
 }

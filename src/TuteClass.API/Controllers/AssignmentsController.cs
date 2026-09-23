@@ -201,4 +201,21 @@ public sealed class AssignmentsController(IAssignmentService service) : Controll
         CancellationToken cancellationToken)
         => Ok(await service.GetAttemptDocxPreviewAsync(
             assignmentId, attemptId, questionId, attachmentId, cancellationToken));
+
+    [HttpGet("{assignmentId:guid}/attempts/{attemptId:guid}/questions/{questionId:guid}/attachments/{attachmentId:guid}/file")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetAttachmentFile(
+        [FromRoute] Guid assignmentId,
+        [FromRoute] Guid attemptId,
+        [FromRoute] Guid questionId,
+        [FromRoute] Guid attachmentId,
+        CancellationToken cancellationToken)
+    {
+        var file = await service.GetAttemptAttachmentFileAsync(
+            assignmentId, attemptId, questionId, attachmentId, cancellationToken);
+        return File(file.Content, file.ContentType);
+    }
 }
