@@ -5,7 +5,7 @@
 - Domain: `Entities/Subscriptions/` — ServicePlan, SubscriptionOrder, SubscriptionPayment, TeacherSubscription; enum trong `Enums/`.
 - Application: `Services/Subscriptions/` gồm SubscriptionService (quyền/gói) và SubscriptionPaymentService (mua/đối soát), Models/Validators. Repository interfaces trong `IRepository/` theo aggregate; payment thuộc order aggregate.
 - Port `Common/Interfaces/IPaymentGateway`; models port tại `Common/Models/Payments/`.
-- Infrastructure: `Configurations/Subscriptions/`, repositories, `ExternalServices/PayOS/`, `BackgroundJobs/SubscriptionPaymentReconciliationWorker` (chỉ gọi Application Service), `ServicePlanSeeder` order 25.
+- Infrastructure: `Configurations/Subscriptions/`, repositories, `ExternalServices/PayOS/`, `BackgroundJobs/SubscriptionPaymentReconciliationWorker` (chỉ gọi Application Service), `ServicePlanSeeder` order 25, `TeacherSubscriptionSeeder` order 32.
 - API: một `SubscriptionsController`, request contracts ở `Contracts/Subscriptions/`. Không tạo Billing; Tuition giữ VietQR và xác nhận thủ công.
 - Chi tiết vận hành và API: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).
 
@@ -75,7 +75,7 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 |---|---|
 | `Persistence/` | DbContext (= Unit of Work), migrations, configurations |
 | `Persistence/Configurations/{Module}/` | Fluent API map entity ↔ bảng (theo module như Domain) |
-| `Persistence/Seeders/` | Runtime seed: `DbSeeder` + `Role`/`Subject`/`User`/`Class`/`ClassWorkspace`/`Schedule`/`Assignment`Seeder; marker `__SeedHistory`. Chi tiết inventory: [DATABASE_SEEDING.md](DATABASE_SEEDING.md) |
+| `Persistence/Seeders/` | Runtime seed: `DbSeeder` + `Role`/`Subject`/`ServicePlan`/`TeacherSubscription`/`User`/`Class`/`ClassWorkspace`/`Schedule`/`Assignment`Seeder; marker `__SeedHistory`. Chi tiết inventory: [DATABASE_SEEDING.md](DATABASE_SEEDING.md) |
 | `Repositories/` | Implement `IUserRepository`… — EF `Include`/query chỉ ở đây |
 | `Persistence/Interceptors/` | AuditableEntityInterceptor |
 | `Persistence/Migrations/` | EF migrations |
