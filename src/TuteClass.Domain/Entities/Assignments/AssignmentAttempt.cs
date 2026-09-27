@@ -75,7 +75,17 @@ public class AssignmentAttempt : SoftDeletableEntity
 
     public void MarkAsGraded(decimal score, DateTime submittedAt)
     {
-        TransitionTo(AttemptStatuses.Submitted);
+        if (Status is AttemptStatuses.Graded or AttemptStatuses.Expired)
+        {
+            throw new InvalidOperationException(
+                $"Cannot transition assignment attempt from '{Status}' to '{AttemptStatuses.Graded}'.");
+        }
+
+        if (Status == AttemptStatuses.InProgress)
+        {
+            TransitionTo(AttemptStatuses.Submitted);
+        }
+
         Score = score;
         SubmittedAt = submittedAt;
         TransitionTo(AttemptStatuses.Graded);

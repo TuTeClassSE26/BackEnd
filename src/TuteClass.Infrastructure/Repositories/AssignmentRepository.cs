@@ -381,7 +381,7 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
 
     public void UpdateAttempt(AssignmentAttempt attempt)
     {
-        context.AssignmentAttempts.Update(attempt);
+        AttachIfDetached(attempt);
     }
 
     public async Task<StudentAnswer?> GetStudentAnswerAsync(
@@ -401,7 +401,7 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
 
     public void UpdateStudentAnswer(StudentAnswer answer)
     {
-        context.StudentAnswers.Update(answer);
+        AttachIfDetached(answer);
     }
 
     public async Task AddStudentAnswerAttachmentAsync(
@@ -469,5 +469,13 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
     public void UpdateAttemptAnswerAnnotation(AttemptAnswerAnnotation annotation)
     {
         context.AttemptAnswerAnnotations.Update(annotation);
+    }
+
+    private void AttachIfDetached<TEntity>(TEntity entity) where TEntity : class
+    {
+        if (context.Entry(entity).State == EntityState.Detached)
+        {
+            context.Set<TEntity>().Update(entity);
+        }
     }
 }
