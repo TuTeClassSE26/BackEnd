@@ -348,7 +348,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
         var input = new PublishExamInput(
             SessionId: request.SessionId,
             Deadline: request.Deadline,
-            DurationMinutes: request.DurationMinutes);
+            DurationMinutes: request.DurationMinutes,
+            ExamName: request.ExamName);
 
         var result = await assignmentService.PublishExamAsync(jobId, input, cancellationToken);
 

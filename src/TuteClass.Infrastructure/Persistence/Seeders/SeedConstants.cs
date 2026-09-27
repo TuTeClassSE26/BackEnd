@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.09.18.1";
+    public const string CurrentVersion = "2026.09.23.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -19,6 +19,13 @@ public static class SeedConstants
     public static readonly Guid Student3UserId = Guid.Parse("11111111-1111-1111-1111-111111111105");
 
     public static readonly Guid TeacherProfileId = Guid.Parse("22222222-2222-2222-2222-222222222201");
+
+    // Paid Monthly grant for the demo teacher so AI exam import works without PayOS.
+    public static readonly Guid SeedTeacherMonthlyOrderId = Guid.Parse("99999999-0000-0000-0000-000000000101");
+    public static readonly Guid SeedTeacherMonthlySubscriptionId = Guid.Parse("99999999-0000-0000-0000-000000000102");
+    public static readonly Guid SeedTeacherMonthlyRequestId = Guid.Parse("99999999-0000-0000-0000-000000000103");
+    public const long SeedTeacherMonthlyOrderCode = 1;
+    public const int SeedTeacherMonthlyAmountVnd = 1;
     public static readonly Guid Student1ProfileId = Guid.Parse("22222222-2222-2222-2222-222222222202");
     public static readonly Guid Student2ProfileId = Guid.Parse("22222222-2222-2222-2222-222222222203");
     public static readonly Guid Student3ProfileId = Guid.Parse("22222222-2222-2222-2222-222222222204");

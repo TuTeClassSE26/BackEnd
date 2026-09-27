@@ -65,6 +65,8 @@ public sealed partial class AssignmentService
         }
 
         ValidatePublicationSettings(input);
+        var examName = ResolveExamName(input.ExamName, job.ExamName);
+        job.ExamName = examName;
 
         var originalSession = await scheduleRepository.GetSessionWithDetailsAsync(
             job.SessionId,
@@ -106,7 +108,7 @@ public sealed partial class AssignmentService
             ClassId = selectedSession!.ClassId,
             SessionId = input.SessionId,
             LessonId = selectedSession.Lesson?.LessonId,
-            Title = job.ExamName,
+            Title = examName,
             Description = "Đề thi chính thức",
             IsExam = true,
             AssignmentType = "Exam",
@@ -276,6 +278,19 @@ public sealed partial class AssignmentService
                 "Thời lượng làm bài phải là số nguyên dương hoặc để trống (không giới hạn).",
                 "INVALID_DURATION");
         }
+    }
+
+    private static string ResolveExamName(string? requestedName, string currentName)
+    {
+        var examName = string.IsNullOrWhiteSpace(requestedName) ? currentName : requestedName.Trim();
+        if (string.IsNullOrWhiteSpace(examName) || examName.Length > 255)
+        {
+            throw new BadRequestException(
+                "Tên đề thi không được để trống hoặc vượt quá 255 ký tự.",
+                "INVALID_EXAM_NAME");
+        }
+
+        return examName;
     }
 
     private static void ValidateSelectedSession(

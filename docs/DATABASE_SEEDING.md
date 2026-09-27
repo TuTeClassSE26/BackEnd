@@ -24,6 +24,7 @@ Infrastructure/Persistence/Seeders/
   SeedHistory.cs           # Bảng marker __SeedHistory
   RoleSeeder.cs
   ServicePlanSeeder.cs    # Catalog Free / Monthly / Yearly, insert-only
+  TeacherSubscriptionSeeder.cs # Gói Tháng còn hiệu lực cho teacher demo
   SubjectSeeder.cs
   UserSeeder.cs
   ClassSeeder.cs
@@ -50,7 +51,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.09.18.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.09.23.1`** (đổi khi sửa data seed).
 
 ---
 
@@ -68,7 +69,7 @@ Start API
             └─ AllowReseed = false → targeted repairs → cập nhật marker
 ```
 
-Targeted repairs hiện gọi `ServicePlanSeeder` rồi `AssignmentSeeder`. Vì vậy AllowReseed=false không đồng nghĩa với không ghi database; SeedOnStartup=false mới bỏ qua toàn bộ seed. Migration vẫn có thể chạy nếu ApplyMigrationsOnStartup=true.
+Targeted repairs hiện gọi `ServicePlanSeeder`, `TeacherSubscriptionSeeder`, rồi `AssignmentSeeder`. Vì vậy AllowReseed=false không đồng nghĩa với không ghi database; SeedOnStartup=false mới bỏ qua toàn bộ seed. Migration vẫn có thể chạy nếu ApplyMigrationsOnStartup=true.
 
 `ServicePlanSeeder` chỉ chèn mã gói chưa tồn tại, không cập nhật giá/quyền/trạng thái của bản ghi đã có. `AssignmentSeeder` giữ cơ chế sửa dữ liệu mẫu hiện hữu. Marker version chỉ ghi phiên bản điều phối đã xử lý, không chứng minh mọi seeder đã chạy trong nhánh targeted repairs.
 
@@ -83,6 +84,7 @@ Trước khi xóa `Classes`, wipe phải xóa các bảng con FK `Restrict` (vd.
 Chat (`ChatOutbox` → `ChatMessagePins` / `ChatReactions` / `ChatMessageMentions` / `ChatMessageUserStates` → `ChatAttachments` → `ChatMessages` / `ChatReadStates` / `ChatMembershipPeriods` → `ChatConversations`) phải xóa **trước** `Classes` vì FK Restrict. Wipe theo conversation thuộc seed classes; **không** seed lịch sử chat Removed cũ.
 Assignments: xóa StudentAnswers → Attempts → QuestionOptions → Questions → Attachments → Grades → Submissions → Assignments.
 Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`TeacherProfileId`) — lớp tạo qua API Create Class — để không chặn xóa `TeacherProfiles`.
+Trước `TeacherProfiles`: xóa `TeacherSubscriptions`, rồi `SubscriptionPayments`, rồi `SubscriptionOrders` của giáo viên demo (kể cả đơn seed Tháng).
 
 ---
 ## 5. Danh sách seeder (Order)
@@ -93,6 +95,7 @@ Ngoài `SeedClassIds`, wipe còn xóa **mọi lớp** của seed teacher (`Teach
 | 20 | `SubjectSeeder` | Catalog 17 môn chuẩn |
 | 25 | `ServicePlanSeeder` | Chèn catalog Free/Monthly/Yearly nếu chưa có; giữ giá và trạng thái admin |
 | 30 | `UserSeeder` | User demo + profile + TeacherSubjects |
+| 32 | `TeacherSubscriptionSeeder` | Gói Tháng đã thanh toán, còn hiệu lực, cho `teacher@tuteclass.local` |
 | 40 | `ClassSeeder` | Lớp demo + ClassStudents |
 | 45 | `ClassWorkspaceSeeder` | ClassNotes + ClassTodos (Overview) |
 | 50 | `ScheduleSeeder` | SchedulePatterns + ClassSessions + Lessons + Attendance demo |
@@ -408,10 +411,29 @@ Nguồn: `ServicePlanSeeder`, Order = 25, đăng ký bằng IDataSeeder trong In
 - IsDeleted=false, CreatedAt=NOW(); các trường audit nullable còn lại không được seeder gán.
 - Giá 0 của Monthly/Yearly là giá chưa cấu hình, **không phải gói trả phí miễn phí**. Admin cần đặt giá dương trước khi mở bán.
 - Dùng INSERT ... ON CONFLICT (Code) DO NOTHING. Chạy lại không tạo bản sao và không ghi đè giá, tên, quyền hoặc trạng thái đã chỉnh; không tự khôi phục gói bị xóa mềm có cùng Code.
-- Không seed SubscriptionOrders, SubscriptionPayments hoặc TeacherSubscriptions. Không cập nhật TeacherProfiles.IsVip. Giáo viên không có kỳ trả phí đang hiệu lực được xác định là Free.
+- Catalog không seed SubscriptionPayments và không cập nhật `TeacherProfiles.IsVip`. Quyền AI đọc từ `TeacherSubscriptions`, không từ `IsVip`.
 - Phải áp dụng migration `20260918043751_AddTeacherSubscriptions` trước khi chạy seeder. Migration này không tự chèn catalog.
-- SeedOnStartup=true: seeder chạy trong full seed và targeted repairs, kể cả khi AllowReseed=false hoặc version đã khớp. SeedOnStartup=false: phải chủ động chạy seed qua quy trình triển khai.
-- Không bump version lần nữa cho chỉnh sửa tài liệu này vì nội dung seed không đổi; CurrentVersion vẫn là `2026.09.18.1`.
+- SeedOnStartup=true: `ServicePlanSeeder` chạy trong full seed và targeted repairs, kể cả khi AllowReseed=false hoặc version đã khớp. SeedOnStartup=false: phải chủ động chạy seed qua quy trình triển khai.
+
+`TeacherSubscriptionSeeder` (Order 32, sau `UserSeeder`) cấp gói Tháng cho giáo viên demo:
+
+| Mục | Giá trị |
+|---|---|
+| Teacher | `teacher@tuteclass.local` / `TeacherProfileId` |
+| SubscriptionOrderId | `SeedTeacherMonthlyOrderId` (`99999999-0000-0000-0000-000000000101`) |
+| TeacherSubscriptionId | `SeedTeacherMonthlySubscriptionId` (`…0102`) |
+| RequestId | `SeedTeacherMonthlyRequestId` (`…0103`) |
+| OrderCode | `1` (dưới sequence PayOS bắt đầu ở `1000000000`) |
+| Plan | Monthly, `DurationMonths = 1`, `AllowsAi = true`, `Status = Paid` |
+| AmountVnd | `1` — mức danh nghĩa để thỏa `CK_SubscriptionOrders_Values` (`AmountVnd > 0`). Không phải giá bán. |
+| Kỳ hiệu lực | `StartsAt = UtcNow`, `EndsAt = UtcNow + 1 tháng` lúc seed |
+
+- Không tạo `SubscriptionPayments` và không gọi PayOS. Đơn `Paid` nên worker đối soát bỏ qua.
+- Chạy lại khi kỳ seed còn hiệu lực: không tạo bản sao, không đẩy `EndsAt`.
+- Kỳ seed đã hết và giáo viên không có gói Tháng/Năm khác đang hiệu lực: gia hạn thêm 1 tháng từ UtcNow.
+- Giáo viên đã có kỳ `AllowsAi` khác còn hiệu lực: không cấp thêm và không gia hạn bản seed.
+- Thiếu hồ sơ giáo viên demo hoặc thiếu gói Monthly: bỏ qua, không ném lỗi.
+- Cùng `ServicePlanSeeder`, seeder này nằm trong targeted repairs. Restart API với `SeedOnStartup=true` là đủ để tài khoản demo có gói Tháng, kể cả khi version seed đã khớp.
 
 Schema, quan hệ và index: mục 22 của [TuteClass_Database_Design.md](TuteClass_Database_Design.md). API quản trị giá: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).
 
