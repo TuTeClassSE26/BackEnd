@@ -1,5 +1,6 @@
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Schedules;
+using TuteClass.Application.Services.Schedules.Models;
 
 namespace TuteClass.Application.IRepository;
 
@@ -8,6 +9,14 @@ namespace TuteClass.Application.IRepository;
 /// </summary>
 public interface IScheduleRepository
 {
+    Task<ClassSession?> GetAttendanceSessionAsync(Guid sessionId, CancellationToken cancellationToken);
+    Task<List<AttendanceStudentDto>> GetActiveAttendanceStudentsAsync(Guid classId, DateTime now, CancellationToken cancellationToken);
+    Task<bool> IsAttendanceStudentEnrolledAsync(Guid classId, Guid studentId, CancellationToken cancellationToken);
+    void AddAttendanceChange(AttendanceChange change);
+    void AddAttendance(TuteClass.Domain.Entities.Schedules.Attendance attendance);
+    void AddAttendanceLesson(Lesson lesson);
+    Task<T> WithAttendanceSessionLockAsync<T>(Guid sessionId, Func<Task<T>> action, CancellationToken cancellationToken);
+
     Task<bool> HasAttendanceAccessAsync(Guid sessionId, Guid studentId, CancellationToken ct);
     Task<ClassSession?> GetSessionWithDetailsAsync(
         Guid sessionId,
@@ -35,6 +44,11 @@ public interface IScheduleRepository
         List<Guid> classIds,
         DateTime startDate,
         DateTime endDate,
+        CancellationToken cancellationToken = default);
+
+    Task<Dictionary<Guid, string>> GetAttendanceStatusesForStudentAsync(
+        IReadOnlyList<Guid> sessionIds,
+        Guid studentId,
         CancellationToken cancellationToken = default);
 
     Task<bool> HasConflictingSessionAsync(

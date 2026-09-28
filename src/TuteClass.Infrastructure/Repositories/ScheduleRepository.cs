@@ -10,7 +10,7 @@ namespace TuteClass.Infrastructure.Repositories;
 /// <summary>
 /// EF implementation for IScheduleRepository. Put Include/query logic only here.
 /// </summary>
-public sealed class ScheduleRepository(ApplicationDbContext context,
+public sealed partial class ScheduleRepository(ApplicationDbContext context,
     TuteClass.Application.Common.Interfaces.ICurrentUser? currentUser = null) : IScheduleRepository
 {
     private readonly ApplicationDbContext _context = context;

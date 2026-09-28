@@ -16,20 +16,20 @@ namespace TuteClass.API.Controllers;
 public sealed class SchedulesController(IScheduleService service) : ControllerBase
 {
     [HttpGet("sessions/{sessionId:guid}/attendance")]
-    public async Task<IActionResult> Attendance(Guid sessionId,
-        [FromServices] TuteClass.Application.Services.Schedules.Attendance.IAttendanceService attendance,
-        CancellationToken ct) => Ok(await attendance.GetAsync(sessionId, ct));
+    public async Task<IActionResult> Attendance(Guid sessionId, CancellationToken ct) =>
+        Ok(await service.GetAttendanceAsync(sessionId, ct));
 
     [HttpPut("sessions/{sessionId:guid}/attendance")]
     public async Task<IActionResult> SaveAttendance(Guid sessionId,
-        [FromBody] TuteClass.Application.Services.Schedules.Attendance.SaveAttendanceInput input,
-        [FromServices] TuteClass.Application.Services.Schedules.Attendance.IAttendanceService attendance,
-        CancellationToken ct) => Ok(await attendance.SaveAsync(sessionId, input, ct));
+        [FromBody] SaveAttendanceRequest request,
+        CancellationToken ct) => Ok(await service.SaveAttendanceAsync(sessionId,
+            new SaveAttendanceInput(request.ExpectedVersion, request.RosterToken,
+                request.Students?.Select(student => student is null ? null! :
+                    new SaveAttendanceStudent(student.StudentId, student.Status)).ToList()!), ct));
 
     [HttpGet("sessions/{sessionId:guid}/attendance/me")]
-    public async Task<IActionResult> MyAttendance(Guid sessionId,
-        [FromServices] TuteClass.Application.Services.Schedules.Attendance.IAttendanceService attendance,
-        CancellationToken ct) => Ok(await attendance.GetMineAsync(sessionId, ct));
+    public async Task<IActionResult> MyAttendance(Guid sessionId, CancellationToken ct) =>
+        Ok(await service.GetMyAttendanceAsync(sessionId, ct));
 
     [HttpGet("calendar-config")]
     [ProducesResponseType(typeof(CalendarConfigDto), StatusCodes.Status200OK)]

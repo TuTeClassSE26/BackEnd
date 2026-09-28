@@ -7,6 +7,10 @@ namespace TuteClass.Application.Services.Schedules;
 /// </summary>
 public interface IScheduleService
 {
+    Task<AttendanceSheetDto> GetAttendanceAsync(Guid sessionId, CancellationToken cancellationToken = default);
+    Task<AttendanceSheetDto> SaveAttendanceAsync(Guid sessionId, SaveAttendanceInput input, CancellationToken cancellationToken = default);
+    Task<MyAttendanceDto> GetMyAttendanceAsync(Guid sessionId, CancellationToken cancellationToken = default);
+
     Task<CalendarConfigDto> GetCalendarConfigAsync(
         Guid classId,
         CancellationToken cancellationToken = default);

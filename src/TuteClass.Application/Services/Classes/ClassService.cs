@@ -439,8 +439,8 @@ public sealed class ClassService(
         }
 
         var classDtos = enrollments.Select(MapEnrollment).ToList();
-        var attendanceCounts = await classRepository.GetAttendanceCountsForEnrollmentsAsync(
-            selected.ClassId, [selected], dateTime.UtcNow, cancellationToken);
+        var attendanceCounts = CountAttendance([selected], await classRepository.GetAttendanceFactsAsync(
+            selected.ClassId, [selected.StudentId], dateTime.UtcNow, cancellationToken));
         var counts = attendanceCounts.TryGetValue(studentId, out var studentCounts)
             ? studentCounts : new ClassStudentAttendanceCountsDto(0, 0);
         var overview = MapOverview(selected, counts);
@@ -557,8 +557,9 @@ public sealed class ClassService(
 
         var attendanceCounts = items.Count == 0
             ? new Dictionary<Guid, ClassStudentAttendanceCountsDto>()
-            : await classRepository.GetAttendanceCountsForEnrollmentsAsync(
-                input.ClassId, items, dateTime.UtcNow, cancellationToken);
+            : CountAttendance(items, await classRepository.GetAttendanceFactsAsync(
+                input.ClassId, items.Select(item => item.StudentId).Distinct().ToArray(),
+                dateTime.UtcNow, cancellationToken));
 
         var unavailable = new AvailabilityStubDto(Available: false);
 
@@ -1250,6 +1251,30 @@ public sealed class ClassService(
             ClassStudentStatus.Active.ToString(),
             ClassStudentStatus.Rejected.ToString()
         ];
+
+    internal static Dictionary<Guid, ClassStudentAttendanceCountsDto> CountAttendance(
+        IReadOnlyList<ClassStudent> enrollments, ClassAttendanceFactsDto facts)
+    {
+        var present = facts.PresentPairs.Select(pair => (pair.StudentId, pair.SessionId)).ToHashSet();
+        var counts = new Dictionary<Guid, ClassStudentAttendanceCountsDto>(enrollments.Count);
+        foreach (var enrollment in enrollments)
+        {
+            if (enrollment.Status is not ("Active" or "Left" or "Removed"))
+            {
+                counts[enrollment.StudentId] = new(0, 0);
+                continue;
+            }
+
+            var leftAt = enrollment.Status is "Left" or "Removed"
+                ? enrollment.UpdatedAt ?? enrollment.JoinedAt : (DateTime?)null;
+            var eligible = facts.Sessions.Where(session => session.StartDateTime >= enrollment.JoinedAt
+                && (leftAt is null || session.EndDateTime <= leftAt.Value)).ToList();
+            counts[enrollment.StudentId] = new(
+                eligible.Count(session => present.Contains((enrollment.StudentId, session.SessionId))),
+                eligible.Count);
+        }
+        return counts;
+    }
 
     private static ClassStudentListItemDto MapListItem(
         ClassStudent enrollment,

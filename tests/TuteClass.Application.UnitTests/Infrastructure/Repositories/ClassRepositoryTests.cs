@@ -20,7 +20,7 @@ public sealed class ClassRepositoryTests
     }
 
     [Fact]
-    public async Task GetAttendanceCounts_UsesEndedSessionsAndEachEnrollmentWindow()
+    public async Task GetAttendanceFacts_UsesEndedSessionsAndPresentRowsForRequestedStudents()
     {
         await using var db = CreateDbContext();
         var now = new DateTime(2026, 9, 28, 12, 0, 0, DateTimeKind.Utc);
@@ -54,20 +54,13 @@ public sealed class ClassRepositoryTests
             new Attendance { Lesson = otherLesson, StudentId = activeId, Status = "Present" });
         await db.SaveChangesAsync();
 
-        var enrollments = new List<ClassStudent>
-        {
-            new() { ClassId = classId, StudentId = activeId, Status = "Active", JoinedAt = now.AddHours(-6) },
-            new() { ClassId = classId, StudentId = leftId, Status = "Left", JoinedAt = now.AddHours(-6), UpdatedAt = now.AddHours(-3.5) },
-            new() { ClassId = classId, StudentId = lateId, Status = "Active", JoinedAt = now.AddHours(-3.5) }
-        };
-        var result = await new ClassRepository(db).GetAttendanceCountsForEnrollmentsAsync(classId, enrollments, now);
+        var result = await new ClassRepository(db).GetAttendanceFactsAsync(
+            classId, [activeId, leftId, lateId], now);
 
-        result[activeId].PresentSessions.Should().Be(1); // Second session has no saved row for this student.
-        result[activeId].CompletedSessions.Should().Be(2);
-        result[leftId].PresentSessions.Should().Be(1);
-        result[leftId].CompletedSessions.Should().Be(1);
-        result[lateId].PresentSessions.Should().Be(0);
-        result[lateId].CompletedSessions.Should().Be(1);
+        result.Sessions.Select(session => session.SessionId).Should().BeEquivalentTo([first.SessionId, second.SessionId]);
+        result.PresentPairs.Select(pair => (pair.StudentId, pair.SessionId)).Should().BeEquivalentTo(
+            [(activeId, first.SessionId), (leftId, first.SessionId), (leftId, second.SessionId),
+             (lateId, first.SessionId)]);
     }
 
     [Fact]

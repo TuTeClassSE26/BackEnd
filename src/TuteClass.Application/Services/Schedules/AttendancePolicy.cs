@@ -1,5 +1,5 @@
 using TuteClass.Domain.Entities.Schedules;
-namespace TuteClass.Application.Services.Schedules.Attendance;
+namespace TuteClass.Application.Services.Schedules;
 
 public static class AttendancePolicy
 {

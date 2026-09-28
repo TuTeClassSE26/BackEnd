@@ -6,7 +6,9 @@ using Moq;
 using Npgsql;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
-using TuteClass.Application.Services.Schedules.Attendance;
+using TuteClass.Application.Services.Schedules;
+using TuteClass.Application.Services.Schedules.Models;
+using TuteClass.Application.UnitTests.Services.Schedules;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Subjects;
@@ -56,8 +58,8 @@ public class AttendancePostgresTests
             mock.SetupGet(x => x.UserId).Returns(id);
             return mock.Object;
         }
-        AttendanceService Service(ApplicationDbContext db, Guid userId) =>
-            new(new AttendanceRepository(db), new UserRepository(db), Current(userId), clock.Object, db);
+        ScheduleService Service(ApplicationDbContext db, Guid userId) =>
+            AttendanceScheduleServiceFactory.Create(new ScheduleRepository(db), new UserRepository(db), Current(userId), clock.Object, db);
         SaveAttendanceInput Input(AttendanceSheetDto sheet, string status) =>
             new(sheet.Version, sheet.RosterToken, sheet.Students.Select(s => new SaveAttendanceStudent(s.StudentId, status)).ToList());
         try
@@ -98,19 +100,19 @@ public class AttendancePostgresTests
             AttendanceSheetDto first;
             await using (var db = Db())
             {
-                first = await Service(db, teacher.UserId).GetAsync(session.SessionId, default);
+                first = await Service(db, teacher.UserId).GetAttendanceAsync(session.SessionId, default);
                 first.Students.Single().Status.Should().BeNull();
                 first.HasOpened.Should().BeFalse();
             }
             await using (var db = Db())
             {
-                var result = await Service(db, teacher.UserId).SaveAsync(session.SessionId, Input(first, "Present"), default);
+                var result = await Service(db, teacher.UserId).SaveAttendanceAsync(session.SessionId, Input(first, "Present"), default);
                 result.Version.Should().Be(1);
             }
             AttendanceSheetDto opened;
             await using (var db = Db())
             {
-                opened = await Service(db, teacher.UserId).GetAsync(session.SessionId, default);
+                opened = await Service(db, teacher.UserId).GetAttendanceAsync(session.SessionId, default);
                 opened.Students.Single().Status.Should().Be("Present");
                 (await db.Set<AttendanceChange>().CountAsync()).Should().Be(1);
                 (await db.Set<LessonAttendanceStudent>().CountAsync()).Should().Be(2);
@@ -118,14 +120,14 @@ public class AttendancePostgresTests
             async Task<bool> Compete()
             {
                 await using var db = Db();
-                try { await Service(db, teacher.UserId).SaveAsync(session.SessionId, Input(opened, "Absent"), default); return true; }
+                try { await Service(db, teacher.UserId).SaveAttendanceAsync(session.SessionId, Input(opened, "Absent"), default); return true; }
                 catch (ConflictException ex) when (ex.Code == "Attendance.VersionConflict") { return false; }
             }
             var results = await Task.WhenAll(Compete(), Compete());
             results.Count(x => x).Should().Be(1);
             await using (var db = Db())
             {
-                var after = await Service(db, teacher.UserId).GetAsync(session.SessionId, default);
+                var after = await Service(db, teacher.UserId).GetAttendanceAsync(session.SessionId, default);
                 after.Version.Should().Be(2);
                 after.Students.Single().Status.Should().Be("Absent");
                 (await db.Set<AttendanceChange>().CountAsync()).Should().Be(2);
@@ -138,11 +140,11 @@ public class AttendancePostgresTests
                     """);
             }
             await using (var db = Db())
-                await FluentActions.Invoking(() => Service(db, teacher.UserId).SaveAsync(session.SessionId,
+                await FluentActions.Invoking(() => Service(db, teacher.UserId).SaveAttendanceAsync(session.SessionId,
                     Input(opened with { Version = 2 }, "Present"), default)).Should().ThrowAsync<DbUpdateException>();
             await using (var db = Db())
             {
-                var after = await Service(db, teacher.UserId).GetAsync(session.SessionId, default);
+                var after = await Service(db, teacher.UserId).GetAttendanceAsync(session.SessionId, default);
                 after.Version.Should().Be(2);
                 after.Students.Single().Status.Should().Be("Absent");
                 (await db.Set<AttendanceChange>().CountAsync()).Should().Be(2);
@@ -158,7 +160,7 @@ public class AttendancePostgresTests
             }
             await using (var db = Db())
             {
-                var mine = await Service(db, student.UserId).GetMineAsync(session.SessionId, default);
+                var mine = await Service(db, student.UserId).GetMyAttendanceAsync(session.SessionId, default);
                 mine.Status.Should().Be("Absent");
                 var schedules = new ScheduleRepository(db, Current(student.UserId));
                 (await schedules.GetUserAccessibleClassesAsync(student.UserId)).Should().ContainSingle();

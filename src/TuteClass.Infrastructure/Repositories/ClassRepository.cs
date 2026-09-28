@@ -166,49 +166,32 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         return (items, totalCount);
     }
 
-    public async Task<IReadOnlyDictionary<Guid, ClassStudentAttendanceCountsDto>> GetAttendanceCountsForEnrollmentsAsync(
+    public async Task<ClassAttendanceFactsDto> GetAttendanceFactsAsync(
         Guid classId,
-        IReadOnlyList<ClassStudent> enrollments,
+        IReadOnlyCollection<Guid> studentIds,
         DateTime now,
         CancellationToken cancellationToken = default)
     {
-        if (enrollments.Count == 0) return new Dictionary<Guid, ClassStudentAttendanceCountsDto>();
+        if (studentIds.Count == 0) return new([], []);
 
         var sessions = await context.ClassSessions.AsNoTracking()
             .Where(session => session.ClassId == classId
                 && session.Status != "Cancelled" && session.EndDateTime <= now)
             .Select(session => new { session.SessionId, session.StartDateTime, session.EndDateTime })
             .ToListAsync(cancellationToken);
-        var studentIds = enrollments.Select(enrollment => enrollment.StudentId).Distinct().ToArray();
+        var requestedStudentIds = studentIds.ToArray();
         var presentPairs = await context.Attendances.AsNoTracking()
-            .Where(attendance => studentIds.Contains(attendance.StudentId)
+            .Where(attendance => requestedStudentIds.Contains(attendance.StudentId)
                 && attendance.Status == "Present"
                 && attendance.Lesson.Session.ClassId == classId
                 && attendance.Lesson.Session.Status != "Cancelled"
                 && attendance.Lesson.Session.EndDateTime <= now)
             .Select(attendance => new { attendance.StudentId, attendance.Lesson.SessionId })
             .ToListAsync(cancellationToken);
-        var present = presentPairs.Select(pair => (pair.StudentId, pair.SessionId)).ToHashSet();
-        var counts = new Dictionary<Guid, ClassStudentAttendanceCountsDto>(enrollments.Count);
-
-        foreach (var enrollment in enrollments)
-        {
-            if (enrollment.Status is not ("Active" or "Left" or "Removed"))
-            {
-                counts[enrollment.StudentId] = new(0, 0);
-                continue;
-            }
-
-            var leftAt = enrollment.Status is "Left" or "Removed"
-                ? enrollment.UpdatedAt ?? enrollment.JoinedAt : (DateTime?)null;
-            var eligible = sessions.Where(session => session.StartDateTime >= enrollment.JoinedAt
-                && (leftAt is null || session.EndDateTime <= leftAt.Value)).ToList();
-            counts[enrollment.StudentId] = new(
-                eligible.Count(session => present.Contains((enrollment.StudentId, session.SessionId))),
-                eligible.Count);
-        }
-
-        return counts;
+        return new(
+            sessions.Select(session => new CompletedAttendanceSessionDto(
+                session.SessionId, session.StartDateTime, session.EndDateTime)).ToList(),
+            presentPairs.Select(pair => new PresentAttendancePairDto(pair.StudentId, pair.SessionId)).ToList());
     }
 
     public async Task<ClassStudent?> GetEnrollmentAsync(
