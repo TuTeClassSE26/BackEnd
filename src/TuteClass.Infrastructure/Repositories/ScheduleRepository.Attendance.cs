@@ -13,6 +13,24 @@ public sealed partial class ScheduleRepository
         _context.ClassStudents.Where(x => x.ClassId == classId && x.Status == "Active" && x.JoinedAt <= now)
         .OrderBy(x => x.Student.User.FullName)
         .Select(x => new AttendanceStudentDto(x.StudentId, x.Student.User.FullName, null, null, null)).ToListAsync(ct);
+    public Task<List<Guid>> GetCompletedSessionsWithoutAttendanceAsync(DateTime now, int limit, CancellationToken ct) =>
+        _context.ClassSessions.AsNoTracking()
+            .Where(x => !x.IsDeleted && x.Status != "Cancelled" && x.EndDateTime <= now
+                && (x.Lesson == null || (x.Lesson.AttendanceOpenedAt == null && !x.Lesson.Attendances.Any())))
+            .OrderBy(x => x.EndDateTime).ThenBy(x => x.SessionId)
+            .Select(x => x.SessionId).Take(limit).ToListAsync(ct);
+    public async Task<List<AttendanceStudentDto>> GetAttendanceStudentsAtSessionAsync(Guid classId, DateTime start, DateTime end, CancellationToken ct)
+    {
+        var students = await _context.ClassStudents.IgnoreQueryFilters()
+            .Where(x => x.ClassId == classId && (x.Status == "Active" || x.Status == "Left" || x.Status == "Removed")
+                && x.JoinedAt <= start
+                && (x.Status == "Active" ? (!x.IsDeleted || x.DeletedAt >= end)
+                    : (x.UpdatedAt ?? x.JoinedAt) >= end))
+            .Select(x => new AttendanceStudentDto(x.StudentId, x.Student.User.FullName, null, null, null))
+            .ToListAsync(ct);
+        return students.DistinctBy(x => x.StudentId)
+            .OrderBy(x => x.FullName).ThenBy(x => x.StudentId).ToList();
+    }
     public Task<bool> IsAttendanceStudentEnrolledAsync(Guid classId, Guid studentId, CancellationToken ct) =>
         _context.ClassStudents.AnyAsync(x => x.ClassId == classId && x.StudentId == studentId && x.Status == "Active", ct);
     public void AddAttendanceChange(AttendanceChange change) => _context.Set<AttendanceChange>().Add(change);

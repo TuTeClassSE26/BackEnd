@@ -7,7 +7,6 @@ public static class AttendancePolicy
     {
         if (session.IsDeleted || session.Status == "Cancelled") return "Cancelled";
         if (now < session.StartDateTime) return "NotStarted";
-        if (now >= session.EndDateTime.AddHours(24)) return "Expired";
         if (session.Status == "Completed" && now < session.EndDateTime) return "Completed";
         if (!opened && now >= session.EndDateTime) return "NeverOpened";
         return null;

@@ -42,7 +42,7 @@ public sealed partial class ScheduleService
         var opened = lesson?.AttendanceOpenedAt is not null;
         var reason = AttendancePolicy.LockReason(session, opened, now);
         return new(session.SessionId, lesson?.AttendanceVersion ?? 0, AttendanceToken(roster), now,
-            session.StartDateTime, session.EndDateTime, session.EndDateTime.AddHours(24),
+            session.StartDateTime, session.EndDateTime, null,
             opened, reason is null, reason, lesson?.AttendanceSavedAt, roster);
     }
     public async Task<AttendanceSheetDto> GetAttendanceAsync(Guid sessionId, CancellationToken ct)
@@ -126,7 +126,61 @@ public sealed partial class ScheduleService
         }, ct);
     }
     private static ConflictException AttendanceLocked(string? reason) =>
-        new("Buổi học chưa mở điểm danh hoặc đã hết thời gian chỉnh sửa.", $"Attendance.{reason}");
+        new("Buổi học hiện không cho phép điểm danh hoặc chỉnh sửa.", $"Attendance.{reason}");
+
+    public async Task<int> SaveDefaultAttendanceForCompletedSessionsAsync(CancellationToken ct = default)
+    {
+        var now = dateTime.UtcNow;
+        var ids = await scheduleRepository.GetCompletedSessionsWithoutAttendanceAsync(now, 100, ct);
+        var saved = 0;
+        foreach (var id in ids)
+        {
+            saved += await scheduleRepository.WithAttendanceSessionLockAsync(id, async () => {
+                var session = await AttendanceSessionAsync(id, ct);
+                var savedAt = dateTime.UtcNow;
+                if (session.IsDeleted || session.Status == "Cancelled" || session.EndDateTime > savedAt
+                    || session.Lesson?.AttendanceOpenedAt is not null || session.Lesson?.Attendances.Count > 0)
+                    return 0;
+
+                var students = await scheduleRepository.GetAttendanceStudentsAtSessionAsync(
+                    session.ClassId, session.StartDateTime, session.EndDateTime, ct);
+                var lesson = session.Lesson;
+                if (lesson is null)
+                {
+                    lesson = new Lesson { SessionId = id, Session = session, Title = string.Empty };
+                    session.Lesson = lesson;
+                    scheduleRepository.AddAttendanceLesson(lesson);
+                }
+
+                lesson.AttendanceOpenedAt = savedAt;
+                lesson.AttendanceSavedAt = savedAt;
+                lesson.AttendanceSavedByUserId = null; // System-generated attendance.
+                lesson.AttendanceVersion++;
+                foreach (var student in students)
+                {
+                    lesson.AttendanceStudents.Add(new LessonAttendanceStudent {
+                        LessonId = lesson.LessonId, StudentId = student.StudentId
+                    });
+                    var record = new AttendanceEntity {
+                        LessonId = lesson.LessonId, StudentId = student.StudentId,
+                        Status = "Present", CheckedAt = savedAt
+                    };
+                    lesson.Attendances.Add(record);
+                    scheduleRepository.AddAttendance(record);
+                    scheduleRepository.AddAttendanceChange(new AttendanceChange {
+                        LessonId = lesson.LessonId, StudentId = student.StudentId,
+                        FromStatus = null, ToStatus = "Present", ChangedAt = savedAt,
+                        ChangedByUserId = Guid.Empty, Version = lesson.AttendanceVersion
+                    });
+                }
+
+                await unitOfWork.SaveChangesAsync(ct);
+                return 1;
+            }, ct);
+        }
+        return saved;
+    }
+
     public async Task<MyAttendanceDto> GetMyAttendanceAsync(Guid sessionId, CancellationToken ct)
     {
         var user = await AttendanceUserAsync(ct);
@@ -141,7 +195,7 @@ public sealed partial class ScheduleService
         var now = dateTime.UtcNow;
         var reason = AttendancePolicy.LockReason(session, opened, now);
         return new(sessionId, record?.Status, record?.CheckedAt, opened, now, session.StartDateTime,
-            session.EndDateTime, session.EndDateTime.AddHours(24),
-            reason is "Expired" or "Cancelled" or "NeverOpened" or "Completed", !opened || inRoster, reason);
+            session.EndDateTime, null,
+            reason is "Cancelled" or "Completed", !opened || inRoster, reason);
     }
 }

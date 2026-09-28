@@ -156,6 +156,7 @@ public class AttendancePostgresTests
                     .Should().ThrowAsync<PostgresException>().Where(e => e.ConstraintName == "CK_Attendance_Status");
                 var enrollment = await db.ClassStudents.SingleAsync();
                 enrollment.Status = "Left";
+                enrollment.UpdatedAt = now;
                 await db.SaveChangesAsync();
             }
             await using (var db = Db())
@@ -166,6 +167,36 @@ public class AttendancePostgresTests
                 (await schedules.GetUserAccessibleClassesAsync(student.UserId)).Should().ContainSingle();
                 (await schedules.GetSessionsForCalendarAsync([session.ClassId], now.AddHours(-1), now.AddHours(1))).Should().ContainSingle();
                 (await schedules.HasAttendanceAccessAsync(session.SessionId, student.StudentProfile!.StudentId, default)).Should().BeTrue();
+            }
+
+            await using (var db = Db())
+                await db.Database.ExecuteSqlRawAsync("""
+                    DROP TRIGGER fail_attendance_audit ON "AttendanceChanges";
+                    DROP FUNCTION fail_attendance_audit();
+                    """);
+
+            var missedSession = new ClassSession {
+                ClassId = session.ClassId,
+                StartDateTime = now.AddHours(-2), EndDateTime = now.AddHours(-1)
+            };
+            await using (var db = Db())
+            {
+                db.ClassSessions.Add(missedSession);
+                await db.SaveChangesAsync();
+            }
+            await using (var db = Db())
+                (await Service(db, teacher.UserId).SaveDefaultAttendanceForCompletedSessionsAsync()).Should().Be(1);
+            await using (var db = Db())
+            {
+                var generated = await Service(db, teacher.UserId).GetAttendanceAsync(missedSession.SessionId, default);
+                generated.HasOpened.Should().BeTrue();
+                generated.Students.Single().Status.Should().Be("Present");
+                generated.CanEdit.Should().BeTrue();
+                generated.SavedAt.Should().NotBeNull();
+                var generatedLesson = await db.Lessons.SingleAsync(l => l.SessionId == missedSession.SessionId);
+                generatedLesson.AttendanceSavedByUserId.Should().BeNull();
+                (await db.Set<AttendanceChange>().SingleAsync(x => x.LessonId == generatedLesson.LessonId))
+                    .ChangedByUserId.Should().Be(Guid.Empty);
             }
         }
         finally

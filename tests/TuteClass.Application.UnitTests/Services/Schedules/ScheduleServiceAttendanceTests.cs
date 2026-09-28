@@ -22,8 +22,9 @@ public class ScheduleServiceAttendanceTests
     [InlineData(60, false, "NeverOpened")]
     [InlineData(60, true, null)]
     [InlineData(1499, true, null)]
-    [InlineData(1500, true, "Expired")]
-    [InlineData(1501, true, "Expired")]
+    [InlineData(1500, true, null)]
+    [InlineData(1501, true, null)]
+    [InlineData(1501, false, "NeverOpened")]
     public void Policy_enforces_exact_boundaries(int minutes, bool opened, string? reason)
     {
         AttendancePolicy.LockReason(new ClassSession { StartDateTime = Start, EndDateTime = Start.AddHours(1) },
@@ -44,6 +45,7 @@ public class ScheduleServiceAttendanceTests
     {
         var f = new Fixture();
         var sheet = await f.Service.GetAttendanceAsync(f.Session.SessionId, default);
+        sheet.EditableUntil.Should().BeNull();
         var result = await f.Service.SaveAttendanceAsync(f.Session.SessionId, f.Input(sheet, "Present"), default);
         result.Version.Should().Be(1);
         result.HasOpened.Should().BeTrue();
@@ -155,6 +157,83 @@ public class ScheduleServiceAttendanceTests
     }
 
     [Fact]
+    public async Task First_save_after_session_ends_is_rejected()
+    {
+        var f = new Fixture();
+        f.Clock.SetupGet(x => x.UtcNow).Returns(Start.AddHours(25));
+        var sheet = await f.Service.GetAttendanceAsync(f.Session.SessionId, default);
+        sheet.LockReason.Should().Be("NeverOpened");
+        sheet.EditableUntil.Should().BeNull();
+        await FluentActions.Invoking(() => f.Service.SaveAttendanceAsync(f.Session.SessionId, f.Input(sheet, "Present"), default))
+            .Should().ThrowAsync<ConflictException>();
+        f.Uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Saved_sheet_remains_editable_after_twenty_four_hours()
+    {
+        var f = new Fixture(); f.Open();
+        f.Clock.SetupGet(x => x.UtcNow).Returns(Start.AddHours(25));
+        var sheet = await f.Service.GetAttendanceAsync(f.Session.SessionId, default);
+        sheet.CanEdit.Should().BeTrue();
+        sheet.EditableUntil.Should().BeNull();
+        var result = await f.Service.SaveAttendanceAsync(f.Session.SessionId, f.Input(sheet, "Absent"), default);
+        result.Students.Single().Status.Should().Be("Absent");
+        f.Uow.Verify(x => x.SaveChangesAsync(default), Times.Once);
+    }
+
+    [Fact]
+    public async Task Student_result_from_saved_sheet_is_not_final_after_twenty_four_hours()
+    {
+        var f = new Fixture(); f.Open();
+        f.Clock.SetupGet(x => x.UtcNow).Returns(Start.AddHours(25));
+        f.User.TeacherProfile = null;
+        f.User.StudentProfile = new StudentProfile { StudentId = f.StudentId };
+
+        var result = await f.Service.GetMyAttendanceAsync(f.Session.SessionId, default);
+
+        result.Status.Should().Be("Present");
+        result.EditableUntil.Should().BeNull();
+        result.IsFinal.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task Completed_unsaved_session_is_saved_present_once_by_system()
+    {
+        var f = new Fixture();
+        f.Clock.SetupGet(x => x.UtcNow).Returns(Start.AddHours(25));
+        f.Repository.Setup(x => x.GetCompletedSessionsWithoutAttendanceAsync(
+                It.IsAny<DateTime>(), 100, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([f.Session.SessionId]);
+        f.Repository.Setup(x => x.GetAttendanceStudentsAtSessionAsync(
+                f.Session.ClassId, Start, Start.AddHours(1), It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new(f.StudentId, "Nguyen An", null, null, null)]);
+
+        (await f.Service.SaveDefaultAttendanceForCompletedSessionsAsync()).Should().Be(1);
+        f.Session.Lesson!.AttendanceStudents.Single().StudentId.Should().Be(f.StudentId);
+        f.Session.Lesson.Attendances.Single().Status.Should().Be("Present");
+        f.Session.Lesson.AttendanceSavedByUserId.Should().BeNull();
+        f.Repository.Verify(x => x.AddAttendanceChange(It.Is<AttendanceChange>(a =>
+            a.ToStatus == "Present" && a.ChangedByUserId == Guid.Empty)), Times.Once);
+        (await f.Service.SaveDefaultAttendanceForCompletedSessionsAsync()).Should().Be(0);
+        f.Uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task System_does_not_override_teacher_attendance()
+    {
+        var f = new Fixture(); f.Open();
+        f.Clock.SetupGet(x => x.UtcNow).Returns(Start.AddHours(25));
+        f.Repository.Setup(x => x.GetCompletedSessionsWithoutAttendanceAsync(
+                It.IsAny<DateTime>(), 100, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([f.Session.SessionId]);
+
+        (await f.Service.SaveDefaultAttendanceForCompletedSessionsAsync()).Should().Be(0);
+        f.Session.Lesson!.Attendances.Single().Status.Should().Be("Present");
+        f.Uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
     public async Task Former_student_in_snapshot_can_read_only_own_result()
     {
         var f = new Fixture(); f.Open();
@@ -249,6 +328,8 @@ public class ScheduleServiceAttendanceTests
                 .ReturnsAsync([new(StudentId, "Nguyen An", null, null, null)]);
             Repository.Setup(x => x.WithAttendanceSessionLockAsync(It.IsAny<Guid>(), It.IsAny<Func<Task<AttendanceSheetDto>>>(), It.IsAny<CancellationToken>()))
                 .Returns((Guid _, Func<Task<AttendanceSheetDto>> action, CancellationToken _) => action());
+            Repository.Setup(x => x.WithAttendanceSessionLockAsync(It.IsAny<Guid>(), It.IsAny<Func<Task<int>>>(), It.IsAny<CancellationToken>()))
+                .Returns((Guid _, Func<Task<int>> action, CancellationToken _) => action());
             var users = new Mock<IUserRepository>();
             users.Setup(x => x.GetByIdWithProfilesAsync(User.UserId, true, It.IsAny<CancellationToken>())).ReturnsAsync(User);
             var current = new Mock<ICurrentUser>();
