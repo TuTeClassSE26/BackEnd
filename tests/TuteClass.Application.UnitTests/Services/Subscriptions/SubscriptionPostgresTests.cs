@@ -29,7 +29,7 @@ public sealed class SubscriptionPostgresFixture : IAsyncLifetime
     {
         if (Environment.GetEnvironmentVariable("SKIP_POSTGRES_TESTS") == "1") return;
         await using var db = Db();
-        await db.Database.MigrateAsync();
+        await PostgresMigrationGate.MigrateAsync(db);
         await new ServicePlanSeeder().SeedAsync(db, default);
     }
     public Task DisposeAsync() => Task.CompletedTask;

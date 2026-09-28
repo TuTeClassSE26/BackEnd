@@ -42,13 +42,17 @@ public sealed class AntiCheatPostgresFixture : IAsyncLifetime
         if (database is null || !database.StartsWith("anticheat_test", StringComparison.Ordinal))
             throw new InvalidOperationException("Integration tests require a database named anticheat_test*.");
         await using var db = Context();
-        await db.Database.MigrateAsync();
+        await PostgresMigrationGate.MigrateAsync(db);
     }
 
     public Task DisposeAsync() => Task.CompletedTask;
 }
 
-public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture) : IClassFixture<AntiCheatPostgresFixture>
+[CollectionDefinition("anticheat_test")]
+public sealed class AntiCheatPostgresCollection : ICollectionFixture<AntiCheatPostgresFixture>;
+
+[Collection("anticheat_test")]
+public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture)
 {
     private sealed record Scenario(Guid UserId, Guid StudentId, Guid AssignmentId, Guid AttemptId, Guid QuestionId, Guid OptionId);
 
@@ -380,7 +384,8 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture) : I
             await save.Should().ThrowAsync<BadRequestException>();
         }, s.UserId);
         await using var db = fixture.Context();
-        (await db.StudentAnswers.CountAsync(a => a.AttemptId == s.AttemptId)).Should().Be(0);
+        var submittedAnswer = await db.StudentAnswers.SingleAsync(a => a.AttemptId == s.AttemptId);
+        submittedAnswer.SelectedOptionId.Should().BeNull();
     }
 
     [PostgresFact]
@@ -456,7 +461,8 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture) : I
         var attempt = await check.AssignmentAttempts.SingleAsync(a => a.AttemptId == s.AttemptId);
         attempt.Status.Should().Be(AttemptStatuses.Expired);
         attempt.SubmitReason.Should().Be(AttemptSubmitReasons.TimeExpired);
-        (await check.StudentAnswers.CountAsync(a => a.AttemptId == s.AttemptId)).Should().Be(0);
+        var timeoutAnswer = await check.StudentAnswers.SingleAsync(a => a.AttemptId == s.AttemptId);
+        timeoutAnswer.SelectedOptionId.Should().BeNull();
     }
 
     [PostgresFact]

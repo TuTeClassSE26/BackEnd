@@ -23,7 +23,8 @@ using TuteClass.Infrastructure.Repositories;
 namespace TuteClass.Application.UnitTests.Services.Assignments;
 
 // Reuse the existing guarded test database on the configured PostgreSQL port (5434 locally).
-public sealed class AssignmentBankPostgresTests(AntiCheatPostgresFixture fixture) : IClassFixture<AntiCheatPostgresFixture>
+[Collection("anticheat_test")]
+public sealed class AssignmentBankPostgresTests(AntiCheatPostgresFixture fixture)
 {
     private sealed record Scenario(Guid UserId, Guid TeacherId, Guid AssignmentId, Guid StudentUserId, Guid ClassId);
     private readonly Mock<IObjectStorageService> storage = new(MockBehavior.Strict);
