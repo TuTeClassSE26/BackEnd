@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Repositories;
@@ -16,6 +17,57 @@ public sealed class ClassRepositoryTests
             .Options;
 
         return new ApplicationDbContext(options);
+    }
+
+    [Fact]
+    public async Task GetAttendanceCounts_UsesEndedSessionsAndEachEnrollmentWindow()
+    {
+        await using var db = CreateDbContext();
+        var now = new DateTime(2026, 9, 28, 12, 0, 0, DateTimeKind.Utc);
+        var classId = Guid.NewGuid();
+        var activeId = Guid.NewGuid();
+        var leftId = Guid.NewGuid();
+        var lateId = Guid.NewGuid();
+        var otherClassId = Guid.NewGuid();
+        ClassSession Session(Guid id, int startHoursAgo, string status = "Scheduled", Guid? owner = null) =>
+            new() { SessionId = id, ClassId = owner ?? classId, Status = status,
+                StartDateTime = now.AddHours(-startHoursAgo), EndDateTime = now.AddHours(1 - startHoursAgo) };
+        var first = Session(Guid.NewGuid(), 5);
+        var second = Session(Guid.NewGuid(), 3);
+        var future = Session(Guid.NewGuid(), -1);
+        var cancelled = Session(Guid.NewGuid(), 6, "Cancelled");
+        var other = Session(Guid.NewGuid(), 5, owner: otherClassId);
+        var firstLesson = new Lesson { Session = first, SessionId = first.SessionId };
+        var secondLesson = new Lesson { Session = second, SessionId = second.SessionId };
+        var futureLesson = new Lesson { Session = future, SessionId = future.SessionId };
+        var cancelledLesson = new Lesson { Session = cancelled, SessionId = cancelled.SessionId };
+        var otherLesson = new Lesson { Session = other, SessionId = other.SessionId };
+        db.ClassSessions.AddRange(first, second, future, cancelled, other);
+        db.Attendances.AddRange(
+            new Attendance { Lesson = firstLesson, StudentId = activeId, Status = "Present" },
+            new Attendance { Lesson = firstLesson, StudentId = leftId, Status = "Present" },
+            new Attendance { Lesson = firstLesson, StudentId = lateId, Status = "Present" },
+            new Attendance { Lesson = secondLesson, StudentId = leftId, Status = "Present" },
+            new Attendance { Lesson = secondLesson, StudentId = lateId, Status = "Absent" },
+            new Attendance { Lesson = futureLesson, StudentId = activeId, Status = "Present" },
+            new Attendance { Lesson = cancelledLesson, StudentId = activeId, Status = "Present" },
+            new Attendance { Lesson = otherLesson, StudentId = activeId, Status = "Present" });
+        await db.SaveChangesAsync();
+
+        var enrollments = new List<ClassStudent>
+        {
+            new() { ClassId = classId, StudentId = activeId, Status = "Active", JoinedAt = now.AddHours(-6) },
+            new() { ClassId = classId, StudentId = leftId, Status = "Left", JoinedAt = now.AddHours(-6), UpdatedAt = now.AddHours(-3.5) },
+            new() { ClassId = classId, StudentId = lateId, Status = "Active", JoinedAt = now.AddHours(-3.5) }
+        };
+        var result = await new ClassRepository(db).GetAttendanceCountsForEnrollmentsAsync(classId, enrollments, now);
+
+        result[activeId].PresentSessions.Should().Be(1); // Second session has no saved row for this student.
+        result[activeId].CompletedSessions.Should().Be(2);
+        result[leftId].PresentSessions.Should().Be(1);
+        result[leftId].CompletedSessions.Should().Be(1);
+        result[lateId].PresentSessions.Should().Be(0);
+        result[lateId].CompletedSessions.Should().Be(1);
     }
 
     [Fact]

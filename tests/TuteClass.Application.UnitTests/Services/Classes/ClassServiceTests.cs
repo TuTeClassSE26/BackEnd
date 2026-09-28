@@ -1097,6 +1097,10 @@ public sealed class ClassServiceTests
             [
                 CreateEnrollment(classA, studentId, "Toán 9A", "Toán", "9", "Nguyễn Lan", DateTime.UtcNow.AddDays(-30))
             ]);
+        _classRepositoryMock
+            .Setup(x => x.GetAttendanceCountsForEnrollmentsAsync(
+                classA, It.IsAny<IReadOnlyList<ClassStudent>>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<Guid, ClassStudentAttendanceCountsDto> { [studentId] = new(0, 0) });
 
         var sut = CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object);
 
@@ -1144,6 +1148,10 @@ public sealed class ClassServiceTests
                 CreateEnrollment(classA, studentId, "Toán 9A", "Toán", "9", "Nguyễn Lan", DateTime.UtcNow.AddDays(-30)),
                 CreateEnrollment(classB, studentId, "Anh giao tiếp ĐH", "Anh", "University", "Nguyễn Lan", DateTime.UtcNow.AddDays(-10))
             ]);
+        _classRepositoryMock
+            .Setup(x => x.GetAttendanceCountsForEnrollmentsAsync(
+                classA, It.IsAny<IReadOnlyList<ClassStudent>>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<Guid, ClassStudentAttendanceCountsDto> { [studentId] = new(1, 17) });
 
         var sut = CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object);
 
@@ -1156,6 +1164,8 @@ public sealed class ClassServiceTests
         result.Overview.GradeLevel.Should().Be("9");
         result.Overview.TeacherDisplayName.Should().Be("Nguyễn Lan");
         result.Overview.Kpis.Grades.Available.Should().BeFalse();
+        result.Overview.Kpis.Attendance.Available.Should().BeTrue();
+        result.Overview.Kpis.Attendance.Value.Should().Be("1/17");
     }
 
     [Fact]
@@ -1174,6 +1184,10 @@ public sealed class ClassServiceTests
                 CreateEnrollment(classA, studentId, "Toán 9A", "Toán", "9", "Nguyễn Lan", DateTime.UtcNow.AddDays(-30)),
                 CreateEnrollment(classB, studentId, "Anh giao tiếp ĐH", "Anh", "University", "Nguyễn Lan", DateTime.UtcNow.AddDays(-10))
             ]);
+        _classRepositoryMock
+            .Setup(x => x.GetAttendanceCountsForEnrollmentsAsync(
+                classB, It.IsAny<IReadOnlyList<ClassStudent>>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<Guid, ClassStudentAttendanceCountsDto> { [studentId] = new(0, 0) });
 
         var sut = CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object);
 
@@ -1182,6 +1196,7 @@ public sealed class ClassServiceTests
         result.SelectedClassId.Should().Be(classB);
         result.Overview!.ClassName.Should().Be("Anh giao tiếp ĐH");
         result.Overview.GradeLevel.Should().Be("University");
+        result.Overview.Kpis.Attendance.Value.Should().Be("0/0");
     }
 
     [Fact]
@@ -1246,6 +1261,14 @@ public sealed class ClassServiceTests
                     CreateClassStudentMembership(classId, student2, "Trần Bảo Khang", "student2@test.com", ClassStudentStatus.Active)
                 },
                 2));
+        _classRepositoryMock
+            .Setup(x => x.GetAttendanceCountsForEnrollmentsAsync(
+                classId, It.IsAny<IReadOnlyList<ClassStudent>>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<Guid, ClassStudentAttendanceCountsDto>
+            {
+                [student1] = new(19, 20),
+                [student2] = new(0, 0)
+            });
 
         var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
             .GetClassStudentsAsync(new GetClassStudentsInput(classId, null, null, 1, 20));
@@ -1260,6 +1283,11 @@ public sealed class ClassServiceTests
         result.Items[0].StudentId.Should().Be(student1);
         result.Items[0].FullName.Should().Be("Nguyễn Minh Anh");
         result.Items[0].Metrics.Score.Available.Should().BeFalse();
+        result.Items[0].Metrics.AttendanceCounts.Should().Be(new ClassStudentAttendanceCountsDto(19, 20));
+        result.Items[1].Metrics.AttendanceCounts.Should().Be(new ClassStudentAttendanceCountsDto(0, 0));
+        _classRepositoryMock.Verify(x => x.GetAttendanceCountsForEnrollmentsAsync(
+            classId, It.Is<IReadOnlyList<ClassStudent>>(pageItems => pageItems.Count == 2),
+            It.IsAny<DateTime>(), It.IsAny<CancellationToken>()), Times.Once);
         result.Page.Should().Be(1);
         result.PageSize.Should().Be(20);
         result.TotalCount.Should().Be(2);

@@ -439,7 +439,11 @@ public sealed class ClassService(
         }
 
         var classDtos = enrollments.Select(MapEnrollment).ToList();
-        var overview = MapOverview(selected);
+        var attendanceCounts = await classRepository.GetAttendanceCountsForEnrollmentsAsync(
+            selected.ClassId, [selected], dateTime.UtcNow, cancellationToken);
+        var counts = attendanceCounts.TryGetValue(studentId, out var studentCounts)
+            ? studentCounts : new ClassStudentAttendanceCountsDto(0, 0);
+        var overview = MapOverview(selected, counts);
 
         logger.LogInformation(
             "Student class overview loaded; RequestedByUserId={RequestedByUserId}, StudentId={StudentId}, " +
@@ -476,7 +480,8 @@ public sealed class ClassService(
             EnrollmentStatus: ClassStudentStatus.Active.ToString());
     }
 
-    private static StudentClassOverviewDetailDto MapOverview(ClassStudent enrollment)
+    private static StudentClassOverviewDetailDto MapOverview(
+        ClassStudent enrollment, ClassStudentAttendanceCountsDto attendanceCounts)
     {
         var cls = GetLoadedClass(enrollment);
         var subject = cls.Subject
@@ -498,7 +503,10 @@ public sealed class ClassService(
                 Tuition: unavailable,
                 NextDueAssignment: unavailable,
                 NextSession: unavailable,
-                Attendance: unavailable),
+                Attendance: new StudentOverviewAttendanceMetricDto(
+                    Available: true,
+                    Value: $"{attendanceCounts.PresentSessions}/{attendanceCounts.CompletedSessions}",
+                    Detail: "Số buổi có mặt/đã học")),
             UpcomingSchedule: [],
             UpcomingAssignments: [],
             StudyPlan: new StudentStudyPlanStubDto(Available: false, Items: []),
@@ -547,6 +555,11 @@ public sealed class ClassService(
             sortDirection: null,
             cancellationToken);
 
+        var attendanceCounts = items.Count == 0
+            ? new Dictionary<Guid, ClassStudentAttendanceCountsDto>()
+            : await classRepository.GetAttendanceCountsForEnrollmentsAsync(
+                input.ClassId, items, dateTime.UtcNow, cancellationToken);
+
         var unavailable = new AvailabilityStubDto(Available: false);
 
         logger.LogInformation(
@@ -575,7 +588,7 @@ public sealed class ClassService(
                 InactiveCount: inactive,
                 AvgAttendance: unavailable,
                 AvgScore: unavailable),
-            Items: items.Select(MapListItem).ToList(),
+            Items: items.Select(item => MapListItem(item, attendanceCounts)).ToList(),
             Page: page,
             PageSize: pageSize,
             TotalCount: totalCount);
@@ -1238,7 +1251,9 @@ public sealed class ClassService(
             ClassStudentStatus.Rejected.ToString()
         ];
 
-    private static ClassStudentListItemDto MapListItem(ClassStudent enrollment)
+    private static ClassStudentListItemDto MapListItem(
+        ClassStudent enrollment,
+        IReadOnlyDictionary<Guid, ClassStudentAttendanceCountsDto> attendanceCounts)
     {
         var user = enrollment.Student.User;
         var unavailable = new AvailabilityStubDto(Available: false);
@@ -1252,6 +1267,8 @@ public sealed class ClassService(
             JoinedAt: enrollment.JoinedAt,
             Metrics: new ClassStudentListMetricsDto(
                 Attendance: unavailable,
+                AttendanceCounts: attendanceCounts.TryGetValue(enrollment.StudentId, out var counts)
+                    ? counts : new ClassStudentAttendanceCountsDto(0, 0),
                 Score: unavailable,
                 Homework: unavailable,
                 Fee: unavailable,

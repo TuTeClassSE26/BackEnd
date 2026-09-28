@@ -59,6 +59,12 @@ public interface IClassRepository
         string? sortDirection,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyDictionary<Guid, ClassStudentAttendanceCountsDto>> GetAttendanceCountsForEnrollmentsAsync(
+        Guid classId,
+        IReadOnlyList<ClassStudent> enrollments,
+        DateTime now,
+        CancellationToken cancellationToken = default);
+
     /// <summary>
     /// Single enrollment for class + student. Includes Student → User and Class.
     /// </summary>
