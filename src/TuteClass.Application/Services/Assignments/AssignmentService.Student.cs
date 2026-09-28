@@ -1021,7 +1021,11 @@ public sealed partial class AssignmentService
                 CreatedAt = DateTime.UtcNow
             };
             await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
-            attempt.StudentAnswers.Add(answer);
+            if (!attempt.StudentAnswers.Contains(answer))
+            {
+                attempt.StudentAnswers.Add(answer);
+            }
+
             existingIds.Add(question.QuestionId);
         }
     }
