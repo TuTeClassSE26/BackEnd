@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using TuteClass.Domain.Entities.Subscriptions;
 
 namespace TuteClass.Infrastructure.Persistence.Seeders;
 
@@ -96,6 +97,8 @@ public sealed class DbSeeder(
     private async Task RunTargetedSeedRepairsAsync(CancellationToken cancellationToken)
     {
         foreach (var seeder in seeders.OfType<ServicePlanSeeder>())
+            await seeder.SeedAsync(db, cancellationToken);
+        foreach (var seeder in seeders.OfType<TeacherSubscriptionSeeder>())
             await seeder.SeedAsync(db, cancellationToken);
         foreach (var seeder in seeders.OfType<AssignmentSeeder>().OrderBy(s => s.Order))
         {
@@ -289,6 +292,33 @@ public sealed class DbSeeder(
                         || s.StudentId == SeedConstants.Student2ProfileId
                         || s.StudentId == SeedConstants.Student3ProfileId)
             .ExecuteDeleteAsync(cancellationToken);
+
+        var subscriptionOrderIds = await db.Set<SubscriptionOrder>()
+            .IgnoreQueryFilters()
+            .Where(o => o.TeacherId == SeedConstants.TeacherProfileId
+                        || o.SubscriptionOrderId == SeedConstants.SeedTeacherMonthlyOrderId)
+            .Select(o => o.SubscriptionOrderId)
+            .ToListAsync(cancellationToken);
+
+        await db.Set<TeacherSubscription>()
+            .IgnoreQueryFilters()
+            .Where(s => s.TeacherId == SeedConstants.TeacherProfileId
+                        || s.TeacherSubscriptionId == SeedConstants.SeedTeacherMonthlySubscriptionId
+                        || subscriptionOrderIds.Contains(s.SubscriptionOrderId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        if (subscriptionOrderIds.Count > 0)
+        {
+            await db.Set<SubscriptionPayment>()
+                .IgnoreQueryFilters()
+                .Where(p => subscriptionOrderIds.Contains(p.SubscriptionOrderId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.Set<SubscriptionOrder>()
+                .IgnoreQueryFilters()
+                .Where(o => subscriptionOrderIds.Contains(o.SubscriptionOrderId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
 
         await db.TeacherProfiles
             .IgnoreQueryFilters()

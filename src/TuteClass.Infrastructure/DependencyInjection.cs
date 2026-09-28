@@ -52,6 +52,7 @@ public static class DependencyInjection
         services.AddScoped<ITeacherSubscriptionRepository, TeacherSubscriptionRepository>();
         services.AddHostedService<BackgroundJobs.SubscriptionPaymentReconciliationWorker>();
         services.AddScoped<IDataSeeder, ServicePlanSeeder>();
+        services.AddScoped<IDataSeeder, TeacherSubscriptionSeeder>();
         services.Configure<AiServiceOptions>(configuration.GetSection(AiServiceOptions.SectionName));
         services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
         services.Configure<AuthLinkOptions>(configuration.GetSection(AuthLinkOptions.SectionName));

@@ -6,7 +6,8 @@ namespace TuteClass.Application.Services.Assignments.Models;
 public sealed record PublishExamInput(
     Guid SessionId,
     DateTime Deadline,
-    int? DurationMinutes);
+    int? DurationMinutes,
+    string? ExamName = null);
 
 public sealed record PublishedExamResultDto(
     Guid JobId,
