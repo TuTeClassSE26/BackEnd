@@ -96,4 +96,16 @@ public interface IAssignmentRepository
     Task<Assignment?> GetAssignmentForTeacherGradingAsync(
         Guid assignmentId,
         CancellationToken cancellationToken = default);
+
+    Task<AttemptAnswerAnnotation?> GetAttemptAnswerAnnotationAsync(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default);
+
+    Task AddAttemptAnswerAnnotationAsync(
+        AttemptAnswerAnnotation annotation,
+        CancellationToken cancellationToken = default);
+
+    void UpdateAttemptAnswerAnnotation(AttemptAnswerAnnotation annotation);
 }

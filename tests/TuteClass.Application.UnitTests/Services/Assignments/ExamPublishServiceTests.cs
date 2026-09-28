@@ -432,6 +432,7 @@ public sealed class ExamPublishServiceTests
         {
             JobId = jobId,
             TeacherId = _teacherId,
+            ExamName = "Đề kiểm tra",
             SessionId = sessionId,
             Status = ExamImportStatus.Verified
         };
@@ -468,6 +469,7 @@ public sealed class ExamPublishServiceTests
         {
             JobId = jobId,
             TeacherId = _teacherId,
+            ExamName = "Đề kiểm tra",
             SessionId = originalSessionId,
             Status = ExamImportStatus.Verified
         };
@@ -549,6 +551,7 @@ public sealed class ExamPublishServiceTests
         {
             JobId = jobId,
             TeacherId = _teacherId,
+            ExamName = "Đề kiểm tra",
             SessionId = sessionId,
             Status = ExamImportStatus.Verified
         };

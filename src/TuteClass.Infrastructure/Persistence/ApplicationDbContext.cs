@@ -83,6 +83,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<AssignmentAttempt> AssignmentAttempts => Set<AssignmentAttempt>();
     public DbSet<StudentAnswer> StudentAnswers => Set<StudentAnswer>();
     public DbSet<StudentAnswerAttachment> StudentAnswerAttachments => Set<StudentAnswerAttachment>();
+    public DbSet<AttemptAnswerAnnotation> AttemptAnswerAnnotations => Set<AttemptAnswerAnnotation>();
     public DbSet<Grade> Grades => Set<Grade>();
     public DbSet<QuestionBankItem> QuestionBankItems => Set<QuestionBankItem>();
     public DbSet<QuestionBankAttachment> QuestionBankAttachments => Set<QuestionBankAttachment>();

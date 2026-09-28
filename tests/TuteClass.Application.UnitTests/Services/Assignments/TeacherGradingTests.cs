@@ -114,10 +114,102 @@ public sealed class TeacherGradingTests
 
         result.Status.Should().Be(AttemptStatuses.Graded);
         result.Score.Should().Be(5);
+        result.PendingEssayCount.Should().Be(0);
         attempt.TeacherFeedback.Should().Be("Làm tốt");
         attempt.StudentAnswers.Single(answer => answer.QuestionId == _mcqId).Score.Should().Be(1);
         attempt.StudentAnswers.Single(answer => answer.QuestionId == _essayId).Score.Should().Be(4);
         attempt.StudentAnswers.Single(answer => answer.QuestionId == _essayId).Feedback.Should().Be("Rõ ý");
+    }
+
+    [Fact]
+    public async Task SaveTeacherAttemptGrades_WhenEssayCleared_ReopensSubmittedWithoutChangingSubmittedAt()
+    {
+        var assignment = CreateAssignment();
+        var attempt = assignment.Attempts.Single();
+        var submittedAt = DateTime.UtcNow.AddHours(-1);
+        attempt.Status = AttemptStatuses.Graded;
+        attempt.Score = 5;
+        attempt.SubmittedAt = submittedAt;
+        attempt.StudentAnswers.Single(answer => answer.QuestionId == _essayId).Score = 4;
+        _assignments
+            .Setup(repository => repository.GetAttemptByIdAsync(_attemptId, true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(attempt);
+
+        var result = await _service.SaveTeacherAttemptGradesAsync(
+            _assignmentId,
+            _attemptId,
+            new SaveTeacherAttemptGradesInput(
+                "Làm tốt",
+                [new SaveTeacherQuestionGradeInput(_essayId, null, "chưa chấm")]));
+
+        result.Status.Should().Be(AttemptStatuses.Submitted);
+        result.Score.Should().BeNull();
+        result.PendingEssayCount.Should().Be(1);
+        result.Subtotal.Should().Be(1);
+        attempt.SubmittedAt.Should().Be(submittedAt);
+        attempt.StudentAnswers.Single(answer => answer.QuestionId == _essayId).Score.Should().BeNull();
+        attempt.StudentAnswers.Single(answer => answer.QuestionId == _mcqId).Score.Should().Be(1);
+    }
+
+    [Fact]
+    public async Task SaveTeacherAttemptGrades_WhenEssayZero_MarksGraded()
+    {
+        var assignment = CreateAssignment();
+        var attempt = assignment.Attempts.Single();
+        _assignments
+            .Setup(repository => repository.GetAttemptByIdAsync(_attemptId, true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(attempt);
+
+        var result = await _service.SaveTeacherAttemptGradesAsync(
+            _assignmentId,
+            _attemptId,
+            new SaveTeacherAttemptGradesInput(
+                null,
+                [new SaveTeacherQuestionGradeInput(_essayId, 0, null)]));
+
+        result.Status.Should().Be(AttemptStatuses.Graded);
+        result.Score.Should().Be(1);
+        result.PendingEssayCount.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task SaveTeacherAttemptGrades_StaleExpectedVersion_ThrowsConflict()
+    {
+        var assignment = CreateAssignment();
+        var attempt = assignment.Attempts.Single();
+        attempt.ConcurrencyToken = Guid.NewGuid();
+        _assignments
+            .Setup(repository => repository.GetAttemptByIdAsync(_attemptId, true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(attempt);
+
+        var act = () => _service.SaveTeacherAttemptGradesAsync(
+            _assignmentId,
+            _attemptId,
+            new SaveTeacherAttemptGradesInput(
+                "Làm tốt",
+                [new SaveTeacherQuestionGradeInput(_essayId, 4, "Rõ ý")],
+                ExpectedVersion: Guid.NewGuid()));
+
+        await act.Should().ThrowAsync<ConflictException>().Where(exception => exception.Code == "GRADE_CONFLICT");
+    }
+
+    [Fact]
+    public async Task SaveTeacherAttemptGrades_UnknownQuestion_ThrowsBadRequest()
+    {
+        var assignment = CreateAssignment();
+        var attempt = assignment.Attempts.Single();
+        _assignments
+            .Setup(repository => repository.GetAttemptByIdAsync(_attemptId, true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(attempt);
+
+        var act = () => _service.SaveTeacherAttemptGradesAsync(
+            _assignmentId,
+            _attemptId,
+            new SaveTeacherAttemptGradesInput(
+                null,
+                [new SaveTeacherQuestionGradeInput(Guid.NewGuid(), 1, null)]));
+
+        await act.Should().ThrowAsync<BadRequestException>().Where(exception => exception.Code == "INVALID_QUESTION");
     }
 
     private Assignment CreateAssignment()

@@ -71,7 +71,11 @@ public sealed class GradingServiceTests
         var result = _gradingService.GradeAttempt(attempt);
 
         // Assert
-        result.Score.Should().Be(3.33m); // (1/3) * 10 = 3.33
+        result.Score.Should().Be(1.0m);
+        result.FinalScore.Should().Be(1.0m);
+        result.Subtotal.Should().Be(1.0m);
+        result.McqEarned.Should().Be(1.0m);
+        result.McqMax.Should().Be(3.0m);
         result.CorrectCount.Should().Be(1);
         result.WrongCount.Should().Be(1);
         result.UnansweredCount.Should().Be(1);
@@ -149,6 +153,107 @@ public sealed class GradingServiceTests
         result.TotalScore.Should().Be(0.0m);
         result.TotalQuestions.Should().Be(0);
     }
+
+    [Fact]
+    public void GradeAttempt_MixedExam_DoesNotScaleMcqToAssignmentTotal()
+    {
+        var mcq = CreateQuestion(score: 4.0m, correctOptIdx: 0);
+        var essay = CreateEssayQuestion(score: 6.0m);
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = new Assignment { TotalScore = 10.0m, Questions = [mcq, essay] },
+            StudentAnswers =
+            [
+                new StudentAnswer
+                {
+                    QuestionId = mcq.QuestionId,
+                    SelectedOptionId = mcq.Options.First(option => option.IsCorrect).OptionId
+                },
+                new StudentAnswer { QuestionId = essay.QuestionId, AnswerText = "Bài làm" }
+            ]
+        };
+
+        var result = _gradingService.GradeAttempt(attempt);
+
+        attempt.StudentAnswers.Single(answer => answer.QuestionId == mcq.QuestionId).Score.Should().Be(4.0m);
+        attempt.StudentAnswers.Single(answer => answer.QuestionId == essay.QuestionId).Score.Should().BeNull();
+        result.McqEarned.Should().Be(4.0m);
+        result.McqMax.Should().Be(4.0m);
+        result.EssayEarned.Should().Be(0.0m);
+        result.PendingEssayCount.Should().Be(1);
+        result.FinalScore.Should().BeNull();
+        result.Subtotal.Should().Be(4.0m);
+        result.Score.Should().Be(0.0m);
+    }
+
+    [Fact]
+    public void SummarizeAttempt_DoesNotOverwriteEssayScore()
+    {
+        var mcq = CreateQuestion(score: 4.0m, correctOptIdx: 0);
+        var essay = CreateEssayQuestion(score: 6.0m);
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = new Assignment { TotalScore = 10.0m, Questions = [mcq, essay] },
+            StudentAnswers =
+            [
+                new StudentAnswer
+                {
+                    QuestionId = mcq.QuestionId,
+                    SelectedOptionId = mcq.Options.First(option => option.IsCorrect).OptionId,
+                    Score = 4.0m
+                },
+                new StudentAnswer
+                {
+                    QuestionId = essay.QuestionId,
+                    AnswerText = "Bài làm",
+                    Score = 5.0m,
+                    Feedback = "Rõ"
+                }
+            ]
+        };
+
+        var result = _gradingService.SummarizeAttempt(attempt);
+
+        attempt.StudentAnswers.Single(answer => answer.QuestionId == essay.QuestionId).Score.Should().Be(5.0m);
+        attempt.StudentAnswers.Single(answer => answer.QuestionId == essay.QuestionId).Feedback.Should().Be("Rõ");
+        result.FinalScore.Should().Be(9.0m);
+        result.PendingEssayCount.Should().Be(0);
+        result.EssayEarned.Should().Be(5.0m);
+    }
+
+    [Fact]
+    public void SummarizeAttempt_EssayFileOnly_CountsAsAnsweredPending()
+    {
+        var essay = CreateEssayQuestion(score: 10.0m);
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = new Assignment { TotalScore = 10.0m, Questions = [essay] },
+            StudentAnswers =
+            [
+                new StudentAnswer
+                {
+                    QuestionId = essay.QuestionId,
+                    Attachments = [new StudentAnswerAttachment { OriginalName = "bai.pdf", FileName = "bai.pdf" }]
+                }
+            ]
+        };
+
+        var result = _gradingService.SummarizeAttempt(attempt);
+
+        result.UnansweredCount.Should().Be(0);
+        result.PendingEssayCount.Should().Be(1);
+        result.FinalScore.Should().BeNull();
+    }
+
+    private static AssignmentQuestion CreateEssayQuestion(decimal score) =>
+        new()
+        {
+            QuestionId = Guid.NewGuid(),
+            Score = score,
+            QuestionType = "ESSAY",
+            Content = "Essay",
+            Options = []
+        };
 
     private static AssignmentQuestion CreateQuestion(decimal score, int correctOptIdx)
     {

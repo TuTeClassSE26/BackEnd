@@ -1047,6 +1047,53 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("StudentAnswerAttachments", (string)null);
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AttemptAnswerAnnotation", b =>
+                {
+                    b.Property<Guid>("AnnotationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AttemptId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AttachmentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("PayloadJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Revision")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("AnnotationId");
+
+                    b.HasIndex("AttemptId", "QuestionId", "AttachmentId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_AttemptAnswerAnnotations_Attempt_Question_Attachment")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.ToTable("AttemptAnswerAnnotations", (string)null);
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Audit.ActivityLog", b =>
                 {
                     b.Property<Guid>("LogId")
@@ -4591,6 +4638,25 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Answer");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AttemptAnswerAnnotation", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentAttempt", "Attempt")
+                        .WithMany()
+                        .HasForeignKey("AttemptId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.StudentAnswerAttachment", "Attachment")
+                        .WithMany()
+                        .HasForeignKey("AttachmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Attempt");
+
+                    b.Navigation("Attachment");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Audit.ActivityLog", b =>

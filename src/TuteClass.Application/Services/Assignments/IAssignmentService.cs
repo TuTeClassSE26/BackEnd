@@ -135,4 +135,33 @@ public interface IAssignmentService
     Task HandleQuestionEditFailedEventAsync(
         QuestionEditFailedEvent evt,
         CancellationToken cancellationToken = default);
+
+    Task<AttemptAnnotationSnapshotDto> GetAttemptAnnotationsAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<AttemptAnnotationSnapshotDto> SaveAttemptAnnotationsAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        SaveAttemptAnnotationsInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<DocxStructuredPreviewDto> GetAttemptDocxPreviewAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<TeacherAttachmentFileDto> GetAttemptAttachmentFileAsync(
+        Guid assignmentId,
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default);
 }
