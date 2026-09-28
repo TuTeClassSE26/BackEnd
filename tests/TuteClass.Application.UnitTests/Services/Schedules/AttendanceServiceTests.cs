@@ -1,0 +1,205 @@
+using FluentAssertions;
+using Moq;
+using TuteClass.Application.Common.Exceptions;
+using TuteClass.Application.Common.Interfaces;
+using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Schedules.Attendance;
+using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Schedules;
+using TuteClass.Domain.Entities.Users;
+
+namespace TuteClass.Application.UnitTests.Services.Schedules;
+
+public class AttendanceServiceTests
+{
+    private static readonly DateTime Start = new(2026, 9, 27, 10, 0, 0, DateTimeKind.Utc);
+
+    [Theory]
+    [InlineData(-1, false, "NotStarted")]
+    [InlineData(0, false, null)]
+    [InlineData(59, false, null)]
+    [InlineData(60, false, "NeverOpened")]
+    [InlineData(60, true, null)]
+    [InlineData(1499, true, null)]
+    [InlineData(1500, true, "Expired")]
+    [InlineData(1501, true, "Expired")]
+    public void Policy_enforces_exact_boundaries(int minutes, bool opened, string? reason)
+    {
+        AttendancePolicy.LockReason(new ClassSession { StartDateTime = Start, EndDateTime = Start.AddHours(1) },
+            opened, Start.AddMinutes(minutes)).Should().Be(reason);
+    }
+
+    [Theory]
+    [InlineData("Cancelled")]
+    [InlineData("Completed")]
+    public void Non_running_session_cannot_open(string status)
+    {
+        AttendancePolicy.LockReason(new ClassSession { StartDateTime = Start, EndDateTime = Start.AddHours(1), Status = status },
+            false, Start.AddMinutes(1)).Should().Be(status);
+    }
+
+    [Fact]
+    public async Task First_save_freezes_roster_persists_status_and_audit()
+    {
+        var f = new Fixture();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        var result = await f.Service.SaveAsync(f.Session.SessionId, f.Input(sheet, "Present"), default);
+        result.Version.Should().Be(1);
+        result.HasOpened.Should().BeTrue();
+        result.Students.Single().Status.Should().Be("Present");
+        f.Session.Lesson!.AttendanceStudents.Single().StudentId.Should().Be(f.StudentId);
+        f.Session.Lesson.Attendances.Single().Status.Should().Be("Present");
+        f.Repository.Verify(x => x.AddChange(It.Is<AttendanceChange>(a => a.FromStatus == null && a.ToStatus == "Present")), Times.Once);
+        f.Uow.Verify(x => x.SaveChangesAsync(default), Times.Once);
+    }
+
+    [Fact]
+    public async Task Unchanged_save_does_not_open_sheet_or_write()
+    {
+        var f = new Fixture();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        var result = await f.Service.SaveAsync(f.Session.SessionId, f.Input(sheet, null), default);
+        result.HasOpened.Should().BeFalse();
+        f.Uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Switch_off_updates_absent_without_deleting_record()
+    {
+        var f = new Fixture(); f.Open();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        var result = await f.Service.SaveAsync(f.Session.SessionId, f.Input(sheet, "Absent"), default);
+        result.Students.Single().Status.Should().Be("Absent");
+        f.Session.Lesson!.Attendances.Single().IsDeleted.Should().BeFalse();
+        f.Repository.Verify(x => x.AddChange(It.Is<AttendanceChange>(a => a.FromStatus == "Present" && a.ToStatus == "Absent")), Times.Once);
+    }
+
+    [Fact]
+    public async Task Cannot_clear_saved_attendance()
+    {
+        var f = new Fixture(); f.Open();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        await FluentActions.Invoking(() => f.Service.SaveAsync(f.Session.SessionId, f.Input(sheet, null), default))
+            .Should().ThrowAsync<BadRequestException>();
+        f.Uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Stale_version_is_rejected_before_mutation()
+    {
+        var f = new Fixture(); f.Open();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        await FluentActions.Invoking(() => f.Service.SaveAsync(f.Session.SessionId,
+            f.Input(sheet, "Absent") with { ExpectedVersion = 0 }, default)).Should().ThrowAsync<ConflictException>();
+        f.Session.Lesson!.Attendances.Single().Status.Should().Be("Present");
+    }
+
+    [Fact]
+    public async Task Roster_change_is_rejected_before_mutation()
+    {
+        var f = new Fixture();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        await FluentActions.Invoking(() => f.Service.SaveAsync(f.Session.SessionId,
+            f.Input(sheet, "Present") with { RosterToken = "old" }, default)).Should().ThrowAsync<ConflictException>();
+        f.Uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData("Late")]
+    [InlineData("")]
+    public async Task Invalid_status_rejected(string status)
+    {
+        var f = new Fixture();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        await FluentActions.Invoking(() => f.Service.SaveAsync(f.Session.SessionId, f.Input(sheet, status), default))
+            .Should().ThrowAsync<BadRequestException>();
+    }
+
+    [Fact]
+    public async Task Foreign_or_duplicate_students_rejected_atomically()
+    {
+        var f = new Fixture();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        foreach (var rows in new[] {
+            new[] { new SaveAttendanceStudent(Guid.NewGuid(), "Present") },
+            new[] { new SaveAttendanceStudent(f.StudentId, "Present"), new SaveAttendanceStudent(f.StudentId, "Absent") },
+            Array.Empty<SaveAttendanceStudent>()
+        })
+            await FluentActions.Invoking(() => f.Service.SaveAsync(f.Session.SessionId,
+                new(sheet.Version, sheet.RosterToken, rows), default)).Should().ThrowAsync<BadRequestException>();
+        f.Uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Other_teacher_and_student_cannot_read_or_write_sheet()
+    {
+        var f = new Fixture();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        f.User.TeacherProfile = new TeacherProfile();
+        await FluentActions.Invoking(() => f.Service.GetAsync(f.Session.SessionId, default)).Should().ThrowAsync<ForbiddenException>();
+        f.User.TeacherProfile = null;
+        f.User.StudentProfile = new StudentProfile { StudentId = f.StudentId };
+        await FluentActions.Invoking(() => f.Service.SaveAsync(f.Session.SessionId, f.Input(sheet, "Present"), default))
+            .Should().ThrowAsync<ForbiddenException>();
+    }
+
+    [Fact]
+    public async Task Time_is_rechecked_after_waiting_for_lock()
+    {
+        var f = new Fixture();
+        var sheet = await f.Service.GetAsync(f.Session.SessionId, default);
+        f.Clock.SetupGet(x => x.UtcNow).Returns(Start.AddHours(1));
+        await FluentActions.Invoking(() => f.Service.SaveAsync(f.Session.SessionId, f.Input(sheet, "Present"), default))
+            .Should().ThrowAsync<ConflictException>();
+    }
+
+    [Fact]
+    public async Task Former_student_in_snapshot_can_read_only_own_result()
+    {
+        var f = new Fixture(); f.Open();
+        f.User.TeacherProfile = null;
+        f.User.StudentProfile = new StudentProfile { StudentId = f.StudentId };
+        var result = await f.Service.GetMineAsync(f.Session.SessionId, default);
+        result.Status.Should().Be("Present");
+        result.IsInRoster.Should().BeTrue();
+        f.User.StudentProfile.StudentId = Guid.NewGuid();
+        await FluentActions.Invoking(() => f.Service.GetMineAsync(f.Session.SessionId, default)).Should().ThrowAsync<ForbiddenException>();
+    }
+
+    private sealed class Fixture
+    {
+        public Guid StudentId { get; } = Guid.NewGuid();
+        public Mock<IAttendanceRepository> Repository { get; } = new();
+        public Mock<IUnitOfWork> Uow { get; } = new();
+        public Mock<IDateTime> Clock { get; } = new();
+        public User User { get; } = new() { TeacherProfile = new TeacherProfile() };
+        public ClassSession Session { get; }
+        public AttendanceService Service { get; }
+        public Fixture()
+        {
+            Session = new() { Class = new ClassEntity { TeacherId = User.TeacherProfile!.TeacherId },
+                StartDateTime = Start, EndDateTime = Start.AddHours(1), Lesson = new Lesson() };
+            Repository.Setup(x => x.GetAsync(Session.SessionId, It.IsAny<CancellationToken>())).ReturnsAsync(Session);
+            Repository.Setup(x => x.GetActiveStudentsAsync(It.IsAny<Guid>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync([new(StudentId, "Nguyen An", null, null, null)]);
+            Repository.Setup(x => x.WithSessionLockAsync(It.IsAny<Guid>(), It.IsAny<Func<Task<AttendanceSheetDto>>>(), It.IsAny<CancellationToken>()))
+                .Returns((Guid _, Func<Task<AttendanceSheetDto>> action, CancellationToken _) => action());
+            var users = new Mock<IUserRepository>();
+            users.Setup(x => x.GetByIdWithProfilesAsync(User.UserId, true, It.IsAny<CancellationToken>())).ReturnsAsync(User);
+            var current = new Mock<ICurrentUser>();
+            current.SetupGet(x => x.IsAuthenticated).Returns(true);
+            current.SetupGet(x => x.UserId).Returns(User.UserId);
+            Clock.SetupGet(x => x.UtcNow).Returns(Start.AddMinutes(5));
+            Service = new(Repository.Object, users.Object, current.Object, Clock.Object, Uow.Object);
+        }
+        public SaveAttendanceInput Input(AttendanceSheetDto sheet, string? status) =>
+            new(sheet.Version, sheet.RosterToken, [new(StudentId, status)]);
+        public void Open()
+        {
+            Session.Lesson!.AttendanceOpenedAt = Start;
+            Session.Lesson.AttendanceVersion = 1;
+            Session.Lesson.AttendanceStudents.Add(new() { StudentId = StudentId, Student = new() { User = new() { FullName = "Nguyen An" } } });
+            Session.Lesson.Attendances.Add(new() { StudentId = StudentId, Status = "Present", CheckedAt = Start });
+        }
+    }
+}

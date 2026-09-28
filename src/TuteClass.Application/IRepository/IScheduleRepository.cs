@@ -8,6 +8,7 @@ namespace TuteClass.Application.IRepository;
 /// </summary>
 public interface IScheduleRepository
 {
+    Task<bool> HasAttendanceAccessAsync(Guid sessionId, Guid studentId, CancellationToken ct);
     Task<ClassSession?> GetSessionWithDetailsAsync(
         Guid sessionId,
         bool asNoTracking,

@@ -104,7 +104,9 @@ public sealed class ScheduleService(
                 cancellationToken)
             ?? throw new NotFoundException(nameof(ClassSession), sessionId);
 
-        await EnsureSessionParticipantAsync(user, session.Class, cancellationToken);
+        if (user.StudentProfile is null ||
+            !await scheduleRepository.HasAttendanceAccessAsync(sessionId, user.StudentProfile.StudentId, cancellationToken))
+            await EnsureSessionParticipantAsync(user, session.Class, cancellationToken);
 
         logger.LogInformation(
             "Schedule session loaded; RequestedByUserId={RequestedByUserId}, SessionId={SessionId}, ClassId={ClassId}",
@@ -1742,6 +1744,8 @@ public sealed class ScheduleService(
         {
             throw new ForbiddenException("Chỉ giáo viên sở hữu lớp học mới có quyền thực hiện thao tác trên buổi học.");
         }
+        if (session.Lesson?.AttendanceOpenedAt is not null)
+            throw new ConflictException("Buổi học đã có điểm danh, không thể thay đổi lịch.", "Attendance.ScheduleLocked");
     }
 
     private static void EnsureTeacherOwnsPatternClass(User user, SchedulePattern pattern)
