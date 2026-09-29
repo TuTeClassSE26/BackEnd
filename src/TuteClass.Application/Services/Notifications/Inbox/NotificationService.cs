@@ -152,6 +152,13 @@ public sealed class NotificationService(
                 notification.ReadAt);
         }
 
+        Guid? conversationId = null;
+        if (string.Equals(notification.Category, NotificationCategory.Chat, StringComparison.Ordinal)
+            && Guid.TryParse(notification.Type, out var parsedConversationId))
+        {
+            conversationId = parsedConversationId;
+        }
+
         return new NotificationDto(
             notification.NotificationId,
             string.IsNullOrWhiteSpace(notification.Category)
@@ -162,6 +169,10 @@ public sealed class NotificationService(
             notification.Content,
             notification.RelatedName,
             notification.CreatedAt,
-            notification.ReadAt);
+            notification.ReadAt,
+            notification.RelatedEntityType,
+            notification.RelatedEntityId,
+            notification.ClassId,
+            conversationId);
     }
 }

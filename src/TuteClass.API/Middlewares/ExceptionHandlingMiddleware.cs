@@ -61,6 +61,21 @@ public sealed class ExceptionHandlingMiddleware(
                 badRequestException.Message,
                 badRequestException.Code,
                 (IDictionary<string, string[]>?)null),
+            UnsupportedMediaTypeException unsupportedMediaTypeException => (
+                (int)HttpStatusCode.UnsupportedMediaType,
+                unsupportedMediaTypeException.Message,
+                unsupportedMediaTypeException.Code,
+                (IDictionary<string, string[]>?)null),
+            PayloadTooLargeException payloadTooLargeException => (
+                (int)HttpStatusCode.RequestEntityTooLarge,
+                payloadTooLargeException.Message,
+                payloadTooLargeException.Code,
+                (IDictionary<string, string[]>?)null),
+            RangeNotSatisfiableException rangeNotSatisfiableException => (
+                StatusCodes.Status416RangeNotSatisfiable,
+                rangeNotSatisfiableException.Message,
+                rangeNotSatisfiableException.Code,
+                (IDictionary<string, string[]>?)null),
             ConflictException conflictException => (
                 (int)HttpStatusCode.Conflict,
                 conflictException.Message,
@@ -152,6 +167,8 @@ public sealed class ExceptionHandlingMiddleware(
             StatusCodes.Status403Forbidden or
             StatusCodes.Status409Conflict or
             StatusCodes.Status413PayloadTooLarge or
+            StatusCodes.Status415UnsupportedMediaType or
+            StatusCodes.Status416RangeNotSatisfiable or
             StatusCodes.Status429TooManyRequests ||
             outcome.StartsWith("ClassImage.", StringComparison.Ordinal))
         {
@@ -205,6 +222,8 @@ public sealed class ExceptionHandlingMiddleware(
             StatusCodes.Status404NotFound => "NotFound",
             StatusCodes.Status409Conflict => "Conflict",
             StatusCodes.Status413PayloadTooLarge => "PayloadTooLarge",
+            StatusCodes.Status415UnsupportedMediaType => "UnsupportedMediaType",
+            StatusCodes.Status416RangeNotSatisfiable => "RangeNotSatisfiable",
             >= StatusCodes.Status500InternalServerError => "ServerError",
             _ => "Completed"
         };

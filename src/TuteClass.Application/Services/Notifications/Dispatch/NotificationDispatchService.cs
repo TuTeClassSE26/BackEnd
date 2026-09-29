@@ -82,7 +82,9 @@ public sealed class NotificationDispatchService(
                     Summary = payload.Summary,
                     Content = payload.Content,
                     Category = payload.Category,
-                    Type = payload.Category,
+                    Type = payload.ConversationId is Guid conversationId
+                        ? conversationId.ToString("D")
+                        : payload.Category,
                     RelatedName = payload.RelatedName,
                     RelatedEntityType = payload.RelatedEntityType,
                     RelatedEntityId = payload.RelatedEntityId,

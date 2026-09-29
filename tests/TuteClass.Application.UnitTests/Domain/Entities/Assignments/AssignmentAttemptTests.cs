@@ -33,17 +33,28 @@ public sealed class AssignmentAttemptTests
         attempt.SubmittedAt.Should().Be(submittedAt);
     }
 
-    [Theory]
-    [InlineData(AttemptStatuses.Graded)]
-    [InlineData(AttemptStatuses.Expired)]
-    public void MarkAsGraded_TerminalState_CannotDowngradeOrRegrade(string terminalStatus)
+    [Fact]
+    public void MarkAsGraded_AlreadyGraded_AllowsTeacherToRescore()
     {
-        var attempt = new AssignmentAttempt { Status = terminalStatus, Score = 7m };
+        var submittedAt = DateTime.UtcNow;
+        var attempt = new AssignmentAttempt { Status = AttemptStatuses.Graded, Score = 7m };
+
+        attempt.MarkAsGraded(10m, submittedAt);
+
+        attempt.Status.Should().Be(AttemptStatuses.Graded);
+        attempt.Score.Should().Be(10m);
+        attempt.SubmittedAt.Should().Be(submittedAt);
+    }
+
+    [Fact]
+    public void MarkAsGraded_Expired_CannotDowngradeOrRegrade()
+    {
+        var attempt = new AssignmentAttempt { Status = AttemptStatuses.Expired, Score = 7m };
 
         var act = () => attempt.MarkAsGraded(10m, DateTime.UtcNow);
 
         act.Should().Throw<InvalidOperationException>();
-        attempt.Status.Should().Be(terminalStatus);
+        attempt.Status.Should().Be(AttemptStatuses.Expired);
         attempt.Score.Should().Be(7m);
     }
 

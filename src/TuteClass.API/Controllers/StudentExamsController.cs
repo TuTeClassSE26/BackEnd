@@ -13,6 +13,21 @@ namespace TuteClass.API.Controllers;
 [Route("api/student")]
 public sealed class StudentExamsController(IAssignmentService studentExamService) : ControllerBase
 {
+    [HttpPost("attempts/{attemptId:guid}/violations")]
+    [ProducesResponseType(typeof(ViolationResultDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ViolationResultDto>> ReportViolation(
+        [FromRoute] Guid attemptId,
+        [FromHeader(Name = "Idempotency-Key")] Guid idempotencyKey,
+        [FromBody] ReportViolationRequest request,
+        CancellationToken cancellationToken)
+        => Ok(await studentExamService.ReportViolationAsync(attemptId,
+            new ReportViolationInput(request.Type, request.IncidentId, idempotencyKey, request.ClientOccurredAt), cancellationToken));
+
     [HttpGet("exams")]
     [ProducesResponseType(typeof(IReadOnlyList<StudentExamSummaryResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -38,7 +53,7 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             AvailableFrom: e.AvailableFrom,
             AvailableUntil: e.AvailableUntil,
             AttemptStatus: e.AttemptStatus,
-            LatestAttemptId: e.LatestAttemptId)).ToList();
+            LatestAttemptId: e.LatestAttemptId, AllStudentsCompleted: e.AllStudentsCompleted, AllowViewScore: e.AllowViewScore)).ToList();
 
         return Ok(response);
     }
@@ -90,7 +105,8 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             StartedAt: result.StartedAt,
             ExpiresAt: result.ExpiresAt,
             DurationMinutes: result.DurationMinutes,
-            Status: result.Status));
+            Status: result.Status,
+            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason));
     }
 
     [HttpGet("attempts/{attemptId:guid}")]
@@ -138,6 +154,7 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             Status: attempt.Status,
             Questions: questions,
             SavedAnswers: savedAnswers,
+            ViolationCount: attempt.ViolationCount, SessionStatus: attempt.SessionStatus, SubmitReason: attempt.SubmitReason,
             FigureUrls: attempt.FigureUrls,
             FigurePreviewUrls: attempt.FigurePreviewUrls));
     }
@@ -252,7 +269,8 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             TotalQuestions: result.TotalQuestions,
             StartedAt: result.StartedAt,
             SubmittedAt: result.SubmittedAt,
-            DurationSeconds: result.DurationSeconds));
+            DurationSeconds: result.DurationSeconds,
+            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, AllowViewScore: result.AllowViewScore, Questions: result.Questions));
     }
 
     [HttpGet("attempts/{attemptId:guid}/result")]
@@ -280,6 +298,7 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             TotalQuestions: result.TotalQuestions,
             StartedAt: result.StartedAt,
             SubmittedAt: result.SubmittedAt,
-            DurationSeconds: result.DurationSeconds));
+            DurationSeconds: result.DurationSeconds,
+            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, AllowViewScore: result.AllowViewScore, Questions: result.Questions));
     }
 }

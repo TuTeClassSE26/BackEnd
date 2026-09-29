@@ -12,7 +12,8 @@ public sealed record NotificationOutboxEnqueueCommand(
     Guid? RelatedEntityId,
     Guid? ClassId,
     IReadOnlyList<Guid> RecipientUserIds,
-    string? EntityVersion = null);
+    string? EntityVersion = null,
+    Guid? ConversationId = null);
 
 public interface INotificationOutboxWriter
 {

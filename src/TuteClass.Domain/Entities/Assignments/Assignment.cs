@@ -5,6 +5,16 @@ namespace TuteClass.Domain.Entities.Assignments;
 
 public class Assignment : AuditableEntity
 {
+    // Legacy persisted field. Review permissions now come exclusively from ClassSettings.AllowStudentViewGrades.
+    public bool AllowViewScore { get; set; }
+    public Guid? FolderId { get; set; }
+    public AssignmentFolder? Folder { get; set; }
+    // Bank membership is deliberately independent of the system-wide soft-delete filter.
+    public bool IsRemovedFromBank { get; set; }
+    public DateTime? BankRemovedAt { get; set; }
+    public Guid? BankRemovedByUserId { get; set; }
+    public Guid ConcurrencyToken { get; set; } = Guid.NewGuid();
+
     public Guid AssignmentId { get; set; } = Guid.NewGuid();
 
     public Guid ClassId { get; set; }

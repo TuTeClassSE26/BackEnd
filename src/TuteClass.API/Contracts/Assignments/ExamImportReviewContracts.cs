@@ -75,7 +75,8 @@ public sealed record PublishedExamResponse(
 public sealed record PublishExamRequest(
     Guid SessionId,
     DateTime Deadline,
-    int? DurationMinutes);
+    int? DurationMinutes,
+    string? ExamName = null);
 
 public sealed record UpdateExamImportQuestionScoresRequest(
     IReadOnlyList<UpdateExamImportQuestionScoreItemRequest> Questions);

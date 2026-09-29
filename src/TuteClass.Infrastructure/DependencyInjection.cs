@@ -14,6 +14,8 @@ using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
+using TuteClass.Application.Services.Communication;
+using TuteClass.Application.Services.Communication.Models;
 using TuteClass.Infrastructure.BackgroundServices;
 using TuteClass.Infrastructure.ExternalServices.Ai;
 using TuteClass.Infrastructure.ExternalServices.Email;
@@ -32,11 +34,25 @@ namespace TuteClass.Infrastructure;
 
 public static class DependencyInjection
 {
+    private static bool ValidPaymentUrl(string value) => Uri.TryCreate(value, UriKind.Absolute, out var uri)
+        && (uri.Scheme == "https" || (uri.Scheme == "http" && uri.IsLoopback));
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         IConfiguration configuration)
     {
         services.Configure<DatabaseOptions>(configuration.GetSection(DatabaseOptions.SectionName));
+        services.AddOptions<ExternalServices.PayOS.PayOsOptions>()
+            .Bind(configuration.GetSection("PayOS"))
+            .Validate(o => !o.Enabled || (!string.IsNullOrWhiteSpace(o.ClientId) && !string.IsNullOrWhiteSpace(o.ApiKey) &&
+                !string.IsNullOrWhiteSpace(o.ChecksumKey) && ValidPaymentUrl(o.ReturnUrl) && ValidPaymentUrl(o.CancelUrl)),
+                "Enabled PayOS requires credentials and HTTPS return/cancel URLs (HTTP allowed on loopback).").ValidateOnStart();
+        services.AddHttpClient<IPaymentGateway, ExternalServices.PayOS.PayOsPaymentGateway>(client => client.Timeout = TimeSpan.FromSeconds(15));
+        services.AddScoped<IServicePlanRepository, ServicePlanRepository>();
+        services.AddScoped<ISubscriptionOrderRepository, SubscriptionOrderRepository>();
+        services.AddScoped<ITeacherSubscriptionRepository, TeacherSubscriptionRepository>();
+        services.AddHostedService<BackgroundJobs.SubscriptionPaymentReconciliationWorker>();
+        services.AddScoped<IDataSeeder, ServicePlanSeeder>();
+        services.AddScoped<IDataSeeder, TeacherSubscriptionSeeder>();
         services.Configure<AiServiceOptions>(configuration.GetSection(AiServiceOptions.SectionName));
         services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
         services.Configure<AuthLinkOptions>(configuration.GetSection(AuthLinkOptions.SectionName));
@@ -114,6 +130,40 @@ public static class DependencyInjection
                 "Object storage access key and secret key must be configured together.")
             .Validate(options => string.IsNullOrWhiteSpace(options.SessionToken) || !string.IsNullOrWhiteSpace(options.AccessKey),
                 "An object storage session token requires explicit access credentials.")
+            .ValidateOnStart();
+        services.Configure<ChatStorageOptions>(options =>
+        {
+            configuration.GetSection(ChatStorageOptions.SectionName).Bind(options);
+            if (string.IsNullOrWhiteSpace(options.BucketName))
+            {
+                options.BucketName = configuration["OBJECT_STORAGE_BUCKET"]
+                    ?? configuration["AWS_S3_BUCKET"]
+                    ?? configuration["ObjectStorage:BucketName"]
+                    ?? string.Empty;
+            }
+
+            if (string.IsNullOrWhiteSpace(options.Region))
+            {
+                options.Region = configuration["OBJECT_STORAGE_REGION"]
+                    ?? configuration["AWS_REGION"]
+                    ?? configuration["ObjectStorage:Region"]
+                    ?? "ap-southeast-1";
+            }
+
+            if (string.IsNullOrWhiteSpace(options.KeyPrefix))
+            {
+                options.KeyPrefix = "chat/";
+            }
+
+            if (options.TemporaryUploadTtlHours <= 0)
+            {
+                options.TemporaryUploadTtlHours = 24;
+            }
+        });
+        services.AddOptions<ChatStorageOptions>()
+            .Validate(options => !string.IsNullOrWhiteSpace(options.BucketName), "ChatStorage:BucketName is required.")
+            .Validate(options => !string.IsNullOrWhiteSpace(options.Region), "ChatStorage:Region is required.")
+            .Validate(options => options.TemporaryUploadTtlHours > 0, "ChatStorage:TemporaryUploadTtlHours must be positive.")
             .ValidateOnStart();
         services.Configure<RabbitMqOptions>(options =>
         {
@@ -366,6 +416,8 @@ public static class DependencyInjection
             return new AmazonS3Client(config);
         });
         services.AddScoped<IObjectStorageService, S3ObjectStorageService>();
+        services.AddSingleton<IChatFileInspector, ChatFileInspector>();
+        services.AddScoped<IChatAttachmentStorage, S3ChatAttachmentStorage>();
         services.AddScoped<IEmailSender, SmtpEmailSender>();
         services.AddScoped<IAuthLinkBuilder, AuthLinkBuilder>();
 
@@ -381,6 +433,7 @@ public static class DependencyInjection
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ApplicationDbContext>());
         services.TryAddScoped<INotificationRealtimePublisher, NoOpNotificationRealtimePublisher>();
+        services.TryAddScoped<IChatRealtimePublisher, NoOpChatRealtimePublisher>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IUserTokenRepository, UserTokenRepository>();
 
@@ -414,6 +467,11 @@ public static class DependencyInjection
             configuration.GetSection(NotificationWorkerOptions.SectionName));
         services.AddHostedService<NotificationOutboxProcessor>();
         services.AddHostedService<EssayGradingRabbitMqConsumer>();
+        services.Configure<ChatWorkerOptions>(
+            configuration.GetSection(ChatWorkerOptions.SectionName));
+        services.AddHostedService<ChatOutboxProcessor>();
+        services.AddHostedService<ChatAttachmentCleanupProcessor>();
+        services.AddHostedService<ChatMembershipReconcileProcessor>();
 
         services.AddScoped<IDataSeeder, RoleSeeder>();
         services.AddScoped<IDataSeeder, SubjectSeeder>();

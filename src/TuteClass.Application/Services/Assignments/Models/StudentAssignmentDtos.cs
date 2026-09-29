@@ -15,7 +15,9 @@ public sealed record StudentExamSummaryDto(
     DateTime? AvailableUntil,
     string AttemptStatus,
     Guid? LatestAttemptId,
-    Guid ClassId = default);
+    Guid ClassId = default,
+    bool AllStudentsCompleted = false,
+    bool AllowViewScore = false);
 
 public sealed record StudentExamDetailDto(
     Guid ExamId,
@@ -39,7 +41,10 @@ public sealed record StudentAttemptStartDto(
     DateTime StartedAt,
     DateTime ExpiresAt,
     int? DurationMinutes,
-    string Status);
+    string Status,
+    int ViolationCount = 0,
+    string SessionStatus = "ACTIVE",
+    string? SubmitReason = null);
 
 public sealed record StudentAttemptDto(
     Guid AttemptId,
@@ -51,6 +56,9 @@ public sealed record StudentAttemptDto(
     string Status,
     IReadOnlyList<StudentQuestionDto> Questions,
     IReadOnlyList<StudentSavedAnswerDto> SavedAnswers,
+    int ViolationCount = 0,
+    string SessionStatus = "ACTIVE",
+    string? SubmitReason = null,
     [property: JsonPropertyName("figureUrls")] IReadOnlyDictionary<string, string>? FigureUrls = null,
     [property: JsonPropertyName("figurePreviewUrls")] IReadOnlyDictionary<string, string>? FigurePreviewUrls = null);
 
@@ -105,4 +113,16 @@ public sealed record StudentAttemptResultDto(
     int TotalQuestions,
     DateTime StartedAt,
     DateTime? SubmittedAt,
-    int? DurationSeconds);
+    int? DurationSeconds,
+    int ViolationCount = 0,
+    string SessionStatus = "SUBMITTED",
+    string? SubmitReason = null,
+    bool AllStudentsCompleted = false,
+    bool AllowViewScore = false,
+    IReadOnlyList<StudentQuestionResultDto>? Questions = null);
+
+public sealed record StudentQuestionResultDto(
+    Guid QuestionId, int OrderIndex, string QuestionType, string Content, decimal Score,
+    IReadOnlyList<StudentChoiceDto> Choices, Guid? SelectedOptionId, string? AnswerText,
+    decimal? EarnedScore, IReadOnlyList<Guid>? CorrectOptionIds, bool? IsCorrect);
+

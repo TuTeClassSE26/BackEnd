@@ -26,6 +26,8 @@ public static class NotificationRecipientPolicy
                 => Intersect(snapshot, activeStudentUserIds),
             NotificationEventTypes.SubmissionSubmitted
                 => Intersect(snapshot, teacherUserId is null ? [] : [teacherUserId.Value]),
+            NotificationEventTypes.ChatMentioned
+                => snapshot.ToList(),
             _ => []
         };
     }

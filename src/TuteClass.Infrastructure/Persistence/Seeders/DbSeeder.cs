@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using TuteClass.Domain.Entities.Subscriptions;
 
 namespace TuteClass.Infrastructure.Persistence.Seeders;
 
@@ -95,6 +96,10 @@ public sealed class DbSeeder(
     /// </summary>
     private async Task RunTargetedSeedRepairsAsync(CancellationToken cancellationToken)
     {
+        foreach (var seeder in seeders.OfType<ServicePlanSeeder>())
+            await seeder.SeedAsync(db, cancellationToken);
+        foreach (var seeder in seeders.OfType<TeacherSubscriptionSeeder>())
+            await seeder.SeedAsync(db, cancellationToken);
         foreach (var seeder in seeders.Where(s => s is ClassSeeder or AssignmentSeeder).OrderBy(s => s.Order))
         {
             logger.LogInformation("Running targeted repair via {Seeder}...", seeder.GetType().Name);
@@ -156,6 +161,64 @@ public sealed class DbSeeder(
             .ExecuteDeleteAsync(cancellationToken);
 
         await WipeExamImportAndAssignmentGraphAsync(classIds, cancellationToken);
+
+        var chatConversationIds = await db.ChatConversations
+            .IgnoreQueryFilters()
+            .Where(c => classIds.Contains(c.ClassId))
+            .Select(c => c.ConversationId)
+            .ToListAsync(cancellationToken);
+
+        if (chatConversationIds.Count > 0)
+        {
+            await db.ChatOutbox
+                .Where(item => chatConversationIds.Contains(item.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMessagePins
+                .IgnoreQueryFilters()
+                .Where(pin => chatConversationIds.Contains(pin.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatReactions
+                .IgnoreQueryFilters()
+                .Where(reaction => chatConversationIds.Contains(reaction.Message.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMessageMentions
+                .IgnoreQueryFilters()
+                .Where(mention => chatConversationIds.Contains(mention.Message.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMessageUserStates
+                .IgnoreQueryFilters()
+                .Where(state => chatConversationIds.Contains(state.Message.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatAttachments
+                .IgnoreQueryFilters()
+                .Where(a => chatConversationIds.Contains(a.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMessages
+                .IgnoreQueryFilters()
+                .Where(m => chatConversationIds.Contains(m.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatReadStates
+                .IgnoreQueryFilters()
+                .Where(s => chatConversationIds.Contains(s.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatMembershipPeriods
+                .IgnoreQueryFilters()
+                .Where(p => chatConversationIds.Contains(p.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.ChatConversations
+                .IgnoreQueryFilters()
+                .Where(c => chatConversationIds.Contains(c.ConversationId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
 
         await db.Attendances
             .IgnoreQueryFilters()
@@ -229,6 +292,33 @@ public sealed class DbSeeder(
                         || s.StudentId == SeedConstants.Student2ProfileId
                         || s.StudentId == SeedConstants.Student3ProfileId)
             .ExecuteDeleteAsync(cancellationToken);
+
+        var subscriptionOrderIds = await db.Set<SubscriptionOrder>()
+            .IgnoreQueryFilters()
+            .Where(o => o.TeacherId == SeedConstants.TeacherProfileId
+                        || o.SubscriptionOrderId == SeedConstants.SeedTeacherMonthlyOrderId)
+            .Select(o => o.SubscriptionOrderId)
+            .ToListAsync(cancellationToken);
+
+        await db.Set<TeacherSubscription>()
+            .IgnoreQueryFilters()
+            .Where(s => s.TeacherId == SeedConstants.TeacherProfileId
+                        || s.TeacherSubscriptionId == SeedConstants.SeedTeacherMonthlySubscriptionId
+                        || subscriptionOrderIds.Contains(s.SubscriptionOrderId))
+            .ExecuteDeleteAsync(cancellationToken);
+
+        if (subscriptionOrderIds.Count > 0)
+        {
+            await db.Set<SubscriptionPayment>()
+                .IgnoreQueryFilters()
+                .Where(p => subscriptionOrderIds.Contains(p.SubscriptionOrderId))
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await db.Set<SubscriptionOrder>()
+                .IgnoreQueryFilters()
+                .Where(o => subscriptionOrderIds.Contains(o.SubscriptionOrderId))
+                .ExecuteDeleteAsync(cancellationToken);
+        }
 
         await db.TeacherProfiles
             .IgnoreQueryFilters()

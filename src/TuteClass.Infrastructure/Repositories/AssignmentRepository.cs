@@ -7,8 +7,87 @@ using TuteClass.Infrastructure.Persistence;
 
 namespace TuteClass.Infrastructure.Repositories;
 
-public sealed class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
+public sealed partial class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
 {
+    public Task<bool> IsClassScoreVisibleAsync(Guid classId, CancellationToken cancellationToken = default)
+        => context.Set<TuteClass.Domain.Entities.Classes.ClassSettings>().AsNoTracking()
+            .AnyAsync(settings => settings.ClassId == classId && !settings.Class.IsDeleted && settings.AllowStudentViewGrades, cancellationToken);
+
+    public async Task<AntiCheatPage<TeacherAntiCheatAttemptDto>> GetAntiCheatReportAsync(Guid assignmentId,
+        int page = 1, int pageSize = 20, CancellationToken cancellationToken = default)
+    {
+        var query = context.AssignmentAttempts.AsNoTracking().Where(a => a.AssignmentId == assignmentId);
+        var total = await query.CountAsync(cancellationToken);
+        var items = await query.OrderBy(a => a.Student.User.FullName).ThenBy(a => a.AttemptId)
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(a => new TeacherAntiCheatAttemptDto(a.AttemptId, a.StudentId, a.Student.User.FullName,
+                a.ViolationCount, a.Status, a.StartedAt, a.SubmittedAt, a.LastViolationAt,
+                context.Set<ExamViolation>().Where(v => v.AttemptId == a.AttemptId && v.IsCounted)
+                    .GroupBy(v => v.RepresentativeType ?? v.Type)
+                    .Select(g => new ViolationTypeCountDto(g.Key, g.Count())).ToList()))
+            .ToListAsync(cancellationToken);
+        return new(items, total, page, pageSize);
+    }
+
+    public async Task<AntiCheatPage<TeacherViolationDto>> GetAttemptViolationsAsync(Guid assignmentId, Guid attemptId,
+        int page = 1, int pageSize = 20, CancellationToken cancellationToken = default)
+    {
+        var query = context.Set<ExamViolation>().AsNoTracking()
+            .Where(v => v.AttemptId == attemptId && v.Attempt.AssignmentId == assignmentId && v.IsCounted);
+        var total = await query.CountAsync(cancellationToken);
+        var items = await query.OrderByDescending(v => v.OccurredAt).ThenBy(v => v.Id)
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(v => new TeacherViolationDto(v.Id, v.ResultViolationCount, v.RepresentativeType ?? v.Type, v.OccurredAt,
+                context.Set<ExamViolation>().Where(e => e.CountedViolationId == v.Id || e.Id == v.Id)
+                    .OrderBy(e => e.OccurredAt).ThenBy(e => e.Id)
+                    .Select(e => new ViolationEventDto(e.Id, e.Type, e.OccurredAt, e.ClientOccurredAt)).ToList()))
+            .ToListAsync(cancellationToken);
+        return new(items, total, page, pageSize);
+    }
+
+    public async Task LockAttemptAsync(Guid attemptId, CancellationToken cancellationToken = default)
+    {
+        if (!context.Database.IsRelational()) return; // Unit-test provider only.
+        if (context.Database.CurrentTransaction is null)
+            throw new InvalidOperationException("Attempt locking requires a transaction.");
+        await context.Database.ExecuteSqlInterpolatedAsync(
+            $"SELECT 1 FROM \"AssignmentAttempts\" WHERE \"AttemptId\" = {attemptId} FOR UPDATE", cancellationToken);
+        // A scoped context may have read this aggregate earlier. Read the committed state
+        // after acquiring the lock instead of returning EF's previously tracked instance.
+        foreach (var entry in context.ChangeTracker.Entries<ExamViolation>()
+                     .Where(e => e.Entity.AttemptId == attemptId).ToList())
+            entry.State = EntityState.Detached;
+        foreach (var entry in context.ChangeTracker.Entries<StudentAnswer>()
+                     .Where(e => e.Entity.AttemptId == attemptId).ToList())
+            entry.State = EntityState.Detached;
+        foreach (var entry in context.ChangeTracker.Entries<AssignmentAttempt>()
+                     .Where(e => e.Entity.AttemptId == attemptId).ToList())
+            entry.State = EntityState.Detached;
+    }
+
+    public async Task LockAttemptStartAsync(Guid assignmentId, Guid studentId, CancellationToken cancellationToken = default)
+    {
+        if (!context.Database.IsRelational()) return;
+        if (context.Database.CurrentTransaction is null)
+            throw new InvalidOperationException("Start locking requires a transaction.");
+        // Before an attempt exists, serialize the assignment/student pair across instances.
+        var key = $"attempt-start:{assignmentId}:{studentId}";
+        await context.Database.ExecuteSqlInterpolatedAsync(
+            $"SELECT pg_advisory_xact_lock(hashtextextended({key}, 0))", cancellationToken);
+    }
+
+    public Task<ExamViolation?> GetViolationReceiptAsync(Guid attemptId, Guid key, CancellationToken cancellationToken = default)
+        => context.Set<ExamViolation>().AsNoTracking()
+            .SingleOrDefaultAsync(v => v.AttemptId == attemptId && v.IdempotencyKey == key, cancellationToken);
+
+    public Task<ExamViolation?> GetRecentIncidentAsync(Guid attemptId, Guid incidentId, DateTime since, CancellationToken cancellationToken = default)
+        => context.Set<ExamViolation>().Where(v => v.AttemptId == attemptId
+            && v.IncidentId == incidentId && v.IsCounted && v.OccurredAt > since)
+            .OrderByDescending(v => v.OccurredAt).FirstOrDefaultAsync(cancellationToken);
+
+    public async Task AddViolationAsync(ExamViolation violation, CancellationToken cancellationToken = default)
+        => await context.Set<ExamViolation>().AddAsync(violation, cancellationToken);
+
     public async Task AddAssignmentAsync(Assignment assignment, CancellationToken cancellationToken = default)
     {
         await context.Assignments.AddAsync(assignment, cancellationToken);
@@ -99,6 +178,14 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
             assignments,
             totalStudentCount,
             submittedCountByAssignmentId);
+    }
+
+    public async Task<bool> HaveAllStudentsSubmittedAsync(Guid assignmentId, Guid classId, CancellationToken cancellationToken = default)
+    {
+        var students = context.ClassStudents.Where(cs => cs.ClassId == classId && !cs.IsDeleted && cs.Status == ClassStudentStatus.Active.ToString());
+        return await students.AnyAsync(cancellationToken) && !await students.AnyAsync(cs =>
+            !context.AssignmentAttempts.Any(at => at.AssignmentId == assignmentId && at.StudentId == cs.StudentId && !at.IsDeleted &&
+                at.SubmittedAt != null && (at.Status == AttemptStatuses.Submitted || at.Status == AttemptStatuses.Graded || at.Status == AttemptStatuses.Expired)), cancellationToken);
     }
 
     public async Task<TeacherAssignmentListQueryResult> GetTeacherAssignmentsByClassAsync(
@@ -267,6 +354,7 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
         CancellationToken cancellationToken = default)
     {
         return await context.AssignmentAttempts
+            .AsNoTracking()
             .Include(at => at.Assignment)
             .FirstOrDefaultAsync(at =>
                 at.AssignmentId == assignmentId &&
@@ -314,7 +402,7 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
 
     public void UpdateAttempt(AssignmentAttempt attempt)
     {
-        context.AssignmentAttempts.Update(attempt);
+        AttachIfDetached(attempt);
     }
 
     public async Task<StudentAnswer?> GetStudentAnswerAsync(
@@ -334,7 +422,7 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
 
     public void UpdateStudentAnswer(StudentAnswer answer)
     {
-        context.StudentAnswers.Update(answer);
+        AttachIfDetached(answer);
     }
 
     public async Task AddStudentAnswerAttachmentAsync(
@@ -440,5 +528,39 @@ public sealed class AssignmentRepository(ApplicationDbContext context) : IAssign
             .Where(a => a.AssignmentId == assignmentId)
             .OrderBy(a => a.StudentId)
             .ToListAsync(cancellationToken);
+    }
+
+    public async Task<AttemptAnswerAnnotation?> GetAttemptAnswerAnnotationAsync(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.AttemptAnswerAnnotations
+            .FirstOrDefaultAsync(
+                item => item.AttemptId == attemptId
+                    && item.QuestionId == questionId
+                    && item.AttachmentId == attachmentId,
+                cancellationToken);
+    }
+
+    public async Task AddAttemptAnswerAnnotationAsync(
+        AttemptAnswerAnnotation annotation,
+        CancellationToken cancellationToken = default)
+    {
+        await context.AttemptAnswerAnnotations.AddAsync(annotation, cancellationToken);
+    }
+
+    public void UpdateAttemptAnswerAnnotation(AttemptAnswerAnnotation annotation)
+    {
+        context.AttemptAnswerAnnotations.Update(annotation);
+    }
+
+    private void AttachIfDetached<TEntity>(TEntity entity) where TEntity : class
+    {
+        if (context.Entry(entity).State == EntityState.Detached)
+        {
+            context.Set<TEntity>().Update(entity);
+        }
     }
 }

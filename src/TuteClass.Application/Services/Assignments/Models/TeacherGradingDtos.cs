@@ -62,7 +62,15 @@ public sealed record TeacherGradingStudentDto(
     string Status,
     DateTime? SubmittedAt,
     string? GeneralComment,
-    IReadOnlyList<TeacherGradingAnswerDto> Answers);
+    IReadOnlyList<TeacherGradingAnswerDto> Answers,
+    decimal? FinalScore = null,
+    decimal Subtotal = 0,
+    decimal McqEarned = 0,
+    decimal McqMax = 0,
+    decimal EssayEarned = 0,
+    decimal EssayMax = 0,
+    int PendingEssayCount = 0,
+    Guid Version = default);
 
 public sealed record TeacherGradingAnswerDto(
     Guid QuestionId,
@@ -89,7 +97,8 @@ public sealed record TeacherGradingAttachmentDto(
 
 public sealed record SaveTeacherAttemptGradesInput(
     string? GeneralComment,
-    IReadOnlyList<SaveTeacherQuestionGradeInput> QuestionGrades);
+    IReadOnlyList<SaveTeacherQuestionGradeInput> QuestionGrades,
+    Guid? ExpectedVersion = null);
 
 public sealed record SaveTeacherQuestionGradeInput(
     Guid QuestionId,
@@ -104,7 +113,12 @@ public sealed record TeacherAttemptGradeResultDto(
     Guid AttemptId,
     string Status,
     decimal? Score,
-    decimal TotalScore);
+    decimal TotalScore,
+    decimal Subtotal = 0,
+    int PendingEssayCount = 0,
+    Guid Version = default,
+    string? GeneralComment = null,
+    IReadOnlyList<TeacherGradingAnswerDto>? Answers = null);
 
 public sealed record UnpublishExamResultDto(
     Guid AssignmentId,
@@ -113,3 +127,23 @@ public sealed record UnpublishExamResultDto(
     string AssignmentStatus,
     string JobStatus);
 
+public sealed record AttemptAnnotationLayerDto(
+    string LayerKey,
+    int PageIndex,
+    System.Text.Json.JsonElement Annotations);
+
+public sealed record AttemptAnnotationSnapshotDto(
+    Guid AttemptId,
+    Guid QuestionId,
+    Guid AttachmentId,
+    int Revision,
+    IReadOnlyList<AttemptAnnotationLayerDto> Layers);
+
+public sealed record SaveAttemptAnnotationsInput(
+    int ExpectedRevision,
+    IReadOnlyList<AttemptAnnotationLayerDto> Layers);
+
+public sealed record TeacherAttachmentFileDto(
+    Stream Content,
+    string ContentType,
+    string FileName);

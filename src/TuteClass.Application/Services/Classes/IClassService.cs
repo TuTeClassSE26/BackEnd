@@ -75,6 +75,10 @@ public interface IClassService
         JoinClassInput input,
         CancellationToken cancellationToken = default);
 
+    Task<LeaveClassResultDto> LeaveClassAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<ClassNoteDto>> GetClassNotesAsync(
         Guid classId,
         CancellationToken cancellationToken = default);

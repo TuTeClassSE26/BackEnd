@@ -201,4 +201,37 @@ public static class NotificationEvents
             attemptId,
             classId,
             [teacherUserId]);
+
+    public static NotificationOutboxEnqueueCommand ChatMentioned(
+        Guid messageId,
+        Guid conversationId,
+        Guid classId,
+        string className,
+        string senderDisplayName,
+        string? preview,
+        IReadOnlyList<Guid> mentionedUserIds)
+    {
+        var summary = string.IsNullOrWhiteSpace(preview)
+            ? "Bạn được nhắc trong một tin nhắn."
+            : preview.Trim();
+        if (summary.Length > 160)
+        {
+            summary = summary[..157] + "...";
+        }
+
+        var sender = string.IsNullOrWhiteSpace(senderDisplayName) ? "Thành viên" : senderDisplayName.Trim();
+        return new(
+            NotificationEventTypes.ChatMentioned,
+            $"chat.mentioned:{messageId:D}",
+            NotificationCategory.Chat,
+            $"{sender} đã nhắc bạn",
+            summary,
+            summary,
+            className,
+            "ChatMessage",
+            messageId,
+            classId,
+            mentionedUserIds,
+            ConversationId: conversationId);
+    }
 }

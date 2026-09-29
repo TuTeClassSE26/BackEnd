@@ -11,6 +11,21 @@ jobs:
     name: Build & Test (.NET 8)
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgrespassword
+          POSTGRES_DB: anticheat_test
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -27,6 +42,9 @@ jobs:
         run: dotnet build TuteClass.sln --no-restore -c Release
 
       - name: Run Unit Tests
+        env:
+          ConnectionStrings__DefaultConnection: "Host=localhost;Port=5434;Database=anticheat_test;Username=postgres;Password=postgrespassword"
+          ANTICHEAT_TEST_CONNECTION: "Host=localhost;Port=5434;Database=anticheat_test;Username=postgres;Password=postgrespassword"
         run: dotnet test TuteClass.sln --no-build -c Release --verbosity normal
 
   docker-build:

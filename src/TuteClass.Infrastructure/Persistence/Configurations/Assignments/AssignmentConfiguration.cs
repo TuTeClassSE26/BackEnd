@@ -11,6 +11,15 @@ public class AssignmentConfiguration : IEntityTypeConfiguration<Assignment>
         builder.ToTable("Assignments");
 
         builder.HasKey(a => a.AssignmentId);
+        builder.Property(a => a.AllowViewScore).HasDefaultValue(false);
+        // Preserve the unfiltered owner FK index for non-bank queries and FK checks.
+        builder.HasIndex(a => a.CreatedByTeacherId);
+        builder.Property(a => a.ConcurrencyToken).IsConcurrencyToken();
+        builder.Property(a => a.IsRemovedFromBank).HasDefaultValue(false);
+        builder.HasOne(a => a.Folder).WithMany().HasForeignKey(a => a.FolderId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(a => new { a.CreatedByTeacherId, a.FolderId, a.CreatedAt, a.AssignmentId })
+            .HasDatabaseName("IX_Assignments_BankListing")
+            .HasFilter("\"IsDeleted\" = false AND \"IsRemovedFromBank\" = false");
 
         builder.Property(a => a.Title).HasMaxLength(255).IsRequired();
         builder.Property(a => a.Description);
