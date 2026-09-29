@@ -231,7 +231,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
                 Content: c.Content,
                 IsCorrect: c.IsCorrect,
                 OrderIndex: c.OrderIndex,
-                Label: c.Label)).ToList());
+                Label: c.Label)).ToList(),
+            Rubric: request.Rubric);
 
         var updated = await assignmentService.UpdateQuestionAsync(jobId, questionId, input, cancellationToken);
 

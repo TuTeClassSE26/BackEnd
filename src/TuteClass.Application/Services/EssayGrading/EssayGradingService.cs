@@ -1,18 +1,28 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Application.Services.EssayGrading.Models;
+using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.EssayGrading;
 
 public sealed class EssayGradingService(
     IAssignmentRepository assignmentRepository,
+    IExamImportJobRepository examImportJobRepository,
+    IOutboxRepository outboxRepository,
     IUnitOfWork unitOfWork,
+    IEssayGradingAiClient essayGradingAiClient,
+    IObjectStorageService objectStorageService,
+    IServiceScopeFactory serviceScopeFactory,
     ILogger<EssayGradingService> logger) : IEssayGradingService
 {
     private static readonly ConcurrentDictionary<Guid, BatchGradeJobStatusDto> BatchJobs = new();
@@ -24,7 +34,7 @@ public sealed class EssayGradingService(
         WriteIndented = false
     };
 
-    public Task<RubricDto> GenerateRubricAsync(GenerateRubricInput input, CancellationToken cancellationToken = default)
+    public async Task<RubricDto> GenerateRubricAsync(GenerateRubricInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
         cancellationToken.ThrowIfCancellationRequested();
@@ -38,30 +48,121 @@ public sealed class EssayGradingService(
             input.SessionInfo?.LessonTitle ?? "N/A");
 
         var maxScore = input.MaxScore > 0 ? input.MaxScore : 10.0m;
-        var steps = GenerateRubricStepsFromCurriculum(input.QuestionContent, maxScore, input.SessionInfo);
+        IReadOnlyList<RubricStepDto> steps;
+        IReadOnlyList<RubricMethodDto>? methods = null;
+        string? coreConcept = null;
+        string? finalAnswer = null;
+        IReadOnlyList<string>? strategySteps = null;
+        IReadOnlyList<string>? commonPitfalls = null;
 
-        logger.LogDebug("[GenerateRubric] Curriculum RAG produced {StepCount} steps. " +
+        try
+        {
+            // Sanitize SessionInfo to satisfy AI Service Pydantic validation (requires non-null subject string & integer gradeLevel)
+            int parsedGrade = 10;
+            if (!string.IsNullOrWhiteSpace(input.SessionInfo?.GradeLevel))
+            {
+                var digits = System.Text.RegularExpressions.Regex.Match(input.SessionInfo.GradeLevel, @"\d+");
+                if (digits.Success && int.TryParse(digits.Value, out var val))
+                {
+                    parsedGrade = val;
+                }
+            }
+
+            var safeSessionInfo = new
+            {
+                subject = !string.IsNullOrWhiteSpace(input.SessionInfo?.Subject) ? input.SessionInfo.Subject : "Toán",
+                gradeLevel = parsedGrade,
+                grade_level = parsedGrade,
+                className = input.SessionInfo?.ClassName ?? "Lớp 10",
+                chapterTitle = input.SessionInfo?.ChapterTitle ?? "Toán học",
+                lessonTitle = input.SessionInfo?.LessonTitle ?? "Bài tập tự luận",
+                learningObjectives = input.SessionInfo?.LearningObjectives ?? ""
+            };
+
+            // Call AI Service (FastAPI / RAG) directly
+            var aiRequest = new GenerateRubricAiRequest(
+                QuestionContent: input.QuestionContent,
+                MaxScore: maxScore,
+                SessionInfo: safeSessionInfo,
+                TeacherFeedback: input.TeacherFeedback,
+                CurrentRubric: input.CurrentRubric,
+                RawSolution: input.RawSolution,
+                ExistingSolutionKey: input.ExistingSolutionKey);
+
+            var aiResponse = await essayGradingAiClient.GenerateRubricAsync(aiRequest, cancellationToken);
+            
+            // Extract methods (prefer methods list if provided, fallback to single solutionMethod)
+            var rawMethods = aiResponse.Methods ?? (aiResponse.SolutionMethod != null ? new[] { aiResponse.SolutionMethod } : Array.Empty<SolutionMethodAiDto>());
+            var mappedMethods = new List<RubricMethodDto>();
+
+            foreach (var m in rawMethods)
+            {
+                if (m.Checkpoints != null && m.Checkpoints.Count > 0)
+                {
+                    var methodSteps = MapCheckpointsToSteps(m.Checkpoints, maxScore);
+                    mappedMethods.Add(new RubricMethodDto(
+                        MethodId: m.MethodId ?? $"M{mappedMethods.Count + 1:D2}",
+                        MethodName: m.MethodName ?? (m.IsPrimary ? "Cách 1: Phương pháp chuẩn" : $"Cách {mappedMethods.Count + 1}"),
+                        IsPrimary: m.IsPrimary,
+                        Steps: methodSteps));
+                }
+            }
+
+            var primaryMethod = mappedMethods.FirstOrDefault(m => m.IsPrimary) ?? mappedMethods.FirstOrDefault();
+
+            if (primaryMethod != null && primaryMethod.Steps.Count > 0)
+            {
+                steps = primaryMethod.Steps;
+                methods = mappedMethods;
+                coreConcept = aiResponse.CoreConcept;
+                finalAnswer = aiResponse.FinalAnswer;
+                strategySteps = aiResponse.StrategySteps;
+                commonPitfalls = aiResponse.CommonPitfalls;
+
+                logger.LogInformation("[GenerateRubric] Successfully generated {Count} steps ({MethodCount} methods) with Last-step Correction, TotalScore={Total}",
+                    steps.Count, mappedMethods.Count, steps.Sum(s => s.MaxScore));
+            }
+            else
+            {
+                logger.LogWarning("[GenerateRubric] AI service returned empty checkpoints");
+                throw new ServiceUnavailableException("AI Service không trả về dữ liệu Barem cho câu hỏi này.");
+            }
+        }
+        catch (Exception ex) when (ex is not ServiceUnavailableException and not BadRequestException)
+        {
+            logger.LogError(ex, "[GenerateRubric] Failed to call AI service for rubric generation");
+            throw new ServiceUnavailableException("Không thể kết nối đến AI Service để sinh Barem tự động.");
+        }
+
+        logger.LogDebug("[GenerateRubric] Final rubric produced {StepCount} steps. " +
             "Step scores: [{StepScores}]",
             steps.Count,
             string.Join(", ", steps.Select(s => $"Step{s.StepNumber}={s.MaxScore}")));
 
+        var targetAssignmentId = input.AssignmentId ?? Guid.Empty;
         var rubricId = Guid.NewGuid();
         var rubric = new RubricDto(
             RubricId: rubricId,
-            AssignmentId: Guid.Empty,
-            QuestionId: null,
-            IsOfficial: false, // Default: AI-suggested draft, requires teacher confirmation to lock as official
+            AssignmentId: targetAssignmentId,
+            QuestionId: input.QuestionId,
+            IsOfficial: false, // Default: AI-suggested draft
             SessionInfo: input.SessionInfo,
             Steps: steps,
             TotalScore: steps.Sum(s => s.MaxScore),
-            UpdatedAt: DateTime.UtcNow);
+            UpdatedAt: DateTime.UtcNow,
+            CoreConcept: coreConcept,
+            FinalAnswer: finalAnswer,
+            StrategySteps: strategySteps,
+            CommonPitfalls: commonPitfalls,
+            Methods: methods);
 
         logger.LogInformation(
             "[GenerateRubric] DONE — RubricId={RubricId}, StepCount={StepCount}, TotalScore={TotalScore}, IsOfficial={IsOfficial}",
             rubricId, steps.Count, rubric.TotalScore, rubric.IsOfficial);
 
-        return Task.FromResult(rubric);
+        return rubric;
     }
+
 
     public async Task<RubricDto> SaveRubricAsync(SaveRubricInput input, CancellationToken cancellationToken = default)
     {
@@ -81,7 +182,7 @@ public sealed class EssayGradingService(
         if (assignment is null)
         {
             logger.LogWarning("[SaveRubric] FAIL — Assignment {AssignmentId} NOT FOUND", input.AssignmentId);
-            throw new KeyNotFoundException($"Assignment with ID '{input.AssignmentId}' not found.");
+            throw new NotFoundException($"Bài tập với ID '{input.AssignmentId}' không tồn tại trong hệ thống.");
         }
 
         var rubricId = input.RubricId.HasValue && input.RubricId.Value != Guid.Empty
@@ -97,9 +198,29 @@ public sealed class EssayGradingService(
             SessionInfo: input.SessionInfo,
             Steps: input.Steps,
             TotalScore: totalScore,
-            UpdatedAt: DateTime.UtcNow);
+            UpdatedAt: DateTime.UtcNow,
+            CoreConcept: input.CoreConcept,
+            FinalAnswer: input.FinalAnswer,
+            StrategySteps: input.StrategySteps,
+            CommonPitfalls: input.CommonPitfalls,
+            Methods: input.Methods);
 
-        assignment.Rubric = JsonSerializer.Serialize(rubric, JsonOptions);
+        if (input.QuestionId.HasValue && input.QuestionId.Value != Guid.Empty && assignment.Questions != null)
+        {
+            var question = assignment.Questions.FirstOrDefault(q => q.QuestionId == input.QuestionId.Value);
+            if (question != null)
+            {
+                question.Rubric = JsonSerializer.Serialize(rubric, JsonOptions);
+                logger.LogInformation("[SaveRubric] Saved Rubric directly to AssignmentQuestion {QuestionId}", question.QuestionId);
+            }
+        }
+        else if (assignment.Questions != null && assignment.Questions.Count == 1)
+        {
+            var singleQuestion = assignment.Questions.First();
+            singleQuestion.Rubric = JsonSerializer.Serialize(rubric, JsonOptions);
+            logger.LogInformation("[SaveRubric] Saved Rubric to single AssignmentQuestion {QuestionId}", singleQuestion.QuestionId);
+        }
+
         if (totalScore > 0 && assignment.TotalScore is null or <= 0)
         {
             logger.LogDebug("[SaveRubric] Assignment TotalScore was {OldScore}; updated to {NewScore}",
@@ -108,6 +229,7 @@ public sealed class EssayGradingService(
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
+
 
         logger.LogInformation(
             "[SaveRubric] DONE — RubricId={RubricId}, AssignmentId={AssignmentId}, " +
@@ -128,50 +250,88 @@ public sealed class EssayGradingService(
             asNoTracking: true,
             cancellationToken);
 
-        if (assignment is null || string.IsNullOrWhiteSpace(assignment.Rubric))
+        if (assignment is null)
         {
-            logger.LogDebug("[GetRubric] No rubric found for AssignmentId={AssignmentId} (assignment={Exists}, rubricJson={HasRubric})",
-                assignmentId, assignment is not null, !string.IsNullOrWhiteSpace(assignment?.Rubric));
+            return null;
+        }
+
+        string? rawRubricJson = null;
+        if (questionId.HasValue && questionId.Value != Guid.Empty && assignment.Questions != null)
+        {
+            var question = assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId.Value);
+            if (question != null && !string.IsNullOrWhiteSpace(question.Rubric))
+            {
+                rawRubricJson = question.Rubric;
+            }
+        }
+        else if (assignment.Questions != null && assignment.Questions.Count == 1)
+        {
+            rawRubricJson = assignment.Questions.First().Rubric;
+        }
+
+        if (string.IsNullOrWhiteSpace(rawRubricJson))
+        {
+            logger.LogDebug("[GetRubric] No rubric found for AssignmentId={AssignmentId}, QuestionId={QuestionId}",
+                assignmentId, questionId);
             return null;
         }
 
         try
         {
-            var rubric = JsonSerializer.Deserialize<RubricDto>(assignment.Rubric, JsonOptions);
+            var rubric = JsonSerializer.Deserialize<RubricDto>(rawRubricJson, JsonOptions);
             logger.LogDebug("[GetRubric] DONE — RubricId={RubricId}, IsOfficial={IsOfficial}, StepCount={StepCount}",
-                rubric?.RubricId, rubric?.IsOfficial, rubric?.Steps.Count);
+                rubric?.RubricId, rubric?.IsOfficial, rubric?.Steps?.Count ?? 0);
             return rubric;
         }
         catch (Exception ex)
         {
-            logger.LogWarning(ex, "[GetRubric] FAIL — Failed to parse rubric JSON for AssignmentId={AssignmentId}, RubricJsonLen={Len}",
-                assignmentId, assignment.Rubric?.Length);
+            logger.LogWarning(ex, "[GetRubric] FAIL — Failed to parse rubric JSON for AssignmentId={AssignmentId}", assignmentId);
             return null;
         }
     }
+
 
     public async Task<ConfirmRubricResultDto> ConfirmAndRegradeAsync(ConfirmRubricInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
 
         // Find assignment containing this rubric or match directly
-        var assignments = await assignmentRepository.GetPublishedExamsForStudentAsync(Guid.Empty, cancellationToken);
-        // Fallback: search assignments in memory or via repo
         var assignment = await FindAssignmentByRubricIdAsync(input.RubricId, cancellationToken);
         if (assignment is null)
         {
             throw new KeyNotFoundException($"Rubric with ID '{input.RubricId}' was not found in any assignment.");
         }
 
+        AssignmentQuestion? targetQuestion = null;
         RubricDto? existingRubric = null;
-        if (!string.IsNullOrWhiteSpace(assignment.Rubric))
+
+        if (assignment.Questions != null)
         {
-            existingRubric = JsonSerializer.Deserialize<RubricDto>(assignment.Rubric, JsonOptions);
+            foreach (var q in assignment.Questions)
+            {
+                if (!string.IsNullOrWhiteSpace(q.Rubric))
+                {
+                    try
+                    {
+                        var r = JsonSerializer.Deserialize<RubricDto>(q.Rubric, JsonOptions);
+                        if (r != null && r.RubricId == input.RubricId)
+                        {
+                            existingRubric = r;
+                            targetQuestion = q;
+                            break;
+                        }
+                    }
+                    catch
+                    {
+                        // ignore unparseable rubric
+                    }
+                }
+            }
         }
 
-        if (existingRubric is null)
+        if (existingRubric is null || targetQuestion is null)
         {
-            throw new InvalidOperationException("Assignment does not have a valid rubric.");
+            throw new InvalidOperationException("Assignment question does not have a valid rubric.");
         }
 
         var updatedRubric = existingRubric with
@@ -180,8 +340,22 @@ public sealed class EssayGradingService(
             UpdatedAt = DateTime.UtcNow
         };
 
-        assignment.Rubric = JsonSerializer.Serialize(updatedRubric, JsonOptions);
+        targetQuestion.Rubric = JsonSerializer.Serialize(updatedRubric, JsonOptions);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        // Sync official rubric to AI Service Knowledge Base (pgvector RAG)
+        var targetQuestionId = targetQuestion.QuestionId.ToString();
+
+        _ = essayGradingAiClient.IngestOfficialRubricAsync(
+            new IngestOfficialRubricAiRequest(
+                QuestionId: targetQuestionId,
+                RawProblem: assignment.Title ?? assignment.Description ?? string.Empty,
+                IsOfficial: true,
+                Rubric: updatedRubric),
+            cancellationToken);
+
+
+
 
         Guid? batchJobId = null;
         if (input.ApplyRegrade)
@@ -193,6 +367,7 @@ public sealed class EssayGradingService(
         logger.LogInformation("Locked Rubric {RubricId} as official. ApplyRegrade={ApplyRegrade}, JobId={JobId}",
             input.RubricId, input.ApplyRegrade, batchJobId);
 
+
         return new ConfirmRubricResultDto(
             RubricId: input.RubricId,
             IsOfficial: true,
@@ -203,7 +378,7 @@ public sealed class EssayGradingService(
                 : "Barem đã được chốt chính thức thành công.");
     }
 
-    public Task<OcrProcessResultDto> ProcessOcrAsync(OcrProcessInput input, CancellationToken cancellationToken = default)
+    public async Task<OcrProcessResultDto> ProcessOcrAsync(OcrProcessInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
         cancellationToken.ThrowIfCancellationRequested();
@@ -212,25 +387,52 @@ public sealed class EssayGradingService(
             "[ProcessOcr] START — ImageUrl={ImageUrl}, FileName={FileName}, HasBase64={HasBase64}",
             input.ImageUrl ?? "(none)", input.FileName ?? "(none)", !string.IsNullOrWhiteSpace(input.Base64Data));
 
-        // High-precision OCR step extractor for mathematical handwritten notes
-        var extractedSteps = new List<StudentStepDto>
+        try
         {
-            new(1, "Bước 1: Điều kiện xác định của phương trình là x >= 1", @"x \ge 1"),
-            new(2, "Bước 2: Bình phương hai vế ta được phương trình: 2x - 1 = x^2 - 2x + 1", @"2x - 1 = x^2 - 2x + 1"),
-            new(3, "Bước 3: Chuyển vế rút gọn: x^2 - 4x + 2 = 0", @"x^2 - 4x + 2 = 0"),
-            new(4, @"Bước 4: Giải nghiệm: x = 2 + \sqrt{2} (thoả mãn) hoặc x = 2 - \sqrt{2} (loại)", @"x = 2 \pm \sqrt{2}")
-        };
+            var ocrRequest = new StudentOcrAiRequest(
+                ImageUrl: input.ImageUrl,
+                ImageBase64: input.Base64Data);
 
-        var fullText = string.Join("\n", extractedSteps.Select(s => $"{s.Text} ({s.FormulaLatex})"));
+            var ocrResponse = await essayGradingAiClient.OcrStudentAnswerAsync(ocrRequest, cancellationToken);
 
-        logger.LogInformation(
-            "[ProcessOcr] DONE — ExtractedSteps={StepCount}, Confidence={Confidence}, TextLen={TextLen}",
-            extractedSteps.Count, 0.96m, fullText.Length);
+            if (ocrResponse != null)
+            {
+                var steps = (ocrResponse.StudentSteps ?? Array.Empty<StudentOcrAiStepDto>())
+                    .Select(s => new StudentStepDto(
+                        StepNumber: s.StepIndex,
+                        Text: s.RawText,
+                        FormulaLatex: s.LatexContent))
+                    .ToList();
 
-        return Task.FromResult(new OcrProcessResultDto(
-            ExtractedText: fullText,
-            StudentSteps: extractedSteps,
-            Confidence: 0.96m));
+                var fullText = !string.IsNullOrWhiteSpace(ocrResponse.RawText)
+                    ? ocrResponse.RawText
+                    : string.Join("\n", steps.Select(s => !string.IsNullOrWhiteSpace(s.FormulaLatex) ? $"{s.Text} ({s.FormulaLatex})" : s.Text));
+
+                var confidence = ocrResponse.Confidence ?? 0.95m;
+
+                if (steps.Count > 0 || !string.IsNullOrWhiteSpace(fullText))
+                {
+                    logger.LogInformation(
+                        "[ProcessOcr] SUCCESS from AI Service — ExtractedSteps={StepCount}, Confidence={Confidence}, TextLen={TextLen}",
+                        steps.Count, confidence, fullText.Length);
+
+                    return new OcrProcessResultDto(
+                        ExtractedText: fullText,
+                        StudentSteps: steps,
+                        Confidence: confidence);
+                }
+            }
+        }
+        catch (Exception ex) when (ex is not ServiceUnavailableException and not BadRequestException)
+        {
+            logger.LogError(ex, "[ProcessOcr] Failed to process OCR via AI Service for image {ImageUrl}", input.ImageUrl);
+            throw new ServiceUnavailableException("Không thể nhận diện chữ viết tay/OCR từ hình ảnh bài làm của học sinh.");
+        }
+
+        return new OcrProcessResultDto(
+            ExtractedText: string.Empty,
+            StudentSteps: [],
+            Confidence: 0.0m);
     }
 
     public async Task<StudentSubmissionResultDto> SubmitStudentAnswerAsync(StudentSubmissionInput input, CancellationToken cancellationToken = default)
@@ -356,7 +558,58 @@ public sealed class EssayGradingService(
             input.Rubric is not null,
             input.StudentSteps?.Count ?? 0);
 
-        // 1. Determine Rubric
+        // 0. OCR Processing Step if image is attached or StudentAnswerText is an image URL/base64
+        string studentAnswerText = input.StudentAnswerText ?? string.Empty;
+        IReadOnlyList<string>? studentSteps = input.StudentSteps;
+        string? imageUrl = input.ImageUrl;
+        string? imageBase64 = input.ImageBase64;
+
+        if (string.IsNullOrWhiteSpace(imageUrl) && IsImageUrlOrBase64(studentAnswerText))
+        {
+            if (studentAnswerText.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase))
+            {
+                imageBase64 = studentAnswerText;
+            }
+            else
+            {
+                imageUrl = studentAnswerText;
+            }
+            studentAnswerText = string.Empty;
+        }
+
+        if (!string.IsNullOrWhiteSpace(imageUrl) || !string.IsNullOrWhiteSpace(imageBase64))
+        {
+            logger.LogInformation("[EvaluateSingle] Image detected in evaluation request. Processing OCR first...");
+            try
+            {
+                var ocrResult = await ProcessOcrAsync(new OcrProcessInput(ImageUrl: imageUrl, Base64Data: imageBase64), cancellationToken);
+                if (ocrResult != null && !string.IsNullOrWhiteSpace(ocrResult.ExtractedText))
+                {
+                    logger.LogInformation("[EvaluateSingle] OCR successful. Extracted {StepCount} steps, Text length={Len}",
+                        ocrResult.StudentSteps?.Count ?? 0, ocrResult.ExtractedText.Length);
+
+                    if (string.IsNullOrWhiteSpace(studentAnswerText))
+                    {
+                        studentAnswerText = ocrResult.ExtractedText;
+                    }
+                    else
+                    {
+                        studentAnswerText = $"{studentAnswerText}\n[Bản nhận diện chữ viết tay/OCR]:\n{ocrResult.ExtractedText}";
+                    }
+
+                    if ((studentSteps == null || studentSteps.Count == 0) && ocrResult.StudentSteps != null && ocrResult.StudentSteps.Count > 0)
+                    {
+                        studentSteps = ocrResult.StudentSteps.Select(s => !string.IsNullOrWhiteSpace(s.FormulaLatex) ? $"{s.Text} ({s.FormulaLatex})" : s.Text).ToList();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "[EvaluateSingle] OCR processing failed for image; proceeding with raw text fallback");
+            }
+        }
+
+        // 2. Determine Rubric
         RubricDto? rubric = input.Rubric;
         if (rubric is null && input.AssignmentId.HasValue)
         {
@@ -365,87 +618,280 @@ public sealed class EssayGradingService(
             rubric = await GetRubricAsync(input.AssignmentId.Value, input.QuestionId, cancellationToken);
         }
 
+        // 1. Resolve Target MaxScore for this question
+        decimal targetMaxScore = 10.0m;
+        if (input.MaxScore.HasValue && input.MaxScore.Value > 0)
+        {
+            targetMaxScore = input.MaxScore.Value;
+        }
+        else if (rubric is not null && rubric.TotalScore > 0)
+        {
+            targetMaxScore = rubric.TotalScore;
+        }
+        else if (input.AssignmentId.HasValue && input.QuestionId.HasValue)
+        {
+            var assignment = await assignmentRepository.GetAssignmentByIdAsync(input.AssignmentId.Value, includeQuestions: true, false, cancellationToken);
+            var question = assignment?.Questions?.FirstOrDefault(q => q.QuestionId == input.QuestionId.Value);
+            if (question != null && question.Score > 0)
+            {
+                targetMaxScore = question.Score;
+            }
+        }
+
         bool hasOfficialRubric = rubric is { IsOfficial: true };
         string? warning = null;
 
         if (rubric is null)
         {
-            // Fallback: RAG auto-derives provisional rubric based on session info
+            // Reuse standard Rubric Generation pipeline (AI RAG -> Draft Rubric)
             var lessonName = input.SessionInfo?.LessonTitle
                 ?? input.SessionInfo?.ChapterTitle
                 ?? "Chương trình chuẩn SGK";
 
             logger.LogWarning(
-                "[EvaluateSingle] No rubric found — FALLBACK to RAG-generated provisional rubric for lesson={Lesson}",
-                lessonName);
+                "[EvaluateSingle] No rubric found — REUSING GenerateRubricAsync for lesson={Lesson} with MaxScore={MaxScore}",
+                lessonName, targetMaxScore);
 
-            var generated = GenerateRubricStepsFromCurriculum(input.QuestionContent, 10.0m, input.SessionInfo);
-            rubric = new RubricDto(
-                RubricId: Guid.NewGuid(),
-                AssignmentId: input.AssignmentId ?? Guid.Empty,
-                QuestionId: input.QuestionId,
-                IsOfficial: false,
-                SessionInfo: input.SessionInfo,
-                Steps: generated,
-                TotalScore: generated.Sum(s => s.MaxScore),
-                UpdatedAt: DateTime.UtcNow);
+            rubric = await GenerateRubricAsync(new GenerateRubricInput(
+                QuestionContent: input.QuestionContent,
+                MaxScore: targetMaxScore,
+                SessionInfo: input.SessionInfo), cancellationToken);
+
+            rubric = rubric with {
+                AssignmentId = input.AssignmentId ?? Guid.Empty,
+                QuestionId = input.QuestionId
+            };
 
             hasOfficialRubric = false;
             warning = $"Chưa có Barem chính thức. AI đang tạm dùng kiến thức từ [{lessonName}] để chấm";
         }
-        else if (!rubric.IsOfficial)
-        {
-            var lessonName = rubric.SessionInfo?.LessonTitle
-                ?? input.SessionInfo?.LessonTitle
-                ?? "Chương trình chuẩn SGK";
-            warning = $"Chưa có Barem chính thức. AI đang tạm dùng kiến thức từ [{lessonName}] để chấm";
-            logger.LogDebug("[EvaluateSingle] Rubric is not official — emitting warning banner. Lesson={Lesson}", lessonName);
-        }
         else
         {
-            logger.LogDebug("[EvaluateSingle] Using OFFICIAL rubric {RubricId} with {StepCount} steps",
-                rubric.RubricId, rubric.Steps.Count);
+            // Ensure existing rubric steps scale to targetMaxScore if needed with Last-step Correction
+            var currentTotal = rubric.Steps.Sum(s => s.MaxScore);
+            if (currentTotal > 0 && Math.Abs(currentTotal - targetMaxScore) > 0.001m && rubric.Steps.Count > 0)
+            {
+                var ratio = targetMaxScore / currentTotal;
+                var scaledSteps = new List<RubricStepDto>();
+                decimal accumulatedScore = 0.0m;
+
+                for (int i = 0; i < rubric.Steps.Count; i++)
+                {
+                    var s = rubric.Steps[i];
+                    decimal stepScore;
+                    if (i == rubric.Steps.Count - 1)
+                    {
+                        stepScore = Math.Round(targetMaxScore - accumulatedScore, 2);
+                    }
+                    else
+                    {
+                        stepScore = Math.Round(s.MaxScore * ratio, 2);
+                        accumulatedScore += stepScore;
+                    }
+
+                    scaledSteps.Add(new RubricStepDto(
+                        StepNumber: s.StepNumber,
+                        Description: s.Description,
+                        MaxScore: stepScore,
+                        SolutionKey: s.SolutionKey,
+                        Criteria: s.Criteria));
+                }
+
+                rubric = rubric with { Steps = scaledSteps, TotalScore = targetMaxScore };
+            }
+
+            if (!rubric.IsOfficial)
+            {
+                var lessonName = rubric.SessionInfo?.LessonTitle
+                    ?? input.SessionInfo?.LessonTitle
+                    ?? "Chương trình chuẩn SGK";
+                warning = $"Chưa có Barem chính thức. AI đang tạm dùng kiến thức từ [{lessonName}] để chấm";
+                logger.LogDebug("[EvaluateSingle] Rubric is not official — emitting warning banner. Lesson={Lesson}", lessonName);
+            }
+            else
+            {
+                logger.LogDebug("[EvaluateSingle] Using OFFICIAL rubric {RubricId} with {StepCount} steps",
+                    rubric.RubricId, rubric.Steps.Count);
+            }
         }
 
-        // 2. Evaluate student answer against each step
-        var answer = input.StudentAnswerText ?? string.Empty;
+        // 2. Delegate evaluation to AI Python Service (Stage 1 + Stage 2 full pipeline)
+        var answer = !string.IsNullOrWhiteSpace(studentAnswerText)
+            ? studentAnswerText
+            : (studentSteps != null && studentSteps.Count > 0 ? string.Join("\n", studentSteps) : "(Học sinh chưa nhập bài làm)");
         var stepResults = new List<StepEvaluationResultDto>();
         decimal totalAwarded = 0.0m;
-        bool detectedAlternativeMethod = DetectAlternativeValidSolution(answer);
+        bool detectedAlternativeMethod = false;
+        string generalFeedback = string.Empty;
 
-        if (detectedAlternativeMethod)
+        try
         {
-            logger.LogInformation("[EvaluateSingle] Detected ALTERNATIVE valid solution method in student answer");
+            var referenceMethodPayload = rubric != null && rubric.Steps.Count > 0
+                ? (object)new
+                {
+                    checkpoints = rubric.Steps.Select(s => new
+                    {
+                        step_order = s.StepNumber,
+                        name = s.Description,
+                        expected_outcome = s.SolutionKey ?? s.Description,
+                        max_score = s.MaxScore,
+                        criteria = s.Criteria ?? s.Description
+                    }).ToList()
+                }
+                : null;
+
+            var aiGradingRequest = new SingleQuestionGradingRequest(
+                SubmissionId: input.AssignmentId?.ToString() ?? Guid.NewGuid().ToString(),
+                QuestionId: input.QuestionId?.ToString() ?? Guid.NewGuid().ToString(),
+                RawProblem: input.QuestionContent,
+                MaxScore: targetMaxScore,
+                StudentAnswerText: answer,
+                StudentSteps: studentSteps,
+                ReferenceMethod: referenceMethodPayload);
+
+            logger.LogInformation("[EvaluateSingle] Calling AI Python Service for full grading pipeline...");
+            var aiGradingResponse = await essayGradingAiClient.EvaluateSingleQuestionAsync(aiGradingRequest, cancellationToken);
+            var evalResult = aiGradingResponse.Result;
+
+            totalAwarded = evalResult?.SuggestedScore ?? 0.0m;
+
+            if (evalResult?.StepEvaluations != null && evalResult.StepEvaluations.Count > 0)
+            {
+                foreach (var eval in evalResult.StepEvaluations)
+                {
+                    var matchedStep = rubric?.Steps?.FirstOrDefault(s => s.StepNumber == eval.StepIndex);
+                    var stepMaxScore = matchedStep?.MaxScore ?? eval.Deduction;
+
+                    stepResults.Add(new StepEvaluationResultDto(
+                        StepNumber: eval.StepIndex,
+                        Description: matchedStep?.Description ?? eval.Feedback ?? $"Bước {eval.StepIndex}",
+                        MaxScore: stepMaxScore,
+                        AwardedScore: Math.Max(0.0m, stepMaxScore - eval.Deduction),
+                        Status: eval.Status ?? "passed",
+                        Feedback: eval.Feedback ?? string.Empty,
+                        ConsequentialError: eval.ConsequentialError,
+                        IsFirstMeaningfulError: eval.IsFirstMeaningfulError));
+                }
+            }
+            else
+            {
+                // Fallback to rubric steps layout if step_evaluations empty
+                foreach (var step in rubric?.Steps ?? [])
+                {
+                    stepResults.Add(new StepEvaluationResultDto(
+                        StepNumber: step.StepNumber,
+                        Description: step.Description,
+                        MaxScore: step.MaxScore,
+                        AwardedScore: step.MaxScore,
+                        Status: "passed",
+                        Feedback: "Hoàn thành bước này."));
+                }
+            }
+
+            detectedAlternativeMethod = string.Equals(evalResult?.DetectedMethodName, "ALTERNATIVE", StringComparison.OrdinalIgnoreCase);
+
+            // Construct general feedback strictly from AI Service data
+            var aiComments = new List<string>();
+
+            if (evalResult?.TeacherReviewReasons != null && evalResult.TeacherReviewReasons.Count > 0)
+            {
+                aiComments.AddRange(evalResult.TeacherReviewReasons.Where(r => !string.IsNullOrWhiteSpace(r)));
+            }
+
+            var failedStepFeedbacks = evalResult?.StepEvaluations?
+                .Where(s => !string.IsNullOrWhiteSpace(s.Feedback) && s.Deduction > 0m)
+                .Select(s => $"Bước {s.StepIndex}: {s.Feedback}")
+                .ToList();
+
+            if (failedStepFeedbacks != null && failedStepFeedbacks.Count > 0)
+            {
+                aiComments.AddRange(failedStepFeedbacks);
+            }
+
+            if (aiComments.Count > 0)
+            {
+                generalFeedback = string.Join("\n• ", aiComments.Distinct());
+            }
+            else
+            {
+                generalFeedback = totalAwarded >= (targetMaxScore * 0.9m)
+                    ? "AI đánh giá bài làm hoàn thành tốt, đạt các yêu cầu chính của bài toán."
+                    : "AI đánh giá bài làm đạt yêu cầu cơ bản, cần hoàn thiện thêm các bước tính toán.";
+            }
+        }
+        catch (Exception ex) when (ex is not ServiceUnavailableException and not BadRequestException)
+        {
+            logger.LogError(ex, "[EvaluateSingle] Failed to evaluate via AI Python Service");
+            throw new ServiceUnavailableException("Không thể kết nối đến AI Service để chấm bài tự luận.");
         }
 
-        foreach (var step in rubric.Steps)
-        {
-            var (status, score, feedback) = EvaluateStep(step, answer, input.StudentSteps, detectedAlternativeMethod);
-            totalAwarded += score;
-            stepResults.Add(new StepEvaluationResultDto(
-                StepNumber: step.StepNumber,
-                Description: step.Description,
-                MaxScore: step.MaxScore,
-                AwardedScore: score,
-                Status: status,
-                Feedback: feedback));
-
-            logger.LogDebug("[EvaluateSingle] Step {StepNum}: Status={Status}, Awarded={Score}/{MaxScore}",
-                step.StepNumber, status, score, step.MaxScore);
-        }
-
-        var maxPossible = rubric.Steps.Sum(s => s.MaxScore);
+        var maxPossible = targetMaxScore;
         totalAwarded = Math.Clamp(totalAwarded, 0.0m, maxPossible);
-
-        var generalFeedback = totalAwarded >= (maxPossible * 0.8m)
-            ? "Bài làm rất tốt, lập luận chặt chẽ, trình bày rõ ràng từng bước."
-            : totalAwarded >= (maxPossible * 0.5m)
-                ? "Bài làm đạt yêu cầu cơ bản, cần chú ý tính toán chính xác và kết luận đầy đủ."
-                : "Bài làm còn thiếu nhiều bước quan trọng hoặc sai sót trong biến đổi công thức.";
 
         if (detectedAlternativeMethod)
         {
             generalFeedback = $"[Cách giải sáng tạo/khác barem]: Học sinh vận dụng phương pháp giải khác chuẩn xác. {generalFeedback}";
+        }
+
+        // 3. Persist AI evaluation result to DB (AiSuggestedScore & AiFeedbackJson)
+        if (input.AssignmentId.HasValue && input.QuestionId.HasValue)
+        {
+            try
+            {
+                var attempts = await assignmentRepository.GetAttemptsByAssignmentIdAsync(input.AssignmentId.Value, includeDetails: true, cancellationToken);
+                var activeAttempt = attempts.FirstOrDefault();
+                if (activeAttempt != null)
+                {
+                    var studentAnswer = activeAttempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == input.QuestionId.Value);
+                    var aiFeedbackSerialized = JsonSerializer.Serialize(stepResults, JsonOptions);
+
+                    if (studentAnswer == null)
+                    {
+                        studentAnswer = new StudentAnswer
+                        {
+                            AnswerId = Guid.NewGuid(),
+                            AttemptId = activeAttempt.AttemptId,
+                            QuestionId = input.QuestionId.Value,
+                            AnswerText = studentAnswerText,
+                            AiSuggestedScore = Math.Round(totalAwarded, 2),
+                            AiFeedbackJson = aiFeedbackSerialized,
+                            Score = Math.Round(totalAwarded, 2),
+                            Feedback = generalFeedback,
+                            GradingStatus = "AI_SUGGESTED",
+                            CreatedAt = DateTime.UtcNow
+                        };
+                        await assignmentRepository.AddStudentAnswerAsync(studentAnswer, cancellationToken);
+                        activeAttempt.StudentAnswers.Add(studentAnswer);
+                    }
+                    else
+                    {
+                        studentAnswer.AiSuggestedScore = Math.Round(totalAwarded, 2);
+                        studentAnswer.AiFeedbackJson = aiFeedbackSerialized;
+
+                        if (string.IsNullOrWhiteSpace(studentAnswer.AnswerText) || IsImageUrlOrBase64(studentAnswer.AnswerText))
+                        {
+                            studentAnswer.AnswerText = studentAnswerText;
+                        }
+
+                        // Only override official Score & Feedback if Teacher hasn't explicitly graded it yet
+                        if (!string.Equals(studentAnswer.GradingStatus, "TEACHER_GRADED", StringComparison.OrdinalIgnoreCase))
+                        {
+                            studentAnswer.Score = studentAnswer.AiSuggestedScore;
+                            studentAnswer.Feedback = generalFeedback;
+                            studentAnswer.GradingStatus = "AI_SUGGESTED";
+                        }
+
+                        assignmentRepository.UpdateStudentAnswer(studentAnswer);
+                    }
+
+                    await unitOfWork.SaveChangesAsync(cancellationToken);
+                    logger.LogInformation("[EvaluateSingle] Successfully persisted AI evaluation result to StudentAnswer in DB");
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "[EvaluateSingle] Failed to persist AI evaluation to DB (non-fatal)");
+            }
         }
 
         logger.LogInformation(
@@ -496,6 +942,7 @@ public sealed class EssayGradingService(
         foreach (var q in essayQuestions)
         {
             string answerText = string.Empty;
+            string? imageUrl = null;
             if (attempt is not null)
             {
                 var sa = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == q.QuestionId);
@@ -504,6 +951,7 @@ public sealed class EssayGradingService(
             else if (submission is not null)
             {
                 answerText = submission.Content ?? string.Empty;
+                imageUrl = submission.FileUrl;
             }
 
             var eval = await EvaluateSingleQuestionAsync(new EvaluateSingleQuestionInput(
@@ -511,6 +959,7 @@ public sealed class EssayGradingService(
                 QuestionId: q.QuestionId,
                 QuestionContent: q.Content,
                 StudentAnswerText: answerText,
+                ImageUrl: imageUrl,
                 SessionInfo: new SessionInfoDto(
                     LessonTitle: assignment.Lesson?.Title,
                     ChapterTitle: assignment.Class?.Subject?.SubjectName)), cancellationToken);
@@ -575,62 +1024,183 @@ public sealed class EssayGradingService(
             throw new KeyNotFoundException($"Assignment '{input.AssignmentId}' not found.");
         }
 
-        var submissions = await assignmentRepository.GetSubmissionsByAssignmentAsync(input.AssignmentId, cancellationToken);
-        var attempts = await assignmentRepository.GetAttemptsByAssignmentAsync(input.AssignmentId, false, cancellationToken);
-        var totalCount = Math.Max(submissions.Count, attempts.Count);
-        if (totalCount == 0) totalCount = 1;
+        var attempts = await assignmentRepository.GetAttemptsByAssignmentIdAsync(
+            input.AssignmentId, includeDetails: true, cancellationToken);
+
+        var targetAttempts = (attempts ?? [])
+            .Where(at => at.Status is AttemptStatuses.Submitted or AttemptStatuses.InProgress
+                || (input.IsRegrade && at.Status == AttemptStatuses.Graded))
+            .ToList();
+
+        var essayQuestions = assignment.Questions
+            .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        var totalCount = targetAttempts.Count > 0 ? targetAttempts.Count : 1;
+        var jobId = Guid.NewGuid();
+        var now = DateTime.UtcNow;
 
         logger.LogInformation(
-            "[BatchGrade] Found {SubmissionCount} submissions, {AttemptCount} attempts → TotalCount={TotalCount}",
-            submissions.Count, attempts.Count, totalCount);
+            "[BatchGrade] Dispatching for {AttemptCount} attempts x {EssayCount} essay questions",
+            targetAttempts.Count, essayQuestions.Count);
 
-        var jobId = Guid.NewGuid();
+        // Dispatch real Outbox messages for each attempt x essay question
+        var totalMessages = 0;
+        if (targetAttempts.Count > 0 && essayQuestions.Count > 0)
+        {
+            foreach (var attempt in targetAttempts)
+            {
+                foreach (var essayQ in essayQuestions)
+                {
+                    var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
+                    var answerText = studentAnswer?.AnswerText ?? string.Empty;
+
+                    var steps = new List<EssayGradingStudentWorkStep>
+                    {
+                        new(StepIndex: 1, RawText: answerText, LatexContent: answerText, Confidence: 1.0m)
+                    };
+
+                    object? referenceMethodPayload = null;
+                    if (!string.IsNullOrWhiteSpace(essayQ.Rubric))
+                    {
+                        try
+                        {
+                            using var doc = JsonDocument.Parse(essayQ.Rubric);
+                            var root = doc.RootElement;
+
+                            // 1. If JSON already has "checkpoints" array
+                            if (root.ValueKind == JsonValueKind.Object &&
+                                (root.TryGetProperty("checkpoints", out var checkpointsEl) || root.TryGetProperty("Checkpoints", out checkpointsEl)))
+                            {
+                                referenceMethodPayload = JsonSerializer.Deserialize<object>(essayQ.Rubric);
+                            }
+                            // 2. Otherwise parse as standard RubricDto
+                            else
+                            {
+                                var parsedRubric = JsonSerializer.Deserialize<RubricDto>(
+                                    essayQ.Rubric,
+                                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+                                if (parsedRubric?.Steps != null && parsedRubric.Steps.Count > 0)
+                                {
+                                    referenceMethodPayload = new
+                                    {
+                                        checkpoints = parsedRubric.Steps.Select(s => new
+                                        {
+                                            step_order = s.StepNumber,
+                                            name = s.Description,
+                                            expected_outcome = s.SolutionKey ?? s.Description,
+                                            max_score = s.MaxScore,
+                                            criteria = s.Criteria ?? s.Description
+                                        }).ToList()
+                                    };
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            logger.LogWarning(ex, "[BatchGrade] Failed to parse question Rubric JSON for QuestionId={QuestionId}", essayQ.QuestionId);
+                        }
+                    }
+
+                    var queueMessage = new EssayGradingBatchQueueMessage(
+                        SchemaVersion: 1,
+                        MessageId: Guid.NewGuid(),
+                        JobId: jobId,
+                        JobType: "ai.essay.grading",
+                        SubmissionId: attempt.AttemptId.ToString(),
+                        QuestionId: essayQ.QuestionId.ToString(),
+                        Subject: assignment.Class?.Subject?.SubjectName ?? "Toán",
+                        Grade: null,
+                        MaxPossibleScore: essayQ.Score,
+                        QuestionText: essayQ.Content,
+                        StudentWork: new EssayGradingStudentWork(
+                            SubmissionId: attempt.AttemptId.ToString(),
+                            QuestionId: essayQ.QuestionId.ToString(),
+                            OverallOcrConfidence: 1.0m,
+                            Steps: steps),
+                        Rubric: essayQ.Rubric,
+                        ReferenceMethod: referenceMethodPayload);
+
+                    var outboxMessage = new OutboxMessage
+                    {
+                        Id = Guid.NewGuid(),
+                        EventType = "EssayGradingRequested",
+                        AggregateId = attempt.AttemptId.ToString(),
+                        Payload = EssayGradingAiContract.Serialize(queueMessage),
+                        Status = OutboxMessageStatus.Pending,
+                        CreatedAt = now
+                    };
+
+                    await outboxRepository.AddAsync(outboxMessage, cancellationToken);
+                    totalMessages++;
+                }
+            }
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+
+        logger.LogInformation(
+            "[BatchGrade] Dispatched {TotalMessages} Outbox messages for JobId={JobId}, AssignmentId={AssignmentId}",
+            totalMessages, jobId, input.AssignmentId);
+
         var initialStatus = new BatchGradeJobStatusDto(
             JobId: jobId,
             AssignmentId: input.AssignmentId,
-            Status: "PROCESSING",
+            Status: totalMessages > 0 ? "PROCESSING" : "COMPLETED",
             CompletedCount: 0,
             TotalCount: totalCount,
             ProgressPercentage: 0,
-            StartedAt: DateTime.UtcNow,
-            CompletedAt: null);
+            StartedAt: now,
+            CompletedAt: totalMessages == 0 ? now : null);
 
         BatchJobs[jobId] = initialStatus;
 
-        // Process batch in background task
-        _ = Task.Run(async () =>
+        if (totalMessages > 0)
         {
-            try
+            // Poll DB every 3s to count truly graded attempts for accurate progress
+            _ = Task.Run(async () =>
             {
-                logger.LogDebug("[BatchGrade] Background worker started for job {JobId}", jobId);
-                for (int i = 0; i < totalCount; i++)
+                try
                 {
-                    await Task.Delay(150); // Simulate background processing per student
-                    var current = i + 1;
-                    var pct = (int)Math.Round((double)current / totalCount * 100);
-
-                    BatchJobs[jobId] = initialStatus with
+                    var deadline = DateTime.UtcNow.AddMinutes(30);
+                    while (DateTime.UtcNow < deadline)
                     {
-                        CompletedCount = current,
-                        ProgressPercentage = pct,
-                        Status = current == totalCount ? "COMPLETED" : "PROCESSING",
-                        CompletedAt = current == totalCount ? DateTime.UtcNow : null
-                    };
+                        await Task.Delay(TimeSpan.FromSeconds(3));
 
-                    logger.LogDebug("[BatchGrade] Job {JobId} progress: {Current}/{Total} ({Pct}%)",
-                        jobId, current, totalCount, pct);
+                        using var scope = serviceScopeFactory.CreateScope();
+                        var repo = scope.ServiceProvider.GetRequiredService<IAssignmentRepository>();
+                        var latestAttempts = await repo.GetAttemptsByAssignmentIdAsync(
+                            input.AssignmentId, includeDetails: false, CancellationToken.None);
+
+                        var gradedCount = latestAttempts.Count(at => at.Status == AttemptStatuses.Graded);
+                        var pct = (int)Math.Round((double)gradedCount / totalCount * 100);
+                        var isCompleted = gradedCount >= totalCount;
+
+                        BatchJobs[jobId] = initialStatus with
+                        {
+                            CompletedCount = gradedCount,
+                            ProgressPercentage = Math.Min(pct, 100),
+                            Status = isCompleted ? "COMPLETED" : "PROCESSING",
+                            CompletedAt = isCompleted ? DateTime.UtcNow : null
+                        };
+
+                        logger.LogDebug("[BatchGrade] Job {JobId} DB poll: {Graded}/{Total} graded", jobId, gradedCount, totalCount);
+
+                        if (isCompleted) break;
+                    }
+
+                    logger.LogInformation(
+                        "[BatchGrade] COMPLETED — JobId={JobId}, AssignmentId={AssignmentId}, Total={Total}",
+                        jobId, input.AssignmentId, totalCount);
                 }
-
-                logger.LogInformation(
-                    "[BatchGrade] COMPLETED — JobId={JobId}, AssignmentId={AssignmentId}, Total={Total}",
-                    jobId, input.AssignmentId, totalCount);
-            }
-            catch (Exception ex)
-            {
-                logger.LogError(ex, "[BatchGrade] FAILED — JobId={JobId}, Error={Error}", jobId, ex.Message);
-                BatchJobs[jobId] = initialStatus with { Status = "FAILED" };
-            }
-        });
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "[BatchGrade] FAILED polling — JobId={JobId}, Error={Error}", jobId, ex.Message);
+                    BatchJobs[jobId] = initialStatus with { Status = "FAILED" };
+                }
+            });
+        }
 
         return initialStatus;
     }
@@ -639,6 +1209,72 @@ public sealed class EssayGradingService(
     {
         BatchJobs.TryGetValue(jobId, out var status);
         return Task.FromResult(status);
+    }
+
+    public Task<BatchGradeJobStatusDto> CreateJobStatusAsync(Guid assignmentId, int totalSubmissionsQueued, CancellationToken cancellationToken = default)
+    {
+        var jobId = Guid.NewGuid();
+        var now = DateTime.UtcNow;
+        var totalCount = totalSubmissionsQueued > 0 ? totalSubmissionsQueued : 1;
+
+        var initialStatus = new BatchGradeJobStatusDto(
+            JobId: jobId,
+            AssignmentId: assignmentId,
+            Status: totalSubmissionsQueued > 0 ? "PROCESSING" : "COMPLETED",
+            CompletedCount: 0,
+            TotalCount: totalCount,
+            ProgressPercentage: 0,
+            StartedAt: now,
+            CompletedAt: totalSubmissionsQueued == 0 ? now : null);
+
+        BatchJobs[jobId] = initialStatus;
+
+        if (totalSubmissionsQueued > 0)
+        {
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    var deadline = DateTime.UtcNow.AddMinutes(30);
+                    while (DateTime.UtcNow < deadline)
+                    {
+                        await Task.Delay(TimeSpan.FromSeconds(3));
+
+                        using var scope = serviceScopeFactory.CreateScope();
+                        var repo = scope.ServiceProvider.GetRequiredService<IAssignmentRepository>();
+                        var latestAttempts = await repo.GetAttemptsByAssignmentIdAsync(
+                            assignmentId, includeDetails: false, CancellationToken.None);
+
+                        var gradedCount = latestAttempts.Count(at => at.Status == AttemptStatuses.Graded);
+                        var pct = (int)Math.Round((double)gradedCount / totalCount * 100);
+                        var isCompleted = gradedCount >= totalCount;
+
+                        BatchJobs[jobId] = initialStatus with
+                        {
+                            CompletedCount = gradedCount,
+                            ProgressPercentage = Math.Min(pct, 100),
+                            Status = isCompleted ? "COMPLETED" : "PROCESSING",
+                            CompletedAt = isCompleted ? DateTime.UtcNow : null
+                        };
+
+                        logger.LogDebug("[BatchGrade] Job {JobId} DB poll: {Graded}/{Total} graded", jobId, gradedCount, totalCount);
+
+                        if (isCompleted) break;
+                    }
+
+                    logger.LogInformation(
+                        "[BatchGrade] COMPLETED — JobId={JobId}, AssignmentId={AssignmentId}, Total={Total}",
+                        jobId, assignmentId, totalCount);
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "[BatchGrade] FAILED polling — JobId={JobId}", jobId);
+                    BatchJobs[jobId] = initialStatus with { Status = "FAILED" };
+                }
+            });
+        }
+
+        return Task.FromResult(initialStatus);
     }
 
     public async Task<PublishGradesResultDto> PublishGradesAsync(PublishGradesInput input, CancellationToken cancellationToken = default)
@@ -684,167 +1320,249 @@ public sealed class EssayGradingService(
 
     #region Private Helper Methods
 
-    private static List<RubricStepDto> GenerateRubricStepsFromCurriculum(
-        string questionContent,
-        decimal maxScore,
-        SessionInfoDto? sessionInfo)
+    private static List<RubricStepDto> MapCheckpointsToSteps(
+        IReadOnlyList<SemanticCheckpointAiDto> checkpoints,
+        decimal maxScore)
     {
-        var lesson = sessionInfo?.LessonTitle?.ToLowerInvariant() ?? string.Empty;
-        var chapter = sessionInfo?.ChapterTitle?.ToLowerInvariant() ?? string.Empty;
-        var content = questionContent.ToLowerInvariant();
+        var generatedSteps = new List<RubricStepDto>();
+        if (checkpoints == null || checkpoints.Count == 0) return generatedSteps;
 
-        // 1. Check for Equation / Inequation / Quadratic
-        if (lesson.Contains("phương trình") || content.Contains("phương trình") || content.Contains("x^2") || content.Contains("bậc hai"))
+        bool aiCalculatedScores = checkpoints.All(c => c.MaxScore.HasValue && c.MaxScore.Value > 0);
+
+        if (aiCalculatedScores)
         {
-            var s1 = Math.Round(maxScore * 0.25m, 1);
-            var s2 = Math.Round(maxScore * 0.35m, 1);
-            var s3 = Math.Round(maxScore * 0.25m, 1);
-            var s4 = Math.Round(maxScore - (s1 + s2 + s3), 1);
-
-            return
-            [
-                new(1, "Nêu điều kiện xác định của phương trình (nếu có căn thức, phân thức)", s1, @"x \ge x_0 \text{ hoặc } D = \mathbb{R}", "Điều kiện xác định"),
-                new(2, "Biến đổi đại số: chuyển vế, bình phương hai vế hoặc đặt ẩn phụ", s2, @"f(x)^2 = g(x)^2 \text{ hoặc quy về bậc hai}", "Biến đổi tương đương/hệ quả"),
-                new(3, "Giải phương trình bậc hai thu được để tìm nghiệm", s3, @"\Delta = b^2 - 4ac, x_1, x_2", "Tính toán nghiệm"),
-                new(4, "Đối chiếu điều kiện xác định và kết luận tập nghiệm S", s4, @"S = \{x_1, \dots\}", "Đối chiếu & kết luận")
-            ];
-        }
-
-        // 2. Check for Geometry / Trigonometry
-        if (lesson.Contains("hệ thức lượng") || lesson.Contains("tam giác") || content.Contains("tam giác") || content.Contains("sin") || content.Contains("cos"))
-        {
-            var s1 = Math.Round(maxScore * 0.30m, 1);
-            var s2 = Math.Round(maxScore * 0.40m, 1);
-            var s3 = Math.Round(maxScore - (s1 + s2), 1);
-
-            return
-            [
-                new(1, "Áp dụng đúng định lý Sin / Cosin hoặc công thức tính diện tích SGK", s1, @"a^2 = b^2 + c^2 - 2bc\cos A \text{ hoặc } \frac{a}{\sin A} = 2R", "Công thức SGK"),
-                new(2, "Thay số đúng các dữ kiện đề bài và biến đổi đại số chính xác", s2, @"\cos A = \dots \implies \dots", "Thay số & tính toán"),
-                new(3, "Tính ra đáp số chính xác kèm đơn vị đo (độ, cm, cm2)", s3, @"\text{Kết luận góc/cạnh/diện tích}", "Kết luận bài toán")
-            ];
-        }
-
-        // 3. Check for Vectors
-        if (lesson.Contains("vectơ") || lesson.Contains("toạ độ") || content.Contains("vecto") || content.Contains("tọa độ"))
-        {
-            var s1 = Math.Round(maxScore * 0.35m, 1);
-            var s2 = Math.Round(maxScore * 0.35m, 1);
-            var s3 = Math.Round(maxScore - (s1 + s2), 1);
-
-            return
-            [
-                new(1, "Xác định toạ độ các vectơ hoặc biểu diễn vectơ theo hai vectơ cơ sở", s1, @"\vec{u} = (x; y)", "Biểu diễn vectơ"),
-                new(2, "Sử dụng tính chất tích vô hướng, độ dài vectơ hoặc quy tắc cộng/trừ", s2, @"\vec{u} \cdot \vec{v} = x_1 x_2 + y_1 y_2", "Công thức tích vô hướng"),
-                new(3, "Rút ra kết luận về tính vuông góc, độ dài hoặc toạ độ điểm cần tìm", s3, @"\text{Kết luận toạ độ điểm/vectơ}", "Kết luận chuẩn xác")
-            ];
-        }
-
-        // 4. Check for Propositions & Sets (Mệnh đề & Tập hợp)
-        if (lesson.Contains("mệnh đề") || lesson.Contains("tập hợp") || content.Contains("mệnh đề") || content.Contains("tập hợp"))
-        {
-            var s1 = Math.Round(maxScore * 0.40m, 1);
-            var s2 = Math.Round(maxScore * 0.40m, 1);
-            var s3 = Math.Round(maxScore - (s1 + s2), 1);
-
-            return
-            [
-                new(1, "Phát biểu chính xác mệnh đề phủ định hoặc xác định điều kiện của tập hợp", s1, @"\forall x, P(x) \implies \exists x, \overline{P(x)}", "Định nghĩa chuẩn"),
-                new(2, "Lập luận tính đúng/sai bằng phản ví dụ hoặc chứng minh trực tiếp", s2, @"\text{Lập luận logic chuẩn SGK}", "Lập luận sư phạm"),
-                new(3, "Kết luận rõ ràng về giá trị chân lý hoặc biểu diễn tập nghiệm trên trục số", s3, @"\text{Kết luận đúng/sai hoặc } A \cap B", "Kết luận")
-            ];
-        }
-
-        // Default: Standard 3-step Rubric
-        var d1 = Math.Round(maxScore * 0.35m, 1);
-        var d2 = Math.Round(maxScore * 0.40m, 1);
-        var d3 = Math.Round(maxScore - (d1 + d2), 1);
-
-        return
-        [
-            new(1, "Xác định giả thiết, lập luận phương pháp giải và thiết lập công thức toán học phù hợp", d1, "Công thức chuẩn kiến thức SGK", "Thiết lập bài toán"),
-            new(2, "Thực hiện các bước biến đổi, tính toán đại số trung gian đúng đắn", d2, "Các bước suy luận logic", "Biến đổi logic"),
-            new(3, "Đưa ra kết quả cuối cùng chính xác, đối chiếu điều kiện và kết luận", d3, "Đáp số cuối cùng", "Kết luận đáp số")
-        ];
-    }
-
-    private static (string status, decimal score, string feedback) EvaluateStep(
-        RubricStepDto step,
-        string answer,
-        IReadOnlyList<string>? studentSteps,
-        bool isAlternativeMethod)
-    {
-        if (string.IsNullOrWhiteSpace(answer) && (studentSteps == null || studentSteps.Count == 0))
-        {
-            return ("failed", 0.0m, "Chưa thực hiện bước này.");
-        }
-
-        var normalizedAnswer = answer.ToLowerInvariant();
-        var keywords = ExtractKeywords(step.Description + " " + (step.Criteria ?? string.Empty));
-        int matchCount = 0;
-
-        foreach (var kw in keywords)
-        {
-            if (normalizedAnswer.Contains(kw))
+            for (int i = 0; i < checkpoints.Count; i++)
             {
-                matchCount++;
-            }
-        }
+                var c = checkpoints[i];
+                var stepName = !string.IsNullOrWhiteSpace(c.Name) ? c.Name : (!string.IsNullOrWhiteSpace(c.Description) ? c.Description : $"Bước {c.StepOrder}");
+                var solution = !string.IsNullOrWhiteSpace(c.ExpectedOutcome) ? c.ExpectedOutcome : c.SolutionKey;
 
-        // If student used a valid alternative method and has content
-        if (isAlternativeMethod && normalizedAnswer.Length > 20)
-        {
-            return ("passed", step.MaxScore, "Học sinh sử dụng phương pháp giải khác nhưng lập luận và biến đổi chuẩn xác (Đạt tối đa điểm).");
-        }
-
-        double matchRatio = keywords.Count > 0 ? (double)matchCount / keywords.Count : 0.7;
-
-        if (matchRatio >= 0.5 || normalizedAnswer.Contains("=") || normalizedAnswer.Contains(@"\"))
-        {
-            if (matchRatio >= 0.7 || normalizedAnswer.Length > 30)
-            {
-                return ("passed", step.MaxScore, "Thực hiện đầy đủ và chính xác bước này.");
+                generatedSteps.Add(new RubricStepDto(
+                    StepNumber: c.StepOrder > 0 ? c.StepOrder : i + 1,
+                    Description: stepName,
+                    MaxScore: c.MaxScore!.Value,
+                    SolutionKey: solution,
+                    Criteria: c.Criteria ?? stepName));
             }
 
-            var partialScore = Math.Round(step.MaxScore * 0.6m, 1);
-            return ("partial", partialScore, "Đã có ý tưởng và lập luận, nhưng chưa hoàn thiện đầy đủ chi tiết.");
+            return generatedSteps;
         }
 
-        return ("failed", 0.0m, "Chưa thấy lập luận hoặc kết quả của bước này trong bài làm.");
+        var rawTotal = checkpoints.Sum(c => (c.RelativeWeight.HasValue && c.RelativeWeight.Value > 0) ? c.RelativeWeight.Value
+            : ((c.MaxScore.HasValue && c.MaxScore.Value > 0) ? c.MaxScore.Value : 1.0m));
+        var ratio = maxScore / (rawTotal > 0 ? rawTotal : checkpoints.Count);
+        decimal accumulatedScore = 0.0m;
+
+        for (int i = 0; i < checkpoints.Count; i++)
+        {
+            var c = checkpoints[i];
+            var stepName = !string.IsNullOrWhiteSpace(c.Name) ? c.Name : (!string.IsNullOrWhiteSpace(c.Description) ? c.Description : $"Bước {c.StepOrder}");
+            var solution = !string.IsNullOrWhiteSpace(c.ExpectedOutcome) ? c.ExpectedOutcome : c.SolutionKey;
+
+            decimal stepScore;
+            if (i == checkpoints.Count - 1)
+            {
+                stepScore = Math.Round(maxScore - accumulatedScore, 2);
+            }
+            else
+            {
+                var raw = (c.RelativeWeight.HasValue && c.RelativeWeight.Value > 0) ? c.RelativeWeight.Value
+                    : ((c.MaxScore.HasValue && c.MaxScore.Value > 0) ? c.MaxScore.Value : 1.0m);
+                stepScore = Math.Round(raw * ratio, 2);
+                accumulatedScore += stepScore;
+            }
+
+            generatedSteps.Add(new RubricStepDto(
+                StepNumber: c.StepOrder > 0 ? c.StepOrder : i + 1,
+                Description: stepName,
+                MaxScore: stepScore,
+                SolutionKey: solution,
+                Criteria: c.Criteria ?? stepName));
+        }
+
+        return generatedSteps;
     }
 
-    private static bool DetectAlternativeValidSolution(string answer)
-    {
-        var lower = answer.ToLowerInvariant();
-        // Check for alternative valid methods like Viète, coordinate geometry, calculus, delta' etc.
-        return lower.Contains("vi-ét")
-            || lower.Contains("viet")
-            || lower.Contains("viète")
-            || lower.Contains("bất đẳng thức cô-si")
-            || lower.Contains("cauchy")
-            || lower.Contains("đạo hàm")
-            || lower.Contains("khảo sát hàm")
-            || lower.Contains("phương pháp toạ độ");
-    }
 
-    private static List<string> ExtractKeywords(string text)
-    {
-        var words = Regex.Split(text.ToLowerInvariant(), @"[\s,\.;:\(\)\[\]]+");
-        var stopWords = new HashSet<string> { "và", "hoặc", "của", "các", "có", "trong", "với", "được", "là", "để", "nếu", "thì", "đúng", "bài", "nêu" };
-        return words.Where(w => w.Length >= 2 && !stopWords.Contains(w)).Distinct().ToList();
-    }
 
     private async Task<Assignment?> FindAssignmentByRubricIdAsync(Guid rubricId, CancellationToken cancellationToken)
     {
-        // Try to query or find assignment whose rubric contains the ID
         var targetStr = rubricId.ToString();
-        // Since assignments are in DB, check published exams
         var publishedExams = await assignmentRepository.GetPublishedExamsForStudentAsync(Guid.Empty, cancellationToken);
-        var match = publishedExams.FirstOrDefault(a => !string.IsNullOrWhiteSpace(a.Rubric) && a.Rubric.Contains(targetStr));
+        var match = publishedExams.FirstOrDefault(a => a.Questions != null && a.Questions.Any(q => !string.IsNullOrWhiteSpace(q.Rubric) && q.Rubric.Contains(targetStr)));
         if (match is not null) return match;
 
-        // If not found in published, check if rubricId itself was passed as assignmentId
-        return await assignmentRepository.GetAssignmentByIdAsync(rubricId, false, false, cancellationToken);
+        return await assignmentRepository.GetAssignmentByIdAsync(rubricId, includeQuestions: true, asNoTracking: false, cancellationToken);
+    }
+
+    public async Task<BatchRubricGenerateResultDto> GenerateRubricsBatchAsync(
+        BatchRubricGenerateInput input,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        Guid? parsedJobId = ParseGuidNullable(input.JobId);
+        Guid? parsedAssignmentId = ParseGuidNullable(input.AssignmentId);
+        var parsedQuestionIds = input.QuestionIds?
+            .Select(ParseGuidNullable)
+            .Where(g => g.HasValue)
+            .Select(g => g!.Value)
+            .ToList();
+
+        if (!parsedJobId.HasValue && !parsedAssignmentId.HasValue)
+        {
+            throw new BadRequestException("Phải cung cấp JobId hoặc AssignmentId để tạo Barem hàng loạt.");
+        }
+
+        var batchJobId = Guid.NewGuid();
+        var now = DateTime.UtcNow;
+        var questionsToProcess = new List<(Guid QuestionId, string Content, decimal Score)>();
+
+        string? batchSubject = "Toán";
+        int batchGrade = 10;
+        string? batchTopic = null;
+
+        if (parsedJobId.HasValue)
+        {
+            var job = await examImportJobRepository.GetByIdAsync(parsedJobId.Value, asNoTracking: true, cancellationToken);
+            if (job is null || job.IsDeleted)
+            {
+                throw new NotFoundException("Không tìm thấy tiến trình nhập đề thi.");
+            }
+
+            batchTopic = job.ExamName;
+
+            var parsedResult = await ExamImportResultLoader.LoadAndParseResultAsync(
+                job, objectStorageService, string.Empty, logger, cancellationToken);
+
+            var corrections = await examImportJobRepository.GetCorrectionsByJobIdAsync(parsedJobId.Value, cancellationToken);
+            var mergedQuestions = ExamImportResultLoader.MergeQuestionsWithCorrections(
+                parsedJobId.Value,
+                parsedResult.Questions ?? [],
+                corrections,
+                logger,
+                parsedResult.ReviewIssues,
+                parsedResult.Blocks);
+
+            var essayQuestions = mergedQuestions
+                .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            if (parsedQuestionIds != null && parsedQuestionIds.Count > 0)
+            {
+                essayQuestions = essayQuestions
+                    .Where(q => parsedQuestionIds.Contains(q.QuestionId))
+                    .ToList();
+            }
+
+            questionsToProcess.AddRange(essayQuestions.Select(q => (q.QuestionId, q.Content, q.Score)));
+        }
+
+        else if (parsedAssignmentId.HasValue)
+        {
+            var assignment = await assignmentRepository.GetAssignmentByIdAsync(
+                parsedAssignmentId.Value, includeQuestions: true, asNoTracking: true, cancellationToken);
+            if (assignment is null || assignment.IsDeleted)
+            {
+                throw new NotFoundException("Không tìm thấy bài thi.");
+            }
+
+            batchTopic = assignment.Title;
+
+            var essayQuestions = assignment.Questions
+                .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            if (parsedQuestionIds != null && parsedQuestionIds.Count > 0)
+            {
+                essayQuestions = essayQuestions
+                    .Where(q => parsedQuestionIds.Contains(q.QuestionId))
+                    .ToList();
+            }
+
+            questionsToProcess.AddRange(essayQuestions.Select(q => (q.QuestionId, q.Content, q.Score)));
+        }
+
+        if (questionsToProcess.Count == 0)
+        {
+            return new BatchRubricGenerateResultDto(
+                BatchJobId: batchJobId,
+                JobId: parsedJobId,
+                AssignmentId: parsedAssignmentId,
+                TotalQuestions: 0,
+                Status: "COMPLETED",
+                Message: "Không tìm thấy câu hỏi tự luận nào cần tạo Barem.");
+        }
+
+        var payloadObj = new
+        {
+            batchJobId = batchJobId,
+            jobId = parsedJobId,
+            assignmentId = parsedAssignmentId,
+            subject = batchSubject,
+            grade = batchGrade,
+            topic = batchTopic,
+            questions = questionsToProcess.Select(item => new
+            {
+                questionId = item.QuestionId,
+                questionContent = item.Content,
+                maxScore = item.Score
+            }).ToList()
+        };
+
+        var outboxMessage = new OutboxMessage
+        {
+            Id = Guid.NewGuid(),
+            EventType = "RubricBatchGenerateRequested",
+            AggregateId = (parsedJobId ?? parsedAssignmentId ?? batchJobId).ToString(),
+            Payload = JsonSerializer.Serialize(payloadObj, JsonOptions),
+            Status = OutboxMessageStatus.Pending,
+            CreatedAt = now
+        };
+
+        await outboxRepository.AddAsync(outboxMessage, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Enqueued {Count} rubric generation messages for BatchJobId={BatchJobId}, JobId={JobId}, AssignmentId={AssignmentId}",
+            questionsToProcess.Count, batchJobId, input.JobId, input.AssignmentId);
+
+        return new BatchRubricGenerateResultDto(
+            BatchJobId: batchJobId,
+            JobId: parsedJobId,
+            AssignmentId: parsedAssignmentId,
+            TotalQuestions: questionsToProcess.Count,
+            Status: "QUEUED",
+            Message: $"Hệ thống đang tiến hành tạo Barem AI cho {questionsToProcess.Count} câu tự luận. Kết quả sẽ tự động cập nhật khi hoàn tất.");
+    }
+
+    private static Guid? ParseGuidNullable(object? obj)
+    {
+        if (obj is null) return null;
+        if (obj is Guid g) return g;
+        if (obj is JsonElement elem)
+        {
+            if (elem.ValueKind == JsonValueKind.String && Guid.TryParse(elem.GetString(), out var parsedStr))
+                return parsedStr;
+            return null;
+        }
+        var str = obj.ToString();
+        if (!string.IsNullOrWhiteSpace(str) && Guid.TryParse(str, out var parsed))
+            return parsed;
+        return null;
+    }
+    private static bool IsImageUrlOrBase64(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var trimmed = text.Trim();
+        if (trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+        var ext = System.IO.Path.GetExtension(trimmed).ToLowerInvariant();
+        return ext is ".png" or ".jpg" or ".jpeg" or ".webp" or ".bmp";
     }
 
     #endregion

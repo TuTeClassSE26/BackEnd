@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 
 namespace TuteClass.Infrastructure.Messaging;
 
@@ -204,6 +205,10 @@ public sealed class EssayGradingRabbitMqConsumer(
 
         channel.QueueDeclare(settings.EssayGradingEventQueueName, durable: true, exclusive: false, autoDelete: false, arguments: null);
         channel.QueueBind(settings.EssayGradingEventQueueName, settings.EventExchangeName, settings.EssayGradingEventRoutingKey);
+        channel.QueueBind(settings.EssayGradingEventQueueName, settings.EventExchangeName, EssayGradingAiContract.RubricBatchCompletedRoutingKey);
+        channel.QueueBind(settings.EssayGradingEventQueueName, settings.CommandExchangeName, EssayGradingAiContract.RubricBatchCompletedRoutingKey);
+        channel.QueueBind(settings.EssayGradingEventQueueName, settings.EventExchangeName, EssayGradingAiContract.SubmissionGradingCompletedRoutingKey);
+        channel.QueueBind(settings.EssayGradingEventQueueName, settings.CommandExchangeName, EssayGradingAiContract.SubmissionGradingCompletedRoutingKey);
 
         channel.QueueDeclare(
             settings.EssayGradingEventRetryQueueName,

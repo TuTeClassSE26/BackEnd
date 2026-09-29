@@ -64,9 +64,14 @@ public class EssayGradingEventServiceTests
         mockAssignmentRepo.Setup(r => r.GetAttemptByIdAsync(attemptId, true, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync(attempt);
 
+        var mockExamImportRepo = new Mock<IExamImportJobRepository>();
+        var mockRealtimePublisher = new Mock<INotificationRealtimePublisher>();
+
         var service = new EssayGradingEventService(
             mockAssignmentRepo.Object,
+            mockExamImportRepo.Object,
             mockProcessedRepo.Object,
+            mockRealtimePublisher.Object,
             mockUnitOfWork.Object,
             NullLogger<EssayGradingEventService>.Instance);
 

@@ -12,7 +12,11 @@ public static class EssayGradingAiContract
     public const string ProgressRoutingKey = "essay.grading.progressed.v1";
     public const string CompletedRoutingKey = "essay.grading.completed.v1";
     public const string FailedRoutingKey = "essay.grading.failed.v1";
+    public const string SubmissionGradingCompletedRoutingKey = "submission.grading.completed.v1";
     public const string EventBindingPattern = "essay.grading.*.v1";
+
+    public const string RubricBatchRequestedRoutingKey = "rubric.generate.batch";
+    public const string RubricBatchCompletedRoutingKey = "rubric.generate.batch.completed";
 
     public static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -26,3 +30,24 @@ public static class EssayGradingAiContract
     public static T? Deserialize<T>(string json)
         => JsonSerializer.Deserialize<T>(json, JsonOptions);
 }
+
+public sealed record RubricBatchCompletedEventItem(
+    [property: JsonPropertyName("questionId")] string QuestionId,
+    [property: JsonPropertyName("rubricId")] string? RubricId,
+    [property: JsonPropertyName("isOfficial")] bool IsOfficial,
+    [property: JsonPropertyName("coreConcept")] string? CoreConcept,
+    [property: JsonPropertyName("finalAnswer")] string? FinalAnswer,
+    [property: JsonPropertyName("strategySteps")] IReadOnlyList<string>? StrategySteps,
+    [property: JsonPropertyName("commonPitfalls")] IReadOnlyList<string>? CommonPitfalls,
+    [property: JsonPropertyName("methods")] IReadOnlyList<SolutionMethodAiDto>? Methods);
+
+public sealed record RubricBatchCompletedEvent(
+    [property: JsonPropertyName("eventId")] Guid EventId,
+    [property: JsonPropertyName("batchJobId")] Guid BatchJobId,
+    [property: JsonPropertyName("jobId")] Guid? JobId,
+    [property: JsonPropertyName("assignmentId")] Guid? AssignmentId,
+    [property: JsonPropertyName("status")] string Status,
+    [property: JsonPropertyName("totalCount")] int TotalCount,
+    [property: JsonPropertyName("successCount")] int SuccessCount,
+    [property: JsonPropertyName("rubrics")] IReadOnlyList<RubricBatchCompletedEventItem> Rubrics);
+

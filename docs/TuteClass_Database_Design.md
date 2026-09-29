@@ -1160,6 +1160,7 @@ Câu hỏi thuộc một `Assignment` (đặc biệt khi `IsExam = true`; bài t
 | AssignmentId | uuid FK | Bài chứa câu hỏi |
 | QuestionType | varchar(30) | MCQ, Essay, TrueFalse, ShortAnswer… |
 | Content | text | Nội dung câu hỏi |
+| Rubric | text null | Tiêu chí/thang điểm chi tiết dạng JSON cho câu tự luận (ESSAY) |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
 | IsDeleted | boolean | Xóa mềm |
@@ -1544,7 +1545,8 @@ Lưu **chỉnh sửa của giáo viên** trên từng câu AI (không ghi đè `
 | JobId | uuid FK | Job import |
 | QuestionId | uuid | Id câu trong `result.json` (không phải `AssignmentQuestions.QuestionId`) |
 | Content | text | Nội dung câu đã sửa |
-| QuestionType | varchar(30) | Thường `MCQ` |
+| QuestionType | varchar(30) | Thường `MCQ`, `ESSAY` |
+| Rubric | text null | JSON Rubric chấm tự luận được điều chỉnh trong quá trình review |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
 | ChoicesJson | text | JSON options: OptionId, Content, IsCorrect, OrderIndex |

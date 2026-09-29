@@ -71,7 +71,11 @@ public sealed record TeacherGradingAnswerDto(
     string? AnswerText,
     decimal? Score,
     string? Comment,
-    IReadOnlyList<TeacherGradingAttachmentDto> Attachments);
+    IReadOnlyList<TeacherGradingAttachmentDto> Attachments,
+    decimal? AiSuggestedScore = null,
+    string? AiFeedbackJson = null,
+    string? GradingStatus = null,
+    string? GradedBy = null);
 
 public sealed record TeacherGradingAttachmentDto(
     Guid AttachmentId,
@@ -90,7 +94,11 @@ public sealed record SaveTeacherAttemptGradesInput(
 public sealed record SaveTeacherQuestionGradeInput(
     Guid QuestionId,
     decimal? Score,
-    string? Comment);
+    string? Comment,
+    decimal? AiSuggestedScore = null,
+    string? AiFeedbackJson = null,
+    string? GradingStatus = null,
+    string? GradedBy = null);
 
 public sealed record TeacherAttemptGradeResultDto(
     Guid AttemptId,

@@ -1,12 +1,15 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.EssayGrading;
 using TuteClass.Application.Services.EssayGrading.Models;
 
 namespace TuteClass.API.Controllers;
 
 [ApiController]
-public sealed class EssayGradingController(IEssayGradingService essayGradingService) : ControllerBase
+public sealed class EssayGradingController(
+    IEssayGradingService essayGradingService,
+    IAssignmentService assignmentService) : ControllerBase
 {
     // ==========================================
     // GROUP A: Submissions & Paper Answer OCR
@@ -48,6 +51,17 @@ public sealed class EssayGradingController(IEssayGradingService essayGradingServ
     {
         var result = await essayGradingService.GenerateRubricAsync(input, cancellationToken);
         return Ok(result);
+    }
+
+    [HttpPost("api/v1/rubrics/generate-batch")]
+    [HttpPost("api/rubrics/generate-batch")]
+    [ProducesResponseType(typeof(BatchRubricGenerateResultDto), StatusCodes.Status202Accepted)]
+    public async Task<ActionResult<BatchRubricGenerateResultDto>> GenerateRubricsBatch(
+        [FromBody] BatchRubricGenerateInput input,
+        CancellationToken cancellationToken)
+    {
+        var result = await essayGradingService.GenerateRubricsBatchAsync(input, cancellationToken);
+        return Accepted(result);
     }
 
     [HttpPost("api/v1/rubrics")]
@@ -151,7 +165,14 @@ public sealed class EssayGradingController(IEssayGradingService essayGradingServ
         [FromBody] StartBatchGradeJobInput input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.StartBatchGradeJobAsync(input, cancellationToken);
+        // Delegate to the real implementation in IAssignmentService which handles
+        // image attachments, OCR, presigned URLs, and Outbox dispatch correctly.
+        var batchResult = await assignmentService.BatchGradeClassWithAiAsync(
+            input.AssignmentId, cancellationToken);
+
+        // Wrap into a job-tracking DTO for the Frontend polling contract.
+        var result = await essayGradingService.CreateJobStatusAsync(
+            input.AssignmentId, batchResult.TotalSubmissionsQueued, cancellationToken);
         return Ok(result);
     }
 

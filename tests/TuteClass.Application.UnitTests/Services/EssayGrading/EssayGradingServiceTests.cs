@@ -2,6 +2,7 @@ using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Moq;
 using System.Text.Json;
+using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.EssayGrading;
@@ -10,12 +11,15 @@ using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Enums;
 using Xunit;
 
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
+
 namespace TuteClass.Application.UnitTests.Services.EssayGrading;
 
 public sealed class EssayGradingServiceTests
 {
     private readonly Mock<IAssignmentRepository> _assignmentRepositoryMock = new();
     private readonly Mock<IUnitOfWork> _unitOfWorkMock = new();
+    private readonly Mock<IEssayGradingAiClient> _aiClientMock = new();
     private readonly Mock<ILogger<EssayGradingService>> _loggerMock = new();
     private readonly EssayGradingService _sut;
 
@@ -25,11 +29,109 @@ public sealed class EssayGradingServiceTests
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
     };
 
+    private readonly Mock<IExamImportJobRepository> _examImportJobRepositoryMock = new();
+    private readonly Mock<IOutboxRepository> _outboxRepositoryMock = new();
+    private readonly Mock<IObjectStorageService> _objectStorageServiceMock = new();
+
     public EssayGradingServiceTests()
     {
+        _aiClientMock.Setup(x => x.GenerateRubricAsync(It.IsAny<GenerateRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((GenerateRubricAiRequest req, CancellationToken _) =>
+            {
+                var targetScore = req.MaxScore > 0 ? req.MaxScore : 10.0m;
+                var content = req.QuestionContent ?? string.Empty;
+                var is3Steps = content.Contains("tam giác") || content.Contains("vectơ") || content.Contains("mệnh đề") || content.Contains("dương");
+                var stepCount = is3Steps ? 3 : 4;
+                var stepScore = Math.Round(targetScore / stepCount, 2);
+                var lastStepScore = targetScore - (stepScore * (stepCount - 1));
+
+                var checkpoints = new List<SemanticCheckpointAiDto>
+                {
+                    new SemanticCheckpointAiDto(1, "điều kiện xác định & Sin / Cosin & toạ độ & mệnh đề", "x >= 0", true, 1.0m, stepScore),
+                    new SemanticCheckpointAiDto(2, "Biến đổi đại số", "f(x)", true, 1.0m, stepScore)
+                };
+
+                if (stepCount == 4)
+                {
+                    checkpoints.Add(new SemanticCheckpointAiDto(3, "Giải phương trình bậc hai", "x = 1", true, 1.0m, stepScore));
+                    checkpoints.Add(new SemanticCheckpointAiDto(4, "kết luận tập nghiệm", "S = {1}", true, 1.0m, lastStepScore));
+                }
+                else
+                {
+                    checkpoints.Add(new SemanticCheckpointAiDto(3, "kết luận", "Đáp số", true, 1.0m, lastStepScore));
+                }
+
+                return new GenerateRubricAiResponse(
+                    QuestionId: null,
+                    RawProblem: req.QuestionContent,
+                    MatchedChunkId: "chunk-1",
+                    SimilarityScore: 0.9m,
+                    CoreConcept: "Kiến thức Toán học",
+                    FinalAnswer: "Đáp số chuẩn",
+                    SolutionMethod: new SolutionMethodAiDto(
+                        MethodId: "M01",
+                        MethodName: "Phương pháp chuẩn",
+                        IsPrimary: true,
+                        Checkpoints: checkpoints
+                    )
+                );
+            });
+
+        _aiClientMock.Setup(x => x.EvaluateSingleQuestionAsync(It.IsAny<SingleQuestionGradingRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((SingleQuestionGradingRequest req, CancellationToken _) =>
+            {
+                var isAlternative = !string.IsNullOrWhiteSpace(req.StudentAnswerText) && req.StudentAnswerText.Contains("Vi-ét");
+                var isEmpty = string.IsNullOrWhiteSpace(req.StudentAnswerText) || req.StudentAnswerText.Contains("chưa nhập bài làm");
+                var score = isEmpty ? 0.0m : req.MaxScore;
+
+                return new SingleQuestionGradingResponse(
+                    Status: "COMPLETED",
+                    SubmissionId: req.SubmissionId,
+                    QuestionId: req.QuestionId,
+                    Result: new QuestionGradingEvaluationResult(
+                        DetectedMethodName: isAlternative ? "ALTERNATIVE" : "STANDARD",
+                        MethodMatchConfidence: 0.95m,
+                        MaxPossibleScore: req.MaxScore,
+                        SuggestedScore: score,
+                        ReviewStatus: "RESOLVED",
+                        StepEvaluations: new[]
+                        {
+                            new StepEvaluationDto(1, "S1", isEmpty ? "failed" : "passed", false, false, isEmpty ? req.MaxScore : 0.0m, isEmpty ? "Chưa thực hiện bước này" : "Thực hiện tốt", "LLM", "x=1", 0.95m)
+                        },
+                        TeacherReviewReasons: isEmpty ? new[] { "Bài làm còn thiếu nhiều bước quan trọng." } : Array.Empty<string>(),
+                        Tier1FullyResolved: true,
+                        LlmAdjudicationUsed: false,
+                        TokenUsage: 100,
+                        LatencyMs: 150
+                    )
+                );
+            });
+
+        _aiClientMock.Setup(x => x.OcrStudentAnswerAsync(It.IsAny<StudentOcrAiRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((StudentOcrAiRequest req, CancellationToken _) =>
+                new StudentOcrAiResponse(
+                    Status: "SUCCESS",
+                    RawText: "Bước 1: Giải phương trình 2x - 1 = 0 => x = 1/2",
+                    LatexContent: "x = 1/2",
+                    Confidence: 0.95m,
+                    StudentSteps: new[]
+                    {
+                        new StudentOcrAiStepDto(1, "Bước 1: Giải phương trình 2x - 1 = 0", "x = 1/2", 0.95m),
+                        new StudentOcrAiStepDto(2, "Bước 2: Biến đổi đại số", "2x = 1", 0.95m),
+                        new StudentOcrAiStepDto(3, "Bước 3: Kết luận tập nghiệm", "S = {1/2}", 0.95m)
+                    }
+                ));
+
+        var serviceScopeFactoryMock = new Mock<Microsoft.Extensions.DependencyInjection.IServiceScopeFactory>();
+
         _sut = new EssayGradingService(
             _assignmentRepositoryMock.Object,
+            _examImportJobRepositoryMock.Object,
+            _outboxRepositoryMock.Object,
             _unitOfWorkMock.Object,
+            _aiClientMock.Object,
+            _objectStorageServiceMock.Object,
+            serviceScopeFactoryMock.Object,
             _loggerMock.Object);
     }
 
@@ -137,7 +239,9 @@ public sealed class EssayGradingServiceTests
     public async Task SaveRubricAsync_WhenAssignmentFound_SavesAndReturnsRubric()
     {
         var assignmentId = Guid.NewGuid();
-        var assignment = new Assignment { AssignmentId = assignmentId, Title = "Đề kiểm tra" };
+        var questionId = Guid.NewGuid();
+        var question = new AssignmentQuestion { QuestionId = questionId, AssignmentId = assignmentId };
+        var assignment = new Assignment { AssignmentId = assignmentId, Title = "Đề kiểm tra", Questions = [question] };
 
         _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(assignmentId, true, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync(assignment);
@@ -145,7 +249,7 @@ public sealed class EssayGradingServiceTests
         var input = new SaveRubricInput(
             RubricId: null,
             AssignmentId: assignmentId,
-            QuestionId: null,
+            QuestionId: questionId,
             IsOfficial: true,
             SessionInfo: new SessionInfoDto(LessonTitle: "Bài kiểm tra"),
             Steps: [new(1, "Bước 1", 5.0m), new(2, "Bước 2", 5.0m)]);
@@ -156,12 +260,12 @@ public sealed class EssayGradingServiceTests
         result.IsOfficial.Should().BeTrue();
         result.TotalScore.Should().Be(10.0m);
         result.Steps.Should().HaveCount(2);
-        assignment.Rubric.Should().NotBeNullOrWhiteSpace("rubric JSON should be serialized to assignment entity");
+        question.Rubric.Should().NotBeNullOrWhiteSpace("rubric JSON should be serialized to question entity");
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
-    public async Task SaveRubricAsync_WhenAssignmentNotFound_ThrowsKeyNotFoundException()
+    public async Task SaveRubricAsync_WhenAssignmentNotFound_ThrowsNotFoundException()
     {
         _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(It.IsAny<Guid>(), true, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync((Assignment?)null);
@@ -170,7 +274,7 @@ public sealed class EssayGradingServiceTests
 
         var act = () => _sut.SaveRubricAsync(input);
 
-        await act.Should().ThrowAsync<KeyNotFoundException>();
+        await act.Should().ThrowAsync<NotFoundException>();
     }
 
     // ====================================================================
@@ -181,14 +285,16 @@ public sealed class EssayGradingServiceTests
     public async Task GetRubricAsync_WhenAssignmentHasValidJson_DeserializesCorrectly()
     {
         var assignmentId = Guid.NewGuid();
-        var rubric = new RubricDto(Guid.NewGuid(), assignmentId, null, true, null,
+        var questionId = Guid.NewGuid();
+        var rubric = new RubricDto(Guid.NewGuid(), assignmentId, questionId, true, null,
             [new(1, "Bước 1", 5m)], 5m, DateTime.UtcNow);
         var json = JsonSerializer.Serialize(rubric, JsonOpts);
 
+        var question = new AssignmentQuestion { QuestionId = questionId, AssignmentId = assignmentId, Rubric = json };
         _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(assignmentId, true, true, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Assignment { AssignmentId = assignmentId, Rubric = json });
+            .ReturnsAsync(new Assignment { AssignmentId = assignmentId, Questions = [question] });
 
-        var result = await _sut.GetRubricAsync(assignmentId);
+        var result = await _sut.GetRubricAsync(assignmentId, questionId);
 
         result.Should().NotBeNull();
         result!.IsOfficial.Should().BeTrue();
@@ -199,7 +305,7 @@ public sealed class EssayGradingServiceTests
     {
         var id = Guid.NewGuid();
         _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(id, true, true, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Assignment { AssignmentId = id, Rubric = null });
+            .ReturnsAsync(new Assignment { AssignmentId = id });
 
         var result = await _sut.GetRubricAsync(id);
         result.Should().BeNull();
@@ -209,10 +315,12 @@ public sealed class EssayGradingServiceTests
     public async Task GetRubricAsync_WhenInvalidJson_LogsWarningReturnsNull()
     {
         var id = Guid.NewGuid();
+        var qId = Guid.NewGuid();
+        var question = new AssignmentQuestion { QuestionId = qId, Rubric = "{{invalid json}}" };
         _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(id, true, true, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Assignment { AssignmentId = id, Rubric = "{{invalid json}}" });
+            .ReturnsAsync(new Assignment { AssignmentId = id, Questions = [question] });
 
-        var result = await _sut.GetRubricAsync(id);
+        var result = await _sut.GetRubricAsync(id, qId);
         result.Should().BeNull();
     }
 
@@ -225,12 +333,19 @@ public sealed class EssayGradingServiceTests
     {
         var rubricId = Guid.NewGuid();
         var assignmentId = Guid.NewGuid();
+        var questionId = Guid.NewGuid();
+        var question = new AssignmentQuestion
+        {
+            QuestionId = questionId,
+            AssignmentId = assignmentId,
+            Rubric = $"{{\"rubricId\":\"{rubricId}\",\"assignmentId\":\"{assignmentId}\",\"questionId\":\"{questionId}\",\"isOfficial\":false,\"steps\":[]}}"
+        };
         var assignment = new Assignment
         {
             AssignmentId = assignmentId,
             Title = "Kiểm tra 15 phút",
             Status = "Published",
-            Rubric = $"{{\"rubricId\":\"{rubricId}\",\"assignmentId\":\"{assignmentId}\",\"isOfficial\":false,\"steps\":[]}}"
+            Questions = [question]
         };
 
         _assignmentRepositoryMock.Setup(r => r.GetPublishedExamsForStudentAsync(Guid.Empty, It.IsAny<CancellationToken>()))
@@ -256,10 +371,17 @@ public sealed class EssayGradingServiceTests
     {
         var rubricId = Guid.NewGuid();
         var assignmentId = Guid.NewGuid();
+        var questionId = Guid.NewGuid();
+        var question = new AssignmentQuestion
+        {
+            QuestionId = questionId,
+            AssignmentId = assignmentId,
+            Rubric = $"{{\"rubricId\":\"{rubricId}\",\"assignmentId\":\"{assignmentId}\",\"questionId\":\"{questionId}\",\"isOfficial\":false,\"steps\":[]}}"
+        };
         var assignment = new Assignment
         {
             AssignmentId = assignmentId,
-            Rubric = $"{{\"rubricId\":\"{rubricId}\",\"assignmentId\":\"{assignmentId}\",\"isOfficial\":false,\"steps\":[]}}"
+            Questions = [question]
         };
 
         _assignmentRepositoryMock.Setup(r => r.GetPublishedExamsForStudentAsync(Guid.Empty, It.IsAny<CancellationToken>()))
@@ -516,18 +638,17 @@ public sealed class EssayGradingServiceTests
     public async Task StartBatchGradeJobAsync_CreatesJobAndReturnsProcessingStatus()
     {
         var assignmentId = Guid.NewGuid();
+        var essayQuestion = new AssignmentQuestion { QuestionId = Guid.NewGuid(), QuestionType = "ESSAY", Score = 10 };
         _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(assignmentId, true, false, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Assignment { AssignmentId = assignmentId });
-        _assignmentRepositoryMock.Setup(r => r.GetSubmissionsByAssignmentAsync(assignmentId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync([new AssignmentSubmission(), new AssignmentSubmission()]);
-        _assignmentRepositoryMock.Setup(r => r.GetAttemptsByAssignmentAsync(assignmentId, false, It.IsAny<CancellationToken>()))
-            .ReturnsAsync([]);
+            .ReturnsAsync(new Assignment { AssignmentId = assignmentId, Questions = [essayQuestion] });
+        _assignmentRepositoryMock.Setup(r => r.GetAttemptsByAssignmentIdAsync(assignmentId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new AssignmentAttempt { AttemptId = Guid.NewGuid(), Status = AttemptStatuses.Submitted }]);
 
         var result = await _sut.StartBatchGradeJobAsync(new StartBatchGradeJobInput(assignmentId));
 
         result.JobId.Should().NotBeEmpty();
         result.Status.Should().Be("PROCESSING");
-        result.TotalCount.Should().Be(2);
+        result.TotalCount.Should().Be(1);
         result.CompletedCount.Should().Be(0);
         result.AssignmentId.Should().Be(assignmentId);
     }

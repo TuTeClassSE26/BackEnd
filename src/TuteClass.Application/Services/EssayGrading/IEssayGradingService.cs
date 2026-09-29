@@ -22,7 +22,11 @@ public interface IEssayGradingService
 
     Task<BatchGradeJobStatusDto> StartBatchGradeJobAsync(StartBatchGradeJobInput input, CancellationToken cancellationToken = default);
 
+    Task<BatchGradeJobStatusDto> CreateJobStatusAsync(Guid assignmentId, int totalSubmissionsQueued, CancellationToken cancellationToken = default);
+
     Task<BatchGradeJobStatusDto?> GetBatchJobStatusAsync(Guid jobId, CancellationToken cancellationToken = default);
 
     Task<PublishGradesResultDto> PublishGradesAsync(PublishGradesInput input, CancellationToken cancellationToken = default);
+
+    Task<BatchRubricGenerateResultDto> GenerateRubricsBatchAsync(BatchRubricGenerateInput input, CancellationToken cancellationToken = default);
 }

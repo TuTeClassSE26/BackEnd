@@ -15,4 +15,12 @@ public interface IEssayGradingEventService
     Task HandleFailedEventAsync(
         EssayGradingFailedEvent evt,
         CancellationToken cancellationToken = default);
+
+    Task HandleRubricBatchCompletedEventAsync(
+        RubricBatchCompletedEvent evt,
+        CancellationToken cancellationToken = default);
+
+    Task HandleSubmissionGradingCompletedEventAsync(
+        SubmissionGradingCompletedEvent evt,
+        CancellationToken cancellationToken = default);
 }

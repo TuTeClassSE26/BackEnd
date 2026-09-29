@@ -34,6 +34,18 @@ public sealed class EssayGradingEventMessageProcessor(IEssayGradingEventService 
                     cancellationToken);
                 break;
 
+            case EssayGradingAiContract.RubricBatchCompletedRoutingKey:
+                await eventService.HandleRubricBatchCompletedEventAsync(
+                    DeserializeRequired<RubricBatchCompletedEvent>(body),
+                    cancellationToken);
+                break;
+
+            case EssayGradingAiContract.SubmissionGradingCompletedRoutingKey:
+                await eventService.HandleSubmissionGradingCompletedEventAsync(
+                    DeserializeRequired<SubmissionGradingCompletedEvent>(body),
+                    cancellationToken);
+                break;
+
             default:
                 throw new InvalidOperationException($"Routing key '{routingKey}' is not supported by essay grading event processor.");
         }

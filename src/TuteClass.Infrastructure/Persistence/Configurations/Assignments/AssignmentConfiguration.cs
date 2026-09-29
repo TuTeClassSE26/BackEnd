@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Assignments;
 
@@ -15,7 +15,6 @@ public class AssignmentConfiguration : IEntityTypeConfiguration<Assignment>
         builder.Property(a => a.Title).HasMaxLength(255).IsRequired();
         builder.Property(a => a.Description);
         builder.Property(a => a.AssignmentType).HasMaxLength(50);
-        builder.Property(a => a.Rubric);
         builder.Property(a => a.AIGenerated)
             .HasColumnName("AI_Generated");
         builder.Property(a => a.TotalScore).HasPrecision(5, 2);

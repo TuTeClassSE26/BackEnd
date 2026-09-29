@@ -14,4 +14,17 @@ public interface IEssayGradingAiClient
     Task<SubmissionQuestionsGradingResponse> EvaluateSubmissionQuestionsAsync(
         SubmissionQuestionsGradingRequest request,
         CancellationToken cancellationToken = default);
+
+    Task<GenerateRubricAiResponse> GenerateRubricAsync(
+        GenerateRubricAiRequest request,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentOcrAiResponse> OcrStudentAnswerAsync(
+        StudentOcrAiRequest request,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> IngestOfficialRubricAsync(
+        IngestOfficialRubricAiRequest request,
+        CancellationToken cancellationToken = default);
 }
+

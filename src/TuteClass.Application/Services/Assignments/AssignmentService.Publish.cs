@@ -4,7 +4,9 @@ using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Validators;
 using TuteClass.Application.Services.Notifications.Outbox;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
+
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Enums;
 
@@ -131,6 +133,7 @@ public sealed partial class AssignmentService
                 Content = mq.Content,
                 Score = mq.Score,
                 OrderIndex = mq.OrderIndex,
+                Rubric = mq.Rubric,
                 CreatedAt = DateTime.UtcNow
             };
 
@@ -252,8 +255,41 @@ public sealed partial class AssignmentService
             ExamImportScoreRules.RequiredTotalScore,
             teacher.TeacherId);
 
+        // Sync all official rubrics of essay questions to AI Service Knowledge Base (pgvector RAG)
+        foreach (var q in assignment.Questions.Where(q => !string.IsNullOrWhiteSpace(q.Rubric)))
+        {
+            object? rubricObj = null;
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(q.Rubric!);
+                rubricObj = doc.RootElement.Clone();
+            }
+            catch
+            {
+                rubricObj = q.Rubric;
+            }
+
+            try
+            {
+                await essayGradingAiClient.IngestOfficialRubricAsync(
+                    new IngestOfficialRubricAiRequest(
+                        QuestionId: q.QuestionId.ToString(),
+                        RawProblem: q.Content ?? assignment.Title ?? string.Empty,
+                        IsOfficial: true,
+                        Subject: job.Subject?.SubjectName,
+                        Grade: int.TryParse(job.GradeId?.Replace("grade_", ""), out var g) ? g : null,
+                        Rubric: rubricObj),
+                    CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Failed to ingest official rubric to AI Service for QuestionId={QuestionId}", q.QuestionId);
+            }
+        }
+
         return ToPublishedResult(job, assignment);
     }
+
 
     private static void ValidatePublicationSettings(PublishExamInput input)
     {

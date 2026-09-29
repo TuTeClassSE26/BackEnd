@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace TuteClass.Application.Services.EssayGrading.Models;
 
 public sealed record RubricStepDto(
@@ -15,20 +17,38 @@ public sealed record SessionInfoDto(
     string? LessonTitle = null,
     string? LearningObjectives = null);
 
+public sealed record RubricMethodDto(
+    string MethodId,
+    string MethodName,
+    bool IsPrimary,
+    IReadOnlyList<RubricStepDto> Steps);
+
 public sealed record RubricDto(
     Guid RubricId,
-    Guid AssignmentId,
+    Guid? AssignmentId,
     Guid? QuestionId,
     bool IsOfficial,
     SessionInfoDto? SessionInfo,
     IReadOnlyList<RubricStepDto> Steps,
     decimal TotalScore,
-    DateTime UpdatedAt);
+    DateTime UpdatedAt,
+    string? CoreConcept = null,
+    string? FinalAnswer = null,
+    IReadOnlyList<string>? StrategySteps = null,
+    IReadOnlyList<string>? CommonPitfalls = null,
+    IReadOnlyList<RubricMethodDto>? Methods = null);
 
 public sealed record GenerateRubricInput(
     string QuestionContent,
     decimal MaxScore,
-    SessionInfoDto? SessionInfo);
+    SessionInfoDto? SessionInfo,
+    Guid? AssignmentId = null,
+    Guid? QuestionId = null,
+    string? TeacherFeedback = null,
+    object? CurrentRubric = null,
+    string? RawSolution = null,
+    string? ExistingSolutionKey = null);
+
 
 public sealed record SaveRubricInput(
     Guid? RubricId,
@@ -36,7 +56,12 @@ public sealed record SaveRubricInput(
     Guid? QuestionId,
     bool IsOfficial,
     SessionInfoDto? SessionInfo,
-    IReadOnlyList<RubricStepDto> Steps);
+    IReadOnlyList<RubricStepDto> Steps,
+    string? CoreConcept = null,
+    string? FinalAnswer = null,
+    IReadOnlyList<string>? StrategySteps = null,
+    IReadOnlyList<string>? CommonPitfalls = null,
+    IReadOnlyList<RubricMethodDto>? Methods = null);
 
 public sealed record ConfirmRubricInput(
     Guid RubricId,
@@ -58,10 +83,13 @@ public sealed record EvaluateSingleQuestionInput(
     Guid? AssignmentId,
     Guid? QuestionId,
     string QuestionContent,
-    string StudentAnswerText,
+    string? StudentAnswerText = null,
     IReadOnlyList<string>? StudentSteps = null,
     RubricDto? Rubric = null,
-    SessionInfoDto? SessionInfo = null);
+    SessionInfoDto? SessionInfo = null,
+    decimal? MaxScore = null,
+    string? ImageUrl = null,
+    string? ImageBase64 = null);
 
 public sealed record StepEvaluationResultDto(
     int StepNumber,
@@ -69,7 +97,9 @@ public sealed record StepEvaluationResultDto(
     decimal MaxScore,
     decimal AwardedScore,
     string Status, // "passed", "partial", "failed"
-    string Feedback);
+    string Feedback,
+    bool ConsequentialError = false,
+    bool IsFirstMeaningfulError = false);
 
 public sealed record SingleQuestionEvaluationResultDto(
     Guid? QuestionId,
@@ -143,3 +173,17 @@ public sealed record PublishGradesResultDto(
     Guid AssignmentId,
     int PublishedCount,
     DateTime PublishedAt);
+
+public sealed record BatchRubricGenerateInput(
+    [property: JsonPropertyName("jobId")] object? JobId = null,
+    [property: JsonPropertyName("assignmentId")] object? AssignmentId = null,
+    [property: JsonPropertyName("questionIds")] IReadOnlyList<object>? QuestionIds = null);
+
+public sealed record BatchRubricGenerateResultDto(
+    Guid BatchJobId,
+    Guid? JobId,
+    Guid? AssignmentId,
+    int TotalQuestions,
+    string Status,
+    string Message);
+

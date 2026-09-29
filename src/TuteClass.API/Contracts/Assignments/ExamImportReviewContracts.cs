@@ -49,7 +49,8 @@ public sealed record UpdateExamImportQuestionRequest(
     decimal? Score,
     int? OrderIndex,
     string? Explanation,
-    IReadOnlyList<UpdateExamImportChoiceRequest> Choices);
+    IReadOnlyList<UpdateExamImportChoiceRequest> Choices,
+    string? Rubric = null);
 
 public sealed record UpdateExamImportChoiceRequest(
     Guid? OptionId,

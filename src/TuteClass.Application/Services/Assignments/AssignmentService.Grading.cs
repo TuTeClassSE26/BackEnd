@@ -50,7 +50,31 @@ public sealed partial class AssignmentService
         }
 
         var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == questionId);
-        var answerText = studentAnswer?.AnswerText ?? string.Empty;
+        var answerText = !string.IsNullOrWhiteSpace(studentAnswer?.AnswerText)
+            ? studentAnswer!.AnswerText
+            : "(Học sinh chưa nhập bài làm)";
+
+        List<StudentOcrAiStepDto>? ocrSteps = null;
+        if (IsImageUrlOrBase64(answerText))
+        {
+            logger.LogInformation("Image detected in student answer text. Running OCR via AI Client before evaluation...");
+            try
+            {
+                var ocrReq = new StudentOcrAiRequest(
+                    ImageUrl: answerText.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) ? null : answerText,
+                    ImageBase64: answerText.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) ? answerText : null);
+                var ocrRes = await essayGradingAiClient.OcrStudentAnswerAsync(ocrReq, cancellationToken);
+                if (ocrRes != null && !string.IsNullOrWhiteSpace(ocrRes.RawText))
+                {
+                    answerText = ocrRes.RawText;
+                    ocrSteps = ocrRes.StudentSteps?.ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "OCR processing failed for student answer image URL");
+            }
+        }
 
         var requestPayload = new SingleQuestionGradingRequest(
             SubmissionId: attempt.AttemptId.ToString(),
@@ -58,11 +82,14 @@ public sealed partial class AssignmentService
             RawProblem: question.Content,
             MaxScore: question.Score,
             StudentAnswerText: answerText,
-            StudentSteps: null,
+            StudentSteps: ocrSteps?.Select(s => s.RawText).ToList(),
             ReferenceMethod: null);
 
         var aiResponse = await essayGradingAiClient.EvaluateSingleQuestionAsync(requestPayload, cancellationToken);
         var result = aiResponse.Result;
+
+        // Chuẩn hoá điểm gợi ý nếu AI trả về theo thang 10 hoặc vượt quá thang điểm thực tế của câu hỏi
+        var suggestedScore = NormalizeAiScore(result.SuggestedScore, result.MaxPossibleScore, question.Score);
 
         // Lưu tạm kết quả gợi ý của AI vào StudentAnswer
         var aiFeedbackJson = JsonSerializer.Serialize(result.StepEvaluations, JsonOptions);
@@ -73,8 +100,8 @@ public sealed partial class AssignmentService
                 AnswerId = Guid.NewGuid(),
                 AttemptId = attemptId,
                 QuestionId = questionId,
-                AnswerText = string.Empty,
-                AiSuggestedScore = result.SuggestedScore,
+                AnswerText = answerText,
+                AiSuggestedScore = suggestedScore,
                 AiFeedbackJson = aiFeedbackJson,
                 GradingStatus = GradingStatuses.AiSuggested,
                 CreatedAt = DateTime.UtcNow
@@ -83,7 +110,11 @@ public sealed partial class AssignmentService
         }
         else
         {
-            studentAnswer.AiSuggestedScore = result.SuggestedScore;
+            if (string.IsNullOrWhiteSpace(studentAnswer.AnswerText) || IsImageUrlOrBase64(studentAnswer.AnswerText))
+            {
+                studentAnswer.AnswerText = answerText;
+            }
+            studentAnswer.AiSuggestedScore = suggestedScore;
             studentAnswer.AiFeedbackJson = aiFeedbackJson;
             studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
             studentAnswer.UpdatedAt = DateTime.UtcNow;
@@ -97,13 +128,13 @@ public sealed partial class AssignmentService
 
         logger.LogInformation(
             "AI single question evaluated: AttemptId={AttemptId}, QuestionId={QuestionId}, SuggestedScore={SuggestedScore}/{MaxScore}",
-            attemptId, questionId, result.SuggestedScore, result.MaxPossibleScore);
+            attemptId, questionId, suggestedScore, question.Score);
 
         return new SingleQuestionAiEvaluationResultDto(
             AttemptId: attemptId,
             QuestionId: questionId,
-            SuggestedScore: result.SuggestedScore,
-            MaxPossibleScore: result.MaxPossibleScore,
+            SuggestedScore: suggestedScore,
+            MaxPossibleScore: question.Score,
             ReviewStatus: result.ReviewStatus,
             DetectedMethodName: result.DetectedMethodName,
             StepEvaluations: result.StepEvaluations,
@@ -171,6 +202,10 @@ public sealed partial class AssignmentService
                 continue;
             }
 
+            var question = essayQuestions.FirstOrDefault(q => q.QuestionId == qId);
+            var maxScore = question?.Score ?? qResult.MaxPossibleScore;
+            var suggestedScore = NormalizeAiScore(qResult.SuggestedScore, qResult.MaxPossibleScore, maxScore);
+
             var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == qId);
             var aiFeedbackJson = JsonSerializer.Serialize(qResult.StepEvaluations, JsonOptions);
 
@@ -182,7 +217,7 @@ public sealed partial class AssignmentService
                     AttemptId = attemptId,
                     QuestionId = qId,
                     AnswerText = string.Empty,
-                    AiSuggestedScore = qResult.SuggestedScore,
+                    AiSuggestedScore = suggestedScore,
                     AiFeedbackJson = aiFeedbackJson,
                     GradingStatus = GradingStatuses.AiSuggested,
                     CreatedAt = now
@@ -191,7 +226,7 @@ public sealed partial class AssignmentService
             }
             else
             {
-                studentAnswer.AiSuggestedScore = qResult.SuggestedScore;
+                studentAnswer.AiSuggestedScore = suggestedScore;
                 studentAnswer.AiFeedbackJson = aiFeedbackJson;
                 studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
                 studentAnswer.UpdatedAt = now;
@@ -201,8 +236,8 @@ public sealed partial class AssignmentService
             resultDtos.Add(new SingleQuestionAiEvaluationResultDto(
                 AttemptId: attemptId,
                 QuestionId: qId,
-                SuggestedScore: qResult.SuggestedScore,
-                MaxPossibleScore: qResult.MaxPossibleScore,
+                SuggestedScore: suggestedScore,
+                MaxPossibleScore: maxScore,
                 ReviewStatus: qResult.ReviewStatus,
                 DetectedMethodName: null,
                 StepEvaluations: qResult.StepEvaluations,
@@ -249,9 +284,11 @@ public sealed partial class AssignmentService
             includeDetails: true,
             cancellationToken);
 
-        // Filter attempts submitted/needs grading
+        // Filter attempts submitted, in progress, or already graded for re-evaluation
         var targetAttempts = submittedAttempts
-            .Where(at => at.Status is AttemptStatuses.Submitted or AttemptStatuses.InProgress)
+            .Where(at => at.Status is AttemptStatuses.Submitted 
+                      or AttemptStatuses.InProgress 
+                      or AttemptStatuses.Graded)
             .ToList();
 
         var essayQuestions = assignment.Questions
@@ -273,6 +310,104 @@ public sealed partial class AssignmentService
                 var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
                 var answerText = studentAnswer?.AnswerText ?? string.Empty;
 
+                if (string.IsNullOrWhiteSpace(answerText) && studentAnswer?.Attachments?.Count > 0)
+                {
+                    var imageAttachment = studentAnswer.Attachments.FirstOrDefault(a => a.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase));
+                    if (imageAttachment != null)
+                    {
+                        answerText = await objectStorageService.GetPresignedUrlAsync(
+                            storageOptions.Value.BucketName,
+                            imageAttachment.ObjectKey,
+                            TimeSpan.FromHours(1),
+                            cancellationToken);
+                    }
+                }
+
+                List<StudentOcrAiStepDto>? ocrSteps = null;
+                if (IsImageUrlOrBase64(answerText))
+                {
+                    try
+                    {
+                        var ocrReq = new StudentOcrAiRequest(
+                            ImageUrl: answerText.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) ? null : answerText,
+                            ImageBase64: answerText.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) ? answerText : null);
+                        var ocrRes = await essayGradingAiClient.OcrStudentAnswerAsync(ocrReq, cancellationToken);
+                        if (ocrRes != null && !string.IsNullOrWhiteSpace(ocrRes.RawText))
+                        {
+                            answerText = ocrRes.RawText;
+                            ocrSteps = ocrRes.StudentSteps?.ToList();
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        logger.LogWarning(ex, "OCR processing failed for student answer image URL in batch grading");
+                    }
+                }
+
+                var steps = new List<EssayGradingStudentWorkStep>();
+                if (ocrSteps != null && ocrSteps.Count > 0)
+                {
+                    for (int i = 0; i < ocrSteps.Count; i++)
+                    {
+                        steps.Add(new EssayGradingStudentWorkStep(
+                            StepIndex: i + 1,
+                            RawText: ocrSteps[i].RawText,
+                            LatexContent: ocrSteps[i].LatexContent,
+                            Confidence: ocrSteps[i].Confidence));
+                    }
+                }
+                else
+                {
+                    steps.Add(new EssayGradingStudentWorkStep(
+                        StepIndex: 1,
+                        RawText: answerText,
+                        LatexContent: answerText,
+                        Confidence: 1.0m));
+                }
+
+                object? referenceMethodPayload = null;
+                if (!string.IsNullOrWhiteSpace(essayQ.Rubric))
+                {
+                    try
+                    {
+                        using var doc = JsonDocument.Parse(essayQ.Rubric);
+                        var root = doc.RootElement;
+
+                        // 1. If JSON already has "checkpoints" array
+                        if (root.ValueKind == JsonValueKind.Object &&
+                            (root.TryGetProperty("checkpoints", out var checkpointsEl) || root.TryGetProperty("Checkpoints", out checkpointsEl)))
+                        {
+                            referenceMethodPayload = JsonSerializer.Deserialize<object>(essayQ.Rubric);
+                        }
+                        // 2. Otherwise parse as standard RubricDto
+                        else
+                        {
+                            var parsedRubric = JsonSerializer.Deserialize<TuteClass.Application.Services.EssayGrading.Models.RubricDto>(
+                                essayQ.Rubric,
+                                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+                            if (parsedRubric?.Steps != null && parsedRubric.Steps.Count > 0)
+                            {
+                                referenceMethodPayload = new
+                                {
+                                    checkpoints = parsedRubric.Steps.Select(s => new
+                                    {
+                                        step_order = s.StepNumber,
+                                        name = s.Description,
+                                        expected_outcome = s.SolutionKey ?? s.Description,
+                                        max_score = s.MaxScore,
+                                        criteria = s.Criteria ?? s.Description
+                                    }).ToList()
+                                };
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        logger.LogWarning(ex, "[BatchGrade] Failed to parse question Rubric JSON for QuestionId={QuestionId}", essayQ.QuestionId);
+                    }
+                }
+
                 var queueMessage = new EssayGradingBatchQueueMessage(
                     SchemaVersion: 1,
                     MessageId: Guid.NewGuid(),
@@ -288,23 +423,21 @@ public sealed partial class AssignmentService
                         SubmissionId: attempt.AttemptId.ToString(),
                         QuestionId: essayQ.QuestionId.ToString(),
                         OverallOcrConfidence: 1.0m,
-                        Steps: [
-                            new EssayGradingStudentWorkStep(
-                                StepIndex: 1,
-                                RawText: answerText,
-                                LatexContent: answerText,
-                                Confidence: 1.0m)
-                        ]));
+                        Steps: steps),
+                    Rubric: essayQ.Rubric,
+                    ReferenceMethod: referenceMethodPayload);
 
                 var outboxMessage = new OutboxMessage
                 {
                     Id = Guid.NewGuid(),
                     EventType = "EssayGradingRequested",
                     AggregateId = attempt.AttemptId.ToString(),
-                    Payload = JsonSerializer.Serialize(queueMessage, JsonOptions),
+                    Payload = EssayGradingAiContract.Serialize(queueMessage),
                     Status = OutboxMessageStatus.Pending,
                     CreatedAt = now
                 };
+
+                logger.LogInformation("[BatchGrade] Dispatching QueueMessage: {Payload}", outboxMessage.Payload);
 
                 await outboxRepository.AddAsync(outboxMessage, cancellationToken);
                 totalMessages++;
@@ -620,6 +753,10 @@ public sealed partial class AssignmentService
 
             answer.Score = grade.Score;
             answer.Feedback = string.IsNullOrWhiteSpace(grade.Comment) ? null : grade.Comment.Trim();
+            if (grade.AiSuggestedScore.HasValue) answer.AiSuggestedScore = grade.AiSuggestedScore.Value;
+            if (!string.IsNullOrWhiteSpace(grade.AiFeedbackJson)) answer.AiFeedbackJson = grade.AiFeedbackJson;
+            if (!string.IsNullOrWhiteSpace(grade.GradingStatus)) answer.GradingStatus = grade.GradingStatus;
+            if (!string.IsNullOrWhiteSpace(grade.GradedBy)) answer.GradedBy = grade.GradedBy;
             answer.UpdatedAt = DateTime.UtcNow;
             assignmentRepository.UpdateStudentAnswer(answer);
         }
@@ -757,7 +894,11 @@ public sealed partial class AssignmentService
                     AnswerText: answer?.AnswerText,
                     Score: answer?.Score,
                     Comment: answer?.Feedback,
-                    Attachments: MapTeacherGradingAttachments(files));
+                    Attachments: MapTeacherGradingAttachments(files),
+                    AiSuggestedScore: answer?.AiSuggestedScore,
+                    AiFeedbackJson: answer?.AiFeedbackJson,
+                    GradingStatus: answer?.GradingStatus,
+                    GradedBy: answer?.GradedBy);
             }).ToList());
     }
 
@@ -797,6 +938,35 @@ public sealed partial class AssignmentService
 
     private static string OptionLabel(int index)
         => index >= 0 && index < 26 ? ((char)('A' + index)).ToString() : (index + 1).ToString();
+
+    private static decimal NormalizeAiScore(decimal aiSuggestedScore, decimal aiMaxScore, decimal questionScore)
+    {
+        if (questionScore <= 0) return 0m;
+
+        // Nếu AI trả về điểm lớn hơn thang điểm của câu hỏi (thường do AI trả theo thang 10 hoặc thang mặc định khác)
+        if (aiSuggestedScore > questionScore)
+        {
+            var baseMax = aiMaxScore > 0 ? aiMaxScore : 10.0m;
+            var ratio = Math.Clamp(aiSuggestedScore / baseMax, 0m, 1.0m);
+            return Math.Round(ratio * questionScore, 2);
+        }
+
+        return Math.Clamp(Math.Round(aiSuggestedScore, 2), 0m, questionScore);
+    }
+
+    private static bool IsImageUrlOrBase64(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var trimmed = text.Trim();
+        if (trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+        var ext = System.IO.Path.GetExtension(trimmed).ToLowerInvariant();
+        return ext is ".png" or ".jpg" or ".jpeg" or ".webp" or ".bmp";
+    }
 }
 
 file static class Extensions
