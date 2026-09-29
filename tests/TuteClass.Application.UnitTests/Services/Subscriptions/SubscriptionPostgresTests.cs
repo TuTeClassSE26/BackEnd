@@ -20,6 +20,15 @@ using TuteClass.Infrastructure.Repositories;
 
 namespace TuteClass.Application.UnitTests.Services.Subscriptions;
 
+public sealed class PostgresFactAttribute : FactAttribute
+{
+    public PostgresFactAttribute()
+    {
+        if (Environment.GetEnvironmentVariable("SKIP_POSTGRES_TESTS") == "1")
+            Skip = "PostgreSQL integration tests explicitly disabled by SKIP_POSTGRES_TESTS=1.";
+    }
+}
+
 public sealed class SubscriptionPostgresFixture : IAsyncLifetime
 {
     public string Connection => new NpgsqlConnectionStringBuilder(LocalIntegrationSettings.ApplicationConnection)
