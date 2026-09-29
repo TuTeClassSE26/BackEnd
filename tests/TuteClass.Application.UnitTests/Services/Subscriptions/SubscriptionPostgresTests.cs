@@ -31,8 +31,8 @@ public sealed class PostgresFactAttribute : FactAttribute
 
 public sealed class SubscriptionPostgresFixture : IAsyncLifetime
 {
-    public string Connection => new NpgsqlConnectionStringBuilder(LocalIntegrationSettings.ApplicationConnection)
-        { Database = "subscriptions_test" }.ConnectionString;
+    public string Connection => Environment.GetEnvironmentVariable("SUBSCRIPTION_TEST_CONNECTION")
+        ?? new NpgsqlConnectionStringBuilder(LocalIntegrationSettings.ApplicationConnection) { Database = "subscriptions_test" }.ConnectionString;
     public ApplicationDbContext Db() => new(new DbContextOptionsBuilder<ApplicationDbContext>().UseNpgsql(Connection, o => o.UseVector()).Options);
     public async Task InitializeAsync()
     {
