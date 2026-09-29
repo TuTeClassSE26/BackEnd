@@ -157,7 +157,7 @@ public sealed class DbSeeder(
 
         await db.LearningMaterials
             .IgnoreQueryFilters()
-            .Where(m => classIds.Contains(m.ClassId))
+            .Where(m => m.ClassId.HasValue && classIds.Contains(m.ClassId.Value))
             .ExecuteDeleteAsync(cancellationToken);
 
         await WipeExamImportAndAssignmentGraphAsync(classIds, cancellationToken);
