@@ -81,7 +81,7 @@ public sealed class EssayGradingService(
 
             // Call AI Service (FastAPI / RAG) directly
             var aiRequest = new GenerateRubricAiRequest(
-                QuestionContent: input.QuestionContent,
+                QuestionContent: input.QuestionContent ?? string.Empty,
                 MaxScore: maxScore,
                 SessionInfo: safeSessionInfo,
                 TeacherFeedback: input.TeacherFeedback,
