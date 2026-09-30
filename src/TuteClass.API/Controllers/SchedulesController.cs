@@ -15,6 +15,22 @@ namespace TuteClass.API.Controllers;
 [Route("api/schedules")]
 public sealed class SchedulesController(IScheduleService service) : ControllerBase
 {
+    [HttpGet("sessions/{sessionId:guid}/attendance")]
+    public async Task<IActionResult> Attendance(Guid sessionId, CancellationToken ct) =>
+        Ok(await service.GetAttendanceAsync(sessionId, ct));
+
+    [HttpPut("sessions/{sessionId:guid}/attendance")]
+    public async Task<IActionResult> SaveAttendance(Guid sessionId,
+        [FromBody] SaveAttendanceRequest request,
+        CancellationToken ct) => Ok(await service.SaveAttendanceAsync(sessionId,
+            new SaveAttendanceInput(request.ExpectedVersion, request.RosterToken,
+                request.Students?.Select(student => student is null ? null! :
+                    new SaveAttendanceStudent(student.StudentId, student.Status)).ToList()!), ct));
+
+    [HttpGet("sessions/{sessionId:guid}/attendance/me")]
+    public async Task<IActionResult> MyAttendance(Guid sessionId, CancellationToken ct) =>
+        Ok(await service.GetMyAttendanceAsync(sessionId, ct));
+
     [HttpGet("calendar-config")]
     [ProducesResponseType(typeof(CalendarConfigDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

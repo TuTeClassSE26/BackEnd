@@ -166,6 +166,34 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         return (items, totalCount);
     }
 
+    public async Task<ClassAttendanceFactsDto> GetAttendanceFactsAsync(
+        Guid classId,
+        IReadOnlyCollection<Guid> studentIds,
+        DateTime now,
+        CancellationToken cancellationToken = default)
+    {
+        if (studentIds.Count == 0) return new([], []);
+
+        var sessions = await context.ClassSessions.AsNoTracking()
+            .Where(session => session.ClassId == classId
+                && session.Status != "Cancelled" && session.EndDateTime <= now)
+            .Select(session => new { session.SessionId, session.StartDateTime, session.EndDateTime })
+            .ToListAsync(cancellationToken);
+        var requestedStudentIds = studentIds.ToArray();
+        var presentPairs = await context.Attendances.AsNoTracking()
+            .Where(attendance => requestedStudentIds.Contains(attendance.StudentId)
+                && attendance.Status == "Present"
+                && attendance.Lesson.Session.ClassId == classId
+                && attendance.Lesson.Session.Status != "Cancelled"
+                && attendance.Lesson.Session.EndDateTime <= now)
+            .Select(attendance => new { attendance.StudentId, attendance.Lesson.SessionId })
+            .ToListAsync(cancellationToken);
+        return new(
+            sessions.Select(session => new CompletedAttendanceSessionDto(
+                session.SessionId, session.StartDateTime, session.EndDateTime)).ToList(),
+            presentPairs.Select(pair => new PresentAttendancePairDto(pair.StudentId, pair.SessionId)).ToList());
+    }
+
     public async Task<ClassStudent?> GetEnrollmentAsync(
         Guid classId,
         Guid studentId,

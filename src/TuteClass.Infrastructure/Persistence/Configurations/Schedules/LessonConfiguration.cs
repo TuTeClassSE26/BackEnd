@@ -11,6 +11,7 @@ public class LessonConfiguration : IEntityTypeConfiguration<Lesson>
         builder.ToTable("Lessons");
 
         builder.HasKey(l => l.LessonId);
+        builder.Property(l => l.AttendanceVersion).IsConcurrencyToken();
 
         builder.Property(l => l.Title).HasMaxLength(255).IsRequired();
         builder.Property(l => l.ContentSummary);

@@ -445,6 +445,7 @@ public static class DependencyInjection
         services.AddScoped<IExamImportEventMessageProcessor, ExamImportEventMessageProcessor>();
 
         services.AddHostedService<InvitationExpirationBackgroundService>();
+        services.AddHostedService<CompletedAttendanceBackgroundService>();
         services.AddHostedService<OutboxPublisherBackgroundService>();
         services.AddHostedService<ExamImportRabbitMqConsumer>();
         services.Configure<NotificationWorkerOptions>(

@@ -34,7 +34,10 @@ public sealed record ClassStudentListItemDto(
 
 public sealed record ClassStudentListMetricsDto(
     AvailabilityStubDto Attendance,
+    ClassStudentAttendanceCountsDto AttendanceCounts,
     AvailabilityStubDto Score,
     AvailabilityStubDto Homework,
     AvailabilityStubDto Fee,
     AvailabilityStubDto Insight);
+
+public sealed record ClassStudentAttendanceCountsDto(int PresentSessions, int CompletedSessions);

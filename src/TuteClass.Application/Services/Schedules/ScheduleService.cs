@@ -20,7 +20,7 @@ namespace TuteClass.Application.Services.Schedules;
 /// File được chia theo vùng trách nhiệm: buổi học, mẫu lịch lặp, truy vấn lịch,
 /// tạo lịch, sinh/đối soát lịch lặp, phân quyền và chuẩn hóa dữ liệu.
 /// </summary>
-public sealed class ScheduleService(
+public sealed partial class ScheduleService(
     IScheduleRepository scheduleRepository,
     IClassRepository classRepository,
     IUserRepository userRepository,
@@ -34,7 +34,8 @@ public sealed class ScheduleService(
     IDateTime dateTime,
     IValidator<CreateScheduleInput> createScheduleValidator,
     ILogger<ScheduleService> logger,
-    INotificationOutboxWriter notificationOutboxWriter) : IScheduleService
+    INotificationOutboxWriter notificationOutboxWriter,
+    IValidator<SaveAttendanceInput>? saveAttendanceInputValidator = null) : IScheduleService
 {
     private const string InvalidSessionIdCode = "Schedule.Session.SessionIdRequired";
     private const string InvalidPatternIdCode = "Schedule.Pattern.PatternIdRequired";
@@ -104,7 +105,9 @@ public sealed class ScheduleService(
                 cancellationToken)
             ?? throw new NotFoundException(nameof(ClassSession), sessionId);
 
-        await EnsureSessionParticipantAsync(user, session.Class, cancellationToken);
+        if (user.StudentProfile is null ||
+            !await scheduleRepository.HasAttendanceAccessAsync(sessionId, user.StudentProfile.StudentId, cancellationToken))
+            await EnsureSessionParticipantAsync(user, session.Class, cancellationToken);
 
         logger.LogInformation(
             "Schedule session loaded; RequestedByUserId={RequestedByUserId}, SessionId={SessionId}, ClassId={ClassId}",
@@ -946,6 +949,17 @@ public sealed class ScheduleService(
             endDate,
             cancellationToken);
 
+        Guid? studentId = (await userRepository.GetByIdWithProfilesAsync(userId, true, cancellationToken))
+            ?.StudentProfile?.StudentId;
+        Dictionary<Guid, string> attendanceBySession = [];
+        if (studentId is Guid sid && sessions.Count > 0)
+        {
+            attendanceBySession = await scheduleRepository.GetAttendanceStatusesForStudentAsync(
+                sessions.Select(session => session.SessionId).ToList(),
+                sid,
+                cancellationToken);
+        }
+
         var sessionDtos = sessions.Select(s =>
         {
             var isOnline = !string.IsNullOrWhiteSpace(s.MeetingLink);
@@ -971,7 +985,10 @@ public sealed class ScheduleService(
                 MeetingLink: s.MeetingLink,
                 Status: ResolveEffectiveStatus(s),
                 IsFocused: isFocused,
-                IsMuted: isMuted
+                IsMuted: isMuted,
+                MyAttendanceStatus: studentId is null
+                    ? null
+                    : attendanceBySession.GetValueOrDefault(s.SessionId)
             );
         }).ToList();
 
@@ -1742,6 +1759,8 @@ public sealed class ScheduleService(
         {
             throw new ForbiddenException("Chỉ giáo viên sở hữu lớp học mới có quyền thực hiện thao tác trên buổi học.");
         }
+        if (session.Lesson?.AttendanceOpenedAt is not null)
+            throw new ConflictException("Buổi học đã có điểm danh, không thể thay đổi lịch.", "Attendance.ScheduleLocked");
     }
 
     private static void EnsureTeacherOwnsPatternClass(User user, SchedulePattern pattern)
