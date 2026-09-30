@@ -14,7 +14,6 @@ public interface IScheduleRepository
     Task<List<Guid>> GetCompletedSessionsWithoutAttendanceAsync(DateTime now, int limit, CancellationToken cancellationToken);
     Task<List<AttendanceStudentDto>> GetAttendanceStudentsAtSessionAsync(Guid classId, DateTime start, DateTime end, CancellationToken cancellationToken);
     Task<bool> IsAttendanceStudentEnrolledAsync(Guid classId, Guid studentId, CancellationToken cancellationToken);
-    void AddAttendanceChange(AttendanceChange change);
     void AddAttendance(TuteClass.Domain.Entities.Schedules.Attendance attendance);
     void AddAttendanceLesson(Lesson lesson);
     Task<T> WithAttendanceSessionLockAsync<T>(Guid sessionId, Func<Task<T>> action, CancellationToken cancellationToken);

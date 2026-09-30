@@ -52,7 +52,6 @@ public class ScheduleServiceAttendanceTests
         result.Students.Single().Status.Should().Be("Present");
         f.Session.Lesson!.AttendanceStudents.Single().StudentId.Should().Be(f.StudentId);
         f.Session.Lesson.Attendances.Single().Status.Should().Be("Present");
-        f.Repository.Verify(x => x.AddAttendanceChange(It.Is<AttendanceChange>(a => a.FromStatus == null && a.ToStatus == "Present")), Times.Once);
         f.Uow.Verify(x => x.SaveChangesAsync(default), Times.Once);
     }
 
@@ -74,7 +73,6 @@ public class ScheduleServiceAttendanceTests
         var result = await f.Service.SaveAttendanceAsync(f.Session.SessionId, f.Input(sheet, "Absent"), default);
         result.Students.Single().Status.Should().Be("Absent");
         f.Session.Lesson!.Attendances.Single().IsDeleted.Should().BeFalse();
-        f.Repository.Verify(x => x.AddAttendanceChange(It.Is<AttendanceChange>(a => a.FromStatus == "Present" && a.ToStatus == "Absent")), Times.Once);
     }
 
     [Fact]
@@ -213,8 +211,6 @@ public class ScheduleServiceAttendanceTests
         f.Session.Lesson!.AttendanceStudents.Single().StudentId.Should().Be(f.StudentId);
         f.Session.Lesson.Attendances.Single().Status.Should().Be("Present");
         f.Session.Lesson.AttendanceSavedByUserId.Should().BeNull();
-        f.Repository.Verify(x => x.AddAttendanceChange(It.Is<AttendanceChange>(a =>
-            a.ToStatus == "Present" && a.ChangedByUserId == Guid.Empty)), Times.Once);
         (await f.Service.SaveDefaultAttendanceForCompletedSessionsAsync()).Should().Be(0);
         f.Uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }

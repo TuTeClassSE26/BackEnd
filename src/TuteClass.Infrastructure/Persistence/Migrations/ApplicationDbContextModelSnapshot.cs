@@ -3234,43 +3234,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.AttendanceChange", b =>
-                {
-                    b.Property<Guid>("AttendanceChangeId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("ChangedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("ChangedByUserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("FromStatus")
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<Guid>("LessonId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("StudentId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("ToStatus")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<int>("Version")
-                        .HasColumnType("integer");
-
-                    b.HasKey("AttendanceChangeId");
-
-                    b.HasIndex("LessonId", "Version");
-
-                    b.ToTable("AttendanceChanges", (string)null);
-                });
-
             modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.ClassSession", b =>
                 {
                     b.Property<Guid>("SessionId")
@@ -5297,15 +5260,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Lesson");
 
                     b.Navigation("Student");
-                });
-
-            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.AttendanceChange", b =>
-                {
-                    b.HasOne("TuteClass.Domain.Entities.Schedules.Lesson", null)
-                        .WithMany()
-                        .HasForeignKey("LessonId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.ClassSession", b =>

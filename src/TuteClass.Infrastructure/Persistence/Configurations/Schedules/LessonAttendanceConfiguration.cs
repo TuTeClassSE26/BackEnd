@@ -14,16 +14,3 @@ public class LessonAttendanceStudentConfiguration : IEntityTypeConfiguration<Les
         b.HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);
     }
 }
-
-public class AttendanceChangeConfiguration : IEntityTypeConfiguration<AttendanceChange>
-{
-    public void Configure(EntityTypeBuilder<AttendanceChange> b)
-    {
-        b.ToTable("AttendanceChanges");
-        b.HasKey(x => x.AttendanceChangeId);
-        b.Property(x => x.FromStatus).HasMaxLength(20);
-        b.Property(x => x.ToStatus).HasMaxLength(20);
-        b.HasIndex(x => new { x.LessonId, x.Version });
-        b.HasOne<Lesson>().WithMany().HasForeignKey(x => x.LessonId).OnDelete(DeleteBehavior.Restrict);
-    }
-}

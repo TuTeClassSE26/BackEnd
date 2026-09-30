@@ -102,11 +102,6 @@ public sealed partial class ScheduleService
                     lesson.Attendances.Add(record);
                     scheduleRepository.AddAttendance(record);
                 }
-                scheduleRepository.AddAttendanceChange(new AttendanceChange {
-                    LessonId = lesson.LessonId, StudentId = item.StudentId,
-                    FromStatus = before[item.StudentId].Status, ToStatus = item.Status!,
-                    ChangedAt = now, ChangedByUserId = user.UserId, Version = lesson.AttendanceVersion
-                });
                 record.Status = item.Status!;
                 record.CheckedAt = now;
                 record.UpdatedAt = now;
@@ -167,11 +162,6 @@ public sealed partial class ScheduleService
                     };
                     lesson.Attendances.Add(record);
                     scheduleRepository.AddAttendance(record);
-                    scheduleRepository.AddAttendanceChange(new AttendanceChange {
-                        LessonId = lesson.LessonId, StudentId = student.StudentId,
-                        FromStatus = null, ToStatus = "Present", ChangedAt = savedAt,
-                        ChangedByUserId = Guid.Empty, Version = lesson.AttendanceVersion
-                    });
                 }
 
                 await unitOfWork.SaveChangesAsync(ct);

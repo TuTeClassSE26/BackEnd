@@ -114,7 +114,6 @@ public class AttendancePostgresTests
             {
                 opened = await Service(db, teacher.UserId).GetAttendanceAsync(session.SessionId, default);
                 opened.Students.Single().Status.Should().Be("Present");
-                (await db.Set<AttendanceChange>().CountAsync()).Should().Be(1);
                 (await db.Set<LessonAttendanceStudent>().CountAsync()).Should().Be(2);
             }
             async Task<bool> Compete()
@@ -130,24 +129,6 @@ public class AttendancePostgresTests
                 var after = await Service(db, teacher.UserId).GetAttendanceAsync(session.SessionId, default);
                 after.Version.Should().Be(2);
                 after.Students.Single().Status.Should().Be("Absent");
-                (await db.Set<AttendanceChange>().CountAsync()).Should().Be(2);
-                // Fail the audit insert to prove the entire save, including version and result, rolls back.
-                await db.Database.ExecuteSqlRawAsync("""
-                    CREATE FUNCTION fail_attendance_audit() RETURNS trigger LANGUAGE plpgsql AS $$
-                    BEGIN RAISE EXCEPTION 'test rollback'; END $$;
-                    CREATE TRIGGER fail_attendance_audit BEFORE INSERT ON "AttendanceChanges"
-                    FOR EACH ROW EXECUTE FUNCTION fail_attendance_audit();
-                    """);
-            }
-            await using (var db = Db())
-                await FluentActions.Invoking(() => Service(db, teacher.UserId).SaveAttendanceAsync(session.SessionId,
-                    Input(opened with { Version = 2 }, "Present"), default)).Should().ThrowAsync<DbUpdateException>();
-            await using (var db = Db())
-            {
-                var after = await Service(db, teacher.UserId).GetAttendanceAsync(session.SessionId, default);
-                after.Version.Should().Be(2);
-                after.Students.Single().Status.Should().Be("Absent");
-                (await db.Set<AttendanceChange>().CountAsync()).Should().Be(2);
                 await FluentActions.Invoking(() => db.Database.ExecuteSqlInterpolatedAsync(
                     $"""UPDATE "ClassSessions" SET "StartDateTime" = {now} WHERE "SessionId" = {session.SessionId}"""))
                     .Should().ThrowAsync<PostgresException>().Where(e => e.ConstraintName == "CK_Session_AttendanceLocked");
@@ -169,12 +150,6 @@ public class AttendancePostgresTests
                 (await schedules.HasAttendanceAccessAsync(session.SessionId, student.StudentProfile!.StudentId, default)).Should().BeTrue();
             }
 
-            await using (var db = Db())
-                await db.Database.ExecuteSqlRawAsync("""
-                    DROP TRIGGER fail_attendance_audit ON "AttendanceChanges";
-                    DROP FUNCTION fail_attendance_audit();
-                    """);
-
             var missedSession = new ClassSession {
                 ClassId = session.ClassId,
                 StartDateTime = now.AddHours(-2), EndDateTime = now.AddHours(-1)
@@ -195,8 +170,6 @@ public class AttendancePostgresTests
                 generated.SavedAt.Should().NotBeNull();
                 var generatedLesson = await db.Lessons.SingleAsync(l => l.SessionId == missedSession.SessionId);
                 generatedLesson.AttendanceSavedByUserId.Should().BeNull();
-                (await db.Set<AttendanceChange>().SingleAsync(x => x.LessonId == generatedLesson.LessonId))
-                    .ChangedByUserId.Should().Be(Guid.Empty);
             }
         }
         finally

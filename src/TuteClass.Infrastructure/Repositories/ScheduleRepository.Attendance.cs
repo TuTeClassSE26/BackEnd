@@ -33,7 +33,6 @@ public sealed partial class ScheduleRepository
     }
     public Task<bool> IsAttendanceStudentEnrolledAsync(Guid classId, Guid studentId, CancellationToken ct) =>
         _context.ClassStudents.AnyAsync(x => x.ClassId == classId && x.StudentId == studentId && x.Status == "Active", ct);
-    public void AddAttendanceChange(AttendanceChange change) => _context.Set<AttendanceChange>().Add(change);
     public void AddAttendance(TuteClass.Domain.Entities.Schedules.Attendance attendance) => _context.Attendances.Add(attendance);
     public void AddAttendanceLesson(Lesson lesson) => _context.Lessons.Add(lesson);
     public async Task<Dictionary<Guid, string>> GetAttendanceStatusesForStudentAsync(
