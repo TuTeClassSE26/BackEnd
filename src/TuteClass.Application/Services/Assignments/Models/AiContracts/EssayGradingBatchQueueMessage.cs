@@ -17,6 +17,25 @@ public sealed record EssayGradingBatchQueueMessage(
     [property: JsonPropertyName("rubric")] string? Rubric = null,
     [property: JsonPropertyName("reference_method")] object? ReferenceMethod = null);
 
+public sealed record SubmissionEssayGradingQueueMessage(
+    [property: JsonPropertyName("schema_version")] int SchemaVersion,
+    [property: JsonPropertyName("message_id")] Guid MessageId,
+    [property: JsonPropertyName("job_id")] Guid JobId,
+    [property: JsonPropertyName("job_type")] string JobType,
+    [property: JsonPropertyName("assignment_id")] Guid AssignmentId,
+    [property: JsonPropertyName("submission_id")] string SubmissionId,
+    [property: JsonPropertyName("subject")] string? Subject,
+    [property: JsonPropertyName("grade")] int? Grade,
+    [property: JsonPropertyName("questions")] IReadOnlyList<SubmissionEssayGradingQuestionItem> Questions);
+
+public sealed record SubmissionEssayGradingQuestionItem(
+    [property: JsonPropertyName("question_id")] string QuestionId,
+    [property: JsonPropertyName("max_possible_score")] decimal MaxPossibleScore,
+    [property: JsonPropertyName("question_text")] string QuestionText,
+    [property: JsonPropertyName("student_work")] EssayGradingStudentWork StudentWork,
+    [property: JsonPropertyName("rubric")] string? Rubric = null,
+    [property: JsonPropertyName("reference_method")] object? ReferenceMethod = null);
+
 public sealed record EssayGradingStudentWork(
     [property: JsonPropertyName("submission_id")] string SubmissionId,
     [property: JsonPropertyName("question_id")] string QuestionId,

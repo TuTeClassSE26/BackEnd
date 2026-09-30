@@ -302,9 +302,12 @@ public sealed partial class AssignmentService
 
         var now = DateTime.UtcNow;
         var totalMessages = 0;
+        var totalEssayQuestionsQueued = 0;
 
         foreach (var attempt in targetAttempts)
         {
+            var questionItems = new List<SubmissionEssayGradingQuestionItem>();
+
             foreach (var essayQ in essayQuestions)
             {
                 var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
@@ -408,15 +411,8 @@ public sealed partial class AssignmentService
                     }
                 }
 
-                var queueMessage = new EssayGradingBatchQueueMessage(
-                    SchemaVersion: 1,
-                    MessageId: Guid.NewGuid(),
-                    JobId: Guid.NewGuid(),
-                    JobType: "ai.essay.grading",
-                    SubmissionId: attempt.AttemptId.ToString(),
+                questionItems.Add(new SubmissionEssayGradingQuestionItem(
                     QuestionId: essayQ.QuestionId.ToString(),
-                    Subject: assignment.Class?.Subject?.SubjectName ?? "Toán",
-                    Grade: null,
                     MaxPossibleScore: essayQ.Score,
                     QuestionText: essayQ.Content,
                     StudentWork: new EssayGradingStudentWork(
@@ -425,32 +421,49 @@ public sealed partial class AssignmentService
                         OverallOcrConfidence: 1.0m,
                         Steps: steps),
                     Rubric: essayQ.Rubric,
-                    ReferenceMethod: referenceMethodPayload);
-
-                var outboxMessage = new OutboxMessage
-                {
-                    Id = Guid.NewGuid(),
-                    EventType = "EssayGradingRequested",
-                    AggregateId = attempt.AttemptId.ToString(),
-                    Payload = EssayGradingAiContract.Serialize(queueMessage),
-                    Status = OutboxMessageStatus.Pending,
-                    CreatedAt = now
-                };
-
-                logger.LogInformation("[BatchGrade] Dispatching QueueMessage: {Payload}", outboxMessage.Payload);
-
-                await outboxRepository.AddAsync(outboxMessage, cancellationToken);
-                totalMessages++;
+                    ReferenceMethod: referenceMethodPayload));
             }
+
+            if (questionItems.Count == 0)
+            {
+                continue;
+            }
+
+            var queueMessage = new SubmissionEssayGradingQueueMessage(
+                SchemaVersion: 1,
+                MessageId: Guid.NewGuid(),
+                JobId: Guid.NewGuid(),
+                JobType: "ai.submission.grading",
+                AssignmentId: assignmentId,
+                SubmissionId: attempt.AttemptId.ToString(),
+                Subject: assignment.Class?.Subject?.SubjectName ?? "Toán",
+                Grade: null,
+                Questions: questionItems);
+
+            var outboxMessage = new OutboxMessage
+            {
+                Id = Guid.NewGuid(),
+                EventType = "EssayGradingRequested",
+                AggregateId = attempt.AttemptId.ToString(),
+                Payload = EssayGradingAiContract.Serialize(queueMessage),
+                Status = OutboxMessageStatus.Pending,
+                CreatedAt = now
+            };
+
+            logger.LogInformation("[BatchGrade] Dispatching submission QueueMessage: {Payload}", outboxMessage.Payload);
+
+            await outboxRepository.AddAsync(outboxMessage, cancellationToken);
+            totalMessages++;
+            totalEssayQuestionsQueued += questionItems.Count;
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "Batch class AI grading requested for AssignmentId={AssignmentId}, Submissions={SubmissionCount}, TotalEssayQueued={MessageCount}",
-            assignmentId, targetAttempts.Count, totalMessages);
+            "Batch class AI grading requested for AssignmentId={AssignmentId}, Submissions={SubmissionCount}, Messages={MessageCount}, TotalEssayQueued={EssayQuestionCount}",
+            assignmentId, targetAttempts.Count, totalMessages, totalEssayQuestionsQueued);
 
-        return new BatchClassAiGradingResultDto(assignmentId, targetAttempts.Count, totalMessages);
+        return new BatchClassAiGradingResultDto(assignmentId, targetAttempts.Count, totalEssayQuestionsQueued);
     }
 
     public async Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(

@@ -1041,15 +1041,17 @@ public sealed class EssayGradingService(
         var now = DateTime.UtcNow;
 
         logger.LogInformation(
-            "[BatchGrade] Dispatching for {AttemptCount} attempts x {EssayCount} essay questions",
+            "[BatchGrade] Dispatching for {AttemptCount} attempts with {EssayCount} essay questions each",
             targetAttempts.Count, essayQuestions.Count);
 
-        // Dispatch real Outbox messages for each attempt x essay question
+        // Dispatch one Outbox message per submission. Each message contains all essay questions for that attempt.
         var totalMessages = 0;
         if (targetAttempts.Count > 0 && essayQuestions.Count > 0)
         {
             foreach (var attempt in targetAttempts)
             {
+                var questionItems = new List<SubmissionEssayGradingQuestionItem>();
+
                 foreach (var essayQ in essayQuestions)
                 {
                     var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
@@ -1103,15 +1105,8 @@ public sealed class EssayGradingService(
                         }
                     }
 
-                    var queueMessage = new EssayGradingBatchQueueMessage(
-                        SchemaVersion: 1,
-                        MessageId: Guid.NewGuid(),
-                        JobId: jobId,
-                        JobType: "ai.essay.grading",
-                        SubmissionId: attempt.AttemptId.ToString(),
+                    questionItems.Add(new SubmissionEssayGradingQuestionItem(
                         QuestionId: essayQ.QuestionId.ToString(),
-                        Subject: assignment.Class?.Subject?.SubjectName ?? "Toán",
-                        Grade: null,
                         MaxPossibleScore: essayQ.Score,
                         QuestionText: essayQ.Content,
                         StudentWork: new EssayGradingStudentWork(
@@ -1120,21 +1115,37 @@ public sealed class EssayGradingService(
                             OverallOcrConfidence: 1.0m,
                             Steps: steps),
                         Rubric: essayQ.Rubric,
-                        ReferenceMethod: referenceMethodPayload);
-
-                    var outboxMessage = new OutboxMessage
-                    {
-                        Id = Guid.NewGuid(),
-                        EventType = "EssayGradingRequested",
-                        AggregateId = attempt.AttemptId.ToString(),
-                        Payload = EssayGradingAiContract.Serialize(queueMessage),
-                        Status = OutboxMessageStatus.Pending,
-                        CreatedAt = now
-                    };
-
-                    await outboxRepository.AddAsync(outboxMessage, cancellationToken);
-                    totalMessages++;
+                        ReferenceMethod: referenceMethodPayload));
                 }
+
+                if (questionItems.Count == 0)
+                {
+                    continue;
+                }
+
+                var queueMessage = new SubmissionEssayGradingQueueMessage(
+                    SchemaVersion: 1,
+                    MessageId: Guid.NewGuid(),
+                    JobId: jobId,
+                    JobType: "ai.submission.grading",
+                    AssignmentId: input.AssignmentId,
+                    SubmissionId: attempt.AttemptId.ToString(),
+                    Subject: assignment.Class?.Subject?.SubjectName ?? "Toán",
+                    Grade: null,
+                    Questions: questionItems);
+
+                var outboxMessage = new OutboxMessage
+                {
+                    Id = Guid.NewGuid(),
+                    EventType = "EssayGradingRequested",
+                    AggregateId = attempt.AttemptId.ToString(),
+                    Payload = EssayGradingAiContract.Serialize(queueMessage),
+                    Status = OutboxMessageStatus.Pending,
+                    CreatedAt = now
+                };
+
+                await outboxRepository.AddAsync(outboxMessage, cancellationToken);
+                totalMessages++;
             }
 
             await unitOfWork.SaveChangesAsync(cancellationToken);
