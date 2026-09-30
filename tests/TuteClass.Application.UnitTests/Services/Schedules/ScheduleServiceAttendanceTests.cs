@@ -5,6 +5,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Schedules;
 using TuteClass.Application.Services.Schedules.Models;
+using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Users;

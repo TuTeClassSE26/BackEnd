@@ -3,6 +3,7 @@ using System.Text;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Schedules.Models;
+using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Users;
 using AttendanceEntity = TuteClass.Domain.Entities.Schedules.Attendance;
