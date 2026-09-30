@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Domain.Entities.Schedules;
@@ -29,7 +30,7 @@ public sealed partial class ScheduleService
             return await scheduleRepository.GetActiveAttendanceStudentsAsync(session.ClassId, dateTime.UtcNow, ct);
         return lesson.AttendanceStudents.Select(x => {
             var attendance = lesson.Attendances.SingleOrDefault(a => a.StudentId == x.StudentId);
-            return new AttendanceStudentDto(x.StudentId, x.Student.User.FullName, null, attendance?.Status, attendance?.CheckedAt);
+            return new AttendanceStudentDto(x.StudentId, x.Student?.User?.FullName ?? string.Empty, null, attendance?.Status, attendance?.CheckedAt);
         }).OrderBy(x => x.FullName).ThenBy(x => x.StudentId).ToList();
     }
     private static string AttendanceToken(IEnumerable<AttendanceStudentDto> roster) =>
@@ -50,6 +51,12 @@ public sealed partial class ScheduleService
         var user = await AttendanceUserAsync(ct);
         var session = await AttendanceSessionAsync(sessionId, ct);
         EnsureAttendanceTeacher(user, session);
+        var opened = session.Lesson?.AttendanceOpenedAt is not null;
+        if (AttendancePolicy.LockReason(session, opened, dateTime.UtcNow) is "NeverOpened")
+        {
+            await SaveDefaultAttendanceForSessionAsync(sessionId, ct);
+            session = await AttendanceSessionAsync(sessionId, ct);
+        }
         return await AttendanceSheetAsync(session, ct);
     }
     public async Task<AttendanceSheetDto> SaveAttendanceAsync(Guid sessionId, SaveAttendanceInput input, CancellationToken ct)
@@ -130,45 +137,60 @@ public sealed partial class ScheduleService
         var saved = 0;
         foreach (var id in ids)
         {
-            saved += await scheduleRepository.WithAttendanceSessionLockAsync(id, async () => {
-                var session = await AttendanceSessionAsync(id, ct);
-                var savedAt = dateTime.UtcNow;
-                if (session.IsDeleted || session.Status == "Cancelled" || session.EndDateTime > savedAt
-                    || session.Lesson?.AttendanceOpenedAt is not null || session.Lesson?.Attendances.Count > 0)
-                    return 0;
-
-                var students = await scheduleRepository.GetAttendanceStudentsAtSessionAsync(
-                    session.ClassId, session.StartDateTime, session.EndDateTime, ct);
-                var lesson = session.Lesson;
-                if (lesson is null)
-                {
-                    lesson = new Lesson { SessionId = id, Session = session, Title = string.Empty };
-                    session.Lesson = lesson;
-                    scheduleRepository.AddAttendanceLesson(lesson);
-                }
-
-                lesson.AttendanceOpenedAt = savedAt;
-                lesson.AttendanceSavedAt = savedAt;
-                lesson.AttendanceSavedByUserId = null; // System-generated attendance.
-                lesson.AttendanceVersion++;
-                foreach (var student in students)
-                {
-                    lesson.AttendanceStudents.Add(new LessonAttendanceStudent {
-                        LessonId = lesson.LessonId, StudentId = student.StudentId
-                    });
-                    var record = new AttendanceEntity {
-                        LessonId = lesson.LessonId, StudentId = student.StudentId,
-                        Status = "Present", CheckedAt = savedAt
-                    };
-                    lesson.Attendances.Add(record);
-                    scheduleRepository.AddAttendance(record);
-                }
-
-                await unitOfWork.SaveChangesAsync(ct);
-                return 1;
-            }, ct);
+            try
+            {
+                saved += await SaveDefaultAttendanceForSessionAsync(id, ct);
+            }
+            catch (Exception exception) when (exception is not OperationCanceledException)
+            {
+                logger.LogWarning(exception, "Skipping default attendance for session {SessionId}.", id);
+            }
         }
         return saved;
+    }
+
+    private async Task<int> SaveDefaultAttendanceForSessionAsync(Guid id, CancellationToken ct)
+    {
+        return await scheduleRepository.WithAttendanceSessionLockAsync(id, async () => {
+            var session = await scheduleRepository.GetAttendanceSessionAsync(id, ct);
+            var savedAt = dateTime.UtcNow;
+            if (session is null || session.IsDeleted || session.Status == "Cancelled" || session.EndDateTime > savedAt
+                || session.Lesson?.AttendanceOpenedAt is not null || session.Lesson?.Attendances.Count > 0)
+                return 0;
+
+            var students = await scheduleRepository.GetAttendanceStudentsAtSessionAsync(
+                session.ClassId, session.StartDateTime, session.EndDateTime, ct);
+            if (students.Count == 0)
+                students = await scheduleRepository.GetActiveAttendanceStudentsAsync(session.ClassId, savedAt, ct);
+
+            var lesson = session.Lesson;
+            if (lesson is null)
+            {
+                lesson = new Lesson { SessionId = id, Session = session, Title = string.Empty };
+                session.Lesson = lesson;
+                scheduleRepository.AddAttendanceLesson(lesson);
+            }
+
+            lesson.AttendanceOpenedAt = savedAt;
+            lesson.AttendanceSavedAt = savedAt;
+            lesson.AttendanceSavedByUserId = null;
+            lesson.AttendanceVersion++;
+            foreach (var student in students)
+            {
+                lesson.AttendanceStudents.Add(new LessonAttendanceStudent {
+                    LessonId = lesson.LessonId, StudentId = student.StudentId
+                });
+                var record = new AttendanceEntity {
+                    LessonId = lesson.LessonId, StudentId = student.StudentId,
+                    Status = "Present", CheckedAt = savedAt
+                };
+                lesson.Attendances.Add(record);
+                scheduleRepository.AddAttendance(record);
+            }
+
+            await unitOfWork.SaveChangesAsync(ct);
+            return 1;
+        }, ct);
     }
 
     public async Task<MyAttendanceDto> GetMyAttendanceAsync(Guid sessionId, CancellationToken ct)

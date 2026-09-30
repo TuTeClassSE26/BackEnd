@@ -155,16 +155,34 @@ public class ScheduleServiceAttendanceTests
     }
 
     [Fact]
-    public async Task First_save_after_session_ends_is_rejected()
+    public async Task Get_attendance_after_session_ends_saves_present_and_stays_editable()
     {
         var f = new Fixture();
         f.Clock.SetupGet(x => x.UtcNow).Returns(Start.AddHours(25));
         var sheet = await f.Service.GetAttendanceAsync(f.Session.SessionId, default);
-        sheet.LockReason.Should().Be("NeverOpened");
-        sheet.EditableUntil.Should().BeNull();
-        await FluentActions.Invoking(() => f.Service.SaveAttendanceAsync(f.Session.SessionId, f.Input(sheet, "Present"), default))
-            .Should().ThrowAsync<ConflictException>();
-        f.Uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+        sheet.HasOpened.Should().BeTrue();
+        sheet.CanEdit.Should().BeTrue();
+        sheet.LockReason.Should().BeNull();
+        sheet.Students.Single().Status.Should().Be("Present");
+        f.Uow.Verify(x => x.SaveChangesAsync(default), Times.Once);
+        var result = await f.Service.SaveAttendanceAsync(f.Session.SessionId, f.Input(sheet, "Absent"), default);
+        result.Students.Single().Status.Should().Be("Absent");
+    }
+
+    [Fact]
+    public async Task System_skips_missing_completed_session_without_failing_the_batch()
+    {
+        var f = new Fixture();
+        var missing = Guid.NewGuid();
+        f.Clock.SetupGet(x => x.UtcNow).Returns(Start.AddHours(25));
+        f.Repository.Setup(x => x.GetCompletedSessionsWithoutAttendanceAsync(
+                It.IsAny<DateTime>(), 100, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([missing, f.Session.SessionId]);
+        f.Repository.Setup(x => x.GetAttendanceSessionAsync(missing, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ClassSession?)null);
+
+        (await f.Service.SaveDefaultAttendanceForCompletedSessionsAsync()).Should().Be(1);
+        f.Session.Lesson!.Attendances.Single().Status.Should().Be("Present");
     }
 
     [Fact]
@@ -321,6 +339,9 @@ public class ScheduleServiceAttendanceTests
                 StartDateTime = Start, EndDateTime = Start.AddHours(1), Lesson = new Lesson() };
             Repository.Setup(x => x.GetAttendanceSessionAsync(Session.SessionId, It.IsAny<CancellationToken>())).ReturnsAsync(Session);
             Repository.Setup(x => x.GetActiveAttendanceStudentsAsync(It.IsAny<Guid>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync([new(StudentId, "Nguyen An", null, null, null)]);
+            Repository.Setup(x => x.GetAttendanceStudentsAtSessionAsync(
+                    It.IsAny<Guid>(), It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync([new(StudentId, "Nguyen An", null, null, null)]);
             Repository.Setup(x => x.WithAttendanceSessionLockAsync(It.IsAny<Guid>(), It.IsAny<Func<Task<AttendanceSheetDto>>>(), It.IsAny<CancellationToken>()))
                 .Returns((Guid _, Func<Task<AttendanceSheetDto>> action, CancellationToken _) => action());
