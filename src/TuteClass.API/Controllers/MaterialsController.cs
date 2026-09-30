@@ -1,3 +1,5 @@
+using TuteClass.API.Contracts.Materials;
+using TuteClass.Application.Services.Materials.Models;
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.Application.Services.Materials;
@@ -12,8 +14,6 @@ public sealed class MaterialsController(IMaterialService service) : ControllerBa
     [HttpGet("library")]
     public Task<MaterialLibraryDto> Library([FromQuery] Guid? folderId, [FromQuery] string? kind, [FromQuery] string? search, [FromQuery] int page = 1, CancellationToken ct = default)
         => service.LibraryAsync(folderId, kind, search, page, ct);
-    public sealed record FolderRequest(string Name, Guid? ParentFolderId);
-    public sealed record MoveRequest(Guid? FolderId);
     [HttpPost("folders")]
     public Task<MaterialFolderDto> CreateFolder(FolderRequest request, CancellationToken ct) => service.CreateFolderAsync(request.Name, request.ParentFolderId, ct);
     [HttpPut("folders/{id:guid}")]
@@ -35,7 +35,6 @@ public sealed class MaterialsController(IMaterialService service) : ControllerBa
         await using var stream = file.OpenReadStream();
         return await service.UploadAsync(kind, file.FileName, stream, sessionId, ct, folderId);
     }
-    public sealed record LinkRequest(string Title, string Url, Guid? SessionId, Guid? FolderId = null);
     [HttpPost("links")]
     public Task<MaterialDto> Link(LinkRequest request, CancellationToken ct) => service.AddLinkAsync(request.Title, request.Url, request.SessionId, ct, request.FolderId);
     [HttpPut("sessions/{sessionId:guid}/{materialId:guid}")]
@@ -50,7 +49,6 @@ public sealed class MaterialsController(IMaterialService service) : ControllerBa
         Response.Headers["X-Content-Type-Options"] = "nosniff";
         return File(result.Content, result.ContentType, result.FileName);
     }
-    public sealed record RenameRequest(string Title);
     [HttpPatch("{id:guid}")]
     public async Task<IActionResult> Rename(Guid id, RenameRequest request, CancellationToken ct) { await service.RenameAsync(id, request.Title, ct); return NoContent(); }
     [HttpDelete("{id:guid}")]

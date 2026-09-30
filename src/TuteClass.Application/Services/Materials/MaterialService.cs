@@ -1,3 +1,6 @@
+using FluentValidation;
+using TuteClass.Application.Services.Materials.Models;
+using TuteClass.Application.Common.Validation;
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
@@ -12,7 +15,9 @@ namespace TuteClass.Application.Services.Materials;
 
 public sealed partial class MaterialService(IMaterialRepository materials, IScheduleRepository schedules,
     IClassRepository classes, IUserRepository users, ICurrentUser current, IUnitOfWork uow,
-    IObjectStorageService storage, IOptions<ObjectStorageOptions> storageOptions, ILogger<MaterialService> logger) : IMaterialService
+    IObjectStorageService storage, IOptions<ObjectStorageOptions> storageOptions, ILogger<MaterialService> logger,
+    IValidator<MaterialTitleInput> titleValidator, IValidator<MaterialFilterInput> filterValidator,
+    IValidator<MaterialLinkInput> linkValidator) : IMaterialService
 {
     private async Task<User> UserAsync(CancellationToken ct)
     {
@@ -40,18 +45,16 @@ public sealed partial class MaterialService(IMaterialRepository materials, ISche
         if (material.UploadedByUserId != user.UserId) throw new ForbiddenException("Bạn không sở hữu tài liệu này.");
         return material;
     }
-    private static string Title(string title)
+    private async Task<string> TitleAsync(string title, CancellationToken ct)
     {
-        title = title.Trim();
-        if (title.Length is < 1 or > 255 || title.Any(char.IsControl)) throw new BadRequestException("Tên tài liệu phải từ 1 đến 255 ký tự.");
-        return title;
+        await titleValidator.ValidateAndThrowAppAsync(new MaterialTitleInput(title), ct);
+        return title.Trim();
     }
     private static MaterialDto Map(LearningMaterial x) => new(x.MaterialId, x.Title, x.FileName, x.MaterialType, x.FileSize, x.CreatedAt, x.MaterialType == "links" ? x.FileUrl : null, x.FolderId);
     public async Task<MaterialPage> ListAsync(string? kind, string? search, int page, CancellationToken ct)
     {
         var user = await TeacherAsync(ct);
-        if (page < 1 || page > 100000 || search?.Length > 255 || (kind != null && kind is not ("media" or "docs" or "links")))
-            throw new BadRequestException("Bộ lọc tài liệu không hợp lệ.");
+        await filterValidator.ValidateAndThrowAppAsync(new MaterialFilterInput(kind, search, page), ct);
         var result = await materials.ListAsync(user.UserId, kind, search?.Trim(), page, ct);
         return new(result.Items.Select(Map).ToList(), result.Total);
     }
@@ -64,7 +67,7 @@ public sealed partial class MaterialService(IMaterialRepository materials, ISche
     {
         var user = await TeacherAsync(ct);
         var session = sessionId.HasValue ? await SessionAsync(sessionId.Value, user, true, ct) : null;
-        var name = Title(Path.GetFileName(fileName.Replace('\\', '/')));
+        var name = await TitleAsync(Path.GetFileName(fileName.Replace('\\', '/')), ct);
         var limit = MaterialFileRules.Limit(kind);
         if (folderId.HasValue) RequireFolder(await materials.FoldersAsync(user.UserId, ct), folderId.Value);
         using var buffer = new MemoryStream();
@@ -102,10 +105,8 @@ public sealed partial class MaterialService(IMaterialRepository materials, ISche
     {
         var user = await TeacherAsync(ct);
         var session = sessionId.HasValue ? await SessionAsync(sessionId.Value, user, true, ct) : null;
-        url = url.Trim();
-        if (url.Length > 500 || !Uri.TryCreate(url, UriKind.Absolute, out var uri) || (uri.Scheme != "https" && uri.Scheme != "http") || !string.IsNullOrEmpty(uri.UserInfo))
-            throw new BadRequestException("Link phải là địa chỉ HTTP hoặc HTTPS hợp lệ (tối đa 500 ký tự).");
-        var material = new LearningMaterial { Title = Title(title), MaterialType = "links", FileUrl = url, UploadedByUserId = user.UserId, ClassId = session?.ClassId };
+        await linkValidator.ValidateAndThrowAppAsync(new MaterialLinkInput(title, url), ct);
+        var material = new LearningMaterial { Title = title.Trim(), MaterialType = "links", FileUrl = url.Trim(), UploadedByUserId = user.UserId, ClassId = session?.ClassId };
         await SaveNewMaterialAsync(material, sessionId, folderId, ct);
         return Map(material);
     }
@@ -139,7 +140,7 @@ public sealed partial class MaterialService(IMaterialRepository materials, ISche
     public async Task RenameAsync(Guid id, string title, CancellationToken ct)
     {
         var material = await OwnedAsync(id, ct);
-        material.Title = Title(title);
+        material.Title = await TitleAsync(title, ct);
         await uow.SaveChangesAsync(ct);
     }
     public async Task DeleteAsync(Guid id, CancellationToken ct)

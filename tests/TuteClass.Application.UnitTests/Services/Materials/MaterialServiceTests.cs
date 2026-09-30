@@ -1,3 +1,5 @@
+using TuteClass.Application.Services.Materials.Models;
+using TuteClass.Application.Services.Materials.Validators;
 ﻿using System.Text;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
@@ -59,7 +61,7 @@ public sealed partial class MaterialServiceTests : IDisposable
         storage.Setup(x => x.DownloadAsync("test", It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((string _, string key, CancellationToken _) => new MemoryStream(files[key]));
         service = new MaterialService(new MaterialRepository(db), schedules.Object, classes.Object, users.Object, current.Object,
-            db, storage.Object, Options.Create(new ObjectStorageOptions { BucketName = "test" }), NullLogger<MaterialService>.Instance);
+            db, storage.Object, Options.Create(new ObjectStorageOptions { BucketName = "test" }), NullLogger<MaterialService>.Instance, new MaterialTitleValidator(), new MaterialFilterValidator(), new MaterialLinkValidator(new MaterialTitleValidator()));
     }
     private void Login(User user) => current.SetupGet(x => x.UserId).Returns(user.UserId);
     private Task<MaterialDto> Upload(Guid? session = null) => service.UploadAsync("docs", "bài học.pdf", new MemoryStream(Encoding.ASCII.GetBytes("%PDF-1.7 test")), session, default);
@@ -142,7 +144,7 @@ public sealed partial class MaterialServiceTests : IDisposable
     [Fact]
     public async Task LinksRejectUnsafeScheme_AndAreStoredInLibraryAndSession()
     {
-        await FluentActions.Awaiting(() => service.AddLinkAsync("bad", "javascript:alert(1)", first.SessionId, default)).Should().ThrowAsync<BadRequestException>();
+        await FluentActions.Awaiting(() => service.AddLinkAsync("bad", "javascript:alert(1)", first.SessionId, default)).Should().ThrowAsync<TuteClass.Application.Common.Exceptions.ValidationException>();
         var link = await service.AddLinkAsync("Video bài giảng", "https://example.com/lesson", first.SessionId, default);
         link.Link.Should().Be("https://example.com/lesson");
         (await service.ListSessionAsync(first.SessionId, default)).Should().ContainSingle();

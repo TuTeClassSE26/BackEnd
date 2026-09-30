@@ -1,10 +1,6 @@
+using TuteClass.Application.Services.Materials.Models;
 ﻿namespace TuteClass.Application.Services.Materials;
 
-public sealed record MaterialDto(Guid MaterialId, string Title, string? FileName, string Kind, long FileSize, DateTime CreatedAt, string? Link, Guid? FolderId = null);
-public sealed record MaterialFolderDto(Guid FolderId, Guid? ParentFolderId, string Name);
-public sealed record MaterialLibraryDto(IReadOnlyList<MaterialFolderDto> Folders, MaterialPage Files);
-public sealed record MaterialPage(IReadOnlyList<MaterialDto> Items, int TotalCount);
-public sealed record MaterialDownload(Stream Content, string ContentType, string FileName);
 public interface IMaterialService
 {
     Task<MaterialLibraryDto> LibraryAsync(Guid? folderId, string? kind, string? search, int page, CancellationToken ct);

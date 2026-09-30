@@ -1,3 +1,5 @@
+using TuteClass.Application.Services.Materials.Models;
+using TuteClass.Application.Common.Validation;
 ﻿using TuteClass.Application.Common.Exceptions;
 using TuteClass.Domain.Entities.Materials;
 
@@ -41,8 +43,7 @@ public sealed partial class MaterialService
     public async Task<MaterialLibraryDto> LibraryAsync(Guid? folderId, string? kind, string? search, int page, CancellationToken ct)
     {
         var user = await TeacherAsync(ct);
-        if (page < 1 || page > 100000 || search?.Length > 255 || (kind != null && kind is not ("media" or "docs" or "links")))
-            throw new BadRequestException("Bộ lọc tài liệu không hợp lệ.");
+        await filterValidator.ValidateAndThrowAppAsync(new MaterialFilterInput(kind, search, page), ct);
         var folders = await materials.FoldersAsync(user.UserId, ct);
         if (folderId.HasValue) RequireFolder(folders, folderId.Value);
         var files = await materials.ListAsync(user.UserId, kind, search?.Trim(), page, ct, folderId, true);
@@ -55,7 +56,7 @@ public sealed partial class MaterialService
         {
             var folders = await materials.FoldersAsync(owner, token);
             if (parentId.HasValue) RequireFolder(folders, parentId.Value);
-            name = Title(name).Normalize();
+            name = (await TitleAsync(name, token)).Normalize();
             CheckFolderName(folders, name, parentId);
             created = new MaterialFolder { Name = name, NormalizedName = name.ToUpperInvariant(), OwnerId = owner, ParentFolderId = parentId };
             materials.AddFolder(created);
@@ -75,7 +76,7 @@ public sealed partial class MaterialService
                     throw new BadRequestException("Không thể chuyển thư mục vào chính nó hoặc thư mục con.");
                 ancestor = RequireFolder(folders, ancestor.Value).ParentFolderId;
             }
-            name = Title(name).Normalize();
+            name = (await TitleAsync(name, token)).Normalize();
             CheckFolderName(folders, name, parentId, id);
             folder.Name = name;
             folder.NormalizedName = name.ToUpperInvariant();
