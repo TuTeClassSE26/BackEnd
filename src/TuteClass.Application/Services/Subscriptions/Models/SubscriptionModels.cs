@@ -9,5 +9,5 @@ public sealed record CreateSubscriptionOrderInput(ServicePlanCode PlanCode, Guid
 public sealed record UpdateServicePlanInput(ServicePlanCode PlanCode, int PriceVnd, bool IsAvailable);
 public sealed record OrderDto(Guid OrderId, Guid TeacherId, string PlanCode, int AmountVnd, int DurationMonths,
     string Status, long OrderCode, string? CheckoutUrl, DateTime CreatedAt, DateTime ExpiresAt, DateTime? PaidAt, string? ReviewReason,
-    IReadOnlyList<SubscriptionPaymentDto> Payments);
+    IReadOnlyList<SubscriptionPaymentDto> Payments, DateTime? SubscriptionStartsAt = null, DateTime? SubscriptionEndsAt = null);
 public sealed record SubscriptionPaymentDto(string Reference, long AmountVnd, string Currency, DateTime PaidAt);

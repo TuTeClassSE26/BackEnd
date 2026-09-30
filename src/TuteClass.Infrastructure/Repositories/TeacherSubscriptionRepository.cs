@@ -16,5 +16,7 @@ public sealed class TeacherSubscriptionRepository(ApplicationDbContext db) : ITe
     public async Task<IReadOnlyList<TeacherSubscription>> GetUpcomingAsync(Guid teacherId, DateTime now, CancellationToken ct)
         => await db.Set<TeacherSubscription>().AsNoTracking().Where(x => x.TeacherId == teacherId && x.EndsAt > now)
             .OrderBy(x => x.StartsAt).ToListAsync(ct);
+    public async Task<IReadOnlyList<TeacherSubscription>> GetByOrderIdsAsync(IReadOnlyCollection<Guid> orderIds, CancellationToken ct)
+        => await db.Set<TeacherSubscription>().AsNoTracking().Where(x => orderIds.Contains(x.SubscriptionOrderId)).ToListAsync(ct);
     public void Add(TeacherSubscription subscription) => db.Add(subscription);
 }
