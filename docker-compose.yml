@@ -64,7 +64,7 @@ services:
       - "host.docker.internal:host-gateway"
 
   postgres:
-    image: postgres:17.10
+    image: pgvector/pgvector:pg17
     container_name: tuteclass-postgres
     environment:
       POSTGRES_USER: "${POSTGRES_USER}"

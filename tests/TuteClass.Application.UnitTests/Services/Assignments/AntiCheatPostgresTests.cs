@@ -31,7 +31,7 @@ public sealed class AntiCheatPostgresFixture : IAsyncLifetime
 {
     public string ConnectionString => LocalIntegrationSettings.AntiCheatConnection;
     public ApplicationDbContext Context(params IInterceptor[] interceptors)
-        => new(new DbContextOptionsBuilder<ApplicationDbContext>().UseNpgsql(ConnectionString)
+        => new(new DbContextOptionsBuilder<ApplicationDbContext>().UseNpgsql(ConnectionString, o => o.UseVector())
             .AddInterceptors(interceptors).Options);
 
     public async Task InitializeAsync()

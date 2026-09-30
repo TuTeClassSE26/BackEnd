@@ -224,6 +224,7 @@ public sealed partial class AssignmentService
                 OrderIndex = orderIndex,
                 ChoicesJson = choicesJson,
                 Explanation = explanation,
+                Rubric = input.Rubric ?? originalQuestion.Rubric,
                 CreatedAt = DateTime.UtcNow,
                 CreatedByUserId = currentUser.UserId
             };
@@ -237,6 +238,10 @@ public sealed partial class AssignmentService
             existingCorrection.OrderIndex = orderIndex;
             existingCorrection.ChoicesJson = choicesJson;
             existingCorrection.Explanation = explanation;
+            if (!string.IsNullOrWhiteSpace(input.Rubric))
+            {
+                existingCorrection.Rubric = input.Rubric;
+            }
             existingCorrection.UpdatedAt = DateTime.UtcNow;
             existingCorrection.UpdatedByUserId = currentUser.UserId;
             examImportJobRepository.UpdateCorrection(existingCorrection);

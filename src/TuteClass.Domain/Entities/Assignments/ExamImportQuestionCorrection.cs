@@ -25,5 +25,7 @@ public class ExamImportQuestionCorrection : AuditableEntity
 
     public string? Explanation { get; set; }
 
+    public string? Rubric { get; set; }
+
     public ExamImportJob Job { get; set; } = null!;
 }

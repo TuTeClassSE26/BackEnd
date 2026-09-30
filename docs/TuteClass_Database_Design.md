@@ -986,19 +986,23 @@ CREATE INDEX IX_TuitionPayments_InvoiceId ON "TuitionPayments"("InvoiceId") WHER
 
 ### Mục đích
 
-Tài liệu học tập theo lớp/buổi — upload file, trích xuất text, AI tóm tắt.
+Kho tài liệu của giáo viên, hỗ trợ file và link; một tài liệu có thể được gắn vào nhiều buổi học qua `SessionMaterials`. Các cột `ExtractedText`, `AIProcessed`, `Summary` vẫn có trong schema; luồng Materials hiện tại không thực hiện trích xuất hoặc tóm tắt AI.
 
 ### Fields
 
 | Field | Type | Description |
 |---|---|---|
 | MaterialId | uuid PK | Khóa chính |
-| ClassId | uuid FK | Lớp |
-| LessonId | uuid FK null | Buổi học (nullable) |
+| ClassId | uuid FK null | Lớp liên quan; tài liệu trong kho riêng có thể không thuộc lớp |
+| LessonId | uuid FK null | Liên kết Lessons còn giữ trong schema; gắn tài liệu vào buổi học hiện dùng SessionMaterials |
+| FolderId | uuid FK null | Thư mục MaterialFolders; null là thư mục gốc |
 | Title | varchar(255) | Tiêu đề |
-| FileName | varchar(255) | Tên file gốc |
-| FileUrl | varchar(500) | URL lưu trữ |
-| MaterialType | varchar(50) | PDF, Video, Slide, Document… |
+| FileName | varchar(255) null | Tên file gốc; link không có tên file |
+| FileUrl | varchar(500) | Object key trên S3 đối với file; URL HTTP/HTTPS đối với link |
+| FileSize | bigint | Dung lượng file theo byte; mặc định 0 |
+| ContentType | varchar(150) null | MIME type của file |
+| StorageBucket | varchar(255) null | Bucket lưu file |
+| MaterialType | varchar(50) | Nhóm do service kiểm tra: media, docs, links; PDF thuộc docs |
 | ExtractedText | text null | Nội dung trích xuất |
 | AIProcessed | boolean | Đã xử lý AI |
 | Summary | text null | Tóm tắt AI |
@@ -1015,6 +1019,8 @@ Tài liệu học tập theo lớp/buổi — upload file, trích xuất text, A
 Classes (1) ---- (N) LearningMaterials
 Lessons (1) ---- (N) LearningMaterials
 Users (1) ---- (N) LearningMaterials   -- UploadedByUserId
+MaterialFolders (1) ---- (N) LearningMaterials -- FolderId nullable
+ClassSessions (1) ---- (N) SessionMaterials (N) ---- (1) LearningMaterials
 ```
 
 ### Index
@@ -1024,6 +1030,53 @@ CREATE INDEX IX_LearningMaterials_ClassId ON "LearningMaterials"("ClassId") WHER
 CREATE INDEX IX_LearningMaterials_LessonId ON "LearningMaterials"("LessonId")
 WHERE "LessonId" IS NOT NULL AND "IsDeleted" = false;
 ```
+
+---
+
+## 8.2 MaterialFolders
+
+Thư mục riêng của giáo viên, tổ chức theo cây. `OwnerId` tham chiếu `Users.UserId`, không phải `TeacherProfiles.TeacherId`.
+
+| Field | Type | Description |
+|---|---|---|
+| FolderId | uuid PK | Khóa chính |
+| OwnerId | uuid FK | Chủ sở hữu trong Users |
+| ParentFolderId | uuid FK null | Thư mục cha; null là cấp gốc |
+| Name | varchar(255) | Tên hiển thị |
+| NormalizedName | varchar(255) | Tên được chuẩn hóa Unicode và viết hoa để kiểm tra trùng |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+FK `OwnerId`, `ParentFolderId` và `LearningMaterials.FolderId` dùng `Restrict`. Service kiểm tra quyền sở hữu, trùng tên và ngăn chuyển thư mục vào chính nó hoặc thư mục con.
+
+Index trong migration:
+
+- `IX_MaterialFolders_OwnerId_NormalizedName`: unique `(OwnerId, NormalizedName)` khi `IsDeleted = false AND ParentFolderId IS NULL`.
+- `IX_MaterialFolders_OwnerId_ParentFolderId_NormalizedName`: unique `(OwnerId, ParentFolderId, NormalizedName)` khi `IsDeleted = false AND ParentFolderId IS NOT NULL`.
+- `IX_MaterialFolders_ParentFolderId`: index FK thư mục cha.
+- `IX_LearningMaterials_FolderId`: index FK thư mục của tài liệu.
+
+Xóa thư mục chuyển file và thư mục con trực tiếp lên thư mục cha, rồi giữ thư mục đã xóa ở trạng thái soft delete. Service thực hiện trong transaction và từ chối nếu gây trùng tên thư mục tại đích. Thao tác này giữ nguyên liên kết tài liệu với buổi học.
+
+## 8.3 SessionMaterials
+
+Bảng liên kết tài liệu với buổi học, cho phép dùng lại một tài liệu trong nhiều buổi.
+
+| Field | Type | Description |
+|---|---|---|
+| SessionId | uuid PK, FK | Tham chiếu ClassSessions.SessionId |
+| MaterialId | uuid PK, FK | Tham chiếu LearningMaterials.MaterialId |
+
+- Khóa chính ghép `(SessionId, MaterialId)` ngăn gắn trùng một tài liệu vào cùng buổi.
+- Hai FK dùng `Cascade` khi xóa vật lý bản ghi cha; bảng không có cột soft delete hoặc audit.
+- `IX_SessionMaterials_MaterialId` hỗ trợ truy vấn theo tài liệu.
+- Gỡ tài liệu khỏi buổi học chỉ xóa bản ghi liên kết, giữ tài liệu trong kho và file trên S3.
+- Xóa tài liệu khỏi kho là soft delete; service từ chối nếu tài liệu còn gắn với buổi học chưa xóa. Luồng xóa kho hiện không xóa object trên S3.
+
+Các thay đổi trên có trong migrations `20260928225625_AddSessionMaterialLibrary` và `20260928233130_AddMaterialLibraryFolders`. Đây là mô tả code/migration, không xác nhận database triển khai đã áp dụng chúng. Module Materials hiện chưa có seeder tạo dữ liệu mẫu.
 
 ---
 
@@ -1165,6 +1218,7 @@ Câu hỏi thuộc một `Assignment` (đặc biệt khi `IsExam = true`; bài t
 | AssignmentId | uuid FK | Bài chứa câu hỏi |
 | QuestionType | varchar(30) | MCQ, Essay, TrueFalse, ShortAnswer… |
 | Content | text | Nội dung câu hỏi |
+| Rubric | text null | Tiêu chí/thang điểm chi tiết dạng JSON cho câu tự luận (ESSAY) |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
 | IsDeleted | boolean | Xóa mềm |
@@ -1598,7 +1652,8 @@ Lưu **chỉnh sửa của giáo viên** trên từng câu AI (không ghi đè `
 | JobId | uuid FK | Job import |
 | QuestionId | uuid | Id câu trong `result.json` (không phải `AssignmentQuestions.QuestionId`) |
 | Content | text | Nội dung câu đã sửa |
-| QuestionType | varchar(30) | Thường `MCQ` |
+| QuestionType | varchar(30) | Thường `MCQ`, `ESSAY` |
+| Rubric | text null | JSON Rubric chấm tự luận được điều chỉnh trong quá trình review |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
 | ChoicesJson | text | JSON options: OptionId, Content, IsCorrect, OrderIndex |
@@ -2453,6 +2508,88 @@ ON "AIUsageLimits"("UserId", "Month", "Year") WHERE "IsDeleted" = false;
 
 ---
 
+## 14.3 KnowledgeChunks
+
+### Mục đích
+
+Lưu trữ các đoạn tri thức chuẩn hóa (Sách giáo khoa, lời giải mẫu, phương pháp giải, rubric chấm thi) phục vụ RAG và AI Essay Grading.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| Id | uuid PK | Khóa chính (gen_random_uuid()) |
+| Content | text | Nội dung chunk tri thức |
+| ContentHash | varchar(64) | SHA-256 hash của content |
+| RawTextHash | varchar(64) | SHA-256 hash của raw text gốc |
+| Metadata | jsonb | Metadata mở rộng (chuẩn hóa LaTeX, problem/solution hash) |
+| DocType | varchar(50) null | Loại tài liệu (Textbook, Solution, Rubric, ...) |
+| Subject | varchar(50) null | Môn học (Toán, Lý, Hóa, ...) |
+| Grade | int null | Khối lớp (6–12) |
+| IsVerified | boolean | Tri thức đã được kiểm duyệt |
+| GovernanceStatus | varchar(50) | Trạng thái kiểm duyệt (approved, pending, ...) |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz | Thời điểm cập nhật |
+
+### Quan hệ
+
+```text
+KnowledgeChunks (1) ---- (N) KnowledgeChunkEmbeddings
+```
+
+### Index
+
+```sql
+CREATE INDEX idx_knowledge_chunks_doc_type ON "knowledge_chunks"("DocType");
+CREATE INDEX idx_knowledge_chunks_subject_grade ON "knowledge_chunks"("Subject", "Grade");
+CREATE INDEX idx_knowledge_chunks_content_hash ON "knowledge_chunks"("ContentHash");
+CREATE INDEX idx_knowledge_chunks_raw_text_hash ON "knowledge_chunks"("RawTextHash");
+CREATE INDEX idx_knowledge_chunks_metadata_gin ON "knowledge_chunks" USING gin ("Metadata");
+```
+
+---
+
+## 14.4 KnowledgeChunkEmbeddings
+
+### Mục đích
+
+Hỗ trợ cơ chế **Dual-Indexing & Zero-Downtime Embedding Migration**. Cho phép 1 chunk có thể liên kết nhiều vector theo từng phiên bản embedding model (`embed-v1`, `embed-v2`, ...) và số chiều vector tương ứng.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| Id | uuid PK | Khóa chính (gen_random_uuid()) |
+| KnowledgeChunkId | uuid FK | Liên kết tới `knowledge_chunks` |
+| EmbeddingVersion | varchar(50) | Phiên bản vector (embed-v1, embed-v2, ...) |
+| ModelName | varchar(100) | Tên mô hình (voyage-4, text-embedding-3-large, ...) |
+| Dimensions | int | Số chiều vector (1024, 1536, 3072, ...) |
+| Embedding | vector null | Vector embedding lưu trữ trong PostgreSQL pgvector |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz | Thời điểm cập nhật |
+
+### Quan hệ
+
+```text
+KnowledgeChunks (1) ---- (N) KnowledgeChunkEmbeddings (Cascade Delete)
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX ux_knowledge_chunk_embeddings_chunk_version 
+ON "knowledge_chunk_embeddings" ("KnowledgeChunkId", "EmbeddingVersion");
+
+CREATE INDEX idx_knowledge_chunk_embeddings_version_model 
+ON "knowledge_chunk_embeddings" ("EmbeddingVersion", "ModelName");
+
+CREATE INDEX idx_knowledge_chunk_embeddings_hnsw 
+ON "knowledge_chunk_embeddings" USING hnsw ("Embedding" vector_cosine_ops)
+WITH (m = 16, ef_construction = 64);
+```
+
+---
+
 # 15. Audit Log
 
 ## 15.1 ActivityLogs
@@ -3047,6 +3184,8 @@ Các bảng đã bổ sung cho kho bài tập và chống gian lận: `Assignmen
 - NotificationTemplates
 - AIRequests
 - AIUsageLimits
+- KnowledgeChunks
+- KnowledgeChunkEmbeddings
 - ActivityLogs
 
 ---

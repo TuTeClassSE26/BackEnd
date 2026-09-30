@@ -17,7 +17,9 @@ public sealed class ExamImportJobRepository(ApplicationDbContext context) : IExa
         bool asNoTracking = false,
         CancellationToken cancellationToken = default)
     {
-        var query = context.ExamImportJobs.AsQueryable();
+        var query = context.ExamImportJobs
+            .Include(j => j.Subject)
+            .AsQueryable();
 
         if (asNoTracking)
         {

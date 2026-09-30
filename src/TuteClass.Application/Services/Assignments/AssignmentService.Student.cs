@@ -3,7 +3,9 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Notifications.Outbox;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
 

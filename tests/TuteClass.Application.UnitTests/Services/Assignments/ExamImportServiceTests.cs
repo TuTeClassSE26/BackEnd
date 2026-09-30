@@ -1140,7 +1140,7 @@ public sealed class ExamImportServiceTests
         result[0].CreatedAt.Should().Be(createdAt);
         result[0].Session.Should().NotBeNull();
         result[0].Session!.Status.Should().Be(SessionStatus.Scheduled.ToString());
-        result[0].Session.Lesson.Should().BeNull();
+        result[0].Session!.Lesson.Should().BeNull();
     }
 
     [Theory]

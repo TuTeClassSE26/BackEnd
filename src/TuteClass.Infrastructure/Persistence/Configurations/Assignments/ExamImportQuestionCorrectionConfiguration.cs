@@ -18,6 +18,7 @@ public sealed class ExamImportQuestionCorrectionConfiguration : IEntityTypeConfi
         builder.Property(c => c.Score).HasPrecision(5, 2);
         builder.Property(c => c.ChoicesJson).IsRequired();
         builder.Property(c => c.Explanation);
+        builder.Property(c => c.Rubric);
 
         builder.HasIndex(c => new { c.JobId, c.QuestionId })
             .IsUnique()

@@ -51,30 +51,33 @@ public sealed class SubscriptionPaymentService(IServicePlanRepository plans, ISu
             }
             await transaction.CommitAsync(ct);
         }
-        if (order.Status != SubscriptionOrderStatus.Creating) return Map(order);
+        if (order.Status != SubscriptionOrderStatus.Creating) return await MapAsync(order, ct);
         // The order is durable before contacting PayOS. Retrying the same RequestId reuses its OrderCode.
         var link = await gateway.GetAsync(order.OrderCode, ct);
         if (link is null && order.ExpiresAt <= clock.UtcNow)
-            return Map(await MarkExpiredAsync(order, ct));
+            return await MapAsync(await MarkExpiredAsync(order, ct), ct);
         link ??= await gateway.CreateAsync(new(order.OrderCode, order.AmountVnd, order.ExpiresAt), ct);
-        return Map(await ApplyAsync(order.SubscriptionOrderId, link, ct));
+        return await MapAsync(await ApplyAsync(order.SubscriptionOrderId, link, ct), ct);
     }
 
-    public async Task<OrderDto> GetAsync(Guid id, CancellationToken ct) => Map(await OwnedAsync(id, ct));
+    public async Task<OrderDto> GetAsync(Guid id, CancellationToken ct) => await MapAsync(await OwnedAsync(id, ct), ct);
 
     public async Task<IReadOnlyList<OrderDto>> ListAsync(int page, int pageSize, bool admin, Guid? teacherId, CancellationToken ct)
     {
         if (page < 1 || page > 100000 || pageSize < 1 || pageSize > 100) throw new BadRequestException("Phân trang không hợp lệ.");
         if (admin) await SubscriptionAuthorization.AdminAsync(users, currentUser, ct);
         else teacherId = await SubscriptionAuthorization.TeacherAsync(users, currentUser, ct);
-        return (await orders.ListAsync(teacherId, (page - 1) * pageSize, pageSize, ct)).Select(Map).ToList();
+        var pageOrders = await orders.ListAsync(teacherId, (page - 1) * pageSize, pageSize, ct);
+        var periods = await subscriptions.GetByOrderIdsAsync(pageOrders.Select(x => x.SubscriptionOrderId).ToArray(), ct);
+        var byOrder = periods.ToDictionary(x => x.SubscriptionOrderId);
+        return pageOrders.Select(x => Map(x, byOrder.GetValueOrDefault(x.SubscriptionOrderId))).ToList();
     }
 
     public async Task<OrderDto> RefreshAsync(Guid id, bool admin, CancellationToken ct)
     {
         if (admin) await SubscriptionAuthorization.AdminAsync(users, currentUser, ct);
         else await OwnedAsync(id, ct);
-        return Map(await SynchronizeAsync(id, ct));
+        return await MapAsync(await SynchronizeAsync(id, ct), ct);
     }
 
     public async Task<OrderDto> CancelAsync(Guid id, CancellationToken ct)
@@ -87,10 +90,10 @@ public sealed class SubscriptionPaymentService(IServicePlanRepository plans, ISu
         {
             // An in-flight create may still succeed. Keep the order recoverable until its deadline.
             if (order.ExpiresAt > clock.UtcNow) throw new ConflictException("Đang xác minh đơn, vui lòng thử lại.");
-            return Map(await MarkExpiredAsync(order, ct));
+            return await MapAsync(await MarkExpiredAsync(order, ct), ct);
         }
         if (link.Status is "PENDING" or "PROCESSING") link = await gateway.CancelAsync(order.OrderCode, ct);
-        return Map(await ApplyAsync(id, link, ct));
+        return await MapAsync(await ApplyAsync(id, link, ct), ct);
     }
 
     public async Task HandleWebhookAsync(string json, CancellationToken ct)
@@ -221,7 +224,14 @@ public sealed class SubscriptionPaymentService(IServicePlanRepository plans, ISu
         return order;
     }
 
-    private static OrderDto Map(SubscriptionOrder x) => new(x.SubscriptionOrderId, x.TeacherId, x.PlanCode.ToString(),
+    private async Task<OrderDto> MapAsync(SubscriptionOrder order, CancellationToken ct)
+    {
+        var periods = await subscriptions.GetByOrderIdsAsync([order.SubscriptionOrderId], ct);
+        return Map(order, periods.SingleOrDefault());
+    }
+
+    private static OrderDto Map(SubscriptionOrder x, TeacherSubscription? period) => new(x.SubscriptionOrderId, x.TeacherId, x.PlanCode.ToString(),
         x.AmountVnd, x.DurationMonths, x.Status.ToString(), x.OrderCode, x.CheckoutUrl, x.CreatedAt, x.ExpiresAt, x.PaidAt, x.ReviewReason,
-        x.Payments.Select(p => new SubscriptionPaymentDto(p.Reference, p.AmountVnd, p.Currency, p.PaidAt)).ToList());
+        x.Payments.Select(p => new SubscriptionPaymentDto(p.Reference, p.AmountVnd, p.Currency, p.PaidAt)).ToList(),
+        period?.StartsAt, period?.EndsAt);
 }

@@ -79,6 +79,12 @@ public sealed record StudentSavedAnswerDto(
     Guid QuestionId,
     Guid? SelectedOptionId,
     string? AnswerText,
+    decimal? Score = null,
+    string? Feedback = null,
+    decimal? AiSuggestedScore = null,
+    string? AiFeedbackJson = null,
+    string? GradingStatus = null,
+    string? GradedBy = null,
     IReadOnlyList<StudentAnswerAttachmentDto>? Attachments = null);
 
 public sealed record StudentAnswerAttachmentDto(
