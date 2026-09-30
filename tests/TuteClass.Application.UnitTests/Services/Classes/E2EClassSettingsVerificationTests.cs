@@ -35,7 +35,7 @@ public sealed class E2EClassSettingsVerificationTests
         }
 
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-            .UseNpgsql(ConnectionString)
+            .UseNpgsql(ConnectionString, o => o.UseVector())
             .Options;
 
         await using var db = new ApplicationDbContext(options);

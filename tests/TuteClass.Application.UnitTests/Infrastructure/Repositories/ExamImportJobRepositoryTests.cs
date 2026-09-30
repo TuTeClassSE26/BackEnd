@@ -5,6 +5,7 @@ using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Repositories;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Subjects;
 
 namespace TuteClass.Application.UnitTests.Infrastructure.Repositories;
 
@@ -29,6 +30,8 @@ public sealed class ExamImportJobRepositoryTests
         var teacherId = Guid.NewGuid();
         var subjectId = Guid.NewGuid();
         var sessionId = Guid.NewGuid();
+
+        context.Subjects.Add(new Subject { SubjectId = subjectId, SubjectName = "Toán", NormalizedName = "TOAN", Status = "Active" });
 
         var job = new ExamImportJob
         {
@@ -148,12 +151,15 @@ public sealed class ExamImportJobRepositoryTests
         var repository = new ExamImportJobRepository(context);
 
         var jobId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        context.Subjects.Add(new Subject { SubjectId = subjectId, SubjectName = "Toán", NormalizedName = "TOAN", Status = "Active" });
+
         var job = new ExamImportJob
         {
             JobId = jobId,
             TeacherId = Guid.NewGuid(),
             ExamName = "Math Test",
-            SubjectId = Guid.NewGuid(),
+            SubjectId = subjectId,
             GradeId = "Grade10",
             SessionId = Guid.NewGuid(),
             OriginalFileName = "math.pdf",

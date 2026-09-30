@@ -24,6 +24,12 @@ public sealed class RabbitMqOptions
     public string EventRetryQueueName { get; set; } = "backend.exam-import.events.retry.v1";
     public string EventDeadLetterQueueName { get; set; } = "backend.exam-import.dead-letter.v1";
 
+    public string EssayGradingCommandRoutingKey { get; set; } = EssayGradingAiContract.RequestedRoutingKey;
+    public string EssayGradingEventRoutingKey { get; set; } = EssayGradingAiContract.EventBindingPattern;
+    public string EssayGradingEventQueueName { get; set; } = "backend.essay-grading.events.v1";
+    public string EssayGradingEventRetryQueueName { get; set; } = "backend.essay-grading.events.retry.v1";
+    public string EssayGradingEventDeadLetterQueueName { get; set; } = "backend.essay-grading.dead-letter.v1";
+
     public int OutboxMaxRetryCount { get; set; } = 10;
     public int OutboxRetryDelaySeconds { get; set; } = 5;
     public int OutboxPollIntervalMilliseconds { get; set; } = 2000;

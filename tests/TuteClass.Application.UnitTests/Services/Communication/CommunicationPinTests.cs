@@ -417,7 +417,7 @@ public sealed class CommunicationPinTests
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ChatEnrollmentContext(
                 Guid.NewGuid(),
-                student.StudentProfile.StudentId,
+                student.StudentProfile!.StudentId,
                 student.UserId,
                 ClassStudentStatus.Active.ToString()));
     }

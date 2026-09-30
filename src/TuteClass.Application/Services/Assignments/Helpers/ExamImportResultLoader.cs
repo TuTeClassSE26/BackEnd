@@ -220,7 +220,8 @@ public static class ExamImportResultLoader
                     ImageKey: aiMetadata.ImageKey,
                     ImageUrl: null,
                     SourceBlockIds: aiMetadata.SourceBlockIds,
-                    PageNumber: pageNumber));
+                    PageNumber: pageNumber,
+                    Rubric: corr.Rubric));
             }
             else
             {
@@ -249,7 +250,8 @@ public static class ExamImportResultLoader
                     ImageKey: aiMetadata.ImageKey,
                     ImageUrl: null,
                     SourceBlockIds: aiMetadata.SourceBlockIds,
-                    PageNumber: pageNumber));
+                    PageNumber: pageNumber,
+                    Rubric: null));
             }
         }
 

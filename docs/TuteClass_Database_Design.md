@@ -1165,6 +1165,7 @@ Câu hỏi thuộc một `Assignment` (đặc biệt khi `IsExam = true`; bài t
 | AssignmentId | uuid FK | Bài chứa câu hỏi |
 | QuestionType | varchar(30) | MCQ, Essay, TrueFalse, ShortAnswer… |
 | Content | text | Nội dung câu hỏi |
+| Rubric | text null | Tiêu chí/thang điểm chi tiết dạng JSON cho câu tự luận (ESSAY) |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
 | IsDeleted | boolean | Xóa mềm |
@@ -1598,7 +1599,8 @@ Lưu **chỉnh sửa của giáo viên** trên từng câu AI (không ghi đè `
 | JobId | uuid FK | Job import |
 | QuestionId | uuid | Id câu trong `result.json` (không phải `AssignmentQuestions.QuestionId`) |
 | Content | text | Nội dung câu đã sửa |
-| QuestionType | varchar(30) | Thường `MCQ` |
+| QuestionType | varchar(30) | Thường `MCQ`, `ESSAY` |
+| Rubric | text null | JSON Rubric chấm tự luận được điều chỉnh trong quá trình review |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
 | ChoicesJson | text | JSON options: OptionId, Content, IsCorrect, OrderIndex |
@@ -2453,6 +2455,88 @@ ON "AIUsageLimits"("UserId", "Month", "Year") WHERE "IsDeleted" = false;
 
 ---
 
+## 14.3 KnowledgeChunks
+
+### Mục đích
+
+Lưu trữ các đoạn tri thức chuẩn hóa (Sách giáo khoa, lời giải mẫu, phương pháp giải, rubric chấm thi) phục vụ RAG và AI Essay Grading.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| Id | uuid PK | Khóa chính (gen_random_uuid()) |
+| Content | text | Nội dung chunk tri thức |
+| ContentHash | varchar(64) | SHA-256 hash của content |
+| RawTextHash | varchar(64) | SHA-256 hash của raw text gốc |
+| Metadata | jsonb | Metadata mở rộng (chuẩn hóa LaTeX, problem/solution hash) |
+| DocType | varchar(50) null | Loại tài liệu (Textbook, Solution, Rubric, ...) |
+| Subject | varchar(50) null | Môn học (Toán, Lý, Hóa, ...) |
+| Grade | int null | Khối lớp (6–12) |
+| IsVerified | boolean | Tri thức đã được kiểm duyệt |
+| GovernanceStatus | varchar(50) | Trạng thái kiểm duyệt (approved, pending, ...) |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz | Thời điểm cập nhật |
+
+### Quan hệ
+
+```text
+KnowledgeChunks (1) ---- (N) KnowledgeChunkEmbeddings
+```
+
+### Index
+
+```sql
+CREATE INDEX idx_knowledge_chunks_doc_type ON "knowledge_chunks"("DocType");
+CREATE INDEX idx_knowledge_chunks_subject_grade ON "knowledge_chunks"("Subject", "Grade");
+CREATE INDEX idx_knowledge_chunks_content_hash ON "knowledge_chunks"("ContentHash");
+CREATE INDEX idx_knowledge_chunks_raw_text_hash ON "knowledge_chunks"("RawTextHash");
+CREATE INDEX idx_knowledge_chunks_metadata_gin ON "knowledge_chunks" USING gin ("Metadata");
+```
+
+---
+
+## 14.4 KnowledgeChunkEmbeddings
+
+### Mục đích
+
+Hỗ trợ cơ chế **Dual-Indexing & Zero-Downtime Embedding Migration**. Cho phép 1 chunk có thể liên kết nhiều vector theo từng phiên bản embedding model (`embed-v1`, `embed-v2`, ...) và số chiều vector tương ứng.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| Id | uuid PK | Khóa chính (gen_random_uuid()) |
+| KnowledgeChunkId | uuid FK | Liên kết tới `knowledge_chunks` |
+| EmbeddingVersion | varchar(50) | Phiên bản vector (embed-v1, embed-v2, ...) |
+| ModelName | varchar(100) | Tên mô hình (voyage-4, text-embedding-3-large, ...) |
+| Dimensions | int | Số chiều vector (1024, 1536, 3072, ...) |
+| Embedding | vector null | Vector embedding lưu trữ trong PostgreSQL pgvector |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz | Thời điểm cập nhật |
+
+### Quan hệ
+
+```text
+KnowledgeChunks (1) ---- (N) KnowledgeChunkEmbeddings (Cascade Delete)
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX ux_knowledge_chunk_embeddings_chunk_version 
+ON "knowledge_chunk_embeddings" ("KnowledgeChunkId", "EmbeddingVersion");
+
+CREATE INDEX idx_knowledge_chunk_embeddings_version_model 
+ON "knowledge_chunk_embeddings" ("EmbeddingVersion", "ModelName");
+
+CREATE INDEX idx_knowledge_chunk_embeddings_hnsw 
+ON "knowledge_chunk_embeddings" USING hnsw ("Embedding" vector_cosine_ops)
+WITH (m = 16, ef_construction = 64);
+```
+
+---
+
 # 15. Audit Log
 
 ## 15.1 ActivityLogs
@@ -3047,6 +3131,8 @@ Các bảng đã bổ sung cho kho bài tập và chống gian lận: `Assignmen
 - NotificationTemplates
 - AIRequests
 - AIUsageLimits
+- KnowledgeChunks
+- KnowledgeChunkEmbeddings
 - ActivityLogs
 
 ---

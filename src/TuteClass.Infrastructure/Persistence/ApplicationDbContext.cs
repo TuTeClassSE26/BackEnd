@@ -6,6 +6,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Domain.Common;
 using TuteClass.Domain.Entities;
+using TuteClass.Domain.Entities.Ai;
 using TuteClass.Infrastructure.Persistence.Seeders;
 
 namespace TuteClass.Infrastructure.Persistence;
@@ -111,6 +112,8 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<NotificationTemplate> NotificationTemplates => Set<NotificationTemplate>();
     public DbSet<AIRequest> AIRequests => Set<AIRequest>();
     public DbSet<AIUsageLimit> AIUsageLimits => Set<AIUsageLimit>();
+    public DbSet<KnowledgeChunk> KnowledgeChunks => Set<KnowledgeChunk>();
+    public DbSet<KnowledgeChunkEmbedding> KnowledgeChunkEmbeddings => Set<KnowledgeChunkEmbedding>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
     public DbSet<ExamImportJob> ExamImportJobs => Set<ExamImportJob>();
     public DbSet<ExamImportQuestionCorrection> ExamImportQuestionCorrections => Set<ExamImportQuestionCorrection>();
@@ -121,8 +124,19 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        if (Database.IsNpgsql())
+        {
+            modelBuilder.HasPostgresExtension("vector");
+        }
+
         modelBuilder.HasSequence<long>("SubscriptionOrderCodes").StartsAt(1000000000).HasMax(9007199254740991);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+
+        if (!Database.IsNpgsql())
+        {
+            // InMemory provider doesn't support Npgsql Vector type mapping
+            modelBuilder.Entity<KnowledgeChunkEmbedding>().Ignore(x => x.Embedding);
+        }
 
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {

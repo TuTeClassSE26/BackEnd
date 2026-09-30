@@ -122,6 +122,30 @@ public interface IAssignmentService
         Guid attachmentId,
         CancellationToken cancellationToken = default);
 
+    // Teacher On-demand Assisted Grading (Action 1, 2, 3)
+    Task<SingleQuestionAiEvaluationResultDto> EvaluateSingleQuestionWithAiAsync(
+        Guid attemptId,
+        Guid questionId,
+        CancellationToken cancellationToken = default);
+
+    Task<SubmissionAiEvaluationResultDto> EvaluateSubmissionQuestionsWithAiAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default);
+
+    Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(
+        Guid attemptId,
+        Guid questionId,
+        ConfirmGradeAnswerInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentAttemptResultDto> FinalizeAttemptGradingAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default);
+
     Task HandleProgressEventAsync(ExamImportProgressEvent evt, CancellationToken cancellationToken = default);
 
     Task HandleCompletedEventAsync(ExamImportCompletedEvent evt, CancellationToken cancellationToken = default);

@@ -28,7 +28,8 @@ public sealed record ExamImportReviewQuestionDto(
     string? ImageKey = null,
     string? ImageUrl = null,
     IReadOnlyList<Guid>? SourceBlockIds = null,
-    int? PageNumber = null);
+    int? PageNumber = null,
+    string? Rubric = null);
 
 public sealed record ExamImportReviewChoiceDto(
     Guid OptionId,

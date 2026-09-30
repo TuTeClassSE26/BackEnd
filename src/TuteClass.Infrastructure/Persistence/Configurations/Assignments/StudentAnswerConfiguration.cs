@@ -15,6 +15,10 @@ public class StudentAnswerConfiguration : IEntityTypeConfiguration<StudentAnswer
         builder.Property(a => a.AnswerText);
         builder.Property(a => a.Score).HasPrecision(5, 2);
         builder.Property(a => a.Feedback);
+        builder.Property(a => a.AiSuggestedScore).HasPrecision(5, 2);
+        builder.Property(a => a.AiFeedbackJson).HasColumnType("jsonb");
+        builder.Property(a => a.GradingStatus).HasMaxLength(50).HasDefaultValue("UNGRADED");
+        builder.Property(a => a.GradedBy).HasMaxLength(50);
 
         builder.HasIndex(a => new { a.AttemptId, a.QuestionId })
             .IsUnique()

@@ -17,4 +17,15 @@ public sealed class NotificationRealtimePublisher(IHubContext<AppHub> hubContext
                 new { schemaVersion = 1, eventId },
                 cancellationToken);
     }
+
+    public Task PublishRubricBatchCompletedAsync(
+        object payload,
+        CancellationToken cancellationToken = default)
+    {
+        return hubContext.Clients.All
+            .SendAsync(
+                "RubricBatchCompleted",
+                payload,
+                cancellationToken);
+    }
 }
