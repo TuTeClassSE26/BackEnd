@@ -8,6 +8,11 @@ namespace TuteClass.Application.Services.Assignments;
 /// </summary>
 public interface IAssignmentService
 {
+    /// <summary>
+    /// Background job: due-soon reminders, deadline-passed summary for teachers, and grading-completed notices.
+    /// </summary>
+    Task ProcessDeadlineNotificationsAsync(CancellationToken cancellationToken = default);
+    Task TryNotifyGradingCompletedAsync(Guid assignmentId, CancellationToken cancellationToken = default);
     Task<TuteClass.Application.Services.EssayGrading.Models.OcrProcessResultDto> OcrEssayAnswerAttachmentAsync(
         Guid attemptId, Guid questionId, Guid attachmentId, CancellationToken cancellationToken = default);
     Task<AssignmentBankPage> GetAssignmentBankAsync(Guid? folderId, string? search, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);

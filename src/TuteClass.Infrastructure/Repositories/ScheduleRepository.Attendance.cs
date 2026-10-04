@@ -55,6 +55,33 @@ public sealed partial class ScheduleRepository
             .ToDictionaryAsync(row => row.SessionId, row => row.Status, cancellationToken);
     }
 
+    public async Task<AbsenceStatsDto> GetAbsenceStatsAsync(
+        Guid classId,
+        IReadOnlyCollection<Guid> studentIds,
+        CancellationToken ct)
+    {
+        var totalSessions = await _context.ClassSessions.AsNoTracking()
+            .CountAsync(x => x.ClassId == classId && !x.IsDeleted && x.Status != "Cancelled", ct);
+        var absentCounts = await _context.Attendances.AsNoTracking()
+            .Where(x => studentIds.Contains(x.StudentId) && x.Status == "Absent"
+                && x.Lesson.Session.ClassId == classId && !x.Lesson.Session.IsDeleted && x.Lesson.Session.Status != "Cancelled")
+            .GroupBy(x => x.StudentId)
+            .Select(g => new { StudentId = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.StudentId, x => x.Count, ct);
+        var students = await _context.ClassStudents.AsNoTracking()
+            .Where(x => x.ClassId == classId && x.Status == "Active" && studentIds.Contains(x.StudentId))
+            .Select(x => new { x.ClassStudentId, x.StudentId, x.Student.UserId, x.Student.User.FullName })
+            .ToListAsync(ct);
+        return new AbsenceStatsDto(
+            totalSessions,
+            students
+                .DistinctBy(x => x.StudentId)
+                .Select(x => new StudentAbsenceDto(
+                    x.ClassStudentId, x.StudentId, x.UserId, x.FullName,
+                    absentCounts.GetValueOrDefault(x.StudentId)))
+                .ToList());
+    }
+
     public async Task<T> WithAttendanceSessionLockAsync<T>(Guid id, Func<Task<T>> action, CancellationToken ct)
     {
         await using var tx = await _context.Database.BeginTransactionAsync(ct);

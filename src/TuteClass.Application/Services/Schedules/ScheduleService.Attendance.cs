@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Application.Services.Schedules.Validators;
 using TuteClass.Domain.Entities.Schedules;
@@ -63,7 +64,9 @@ public sealed partial class ScheduleService
     public async Task<AttendanceSheetDto> SaveAttendanceAsync(Guid sessionId, SaveAttendanceInput input, CancellationToken ct)
     {
         var user = await AttendanceUserAsync(ct);
-        return await scheduleRepository.WithAttendanceSessionLockAsync(sessionId, async () => {
+        ClassSession? savedSession = null;
+        List<Guid> newlyAbsent = [];
+        var result = await scheduleRepository.WithAttendanceSessionLockAsync(sessionId, async () => {
             var session = await AttendanceSessionAsync(sessionId, ct);
             EnsureAttendanceTeacher(user, session);
             var sheet = await AttendanceSheetAsync(session, ct);
@@ -117,6 +120,8 @@ public sealed partial class ScheduleService
             reason = AttendancePolicy.LockReason(session, sheet.HasOpened, dateTime.UtcNow);
             if (reason is not null) throw AttendanceLocked(reason);
             await unitOfWork.SaveChangesAsync(ct);
+            savedSession = session;
+            newlyAbsent = changed.Where(x => x.Status == "Absent").Select(x => x.StudentId).ToList();
             // First-save roster navigation is not loaded yet; build from the authoritative input snapshot.
             var statuses = input.Students.ToDictionary(x => x.StudentId, x => x.Status);
             return sheet with {
@@ -127,6 +132,55 @@ public sealed partial class ScheduleService
                 }).ToList()
             };
         }, ct);
+
+        if (savedSession is not null && newlyAbsent.Count > 0)
+        {
+            await NotifyAbsenceThresholdsAsync(savedSession, newlyAbsent, ct);
+        }
+
+        return result;
+    }
+
+    private async Task NotifyAbsenceThresholdsAsync(ClassSession session, IReadOnlyCollection<Guid> studentIds, CancellationToken ct)
+    {
+        try
+        {
+            var stats = await scheduleRepository.GetAbsenceStatsAsync(session.ClassId, studentIds, ct);
+            var className = session.Class.ClassName;
+            Guid? teacherUserId = null;
+            foreach (var student in stats.Students)
+            {
+                var milestone = AbsencePolicy.HighestReachedMilestone(student.AbsentCount, stats.TotalSessions);
+                if (milestone is int reached)
+                {
+                    await notificationOutboxWriter.EnqueueAsync(
+                        NotificationEvents.AttendanceAbsenceWarning(
+                            student.ClassStudentId, session.ClassId, className, reached,
+                            student.AbsentCount, stats.TotalSessions, student.UserId),
+                        ct);
+                }
+
+                if (AbsencePolicy.ExceedsTeacherThreshold(student.AbsentCount, stats.TotalSessions))
+                {
+                    teacherUserId ??= await classRepository.GetTeacherUserIdForClassAsync(session.ClassId, ct);
+                    if (teacherUserId is Guid teacher)
+                    {
+                        await notificationOutboxWriter.EnqueueAsync(
+                            NotificationEvents.AttendanceAbsenceExceeded(
+                                student.ClassStudentId, student.StudentId, session.ClassId, className, student.FullName,
+                                student.AbsentCount, stats.TotalSessions, teacher),
+                            ct);
+                    }
+                }
+            }
+
+            await unitOfWork.SaveChangesAsync(ct);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            unitOfWork.ClearTrackedChanges();
+            logger.LogError(exception, "Absence notifications failed. SessionId={SessionId}", session.SessionId);
+        }
     }
     private static ConflictException AttendanceLocked(string? reason) =>
         new("Buổi học hiện không cho phép điểm danh hoặc chỉnh sửa.", $"Attendance.{reason}");

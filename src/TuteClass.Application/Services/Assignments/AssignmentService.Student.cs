@@ -54,7 +54,7 @@ public sealed partial class AssignmentService
         foreach (var assignment in assignments.Where(a => !a.IsDeleted && a.IsExam && a.Status == AssignmentStatuses.Published))
         {
             var allowViewScore = await assignmentRepository.IsClassScoreVisibleAsync(assignment.ClassId, cancellationToken);
-            var completed = await assignmentRepository.HaveAllStudentsSubmittedAsync(assignment.AssignmentId, assignment.ClassId, cancellationToken);
+            var completed = await AreScoresReleasableAsync(assignment, cancellationToken);
             var latest = assignment.Attempts.OrderByDescending(at => at.StartedAt).FirstOrDefault();
             summaries.Add(new StudentExamSummaryDto(assignment.AssignmentId, assignment.Title, assignment.Description,
                 assignment.Class?.ClassName ?? string.Empty, assignment.Class?.Subject?.SubjectName ?? string.Empty,
@@ -314,7 +314,7 @@ public sealed partial class AssignmentService
         }
 
         if (attempt.Status != AttemptStatuses.InProgress &&
-            !await assignmentRepository.HaveAllStudentsSubmittedAsync(attempt.AssignmentId, attempt.Assignment.ClassId, cancellationToken))
+            !await AreScoresReleasableAsync(attempt.Assignment, cancellationToken))
         {
             return new StudentAttemptDto(attempt.AttemptId, attempt.AssignmentId, attempt.Assignment.Title,
                 attempt.StartedAt, expiresAt, durationMinutes, attempt.Status, [], [],
@@ -743,7 +743,6 @@ public sealed partial class AssignmentService
         assignmentRepository.UpdateAttempt(attempt);
         try
         {
-            await EnqueueSubmissionNotificationAsync(attempt, cancellationToken);
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
         catch (TransactionConflictException) when (allowConcurrencyRetry)
@@ -774,6 +773,7 @@ public sealed partial class AssignmentService
                 gradingResult.TotalScore,
                 gradingResult.CorrectCount,
                 gradingResult.TotalQuestions);
+            await NotifyGradingCompletedSafelyAsync(attempt.AssignmentId, cancellationToken);
         }
 
         return await BuildVisibleResultAsync(attempt, cancellationToken);
@@ -1174,26 +1174,5 @@ public sealed partial class AssignmentService
         }
 
         return student;
-    }
-
-    private async Task EnqueueSubmissionNotificationAsync(
-        AssignmentAttempt attempt,
-        CancellationToken cancellationToken)
-    {
-        var teacherUserId = await classRepository.GetTeacherUserIdForClassAsync(
-            attempt.Assignment.ClassId,
-            cancellationToken);
-        if (teacherUserId is not Guid resolvedTeacherUserId)
-        {
-            return;
-        }
-
-        await notificationOutboxWriter.EnqueueAsync(
-            NotificationEvents.SubmissionSubmitted(
-                attempt.AttemptId,
-                attempt.Assignment.ClassId,
-                attempt.Assignment.Title,
-                resolvedTeacherUserId),
-            cancellationToken);
     }
 }

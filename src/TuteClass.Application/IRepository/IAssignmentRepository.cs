@@ -126,5 +126,36 @@ public interface IAssignmentRepository
         CancellationToken cancellationToken = default);
 
     void UpdateAttemptAnswerAnnotation(AttemptAnswerAnnotation annotation);
+
+    Task<IReadOnlyList<AssignmentDeadlineCandidate>> GetPublishedAssignmentsWithDeadlineBetweenAsync(
+        DateTime fromExclusive,
+        DateTime toInclusive,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Guid>> GetActiveStudentUserIdsWithoutSubmissionAsync(
+        Guid assignmentId,
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<AssignmentSubmissionCounts> GetSubmissionCountsAsync(
+        Guid assignmentId,
+        Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Guid>> GetInProgressAttemptIdsAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> HasAttemptsAwaitingGradingAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Latest graded attempt of each active student in the class.
+    /// </summary>
+    Task<IReadOnlyList<GradedAttemptRecipient>> GetGradedAttemptRecipientsAsync(
+        Guid assignmentId,
+        Guid classId,
+        CancellationToken cancellationToken = default);
 }
 
