@@ -24,6 +24,8 @@ public class ExamImportJob : AuditableEntity
 
     public string OriginalFileName { get; set; } = string.Empty;
 
+    public ExamImportSource Source { get; set; } = ExamImportSource.File;
+
     public string? OriginalBucket { get; set; }
 
     public string? OriginalKey { get; set; }

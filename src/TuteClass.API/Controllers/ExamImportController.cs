@@ -57,6 +57,48 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             result.Message));
     }
 
+    [HttpPost("ai-generate")]
+    [ProducesResponseType(typeof(ExamImportAiGenerateResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<ExamImportAiGenerateResponse>> StartAiGenerate(
+        [FromBody] ExamImportAiGenerateRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (request.DifficultyDistribution is null)
+        {
+            throw new BadRequestException("Phân bố độ khó không được để trống.", "INVALID_DIFFICULTY");
+        }
+
+        var input = new StartAssignmentAiGenerateInput(
+            request.ExamName,
+            request.SubjectId,
+            request.GradeId,
+            request.SessionId,
+            request.Topics ?? [],
+            request.McqCount,
+            request.EssayCount,
+            request.TotalScore,
+            new AssignmentAiDifficultyDistribution(
+                request.DifficultyDistribution.Easy,
+                request.DifficultyDistribution.Medium,
+                request.DifficultyDistribution.Hard),
+            request.Chapter);
+
+        var result = await assignmentService.StartAssignmentAiGenerateAsync(input, cancellationToken);
+
+        return Ok(new ExamImportAiGenerateResponse(
+            result.JobId,
+            result.ExamName,
+            result.SubjectId,
+            result.GradeId,
+            result.SessionId,
+            result.Status,
+            result.Progress,
+            result.Message));
+    }
+
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<ExamImportDraftListItemResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

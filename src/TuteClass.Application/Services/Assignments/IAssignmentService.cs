@@ -55,6 +55,10 @@ public interface IAssignmentService
         UploadExamImportInput input,
         CancellationToken cancellationToken = default);
 
+    Task<StartAssignmentAiGenerateResultDto> StartAssignmentAiGenerateAsync(
+        StartAssignmentAiGenerateInput input,
+        CancellationToken cancellationToken = default);
+
     Task<ExamImportJobStatusDto> GetJobStatusAsync(
         Guid jobId,
         CancellationToken cancellationToken = default);
@@ -151,6 +155,18 @@ public interface IAssignmentService
     Task HandleCompletedEventAsync(ExamImportCompletedEvent evt, CancellationToken cancellationToken = default);
 
     Task HandleFailedEventAsync(ExamImportFailedEvent evt, CancellationToken cancellationToken = default);
+
+    Task HandleAssignmentGenerateProgressEventAsync(
+        AssignmentGenerateProgressEvent evt,
+        CancellationToken cancellationToken = default);
+
+    Task HandleAssignmentGenerateCompletedEventAsync(
+        AssignmentGenerateCompletedEvent evt,
+        CancellationToken cancellationToken = default);
+
+    Task HandleAssignmentGenerateFailedEventAsync(
+        AssignmentGenerateFailedEvent evt,
+        CancellationToken cancellationToken = default);
 
     Task HandleQuestionEditCompletedEventAsync(
         QuestionEditCompletedEvent evt,
