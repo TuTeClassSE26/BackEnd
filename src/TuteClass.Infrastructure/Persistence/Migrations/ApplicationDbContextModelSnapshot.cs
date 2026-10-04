@@ -498,6 +498,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentAttempt", b =>
                 {
+                    b.Property<DateTime?>("GradesPublishedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<Guid>("AttemptId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");

@@ -5,6 +5,7 @@ namespace TuteClass.Application.IRepository;
 
 public interface IAssignmentRepository
 {
+    Task<Assignment?> GetAssignmentByRubricIdAsync(Guid rubricId, CancellationToken cancellationToken = default);
     Task<bool> IsClassScoreVisibleAsync(Guid classId, CancellationToken cancellationToken = default);
     Task<bool> HaveAllStudentsSubmittedAsync(Guid assignmentId, Guid classId, CancellationToken cancellationToken = default);
     Task LockAssignmentBankAsync(Guid teacherId, CancellationToken cancellationToken = default);

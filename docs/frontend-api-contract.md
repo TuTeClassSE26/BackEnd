@@ -341,6 +341,8 @@ Content-Type: application/json
 ### 3.6. Publish Exam
 Chuyển đổi đề thi đã duyệt thành bài thi chính thức (`Assignment`) trong lớp học để học sinh có thể tham gia.
 
+Save draft hiện có: `PUT /api/exam-imports/{jobId}/draft` (không có request body). Xem [contract Save/Publish](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md#planned-contract-persist-exam-draft-before-publish) cho response mapping, giới hạn hiện tại và yêu cầu backend. Publish draft giữ ID hiện có; khi review chưa được Save, trả `409 DRAFT_REQUIRES_SAVE`.
+
 ```http
 POST /api/exam-imports/{jobId}/publish
 Content-Type: application/json
@@ -348,6 +350,19 @@ Content-Type: application/json
 
 #### Pre-conditions:
 - Job phải ở trạng thái `VERIFIED` (hoặc `PUBLISHED` - Idempotent).
+
+#### Request body:
+
+```json
+{
+  "sessionId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+  "deadline": "2026-10-10T10:00:00Z",
+  "durationMinutes": 45,
+  "examName": "Kiểm tra chương 1"
+}
+```
+
+`durationMinutes` nullable; `examName` optional. `sessionId` và `deadline` phải được gửi và hợp lệ theo validation backend.
 
 #### Response `200 OK`
 ```json
@@ -1002,9 +1017,14 @@ export const TeacherExamService = {
     return data;
   },
 
-  async publishExam(jobId: string): Promise<PublishedExamResponse> {
+  async publishExam(jobId: string, settings: {
+    sessionId: string;
+    deadline: string;
+    durationMinutes: number | null;
+    examName?: string;
+  }): Promise<PublishedExamResponse> {
     const { data } = await apiClient.post<PublishedExamResponse>(
-      `/api/exam-imports/${jobId}/publish`
+      `/api/exam-imports/${jobId}/publish`, settings
     );
     return data;
   }

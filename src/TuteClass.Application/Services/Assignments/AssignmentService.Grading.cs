@@ -50,31 +50,7 @@ public sealed partial class AssignmentService
         }
 
         var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == questionId);
-        var answerText = !string.IsNullOrWhiteSpace(studentAnswer?.AnswerText)
-            ? studentAnswer!.AnswerText
-            : "(Học sinh chưa nhập bài làm)";
-
-        List<StudentOcrAiStepDto>? ocrSteps = null;
-        if (IsImageUrlOrBase64(answerText))
-        {
-            logger.LogInformation("Image detected in student answer text. Running OCR via AI Client before evaluation...");
-            try
-            {
-                var ocrReq = new StudentOcrAiRequest(
-                    ImageUrl: answerText.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) ? null : answerText,
-                    ImageBase64: answerText.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) ? answerText : null);
-                var ocrRes = await essayGradingAiClient.OcrStudentAnswerAsync(ocrReq, cancellationToken);
-                if (ocrRes != null && !string.IsNullOrWhiteSpace(ocrRes.RawText))
-                {
-                    answerText = ocrRes.RawText;
-                    ocrSteps = ocrRes.StudentSteps?.ToList();
-                }
-            }
-            catch (Exception ex)
-            {
-                logger.LogWarning(ex, "OCR processing failed for student answer image URL");
-            }
-        }
+        var answerText = await ResolveEssayGradingTextAsync(studentAnswer, cancellationToken);
 
         var requestPayload = new SingleQuestionGradingRequest(
             SubmissionId: attempt.AttemptId.ToString(),
@@ -82,17 +58,17 @@ public sealed partial class AssignmentService
             RawProblem: question.Content,
             MaxScore: question.Score,
             StudentAnswerText: answerText,
-            StudentSteps: ocrSteps?.Select(s => s.RawText).ToList(),
-            ReferenceMethod: null);
+            StudentSteps: string.IsNullOrWhiteSpace(answerText) ? null : [answerText],
+            ReferenceMethod: EssayRubricInput.Build(question.Rubric, attempt.AssignmentId, question.QuestionId).ReferenceMethod);
 
         var aiResponse = await essayGradingAiClient.EvaluateSingleQuestionAsync(requestPayload, cancellationToken);
         var result = aiResponse.Result;
 
         // Chuẩn hoá điểm gợi ý nếu AI trả về theo thang 10 hoặc vượt quá thang điểm thực tế của câu hỏi
-        var suggestedScore = NormalizeAiScore(result.SuggestedScore, result.MaxPossibleScore, question.Score);
+        var suggestedScore = EssayStepMapping.Score(question.Score, result.SuggestedScore, result.StepEvaluations);
 
         // Lưu tạm kết quả gợi ý của AI vào StudentAnswer
-        var aiFeedbackJson = JsonSerializer.Serialize(result.StepEvaluations, JsonOptions);
+        var aiFeedbackJson = JsonSerializer.Serialize(result with { SuggestedScore = suggestedScore }, JsonOptions);
         if (studentAnswer is null)
         {
             studentAnswer = new StudentAnswer
@@ -103,25 +79,20 @@ public sealed partial class AssignmentService
                 AnswerText = answerText,
                 AiSuggestedScore = suggestedScore,
                 AiFeedbackJson = aiFeedbackJson,
-                GradingStatus = GradingStatuses.AiSuggested,
-                CreatedAt = DateTime.UtcNow
+                GradingStatus = GradingStatuses.AiSuggested
             };
             await assignmentRepository.AddStudentAnswerAsync(studentAnswer, cancellationToken);
         }
         else
         {
-            if (string.IsNullOrWhiteSpace(studentAnswer.AnswerText) || IsImageUrlOrBase64(studentAnswer.AnswerText))
-            {
-                studentAnswer.AnswerText = answerText;
-            }
             studentAnswer.AiSuggestedScore = suggestedScore;
             studentAnswer.AiFeedbackJson = aiFeedbackJson;
-            studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
-            studentAnswer.UpdatedAt = DateTime.UtcNow;
+            if (studentAnswer.GradingStatus != GradingStatuses.TeacherConfirmed)
+                studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
+
             assignmentRepository.UpdateStudentAnswer(studentAnswer);
         }
 
-        attempt.UpdatedAt = DateTime.UtcNow;
         assignmentRepository.UpdateAttempt(attempt);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -138,7 +109,14 @@ public sealed partial class AssignmentService
             ReviewStatus: result.ReviewStatus,
             DetectedMethodName: result.DetectedMethodName,
             StepEvaluations: result.StepEvaluations,
-            TeacherReviewReasons: result.TeacherReviewReasons);
+            TeacherReviewReasons: result.TeacherReviewReasons,
+            DetectedAlternativeMethod: result.DetectedAlternativeMethod,
+            DetectedMethodId: result.DetectedMethodId,
+            ReferenceId: result.ReferenceId,
+            ReferenceVersion: result.ReferenceVersion,
+            OverallFeedback: result.OverallFeedback,
+            IsAutoGeneratedRubric: result.IsAutoGeneratedRubric,
+            WarningMessage: result.WarningMessage);
     }
 
     public async Task<SubmissionAiEvaluationResultDto> EvaluateSubmissionQuestionsWithAiAsync(
@@ -175,16 +153,20 @@ public sealed partial class AssignmentService
             return new SubmissionAiEvaluationResultDto(attemptId, 0, []);
         }
 
-        var questionItems = essayQuestions.Select(q =>
+        var questionItems = new List<SubmissionQuestionGradingItem>();
+        foreach (var q in essayQuestions)
         {
             var ans = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == q.QuestionId);
-            return new SubmissionQuestionGradingItem(
+            var text = await ResolveEssayGradingTextAsync(ans, cancellationToken);
+            questionItems.Add(new SubmissionQuestionGradingItem(
                 SubmissionId: attempt.AttemptId.ToString(),
                 QuestionId: q.QuestionId.ToString(),
                 RawProblem: q.Content,
                 MaxScore: q.Score,
-                StudentAnswerText: ans?.AnswerText ?? string.Empty);
-        }).ToList();
+                StudentAnswerText: text,
+                StudentSteps: string.IsNullOrWhiteSpace(text) ? null : [text],
+                ReferenceMethod: EssayRubricInput.Build(q.Rubric, attempt.AssignmentId, q.QuestionId).ReferenceMethod));
+        }
 
         var requestPayload = new SubmissionQuestionsGradingRequest(
             SubmissionId: attempt.AttemptId.ToString(),
@@ -204,10 +186,10 @@ public sealed partial class AssignmentService
 
             var question = essayQuestions.FirstOrDefault(q => q.QuestionId == qId);
             var maxScore = question?.Score ?? qResult.MaxPossibleScore;
-            var suggestedScore = NormalizeAiScore(qResult.SuggestedScore, qResult.MaxPossibleScore, maxScore);
+            var suggestedScore = EssayStepMapping.Score(maxScore, qResult.SuggestedScore, qResult.StepEvaluations);
 
             var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == qId);
-            var aiFeedbackJson = JsonSerializer.Serialize(qResult.StepEvaluations, JsonOptions);
+            var aiFeedbackJson = JsonSerializer.Serialize(qResult with { SuggestedScore = suggestedScore }, JsonOptions);
 
             if (studentAnswer is null)
             {
@@ -219,8 +201,7 @@ public sealed partial class AssignmentService
                     AnswerText = string.Empty,
                     AiSuggestedScore = suggestedScore,
                     AiFeedbackJson = aiFeedbackJson,
-                    GradingStatus = GradingStatuses.AiSuggested,
-                    CreatedAt = now
+                    GradingStatus = GradingStatuses.AiSuggested
                 };
                 await assignmentRepository.AddStudentAnswerAsync(studentAnswer, cancellationToken);
             }
@@ -228,8 +209,9 @@ public sealed partial class AssignmentService
             {
                 studentAnswer.AiSuggestedScore = suggestedScore;
                 studentAnswer.AiFeedbackJson = aiFeedbackJson;
-                studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
-                studentAnswer.UpdatedAt = now;
+                if (studentAnswer.GradingStatus != GradingStatuses.TeacherConfirmed)
+                    studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
+
                 assignmentRepository.UpdateStudentAnswer(studentAnswer);
             }
 
@@ -239,12 +221,18 @@ public sealed partial class AssignmentService
                 SuggestedScore: suggestedScore,
                 MaxPossibleScore: maxScore,
                 ReviewStatus: qResult.ReviewStatus,
-                DetectedMethodName: null,
+                DetectedMethodName: qResult.DetectedMethodName,
                 StepEvaluations: qResult.StepEvaluations,
-                TeacherReviewReasons: qResult.TeacherReviewReasons));
+                TeacherReviewReasons: qResult.TeacherReviewReasons,
+            DetectedAlternativeMethod: qResult.DetectedAlternativeMethod,
+            DetectedMethodId: qResult.DetectedMethodId,
+            ReferenceId: qResult.ReferenceId,
+            ReferenceVersion: qResult.ReferenceVersion,
+            OverallFeedback: qResult.OverallFeedback,
+            IsAutoGeneratedRubric: qResult.IsAutoGeneratedRubric,
+            WarningMessage: qResult.WarningMessage));
         }
 
-        attempt.UpdatedAt = now;
         assignmentRepository.UpdateAttempt(attempt);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
@@ -284,26 +272,29 @@ public sealed partial class AssignmentService
             includeDetails: true,
             cancellationToken);
 
-        // Filter attempts submitted, in progress, or already graded for re-evaluation
+        // Only submitted work is eligible, including previously graded attempts.
         var targetAttempts = submittedAttempts
             .Where(at => at.Status is AttemptStatuses.Submitted 
-                      or AttemptStatuses.InProgress 
-                      or AttemptStatuses.Graded)
+                or AttemptStatuses.Graded)
             .ToList();
 
         var essayQuestions = assignment.Questions
             .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
             .ToList();
 
+        var trackingJobId = Guid.NewGuid();
         if (targetAttempts.Count == 0 || essayQuestions.Count == 0)
         {
-            return new BatchClassAiGradingResultDto(assignmentId, 0, 0);
+            EssayBatchJobTracker.Register(trackingJobId, assignmentId, []);
+            return new BatchClassAiGradingResultDto(assignmentId, 0, 0) { TrackingJobId = trackingJobId };
         }
 
         var now = DateTime.UtcNow;
         var totalMessages = 0;
         var totalEssayQuestionsQueued = 0;
 
+        var expected = new Dictionary<Guid, HashSet<Guid>>();
+        var childJobs = new Dictionary<Guid, Guid>();
         foreach (var attempt in targetAttempts)
         {
             var questionItems = new List<SubmissionEssayGradingQuestionItem>();
@@ -311,105 +302,13 @@ public sealed partial class AssignmentService
             foreach (var essayQ in essayQuestions)
             {
                 var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
-                var answerText = studentAnswer?.AnswerText ?? string.Empty;
-
-                if (string.IsNullOrWhiteSpace(answerText) && studentAnswer?.Attachments?.Count > 0)
+                var answerText = await ResolveEssayGradingTextAsync(studentAnswer, cancellationToken);
+                var steps = new List<EssayGradingStudentWorkStep>
                 {
-                    var imageAttachment = studentAnswer.Attachments.FirstOrDefault(a => a.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase));
-                    if (imageAttachment != null)
-                    {
-                        answerText = await objectStorageService.GetPresignedUrlAsync(
-                            storageOptions.Value.BucketName,
-                            imageAttachment.ObjectKey,
-                            TimeSpan.FromHours(1),
-                            cancellationToken);
-                    }
-                }
+                    new(1, answerText, answerText, 1.0m)
+                };
 
-                List<StudentOcrAiStepDto>? ocrSteps = null;
-                if (IsImageUrlOrBase64(answerText))
-                {
-                    try
-                    {
-                        var ocrReq = new StudentOcrAiRequest(
-                            ImageUrl: answerText.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) ? null : answerText,
-                            ImageBase64: answerText.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) ? answerText : null);
-                        var ocrRes = await essayGradingAiClient.OcrStudentAnswerAsync(ocrReq, cancellationToken);
-                        if (ocrRes != null && !string.IsNullOrWhiteSpace(ocrRes.RawText))
-                        {
-                            answerText = ocrRes.RawText;
-                            ocrSteps = ocrRes.StudentSteps?.ToList();
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        logger.LogWarning(ex, "OCR processing failed for student answer image URL in batch grading");
-                    }
-                }
-
-                var steps = new List<EssayGradingStudentWorkStep>();
-                if (ocrSteps != null && ocrSteps.Count > 0)
-                {
-                    for (int i = 0; i < ocrSteps.Count; i++)
-                    {
-                        steps.Add(new EssayGradingStudentWorkStep(
-                            StepIndex: i + 1,
-                            RawText: ocrSteps[i].RawText,
-                            LatexContent: ocrSteps[i].LatexContent,
-                            Confidence: ocrSteps[i].Confidence));
-                    }
-                }
-                else
-                {
-                    steps.Add(new EssayGradingStudentWorkStep(
-                        StepIndex: 1,
-                        RawText: answerText,
-                        LatexContent: answerText,
-                        Confidence: 1.0m));
-                }
-
-                object? referenceMethodPayload = null;
-                if (!string.IsNullOrWhiteSpace(essayQ.Rubric))
-                {
-                    try
-                    {
-                        using var doc = JsonDocument.Parse(essayQ.Rubric);
-                        var root = doc.RootElement;
-
-                        // 1. If JSON already has "checkpoints" array
-                        if (root.ValueKind == JsonValueKind.Object &&
-                            (root.TryGetProperty("checkpoints", out var checkpointsEl) || root.TryGetProperty("Checkpoints", out checkpointsEl)))
-                        {
-                            referenceMethodPayload = JsonSerializer.Deserialize<object>(essayQ.Rubric);
-                        }
-                        // 2. Otherwise parse as standard RubricDto
-                        else
-                        {
-                            var parsedRubric = JsonSerializer.Deserialize<TuteClass.Application.Services.EssayGrading.Models.RubricDto>(
-                                essayQ.Rubric,
-                                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-
-                            if (parsedRubric?.Steps != null && parsedRubric.Steps.Count > 0)
-                            {
-                                referenceMethodPayload = new
-                                {
-                                    checkpoints = parsedRubric.Steps.Select(s => new
-                                    {
-                                        step_order = s.StepNumber,
-                                        name = s.Description,
-                                        expected_outcome = s.SolutionKey ?? s.Description,
-                                        max_score = s.MaxScore,
-                                        criteria = s.Criteria ?? s.Description
-                                    }).ToList()
-                                };
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        logger.LogWarning(ex, "[BatchGrade] Failed to parse question Rubric JSON for QuestionId={QuestionId}", essayQ.QuestionId);
-                    }
-                }
+                var rubricInput = EssayRubricInput.Build(essayQ.Rubric, assignmentId, essayQ.QuestionId);
 
                 questionItems.Add(new SubmissionEssayGradingQuestionItem(
                     QuestionId: essayQ.QuestionId.ToString(),
@@ -420,8 +319,8 @@ public sealed partial class AssignmentService
                         QuestionId: essayQ.QuestionId.ToString(),
                         OverallOcrConfidence: 1.0m,
                         Steps: steps),
-                    Rubric: essayQ.Rubric,
-                    ReferenceMethod: referenceMethodPayload));
+                    Rubric: rubricInput.Rubric,
+                    ReferenceMethod: rubricInput.ReferenceMethod));
             }
 
             if (questionItems.Count == 0)
@@ -453,17 +352,25 @@ public sealed partial class AssignmentService
             logger.LogInformation("[BatchGrade] Dispatching submission QueueMessage: {Payload}", outboxMessage.Payload);
 
             await outboxRepository.AddAsync(outboxMessage, cancellationToken);
+            childJobs[queueMessage.JobId] = attempt.AttemptId;
+            expected[attempt.AttemptId] = questionItems.Select(q => Guid.Parse(q.QuestionId)).ToHashSet();
             totalMessages++;
             totalEssayQuestionsQueued += questionItems.Count;
         }
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        EssayBatchJobTracker.Register(trackingJobId, assignmentId, expected, childJobs);
+        try { await unitOfWork.SaveChangesAsync(cancellationToken); }
+        catch
+        {
+            foreach (var attemptId in expected.Keys) EssayBatchJobTracker.Record(trackingJobId, attemptId, [], failed: true);
+            throw;
+        }
 
         logger.LogInformation(
             "Batch class AI grading requested for AssignmentId={AssignmentId}, Submissions={SubmissionCount}, Messages={MessageCount}, TotalEssayQueued={EssayQuestionCount}",
             assignmentId, targetAttempts.Count, totalMessages, totalEssayQuestionsQueued);
 
-        return new BatchClassAiGradingResultDto(assignmentId, targetAttempts.Count, totalEssayQuestionsQueued);
+        return new BatchClassAiGradingResultDto(assignmentId, totalMessages, totalEssayQuestionsQueued) { TrackingJobId = trackingJobId };
     }
 
     public async Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(
@@ -519,8 +426,7 @@ public sealed partial class AssignmentService
                 Score = input.FinalScore,
                 Feedback = input.FeedbackComment,
                 GradingStatus = GradingStatuses.TeacherConfirmed,
-                GradedBy = input.GradedBy ?? GradedByTypes.TeacherManual,
-                CreatedAt = now
+                GradedBy = input.GradedBy ?? GradedByTypes.TeacherManual
             };
             await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
         }
@@ -530,11 +436,10 @@ public sealed partial class AssignmentService
             answer.Feedback = input.FeedbackComment;
             answer.GradingStatus = GradingStatuses.TeacherConfirmed;
             answer.GradedBy = input.GradedBy ?? (answer.AiSuggestedScore == input.FinalScore ? GradedByTypes.AiAssistedApproved : GradedByTypes.AiOverridden);
-            answer.UpdatedAt = now;
+
             assignmentRepository.UpdateStudentAnswer(answer);
         }
 
-        attempt.UpdatedAt = now;
         assignmentRepository.UpdateAttempt(attempt);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -579,11 +484,15 @@ public sealed partial class AssignmentService
             throw new ForbiddenException("Bạn không có quyền chấm bài thi này.");
         }
 
+        if (attempt.Assignment.Questions.Where(q => !q.IsDeleted && q.QuestionType == "ESSAY")
+            .Any(q => !attempt.StudentAnswers.Any(a => a.QuestionId == q.QuestionId && a.Score.HasValue
+                && a.GradingStatus == GradingStatuses.TeacherConfirmed)))
+            throw new BadRequestException("Confirm all essay grades before finalizing.");
         var totalScore = attempt.StudentAnswers.Sum(a => a.Score ?? 0m);
         var now = DateTime.UtcNow;
 
-        attempt.MarkAsGraded(totalScore, now);
-        attempt.UpdatedAt = now;
+        attempt.CompleteGrading(totalScore);
+
         assignmentRepository.UpdateAttempt(attempt);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -773,8 +682,7 @@ public sealed partial class AssignmentService
                 answer = new StudentAnswer
                 {
                     AttemptId = attempt.AttemptId,
-                    QuestionId = grade.QuestionId,
-                    CreatedAt = DateTime.UtcNow
+                    QuestionId = grade.QuestionId
                 };
                 await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
                 attempt.StudentAnswers.Add(answer);
@@ -790,7 +698,7 @@ public sealed partial class AssignmentService
             if (!string.IsNullOrWhiteSpace(grade.AiFeedbackJson)) answer.AiFeedbackJson = grade.AiFeedbackJson;
             if (!string.IsNullOrWhiteSpace(grade.GradingStatus)) answer.GradingStatus = grade.GradingStatus;
             if (!string.IsNullOrWhiteSpace(grade.GradedBy)) answer.GradedBy = grade.GradedBy;
-            answer.UpdatedAt = DateTime.UtcNow;
+
             assignmentRepository.UpdateStudentAnswer(answer);
         }
 
@@ -801,7 +709,6 @@ public sealed partial class AssignmentService
                 : input.GeneralComment.Trim();
         }
 
-        attempt.UpdatedAt = DateTime.UtcNow;
 
         var summary = gradingService.SummarizeAttempt(attempt);
         if (summary.PendingEssayCount > 0)
@@ -1008,19 +915,11 @@ public sealed partial class AssignmentService
         return Math.Clamp(Math.Round(aiSuggestedScore, 2), 0m, questionScore);
     }
 
-    private static bool IsImageUrlOrBase64(string text)
-    {
-        if (string.IsNullOrWhiteSpace(text)) return false;
-        var trimmed = text.Trim();
-        if (trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
-            trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
-            trimmed.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase))
-        {
-            return true;
-        }
-        var ext = System.IO.Path.GetExtension(trimmed).ToLowerInvariant();
-        return ext is ".png" or ".jpg" or ".jpeg" or ".webp" or ".bmp";
-    }
+    private Task<string> ResolveEssayGradingTextAsync(StudentAnswer? answer, CancellationToken cancellationToken) =>
+        EssayAnswerInput.ResolveAsync(answer, essayGradingAiClient, objectStorageService,
+            storageOptions.Value.BucketName, cancellationToken);
+
+
 }
 
 file static class Extensions

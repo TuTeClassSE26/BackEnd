@@ -20,3 +20,16 @@ public sealed record ExamImportDraftSessionLessonDto(
     Guid LessonId,
     int? LessonNumber,
     string Title);
+
+public sealed record ExamImportSaveDraftResultDto(
+    Guid JobId,
+    Guid AssignmentId,
+    string Status,
+    DateTime SavedAt,
+    IReadOnlyList<ExamImportSaveDraftQuestionItemDto> Questions);
+
+public sealed record ExamImportSaveDraftQuestionItemDto(
+    Guid SourceQuestionId,
+    Guid QuestionId,
+    int OrderIndex,
+    int ContentVersion = 1);

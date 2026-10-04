@@ -122,3 +122,13 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 | `docs/` | Tài liệu: TECH_STACK, STRUCTURE, Database Design, Git, Coding Standards, API_USERS_PROFILE |
 | `README.md` | Onboarding nhanh (root) |
 | `tests/` | Unit test — `TuteClass.Application.UnitTests` (xUnit + Moq) |
+
+## Assignments / Essay grading (source reconciliation 2026-10-04)
+
+- AssignmentService partial files cover grading, essay uploads/OCR, import/publish and draft persistence under the same DI registration. Student OCR extends IAssignmentService and StudentExamsController.
+- Services/Assignments/Helpers contains EssayAnswerInput (text/OCR via ports), EssayRubricInput (canonical input), EssayStepMapping and EssayDeductionScoring. No direct EF/HttpClient dependencies.
+- Services/Assignments/Models/AiContracts contains wire DTOs. Services/EssayGrading/Models contains rubric/OCR/evaluation DTOs. Existing EssayGradingService and EssayGradingEventService handle rubric/freeform evaluation and event persistence.
+- EssayBatchJobTracker is process-local; RubricGenerationSnapshot guards async input. Durable access uses repositories/UoW.
+- Existing Assignments, StudentExams, TeacherGrading and EssayGrading controllers partition routes by workflow/authorization. Do not create duplicate OCR modules/controllers/repositories.
+- Infrastructure ExternalServices/Ai implements EssayGradingAiClient; Messaging handles exam, rubric and grading events. API realtime adapters publish to AppHub.
+- OCR uses existing StudentAnswers/StudentAnswerAttachments; migrations stay in Infrastructure. See [essay contract](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md).

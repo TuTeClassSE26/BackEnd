@@ -40,9 +40,21 @@ public sealed class EssayGradingEventMessageProcessor(IEssayGradingEventService 
                     cancellationToken);
                 break;
 
+            case EssayGradingAiContract.RubricBatchFailedRoutingKey:
+                await eventService.HandleRubricBatchFailedEventAsync(
+                    DeserializeRequired<RubricBatchFailedEvent>(body),
+                    cancellationToken);
+                break;
+
             case EssayGradingAiContract.SubmissionGradingCompletedRoutingKey:
                 await eventService.HandleSubmissionGradingCompletedEventAsync(
                     DeserializeRequired<SubmissionGradingCompletedEvent>(body),
+                    cancellationToken);
+                break;
+
+            case EssayGradingAiContract.SubmissionGradingFailedRoutingKey:
+                await eventService.HandleSubmissionGradingFailedEventAsync(
+                    DeserializeRequired<SubmissionGradingFailedEvent>(body),
                     cancellationToken);
                 break;
 

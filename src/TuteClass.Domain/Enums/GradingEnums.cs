@@ -4,6 +4,7 @@ public static class GradingStatuses
 {
     public const string Ungraded = "UNGRADED";
     public const string AiSuggested = "AI_SUGGESTED";
+    public const string AiFailed = "AI_FAILED";
     public const string TeacherConfirmed = "TEACHER_CONFIRMED";
 }
 

@@ -153,7 +153,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ImageKey: q.ImageKey,
             ImageUrl: q.ImageUrl,
             SourceBlockIds: q.SourceBlockIds,
-            PageNumber: q.PageNumber)).ToList();
+            PageNumber: q.PageNumber,
+            Rubric: q.Rubric)).ToList();
 
         var globalIssues = review.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
             Code: i.Code,
@@ -259,7 +260,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ImageKey: updated.ImageKey,
             ImageUrl: updated.ImageUrl,
             SourceBlockIds: updated.SourceBlockIds,
-            PageNumber: updated.PageNumber));
+            PageNumber: updated.PageNumber,
+            Rubric: updated.Rubric));
     }
 
     [HttpPut("{jobId:guid}/question-scores")]
@@ -332,6 +334,29 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             PreviewAvailable: result.PreviewAvailable,
             CompletedAt: result.CompletedAt,
             Error: null));
+    }
+
+    [HttpPut("{jobId:guid}/draft")]
+    [ProducesResponseType(typeof(ExamImportSaveDraftResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ExamImportSaveDraftResponse>> SaveDraft(
+        [FromRoute] Guid jobId,
+        CancellationToken cancellationToken)
+    {
+        var result = await assignmentService.SaveExamImportDraftAsync(jobId, cancellationToken);
+        return Ok(new ExamImportSaveDraftResponse(
+            JobId: result.JobId,
+            AssignmentId: result.AssignmentId,
+            Status: result.Status,
+            SavedAt: result.SavedAt,
+            Questions: result.Questions.Select(q => new ExamImportSaveDraftQuestionResponse(
+                SourceQuestionId: q.SourceQuestionId,
+                QuestionId: q.QuestionId,
+                OrderIndex: q.OrderIndex,
+                ContentVersion: q.ContentVersion)).ToList()));
     }
 
     [HttpPost("{jobId:guid}/publish")]
@@ -446,5 +471,6 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ImageKey: updated.ImageKey,
             ImageUrl: updated.ImageUrl,
             SourceBlockIds: updated.SourceBlockIds,
-            PageNumber: updated.PageNumber);
+            PageNumber: updated.PageNumber,
+            Rubric: updated.Rubric);
 }
