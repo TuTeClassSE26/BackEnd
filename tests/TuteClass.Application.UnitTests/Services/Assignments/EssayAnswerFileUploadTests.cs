@@ -17,6 +17,30 @@ namespace TuteClass.Application.UnitTests.Services.Assignments;
 
 public sealed class EssayAnswerFileUploadTests
 {
+    [Fact]
+    public async Task OcrAttachment_RejectsAnotherStudentsAttempt()
+    {
+        var questionId = Guid.NewGuid();
+        var attempt = CreateAttempt(questionId, "ESSAY");
+        attempt.StudentId = Guid.NewGuid();
+        _assignments.Setup(x => x.GetAttemptByIdAsync(attempt.AttemptId, true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(attempt);
+        await Assert.ThrowsAsync<ForbiddenException>(() =>
+            _service.OcrEssayAnswerAttachmentAsync(attempt.AttemptId, questionId, Guid.NewGuid()));
+    }
+
+    [Fact]
+    public async Task OcrAttachment_RejectsSubmittedAttempt()
+    {
+        var questionId = Guid.NewGuid();
+        var attempt = CreateAttempt(questionId, "ESSAY");
+        attempt.Status = AttemptStatuses.Submitted;
+        _assignments.Setup(x => x.GetAttemptByIdAsync(attempt.AttemptId, true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(attempt);
+        await Assert.ThrowsAsync<BadRequestException>(() =>
+            _service.OcrEssayAnswerAttachmentAsync(attempt.AttemptId, questionId, Guid.NewGuid()));
+    }
+
     private readonly Guid _userId = Guid.NewGuid();
     private readonly Guid _studentId = Guid.NewGuid();
     private readonly Mock<IAssignmentRepository> _assignments = new();
@@ -164,7 +188,7 @@ public sealed class EssayAnswerFileUploadTests
         await _service.DeleteEssayAnswerFileAsync(attempt.AttemptId, questionId, attachment.AttachmentId);
 
         attachment.IsDeleted.Should().BeTrue();
-        attachment.DeletedAt.Should().NotBeNull();
+        attachment.DeletedAt.Should().BeNull("the mocked unit of work does not run the audit interceptor");
         attachment.DeletedByUserId.Should().Be(_userId);
         _unitOfWork.Verify(work => work.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using TuteClass.Application.Services.Assignments.Helpers;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
@@ -14,6 +15,7 @@ namespace TuteClass.Application.Services.Assignments;
 public sealed class EssayGradingEventService(
     IAssignmentRepository assignmentRepository,
     IExamImportJobRepository examImportJobRepository,
+    IOutboxRepository outboxRepository,
     IProcessedEventRepository processedEventRepository,
     INotificationRealtimePublisher realtimePublisher,
     IUnitOfWork unitOfWork,
@@ -67,86 +69,43 @@ public sealed class EssayGradingEventService(
                 return;
             }
 
+            if (!await IsCurrentGradingJobAsync(evt.JobId, evt.AttemptId, cancellationToken))
+            {
+                await transaction.CommitAsync(cancellationToken);
+                return;
+            }
+            if (!attempt.Assignment.Questions.Any(q => q.QuestionId == evt.QuestionId && !q.IsDeleted && q.QuestionType == "ESSAY"))
+                throw new BadRequestException("AI result question does not belong to this essay attempt.");
             var answer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == evt.QuestionId);
             var now = DateTime.UtcNow;
             var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == evt.QuestionId);
-            RubricDto? rubric = null;
-            if (!string.IsNullOrWhiteSpace(question?.Rubric))
-            {
-                try { rubric = JsonSerializer.Deserialize<RubricDto>(question.Rubric, JsonOptions); } catch { }
-            }
-
-            var stepResults = new List<StepEvaluationResultDto>();
-            JsonElement? stepsArray = null;
-
+            QuestionGradingEvaluationResult? alignment = null;
+            IReadOnlyList<StepEvaluationDto>? evaluations = null;
             if (!string.IsNullOrWhiteSpace(evt.StepAlignmentDetails))
             {
-                try
-                {
-                    using var doc = JsonDocument.Parse(evt.StepAlignmentDetails);
-                    if (doc.RootElement.TryGetProperty("step_evaluations", out var stepsEl) && stepsEl.ValueKind == JsonValueKind.Array)
-                    {
-                        stepsArray = stepsEl.Clone();
-                    }
-                }
-                catch (JsonException ex) { logger.LogWarning(ex, "Failed to parse StepAlignmentDetails for QuestionId={QuestionId}", evt.QuestionId); }
+                using var doc = JsonDocument.Parse(evt.StepAlignmentDetails);
+                alignment = JsonSerializer.Deserialize<QuestionGradingEvaluationResult>(evt.StepAlignmentDetails, JsonOptions);
+                if (doc.RootElement.TryGetProperty("stepEvaluations", out var steps))
+                    evaluations = JsonSerializer.Deserialize<List<StepEvaluationDto>>(steps.GetRawText(), JsonOptions);
+                else if (doc.RootElement.TryGetProperty("step_evaluations", out steps))
+                    evaluations = steps.EnumerateArray().Select(e =>
+                        e.TryGetProperty("stepIndex", out _)
+                            ? JsonSerializer.Deserialize<StepEvaluationDto>(e.GetRawText(), JsonOptions)!
+                            : EssayStepMapping.FromBreakdown(JsonSerializer.Deserialize<PythonRubricBreakdownItem>(e.GetRawText(), JsonOptions)!)).ToList();
             }
-
-            if (stepsArray == null && !string.IsNullOrWhiteSpace(evt.RubricBreakdown))
-            {
-                try
-                {
-                    using var doc = JsonDocument.Parse(evt.RubricBreakdown);
-                    if (doc.RootElement.ValueKind == JsonValueKind.Array)
-                    {
-                        stepsArray = doc.RootElement.Clone();
-                    }
-                }
-                catch (JsonException ex) { logger.LogWarning(ex, "Failed to parse RubricBreakdown for QuestionId={QuestionId}", evt.QuestionId); }
-            }
-
-            if (stepsArray.HasValue)
-            {
-                foreach (var element in stepsArray.Value.EnumerateArray())
-                {
-                    int stepIndex = element.TryGetProperty("step_index", out var sIdx) ? sIdx.GetInt32() : 0;
-                    string status = element.TryGetProperty("status", out var st) ? st.GetString() ?? "passed" : "passed";
-                    decimal deduction = element.TryGetProperty("deduction", out var ded) ? ded.GetDecimal() : 0m;
-                    string feedback = element.TryGetProperty("feedback", out var fb) ? fb.GetString() ?? string.Empty : string.Empty;
-                    bool consequentialError = element.TryGetProperty("consequential_error", out var ce) && ce.GetBoolean();
-                    bool isFirstMeaningfulError = element.TryGetProperty("is_first_meaningful_error", out var fme) && fme.GetBoolean();
-
-                    var matchedStep = rubric?.Steps?.FirstOrDefault(s => s.StepNumber == stepIndex);
-                    var stepMaxScore = matchedStep?.MaxScore ?? deduction;
-
-                    stepResults.Add(new StepEvaluationResultDto(
-                        StepNumber: stepIndex,
-                        Description: matchedStep?.Description ?? $"Bước {stepIndex}",
-                        MaxScore: stepMaxScore,
-                        AwardedScore: Math.Max(0.0m, stepMaxScore - deduction),
-                        Status: status,
-                        Feedback: feedback,
-                        ConsequentialError: consequentialError,
-                        IsFirstMeaningfulError: isFirstMeaningfulError));
-                }
-            }
-            else if (rubric?.Steps != null)
-            {
-                foreach (var step in rubric.Steps)
-                {
-                    stepResults.Add(new StepEvaluationResultDto(
-                        StepNumber: step.StepNumber,
-                        Description: step.Description,
-                        MaxScore: step.MaxScore,
-                        AwardedScore: step.MaxScore,
-                        Status: "passed",
-                        Feedback: "Hoàn thành bước này."));
-                }
-            }
-
-            var aiFeedbackJson = stepResults.Count > 0 
-                ? JsonSerializer.Serialize(stepResults, JsonOptions) 
-                : null;
+            if (evaluations == null && !string.IsNullOrWhiteSpace(evt.RubricBreakdown))
+                evaluations = JsonSerializer.Deserialize<List<PythonRubricBreakdownItem>>(evt.RubricBreakdown, JsonOptions)?
+                    .Select(EssayStepMapping.FromBreakdown).ToList();
+            var stepResults = evaluations?.Select(EssayStepMapping.Map).ToList() ?? [];
+            var score = EssayStepMapping.Score(question!.Score, evt.Score, evaluations);
+            var aiFeedbackJson = JsonSerializer.Serialize(new { suggested_score = score,
+                feedback = alignment?.OverallFeedback ?? evt.Feedback,
+                review_status = alignment?.ReviewStatus,
+                teacher_review_reasons = alignment?.TeacherReviewReasons ?? [],
+                detected_alternative_method = alignment?.DetectedAlternativeMethod,
+                is_auto_generated_rubric = alignment?.IsAutoGeneratedRubric,
+                warning_message = alignment?.WarningMessage,
+                ai_result = alignment, step_evaluations = stepResults }, JsonOptions);
 
             if (answer is null)
             {
@@ -156,44 +115,25 @@ public sealed class EssayGradingEventService(
                     AttemptId = evt.AttemptId,
                     QuestionId = evt.QuestionId,
                     AnswerText = string.Empty,
-                    Score = evt.Score,
-                    Feedback = evt.Feedback,
-                    AiSuggestedScore = evt.Score,
+                    AiSuggestedScore = score,
                     AiFeedbackJson = aiFeedbackJson,
                     GradingStatus = GradingStatuses.AiSuggested,
-                    GradedBy = "AI",
-                    CreatedAt = now
+                    GradedBy = "AI"
                 };
                 attempt.StudentAnswers.Add(answer);
             }
             else
             {
                 // Do not overwrite AnswerText if it exists
-                answer.Score = evt.Score;
-                answer.Feedback = evt.Feedback;
-                answer.AiSuggestedScore = evt.Score;
+                answer.AiSuggestedScore = score;
                 answer.AiFeedbackJson = aiFeedbackJson;
-                answer.GradingStatus = GradingStatuses.AiSuggested;
-                answer.GradedBy = "AI";
-                answer.UpdatedAt = now;
+                if (answer.GradingStatus != GradingStatuses.TeacherConfirmed)
+                    answer.GradingStatus = GradingStatuses.AiSuggested;
+
             }
 
             // Kiểm tra xem tất cả các câu hỏi trong đề thi đã có điểm chưa
-            var allQuestionsGraded = attempt.Assignment.Questions.All(q =>
-            {
-                var ans = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == q.QuestionId);
-                return ans?.Score != null;
-            });
 
-            if (allQuestionsGraded)
-            {
-                var totalScore = attempt.StudentAnswers.Sum(a => a.Score ?? 0m);
-                attempt.MarkAsGraded(totalScore, DateTime.UtcNow);
-                attempt.UpdatedAt = DateTime.UtcNow;
-                logger.LogInformation(
-                    "All questions graded for AttemptId={AttemptId}. TotalScore={TotalScore}",
-                    attempt.AttemptId, totalScore);
-            }
 
             assignmentRepository.UpdateAttempt(attempt);
 
@@ -209,7 +149,31 @@ public sealed class EssayGradingEventService(
 
             logger.LogInformation(
                 "Successfully applied AI Essay Grading result: AttemptId={AttemptId}, QuestionId={QuestionId}, Score={Score}",
-                evt.AttemptId, evt.QuestionId, evt.Score);
+                evt.AttemptId, evt.QuestionId, score);
+
+            EssayBatchJobTracker.Record(evt.JobId, evt.AttemptId, [evt.QuestionId]);
+
+            // Notify FE via Realtime SignalR Hub
+            try
+            {
+                await realtimePublisher.PublishEssayGradingChangedAsync(
+                    new
+                    {
+                        eventId = evt.EventId,
+                        assignmentId = attempt.AssignmentId,
+                        batchJobId = EssayBatchJobTracker.ResolveOperationId(evt.JobId),
+                        jobId = evt.JobId,
+                        attemptId = evt.AttemptId,
+                        questionId = evt.QuestionId,
+                        submissionId = evt.AttemptId,
+                        status = "COMPLETED"
+                    },
+                    cancellationToken);
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Failed to publish SignalR notification for AttemptId={AttemptId}", evt.AttemptId);
+            }
         }
         catch (Exception ex)
         {
@@ -238,6 +202,19 @@ public sealed class EssayGradingEventService(
                 return;
             }
 
+            if (!await IsCurrentGradingJobAsync(evt.JobId, evt.AttemptId, cancellationToken))
+            {
+                await transaction.CommitAsync(cancellationToken);
+                return;
+            }
+            var attempt = await assignmentRepository.GetAttemptByIdAsync(evt.AttemptId, true, false, cancellationToken);
+            var answer = attempt?.StudentAnswers.FirstOrDefault(a => a.QuestionId == evt.QuestionId);
+            if (answer is not null && answer.GradingStatus != GradingStatuses.TeacherConfirmed)
+            {
+                answer.GradingStatus = GradingStatuses.AiFailed;
+                answer.AiFeedbackJson = JsonSerializer.Serialize(new { status = "FAILED", errorCode = evt.ErrorCode, errorMessage = evt.ErrorMessage, jobId = evt.JobId }, JsonOptions);
+
+            }
             await processedEventRepository.AddAsync(new ProcessedEvent
             {
                 EventId = eventIdText,
@@ -247,6 +224,12 @@ public sealed class EssayGradingEventService(
 
             await unitOfWork.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
+            EssayBatchJobTracker.Record(evt.JobId, evt.AttemptId, [], failed: true);
+            await realtimePublisher.PublishEssayGradingChangedAsync(new { eventId = evt.EventId,
+                assignmentId = attempt?.AssignmentId, batchJobId = EssayBatchJobTracker.ResolveOperationId(evt.JobId), jobId = evt.JobId, attemptId = evt.AttemptId,
+                submissionId = evt.AttemptId, questionId = evt.QuestionId, status = "FAILED",
+                errorCode = evt.ErrorCode, errorMessage = evt.ErrorMessage }, cancellationToken);
+
         }
         catch (Exception ex)
         {
@@ -275,6 +258,10 @@ public sealed class EssayGradingEventService(
                 return;
             }
 
+            var guard = await outboxRepository.GetByAggregateAsync("RubricGenerationSnapshot", evt.BatchJobId.ToString(), cancellationToken);
+            var generation = guard is null ? null : JsonSerializer.Deserialize<ScopedRubricGenerationSnapshot>(guard.Payload, JsonOptions);
+            var snapshots = generation is not null && generation.JobId == evt.JobId && generation.AssignmentId == evt.AssignmentId
+                ? generation.Questions : [];
             if (evt.Rubrics != null && evt.Rubrics.Count > 0)
             {
                 if (evt.AssignmentId.HasValue && evt.AssignmentId.Value != Guid.Empty)
@@ -292,9 +279,17 @@ public sealed class EssayGradingEventService(
                             if (Guid.TryParse(item.QuestionId, out var qid))
                             {
                                 var question = assignment.Questions.FirstOrDefault(q => q.QuestionId == qid);
-                                if (question != null)
+                                var snapshot = snapshots.FirstOrDefault(p => p.QuestionId == qid);
+                                if (question != null && !question.IsDeleted && snapshot != null
+                                    && question.Content == snapshot.Content && question.Score == snapshot.Score
+                                    && question.Rubric == snapshot.Rubric)
                                 {
                                     var rubricDto = BuildRubricDto(item, evt.AssignmentId.Value, qid, question.Score);
+                                    if (!string.IsNullOrWhiteSpace(question.Rubric))
+                                    {
+                                        var previous = JsonSerializer.Deserialize<RubricDto>(question.Rubric, JsonOptions);
+                                        if (previous is not null) rubricDto = rubricDto with { RubricId = previous.RubricId };
+                                    }
                                     question.Rubric = JsonSerializer.Serialize(rubricDto, JsonOptions);
                                 }
                             }
@@ -307,16 +302,40 @@ public sealed class EssayGradingEventService(
                     var corrections = await examImportJobRepository.GetCorrectionsByJobIdAsync(
                         evt.JobId.Value, cancellationToken);
 
+                    var job = await examImportJobRepository.GetByIdAsync(evt.JobId.Value, asNoTracking: false, cancellationToken);
+                    Assignment? linkedAssignment = null;
+                    if (job?.AssignmentId.HasValue == true && job.AssignmentId.Value != Guid.Empty)
+                    {
+                        linkedAssignment = await assignmentRepository.GetAssignmentByIdAsync(
+                            job.AssignmentId.Value,
+                            includeQuestions: true,
+                            asNoTracking: false,
+                            cancellationToken);
+                    }
+
                     foreach (var item in evt.Rubrics)
                     {
                         if (Guid.TryParse(item.QuestionId, out var qid))
                         {
                             var correction = corrections.FirstOrDefault(c => c.QuestionId == qid);
-                            if (correction != null)
+                            var snapshot = snapshots.FirstOrDefault(p => p.QuestionId == qid);
+                            if (correction != null && snapshot != null
+                                && correction.Content == snapshot.Content && correction.Score == snapshot.Score
+                                && correction.Rubric == snapshot.Rubric)
                             {
-                                var rubricDto = BuildRubricDto(item, evt.AssignmentId, qid, correction.Score);
-                                correction.Rubric = JsonSerializer.Serialize(rubricDto, JsonOptions);
+                                var rubricDto = BuildRubricDto(item, linkedAssignment?.AssignmentId ?? evt.AssignmentId, qid, correction.Score);
+                                var serializedRubric = JsonSerializer.Serialize(rubricDto, JsonOptions);
+                                correction.Rubric = serializedRubric;
                                 examImportJobRepository.UpdateCorrection(correction);
+
+                                if (linkedAssignment?.Questions != null)
+                                {
+                                    var draftQuestion = linkedAssignment.Questions.FirstOrDefault(q => q.QuestionId == qid);
+                                    if (draftQuestion != null && string.IsNullOrWhiteSpace(draftQuestion.Rubric))
+                                    {
+                                        draftQuestion.Rubric = serializedRubric;
+                                    }
+                                }
                             }
                         }
                     }
@@ -386,7 +405,7 @@ public sealed class EssayGradingEventService(
             RubricId: rubricId,
             AssignmentId: assignmentId ?? Guid.Empty,
             QuestionId: questionId,
-            IsOfficial: item.IsOfficial,
+            IsOfficial: false,
             SessionInfo: null,
             Steps: steps,
             TotalScore: totalScore,
@@ -493,6 +512,11 @@ public sealed class EssayGradingEventService(
 
             var now = DateTime.UtcNow;
 
+            if (!await IsCurrentGradingJobAsync(evt.JobId, evt.SubmissionId, cancellationToken))
+            {
+                await transaction.CommitAsync(cancellationToken);
+                return;
+            }
             // Bulk Save scored items for this submission
             if (evt.GradedQuestions != null && evt.GradedQuestions.Count > 0)
             {
@@ -501,37 +525,36 @@ public sealed class EssayGradingEventService(
                     var answer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == item.QuestionId);
                     var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == item.QuestionId);
 
-                    RubricDto? rubric = null;
-                    if (!string.IsNullOrWhiteSpace(question?.Rubric))
-                    {
-                        try { rubric = JsonSerializer.Deserialize<RubricDto>(question.Rubric, JsonOptions); } catch { }
-                    }
+                    if (question is null || question.IsDeleted || question.QuestionType != "ESSAY")
+                        throw new BadRequestException("AI question does not belong to this essay submission.");
 
-                    var stepResults = new List<StepEvaluationResultDto>();
-                    if (item.StepEvaluations != null && item.StepEvaluations.Count > 0)
+                    var alignment = !string.IsNullOrWhiteSpace(item.StepAlignmentDetails)
+                        ? JsonSerializer.Deserialize<QuestionGradingEvaluationResult>(item.StepAlignmentDetails, JsonOptions)
+                        : null;
+                    IReadOnlyList<StepEvaluationDto>? evaluations = item.StepEvaluations;
+                    if (evaluations == null && !string.IsNullOrWhiteSpace(item.StepAlignmentDetails))
                     {
-                        foreach (var eval in item.StepEvaluations)
-                        {
-                            var matchedStep = rubric?.Steps?.FirstOrDefault(s => s.StepNumber == eval.StepIndex);
-                            var stepMaxScore = matchedStep?.MaxScore ?? eval.Deduction;
-
-                            stepResults.Add(new StepEvaluationResultDto(
-                                StepNumber: eval.StepIndex,
-                                Description: matchedStep?.Description ?? $"Bước {eval.StepIndex}",
-                                MaxScore: stepMaxScore,
-                                AwardedScore: Math.Max(0.0m, stepMaxScore - eval.Deduction),
-                                Status: eval.Status,
-                                Feedback: eval.Feedback ?? string.Empty,
-                                ConsequentialError: eval.ConsequentialError,
-                                IsFirstMeaningfulError: eval.IsFirstMeaningfulError));
-                        }
+                        using var doc = JsonDocument.Parse(item.StepAlignmentDetails);
+                        if (doc.RootElement.TryGetProperty("stepEvaluations", out var steps)
+                            || doc.RootElement.TryGetProperty("step_evaluations", out steps))
+                            evaluations = JsonSerializer.Deserialize<List<StepEvaluationDto>>(steps.GetRawText(), JsonOptions);
                     }
+                    if (evaluations == null && !string.IsNullOrWhiteSpace(item.RubricBreakdown))
+                        evaluations = JsonSerializer.Deserialize<List<PythonRubricBreakdownItem>>(item.RubricBreakdown, JsonOptions)?
+                            .Select(EssayStepMapping.FromBreakdown).ToList();
+                    var stepResults = evaluations?.Select(EssayStepMapping.Map).ToList() ?? [];
+                    var score = EssayStepMapping.Score(question.Score, item.EffectiveScore, evaluations);
 
                     var aiFeedbackObj = new
                     {
-                        suggested_score = item.SuggestedScore,
-                        review_status = item.ReviewStatus ?? "AUTO_CONFIRMED",
-                        teacher_review_reasons = item.TeacherReviewReasons ?? [],
+                        suggested_score = score,
+                        review_status = item.ReviewStatus ?? alignment?.ReviewStatus,
+                        teacher_review_reasons = item.TeacherReviewReasons ?? alignment?.TeacherReviewReasons ?? [],
+                        feedback = alignment?.OverallFeedback ?? item.Feedback,
+                        detected_alternative_method = alignment?.DetectedAlternativeMethod,
+                        is_auto_generated_rubric = alignment?.IsAutoGeneratedRubric,
+                        warning_message = alignment?.WarningMessage,
+                        ai_result = alignment,
                         step_evaluations = stepResults
                     };
 
@@ -545,42 +568,26 @@ public sealed class EssayGradingEventService(
                             AttemptId = evt.SubmissionId,
                             QuestionId = item.QuestionId,
                             AnswerText = string.Empty,
-                            Score = item.SuggestedScore,
-                            Feedback = null,
-                            AiSuggestedScore = item.SuggestedScore,
+                            AiSuggestedScore = score,
                             AiFeedbackJson = aiFeedbackJson,
                             GradingStatus = GradingStatuses.AiSuggested,
-                            GradedBy = "AI",
-                            CreatedAt = now
+                            GradedBy = "AI"
                         };
                         attempt.StudentAnswers.Add(answer);
                     }
                     else
                     {
-                        answer.Score = item.SuggestedScore;
-                        answer.AiSuggestedScore = item.SuggestedScore;
+                        answer.AiSuggestedScore = score;
                         answer.AiFeedbackJson = aiFeedbackJson;
-                        answer.GradingStatus = GradingStatuses.AiSuggested;
-                        answer.GradedBy = "AI";
-                        answer.UpdatedAt = now;
+                        if (answer.GradingStatus != GradingStatuses.TeacherConfirmed)
+                            answer.GradingStatus = GradingStatuses.AiSuggested;
+
                     }
                 }
             }
 
             // Check if all questions in the assignment have been graded
-            var allQuestionsGraded = attempt.Assignment.Questions.All(q =>
-            {
-                var ans = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == q.QuestionId);
-                return ans?.Score != null;
-            });
 
-            if (allQuestionsGraded)
-            {
-                var totalScore = attempt.StudentAnswers.Sum(a => a.Score ?? 0m);
-                attempt.MarkAsGraded(totalScore, now);
-                attempt.UpdatedAt = now;
-                logger.LogInformation("SubmissionId={SubmissionId} fully graded. TotalScore={TotalScore}", evt.SubmissionId, totalScore);
-            }
 
             assignmentRepository.UpdateAttempt(attempt);
 
@@ -596,17 +603,21 @@ public sealed class EssayGradingEventService(
 
             logger.LogInformation("Successfully processed submission grading completed: SubmissionId={SubmissionId}", evt.SubmissionId);
 
+            EssayBatchJobTracker.Record(evt.JobId, evt.SubmissionId, evt.GradedQuestions?.Select(q => q.QuestionId) ?? []);
+
             // Notify FE via Realtime SignalR Hub
             try
             {
-                var assignmentId = evt.AssignmentId ?? attempt.AssignmentId;
-                await realtimePublisher.PublishRubricBatchCompletedAsync(
+                var assignmentId = attempt.AssignmentId;
+                await realtimePublisher.PublishEssayGradingChangedAsync(
                     new
                     {
+                        eventId = evt.EventId,
                         assignmentId = assignmentId,
+                        batchJobId = EssayBatchJobTracker.ResolveOperationId(evt.JobId),
                         jobId = evt.JobId,
                         submissionId = evt.SubmissionId,
-                        status = evt.Status
+                        status = "COMPLETED"
                     },
                     cancellationToken);
             }
@@ -621,6 +632,93 @@ public sealed class EssayGradingEventService(
             logger.LogError(ex, "Failed to process SUBMISSION_GRADING_COMPLETED event for SubmissionId={SubmissionId}", evt.SubmissionId);
             throw;
         }
+    }
+
+    public Task HandleRubricBatchFailedEventAsync(
+        RubricBatchFailedEvent evt,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(evt);
+        logger.LogError(
+            "AI Rubric Batch Generation Failed: BatchJobId={BatchJobId}, JobId={JobId}, AssignmentId={AssignmentId}, ErrorCode={ErrorCode}, ErrorMessage={ErrorMessage}",
+            evt.BatchJobId, evt.JobId, evt.AssignmentId, evt.ErrorCode, evt.ErrorMessage);
+
+        return realtimePublisher.PublishRubricBatchCompletedAsync(new {
+            batchJobId = evt.BatchJobId, jobId = evt.JobId,
+            assignmentId = evt.AssignmentId, status = "FAILED", errorCode = evt.ErrorCode, errorMessage = evt.ErrorMessage
+        }, cancellationToken);
+    }
+
+    public async Task HandleSubmissionGradingFailedEventAsync(SubmissionGradingFailedEvent evt, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(evt);
+        if (!evt.SubmissionId.HasValue) return;
+        Guid? assignmentId = null;
+        var eventId = evt.EventId?.ToString();
+        await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            if (eventId is not null && await processedEventRepository.HasBeenProcessedAsync(eventId, cancellationToken))
+            {
+                await transaction.CommitAsync(cancellationToken);
+                return;
+            }
+            if (evt.JobId.HasValue && !await IsCurrentGradingJobAsync(evt.JobId.Value, evt.SubmissionId.Value, cancellationToken))
+            {
+                await transaction.CommitAsync(cancellationToken);
+                return;
+            }
+            var attempt = await assignmentRepository.GetAttemptByIdAsync(evt.SubmissionId.Value, true, false, cancellationToken);
+            if (attempt is not null)
+            {
+                assignmentId = attempt.AssignmentId;
+                foreach (var question in attempt.Assignment.Questions.Where(q => !q.IsDeleted && q.QuestionType == "ESSAY"))
+                {
+                    var answer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == question.QuestionId);
+                    if (answer is null)
+                    {
+                        answer = new StudentAnswer { AttemptId = attempt.AttemptId, QuestionId = question.QuestionId,
+                            GradingStatus = GradingStatuses.AiFailed };
+                        attempt.StudentAnswers.Add(answer);
+                    }
+                    if (answer.GradingStatus == GradingStatuses.TeacherConfirmed) continue;
+                    answer.GradingStatus = GradingStatuses.AiFailed;
+                    answer.AiFeedbackJson = JsonSerializer.Serialize(new { status = "FAILED", errorCode = evt.ErrorCode,
+                        errorMessage = evt.ErrorMessage, jobId = evt.JobId }, JsonOptions);
+
+                }
+
+                assignmentRepository.UpdateAttempt(attempt);
+            }
+            if (eventId is not null) await processedEventRepository.AddAsync(new ProcessedEvent {
+                EventId = eventId, EventType = "SUBMISSION_GRADING_FAILED", ProcessedAt = DateTime.UtcNow
+            }, cancellationToken);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            throw;
+        }
+        if (evt.JobId.HasValue) EssayBatchJobTracker.Record(evt.JobId.Value, evt.SubmissionId.Value, [], failed: true);
+        try
+        {
+            await realtimePublisher.PublishEssayGradingChangedAsync(new {
+                eventId = evt.EventId, assignmentId, batchJobId = evt.JobId.HasValue ? EssayBatchJobTracker.ResolveOperationId(evt.JobId.Value) : (Guid?)null, jobId = evt.JobId, submissionId = evt.SubmissionId,
+                status = "FAILED", errorCode = evt.ErrorCode, errorMessage = evt.ErrorMessage
+            }, cancellationToken);
+        }
+        catch (Exception ex) { logger.LogWarning(ex, "Failed to broadcast submission failure {SubmissionId}", evt.SubmissionId); }
+    }
+
+    private async Task<bool> IsCurrentGradingJobAsync(Guid jobId, Guid attemptId, CancellationToken cancellationToken)
+    {
+        var latest = await outboxRepository.GetByAggregateAsync("EssayGradingRequested", attemptId.ToString(), cancellationToken);
+        if (latest is null) return true; // Compatibility with legacy events without a submission command.
+        using var document = JsonDocument.Parse(latest.Payload);
+        return document.RootElement.TryGetProperty("job_id", out var value)
+            && value.TryGetGuid(out var latestJobId) && latestJobId == jobId;
     }
 
     #endregion

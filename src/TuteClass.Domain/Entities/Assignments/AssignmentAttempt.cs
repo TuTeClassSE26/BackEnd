@@ -33,6 +33,8 @@ public class AssignmentAttempt : SoftDeletableEntity
 
     public decimal? Score { get; set; }
 
+    public DateTime? GradesPublishedAt { get; set; }
+
     public string? TeacherFeedback { get; set; }
 
     public string Status { get; set; } = string.Empty;
@@ -71,6 +73,7 @@ public class AssignmentAttempt : SoftDeletableEntity
         TransitionTo(AttemptStatuses.Submitted);
         SubmittedAt = submittedAt;
         Score = null;
+        GradesPublishedAt = null;
     }
 
     public void MarkAsGraded(decimal score, DateTime submittedAt)
@@ -111,6 +114,7 @@ public class AssignmentAttempt : SoftDeletableEntity
         }
 
         Score = null;
+        GradesPublishedAt = null;
     }
 
     private void TransitionTo(string targetStatus)

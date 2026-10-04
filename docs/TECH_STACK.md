@@ -22,10 +22,10 @@
 | **IUnitOfWork** | `SaveChangesAsync` — DbContext implement, không expose `DbSet` lên Application |
 | **SignalR** | Realtime in-app: `AppHub` `/hubs/app`; `NotificationsChanged` (inbox học tập); `ChatChanged` / `ChatReadChanged` (invalidation chat, không kèm nội dung tin) |
 | **Hangfire** | Background job (nhắc học phí, báo cáo…) — chưa dùng cho notifications |
-| **RabbitMQ** | Message broker cho **import đề thi** (outbox `OutboxMessages`). Notifications in-app **không** dùng RabbitMQ; dùng bảng `NotificationOutbox` + BackgroundService |
+| **RabbitMQ** | Exam import, rubric generation and async essay grading via OutboxMessages. Notifications use NotificationOutbox + BackgroundService |
 | **Redis** | Cache, tối ưu đọc thường xuyên |
-| **Cloudinary** | Lưu file (tài liệu, bài nộp…) |
-| **HttpClient (`IAiService`)** | Gọi AI Service (repo Git riêng) qua HTTP |
+| **S3-compatible storage (AWSSDK.S3)** | IObjectStorageService for exam import and answer files; signed URLs; separate chat storage port |
+| **HttpClient (`IAiService`, `IEssayGradingAiClient`)** | External AI HTTP integration: OCR, grading, rubric generation and official ingest |
 | **Docker / Docker Compose** | Đóng gói và chạy local (API + DB + Redis + RabbitMQ) |
 | **Swagger / OpenAPI** | Tài liệu và thử API khi dev |
 | **IPasswordHasher** | Hash/verify mật khẩu (Identity PasswordHasher) — dùng chung Auth + ChangePassword |
@@ -39,3 +39,6 @@
 - BackgroundService đối soát mỗi phút; không cần bổ sung Hangfire. Tuition/VietQR độc lập.
 - Hướng dẫn: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).
 
+## Essay grading / OCR (source reconciliation 2026-10-04)
+
+The text/OCR correction adds no packages. Application coordinates AI/storage ports; Infrastructure implements HTTP/S3. System.Text.Json handles wire/rubric JSON. OCR providers live in the external AI service. EssayBatchJobTracker stores process-local progress, not durable Redis/database jobs; restart or multiple replicas can lose/distribute progress. PostgreSQL stores grading results. SignalR publishes essay/rubric progress and invalidation.

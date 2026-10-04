@@ -71,11 +71,14 @@ public sealed class EssayGradingAiClient(
         using (response)
         {
             var result = await response.Content.ReadFromJsonAsync<SingleQuestionGradingResponse>(JsonOptions, cancellationToken);
-            if (result is null)
+            if (result?.Result is null || result.Result.StepEvaluations is null)
             {
-                throw new ServiceUnavailableException("AI Service returned empty evaluation result.");
+                throw new ServiceUnavailableException("AI Service returned missing evaluation result or step evaluations.");
             }
 
+            if (!string.Equals(result.SubmissionId, request.SubmissionId, StringComparison.OrdinalIgnoreCase)
+                || !string.Equals(result.QuestionId, request.QuestionId, StringComparison.OrdinalIgnoreCase))
+                throw new ServiceUnavailableException("AI Service returned mismatched evaluation identities.");
             return result;
         }
     }
@@ -107,11 +110,18 @@ public sealed class EssayGradingAiClient(
             }
 
             var result = await response.Content.ReadFromJsonAsync<SubmissionQuestionsGradingResponse>(JsonOptions, cancellationToken);
-            if (result is null)
+            if (result?.Results is null)
             {
-                throw new ServiceUnavailableException("AI Service returned empty evaluation result for submission.");
+                throw new ServiceUnavailableException("AI Service returned missing evaluation results for submission.");
             }
 
+            var expectedIds = request.Questions.Select(q => q.QuestionId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var actualIds = result.Results.Select(q => q.QuestionId).ToList();
+            if (!string.Equals(result.SubmissionId, request.SubmissionId, StringComparison.OrdinalIgnoreCase)
+                || result.TotalQuestions != expectedIds.Count || actualIds.Count != expectedIds.Count
+                || actualIds.Distinct(StringComparer.OrdinalIgnoreCase).Count() != actualIds.Count
+                || !expectedIds.SetEquals(actualIds) || result.Results.Any(q => q.StepEvaluations is null))
+                throw new ServiceUnavailableException("AI Service returned mismatched submission evaluation identities.");
             return result;
         }
         catch (OperationCanceledException)

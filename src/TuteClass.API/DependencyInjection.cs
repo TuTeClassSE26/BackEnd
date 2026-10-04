@@ -2,6 +2,7 @@ using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using TuteClass.API.Hubs;
 using TuteClass.API.Realtime;
 using TuteClass.Application.Common.Interfaces;
@@ -52,8 +53,8 @@ public static class DependencyInjection
             options.KeepAliveInterval = TimeSpan.FromSeconds(15);
             options.ClientTimeoutInterval = TimeSpan.FromSeconds(30);
         });
-        services.AddScoped<INotificationRealtimePublisher, NotificationRealtimePublisher>();
-        services.AddScoped<IChatRealtimePublisher, ChatRealtimePublisher>();
+        services.Replace(ServiceDescriptor.Scoped<INotificationRealtimePublisher, NotificationRealtimePublisher>());
+        services.Replace(ServiceDescriptor.Scoped<IChatRealtimePublisher, ChatRealtimePublisher>());
 
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(options =>

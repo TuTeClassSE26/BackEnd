@@ -9,6 +9,29 @@ namespace TuteClass.Infrastructure.Repositories;
 
 public sealed partial class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
 {
+    public async Task<Assignment?> GetAssignmentByRubricIdAsync(Guid rubricId, CancellationToken cancellationToken = default)
+    {
+        var id = rubricId.ToString().ToLowerInvariant();
+        var candidates = await context.Assignments.Include(a => a.Questions).Include(a => a.Class)
+            .Where(a => !a.IsDeleted && a.Questions.Any(q => !q.IsDeleted && q.Rubric != null && q.Rubric.ToLower().Contains(id)))
+            .ToListAsync(cancellationToken);
+        foreach (var assignment in candidates)
+        foreach (var question in assignment.Questions.Where(q => !q.IsDeleted && !string.IsNullOrWhiteSpace(q.Rubric)))
+        {
+            try
+            {
+                using var json = System.Text.Json.JsonDocument.Parse(question.Rubric!);
+                foreach (var property in json.RootElement.EnumerateObject())
+                    if (property.Name.Equals("rubricId", StringComparison.OrdinalIgnoreCase)
+                        && property.Value.ValueKind == System.Text.Json.JsonValueKind.String
+                        && Guid.TryParse(property.Value.GetString(), out var found) && found == rubricId)
+                        return assignment;
+            }
+            catch (System.Text.Json.JsonException) { }
+        }
+        return null;
+    }
+
     public Task<bool> IsClassScoreVisibleAsync(Guid classId, CancellationToken cancellationToken = default)
         => context.Set<TuteClass.Domain.Entities.Classes.ClassSettings>().AsNoTracking()
             .AnyAsync(settings => settings.ClassId == classId && !settings.Class.IsDeleted && settings.AllowStudentViewGrades, cancellationToken);

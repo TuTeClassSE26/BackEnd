@@ -8,6 +8,8 @@ namespace TuteClass.Application.Services.Assignments;
 /// </summary>
 public interface IAssignmentService
 {
+    Task<TuteClass.Application.Services.EssayGrading.Models.OcrProcessResultDto> OcrEssayAnswerAttachmentAsync(
+        Guid attemptId, Guid questionId, Guid attachmentId, CancellationToken cancellationToken = default);
     Task<AssignmentBankPage> GetAssignmentBankAsync(Guid? folderId, string? search, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
     Task<AssignmentFolderListing> GetAssignmentFoldersAsync(Guid? parentFolderId, CancellationToken cancellationToken = default);
     Task<AssignmentFolderDto> CreateAssignmentFolderAsync(string name, Guid? parentFolderId, CancellationToken cancellationToken = default);
@@ -65,6 +67,10 @@ public interface IAssignmentService
 
     Task<IReadOnlyList<ExamImportDraftListItemDto>> GetDraftsByClassAsync(
         Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ExamImportSaveDraftResultDto> SaveExamImportDraftAsync(
+        Guid jobId,
         CancellationToken cancellationToken = default);
 
     Task<ExamImportReviewDto> GetReviewAsync(Guid jobId, CancellationToken cancellationToken = default);

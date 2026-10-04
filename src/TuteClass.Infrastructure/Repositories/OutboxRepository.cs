@@ -8,6 +8,10 @@ namespace TuteClass.Infrastructure.Repositories;
 
 public sealed class OutboxRepository(ApplicationDbContext context) : IOutboxRepository
 {
+    public Task<OutboxMessage?> GetByAggregateAsync(string eventType, string aggregateId, CancellationToken cancellationToken = default)
+        => context.OutboxMessages.AsNoTracking().Where(m => m.EventType == eventType && m.AggregateId == aggregateId)
+            .OrderByDescending(m => m.CreatedAt).FirstOrDefaultAsync(cancellationToken);
+
     public async Task AddAsync(OutboxMessage message, CancellationToken cancellationToken = default)
     {
         await context.OutboxMessages.AddAsync(message, cancellationToken);

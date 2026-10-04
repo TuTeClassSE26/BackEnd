@@ -10,5 +10,5 @@ public sealed class AiServiceOptions
     /// </summary>
     public string BaseUrl { get; set; } = string.Empty;
 
-    public int TimeoutSeconds { get; set; } = 60;
+    public int TimeoutSeconds { get; set; } = 300;
 }

@@ -3,13 +3,14 @@ using Microsoft.AspNetCore.Mvc;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.EssayGrading;
 using TuteClass.Application.Services.EssayGrading.Models;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.API.Controllers;
 
+[Authorize(Roles = RoleNames.Teacher)]
 [ApiController]
 public sealed class EssayGradingController(
-    IEssayGradingService essayGradingService,
-    IAssignmentService assignmentService) : ControllerBase
+    IEssayGradingService essayGradingService) : ControllerBase
 {
     // ==========================================
     // GROUP A: Submissions & Paper Answer OCR
@@ -96,7 +97,7 @@ public sealed class EssayGradingController(
         [FromRoute] Guid id,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.GetRubricAsync(id, null, cancellationToken);
+        var result = await essayGradingService.GetRubricByIdAsync(id, cancellationToken);
         if (result is null) return NotFound(new { Message = $"Rubric with ID '{id}' not found." });
         return Ok(result);
     }
@@ -165,14 +166,7 @@ public sealed class EssayGradingController(
         [FromBody] StartBatchGradeJobInput input,
         CancellationToken cancellationToken)
     {
-        // Delegate to the real implementation in IAssignmentService which handles
-        // image attachments, OCR, presigned URLs, and Outbox dispatch correctly.
-        var batchResult = await assignmentService.BatchGradeClassWithAiAsync(
-            input.AssignmentId, cancellationToken);
-
-        // Wrap into a job-tracking DTO for the Frontend polling contract.
-        var result = await essayGradingService.CreateJobStatusAsync(
-            input.AssignmentId, batchResult.TotalSubmissionsQueued, cancellationToken);
+        var result = await essayGradingService.StartBatchGradeJobAsync(input, cancellationToken);
         return Ok(result);
     }
 

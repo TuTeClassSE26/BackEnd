@@ -316,7 +316,7 @@ public static class DependencyInjection
                 client.BaseAddress = new Uri(options.BaseUrl);
             }
 
-            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 60);
+            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
         });
 
         services.AddHttpClient<IGoogleOAuthService, GoogleOAuthService>(client =>

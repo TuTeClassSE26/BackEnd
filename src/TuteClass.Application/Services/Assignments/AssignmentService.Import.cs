@@ -562,4 +562,236 @@ public sealed partial class AssignmentService
 
         return "application/pdf";
     }
+
+    public async Task<ExamImportSaveDraftResultDto> SaveExamImportDraftAsync(
+        Guid jobId,
+        CancellationToken cancellationToken = default)
+    {
+        var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
+            currentUser, userRepository, logger, cancellationToken);
+
+        var job = await examImportJobRepository.GetByIdAsync(jobId, asNoTracking: false, cancellationToken);
+        if (job is null || job.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy tiến trình nhập đề thi.");
+        }
+
+        if (job.TeacherId != teacher.TeacherId)
+        {
+            logger.LogWarning(
+                "Teacher {TeacherId} attempted to save draft for job {JobId} owned by teacher {OwnerTeacherId}",
+                teacher.TeacherId, jobId, job.TeacherId);
+            throw new ForbiddenException("Bạn không có quyền lưu bản nháp đề thi này.");
+        }
+
+        if (job.Status != ExamImportStatus.ReviewRequired && job.Status != ExamImportStatus.Verified)
+        {
+            throw new BadRequestException($"Không thể lưu bản nháp của đề thi ở trạng thái '{job.Status}'. Chỉ hỗ trợ trạng thái 'ReviewRequired' hoặc 'Verified'.", "INVALID_STATE");
+        }
+
+        var session = await scheduleRepository.GetSessionWithDetailsAsync(
+            job.SessionId,
+            asNoTracking: true,
+            cancellationToken);
+
+        if (session is null || session.IsDeleted)
+        {
+            throw new BadRequestException("Buổi học gốc của đề thi không tồn tại.", "SESSION_NOT_FOUND");
+        }
+
+        var parsedResult = await ExamImportResultLoader.LoadAndParseResultAsync(
+            job, objectStorageService, storageOptions.Value.BucketName, logger, cancellationToken);
+
+        var corrections = await examImportJobRepository.GetCorrectionsByJobIdAsync(jobId, cancellationToken);
+        var mergedQuestions = ExamImportResultLoader.MergeQuestionsWithCorrections(
+            jobId,
+            parsedResult.Questions ?? [],
+            corrections,
+            logger,
+            parsedResult.ReviewIssues);
+
+        Assignment assignment;
+        bool isNewAssignment = false;
+
+        if (job.AssignmentId.HasValue && job.AssignmentId.Value != Guid.Empty)
+        {
+            var existing = await assignmentRepository.GetAssignmentByIdAsync(
+                job.AssignmentId.Value,
+                includeQuestions: true,
+                asNoTracking: false,
+                cancellationToken);
+
+            if (existing is not null)
+            {
+                ValidateLinkedDraft(existing, teacher.TeacherId);
+                assignment = existing;
+            }
+            else
+            {
+                throw new ConflictException("Không tìm thấy bản nháp liên kết.", "DRAFT_LINK_INVALID");
+            }
+        }
+        else
+        {
+            isNewAssignment = true;
+            assignment = CreateDraftAssignment(job, session, teacher.TeacherId);
+            job.AssignmentId = assignment.AssignmentId;
+        }
+
+        assignment.Title = job.ExamName;
+        assignment.TotalScore = mergedQuestions.Sum(q => q.Score);
+        assignment.Status = AssignmentStatuses.Draft;
+
+        var questionItems = new List<ExamImportSaveDraftQuestionItemDto>();
+
+        var activeSourceIds = mergedQuestions.Select(q => q.QuestionId).ToHashSet();
+        foreach (var removed in assignment.Questions.Where(q => !activeSourceIds.Contains(q.QuestionId)))
+            removed.IsDeleted = true;
+
+        foreach (var mq in mergedQuestions)
+        {
+            var existingQuestion = assignment.Questions.FirstOrDefault(q => q.QuestionId == mq.QuestionId);
+            Guid canonicalQuestionId;
+
+            if (existingQuestion is not null)
+            {
+                canonicalQuestionId = existingQuestion.QuestionId;
+                existingQuestion.IsDeleted = false;
+                existingQuestion.Content = mq.Content;
+                existingQuestion.Score = mq.Score;
+                existingQuestion.OrderIndex = mq.OrderIndex;
+                existingQuestion.QuestionType = mq.QuestionType;
+
+                if (string.IsNullOrWhiteSpace(existingQuestion.Rubric))
+                {
+                    existingQuestion.Rubric = mq.Rubric;
+                }
+
+                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                {
+                    var choiceOptionIds = mq.Choices.Select(c => c.OptionId).Where(id => id != Guid.Empty).ToHashSet();
+                    var optionsToRemove = existingQuestion.Options.Where(o => !choiceOptionIds.Contains(o.OptionId)).ToList();
+                    foreach (var optToRemove in optionsToRemove)
+                    {
+                        optToRemove.IsDeleted = true;
+                    }
+
+                    foreach (var opt in mq.Choices)
+                    {
+                        var existingOpt = existingQuestion.Options.FirstOrDefault(o => o.OptionId == opt.OptionId);
+
+                        if (existingOpt is not null)
+                        {
+                            existingOpt.Content = opt.Content;
+                            existingOpt.IsDeleted = false;
+                            existingOpt.IsCorrect = opt.IsCorrect;
+                            existingOpt.OrderIndex = opt.OrderIndex;
+                        }
+                        else
+                        {
+                            existingQuestion.Options.Add(new AssignmentQuestionOption
+                            {
+                                OptionId = opt.OptionId != Guid.Empty ? opt.OptionId : Guid.NewGuid(),
+                                QuestionId = canonicalQuestionId,
+                                Content = opt.Content,
+                                IsCorrect = opt.IsCorrect,
+                                OrderIndex = opt.OrderIndex,
+                                CreatedAt = DateTime.UtcNow
+                            });
+                        }
+                    }
+                }
+                else
+                {
+                    // Non-MCQ question (ESSAY/etc): clear options
+                    foreach (var option in existingQuestion.Options) option.IsDeleted = true;
+                }
+            }
+            else
+            {
+                canonicalQuestionId = mq.QuestionId != Guid.Empty ? mq.QuestionId : Guid.NewGuid();
+                var newQuestion = new AssignmentQuestion
+                {
+                    QuestionId = canonicalQuestionId,
+                    AssignmentId = assignment.AssignmentId,
+                    QuestionType = mq.QuestionType,
+                    Content = mq.Content,
+                    Score = mq.Score,
+                    OrderIndex = mq.OrderIndex,
+                    Rubric = mq.Rubric,
+                    CreatedAt = DateTime.UtcNow
+                };
+
+                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                {
+                    foreach (var opt in mq.Choices)
+                    {
+                        newQuestion.Options.Add(new AssignmentQuestionOption
+                        {
+                            OptionId = opt.OptionId != Guid.Empty ? opt.OptionId : Guid.NewGuid(),
+                            QuestionId = canonicalQuestionId,
+                            Content = opt.Content,
+                            IsCorrect = opt.IsCorrect,
+                            OrderIndex = opt.OrderIndex,
+                            CreatedAt = DateTime.UtcNow
+                        });
+                    }
+                }
+
+                assignment.Questions.Add(newQuestion);
+            }
+
+            questionItems.Add(new ExamImportSaveDraftQuestionItemDto(
+                SourceQuestionId: mq.QuestionId,
+                QuestionId: canonicalQuestionId,
+                OrderIndex: mq.OrderIndex,
+                ContentVersion: 1));
+        }
+
+        await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            if (isNewAssignment)
+            {
+                await assignmentRepository.AddAssignmentAsync(assignment, cancellationToken);
+            }
+            examImportJobRepository.Update(job);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            await transaction.RollbackAsync(CancellationToken.None);
+            logger.LogError(ex, "Failed to save draft exam import for JobId={JobId}", jobId);
+            throw;
+        }
+
+        return new ExamImportSaveDraftResultDto(
+            JobId: job.JobId,
+            AssignmentId: assignment.AssignmentId,
+            Status: "Draft",
+            SavedAt: DateTime.UtcNow,
+            Questions: questionItems);
+    }
+
+    private Assignment CreateDraftAssignment(ExamImportJob job, ClassSession session, Guid teacherId)
+    {
+        return new Assignment
+        {
+            AssignmentId = Guid.NewGuid(),
+            ClassId = session.ClassId,
+            SessionId = job.SessionId,
+            LessonId = session.Lesson?.LessonId,
+            Title = job.ExamName,
+            Description = "Đề thi bản nháp",
+            IsExam = true,
+            AssignmentType = "Exam",
+            AllowLateSubmission = false,
+            AIGenerated = true,
+            Status = AssignmentStatuses.Draft,
+            CreatedByTeacherId = teacherId,
+            CreatedAt = DateTime.UtcNow,
+            CreatedByUserId = currentUser.UserId
+        };
+    }
 }

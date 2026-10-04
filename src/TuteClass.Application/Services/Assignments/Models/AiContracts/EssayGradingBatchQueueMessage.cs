@@ -48,19 +48,62 @@ public sealed record EssayGradingStudentWorkStep(
     [property: JsonPropertyName("latex_content")] string? LatexContent,
     [property: JsonPropertyName("confidence")] decimal? Confidence);
 
+public sealed record PythonRubricBreakdownItem(
+    [property: JsonPropertyName("step_index")] int StepIndex,
+    [property: JsonPropertyName("status")] string Status,
+    [property: JsonPropertyName("deduction")] decimal Deduction,
+    [property: JsonPropertyName("feedback")] string? Feedback,
+    [property: JsonPropertyName("matched_rubric_step_id")] object? MatchedRubricStepId,
+    [property: JsonPropertyName("awarded_score")] decimal? AwardedScore = null,
+    [property: JsonPropertyName("max_score")] decimal? MaxScore = null,
+    [property: JsonPropertyName("matched_key_step_id")] string? MatchedKeyStepId = null,
+    [property: JsonPropertyName("matched_method_id")] string? MatchedMethodId = null,
+    [property: JsonPropertyName("consequential_error")] bool ConsequentialError = false,
+    [property: JsonPropertyName("is_first_meaningful_error")] bool IsFirstMeaningfulError = false,
+    [property: JsonPropertyName("step_name")] string? StepName = null);
+
 public sealed record SubmissionGradedQuestionItem(
     [property: JsonPropertyName("question_id")] Guid QuestionId,
-    [property: JsonPropertyName("max_score")] decimal MaxScore,
+    [property: JsonPropertyName("score")] decimal Score,
     [property: JsonPropertyName("suggested_score")] decimal SuggestedScore,
+    [property: JsonPropertyName("max_possible_score")] decimal MaxPossibleScore,
+    [property: JsonPropertyName("max_score")] decimal MaxScore,
+    [property: JsonPropertyName("feedback")] string? Feedback,
+    [property: JsonPropertyName("rubric_breakdown")] string? RubricBreakdown,
+    [property: JsonPropertyName("step_alignment_details")] string? StepAlignmentDetails,
     [property: JsonPropertyName("review_status")] string? ReviewStatus,
     [property: JsonPropertyName("teacher_review_reasons")] IReadOnlyList<string>? TeacherReviewReasons,
-    [property: JsonPropertyName("step_evaluations")] IReadOnlyList<StepEvaluationDto>? StepEvaluations);
+    [property: JsonPropertyName("step_evaluations")] IReadOnlyList<StepEvaluationDto>? StepEvaluations)
+{
+    public decimal EffectiveScore => Score > 0 ? Score : SuggestedScore;
+    public decimal EffectiveMaxScore => MaxPossibleScore > 0 ? MaxPossibleScore : MaxScore;
+}
 
 public sealed record SubmissionGradingCompletedEvent(
     [property: JsonPropertyName("event_id")] Guid EventId,
     [property: JsonPropertyName("job_id")] Guid JobId,
     [property: JsonPropertyName("submission_id")] Guid SubmissionId,
-    [property: JsonPropertyName("assignment_id")] Guid? AssignmentId,
-    [property: JsonPropertyName("status")] string Status,
-    [property: JsonPropertyName("total_questions")] int TotalQuestions,
+    [property: JsonPropertyName("student_id")] string? StudentId,
+    [property: JsonPropertyName("total_score")] decimal TotalScore,
+    [property: JsonPropertyName("total_max_score")] decimal TotalMaxScore,
+    [property: JsonPropertyName("overall_feedback")] string? OverallFeedback,
     [property: JsonPropertyName("graded_questions")] IReadOnlyList<SubmissionGradedQuestionItem> GradedQuestions);
+
+public sealed record SubmissionGradingFailedEvent(
+    [property: JsonPropertyName("schema_version")] int? SchemaVersion,
+    [property: JsonPropertyName("event_id")] Guid? EventId,
+    [property: JsonPropertyName("job_id")] Guid? JobId,
+    [property: JsonPropertyName("submission_id")] Guid? SubmissionId,
+    [property: JsonPropertyName("student_id")] string? StudentId,
+    [property: JsonPropertyName("error_code")] string? ErrorCode,
+    [property: JsonPropertyName("error_message")] string? ErrorMessage,
+    [property: JsonPropertyName("occurred_at")] DateTime? OccurredAt);
+
+public sealed record RubricBatchFailedEvent(
+    [property: JsonPropertyName("batch_job_id")] Guid? BatchJobId,
+    [property: JsonPropertyName("job_id")] Guid? JobId,
+    [property: JsonPropertyName("assignment_id")] Guid? AssignmentId,
+    [property: JsonPropertyName("status")] string? Status,
+    [property: JsonPropertyName("error_code")] string? ErrorCode,
+    [property: JsonPropertyName("error_message")] string? ErrorMessage,
+    [property: JsonPropertyName("created_at")] DateTime? CreatedAt);

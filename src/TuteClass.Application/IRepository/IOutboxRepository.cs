@@ -4,6 +4,8 @@ namespace TuteClass.Application.IRepository;
 
 public interface IOutboxRepository
 {
+    Task<OutboxMessage?> GetByAggregateAsync(string eventType, string aggregateId, CancellationToken cancellationToken = default);
+
     Task AddAsync(OutboxMessage message, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<OutboxMessage>> ClaimPendingMessagesAsync(

@@ -22,7 +22,7 @@ public interface IEssayGradingService
 
     Task<BatchGradeJobStatusDto> StartBatchGradeJobAsync(StartBatchGradeJobInput input, CancellationToken cancellationToken = default);
 
-    Task<BatchGradeJobStatusDto> CreateJobStatusAsync(Guid assignmentId, int totalSubmissionsQueued, CancellationToken cancellationToken = default);
+    Task<RubricDto?> GetRubricByIdAsync(Guid rubricId, CancellationToken cancellationToken = default);
 
     Task<BatchGradeJobStatusDto?> GetBatchJobStatusAsync(Guid jobId, CancellationToken cancellationToken = default);
 
