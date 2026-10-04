@@ -135,6 +135,34 @@ Backend thêm header `x-retry-count` khi publish sang retry exchange và `x-dead
 
 ---
 
+## Teacher reference extraction và lời giải đã duyệt (2026-10-04)
+
+Backend đã tích hợp HTTP nội bộ `POST /api/v1/essay-grading/extract-teacher-reference`.
+Luồng public, request/response, phiên bản và quy tắc retry được mô tả tại
+[contract essay grading](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md#backend-teacher-reference-integration-2026-10-04).
+Frontend gọi Backend bằng Teacher JWT; Backend kiểm tra quyền assignment/câu hỏi
+và chỉ gửi object key do server quản lý. `ObjectStorage:BucketName` phải trùng bucket
+AI đọc. OCR dùng timeout HTTP AI hiện có, mặc định 300 giây.
+
+`ready` chưa phải lời giải đã duyệt; `reviewRequired` có `rawSolution = null` và giữ
+kết quả từng tệp cho giáo viên sửa. Backend lưu `approvedSolution` riêng với rubric,
+tăng version và vô hiệu hóa OCR/lời giải khi thay nguồn, dùng compare-and-swap để
+chặn response cũ. Tạo/tạo lại đơn lẻ đọc lời giải đã duyệt từ DB; payload
+`rubric.generate.batch` gửi `rawSolution` và `currentRubric` trên từng question,
+với `existingSolutionKey`/`teacherFeedback` null khi public batch không có đầu vào đó.
+`existingSolutionKey` là text fallback, không phải S3 key.
+
+Import cần Save draft trước để có canonical assignment/question cho OCR; batch
+scope import vẫn dùng `jobId` và đọc reference từ assignment được liên kết.
+Migration cần triển khai: `20261004160159_AddTeacherReferenceToAssignmentQuestion`.
+
+Xem lại tệp sau reload: `GET /api/v1/teacher-reference/attachments/{attachmentId}/preview`
+qua Backend với Teacher JWT. Backend kiểm tra quyền và attachment hiện hành,
+trả `url`, `expiresAt`, `fileName`, `contentType`, `attachmentId`; URL ký có hiệu lực
+15 phút, response `no-store`. Frontend giữ URL trong bộ nhớ, làm mới mỗi 14 phút;
+không lưu URL vào `finalAnswer`. Endpoint này không cần migration mới.
+
+
 ## 3. Quy ước Object Storage (S3 / MinIO)
 
 Mọi đường dẫn tệp (Object Keys) đều dùng tiền tố chuẩn: `imports/{jobId}/...`

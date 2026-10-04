@@ -1,8 +1,11 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Messaging;
@@ -380,6 +383,7 @@ public sealed partial class AssignmentService
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (confirmGradeAnswerInputValidator ?? new ConfirmGradeAnswerValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
             currentUser, userRepository, logger, cancellationToken);
@@ -613,6 +617,7 @@ public sealed partial class AssignmentService
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (saveTeacherAttemptGradesInputValidator ?? new SaveTeacherAttemptGradesValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
             currentUser, userRepository, logger, cancellationToken);
@@ -708,7 +713,6 @@ public sealed partial class AssignmentService
                 ? null
                 : input.GeneralComment.Trim();
         }
-
 
         var summary = gradingService.SummarizeAttempt(attempt);
         if (summary.PendingEssayCount > 0)
@@ -918,8 +922,6 @@ public sealed partial class AssignmentService
     private Task<string> ResolveEssayGradingTextAsync(StudentAnswer? answer, CancellationToken cancellationToken) =>
         EssayAnswerInput.ResolveAsync(answer, essayGradingAiClient, objectStorageService,
             storageOptions.Value.BucketName, cancellationToken);
-
-
 }
 
 file static class Extensions

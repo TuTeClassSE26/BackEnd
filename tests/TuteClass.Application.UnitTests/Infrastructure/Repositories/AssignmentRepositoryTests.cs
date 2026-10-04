@@ -11,6 +11,26 @@ namespace TuteClass.Application.UnitTests.Infrastructure.Repositories;
 public sealed class AssignmentRepositoryTests
 {
     [Fact]
+    public async Task GetAttemptsWithDetailsLoadsAnswerImagesForBatchOcr()
+    {
+        await using var context = CreateDbContext();
+        var assignmentId = Guid.NewGuid();
+        var attempt = new AssignmentAttempt {
+            AssignmentId = assignmentId, Student = new() { User = new() { FullName = "Student", Email = "student@test.local" } }
+        };
+        var answer = new StudentAnswer { AnswerText = "", QuestionId = Guid.NewGuid() };
+        answer.Attachments.Add(new StudentAnswerAttachment {
+            FileName = "answer.png", OriginalName = "answer.png", ContentType = "image/png", ObjectKey = "answers/image.png"
+        });
+        attempt.StudentAnswers.Add(answer);
+        context.AssignmentAttempts.Add(attempt);
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+        var attempts = await new AssignmentRepository(context).GetAttemptsByAssignmentIdAsync(assignmentId, true);
+        attempts.Single().StudentAnswers.Single().Attachments.Single().ObjectKey.Should().Be("answers/image.png");
+    }
+
+    [Fact]
     public async Task GetTeacherAssignmentsByClassAsync_LinksReviewRequiredJobByAssignmentId()
     {
         await using var context = CreateDbContext();

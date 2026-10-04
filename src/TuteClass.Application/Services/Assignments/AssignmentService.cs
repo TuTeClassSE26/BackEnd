@@ -1,11 +1,13 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Application.Services.Assignments.Models;
-using TuteClass.Application.Services.Assignments.Validators;
 using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.Services.Assignments;
@@ -31,7 +33,18 @@ public sealed partial class AssignmentService(
     ILogger<AssignmentService> logger,
     INotificationOutboxWriter notificationOutboxWriter,
     TuteClass.Application.Services.Subscriptions.ISubscriptionService subscriptionService,
-    IProcessedEventRepository processedEventRepository) : IAssignmentService
+    IProcessedEventRepository processedEventRepository,
+    IValidator<UploadExamImportInput>? uploadExamImportInputValidator = null,
+    IValidator<UpdateExamImportQuestionInput>? updateExamImportQuestionInputValidator = null,
+    IValidator<UpdateExamImportQuestionScoresInput>? updateExamImportQuestionScoresInputValidator = null,
+    IValidator<RequestExamImportQuestionAiEditInput>? requestExamImportQuestionAiEditInputValidator = null,
+    IValidator<PublishExamInput>? publishExamInputValidator = null,
+    IValidator<SaveTeacherAttemptGradesInput>? saveTeacherAttemptGradesInputValidator = null,
+    IValidator<ConfirmGradeAnswerInput>? confirmGradeAnswerInputValidator = null,
+    IValidator<SaveAttemptAnnotationsInput>? saveAttemptAnnotationsInputValidator = null,
+    IValidator<SaveStudentAnswerInput>? saveStudentAnswerInputValidator = null,
+    IValidator<ReportViolationInput>? reportViolationInputValidator = null,
+    IValidator<ExamImportFigureUploadInput>? examImportFigureUploadInputValidator = null) : IAssignmentService
 {
     public async Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(
         Guid classId,

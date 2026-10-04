@@ -1,4 +1,6 @@
 using Microsoft.Extensions.Logging;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
@@ -30,6 +32,7 @@ public sealed partial class AssignmentService
     {
         ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(input.Content);
+        await (examImportFigureUploadInputValidator ?? new ExamImportFigureUploadValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
             currentUser, userRepository, logger, cancellationToken);

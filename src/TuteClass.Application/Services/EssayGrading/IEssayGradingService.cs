@@ -4,6 +4,12 @@ namespace TuteClass.Application.Services.EssayGrading;
 
 public interface IEssayGradingService
 {
+    Task<TeacherReferencePreview> GetTeacherReferencePreviewAsync(Guid attachmentId, CancellationToken ct = default);
+    Task<TeacherReferenceState> GetTeacherReferenceAsync(Guid assignmentId, Guid questionId, CancellationToken ct = default);
+    Task<TeacherReferenceState> UpdateTeacherReferenceAsync(Guid assignmentId, Guid questionId, UpdateTeacherReferenceInput input, CancellationToken ct = default);
+    Task<TeacherReferenceState> UploadTeacherReferenceAsync(Guid assignmentId, Guid questionId, int expectedVersion, Stream content, string fileName, long length, CancellationToken ct = default);
+    Task<TeacherReferenceState> ExtractTeacherReferenceAsync(Guid assignmentId, Guid questionId, ReferenceVersionInput input, CancellationToken ct = default);
+    Task<TeacherReferenceState> ApproveTeacherReferenceAsync(Guid assignmentId, Guid questionId, ApproveTeacherReferenceInput input, CancellationToken ct = default);
     Task<RubricDto> GenerateRubricAsync(GenerateRubricInput input, CancellationToken cancellationToken = default);
 
     Task<RubricDto> SaveRubricAsync(SaveRubricInput input, CancellationToken cancellationToken = default);

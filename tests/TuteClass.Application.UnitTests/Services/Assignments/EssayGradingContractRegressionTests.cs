@@ -152,6 +152,7 @@ public sealed class EssayGradingContractRegressionTests
     [InlineData("unchanged")]
     [InlineData("teacher_edit")]
     [InlineData("changed_input")]
+    [InlineData("changed_reference")]
     [InlineData("missing_guard")]
     public async Task RubricCompletion_AppliesOnlyMatchingUnchangedSnapshot(string scenario)
     {
@@ -166,6 +167,7 @@ public sealed class EssayGradingContractRegressionTests
                     [new(question.QuestionId, question.Content, question.Score, original)])) });
         if (scenario == "teacher_edit") question.Rubric = original.Replace("Teacher", "Edited");
         if (scenario == "changed_input") question.Content = "Different problem";
+        if (scenario == "changed_reference") question.TeacherReferenceJson = "new reference revision";
         var before = question.Rubric;
         await service.HandleRubricBatchCompletedEventAsync(new(Guid.NewGuid(), batch, null, assignment.AssignmentId, "COMPLETED", 1, 1,
             [new(question.QuestionId.ToString(), Guid.NewGuid().ToString(), true, "Concept", "Answer", [], [],

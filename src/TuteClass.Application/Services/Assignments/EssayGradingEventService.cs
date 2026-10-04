@@ -129,11 +129,9 @@ public sealed class EssayGradingEventService(
                 answer.AiFeedbackJson = aiFeedbackJson;
                 if (answer.GradingStatus != GradingStatuses.TeacherConfirmed)
                     answer.GradingStatus = GradingStatuses.AiSuggested;
-
             }
 
             // Kiểm tra xem tất cả các câu hỏi trong đề thi đã có điểm chưa
-
 
             assignmentRepository.UpdateAttempt(attempt);
 
@@ -213,7 +211,6 @@ public sealed class EssayGradingEventService(
             {
                 answer.GradingStatus = GradingStatuses.AiFailed;
                 answer.AiFeedbackJson = JsonSerializer.Serialize(new { status = "FAILED", errorCode = evt.ErrorCode, errorMessage = evt.ErrorMessage, jobId = evt.JobId }, JsonOptions);
-
             }
             await processedEventRepository.AddAsync(new ProcessedEvent
             {
@@ -229,7 +226,6 @@ public sealed class EssayGradingEventService(
                 assignmentId = attempt?.AssignmentId, batchJobId = EssayBatchJobTracker.ResolveOperationId(evt.JobId), jobId = evt.JobId, attemptId = evt.AttemptId,
                 submissionId = evt.AttemptId, questionId = evt.QuestionId, status = "FAILED",
                 errorCode = evt.ErrorCode, errorMessage = evt.ErrorMessage }, cancellationToken);
-
         }
         catch (Exception ex)
         {
@@ -282,7 +278,8 @@ public sealed class EssayGradingEventService(
                                 var snapshot = snapshots.FirstOrDefault(p => p.QuestionId == qid);
                                 if (question != null && !question.IsDeleted && snapshot != null
                                     && question.Content == snapshot.Content && question.Score == snapshot.Score
-                                    && question.Rubric == snapshot.Rubric)
+                                    && question.Rubric == snapshot.Rubric
+                                    && question.TeacherReferenceJson == snapshot.TeacherReferenceJson)
                                 {
                                     var rubricDto = BuildRubricDto(item, evt.AssignmentId.Value, qid, question.Score);
                                     if (!string.IsNullOrWhiteSpace(question.Rubric))
@@ -321,7 +318,12 @@ public sealed class EssayGradingEventService(
                             var snapshot = snapshots.FirstOrDefault(p => p.QuestionId == qid);
                             if (correction != null && snapshot != null
                                 && correction.Content == snapshot.Content && correction.Score == snapshot.Score
-                                && correction.Rubric == snapshot.Rubric)
+                                && correction.Rubric == snapshot.Rubric
+                                && linkedAssignment?.Questions.FirstOrDefault(q => q.QuestionId == qid && !q.IsDeleted)?.TeacherReferenceJson == snapshot.TeacherReferenceJson
+                                && (!snapshot.ReferenceAssignmentId.HasValue
+                                    || (linkedAssignment?.AssignmentId == snapshot.ReferenceAssignmentId
+                                        && linkedAssignment.Questions.Any(q => q.QuestionId == qid && !q.IsDeleted
+                                            && q.TeacherReferenceJson == snapshot.TeacherReferenceJson))))
                             {
                                 var rubricDto = BuildRubricDto(item, linkedAssignment?.AssignmentId ?? evt.AssignmentId, qid, correction.Score);
                                 var serializedRubric = JsonSerializer.Serialize(rubricDto, JsonOptions);
@@ -581,13 +583,11 @@ public sealed class EssayGradingEventService(
                         answer.AiFeedbackJson = aiFeedbackJson;
                         if (answer.GradingStatus != GradingStatuses.TeacherConfirmed)
                             answer.GradingStatus = GradingStatuses.AiSuggested;
-
                     }
                 }
             }
 
             // Check if all questions in the assignment have been graded
-
 
             assignmentRepository.UpdateAttempt(attempt);
 
@@ -685,7 +685,6 @@ public sealed class EssayGradingEventService(
                     answer.GradingStatus = GradingStatuses.AiFailed;
                     answer.AiFeedbackJson = JsonSerializer.Serialize(new { status = "FAILED", errorCode = evt.ErrorCode,
                         errorMessage = evt.ErrorMessage, jobId = evt.JobId }, JsonOptions);
-
                 }
 
                 assignmentRepository.UpdateAttempt(attempt);

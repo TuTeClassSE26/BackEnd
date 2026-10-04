@@ -152,6 +152,13 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             }
         }
 
+        // Match filters on required principals, including hard-delete dependent entities.
+        modelBuilder.Entity<AIRequest>().HasQueryFilter(e => !e.User.IsDeleted);
+        modelBuilder.Entity<ClassNote>().HasQueryFilter(e => !e.Class.IsDeleted);
+        modelBuilder.Entity<ClassTodo>().HasQueryFilter(e => !e.Class.IsDeleted);
+        modelBuilder.Entity<ClassSettings>().HasQueryFilter(e => !e.Class.IsDeleted);
+        modelBuilder.Entity<ChatOutbox>().HasQueryFilter(e => !e.Conversation.IsDeleted);
+
         base.OnModelCreating(modelBuilder);
     }
 

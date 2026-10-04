@@ -10,6 +10,17 @@ namespace TuteClass.Application.UnitTests.Services.Assignments;
 public sealed class EssayAnswerInputTests
 {
     [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("(Học sinh chưa nhập bài làm)")]
+    public async Task EmptyAnswerWithoutImagesCannotBeGraded(string text)
+    {
+        await Assert.ThrowsAsync<BadRequestException>(() => EssayAnswerInput.ResolveAsync(
+            new StudentAnswer { AnswerText = text }, Mock.Of<IEssayGradingAiClient>(),
+            Mock.Of<IObjectStorageService>(), "bucket"));
+    }
+
+    [Theory]
     [InlineData("(Học sinh chưa nhập bài làm)", "Image solution")]
     [InlineData("", "Image solution")]
     [InlineData("Typed solution", "Typed solution\n\nImage solution")]

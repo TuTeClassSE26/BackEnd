@@ -593,7 +593,6 @@ public static class ExamImportResultLoader
                 OrderIndex = question.OrderIndex,
                 ChoicesJson = JsonSerializer.Serialize(question.Choices, JsonOptions),
                 Explanation = question.Explanation,
-                CreatedAt = now,
                 CreatedByUserId = createdByUserId
             });
         }
