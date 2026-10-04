@@ -11,7 +11,7 @@
   },
   "AiService": {
     "BaseUrl": "http://localhost:5100",
-    "TimeoutSeconds": 60
+    "TimeoutSeconds": 300
   },
   "JwtSettings": {
     "Issuer": "TuteClass.API",

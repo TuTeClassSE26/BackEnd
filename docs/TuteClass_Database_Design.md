@@ -1112,7 +1112,6 @@ Lưu bài giáo viên giao cho một lớp (và tùy chọn gắn buổi học) 
 | IsExam | boolean | `true` = bài kiểm tra; `false` = bài tập thường |
 | AssignmentType | varchar(50) null | Homework, Project, Reading, Quiz, Midterm, Final… |
 | AllowLateSubmission | boolean | Cho phép nộp trễ (thường dùng khi không phải exam timed) |
-| Rubric | text null | Rubric chấm (text/JSON) |
 | AI_Generated | boolean | Có hỗ trợ AI khi tạo |
 | Deadline | timestamptz null | Hạn |
 | DurationMinutes | int null | Thời gian làm bài (phút) — chủ yếu khi `IsExam = true` |
@@ -1342,9 +1341,10 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 | SubmitReason | varchar(30) null | STUDENT_SUBMIT, TIME_EXPIRED; ANTI_CHEAT_VIOLATION giữ tương thích dữ liệu cũ |
 | LastViolationAt | timestamptz null | Thời gian server của vi phạm được tính gần nhất |
 | Score | decimal(5,2) null | Tổng điểm attempt |
-| Status | varchar(30) | InProgress, Submitted, Graded, Expired |
+| Status | varchar(30) | InProgress, Submitted, Graded, Expired, Failed |
 | ConcurrencyToken | uuid | Optimistic concurrency khi lưu đáp án / nộp / hết giờ |
 | TeacherFeedback | text null | Nhận xét chung của GV khi chấm attempt |
+| GradesPublishedAt | timestamptz null | Attempt grade publication timestamp; null before publication |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
@@ -1397,6 +1397,10 @@ Câu trả lời từng câu trong một attempt.
 | SelectedOptionId | uuid FK null | Lựa chọn MCQ |
 | Score | decimal(5,2) null | Điểm câu |
 | Feedback | text null | Nhận xét theo câu |
+| AiSuggestedScore | decimal(5,2) null | AI suggestion, separate from teacher Score |
+| AiFeedbackJson | jsonb null | HTTP camelCase result or async step_evaluations/ai_result; overwritten on re-evaluation |
+| GradingStatus | varchar(50) | UNGRADED (default), AI_SUGGESTED, AI_FAILED, TEACHER_CONFIRMED |
+| GradedBy | varchar(50) null | Teacher decision source (GradedByTypes); async receiver also uses AI marker |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
@@ -3326,3 +3330,11 @@ Sequence PostgreSQL `SubscriptionOrderCodes`: bigint, bắt đầu 1000000000, t
 - Transaction Read Committed + khóa TeacherProfiles FOR UPDATE tuần tự hóa việc ghi đơn/cấp kỳ theo giáo viên. Giao dịch và kỳ sử dụng được commit cùng nhau; unique index bảo vệ việc cấp trùng.
 
 Chi tiết API và vận hành: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).
+
+## Essay grading schema reconciliation (2026-10-04)
+
+Rubrics are stored on `AssignmentQuestions.Rubric`, not `Assignments.Rubric` (MoveRubricToAssignmentQuestion/RemoveRubricFromAssignmentsTable migrations). Import review stores them on `ExamImportQuestionCorrections.Rubric`. Dispatch normalizes scope from the containing entities; it does not repair historical JSON.
+
+`AssignmentAttempts.GradesPublishedAt` is introduced by `20261002173131_AddAttemptGradesPublishedAt`; deploy must apply this migration. AI fields on StudentAnswers have earlier migrations. The text/OCR correction adds no columns, tables or seed data and requires no seed-version bump.
+
+Existing `AnswerText` preserves authored content; non-deleted StudentAnswerAttachments preserve source images. Grading combines real text with image OCR and ignores the legacy missing-answer placeholder. `AiFeedbackJson` stores the latest suggestion, not all prior batch/HTTP payloads. AI suggestions, teacher confirmation and grade publication are separate. See [essay grading contract](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md).

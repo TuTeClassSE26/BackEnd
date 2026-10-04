@@ -9,6 +9,35 @@ namespace TuteClass.Application.Services.Assignments;
 
 public sealed partial class AssignmentService
 {
+    public async Task<TuteClass.Application.Services.EssayGrading.Models.OcrProcessResultDto> OcrEssayAnswerAttachmentAsync(
+        Guid attemptId, Guid questionId, Guid attachmentId, CancellationToken cancellationToken = default)
+    {
+        var student = await RequireStudentAsync(cancellationToken);
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(attemptId, true, false, cancellationToken);
+        if (attempt is null || attempt.IsDeleted) throw new NotFoundException("Không tìm thấy lượt làm bài thi.");
+        if (attempt.StudentId != student.StudentId) throw new ForbiddenException("Bạn không có quyền truy cập bài làm này.");
+        if (attempt.Status != AttemptStatuses.InProgress)
+            throw new BadRequestException("Chỉ có thể OCR khi đang làm bài.", "INVALID_ATTEMPT_STATUS");
+        if (DateTime.UtcNow > ResolveExpiresAt(attempt, attempt.Assignment))
+            throw new BadRequestException("Thời gian làm bài đã kết thúc.", "ATTEMPT_EXPIRED");
+        var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId && !q.IsDeleted);
+        if (question is null || !string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            throw new BadRequestException("Câu hỏi không thuộc đề thi tự luận này.", "INVALID_QUESTION");
+        var answer = await assignmentRepository.GetStudentAnswerAsync(attemptId, questionId, cancellationToken);
+        var attachment = answer?.Attachments.FirstOrDefault(a => a.AttachmentId == attachmentId && !a.IsDeleted);
+        if (attachment is null) throw new NotFoundException("Không tìm thấy ảnh bài làm đã lưu.");
+        if (!attachment.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+            throw new BadRequestException("OCR chỉ hỗ trợ ảnh bài làm.");
+        var url = await objectStorageService.GetPresignedUrlAsync(storageOptions.Value.BucketName,
+            attachment.ObjectKey, TimeSpan.FromMinutes(5), cancellationToken);
+        var result = await essayGradingAiClient.OcrStudentAnswerAsync(new(ImageUrl: url), cancellationToken);
+        if (result is null || string.IsNullOrWhiteSpace(result.RawText))
+            throw new ServiceUnavailableException("OCR không nhận diện được nội dung bài làm.");
+        return new(result.RawText, (result.StudentSteps ?? []).Select(s =>
+            new TuteClass.Application.Services.EssayGrading.Models.StudentStepDto(s.StepIndex, s.RawText, s.LatexContent)).ToList(),
+            result.Confidence ?? 0m);
+    }
+
     public const int MaxEssayAnswerFiles = 10;
 
     public async Task<StudentAnswerAttachmentDto> UploadEssayAnswerFileAsync(
@@ -93,8 +122,7 @@ public sealed partial class AssignmentService
             answer = new StudentAnswer
             {
                 AttemptId = attemptId,
-                QuestionId = questionId,
-                CreatedAt = DateTime.UtcNow
+                QuestionId = questionId
             };
             await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
         }
@@ -128,8 +156,7 @@ public sealed partial class AssignmentService
             ContentType = contentType,
             ObjectKey = objectKey,
             PreviewKey = string.IsNullOrWhiteSpace(previewKey) ? null : previewKey,
-            SizeBytes = input.Length,
-            CreatedAt = DateTime.UtcNow
+            SizeBytes = input.Length
         };
         await assignmentRepository.AddStudentAnswerAttachmentAsync(attachment, cancellationToken);
 
@@ -218,9 +245,9 @@ public sealed partial class AssignmentService
         }
 
         attachment.IsDeleted = true;
-        attachment.DeletedAt = DateTime.UtcNow;
+
         attachment.DeletedByUserId = student.UserId;
-        attachment.UpdatedAt = DateTime.UtcNow;
+
 
         try
         {

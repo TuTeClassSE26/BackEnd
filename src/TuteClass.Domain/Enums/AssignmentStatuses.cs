@@ -13,4 +13,5 @@ public static class AttemptStatuses
     public const string Submitted = "Submitted";
     public const string Graded = "Graded";
     public const string Expired = "Expired";
+    public const string Failed = "Failed";
 }

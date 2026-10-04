@@ -12,8 +12,13 @@ namespace TuteClass.Application.UnitTests.Services.Assignments;
 
 public class EssayGradingEventServiceTests
 {
-    [Fact]
-    public async Task HandleCompletedEventAsync_ShouldApplyScoreAndMarkAsGraded_WhenAllQuestionsGraded()
+    [Theory]
+    [InlineData(null, 8.5)]
+    [InlineData("[{\"step_index\":1,\"deduction\":0.5},{\"step_index\":2,\"status\":\"failed\",\"consequential_error\":true,\"deduction\":0}]", 9.5)]
+    [InlineData("[{\"step_index\":1,\"deduction\":12}]", 0)]
+    [InlineData("[]", 8.5)]
+    [InlineData("[{\"step_index\":7,\"deduction\":0.5,\"awarded_score\":2.5,\"max_score\":3,\"matched_method_id\":\"alternative\"}]", 9.5)]
+    public async Task HandleCompletedEventAsync_ShouldSaveSuggestionWithoutFinalizing(string? breakdown, double expectedScore)
     {
         // Arrange
         var mockAssignmentRepo = new Mock<IAssignmentRepository>();
@@ -70,6 +75,7 @@ public class EssayGradingEventServiceTests
         var service = new EssayGradingEventService(
             mockAssignmentRepo.Object,
             mockExamImportRepo.Object,
+            new Mock<IOutboxRepository>().Object,
             mockProcessedRepo.Object,
             mockRealtimePublisher.Object,
             mockUnitOfWork.Object,
@@ -83,7 +89,7 @@ public class EssayGradingEventServiceTests
             QuestionId: questionId,
             Score: 8.5m,
             Feedback: "Good analysis.",
-            RubricBreakdown: null,
+            RubricBreakdown: breakdown,
             StepAlignmentDetails: null,
             OccurredAt: DateTime.UtcNow);
 
@@ -92,10 +98,12 @@ public class EssayGradingEventServiceTests
 
         // Assert
         var answer = attempt.StudentAnswers.First(a => a.QuestionId == questionId);
-        Assert.Equal(8.5m, answer.Score);
-        Assert.Equal("Good analysis.", answer.Feedback);
-        Assert.Equal("Graded", attempt.Status);
-        Assert.Equal(8.5m, attempt.Score);
+        Assert.Null(answer.Score);
+        Assert.Equal((decimal)expectedScore, answer.AiSuggestedScore);
+        Assert.Null(answer.Feedback);
+        Assert.Contains("Good analysis.", answer.AiFeedbackJson);
+        Assert.Equal("Submitted", attempt.Status);
+        Assert.Null(attempt.Score);
 
         mockProcessedRepo.Verify(p => p.AddAsync(It.Is<ProcessedEvent>(e => e.EventType == "ESSAY_GRADING_COMPLETED"), It.IsAny<CancellationToken>()), Times.Once);
         mockUnitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);

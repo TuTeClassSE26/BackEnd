@@ -49,7 +49,8 @@ public sealed partial class AssignmentService
                 asNoTracking: true,
                 cancellationToken);
 
-            if (existingAssignment is not null)
+            if (existingAssignment is { IsDeleted: false, Status: AssignmentStatuses.Published }
+                && existingAssignment.CreatedByTeacherId == teacher.TeacherId)
             {
                 logger.LogInformation(
                     "Idempotent publish: JobId={JobId} already published as AssignmentId={AssignmentId}",
@@ -99,69 +100,171 @@ public sealed partial class AssignmentService
             parsedResult.ReviewIssues);
         ExamImportResultLoader.ValidateQuestionsForPublication(mergedQuestions);
 
-        var assignmentId = Guid.NewGuid();
         var deadlineUtc = NormalizeUtc(input.Deadline);
 
-        // Only set FKs — do not attach Class/Teacher navigations. Those entities may already
-        // be tracked (teacher auth / session load) and AddAssignmentAsync would identity-conflict.
-        var assignment = new Assignment
+        Assignment assignment;
+        bool isNewAssignment = false;
+
+        if (job.AssignmentId.HasValue && job.AssignmentId.Value != Guid.Empty)
         {
-            AssignmentId = assignmentId,
-            ClassId = selectedSession!.ClassId,
-            SessionId = input.SessionId,
-            LessonId = selectedSession.Lesson?.LessonId,
-            Title = examName,
-            Description = "Đề thi chính thức",
-            IsExam = true,
-            AssignmentType = "Exam",
-            AllowLateSubmission = false,
-            AIGenerated = true,
-            Deadline = deadlineUtc,
-            DurationMinutes = input.DurationMinutes,
-            TotalScore = ExamImportScoreRules.RequiredTotalScore,
-            CreatedByTeacherId = teacher.TeacherId,
-            Status = AssignmentStatuses.Published,
-            CreatedAt = DateTime.UtcNow,
-            CreatedByUserId = currentUser.UserId
-        };
+            var existing = await assignmentRepository.GetAssignmentByIdAsync(
+                job.AssignmentId.Value,
+                includeQuestions: true,
+                asNoTracking: false,
+                cancellationToken);
+
+            if (existing is not null)
+            {
+                ValidateLinkedDraft(existing, teacher.TeacherId);
+                if (existing.Questions.Count(q => !q.IsDeleted) != mergedQuestions.Count
+                    || mergedQuestions.Any(mq => !existing.Questions.Any(q => !q.IsDeleted
+                        && q.QuestionId == mq.QuestionId && q.Content == mq.Content
+                        && q.Score == mq.Score && q.QuestionType == mq.QuestionType
+                        && q.OrderIndex == mq.OrderIndex
+                        && q.Options.Count(o => !o.IsDeleted) == mq.Choices.Count
+                        && mq.Choices.All(choice => q.Options.Any(o => !o.IsDeleted
+                            && o.OptionId == choice.OptionId && o.Content == choice.Content
+                            && o.IsCorrect == choice.IsCorrect && o.OrderIndex == choice.OrderIndex)))))
+                    throw new ConflictException("Đề đã thay đổi. Vui lòng lưu bản nháp trước khi phát hành.", "DRAFT_REQUIRES_SAVE");
+                assignment = existing;
+            }
+            else
+            {
+                throw new ConflictException("Không tìm thấy bản nháp liên kết.", "DRAFT_LINK_INVALID");
+            }
+        }
+        else
+        {
+            isNewAssignment = true;
+            assignment = new Assignment
+            {
+                AssignmentId = Guid.NewGuid(),
+                CreatedByTeacherId = teacher.TeacherId,
+                CreatedAt = DateTime.UtcNow,
+                CreatedByUserId = currentUser.UserId
+            };
+        }
+
+        assignment.ClassId = selectedSession!.ClassId;
+        assignment.SessionId = input.SessionId;
+        assignment.LessonId = selectedSession.Lesson?.LessonId;
+        assignment.Title = examName;
+        assignment.Description = "Đề thi chính thức";
+        assignment.IsExam = true;
+        assignment.AssignmentType = "Exam";
+        assignment.AllowLateSubmission = false;
+        assignment.AIGenerated = true;
+        assignment.Deadline = deadlineUtc;
+        assignment.DurationMinutes = input.DurationMinutes;
+        assignment.TotalScore = ExamImportScoreRules.RequiredTotalScore;
+
+        var mergedQuestionIds = mergedQuestions.Select(mq => mq.QuestionId).Where(id => id != Guid.Empty).ToHashSet();
+        var questionsToRemove = assignment.Questions.Where(q => !mergedQuestionIds.Contains(q.QuestionId)).ToList();
+        foreach (var qToRemove in questionsToRemove)
+        {
+            qToRemove.IsDeleted = true;
+        }
 
         foreach (var mq in mergedQuestions)
         {
-            var question = new AssignmentQuestion
-            {
-                QuestionId = Guid.NewGuid(),
-                AssignmentId = assignmentId,
-                QuestionType = mq.QuestionType,
-                Content = mq.Content,
-                Score = mq.Score,
-                OrderIndex = mq.OrderIndex,
-                Rubric = mq.Rubric,
-                CreatedAt = DateTime.UtcNow
-            };
+            var existingQuestion = assignment.Questions.FirstOrDefault(q => q.QuestionId == mq.QuestionId);
+            Guid canonicalQuestionId;
 
-            foreach (var opt in mq.Choices)
+            if (existingQuestion is not null)
             {
-                if (!string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                canonicalQuestionId = existingQuestion.QuestionId;
+                existingQuestion.IsDeleted = false;
+                existingQuestion.QuestionType = mq.QuestionType;
+                existingQuestion.Content = mq.Content;
+                existingQuestion.Score = mq.Score;
+                existingQuestion.OrderIndex = mq.OrderIndex;
+                if (string.IsNullOrWhiteSpace(existingQuestion.Rubric))
                 {
-                    break;
+                    existingQuestion.Rubric = mq.Rubric;
                 }
 
-                var questionOption = new AssignmentQuestionOption
+                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
                 {
-                    OptionId = Guid.NewGuid(),
-                    QuestionId = question.QuestionId,
-                    Content = opt.Content,
-                    IsCorrect = opt.IsCorrect,
-                    OrderIndex = opt.OrderIndex,
+                    var choiceOptionIds = mq.Choices.Select(c => c.OptionId).Where(id => id != Guid.Empty).ToHashSet();
+                    var optionsToRemove = existingQuestion.Options.Where(o => !choiceOptionIds.Contains(o.OptionId)).ToList();
+                    foreach (var optToRemove in optionsToRemove)
+                    {
+                        optToRemove.IsDeleted = true;
+                    }
+
+                    foreach (var opt in mq.Choices)
+                    {
+                        var existingOpt = existingQuestion.Options.FirstOrDefault(o => o.OptionId == opt.OptionId);
+                        if (existingOpt is not null)
+                        {
+                            existingOpt.Content = opt.Content;
+                            existingOpt.IsDeleted = false;
+                            existingOpt.IsCorrect = opt.IsCorrect;
+                            existingOpt.OrderIndex = opt.OrderIndex;
+                        }
+                        else
+                        {
+                            existingQuestion.Options.Add(new AssignmentQuestionOption
+                            {
+                                OptionId = opt.OptionId != Guid.Empty ? opt.OptionId : Guid.NewGuid(),
+                                QuestionId = canonicalQuestionId,
+                                Content = opt.Content,
+                                IsCorrect = opt.IsCorrect,
+                                OrderIndex = opt.OrderIndex,
+                                CreatedAt = DateTime.UtcNow
+                            });
+                        }
+                    }
+                }
+                else
+                {
+                    foreach (var option in existingQuestion.Options) option.IsDeleted = true;
+                }
+            }
+            else
+            {
+                canonicalQuestionId = mq.QuestionId != Guid.Empty ? mq.QuestionId : Guid.NewGuid();
+                var newQuestion = new AssignmentQuestion
+                {
+                    QuestionId = canonicalQuestionId,
+                    AssignmentId = assignment.AssignmentId,
+                    QuestionType = mq.QuestionType,
+                    Content = mq.Content,
+                    Score = mq.Score,
+                    OrderIndex = mq.OrderIndex,
+                    Rubric = mq.Rubric,
                     CreatedAt = DateTime.UtcNow
                 };
-                question.Options.Add(questionOption);
-            }
 
-            assignment.Questions.Add(question);
+                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                {
+                    foreach (var opt in mq.Choices)
+                    {
+                        newQuestion.Options.Add(new AssignmentQuestionOption
+                        {
+                            OptionId = opt.OptionId != Guid.Empty ? opt.OptionId : Guid.NewGuid(),
+                            QuestionId = canonicalQuestionId,
+                            Content = opt.Content,
+                            IsCorrect = opt.IsCorrect,
+                            OrderIndex = opt.OrderIndex,
+                            CreatedAt = DateTime.UtcNow
+                        });
+                    }
+                }
+
+                assignment.Questions.Add(newQuestion);
+            }
         }
 
-        job.AssignmentId = assignmentId;
+        job.AssignmentId = assignment.AssignmentId;
+
+        await IngestOfficialRubricsOrThrowAsync(
+            assignment,
+            job.Subject?.SubjectName,
+            job.GradeId,
+            cancellationToken);
+
+        assignment.Status = AssignmentStatuses.Published;
         job.MarkAsPublished();
 
         var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(
@@ -181,7 +284,10 @@ public sealed partial class AssignmentService
         await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
         try
         {
-            await assignmentRepository.AddAssignmentAsync(assignment, cancellationToken);
+            if (isNewAssignment)
+            {
+                await assignmentRepository.AddAssignmentAsync(assignment, cancellationToken);
+            }
             examImportJobRepository.Update(job);
             await unitOfWork.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
@@ -203,7 +309,8 @@ public sealed partial class AssignmentService
                     includeQuestions: true,
                     asNoTracking: true,
                     cancellationToken);
-                if (publishedAssignment is not null)
+                if (publishedAssignment is { IsDeleted: false, Status: AssignmentStatuses.Published }
+                    && publishedAssignment.CreatedByTeacherId == teacher.TeacherId)
                 {
                     return ToPublishedResult(currentJob, publishedAssignment);
                 }
@@ -230,7 +337,8 @@ public sealed partial class AssignmentService
                     includeQuestions: true,
                     asNoTracking: true,
                     cancellationToken);
-                if (publishedAssignment is not null)
+                if (publishedAssignment is { IsDeleted: false, Status: AssignmentStatuses.Published }
+                    && publishedAssignment.CreatedByTeacherId == teacher.TeacherId)
                 {
                     return ToPublishedResult(currentJob, publishedAssignment);
                 }
@@ -248,7 +356,7 @@ public sealed partial class AssignmentService
         logger.LogInformation(
             "Exam published: JobId={JobId}, AssignmentId={AssignmentId}, ClassId={ClassId}, SessionId={SessionId}, Deadline={Deadline}, DurationMinutes={DurationMinutes}, QuestionCount={QuestionCount}, TotalScore={TotalScore}, TeacherId={TeacherId}",
             job.JobId,
-            assignmentId,
+            assignment.AssignmentId,
             selectedSession.ClassId,
             input.SessionId,
             deadlineUtc,
@@ -256,38 +364,6 @@ public sealed partial class AssignmentService
             assignment.Questions.Count,
             ExamImportScoreRules.RequiredTotalScore,
             teacher.TeacherId);
-
-        // Sync all official rubrics of essay questions to AI Service Knowledge Base (pgvector RAG)
-        foreach (var q in assignment.Questions.Where(q => !string.IsNullOrWhiteSpace(q.Rubric)))
-        {
-            object? rubricObj = null;
-            try
-            {
-                using var doc = System.Text.Json.JsonDocument.Parse(q.Rubric!);
-                rubricObj = doc.RootElement.Clone();
-            }
-            catch
-            {
-                rubricObj = q.Rubric;
-            }
-
-            try
-            {
-                await essayGradingAiClient.IngestOfficialRubricAsync(
-                    new IngestOfficialRubricAiRequest(
-                        QuestionId: q.QuestionId.ToString(),
-                        RawProblem: q.Content ?? assignment.Title ?? string.Empty,
-                        IsOfficial: true,
-                        Subject: job.Subject?.SubjectName,
-                        Grade: int.TryParse(job.GradeId?.Replace("grade_", ""), out var g) ? g : null,
-                        Rubric: rubricObj),
-                    CancellationToken.None);
-            }
-            catch (Exception ex)
-            {
-                logger.LogWarning(ex, "Failed to ingest official rubric to AI Service for QuestionId={QuestionId}", q.QuestionId);
-            }
-        }
 
         return ToPublishedResult(job, assignment);
     }
@@ -395,7 +471,7 @@ public sealed partial class AssignmentService
         SessionId: assignment.SessionId ?? job.SessionId,
         Deadline: assignment.Deadline ?? DateTime.UtcNow,
         DurationMinutes: assignment.DurationMinutes,
-        QuestionCount: assignment.Questions.Count,
+        QuestionCount: assignment.Questions.Count(q => !q.IsDeleted),
         TotalScore: assignment.TotalScore ?? assignment.Questions.Sum(question => question.Score),
         Status: assignment.Status,
         PublishedAt: assignment.CreatedAt);

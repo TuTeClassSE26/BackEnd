@@ -13,10 +13,12 @@ public static class EssayGradingAiContract
     public const string CompletedRoutingKey = "essay.grading.completed.v1";
     public const string FailedRoutingKey = "essay.grading.failed.v1";
     public const string SubmissionGradingCompletedRoutingKey = "submission.grading.completed.v1";
+    public const string SubmissionGradingFailedRoutingKey = "submission.grading.failed.v1";
     public const string EventBindingPattern = "essay.grading.*.v1";
 
     public const string RubricBatchRequestedRoutingKey = "rubric.generate.batch";
     public const string RubricBatchCompletedRoutingKey = "rubric.generate.batch.completed";
+    public const string RubricBatchFailedRoutingKey = "rubric.generate.batch.failed";
 
     public static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {

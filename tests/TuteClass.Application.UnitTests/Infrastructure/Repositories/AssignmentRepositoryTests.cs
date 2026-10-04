@@ -147,6 +147,28 @@ public sealed class AssignmentRepositoryTests
         result.SubmittedCountByAssignmentId[older.AssignmentId].Should().Be(1);
     }
 
+
+    [Fact]
+    public async Task GetAssignmentByRubricId_FindsDraftWithExactCaseInsensitiveIdAndTracking()
+    {
+        await using var context = CreateDbContext();
+        var rubricId = Guid.NewGuid();
+        var assignment = new Assignment { Title = "Draft", Status = AssignmentStatuses.Draft,
+            Class = new ClassEntity { ClassName = "Class", NormalizedClassName = "CLASS", GradeLevel = "Grade10", FeeType = "FREE", Status = "Active" },
+            Questions = [new AssignmentQuestion { Content = "Essay", QuestionType = "ESSAY", Rubric = "{\"RubricId\":\"" + rubricId.ToString().ToUpperInvariant() + "\"}" }] };
+        context.Assignments.Add(assignment);
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+        var repository = new AssignmentRepository(context);
+        var result = await repository.GetAssignmentByRubricIdAsync(rubricId);
+        result.Should().NotBeNull();
+        result!.AssignmentId.Should().Be(assignment.AssignmentId);
+        result.Questions.Single().Rubric = "Updated";
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+        (await context.AssignmentQuestions.SingleAsync()).Rubric.Should().Be("Updated");
+    }
+
     private static ApplicationDbContext CreateDbContext()
     {
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()

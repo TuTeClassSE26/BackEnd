@@ -43,6 +43,57 @@ sequenceDiagram
 
 ## 2. Cấu hình RabbitMQ Topology
 
+### Planned Contract: Persisted Draft and Canonical Question Identity
+
+**Trạng thái: đã triển khai một phần (review code ngày 2026-10-02).** Backend đã có `PUT /api/exam-imports/{jobId}/draft`, lưu assignment/questions thật và trả mapping ID. Luồng giữ nguyên ID từ Save đến Publish chưa hoàn chỉnh. Đánh giá này dựa trên code, chưa xác minh bằng runtime/persistence tests. Không tự thêm các field version vào worker contract đang chạy trước khi hai service thống nhất phiên bản và triển khai hỗ trợ.
+
+Giới hạn triển khai hiện tại:
+
+- Save yêu cầu Teacher JWT và quyền sở hữu job, lưu trong transaction, không gửi thông báo phát hành. ID câu hỏi assignment hiện được lấy từ ID import nên `sourceQuestionId` và `questionId` thường bằng nhau.
+- Cập nhật 2026-10-03: Publish load draft có tracking và giữ ID câu hỏi/options hiện có. Nếu review khác snapshot đã Save, trả `409 DRAFT_REQUIRES_SAVE`. Legacy direct Publish chưa Save vẫn được hỗ trợ; nhánh này ingest trước khi commit assignment, chưa bảo đảm persist-before-ingest.
+- Save/Publish bảo toàn rubric assignment không rỗng; rubric import chỉ khởi tạo khi rubric assignment rỗng. Options được match theo ID và soft-delete khi xóa/chuyển sang ESSAY; persistence relational vẫn cần kiểm chứng.
+- `contentVersion` có trong response Save nhưng luôn là `1`; chưa được lưu/tăng theo nội dung và chưa có trong command/completion rubric. Backend chưa kiểm tra freshness trước khi ghi rubric AI.
+- Completion theo `jobId` cập nhật corrections và khởi tạo rubric assignment liên kết nếu đang rỗng. Completion theo assignment vẫn ghi theo ID mà chưa kiểm tra version; cả hai scope chưa có freshness guard đầy đủ.
+- Publish hiện ingest mọi rubric không rỗng với `isOfficial=true`. Cần thống nhất Publish có xác nhận toàn bộ rubric hay chỉ ingest rubric đã official; không coi hành vi này là bằng chứng giáo viên đã xác nhận từng rubric.
+
+Các bảng và quy tắc tiếp theo là **contract mục tiêu**. Với tích hợp hiện tại, giữ scope và ID của command nhận được, echo theo schema đang có; không coi response `contentVersion=1` là bảo đảm chống kết quả cũ.
+
+Bằng chứng và tiêu chí sửa được ghi tại [Verified Evidence and Fix Acceptance Criteria](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md#verified-evidence-and-fix-acceptance-criteria). Ngày 2026-10-03 build thành công và 61 service tests liên quan pass, gồm regression Save/Publish giữ ID và rubric giáo viên. Đây không phải bằng chứng relational persistence/concurrency đã nghiệm thu. Version vẫn bằng 1; freshness/invalidation và chính sách official còn cần hoàn thiện.
+
+Điều kiện nghiệm thu tích hợp BE/AI trước khi sử dụng luồng mục tiêu:
+
+- Capture request ingest sau Save/Publish và đối chiếu từng canonical question ID với câu hỏi đã persist; ID phải giữ nguyên qua publish.
+- Thống nhất schema/version rollout trước khi thêm `contentVersion` vào command/completion. Queue với version cũ, sửa câu hỏi, rồi trả completion cũ: backend không ghi đè bản mới.
+- Kiểm tra completion theo import đến sau Save: backend resolve mapping từ dữ liệu lưu, không suy đoán từ order/text. Kết quả chỉ được chuyển sang draft nếu chứng minh còn fresh.
+- Kiểm tra retry/duplicate events và ingest failure: không áp dụng trùng, không commit publication notification khi publish thất bại. AI ingestion và database không cùng transaction; chính sách retry/upsert hoặc xử lý artifact đã ingest khi DB commit thất bại cần được đặc tả riêng.
+- Chốt chính sách official rubric trước khi sửa ingestion: Publish xác nhận toàn bộ qua hành động rõ ràng của giáo viên, hoặc chỉ ingest rubric đã xác nhận. Không tự mặc định một chính sách chưa thống nhất.
+
+Luồng mục tiêu: `Upload -> Processing -> Review -> Save draft -> Generate/edit rubric -> Publish`. Save tạo/cập nhật `Assignment` có status `Draft` và các câu hỏi thật trong CSDL. Publish đổi sang `Published`, giữ nguyên ID. Không bổ sung status `Saved`; frontend tự quản lý trạng thái thao tác lưu.
+
+| Identifier | Ý nghĩa và quy tắc |
+| :--- | :--- |
+| `jobId` | Import job; tiếp tục dùng cho OCR, parsing và artifact trên S3. |
+| `sourceQuestionId` | ID câu hỏi trong result/review; backend lưu mapping sang câu hỏi assignment, không map theo vị trí. |
+| `assignmentId` | ID assignment đã lưu; dùng cho tác vụ rubric/chấm bài theo assignment. |
+| `questionId` | Trong tác vụ assignment: ID `AssignmentQuestion` đã lưu, giữ nguyên khi publish. Trong tác vụ import hiện có: ID nguồn của import; phải phân biệt bằng scope của request. |
+| `batchJobId` / request ID | Nhận diện một lần chạy AI; không thay thế ID assignment hoặc câu hỏi. |
+| `contentVersion` | Response Save hiện trả cố định `1`; field chưa có trong schema command/completion AI. Mục tiêu là version được lưu/tăng theo từng câu hỏi và echo trong completion. |
+
+Quy tắc phối hợp cần triển khai:
+
+1. Backend commit draft, câu hỏi và mapping trước khi phát lệnh AI theo assignment; dùng transactional outbox cho luồng bất đồng bộ.
+2. AI echo nguyên ID và version từ command; không sinh lại canonical question ID khi generate rubric, retry hoặc publish.
+3. Với generation trước Save, giữ contract `jobId` hiện có. Khi chuyển sang assignment, backend chịu trách nhiệm map source ID và chuẩn hóa reference trong rubric; AI không tự suy đoán mapping.
+4. Backend tăng `contentVersion` khi nội dung, điểm tối đa, gợi ý lời giải hoặc context AI thay đổi. Completion chỉ được áp dụng nếu câu hỏi còn tồn tại và version khớp. Kết quả cũ không ghi đè rubric mới; ID ổn định không tự giải quyết vấn đề này.
+5. Backend xử lý completion trùng theo event/request identity. Khi retry cùng request, worker giữ nguyên identity và input version theo contract đã thống nhất.
+6. Draft đã lưu không đồng nghĩa rubric official. Save không tự ingest knowledge base; chỉ ingest theo luồng xác nhận official/phát hành hiện hành.
+7. Nếu ingest official thất bại lúc publish, assignment vẫn là draft đã lưu. Cần retry ingestion idempotent theo canonical question ID và version; thao tác CSDL và AI ingestion không phải một transaction chung.
+8. Trong giai đoạn chuyển đổi, completion theo import phải được map và kiểm tra freshness trước khi áp dụng vào assignment. Không chạy đồng thời hai scope cho cùng câu hỏi nếu backend chưa có cơ chế này.
+
+Không thay đổi schema `ExamImportAiCommand`, routing key hay S3 key của import chỉ để thêm thao tác Save. Versioning của rubric command/completion và cơ chế freshness cho job import phải được thống nhất riêng trước rollout.
+
+API Save hiện có, response mapping và các yêu cầu còn thiếu được mô tả tại [frontend/backend draft contract](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md#planned-contract-persist-exam-draft-before-publish).
+
 ### 2.1. Exchanges
 
 | Tên Exchange | Type | Mục đích |
@@ -62,6 +113,25 @@ sequenceDiagram
 | **AI $\rightarrow$ BE** | `exam.import.failed.v1` | `backend.exam-import.events.v1` | `ExamImportFailedEvent` |
 
 > **Lưu ý:** Backend consumer bind queue `backend.exam-import.events.v1` tới exchange `tuteclass.ai.events` với routing key pattern: **`exam.import.*.v1`**.
+
+### 2.3. Retry & Dead-Letter Queue Hints
+
+Backend consumer hiện khai báo retry/dead-letter topology cho event queue:
+
+- Retry exchange: `tuteclass.ai.retry`
+- Dead-letter exchange: `tuteclass.ai.dead-letter`
+- Retry queue mặc định: `backend.exam-import.events.retry.v1`
+- Dead-letter queue mặc định: `backend.exam-import.dead-letter.v1`
+
+Gợi ý cấu hình queue:
+
+| Queue | Gợi ý arguments | Mục đích |
+| :--- | :--- | :--- |
+| Main event queue | Bind `tuteclass.ai.events` với `exam.import.*.v1` | Backend nhận event từ AI. |
+| Retry queue | `x-message-ttl = RABBITMQ_RETRY_DELAY_MS`, `x-dead-letter-exchange = tuteclass.ai.events` | Delay rồi route message về event exchange để xử lý lại. |
+| Dead-letter queue | Bind `tuteclass.ai.dead-letter` với `exam.import.*.v1` | Giữ poison message sau khi hết retry hoặc lỗi không retry được. |
+
+Backend thêm header `x-retry-count` khi publish sang retry exchange và `x-dead-letter-reason` khi chuyển sang dead-letter.
 
 ---
 
@@ -90,6 +160,14 @@ tuteclass-storage/ (Bucket Name)
 3. **Result JSON (Output):**
    - Key: `imports/{jobId}/result.json` (hoặc reference được truyền trong completed event).
    - Content-Type: `application/json`.
+
+### Quyền truy cập Object Storage
+
+Contract hiện tại truyền `bucket` + `key`, không truyền pre-signed URL. AI Worker mặc định cần có quyền đọc/ghi Object Storage bằng S3-compatible SDK credential được cấu hình ở môi trường triển khai.
+
+- Download input: AI đọc `source.bucket` + `source.key` từ command.
+- Upload output: AI ghi `preview.pdf` và `result.json` vào bucket/key rồi gửi reference về Backend trong `ExamImportCompletedEvent`.
+- Nếu AI Worker chạy ở hạ tầng khác không thể dùng S3 credential chung, cần mở rộng contract sau bằng trường `presignedUrl`/`uploadUrl`; hiện Backend chưa phát các URL này trong command.
 
 ---
 
@@ -137,6 +215,10 @@ tuteclass-storage/ (Bucket Name)
 | `source.contentType` | `string` | Không | MIME type của file (`application/pdf` hoặc `application/vnd.openxmlformats-officedocument.wordprocessingml.document`). |
 | `sourceType` | `string` | **Có** | Định dạng nguồn (vd: `application/pdf`, `docx`, `pdf`). |
 | `originalFileName` | `string` | **Có** | Tên tệp người dùng tải lên ban đầu. |
+
+#### Tracing rule
+
+Nếu `correlationId` có trong command, AI Worker **phải truyền lại nguyên vẹn** trong mọi event trả về (`Progress`, `Completed`, `Failed`). Không tự sinh giá trị mới cho cùng một job. Quy tắc này giúp trace log xuyên suốt Backend -> RabbitMQ -> Python Worker -> Backend.
 
 ---
 
@@ -342,6 +424,43 @@ Bắn khi file lỗi không thể đọc, hỏng cấu trúc hoặc AI gặp s�
    - Hoặc set `answer: "A"` ở cấp question và `label: "A"` ở cấp choice; Backend có logic tự động map `answer` với `label` tương ứng.
 4. **Công thức Toán / Khoa học:**
    - Khuyến nghị biểu diễn công thức LaTeX dạng inline: `$formula$` hoặc block: `$$formula$$`.
+5. **Làm tròn điểm số:**
+   - AI nên làm tròn `score`, `totalScore`, và các điểm thành phần tối đa 2 chữ số thập phân trước khi ghi vào `result.json`.
+   - Ví dụ: dùng `round(score, 2)` trong Python để tránh artifact như `0.30000000000000004`.
+
+### 5.3. `questionType` hợp lệ
+
+Backend hiện hỗ trợ chính thức:
+
+| `questionType` | Trạng thái | Quy tắc dữ liệu |
+| :--- | :--- | :--- |
+| `MCQ` | Supported | Cần `choices.length >= 2`, mỗi choice có `content`, và có ít nhất 1 đáp án đúng qua `isCorrect=true` hoặc matching `answer`/`label`. |
+| `ESSAY` | Supported | Không gửi `choices`; học sinh trả lời bằng text/file và chấm bằng teacher/AI essay grading. |
+
+Các loại sau chỉ là định hướng mở rộng, **không gửi trong production hiện tại nếu chưa có migration/service support tương ứng**:
+
+| `questionType` dự kiến | Ý nghĩa |
+| :--- | :--- |
+| `MSQ` hoặc `MULTI_SELECT` | Trắc nghiệm nhiều đáp án đúng. |
+| `TRUE_FALSE` | Đúng/sai. |
+| `FILL_IN` | Điền vào chỗ trống. |
+
+Nếu AI không chắc loại câu hỏi, nên đặt:
+
+- Có choices hợp lệ: `MCQ`
+- Không có choices và cần chấm tự luận: `ESSAY`
+
+### 5.4. Backend Execution Criteria cho `result.json`
+
+| Tiêu chí | Điều kiện đạt | Khi không đạt |
+| :--- | :--- | :--- |
+| `documentId` match | `result.documentId == command.documentId` | Reject artifact với `IMPORT_RESULT_DOCUMENT_MISMATCH`. |
+| Có câu hỏi | `questions.length > 0` | Job/review không thể tiếp tục; AI nên bắn `ExamImportFailedEvent` với `EMPTY_DOCUMENT` thay vì upload result rỗng. |
+| Loại câu hỏi | Chỉ `MCQ` hoặc `ESSAY` trong production hiện tại | Câu hỏi có thể bị normalize sai hoặc bị reject trong bước review/correction. |
+| MCQ choices | `choices.length >= 2`, content không rỗng | Backend/teacher review sẽ báo lỗi dữ liệu câu hỏi. |
+| MCQ đáp án đúng | Ít nhất 1 choice đúng hoặc `answer` khớp `label` | Không thể chấm tự động MCQ chính xác. |
+| ESSAY choices | Không có choices | Backend reject khi publish/review nếu ESSAY còn choices. |
+| Điểm số | `score > 0`, tổng điểm được normalize về 10 trong review/publish flow | Backend có thể yêu cầu giáo viên normalize lại điểm trước khi publish. |
 
 ---
 
@@ -458,8 +577,11 @@ class ParsedBlock(BaseModel):
 class ParsedQuestion(BaseModel):
     questionId: Optional[UUID] = None
     orderIndex: int
+    # Production-supported values: "MCQ" | "ESSAY".
+    # Reserved for future expansion only: "MSQ", "MULTI_SELECT", "TRUE_FALSE", "FILL_IN".
     questionType: str = "MCQ"
     content: str
+    # Round to at most 2 decimal places before writing result.json.
     score: Optional[float] = 1.0
     explanation: Optional[str] = None
     answer: Optional[str] = None  # e.g., "A"
@@ -490,9 +612,13 @@ Trước khi bàn giao module AI, team AI-Services cần đảm bảo:
 
 - [ ] Lắng nghe đúng Command Exchange `tuteclass.ai.commands` và Routing Key `exam.import.requested.v1`.
 - [ ] Parse đúng cấu trúc `ExamImportAiCommand` và tải tệp từ S3 theo `source.key`.
+- [ ] Nếu command có `correlationId`, truyền lại nguyên vẹn trong mọi Progress/Completed/Failed event.
+- [ ] AI Worker có S3-compatible credential để đọc `source.bucket/source.key` và upload `preview/result`; contract hiện chưa dùng pre-signed URL.
 - [ ] Bắn `ExamImportProgressEvent` với đúng các tên `stage` trong danh sách cho phép.
 - [ ] Upload file xem trước định dạng PDF (`preview.pdf`) lên S3.
 - [ ] Upload file kết quả bóc tách `result.json` với trường `documentId` trùng khớp chính xác với `documentId` trong command gốc.
+- [ ] Chỉ gửi `questionType` production-supported: `MCQ` hoặc `ESSAY`; các type khác cần thống nhất backend trước.
+- [ ] Làm tròn `score` / `totalScore` tối đa 2 chữ số thập phân trước khi ghi artifact.
 - [ ] Đảm bảo mỗi câu hỏi trắc nghiệm (`MCQ`) có ít nhất 2 choices và đúng 1 choice có `isCorrect: True` (hoặc có `answer` trùng khớp với `label`).
 - [ ] Bắn `ExamImportCompletedEvent` với `status: "reviewRequired"` và 2 reference `preview`, `result` hợp lệ.
 - [ ] Bắn `ExamImportFailedEvent` khi gặp lỗi không thể xử lý để Backend giải phóng trạng thái chờ của giáo viên.
