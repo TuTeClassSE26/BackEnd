@@ -16,19 +16,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                 type: "text",
                 nullable: true);
 
-            migrationBuilder.CreateIndex(
-                name: "IX_AttemptAnswerAnnotations_AttachmentId",
-                table: "AttemptAnswerAnnotations",
-                column: "AttachmentId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropIndex(
-                name: "IX_AttemptAnswerAnnotations_AttachmentId",
-                table: "AttemptAnswerAnnotations");
-
             migrationBuilder.DropColumn(
                 name: "TeacherReferenceJson",
                 table: "AssignmentQuestions");
