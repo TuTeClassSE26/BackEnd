@@ -6,6 +6,8 @@ public sealed record AttendanceSheetDto(Guid SessionId, int Version, string Rost
     string? LockReason, DateTime? SavedAt, IReadOnlyList<AttendanceStudentDto> Students);
 public sealed record SaveAttendanceStudent(Guid StudentId, string? Status);
 public sealed record SaveAttendanceInput(int ExpectedVersion, string RosterToken, IReadOnlyList<SaveAttendanceStudent> Students);
+public sealed record StudentAbsenceDto(Guid ClassStudentId, Guid StudentId, Guid UserId, string FullName, int AbsentCount);
+public sealed record AbsenceStatsDto(int TotalSessions, IReadOnlyList<StudentAbsenceDto> Students);
 public sealed record MyAttendanceDto(Guid SessionId, string? Status, DateTime? CheckedAt, bool HasOpened,
     DateTime ServerNow, DateTime StartDateTime, DateTime EndDateTime, DateTime? EditableUntil,
     bool IsFinal, bool IsInRoster, string? LockReason);

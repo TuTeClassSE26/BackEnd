@@ -462,6 +462,7 @@ public static class DependencyInjection
 
         services.AddHostedService<InvitationExpirationBackgroundService>();
         services.AddHostedService<CompletedAttendanceBackgroundService>();
+        services.AddHostedService<AssignmentDeadlineNotificationBackgroundService>();
         services.AddHostedService<OutboxPublisherBackgroundService>();
         services.AddHostedService<ExamImportRabbitMqConsumer>();
         services.Configure<NotificationWorkerOptions>(

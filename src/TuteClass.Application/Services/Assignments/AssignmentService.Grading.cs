@@ -501,6 +501,7 @@ public sealed partial class AssignmentService
             "Teacher finalized attempt grading: AttemptId={AttemptId}, TotalScore={TotalScore}",
             attemptId, totalScore);
 
+        await NotifyGradingCompletedSafelyAsync(attempt.AssignmentId, cancellationToken);
         return BuildResultDto(attempt);
     }
 
@@ -738,6 +739,11 @@ public sealed partial class AssignmentService
             assignmentId,
             attempt.Status,
             attempt.Score);
+
+        if (attempt.Status == AttemptStatuses.Graded)
+        {
+            await NotifyGradingCompletedSafelyAsync(attempt.AssignmentId, cancellationToken);
+        }
 
         var attachmentsByQuestion = await PresignStudentAnswerAttachmentsAsync(
             attempt.StudentAnswers,

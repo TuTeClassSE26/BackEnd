@@ -8,6 +8,7 @@ public static class NotificationCategory
     public const string Submission = "submission";
     public const string Result = "result";
     public const string Chat = "chat";
+    public const string Attendance = "attendance";
 
     public static readonly IReadOnlyList<string> All =
     [
@@ -16,9 +17,10 @@ public static class NotificationCategory
         Assignment,
         Submission,
         Result,
-        Chat
+        Chat,
+        Attendance
     ];
 
     public static bool IsKnown(string? value)
-        => value is Membership or Schedule or Assignment or Submission or Result or Chat;
+        => value is Membership or Schedule or Assignment or Submission or Result or Chat or Attendance;
 }

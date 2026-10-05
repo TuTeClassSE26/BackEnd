@@ -54,7 +54,8 @@ public static class NotificationEvents
         string className,
         IReadOnlyList<Guid> studentUserIds,
         string title,
-        string summary)
+        string summary,
+        Guid? sessionId = null)
         => new(
             eventType,
             operationKey,
@@ -63,10 +64,133 @@ public static class NotificationEvents
             summary,
             summary,
             className,
-            "Class",
-            classId,
+            sessionId is null ? "Class" : "ClassSession",
+            sessionId ?? classId,
             classId,
             studentUserIds);
+
+    public static string BuildScheduleCreatedBody(string className, int sessionCount, DateTime firstStartUtc, DateTime firstEndUtc)
+        => sessionCount > 1
+            ? $"Lớp {className} vừa có {sessionCount} buổi học mới, buổi đầu tiên {FormatVietnamRange(firstStartUtc, firstEndUtc)}."
+            : $"Lớp {className} vừa có buổi học mới {FormatVietnamRange(firstStartUtc, firstEndUtc)}.";
+
+    public static string BuildScheduleDeletedBody(
+        string className,
+        DateTime startUtc,
+        DateTime endUtc)
+        => $"Buổi học lớp {className} {FormatVietnamRange(startUtc, endUtc)} đã bị xóa khỏi lịch.";
+
+    public static string BuildPatternUpdatedBody(string className, DateTime firstStartUtc, DateTime firstEndUtc)
+        => $"Lịch học định kỳ của lớp {className} đã thay đổi. Buổi gần nhất: {FormatVietnamRange(firstStartUtc, firstEndUtc)}.";
+
+    public static NotificationOutboxEnqueueCommand AssignmentDueSoon(
+        Guid assignmentId,
+        Guid classId,
+        string className,
+        string assignmentTitle,
+        DateTime deadlineUtc,
+        IReadOnlyList<Guid> studentUserIds)
+    {
+        var summary = $"Bài \"{assignmentTitle}\" của lớp {className} sắp hết hạn nộp lúc {FormatVietnamInstant(deadlineUtc)}.";
+        return new(
+            NotificationEventTypes.AssignmentDueSoon,
+            $"assignment.due_soon:{assignmentId:D}:{deadlineUtc.Ticks}",
+            NotificationCategory.Assignment,
+            "Bài tập sắp hết hạn",
+            summary,
+            summary,
+            assignmentTitle,
+            "Assignment",
+            assignmentId,
+            classId,
+            studentUserIds);
+    }
+
+    public static NotificationOutboxEnqueueCommand AssignmentDeadlinePassed(
+        Guid assignmentId,
+        Guid classId,
+        string className,
+        string assignmentTitle,
+        DateTime deadlineUtc,
+        int submittedCount,
+        int studentCount,
+        Guid teacherUserId)
+        => new(
+            NotificationEventTypes.AssignmentDeadlinePassed,
+            $"assignment.deadline_passed:{assignmentId:D}:{deadlineUtc.Ticks}",
+            NotificationCategory.Submission,
+            "Bài tập đã hết hạn nộp, cần chấm bài",
+            $"\"{assignmentTitle}\" - lớp {className}: {submittedCount}/{studentCount} học sinh đã làm bài.",
+            $"Bài \"{assignmentTitle}\" của lớp {className} đã hết hạn nộp lúc {FormatVietnamInstant(deadlineUtc)}. "
+                + $"{submittedCount}/{studentCount} học sinh đã làm bài. Bấm để vào trang chấm bài.",
+            assignmentTitle,
+            "Assignment",
+            assignmentId,
+            classId,
+            [teacherUserId]);
+
+    public static NotificationOutboxEnqueueCommand AssignmentGraded(
+        Guid attemptId,
+        Guid classId,
+        string className,
+        string assignmentTitle,
+        Guid studentUserId)
+        => new(
+            NotificationEventTypes.AssignmentGraded,
+            $"assignment.graded:{attemptId:D}",
+            NotificationCategory.Result,
+            "Bài tập đã được chấm",
+            $"Bài \"{assignmentTitle}\" của lớp {className} đã chấm xong.",
+            $"Giáo viên đã chấm xong bài \"{assignmentTitle}\" của lớp {className}. Bấm để xem điểm bài làm của bạn.",
+            assignmentTitle,
+            "AssignmentAttempt",
+            attemptId,
+            classId,
+            [studentUserId]);
+
+    public static NotificationOutboxEnqueueCommand AttendanceAbsenceWarning(
+        Guid classStudentId,
+        Guid classId,
+        string className,
+        int milestonePercent,
+        int absentCount,
+        int totalSessions,
+        Guid studentUserId)
+        => new(
+            NotificationEventTypes.AttendanceAbsenceWarning,
+            $"attendance.absence:{classId:D}:{classStudentId:D}:{milestonePercent}",
+            NotificationCategory.Attendance,
+            $"Cảnh báo nghỉ học: đạt mốc {milestonePercent}%",
+            $"Bạn đã nghỉ {absentCount}/{totalSessions} buổi của lớp {className}.",
+            $"Bạn đã nghỉ {absentCount}/{totalSessions} buổi của lớp {className}, đạt mốc {milestonePercent}% tổng số buổi. "
+                + "Nghỉ quá 25% tổng số buổi sẽ được báo cho giáo viên.",
+            className,
+            "ClassStudent",
+            classStudentId,
+            classId,
+            [studentUserId]);
+
+    public static NotificationOutboxEnqueueCommand AttendanceAbsenceExceeded(
+        Guid classStudentId,
+        Guid studentId,
+        Guid classId,
+        string className,
+        string studentName,
+        int absentCount,
+        int totalSessions,
+        Guid teacherUserId)
+        => new(
+            NotificationEventTypes.AttendanceAbsenceExceeded,
+            $"attendance.absence_exceeded:{classId:D}:{classStudentId:D}",
+            NotificationCategory.Attendance,
+            "Học sinh nghỉ quá 25% số buổi",
+            $"{studentName} đã nghỉ {absentCount}/{totalSessions} buổi của lớp {className}.",
+            $"Học sinh {studentName} đã nghỉ {absentCount}/{totalSessions} buổi của lớp {className}, vượt 25% tổng số buổi của lớp.",
+            studentName,
+            "Student",
+            studentId,
+            classId,
+            [teacherUserId]);
 
     public static string BuildScheduleUpdatedBody(
         string className,
