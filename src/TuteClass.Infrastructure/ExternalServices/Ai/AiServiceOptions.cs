@@ -6,7 +6,7 @@ public sealed class AiServiceOptions
 
     /// <summary>
     /// Base URL of the external AI service (separate Git repository).
-    /// Example: http://localhost:5100
+    /// Example: http://localhost:8000
     /// </summary>
     public string BaseUrl { get; set; } = string.Empty;
 

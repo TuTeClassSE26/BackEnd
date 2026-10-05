@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Assignments;
@@ -17,52 +18,69 @@ public sealed partial class AssignmentService
             throw new ConflictException("Assignment liên kết không phải bản nháp hợp lệ.", "DRAFT_LINK_INVALID");
     }
 
-    // Preserve the current publish ingestion policy; official-confirmation policy is a separate decision.
-    private async Task IngestOfficialRubricsOrThrowAsync(
+    /// <summary>
+    /// Queue official-rubric ingest for background processing. Publish must not wait on AI HTTP.
+    /// </summary>
+    private async Task EnqueueOfficialRubricIngestAsync(
         Assignment assignment, string? subject, string? gradeId, CancellationToken cancellationToken)
     {
+        var topic = string.IsNullOrWhiteSpace(subject) ? "Tổng hợp" : subject;
+        int? grade = int.TryParse(gradeId?.Replace("grade_", ""), out var parsedGrade) ? parsedGrade : null;
+
         foreach (var question in assignment.Questions.Where(q => !q.IsDeleted && !string.IsNullOrWhiteSpace(q.Rubric)))
         {
-            object rubric;
+            JsonElement rubricElement;
+            string officialSolution = string.Empty;
             try
             {
                 using var document = JsonDocument.Parse(question.Rubric!);
-                rubric = document.RootElement.Clone();
+                var root = document.RootElement;
+                rubricElement = root.Clone();
+                if (root.TryGetProperty("finalAnswer", out var finalAnswerEl)
+                    && finalAnswerEl.ValueKind == JsonValueKind.String)
+                {
+                    officialSolution = finalAnswerEl.GetString() ?? string.Empty;
+                }
+                else if (root.TryGetProperty("final_answer", out var finalAnswerSnake)
+                         && finalAnswerSnake.ValueKind == JsonValueKind.String)
+                {
+                    officialSolution = finalAnswerSnake.GetString() ?? string.Empty;
+                }
             }
             catch (JsonException)
             {
                 throw new BadRequestException("Rubric không phải JSON hợp lệ.", "INVALID_RUBRIC");
             }
 
-            var request = new IngestOfficialRubricAiRequest(
+            var messageId = Guid.NewGuid();
+            var command = new OfficialRubricIngestCommand(
+                SchemaVersion: OfficialRubricIngestAiContract.SchemaVersion,
+                MessageId: messageId,
+                AssignmentId: assignment.AssignmentId,
                 QuestionId: question.QuestionId.ToString(),
                 RawProblem: question.Content,
                 IsOfficial: true,
+                OfficialSolution: officialSolution,
                 Subject: subject,
-                Grade: int.TryParse(gradeId?.Replace("grade_", ""), out var grade) ? grade : null,
-                Rubric: rubric);
+                Grade: grade,
+                Topic: topic,
+                Rubric: rubricElement);
 
-            var succeeded = false;
-            for (var attempt = 1; attempt <= 5; attempt++)
+            await outboxRepository.AddAsync(new OutboxMessage
             {
-                cancellationToken.ThrowIfCancellationRequested();
-                try
-                {
-                    succeeded = await essayGradingAiClient.IngestOfficialRubricAsync(request, cancellationToken);
-                }
-                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
-                catch (Exception ex)
-                {
-                    logger.LogWarning(ex, "Rubric ingestion failed: QuestionId={QuestionId}, Attempt={Attempt}", question.QuestionId, attempt);
-                }
-                if (succeeded) break;
-                if (attempt < 5) await Task.Delay(TimeSpan.FromMilliseconds(100 * attempt), cancellationToken);
-            }
-            if (!succeeded)
-            {
-                unitOfWork.ClearTrackedChanges();
-                throw new ServiceUnavailableException("Không thể đồng bộ rubric với AI. Bản nháp chưa được phát hành.");
-            }
+                Id = messageId,
+                EventType = OfficialRubricIngestAiContract.EventType,
+                AggregateId = question.QuestionId.ToString(),
+                Payload = OfficialRubricIngestAiContract.Serialize(command),
+                Status = OutboxMessageStatus.Pending,
+                CreatedAt = DateTime.UtcNow
+            }, cancellationToken);
+
+            logger.LogInformation(
+                "Queued official rubric ingest: AssignmentId={AssignmentId}, QuestionId={QuestionId}, OutboxId={OutboxId}",
+                assignment.AssignmentId,
+                question.QuestionId,
+                messageId);
         }
     }
 }

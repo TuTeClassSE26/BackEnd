@@ -48,7 +48,7 @@ public sealed class AssignmentGenerationResultMapperTests
               "difficulty": "medium",
               "score": 2,
               "verificationStatus": "passed",
-              "finalAnswer": "x=1",
+              "finalAnswer": "a) x=1\\n\\nb) Sai key ngắn",
               "commonPitfalls": ["sai dấu"],
               "solutionMethod": {
                 "methodId": "M01",
@@ -57,8 +57,16 @@ public sealed class AssignmentGenerationResultMapperTests
                 "checkpoints": [
                   {
                     "stepOrder": 1,
-                    "name": "Bước 1",
-                    "expectedOutcome": "x=1",
+                    "name": "Đặt phương trình",
+                    "expectedOutcome": "Đưa về $(x-1)(x-2)=0$.",
+                    "criteria": "",
+                    "maxScore": 1,
+                    "isMandatory": true
+                  },
+                  {
+                    "stepOrder": 2,
+                    "name": "Kết luận",
+                    "expectedOutcome": "Nghiệm $x=1$ hoặc $x=2$.",
                     "criteria": "",
                     "maxScore": 1,
                     "isMandatory": true
@@ -79,5 +87,12 @@ public sealed class AssignmentGenerationResultMapperTests
         Assert.Equal("ESSAY", result.Questions[1].QuestionType);
         Assert.False(string.IsNullOrWhiteSpace(result.Questions[1].Rubric));
         Assert.Null(result.Questions[0].Rubric);
+        Assert.Contains("Đưa về $(x-1)(x-2)=0$.", result.Questions[1].Explanation);
+        Assert.Contains("Nghiệm $x=1$ hoặc $x=2$.", result.Questions[1].Explanation);
+        Assert.DoesNotContain("\\n\\n", result.Questions[1].Explanation);
+        using var rubricDoc = JsonDocument.Parse(result.Questions[1].Rubric!);
+        Assert.Equal(
+            result.Questions[1].Explanation,
+            rubricDoc.RootElement.GetProperty("finalAnswer").GetString());
     }
 }

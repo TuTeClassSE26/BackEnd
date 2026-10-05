@@ -258,7 +258,7 @@ public sealed partial class AssignmentService
 
         job.AssignmentId = assignment.AssignmentId;
 
-        await IngestOfficialRubricsOrThrowAsync(
+        await EnqueueOfficialRubricIngestAsync(
             assignment,
             job.Subject?.SubjectName,
             job.GradeId,

@@ -76,7 +76,9 @@ public sealed partial class AssignmentService
         }
 
         var topics = (input.Topics ?? [])
-            .Select(topic => topic?.Trim() ?? string.Empty)
+            .SelectMany(topic => (topic ?? string.Empty).Split(
+                [',', ';'],
+                StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
             .Where(topic => topic.Length > 0)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
