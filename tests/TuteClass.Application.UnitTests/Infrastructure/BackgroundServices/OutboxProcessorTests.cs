@@ -21,6 +21,7 @@ public sealed class OutboxProcessorTests
     private readonly Mock<IExamImportJobRepository> _jobRepository = new();
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
     private readonly Mock<IRabbitMqPublisher> _publisher = new();
+    private readonly Mock<IEssayGradingAiClient> _essayGradingAiClient = new();
     private readonly Mock<ILogger<OutboxProcessor>> _logger = new();
     private readonly RabbitMqOptions _options = new()
     {
@@ -270,6 +271,7 @@ public sealed class OutboxProcessorTests
             _jobRepository.Object,
             _unitOfWork.Object,
             _publisher.Object,
+            _essayGradingAiClient.Object,
             Options.Create(_options),
             _logger.Object);
 

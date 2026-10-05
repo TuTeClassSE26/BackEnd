@@ -221,7 +221,7 @@ public static class ExamImportResultLoader
                     ImageUrl: null,
                     SourceBlockIds: aiMetadata.SourceBlockIds,
                     PageNumber: pageNumber,
-                    Rubric: corr.Rubric));
+                    Rubric: corr.Rubric ?? pq.Rubric));
             }
             else
             {
@@ -251,7 +251,7 @@ public static class ExamImportResultLoader
                     ImageUrl: null,
                     SourceBlockIds: aiMetadata.SourceBlockIds,
                     PageNumber: pageNumber,
-                    Rubric: null));
+                    Rubric: pq.Rubric));
             }
         }
 
@@ -593,6 +593,7 @@ public static class ExamImportResultLoader
                 OrderIndex = question.OrderIndex,
                 ChoicesJson = JsonSerializer.Serialize(question.Choices, JsonOptions),
                 Explanation = question.Explanation,
+                Rubric = question.Rubric,
                 CreatedAt = now,
                 CreatedByUserId = createdByUserId
             });

@@ -9,6 +9,7 @@ public static class OutboxRoutingKeyMapper
         {
             QuestionEditAiContract.EventType => QuestionEditAiContract.RequestedRoutingKey,
             DocumentPreviewAiContract.EventType => DocumentPreviewAiContract.RequestedRoutingKey,
+            AssignmentGenerateAiContract.EventType => AssignmentGenerateAiContract.RequestedRoutingKey,
             "EssayGradingRequested" => essayGradingRoutingKey ?? "essay.grading.requested.v1",
             "RubricBatchGenerateRequested" => EssayGradingAiContract.RubricBatchRequestedRoutingKey,
             _ => defaultRoutingKey

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Infrastructure.Persistence.Configurations.Assignments;
 
@@ -16,6 +17,8 @@ public sealed class ExamImportJobConfiguration : IEntityTypeConfiguration<ExamIm
         builder.Property(j => j.ExamName).HasMaxLength(255).IsRequired();
         builder.Property(j => j.GradeId).HasMaxLength(50).IsRequired();
         builder.Property(j => j.OriginalFileName).HasMaxLength(255).IsRequired();
+        builder.Property(j => j.Source).HasMaxLength(30).IsRequired().HasConversion<string>()
+            .HasDefaultValue(ExamImportSource.File);
         builder.Property(j => j.OriginalBucket).HasMaxLength(100);
         builder.Property(j => j.OriginalKey).HasMaxLength(500);
         builder.Property(j => j.PreviewBucket).HasMaxLength(100);

@@ -47,6 +47,24 @@ public sealed class ExamImportEventMessageProcessor(IAssignmentService eventServ
                     cancellationToken);
                 break;
 
+            case AssignmentGenerateAiContract.ProgressRoutingKey:
+                await eventService.HandleAssignmentGenerateProgressEventAsync(
+                    DeserializeRequired<AssignmentGenerateProgressEvent>(body),
+                    cancellationToken);
+                break;
+
+            case AssignmentGenerateAiContract.CompletedRoutingKey:
+                await eventService.HandleAssignmentGenerateCompletedEventAsync(
+                    DeserializeRequired<AssignmentGenerateCompletedEvent>(body),
+                    cancellationToken);
+                break;
+
+            case AssignmentGenerateAiContract.FailedRoutingKey:
+                await eventService.HandleAssignmentGenerateFailedEventAsync(
+                    DeserializeRequired<AssignmentGenerateFailedEvent>(body),
+                    cancellationToken);
+                break;
+
             default:
                 throw new ExamImportEventContractException("RabbitMQ routing key is not part of the exam import v1 contract.");
         }
