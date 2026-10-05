@@ -1089,6 +1089,13 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("SessionId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasDefaultValue("File");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -1245,9 +1252,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
-
-                    b.Property<string>("Rubric")
-                        .HasColumnType("text");
 
                     b.Property<decimal>("Score")
                         .HasPrecision(5, 2)
@@ -2796,8 +2800,12 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<bool>("AIProcessed")
                         .HasColumnType("boolean");
 
-                    b.Property<Guid>("ClassId")
+                    b.Property<Guid?>("ClassId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("ContentType")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -2815,10 +2823,16 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
 
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
                     b.Property<string>("FileUrl")
                         .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
+
+                    b.Property<Guid?>("FolderId")
+                        .HasColumnType("uuid");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
@@ -2830,6 +2844,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
+
+                    b.Property<string>("StorageBucket")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
                     b.Property<string>("Summary")
                         .HasColumnType("text");
@@ -2849,11 +2867,80 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ClassId");
 
+                    b.HasIndex("FolderId");
+
                     b.HasIndex("LessonId");
 
                     b.HasIndex("UploadedByUserId");
 
                     b.ToTable("LearningMaterials", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Materials.MaterialFolder", b =>
+                {
+                    b.Property<Guid>("FolderId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("NormalizedName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ParentFolderId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("FolderId");
+
+                    b.HasIndex("ParentFolderId");
+
+                    b.HasIndex("OwnerId", "NormalizedName")
+                        .IsUnique()
+                        .HasFilter("\"IsDeleted\" = false AND \"ParentFolderId\" IS NULL");
+
+                    b.HasIndex("OwnerId", "ParentFolderId", "NormalizedName")
+                        .IsUnique()
+                        .HasFilter("\"IsDeleted\" = false AND \"ParentFolderId\" IS NOT NULL");
+
+                    b.ToTable("MaterialFolders", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Materials.SessionMaterial", b =>
+                {
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("MaterialId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("SessionId", "MaterialId");
+
+                    b.HasIndex("MaterialId");
+
+                    b.ToTable("SessionMaterials", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Messaging.OutboxMessage", b =>
@@ -3393,7 +3480,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("UX_Attendance_LessonId_StudentId")
                         .HasFilter("\"IsDeleted\" = false");
 
-                    b.ToTable("Attendance", (string)null);
+                    b.ToTable("Attendance", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Attendance_Status", "\"Status\" IN ('Present', 'Absent')");
+                        });
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.ClassSession", b =>
@@ -3468,6 +3558,19 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime?>("AttendanceOpenedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("AttendanceSavedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("AttendanceSavedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("AttendanceVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("integer");
+
                     b.Property<string>("ContentSummary")
                         .HasColumnType("text");
 
@@ -3505,6 +3608,21 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasFilter("\"IsDeleted\" = false");
 
                     b.ToTable("Lessons", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.LessonAttendanceStudent", b =>
+                {
+                    b.Property<Guid>("LessonId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("LessonId", "StudentId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("LessonAttendanceStudents", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.SchedulePattern", b =>
@@ -5305,8 +5423,12 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
                         .WithMany("LearningMaterials")
                         .HasForeignKey("ClassId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("TuteClass.Domain.Entities.Materials.MaterialFolder", "Folder")
+                        .WithMany()
+                        .HasForeignKey("FolderId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("TuteClass.Domain.Entities.Schedules.Lesson", "Lesson")
                         .WithMany("LearningMaterials")
@@ -5321,9 +5443,48 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.Navigation("Class");
 
+                    b.Navigation("Folder");
+
                     b.Navigation("Lesson");
 
                     b.Navigation("UploadedByUser");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Materials.MaterialFolder", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Materials.MaterialFolder", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentFolderId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Owner");
+
+                    b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Materials.SessionMaterial", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Materials.LearningMaterial", "Material")
+                        .WithMany()
+                        .HasForeignKey("MaterialId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Schedules.ClassSession", "Session")
+                        .WithMany()
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Material");
+
+                    b.Navigation("Session");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Notifications.Notification", b =>
@@ -5434,6 +5595,25 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Session");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.LessonAttendanceStudent", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Schedules.Lesson", "Lesson")
+                        .WithMany("AttendanceStudents")
+                        .HasForeignKey("LessonId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Users.StudentProfile", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Lesson");
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.SchedulePattern", b =>
@@ -5775,6 +5955,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("TuteClass.Domain.Entities.Schedules.Lesson", b =>
                 {
                     b.Navigation("Assignments");
+
+                    b.Navigation("AttendanceStudents");
 
                     b.Navigation("Attendances");
 

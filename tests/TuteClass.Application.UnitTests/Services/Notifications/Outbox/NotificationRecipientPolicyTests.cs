@@ -66,6 +66,42 @@ public sealed class NotificationRecipientPolicyTests
         result.Should().Equal(teacher);
     }
 
+    [Theory]
+    [InlineData(NotificationEventTypes.ScheduleDeleted)]
+    [InlineData(NotificationEventTypes.AssignmentDueSoon)]
+    [InlineData(NotificationEventTypes.AssignmentGraded)]
+    [InlineData(NotificationEventTypes.AttendanceAbsenceWarning)]
+    public void StudentEvents_OnlyActiveStudents(string eventType)
+    {
+        var active = Guid.NewGuid();
+        var left = Guid.NewGuid();
+
+        var result = NotificationRecipientPolicy.FilterEligible(
+            eventType,
+            [active, left],
+            Guid.NewGuid(),
+            [active]);
+
+        result.Should().Equal(active);
+    }
+
+    [Theory]
+    [InlineData(NotificationEventTypes.AssignmentDeadlinePassed)]
+    [InlineData(NotificationEventTypes.AttendanceAbsenceExceeded)]
+    public void TeacherEvents_OnlyClassTeacher(string eventType)
+    {
+        var teacher = Guid.NewGuid();
+        var formerTeacher = Guid.NewGuid();
+
+        var result = NotificationRecipientPolicy.FilterEligible(
+            eventType,
+            [formerTeacher, teacher],
+            teacher,
+            []);
+
+        result.Should().Equal(teacher);
+    }
+
     [Fact]
     public void EmptySnapshot_IsNoOp()
     {

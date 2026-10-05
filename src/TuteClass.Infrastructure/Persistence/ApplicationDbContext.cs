@@ -176,6 +176,11 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
                 "The record changed while this operation was in progress.",
                 exception);
         }
+        catch (DbUpdateException exception) when (exception.InnerException is PostgresException
+            { ConstraintName: "CK_Session_AttendanceLocked" })
+        {
+            throw new ConflictException("Buổi học đã có điểm danh, không thể thay đổi lịch.", "Attendance.ScheduleLocked");
+        }
         catch (DbUpdateException exception) when (
             HasUniqueConstraint(exception, "UX_AssignmentFolders_RootName") ||
             HasUniqueConstraint(exception, "UX_AssignmentFolders_ChildName"))

@@ -4,6 +4,12 @@ namespace TuteClass.Domain.Entities.Schedules;
 
 public class Lesson : SoftDeletableEntity
 {
+    public DateTime? AttendanceOpenedAt { get; set; }
+    public DateTime? AttendanceSavedAt { get; set; }
+    public Guid? AttendanceSavedByUserId { get; set; }
+    public int AttendanceVersion { get; set; }
+    public ICollection<LessonAttendanceStudent> AttendanceStudents { get; set; } = [];
+
     public Guid LessonId { get; set; } = Guid.NewGuid();
 
     public Guid SessionId { get; set; }

@@ -138,6 +138,7 @@ public sealed partial class AssignmentService
             GradeId = inputGradeStorage,
             SessionId = input.SessionId,
             OriginalFileName = safeFileName,
+            Source = ExamImportSource.File,
             OriginalBucket = null,
             OriginalKey = null,
             PreviewBucket = null,

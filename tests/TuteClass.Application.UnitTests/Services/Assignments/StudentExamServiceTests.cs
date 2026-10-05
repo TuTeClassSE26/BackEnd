@@ -367,6 +367,35 @@ public sealed class StudentExamServiceTests
         _assignmentRepositoryMock.Verify(a => a.AddAttemptAsync(It.IsAny<AssignmentAttempt>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
+    [Theory]
+    [InlineData(120, 120, 10)]
+    [InlineData(3, 120, 3)]
+    [InlineData(120, 2, 2)]
+    public async Task StartAttempt_ResumeBoundsSavedExpiry(int deadlineMinutes, int savedMinutes, int expectedMinutes)
+    {
+        var started = DateTime.UtcNow.AddSeconds(-10);
+        var assignment = new Assignment
+        {
+            AssignmentId = Guid.NewGuid(), ClassId = Guid.NewGuid(), Title = "Timed exam",
+            IsExam = true, Status = AssignmentStatuses.Published, DurationMinutes = 10,
+            Deadline = started.AddMinutes(deadlineMinutes)
+        };
+        var attempt = new AssignmentAttempt
+        {
+            AttemptId = Guid.NewGuid(), AssignmentId = assignment.AssignmentId, StudentId = _studentId,
+            StartedAt = started, ExpiresAt = started.AddMinutes(savedMinutes), Status = AttemptStatuses.InProgress
+        };
+        _assignmentRepositoryMock.Setup(x => x.GetAssignmentByIdAsync(assignment.AssignmentId, false, true, It.IsAny<CancellationToken>())).ReturnsAsync(assignment);
+        _assignmentRepositoryMock.Setup(x => x.IsStudentEnrolledInClassAsync(assignment.ClassId, _studentId, It.IsAny<CancellationToken>())).ReturnsAsync(true);
+        _assignmentRepositoryMock.Setup(x => x.GetActiveAttemptAsync(assignment.AssignmentId, _studentId, It.IsAny<CancellationToken>())).ReturnsAsync(attempt);
+
+        var result = await _service.StartAttemptAsync(assignment.AssignmentId);
+
+        result.ExpiresAt.Should().Be(started.AddMinutes(expectedMinutes));
+        result.StartedAt.Should().Be(started);
+        _assignmentRepositoryMock.Verify(x => x.AddAttemptAsync(It.IsAny<AssignmentAttempt>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
     [Fact]
     public async Task StartAttempt_AlreadySubmitted_ThrowsConflictException()
     {

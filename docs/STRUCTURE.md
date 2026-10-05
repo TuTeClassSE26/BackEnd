@@ -32,7 +32,7 @@ Lõi nghiệp vụ: entity, rule, không biết EF/HTTP.
 | `Entities/Classes/` | Class, ClassStudent, ClassInvitation |
 | `Entities/Schedules/` | SchedulePattern, ClassSession, Lesson, Attendance |
 | `Entities/Tuition/` | TuitionInvoice, TuitionPayment |
-| `Entities/Materials/` | LearningMaterial |
+| `Entities/Materials/` | LearningMaterial, MaterialFolder, SessionMaterial |
 | `Entities/Assignments/` | Assignment (IsExam), questions, submissions, grades… |
 | `Entities/QuestionBank/` | Ngân hàng đề giáo viên |
 | `Entities/Analytics/` | Topic mastery, risk alert |
@@ -84,7 +84,7 @@ Implement “làm bằng cách nào”: EF, HTTP AI, file, identity…
 | `ExternalServices/Google/` | Google OAuth token verification |
 | `Identity/` | JWT generation/validation và current-user mapping |
 | `Caching/` | Redis (sau) |
-| `FileStorage/` | Local disk upload (`LocalFileStorage`); S3 exam import (`S3ObjectStorageService`); chat attachments (`S3ChatAttachmentStorage`, `ChatFileInspector`) |
+| `FileStorage/` | Local disk upload (`LocalFileStorage`); S3 exam import v? kho t?i li?u (`S3ObjectStorageService`); chat attachments (`S3ChatAttachmentStorage`, `ChatFileInspector`) |
 | `BackgroundJobs/` | Hangfire (sau) |
 | `BackgroundServices/` | `NotificationOutboxProcessor`, `ChatOutboxProcessor`, `ChatAttachmentCleanupProcessor`, `ChatMembershipReconcileProcessor` (lease/retry, không dùng Hangfire) |
 | `Messaging/` | RabbitMQ — import đề thi (outbox `OutboxMessages`) |

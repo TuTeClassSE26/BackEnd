@@ -986,19 +986,23 @@ CREATE INDEX IX_TuitionPayments_InvoiceId ON "TuitionPayments"("InvoiceId") WHER
 
 ### Mục đích
 
-Tài liệu học tập theo lớp/buổi — upload file, trích xuất text, AI tóm tắt.
+Kho tài liệu của giáo viên, hỗ trợ file và link; một tài liệu có thể được gắn vào nhiều buổi học qua `SessionMaterials`. Các cột `ExtractedText`, `AIProcessed`, `Summary` vẫn có trong schema; luồng Materials hiện tại không thực hiện trích xuất hoặc tóm tắt AI.
 
 ### Fields
 
 | Field | Type | Description |
 |---|---|---|
 | MaterialId | uuid PK | Khóa chính |
-| ClassId | uuid FK | Lớp |
-| LessonId | uuid FK null | Buổi học (nullable) |
+| ClassId | uuid FK null | Lớp liên quan; tài liệu trong kho riêng có thể không thuộc lớp |
+| LessonId | uuid FK null | Liên kết Lessons còn giữ trong schema; gắn tài liệu vào buổi học hiện dùng SessionMaterials |
+| FolderId | uuid FK null | Thư mục MaterialFolders; null là thư mục gốc |
 | Title | varchar(255) | Tiêu đề |
-| FileName | varchar(255) | Tên file gốc |
-| FileUrl | varchar(500) | URL lưu trữ |
-| MaterialType | varchar(50) | PDF, Video, Slide, Document… |
+| FileName | varchar(255) null | Tên file gốc; link không có tên file |
+| FileUrl | varchar(500) | Object key trên S3 đối với file; URL HTTP/HTTPS đối với link |
+| FileSize | bigint | Dung lượng file theo byte; mặc định 0 |
+| ContentType | varchar(150) null | MIME type của file |
+| StorageBucket | varchar(255) null | Bucket lưu file |
+| MaterialType | varchar(50) | Nhóm do service kiểm tra: media, docs, links; PDF thuộc docs |
 | ExtractedText | text null | Nội dung trích xuất |
 | AIProcessed | boolean | Đã xử lý AI |
 | Summary | text null | Tóm tắt AI |
@@ -1015,6 +1019,8 @@ Tài liệu học tập theo lớp/buổi — upload file, trích xuất text, A
 Classes (1) ---- (N) LearningMaterials
 Lessons (1) ---- (N) LearningMaterials
 Users (1) ---- (N) LearningMaterials   -- UploadedByUserId
+MaterialFolders (1) ---- (N) LearningMaterials -- FolderId nullable
+ClassSessions (1) ---- (N) SessionMaterials (N) ---- (1) LearningMaterials
 ```
 
 ### Index
@@ -1024,6 +1030,53 @@ CREATE INDEX IX_LearningMaterials_ClassId ON "LearningMaterials"("ClassId") WHER
 CREATE INDEX IX_LearningMaterials_LessonId ON "LearningMaterials"("LessonId")
 WHERE "LessonId" IS NOT NULL AND "IsDeleted" = false;
 ```
+
+---
+
+## 8.2 MaterialFolders
+
+Thư mục riêng của giáo viên, tổ chức theo cây. `OwnerId` tham chiếu `Users.UserId`, không phải `TeacherProfiles.TeacherId`.
+
+| Field | Type | Description |
+|---|---|---|
+| FolderId | uuid PK | Khóa chính |
+| OwnerId | uuid FK | Chủ sở hữu trong Users |
+| ParentFolderId | uuid FK null | Thư mục cha; null là cấp gốc |
+| Name | varchar(255) | Tên hiển thị |
+| NormalizedName | varchar(255) | Tên được chuẩn hóa Unicode và viết hoa để kiểm tra trùng |
+| IsDeleted | boolean | Xóa mềm |
+| DeletedAt | timestamptz null | Thời điểm xóa mềm |
+| DeletedByUserId | uuid null | Người xóa mềm |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz null | Cập nhật gần nhất |
+
+FK `OwnerId`, `ParentFolderId` và `LearningMaterials.FolderId` dùng `Restrict`. Service kiểm tra quyền sở hữu, trùng tên và ngăn chuyển thư mục vào chính nó hoặc thư mục con.
+
+Index trong migration:
+
+- `IX_MaterialFolders_OwnerId_NormalizedName`: unique `(OwnerId, NormalizedName)` khi `IsDeleted = false AND ParentFolderId IS NULL`.
+- `IX_MaterialFolders_OwnerId_ParentFolderId_NormalizedName`: unique `(OwnerId, ParentFolderId, NormalizedName)` khi `IsDeleted = false AND ParentFolderId IS NOT NULL`.
+- `IX_MaterialFolders_ParentFolderId`: index FK thư mục cha.
+- `IX_LearningMaterials_FolderId`: index FK thư mục của tài liệu.
+
+Xóa thư mục chuyển file và thư mục con trực tiếp lên thư mục cha, rồi giữ thư mục đã xóa ở trạng thái soft delete. Service thực hiện trong transaction và từ chối nếu gây trùng tên thư mục tại đích. Thao tác này giữ nguyên liên kết tài liệu với buổi học.
+
+## 8.3 SessionMaterials
+
+Bảng liên kết tài liệu với buổi học, cho phép dùng lại một tài liệu trong nhiều buổi.
+
+| Field | Type | Description |
+|---|---|---|
+| SessionId | uuid PK, FK | Tham chiếu ClassSessions.SessionId |
+| MaterialId | uuid PK, FK | Tham chiếu LearningMaterials.MaterialId |
+
+- Khóa chính ghép `(SessionId, MaterialId)` ngăn gắn trùng một tài liệu vào cùng buổi.
+- Hai FK dùng `Cascade` khi xóa vật lý bản ghi cha; bảng không có cột soft delete hoặc audit.
+- `IX_SessionMaterials_MaterialId` hỗ trợ truy vấn theo tài liệu.
+- Gỡ tài liệu khỏi buổi học chỉ xóa bản ghi liên kết, giữ tài liệu trong kho và file trên S3.
+- Xóa tài liệu khỏi kho là soft delete; service từ chối nếu tài liệu còn gắn với buổi học chưa xóa. Luồng xóa kho hiện không xóa object trên S3.
+
+Các thay đổi trên có trong migrations `20260928225625_AddSessionMaterialLibrary` và `20260928233130_AddMaterialLibraryFolders`. Đây là mô tả code/migration, không xác nhận database triển khai đã áp dụng chúng. Module Materials hiện chưa có seeder tạo dữ liệu mẫu.
 
 ---
 

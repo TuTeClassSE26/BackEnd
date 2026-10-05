@@ -6,7 +6,13 @@ public class LearningMaterial : SoftDeletableEntity
 {
     public Guid MaterialId { get; set; } = Guid.NewGuid();
 
-    public Guid ClassId { get; set; }
+    public Guid? ClassId { get; set; }
+    public Guid? FolderId { get; set; }
+    public MaterialFolder? Folder { get; set; }
+
+    public long FileSize { get; set; }
+    public string? ContentType { get; set; }
+    public string? StorageBucket { get; set; }
 
     public Guid? LessonId { get; set; }
 
@@ -26,7 +32,7 @@ public class LearningMaterial : SoftDeletableEntity
 
     public Guid UploadedByUserId { get; set; }
 
-    public ClassEntity Class { get; set; } = null!;
+    public ClassEntity? Class { get; set; }
 
     public Lesson? Lesson { get; set; }
 

@@ -42,7 +42,8 @@ public sealed record ExamImportParsedQuestion(
     [property: JsonPropertyName("answers")] IReadOnlyList<string>? Answers = null,
     [property: JsonPropertyName("image")] string? Image = null,
     [property: JsonPropertyName("sourceBlockIds")] IReadOnlyList<Guid>? SourceBlockIds = null,
-    [property: JsonPropertyName("metadata")] IReadOnlyDictionary<string, JsonElement>? Metadata = null)
+    [property: JsonPropertyName("metadata")] IReadOnlyDictionary<string, JsonElement>? Metadata = null,
+    [property: JsonPropertyName("rubric")] string? Rubric = null)
 {
     /// <summary>
     /// Document position in the exam. AI <c>result.json</c> does not send

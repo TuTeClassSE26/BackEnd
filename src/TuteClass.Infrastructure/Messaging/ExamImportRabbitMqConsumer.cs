@@ -254,7 +254,8 @@ public sealed class ExamImportRabbitMqConsumer(
         return new[]
             {
                 settings.EventRoutingKey,
-                QuestionEditAiContract.EventBindingPattern
+                QuestionEditAiContract.EventBindingPattern,
+                AssignmentGenerateAiContract.EventBindingPattern
             }
             .Where(pattern => !string.IsNullOrWhiteSpace(pattern))
             .Distinct(StringComparer.Ordinal)

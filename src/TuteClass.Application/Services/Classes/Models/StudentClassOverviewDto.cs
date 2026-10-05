@@ -30,7 +30,9 @@ public sealed record StudentOverviewKpisDto(
     AvailabilityStubDto Tuition,
     AvailabilityStubDto NextDueAssignment,
     AvailabilityStubDto NextSession,
-    AvailabilityStubDto Attendance);
+    StudentOverviewAttendanceMetricDto Attendance);
+
+public sealed record StudentOverviewAttendanceMetricDto(bool Available, string Value, string Detail);
 
 public sealed record AvailabilityStubDto(bool Available);
 
