@@ -1115,7 +1115,11 @@ public sealed partial class AssignmentService
     {
         if (attempt.ExpiresAt is { } persistedExpiresAt && persistedExpiresAt != default)
         {
-            return persistedExpiresAt;
+            // Keep an earlier saved expiry, but never exceed duration or submission deadline.
+            var bounded = assignment.DurationMinutes is > 0
+                ? Min(attempt.StartedAt.AddMinutes(assignment.DurationMinutes.Value), assignment.Deadline)
+                : assignment.Deadline;
+            return Min(persistedExpiresAt, bounded);
         }
 
         return ResolveExpiresAtFromStart(attempt.StartedAt, assignment);
