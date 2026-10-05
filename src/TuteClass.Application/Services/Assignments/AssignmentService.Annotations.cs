@@ -1,8 +1,11 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Enums;
 
@@ -33,6 +36,7 @@ public sealed partial class AssignmentService
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (saveAttemptAnnotationsInputValidator ?? new SaveAttemptAnnotationsValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
         var attempt = await RequireTeacherGradingAttachmentAsync(
             assignmentId, attemptId, questionId, attachmentId, cancellationToken);
 
@@ -63,7 +67,6 @@ public sealed partial class AssignmentService
                 AttachmentId = attachmentId,
                 PayloadJson = payload,
                 Revision = 1,
-                CreatedAt = DateTime.UtcNow
             };
             await assignmentRepository.AddAttemptAnswerAnnotationAsync(stored, cancellationToken);
         }
@@ -71,7 +74,7 @@ public sealed partial class AssignmentService
         {
             stored.PayloadJson = payload;
             stored.Revision += 1;
-            stored.UpdatedAt = DateTime.UtcNow;
+
             assignmentRepository.UpdateAttemptAnswerAnnotation(stored);
         }
 

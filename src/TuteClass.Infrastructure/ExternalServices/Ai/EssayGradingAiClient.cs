@@ -13,6 +13,24 @@ public sealed class EssayGradingAiClient(
     IOptions<AiServiceOptions> options,
     ILogger<EssayGradingAiClient> logger) : IEssayGradingAiClient
 {
+    public async Task<TuteClass.Application.Services.EssayGrading.Models.ExtractTeacherReferenceResponse> ExtractTeacherReferenceAsync(
+        TuteClass.Application.Services.EssayGrading.Models.ExtractTeacherReferenceRequest request, CancellationToken cancellationToken = default)
+    {
+        EnsureConfigured();
+        try
+        {
+            using var response = await httpClient.PostAsJsonAsync("/api/v1/essay-grading/extract-teacher-reference", request, JsonOptions, cancellationToken);
+            if (!response.IsSuccessStatusCode)
+                throw new ServiceUnavailableException($"Teacher-reference extraction failed ({(int)response.StatusCode}).");
+            return await response.Content.ReadFromJsonAsync<TuteClass.Application.Services.EssayGrading.Models.ExtractTeacherReferenceResponse>(JsonOptions, cancellationToken)
+                ?? throw new ServiceUnavailableException("AI returned an empty teacher-reference response.");
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException
+            || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
+        {
+            throw new ServiceUnavailableException("Teacher-reference extraction is unavailable. Retry the current revision.");
+        }
+    }
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         PropertyNameCaseInsensitive = true

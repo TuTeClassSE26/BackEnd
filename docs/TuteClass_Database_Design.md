@@ -231,7 +231,7 @@ StudentProfiles (1) ---- (N) Attendance
 StudentProfiles (1) ---- (N) AssignmentSubmissions
 StudentProfiles (1) ---- (N) AssignmentAttempts
 StudentProfiles (1) ---- (N) TuitionInvoices
-StudentProfiles (1) ---- (N) StudentTopicPerformance
+StudentProfiles (1) ---- (N) StudentTopicPerformances
 StudentProfiles (1) ---- (N) StudentRiskAlerts
 ```
 
@@ -1218,6 +1218,7 @@ Câu hỏi thuộc một `Assignment` (đặc biệt khi `IsExam = true`; bài t
 | QuestionType | varchar(30) | MCQ, Essay, TrueFalse, ShortAnswer… |
 | Content | text | Nội dung câu hỏi |
 | Rubric | text null | Tiêu chí/thang điểm chi tiết dạng JSON cho câu tự luận (ESSAY) |
+| TeacherReferenceJson | text null | Nguồn lời giải giáo viên và phiên bản: text/tệp gốc, job OCR, kết quả nhận diện, trạng thái duyệt và approvedSolution; lưu riêng với Rubric. Cập nhật bằng compare-and-swap để loại kết quả cũ. |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
 | IsDeleted | boolean | Xóa mềm |
@@ -1441,7 +1442,7 @@ Giới hạn MVP: tối đa **10** tệp / câu; mỗi tệp ≤ 5 MB.
 | AnswerId | uuid FK | Câu trả lời (`StudentAnswers`) |
 | FileName | varchar(255) | Tên object (guid + extension) |
 | OriginalName | varchar(255) | Tên file client |
-| ContentType | varchar(100) | MIME type |
+| ContentType | varchar(127) | MIME type |
 | ObjectKey | varchar(500) | Key S3 file gốc |
 | PreviewKey | varchar(500) null | Key PDF xem trước (DOCX → `.preview.pdf`; null với ảnh/PDF gốc) |
 | SizeBytes | bigint | Kích thước |
@@ -1457,7 +1458,7 @@ Giới hạn MVP: tối đa **10** tệp / câu; mỗi tệp ≤ 5 MB.
 StudentAnswers (1) ---- (N) StudentAnswerAttachments
 ```
 
-FK `AnswerId` → `StudentAnswers` **Cascade**.
+FK `AnswerId` → `StudentAnswers` **Restrict**.
 
 ### Index
 
@@ -1510,6 +1511,9 @@ StudentAnswerAttachments (1) ---- (N) AttemptAnswerAnnotations
 CREATE UNIQUE INDEX UX_AttemptAnswerAnnotations_Attempt_Question_Attachment
 ON "AttemptAnswerAnnotations"("AttemptId", "QuestionId", "AttachmentId")
 WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_AttemptAnswerAnnotations_AttachmentId
+ON "AttemptAnswerAnnotations"("AttachmentId");
 ```
 
 ### Ghi chú API
@@ -1958,7 +1962,7 @@ Chủ đề kiến thức trong môn — phục vụ phân tích điểm yếu/m
 ```text
 Subjects (1) ---- (N) Topics
 Topics (1) ---- (N) QuestionTopics
-Topics (1) ---- (N) StudentTopicPerformance
+Topics (1) ---- (N) StudentTopicPerformances
 ```
 
 ### Index
@@ -2006,7 +2010,7 @@ CREATE INDEX IX_QuestionTopics_TopicId ON "QuestionTopics"("TopicId") WHERE "IsD
 
 ---
 
-## 11.3 StudentTopicPerformance
+## 11.3 StudentTopicPerformances
 
 ### Mục đích
 
@@ -2031,15 +2035,15 @@ Tổng hợp năng lực học sinh theo chủ đề — cập nhật từ đi�
 ### Quan hệ
 
 ```text
-StudentProfiles (1) ---- (N) StudentTopicPerformance
-Topics (1) ---- (N) StudentTopicPerformance
+StudentProfiles (1) ---- (N) StudentTopicPerformances
+Topics (1) ---- (N) StudentTopicPerformances
 ```
 
 ### Index
 
 ```sql
 CREATE UNIQUE INDEX UX_StudentTopicPerformance_StudentId_TopicId
-ON "StudentTopicPerformance"("StudentId", "TopicId") WHERE "IsDeleted" = false;
+ON "StudentTopicPerformances"("StudentId", "TopicId") WHERE "IsDeleted" = false;
 ```
 
 ---
@@ -2729,7 +2733,7 @@ Index bổ sung của Assignment Bank và Anti-Cheat được mô tả tại m�
 | IX_ExamImportQuestionCorrections_JobId_QuestionId | ExamImportQuestionCorrections | JobId, QuestionId | 1 correction / câu / job |
 | UX_Topics_SubjectId_TopicName | Topics | SubjectId, TopicName | Không trùng topic trong môn |
 | UX_QuestionTopics_QuestionId_TopicId | QuestionTopics | QuestionId, TopicId | Không map trùng topic |
-| UX_StudentTopicPerformance_StudentId_TopicId | StudentTopicPerformance | StudentId, TopicId | 1 phân tích / HS / topic |
+| UX_StudentTopicPerformance_StudentId_TopicId | StudentTopicPerformances | StudentId, TopicId | 1 phân tích / HS / topic |
 | UX_NotificationTemplates_Name | NotificationTemplates | Name | Không trùng tên mẫu |
 | UX_AIUsageLimits_UserId_Month_Year | AIUsageLimits | UserId, Month, Year | 1 quota / user / tháng |
 
@@ -2906,7 +2910,7 @@ CREATE INDEX IX_QuestionBankQuestionOptions_BankQuestionId ON "QuestionBankQuest
 CREATE UNIQUE INDEX UX_Topics_SubjectId_TopicName ON "Topics"("SubjectId", "TopicName") WHERE "IsDeleted" = false;
 CREATE UNIQUE INDEX UX_QuestionTopics_QuestionId_TopicId ON "QuestionTopics"("QuestionId", "TopicId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_QuestionTopics_TopicId ON "QuestionTopics"("TopicId") WHERE "IsDeleted" = false;
-CREATE UNIQUE INDEX UX_StudentTopicPerformance_StudentId_TopicId ON "StudentTopicPerformance"("StudentId", "TopicId");
+CREATE UNIQUE INDEX UX_StudentTopicPerformance_StudentId_TopicId ON "StudentTopicPerformances"("StudentId", "TopicId");
 CREATE INDEX IX_StudentRiskAlerts_ClassId_IsResolved ON "StudentRiskAlerts"("ClassId", "IsResolved") WHERE "IsDeleted" = false;
 CREATE INDEX IX_StudentRiskAlerts_StudentId ON "StudentRiskAlerts"("StudentId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_Comments_LessonId ON "Comments"("LessonId") WHERE "LessonId" IS NOT NULL AND "IsDeleted" = false;
@@ -2989,7 +2993,7 @@ Roles
     │   ├── Attendance
     │   ├── AssignmentSubmissions
     │   ├── AssignmentAttempts
-    │   ├── StudentTopicPerformance
+    │   ├── StudentTopicPerformances
     │   ├── StudentRiskAlerts
     │   └── TuitionInvoices
     │
@@ -3005,7 +3009,7 @@ Subjects
 ├── Classes
 ├── Topics
 │   ├── QuestionTopics
-│   └── StudentTopicPerformance
+│   └── StudentTopicPerformances
 ├── TeacherSubjects
 └── QuestionBankItems
 ```
@@ -3018,7 +3022,7 @@ Subjects
 
 Vì soft delete, không cascade delete trên Classes, SchedulePatterns, ClassSessions, Lessons, Attendance, Assignments, QuestionBankItems, TuitionInvoices, ExamImportJobs… — xử lý ở service layer.
 
-Ngoại lệ: `ExamImportQuestionCorrections.JobId` **Cascade** khi xóa job (correction không tồn tại độc lập).
+Các ngoại lệ Cascade cho dữ liệu phụ thuộc: `ClassSettings.ClassId`, `ClassNotes.ClassId`, `ClassTodos.ClassId`; `ExamImportQuestionCorrections.JobId`, `ExamImportQuestionAiEdits.JobId`; `KnowledgeChunkEmbeddings.KnowledgeChunkId`. Xóa mềm entity cha không kích hoạt database cascade. `StudentAnswerAttachments.AnswerId` dùng Restrict để bảo vệ tệp và annotation liên quan.
 
 ## 19.2 Business Logic quan trọng
 
@@ -3174,7 +3178,7 @@ Các bảng đã bổ sung cho kho bài tập và chống gian lận: `Assignmen
 - QuestionBankQuestionOptions
 - Topics
 - QuestionTopics
-- StudentTopicPerformance
+- StudentTopicPerformances
 - StudentRiskAlerts
 - Comments
 - ChatConversations
@@ -3338,3 +3342,7 @@ Rubrics are stored on `AssignmentQuestions.Rubric`, not `Assignments.Rubric` (Mo
 `AssignmentAttempts.GradesPublishedAt` is introduced by `20261002173131_AddAttemptGradesPublishedAt`; deploy must apply this migration. AI fields on StudentAnswers have earlier migrations. The text/OCR correction adds no columns, tables or seed data and requires no seed-version bump.
 
 Existing `AnswerText` preserves authored content; non-deleted StudentAnswerAttachments preserve source images. Grading combines real text with image OCR and ignores the legacy missing-answer placeholder. `AiFeedbackJson` stores the latest suggestion, not all prior batch/HTTP payloads. AI suggestions, teacher confirmation and grade publication are separate. See [essay grading contract](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md).
+
+## Model/snapshot reconciliation (2026-10-04)
+
+`20261004160159_AddTeacherReferenceToAssignmentQuestion` is generated with `dotnet ef migrations add` after reconciling the baseline snapshot with previously committed rubric, AI grading and vector migrations. It adds `AssignmentQuestions.TeacherReferenceJson` and creates `IX_AttemptAnswerAnnotations_AttachmentId`; it must not recreate existing columns/tables or drop rubric data. The index supports the Restrict FK from annotations to attachments. Domain embeddings use float arrays mapped to the unchanged vector(1024) PostgreSQL column. Required dependents AIRequests, ClassNotes, ClassTodos, ClassSettings and ChatOutbox inherit visibility from their soft-deleted parent via matching query filters; IgnoreQueryFilters remains available for maintenance. Seed data and seed version do not change.

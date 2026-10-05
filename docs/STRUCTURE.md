@@ -121,7 +121,7 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 | `Dockerfile` / `docker-compose.yml` | Chạy API + Postgres + Redis |
 | `docs/` | Tài liệu: TECH_STACK, STRUCTURE, Database Design, Git, Coding Standards, API_USERS_PROFILE |
 | `README.md` | Onboarding nhanh (root) |
-| `tests/` | Unit test — `TuteClass.Application.UnitTests` (xUnit + Moq) |
+| `tests/` | `TuteClass.Application.UnitTests` (xUnit + Moq): Services/Validators, API contracts, Infrastructure/InMemory và PostgreSQL integration tests |
 
 ## Assignments / Essay grading (source reconciliation 2026-10-04)
 
@@ -132,3 +132,10 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 - Existing Assignments, StudentExams, TeacherGrading and EssayGrading controllers partition routes by workflow/authorization. Do not create duplicate OCR modules/controllers/repositories.
 - Infrastructure ExternalServices/Ai implements EssayGradingAiClient; Messaging handles exam, rubric and grading events. API realtime adapters publish to AppHub.
 - OCR uses existing StudentAnswers/StudentAnswerAttachments; migrations stay in Infrastructure. See [essay contract](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md).
+
+## Input and persistence compliance (2026-10-04)
+
+- EssayGrading HTTP bodies live in `API/Contracts/EssayGrading/`; request records map to existing Application inputs without changing JSON fields or routes.
+- Assignments and EssayGrading input validators live in their module `Validators/` folders and run through `ValidateAndThrowAppAsync`. DB ownership/state/score-policy checks remain in services.
+- Domain embeddings use `float[]`; Pgvector conversion and equality/snapshot comparison belong to Infrastructure configurations.
+- Auth HTTP records are in `API/Contracts/Auth/`; TeacherGrading confirmation uses `Contracts/Assignments/ConfirmGradeAnswerRequest` and maps to the service input.

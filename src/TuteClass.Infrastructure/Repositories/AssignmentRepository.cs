@@ -9,6 +9,15 @@ namespace TuteClass.Infrastructure.Repositories;
 
 public sealed partial class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
 {
+    public async Task<AssignmentQuestion?> FindTeacherReferenceQuestionAsync(Guid attachmentId, CancellationToken cancellationToken = default)
+    {
+        var marker = $"\"attachmentId\":\"{attachmentId:D}\"";
+        return await context.AssignmentQuestions.AsNoTracking().FirstOrDefaultAsync(q => !q.IsDeleted
+            && q.TeacherReferenceJson != null && q.TeacherReferenceJson.Contains(marker), cancellationToken);
+    }
+    public async Task<bool> CompareExchangeTeacherReferenceAsync(Guid questionId, string? expected, string value, CancellationToken cancellationToken = default)
+        => await context.AssignmentQuestions.Where(q => q.QuestionId == questionId && !q.IsDeleted && !q.Assignment.IsDeleted && q.TeacherReferenceJson == expected)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(q => q.TeacherReferenceJson, value), cancellationToken) == 1;
     public async Task<Assignment?> GetAssignmentByRubricIdAsync(Guid rubricId, CancellationToken cancellationToken = default)
     {
         var id = rubricId.ToString().ToLowerInvariant();
@@ -409,7 +418,8 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
             query = query
                 .Include(at => at.Student)
                     .ThenInclude(s => s.User)
-                .Include(at => at.StudentAnswers);
+                .Include(at => at.StudentAnswers)
+                    .ThenInclude(answer => answer.Attachments);
         }
 
         return await query
@@ -426,6 +436,9 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
     public void UpdateAttempt(AssignmentAttempt attempt)
     {
         AttachIfDetached(attempt);
+        // Saving an answer must advance the parent version even when none of its
+        // scalar values changed. The DbContext generates the next token on save.
+        context.Entry(attempt).Property(x => x.ConcurrencyToken).IsModified = true;
     }
 
     public async Task<StudentAnswer?> GetStudentAnswerAsync(

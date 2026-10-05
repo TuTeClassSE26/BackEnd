@@ -57,14 +57,12 @@ public sealed partial class AssignmentService
         }
 
         assignment.Status = AssignmentStatuses.Draft;
-        assignment.UpdatedAt = DateTime.UtcNow;
 
         if (job.Status == ExamImportStatus.Published)
         {
             job.MarkAsReopenedForReview();
         }
 
-        job.UpdatedAt = DateTime.UtcNow;
         examImportJobRepository.Update(job);
 
         try

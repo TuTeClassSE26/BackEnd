@@ -3864,7 +3864,8 @@ public sealed class ClassServiceTests
         result.RemovedAt.Should().Be(now);
 
         enrollment.Status.Should().Be(ClassStudentStatus.Removed.ToString());
-        enrollment.UpdatedAt.Should().Be(now);
+        // Mock UoW does not run the persistence audit interceptor.
+        enrollment.UpdatedAt.Should().BeNull();
         enrollment.IsDeleted.Should().BeFalse();
 
         _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);

@@ -42,3 +42,7 @@
 ## Essay grading / OCR (source reconciliation 2026-10-04)
 
 The text/OCR correction adds no packages. Application coordinates AI/storage ports; Infrastructure implements HTTP/S3. System.Text.Json handles wire/rubric JSON. OCR providers live in the external AI service. EssayBatchJobTracker stores process-local progress, not durable Redis/database jobs; restart or multiple replicas can lose/distribute progress. PostgreSQL stores grading results. SignalR publishes essay/rubric progress and invalidation.
+
+## Vector persistence boundary (2026-10-04)
+
+Domain exposes embedding values as `float[]`; only Infrastructure uses Pgvector/Vector via an EF value converter and array value comparer. PostgreSQL storage remains `vector(1024)` with HNSW.

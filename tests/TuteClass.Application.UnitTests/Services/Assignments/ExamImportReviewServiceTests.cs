@@ -650,7 +650,7 @@ public sealed class ExamImportReviewServiceTests
     }
 
     [Fact]
-    public async Task UpdateQuestion_EmptyContent_ThrowsBadRequest()
+    public async Task UpdateQuestion_EmptyContent_ThrowsValidation()
     {
         // Arrange
         var jobId = Guid.NewGuid();
@@ -673,8 +673,8 @@ public sealed class ExamImportReviewServiceTests
         var act = () => _service.UpdateQuestionAsync(jobId, qId, input);
 
         // Assert
-        var ex = await act.Should().ThrowAsync<BadRequestException>();
-        ex.Which.Code.Should().Be("EMPTY_QUESTION_CONTENT");
+        var ex = await act.Should().ThrowAsync<ValidationException>();
+        ex.Which.Errors.Should().ContainKey("Content");
     }
 
     [Fact]

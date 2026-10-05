@@ -1,6 +1,9 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
-using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Enums;
 
@@ -10,11 +13,12 @@ public sealed partial class AssignmentService
 {
     private static readonly TimeSpan IncidentWindow = TimeSpan.FromSeconds(2);
 
-    public Task<ViolationResultDto> ReportViolationAsync(Guid attemptId, ReportViolationInput input,
+    public async Task<ViolationResultDto> ReportViolationAsync(Guid attemptId, ReportViolationInput input,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
-        return WithAttemptLockAsync(attemptId, () => ReportViolationCoreAsync(attemptId, input, cancellationToken), cancellationToken);
+        await (reportViolationInputValidator ?? new ReportViolationValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
+        return await WithAttemptLockAsync(attemptId, () => ReportViolationCoreAsync(attemptId, input, cancellationToken), cancellationToken);
     }
 
     private async Task<ViolationResultDto> ReportViolationCoreAsync(Guid attemptId, ReportViolationInput input,
@@ -95,7 +99,7 @@ public sealed partial class AssignmentService
                     attempt.ViolationCount = checked(attempt.ViolationCount + 1);
                     countedViolationId = eventId;
                     attempt.LastViolationAt = now;
-                    attempt.UpdatedAt = now;
+
                     logger.LogInformation("Violation counted: Attempt {AttemptId}, Count {Count}", attemptId, attempt.ViolationCount);
                     assignmentRepository.UpdateAttempt(attempt);
                 }

@@ -1,3 +1,7 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -5,8 +9,6 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Application.Services.Assignments.Models;
-using TuteClass.Application.Services.Assignments.Validators;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Assignments;
@@ -137,6 +139,7 @@ public sealed partial class AssignmentService
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (updateExamImportQuestionInputValidator ?? new UpdateExamImportQuestionValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
             currentUser, userRepository, logger, cancellationToken);
@@ -225,8 +228,6 @@ public sealed partial class AssignmentService
                 ChoicesJson = choicesJson,
                 Explanation = explanation,
                 Rubric = input.Rubric ?? originalQuestion.Rubric,
-                CreatedAt = DateTime.UtcNow,
-                CreatedByUserId = currentUser.UserId
             };
             await examImportJobRepository.AddCorrectionAsync(correction, cancellationToken);
         }
@@ -242,14 +243,13 @@ public sealed partial class AssignmentService
             {
                 existingCorrection.Rubric = input.Rubric;
             }
-            existingCorrection.UpdatedAt = DateTime.UtcNow;
-            existingCorrection.UpdatedByUserId = currentUser.UserId;
+
             examImportJobRepository.UpdateCorrection(existingCorrection);
         }
 
         // Serialize correction against verify/publish. The job token is updated in
         // the same SaveChanges transaction as the correction row.
-        job.UpdatedAt = DateTime.UtcNow;
+
         examImportJobRepository.Update(job);
 
         try
@@ -292,6 +292,7 @@ public sealed partial class AssignmentService
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (updateExamImportQuestionScoresInputValidator ?? new UpdateExamImportQuestionScoresValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
             currentUser, userRepository, logger, cancellationToken);
@@ -369,8 +370,7 @@ public sealed partial class AssignmentService
             if (correctionByQuestionId.TryGetValue(question.QuestionId, out var existing))
             {
                 existing.Score = newScore;
-                existing.UpdatedAt = now;
-                existing.UpdatedByUserId = currentUser.UserId;
+
                 examImportJobRepository.UpdateCorrection(existing);
                 continue;
             }
@@ -386,12 +386,9 @@ public sealed partial class AssignmentService
                 OrderIndex = question.OrderIndex,
                 ChoicesJson = JsonSerializer.Serialize(question.Choices, JsonOptions),
                 Explanation = question.Explanation,
-                CreatedAt = now,
-                CreatedByUserId = currentUser.UserId
-            }, cancellationToken);
+}, cancellationToken);
         }
 
-        job.UpdatedAt = now;
         examImportJobRepository.Update(job);
 
         try
@@ -563,7 +560,7 @@ public sealed partial class AssignmentService
         }
 
         job.MarkAsReopenedForReview();
-        job.UpdatedAt = DateTime.UtcNow;
+
         examImportJobRepository.Update(job);
 
         try

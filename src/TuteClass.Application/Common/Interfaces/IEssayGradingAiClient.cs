@@ -7,6 +7,8 @@ namespace TuteClass.Application.Common.Interfaces;
 /// </summary>
 public interface IEssayGradingAiClient
 {
+    Task<TuteClass.Application.Services.EssayGrading.Models.ExtractTeacherReferenceResponse> ExtractTeacherReferenceAsync(
+        TuteClass.Application.Services.EssayGrading.Models.ExtractTeacherReferenceRequest request, CancellationToken cancellationToken = default);
     Task<SingleQuestionGradingResponse> EvaluateSingleQuestionAsync(
         SingleQuestionGradingRequest request,
         CancellationToken cancellationToken = default);

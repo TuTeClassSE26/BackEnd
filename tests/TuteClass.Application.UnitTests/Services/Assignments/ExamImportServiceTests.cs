@@ -78,7 +78,10 @@ public sealed class ExamImportServiceTests
         SetupAuthenticatedTeacher(userId, teacherId);
         _subscriptions.Setup(x => x.RequireAiAsync(teacherId, It.IsAny<CancellationToken>()))
             .ThrowsAsync(new ForbiddenException("Paid subscription required"));
-        await FluentActions.Invoking(() => _service.UploadExamImportAsync(null!)).Should().ThrowAsync<ForbiddenException>();
+        using var stream = new MemoryStream("%PDF-"u8.ToArray());
+        var input = new UploadExamImportInput(stream, "exam.pdf", "application/pdf", stream.Length,
+            "Exam", Guid.NewGuid(), "Grade10", Guid.NewGuid());
+        await FluentActions.Invoking(() => _service.UploadExamImportAsync(input)).Should().ThrowAsync<ForbiddenException>();
         _objectStorageServiceMock.VerifyNoOtherCalls();
         _examImportJobRepositoryMock.VerifyNoOtherCalls();
         _outboxRepositoryMock.VerifyNoOtherCalls();
@@ -416,7 +419,7 @@ public sealed class ExamImportServiceTests
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
-    public async Task UploadExamImport_EmptyExamName_ThrowsBadRequestInvalidExamName(string examName)
+    public async Task UploadExamImport_EmptyExamName_ThrowsValidationForExamName(string examName)
     {
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
@@ -429,12 +432,12 @@ public sealed class ExamImportServiceTests
 
         var act = () => _service.UploadExamImportAsync(input);
 
-        var ex = await act.Should().ThrowAsync<BadRequestException>();
-        ex.Which.Code.Should().Be("INVALID_EXAM_NAME");
+        var ex = await act.Should().ThrowAsync<ValidationException>();
+        ex.Which.Errors.Should().ContainKey("ExamName");
     }
 
     [Fact]
-    public async Task UploadExamImport_EmptySubjectId_ThrowsBadRequestInvalidSubject()
+    public async Task UploadExamImport_EmptySubjectId_ThrowsValidationForSubject()
     {
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
@@ -447,8 +450,8 @@ public sealed class ExamImportServiceTests
 
         var act = () => _service.UploadExamImportAsync(input);
 
-        var ex = await act.Should().ThrowAsync<BadRequestException>();
-        ex.Which.Code.Should().Be("INVALID_SUBJECT");
+        var ex = await act.Should().ThrowAsync<ValidationException>();
+        ex.Which.Errors.Should().ContainKey("SubjectId");
     }
 
     [Fact]
@@ -538,7 +541,7 @@ public sealed class ExamImportServiceTests
     [InlineData("")]
     [InlineData("   ")]
     [InlineData(null)]
-    public async Task UploadExamImport_EmptyGradeId_ThrowsBadRequestInvalidGrade(string? gradeId)
+    public async Task UploadExamImport_EmptyGradeId_ThrowsValidationForGrade(string? gradeId)
     {
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
@@ -553,8 +556,8 @@ public sealed class ExamImportServiceTests
 
         var act = () => _service.UploadExamImportAsync(input);
 
-        var ex = await act.Should().ThrowAsync<BadRequestException>();
-        ex.Which.Code.Should().Be("INVALID_GRADE");
+        var ex = await act.Should().ThrowAsync<ValidationException>();
+        ex.Which.Errors.Should().ContainKey("GradeId");
     }
 
     [Theory]
@@ -581,7 +584,7 @@ public sealed class ExamImportServiceTests
     }
 
     [Fact]
-    public async Task UploadExamImport_EmptySessionId_ThrowsBadRequestInvalidSession()
+    public async Task UploadExamImport_EmptySessionId_ThrowsValidationForSession()
     {
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
@@ -596,8 +599,8 @@ public sealed class ExamImportServiceTests
 
         var act = () => _service.UploadExamImportAsync(input);
 
-        var ex = await act.Should().ThrowAsync<BadRequestException>();
-        ex.Which.Code.Should().Be("INVALID_SESSION");
+        var ex = await act.Should().ThrowAsync<ValidationException>();
+        ex.Which.Errors.Should().ContainKey("SessionId");
     }
 
     [Fact]

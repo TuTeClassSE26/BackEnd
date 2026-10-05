@@ -1,7 +1,10 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
@@ -231,7 +234,6 @@ public sealed partial class AssignmentService
             StartedAt = now,
             ExpiresAt = expiresAtForNewAttempt,
             Status = AttemptStatuses.InProgress,
-            CreatedAt = now
         };
 
         await assignmentRepository.AddAttemptAsync(attempt, cancellationToken);
@@ -515,6 +517,7 @@ public sealed partial class AssignmentService
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (saveStudentAnswerInputValidator ?? new SaveStudentAnswerValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         var student = await RequireStudentAsync(cancellationToken);
         var attempt = await assignmentRepository.GetAttemptByIdAsync(
@@ -623,7 +626,6 @@ public sealed partial class AssignmentService
                 QuestionId = questionId,
                 SelectedOptionId = isEssay ? null : input.SelectedOptionId,
                 AnswerText = normalizedAnswerText,
-                CreatedAt = DateTime.UtcNow
             };
             await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
         }
@@ -631,14 +633,14 @@ public sealed partial class AssignmentService
         {
             existingAnswer.SelectedOptionId = isEssay ? null : input.SelectedOptionId;
             existingAnswer.AnswerText = normalizedAnswerText;
-            existingAnswer.UpdatedAt = DateTime.UtcNow;
+
             assignmentRepository.UpdateStudentAnswer(existingAnswer);
         }
 
         // Touch the attempt concurrency token in the same transaction as the answer.
         // A simultaneous submit must either include this answer or win and make the
         // retry observe a terminal state.
-        attempt.UpdatedAt = DateTime.UtcNow;
+
         assignmentRepository.UpdateAttempt(attempt);
 
         try
@@ -739,7 +741,7 @@ public sealed partial class AssignmentService
         }
 
         attempt.SubmitReason = AttemptSubmitReasons.StudentSubmit;
-        attempt.UpdatedAt = DateTime.UtcNow;
+
         assignmentRepository.UpdateAttempt(attempt);
         try
         {
@@ -949,7 +951,7 @@ public sealed partial class AssignmentService
         {
             attempt.MarkAsSubmitted(expiresAt);
             attempt.SubmitReason = AttemptSubmitReasons.TimeExpired;
-            attempt.UpdatedAt = DateTime.UtcNow;
+
             assignmentRepository.UpdateAttempt(attempt);
 
             try
@@ -1020,7 +1022,6 @@ public sealed partial class AssignmentService
             {
                 AttemptId = attempt.AttemptId,
                 QuestionId = question.QuestionId,
-                CreatedAt = DateTime.UtcNow
             };
             await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
             if (!attempt.StudentAnswers.Contains(answer))
@@ -1047,7 +1048,7 @@ public sealed partial class AssignmentService
         var gradingResult = precomputedResult ?? gradingService.GradeAttempt(attempt);
         attempt.MarkAsExpired(gradingResult.FinalScore ?? gradingResult.Score, expiresAt);
         attempt.SubmitReason = AttemptSubmitReasons.TimeExpired;
-        attempt.UpdatedAt = DateTime.UtcNow;
+
         assignmentRepository.UpdateAttempt(attempt);
 
         try
@@ -1103,7 +1104,7 @@ public sealed partial class AssignmentService
                 attempt.MarkAsGraded(result.Score, submittedAt);
         }
         attempt.SubmitReason = reason;
-        attempt.UpdatedAt = DateTime.UtcNow;
+
         return result;
     }
 

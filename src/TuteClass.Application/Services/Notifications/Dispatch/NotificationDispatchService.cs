@@ -88,8 +88,7 @@ public sealed class NotificationDispatchService(
                     RelatedName = payload.RelatedName,
                     RelatedEntityType = payload.RelatedEntityType,
                     RelatedEntityId = payload.RelatedEntityId,
-                    ClassId = payload.ClassId ?? item.ClassId,
-                    CreatedAt = item.OccurredAt
+                    ClassId = payload.ClassId ?? item.ClassId
                 }).ToList();
 
                 await notificationRepository.AddInboxRowsAsync(rows, cancellationToken);

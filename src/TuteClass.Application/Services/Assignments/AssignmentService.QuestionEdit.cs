@@ -1,8 +1,11 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
@@ -20,6 +23,7 @@ public sealed partial class AssignmentService
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (requestExamImportQuestionAiEditInputValidator ?? new RequestExamImportQuestionAiEditValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         var prompt = input.Prompt?.Trim() ?? string.Empty;
         if (string.IsNullOrWhiteSpace(prompt))
@@ -86,8 +90,6 @@ public sealed partial class AssignmentService
             QuestionId = questionId,
             Prompt = prompt,
             Status = ExamImportQuestionAiEditStatuses.Queued,
-            CreatedAt = DateTime.UtcNow,
-            CreatedByUserId = currentUser.UserId
         };
 
         var command = QuestionEditCommandMapper.ToAiCommand(

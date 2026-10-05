@@ -431,7 +431,7 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture)
         foreach (var request in new[] { Report(key: Guid.Empty), Report(incident: Guid.Empty), Report("UNKNOWN") })
         {
             var act = () => Send(s, request);
-            await act.Should().ThrowAsync<BadRequestException>();
+            await act.Should().ThrowAsync<ValidationException>();
         }
         await using var db = fixture.Context();
         (await db.Set<ExamViolation>().CountAsync(v => v.AttemptId == s.AttemptId)).Should().Be(0);

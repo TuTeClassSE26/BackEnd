@@ -35,6 +35,8 @@ public static class EssayAnswerInput
             var extracted = result.RawText.Trim();
             if (!parts.Contains(extracted, StringComparer.Ordinal)) parts.Add(extracted);
         }
+        if (parts.Count == 0)
+            throw new BadRequestException("Bài làm đang trống hoặc chưa nhận diện được nội dung. Không thể chấm bằng AI.");
         return string.Join("\n\n", parts);
     }
 }
