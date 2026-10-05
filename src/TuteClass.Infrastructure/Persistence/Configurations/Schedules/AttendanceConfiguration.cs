@@ -8,7 +8,7 @@ public class AttendanceConfiguration : IEntityTypeConfiguration<Attendance>
 {
     public void Configure(EntityTypeBuilder<Attendance> builder)
     {
-        builder.ToTable("Attendance");
+        builder.ToTable("Attendance", t => t.HasCheckConstraint("CK_Attendance_Status", "\"Status\" IN ('Present', 'Absent')"));
 
         builder.HasKey(a => a.AttendanceId);
 

@@ -10,9 +10,12 @@ namespace TuteClass.Infrastructure.Repositories;
 /// <summary>
 /// EF implementation for IScheduleRepository. Put Include/query logic only here.
 /// </summary>
-public sealed class ScheduleRepository(ApplicationDbContext context) : IScheduleRepository
+public sealed partial class ScheduleRepository(ApplicationDbContext context,
+    TuteClass.Application.Common.Interfaces.ICurrentUser? currentUser = null) : IScheduleRepository
 {
     private readonly ApplicationDbContext _context = context;
+    public Task<bool> HasAttendanceAccessAsync(Guid sessionId, Guid studentId, CancellationToken ct) =>
+        _context.Set<LessonAttendanceStudent>().AnyAsync(x => x.Lesson.SessionId == sessionId && x.StudentId == studentId, ct);
 
     public async Task<ClassSession?> GetSessionWithDetailsAsync(
         Guid sessionId,
@@ -154,7 +157,8 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
             .AsNoTracking()
             .Include(c => c.Subject)
             .Where(c => c.Teacher.UserId == userId ||
-                        c.ClassStudents.Any(cs => cs.Student.UserId == userId && cs.Status == activeStatus && !cs.IsDeleted))
+                        c.ClassStudents.Any(cs => cs.Student.UserId == userId && cs.Status == activeStatus && !cs.IsDeleted) ||
+                        _context.Set<LessonAttendanceStudent>().Any(r => r.Lesson.Session.ClassId == c.ClassId && r.Student.UserId == userId))
             .OrderBy(c => c.ClassName)
             .ToListAsync(cancellationToken);
     }
@@ -178,6 +182,9 @@ public sealed class ScheduleRepository(ApplicationDbContext context) : ISchedule
                         !s.IsDeleted &&
                         s.StartDateTime < endDate &&
                         s.EndDateTime > startDate)
+            .Where(s => currentUser == null || s.Class.Teacher.UserId == currentUser.UserId ||
+                s.Class.ClassStudents.Any(cs => cs.Student.UserId == currentUser.UserId && cs.Status == "Active") ||
+                _context.Set<LessonAttendanceStudent>().Any(r => r.Lesson.SessionId == s.SessionId && r.Student.UserId == currentUser.UserId))
             .OrderBy(s => s.StartDateTime)
             .ToListAsync(cancellationToken);
     }

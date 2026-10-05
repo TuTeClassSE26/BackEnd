@@ -8,6 +8,7 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Classes;
@@ -30,6 +31,7 @@ public sealed class ExamPublishServiceTests
     private readonly Mock<IAssignmentRepository> _assignmentRepositoryMock = new();
     private readonly Mock<IUnitOfWork> _unitOfWorkMock = new();
     private readonly Mock<IObjectStorageService> _objectStorageServiceMock = new();
+    private readonly Mock<IEssayGradingAiClient> _essayGradingAiClientMock = new();
     private readonly IOptions<ObjectStorageOptions> _storageOptions = Options.Create(new ObjectStorageOptions
     {
         BucketName = "test-bucket"
@@ -61,6 +63,7 @@ public sealed class ExamPublishServiceTests
             _assignmentRepositoryMock.Object,
             scheduleRepository: _scheduleRepositoryMock.Object,
             examImportJobRepository: _jobRepositoryMock.Object,
+            essayGradingAiClient: _essayGradingAiClientMock.Object,
             unitOfWork: _unitOfWorkMock.Object,
             objectStorageService: _objectStorageServiceMock.Object,
             storageOptions: _storageOptions);
@@ -121,17 +124,54 @@ public sealed class ExamPublishServiceTests
             ReviewIssues: []);
     }
 
+    private static ExamImportParsedResult SampleAiResultWithEssayQuestion(Guid questionId)
+    {
+        return new ExamImportParsedResult(
+            ExamName: "Đề tự luận",
+            Subject: "Toán",
+            Grade: "10",
+            DurationMinutes: 45,
+            TotalScore: 10.0m,
+            Questions:
+            [
+                new ExamImportParsedQuestion(
+                    QuestionId: questionId,
+                    OrderIndex: 1,
+                    QuestionType: "ESSAY",
+                    Content: "Giải phương trình x^2 - 1 = 0",
+                    Score: 10.0m,
+                    Explanation: null,
+                    Choices: [],
+                    Options: null,
+                    ReviewIssues: null)
+            ],
+            ReviewIssues: []);
+    }
+
+    private static ExamImportQuestionCorrection EssayRubricCorrection(Guid jobId, Guid questionId) => new()
+    {
+        JobId = jobId,
+        QuestionId = questionId,
+        Content = "Giải phương trình x^2 - 1 = 0",
+        QuestionType = "ESSAY",
+        Score = 10.0m,
+        OrderIndex = 1,
+        ChoicesJson = "[]",
+        Rubric = """{"steps":[{"description":"Tìm nghiệm","score":10}]}"""
+    };
+
     private void SetupVerifiedJobWithSession(
         ExamImportJob job,
         ClassSession session,
-        ExamImportParsedResult aiResult)
+        ExamImportParsedResult aiResult,
+        IReadOnlyList<ExamImportQuestionCorrection>? corrections = null)
     {
         _jobRepositoryMock
             .Setup(j => j.GetByIdAsync(job.JobId, It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(job);
         _jobRepositoryMock
             .Setup(j => j.GetCorrectionsByJobIdAsync(job.JobId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync([]);
+            .ReturnsAsync(corrections ?? []);
 
         _scheduleRepositoryMock
             .Setup(s => s.GetSessionWithDetailsAsync(It.IsAny<Guid>(), true, It.IsAny<CancellationToken>()))
@@ -142,6 +182,113 @@ public sealed class ExamPublishServiceTests
         _objectStorageServiceMock
             .Setup(s => s.DownloadAsync(job.ResultBucket!, job.ResultKey!, It.IsAny<CancellationToken>()))
             .ReturnsAsync(() => new MemoryStream(Encoding.UTF8.GetBytes(json)));
+    }
+
+    [Fact]
+    public async Task PublishDraft_WithUnsavedReviewChanges_RequiresSaveBeforeIngestion()
+    {
+        var job = new ExamImportJob
+        {
+            JobId = Guid.NewGuid(), TeacherId = _teacherId, SessionId = Guid.NewGuid(),
+            ExamName = "Exam", ResultBucket = "result-bucket", ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+        SetupVerifiedJobWithSession(job, ScheduledSession(job.SessionId, Guid.NewGuid(), _teacherId), SampleAiResult());
+        Assignment? stored = null;
+        _assignmentRepositoryMock.Setup(r => r.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()))
+            .Callback<Assignment, CancellationToken>((assignment, _) => stored = assignment);
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(It.IsAny<Guid>(), true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => stored);
+        await _service.SaveExamImportDraftAsync(job.JobId);
+        stored!.Questions.Single().Content = "Different snapshot";
+
+        var action = () => _service.PublishExamAsync(job.JobId, DefaultInput(job.SessionId));
+        var failure = await action.Should().ThrowAsync<ConflictException>();
+        failure.Which.Code.Should().Be("DRAFT_REQUIRES_SAVE");
+        stored.Status.Should().Be(AssignmentStatuses.Draft);
+        job.Status.Should().Be(ExamImportStatus.Verified);
+        _essayGradingAiClientMock.Verify(c => c.IngestOfficialRubricAsync(It.IsAny<IngestOfficialRubricAiRequest>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task SaveDraft_WithClosedLinkedAssignment_DoesNotDowngradeIt()
+    {
+        var job = new ExamImportJob
+        {
+            JobId = Guid.NewGuid(), TeacherId = _teacherId, SessionId = Guid.NewGuid(),
+            ExamName = "Exam", ResultBucket = "result-bucket", ResultKey = "result.json",
+            AssignmentId = Guid.NewGuid(), Status = ExamImportStatus.Verified
+        };
+        SetupVerifiedJobWithSession(job, ScheduledSession(job.SessionId, Guid.NewGuid(), _teacherId), SampleAiResult());
+        var closed = new Assignment { AssignmentId = job.AssignmentId.Value,
+            CreatedByTeacherId = _teacherId, Status = AssignmentStatuses.Closed };
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(closed.AssignmentId, true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(closed);
+        var action = () => _service.SaveExamImportDraftAsync(job.JobId);
+        var failure = await action.Should().ThrowAsync<ConflictException>();
+        failure.Which.Code.Should().Be("DRAFT_LINK_INVALID");
+        closed.Status.Should().Be(AssignmentStatuses.Closed);
+        _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task SaveDraft_ThenPublish_ReusesTrackedAssignmentAndQuestionOptionIds()
+    {
+        var job = new ExamImportJob
+        {
+            JobId = Guid.NewGuid(), TeacherId = _teacherId, SessionId = Guid.NewGuid(),
+            ExamName = "Saved exam", ResultBucket = "result-bucket", ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+        SetupVerifiedJobWithSession(job, ScheduledSession(job.SessionId, Guid.NewGuid(), _teacherId), SampleAiResult());
+        Assignment? stored = null;
+        _assignmentRepositoryMock.Setup(r => r.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()))
+            .Callback<Assignment, CancellationToken>((assignment, _) => stored = assignment);
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(It.IsAny<Guid>(), true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => stored);
+
+        var saved = await _service.SaveExamImportDraftAsync(job.JobId);
+        var question = stored!.Questions.Single();
+        var optionIds = question.Options.Select(o => o.OptionId).ToArray();
+        var deadline = DateTime.UtcNow.AddDays(1);
+        var result = await _service.PublishExamAsync(job.JobId, DefaultInput(job.SessionId, deadline, 45));
+
+        result.ExamId.Should().Be(saved.AssignmentId);
+        stored.Status.Should().Be(AssignmentStatuses.Published);
+        stored.Deadline.Should().Be(deadline);
+        stored.Questions.Single().Should().BeSameAs(question);
+        question.Options.Select(o => o.OptionId).Should().BeEquivalentTo(optionIds);
+        _assignmentRepositoryMock.Verify(r => r.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task SaveDraft_RepeatedSaveAndPublish_PreservesTeacherRubricAgainstImportRubric()
+    {
+        var job = new ExamImportJob
+        {
+            JobId = Guid.NewGuid(), TeacherId = _teacherId, SessionId = Guid.NewGuid(),
+            ExamName = "Essay", ResultBucket = "result-bucket", ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+        var questionId = Guid.NewGuid();
+        SetupVerifiedJobWithSession(job, ScheduledSession(job.SessionId, Guid.NewGuid(), _teacherId),
+            SampleAiResultWithEssayQuestion(questionId), [EssayRubricCorrection(job.JobId, questionId)]);
+        Assignment? stored = null;
+        _assignmentRepositoryMock.Setup(r => r.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()))
+            .Callback<Assignment, CancellationToken>((assignment, _) => stored = assignment);
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(It.IsAny<Guid>(), true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => stored);
+        _essayGradingAiClientMock.Setup(c => c.IngestOfficialRubricAsync(It.IsAny<IngestOfficialRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        await _service.SaveExamImportDraftAsync(job.JobId);
+        const string teacherRubric = "{\"isOfficial\":true,\"finalAnswer\":\"Teacher revision\"}";
+        stored!.Questions.Single().Rubric = teacherRubric;
+        await _service.SaveExamImportDraftAsync(job.JobId);
+        stored.Questions.Single().Rubric.Should().Be(teacherRubric);
+        await _service.PublishExamAsync(job.JobId, DefaultInput(job.SessionId));
+        stored.Questions.Single().Rubric.Should().Be(teacherRubric);
+        _essayGradingAiClientMock.Verify(c => c.IngestOfficialRubricAsync(
+            It.Is<IngestOfficialRubricAiRequest>(r => r.QuestionId == questionId.ToString()), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -197,6 +344,88 @@ public sealed class ExamPublishServiceTests
         capturedAssignment.Questions.First().Options.First(o => o.IsCorrect).Content.Should().Be("4");
 
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task PublishExam_WithRubric_RetriesAiIngestBeforePersistingPublishedAssignment()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            ExamName = "Đề tự luận",
+            SessionId = sessionId,
+            ResultBucket = "result-bucket",
+            ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+
+        var questionId = Guid.NewGuid();
+        SetupVerifiedJobWithSession(
+            job,
+            ScheduledSession(sessionId, classId, _teacherId),
+            SampleAiResultWithEssayQuestion(questionId),
+            [EssayRubricCorrection(jobId, questionId)]);
+
+        var attempt = 0;
+        _essayGradingAiClientMock
+            .Setup(client => client.IngestOfficialRubricAsync(
+                It.IsAny<IngestOfficialRubricAiRequest>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => ++attempt >= 3);
+
+        await _service.PublishExamAsync(jobId, DefaultInput(sessionId));
+
+        _essayGradingAiClientMock.Verify(
+            client => client.IngestOfficialRubricAsync(
+                It.IsAny<IngestOfficialRubricAiRequest>(),
+                It.IsAny<CancellationToken>()),
+            Times.Exactly(3));
+        _assignmentRepositoryMock.Verify(
+            repository => repository.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()),
+            Times.Once);
+        job.Status.Should().Be(ExamImportStatus.Published);
+    }
+
+    [Fact]
+    public async Task PublishExam_WithRubric_WhenAiIngestFails_DoesNotPersistPublishedAssignment()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            ExamName = "Đề tự luận",
+            SessionId = sessionId,
+            ResultBucket = "result-bucket",
+            ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+
+        var questionId = Guid.NewGuid();
+        SetupVerifiedJobWithSession(
+            job,
+            ScheduledSession(sessionId, classId, _teacherId),
+            SampleAiResultWithEssayQuestion(questionId),
+            [EssayRubricCorrection(jobId, questionId)]);
+        _essayGradingAiClientMock
+            .Setup(client => client.IngestOfficialRubricAsync(
+                It.IsAny<IngestOfficialRubricAiRequest>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var act = () => _service.PublishExamAsync(jobId, DefaultInput(sessionId));
+
+        await act.Should().ThrowAsync<ServiceUnavailableException>();
+        _assignmentRepositoryMock.Verify(
+            repository => repository.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+        _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Fact]
@@ -346,6 +575,7 @@ public sealed class ExamPublishServiceTests
         var existingAssignment = new Assignment
         {
             AssignmentId = assignmentId,
+            CreatedByTeacherId = _teacherId,
             ClassId = classId,
             SessionId = sessionId,
             Title = "Kiểm tra 15 phút Toán",

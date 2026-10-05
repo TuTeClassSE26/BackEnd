@@ -9,4 +9,11 @@ public sealed class NoOpNotificationRealtimePublisher : INotificationRealtimePub
         Guid eventId,
         CancellationToken cancellationToken = default)
         => Task.CompletedTask;
+
+    public Task PublishEssayGradingChangedAsync(object payload, CancellationToken cancellationToken = default) => Task.CompletedTask;
+
+    public Task PublishRubricBatchCompletedAsync(
+        object payload,
+        CancellationToken cancellationToken = default)
+        => Task.CompletedTask;
 }

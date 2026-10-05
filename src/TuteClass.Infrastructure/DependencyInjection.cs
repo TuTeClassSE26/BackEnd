@@ -306,6 +306,19 @@ public static class DependencyInjection
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
         });
 
+        services.AddHttpClient<IEssayGradingAiClient, EssayGradingAiClient>((_, client) =>
+        {
+            var options = configuration.GetSection(AiServiceOptions.SectionName).Get<AiServiceOptions>()
+                          ?? new AiServiceOptions();
+
+            if (!string.IsNullOrWhiteSpace(options.BaseUrl))
+            {
+                client.BaseAddress = new Uri(options.BaseUrl);
+            }
+
+            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
+        });
+
         services.AddHttpClient<IGoogleOAuthService, GoogleOAuthService>(client =>
         {
             client.BaseAddress = new Uri("https://oauth2.googleapis.com/");
@@ -412,7 +425,9 @@ public static class DependencyInjection
 
         services.AddDbContext<ApplicationDbContext>((sp, options) =>
         {
-            options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"));
+            options.UseNpgsql(
+                configuration.GetConnectionString("DefaultConnection"),
+                npgsqlOptions => npgsqlOptions.UseVector());
             options.AddInterceptors(sp.GetRequiredService<AuditableEntityInterceptor>());
         });
 
@@ -443,13 +458,16 @@ public static class DependencyInjection
         services.AddScoped<IRabbitMqPublisher, RabbitMqPublisher>();
         services.AddScoped<IOutboxProcessor, OutboxProcessor>();
         services.AddScoped<IExamImportEventMessageProcessor, ExamImportEventMessageProcessor>();
+        services.AddScoped<IEssayGradingEventMessageProcessor, EssayGradingEventMessageProcessor>();
 
         services.AddHostedService<InvitationExpirationBackgroundService>();
+        services.AddHostedService<CompletedAttendanceBackgroundService>();
         services.AddHostedService<OutboxPublisherBackgroundService>();
         services.AddHostedService<ExamImportRabbitMqConsumer>();
         services.Configure<NotificationWorkerOptions>(
             configuration.GetSection(NotificationWorkerOptions.SectionName));
         services.AddHostedService<NotificationOutboxProcessor>();
+        services.AddHostedService<EssayGradingRabbitMqConsumer>();
         services.Configure<ChatWorkerOptions>(
             configuration.GetSection(ChatWorkerOptions.SectionName));
         services.AddHostedService<ChatOutboxProcessor>();

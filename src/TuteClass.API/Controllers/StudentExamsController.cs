@@ -13,6 +13,11 @@ namespace TuteClass.API.Controllers;
 [Route("api/student")]
 public sealed class StudentExamsController(IAssignmentService studentExamService) : ControllerBase
 {
+    [HttpPost("attempts/{attemptId:guid}/questions/{questionId:guid}/files/{attachmentId:guid}/ocr")]
+    public async Task<ActionResult<TuteClass.Application.Services.EssayGrading.Models.OcrProcessResultDto>> OcrEssayAnswerAttachment(
+        Guid attemptId, Guid questionId, Guid attachmentId, CancellationToken cancellationToken)
+        => Ok(await studentExamService.OcrEssayAnswerAttachmentAsync(attemptId, questionId, attachmentId, cancellationToken));
+
     [HttpPost("attempts/{attemptId:guid}/violations")]
     [ProducesResponseType(typeof(ViolationResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

@@ -8,6 +8,8 @@ namespace TuteClass.Application.Services.Assignments;
 /// </summary>
 public interface IAssignmentService
 {
+    Task<TuteClass.Application.Services.EssayGrading.Models.OcrProcessResultDto> OcrEssayAnswerAttachmentAsync(
+        Guid attemptId, Guid questionId, Guid attachmentId, CancellationToken cancellationToken = default);
     Task<AssignmentBankPage> GetAssignmentBankAsync(Guid? folderId, string? search, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
     Task<AssignmentFolderListing> GetAssignmentFoldersAsync(Guid? parentFolderId, CancellationToken cancellationToken = default);
     Task<AssignmentFolderDto> CreateAssignmentFolderAsync(string name, Guid? parentFolderId, CancellationToken cancellationToken = default);
@@ -61,6 +63,10 @@ public interface IAssignmentService
 
     Task<IReadOnlyList<ExamImportDraftListItemDto>> GetDraftsByClassAsync(
         Guid classId,
+        CancellationToken cancellationToken = default);
+
+    Task<ExamImportSaveDraftResultDto> SaveExamImportDraftAsync(
+        Guid jobId,
         CancellationToken cancellationToken = default);
 
     Task<ExamImportReviewDto> GetReviewAsync(Guid jobId, CancellationToken cancellationToken = default);
@@ -120,6 +126,30 @@ public interface IAssignmentService
         Guid attemptId,
         Guid questionId,
         Guid attachmentId,
+        CancellationToken cancellationToken = default);
+
+    // Teacher On-demand Assisted Grading (Action 1, 2, 3)
+    Task<SingleQuestionAiEvaluationResultDto> EvaluateSingleQuestionWithAiAsync(
+        Guid attemptId,
+        Guid questionId,
+        CancellationToken cancellationToken = default);
+
+    Task<SubmissionAiEvaluationResultDto> EvaluateSubmissionQuestionsWithAiAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default);
+
+    Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(
+        Guid attemptId,
+        Guid questionId,
+        ConfirmGradeAnswerInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentAttemptResultDto> FinalizeAttemptGradingAsync(
+        Guid attemptId,
         CancellationToken cancellationToken = default);
 
     Task HandleProgressEventAsync(ExamImportProgressEvent evt, CancellationToken cancellationToken = default);

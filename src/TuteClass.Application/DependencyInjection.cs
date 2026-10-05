@@ -51,9 +51,13 @@ public static class DependencyInjection
         services.AddScoped<IAiOrchestrationService, AiOrchestrationService>();
         services.AddScoped<IExamImportFileValidator, ExamImportFileValidator>();
         services.AddScoped<IGradingService, GradingService>();
+        services.AddScoped<IEssayGradingEventService, EssayGradingEventService>();
+        services.AddScoped<TuteClass.Application.Services.EssayGrading.IEssayGradingService, TuteClass.Application.Services.EssayGrading.EssayGradingService>();
         services.AddScoped<Services.Subscriptions.ISubscriptionService, Services.Subscriptions.SubscriptionService>();
         services.AddScoped<Services.Subscriptions.ISubscriptionPaymentService, Services.Subscriptions.SubscriptionPaymentService>();
 
         return services;
     }
 }
+
+

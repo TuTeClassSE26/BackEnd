@@ -1,4 +1,4 @@
-﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Common;
 
 namespace TuteClass.Domain.Entities.Assignments;
 
@@ -16,7 +16,10 @@ public class AssignmentQuestion : SoftDeletableEntity
 
     public int OrderIndex { get; set; }
 
+    public string? Rubric { get; set; }
+
     public Assignment Assignment { get; set; } = null!;
+
 
     public ICollection<AssignmentQuestionOption> Options { get; set; } = [];
 

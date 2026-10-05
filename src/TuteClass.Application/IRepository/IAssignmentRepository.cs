@@ -5,6 +5,7 @@ namespace TuteClass.Application.IRepository;
 
 public interface IAssignmentRepository
 {
+    Task<Assignment?> GetAssignmentByRubricIdAsync(Guid rubricId, CancellationToken cancellationToken = default);
     Task<bool> IsClassScoreVisibleAsync(Guid classId, CancellationToken cancellationToken = default);
     Task<bool> HaveAllStudentsSubmittedAsync(Guid assignmentId, Guid classId, CancellationToken cancellationToken = default);
     Task LockAssignmentBankAsync(Guid teacherId, CancellationToken cancellationToken = default);
@@ -72,6 +73,11 @@ public interface IAssignmentRepository
         Guid studentId,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<AssignmentAttempt>> GetAttemptsByAssignmentIdAsync(
+        Guid assignmentId,
+        bool includeDetails = false,
+        CancellationToken cancellationToken = default);
+
     Task AddAttemptAsync(AssignmentAttempt attempt, CancellationToken cancellationToken = default);
 
     void UpdateAttempt(AssignmentAttempt attempt);
@@ -97,6 +103,18 @@ public interface IAssignmentRepository
         Guid assignmentId,
         CancellationToken cancellationToken = default);
 
+    Task<AssignmentSubmission?> GetSubmissionByIdAsync(Guid submissionId, CancellationToken cancellationToken = default);
+
+    Task<AssignmentSubmission?> GetSubmissionByAssignmentAndStudentAsync(Guid assignmentId, Guid studentId, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<AssignmentSubmission>> GetSubmissionsByAssignmentAsync(Guid assignmentId, CancellationToken cancellationToken = default);
+
+    Task AddSubmissionAsync(AssignmentSubmission submission, CancellationToken cancellationToken = default);
+
+    void UpdateSubmission(AssignmentSubmission submission);
+
+    Task<IReadOnlyList<AssignmentAttempt>> GetAttemptsByAssignmentAsync(Guid assignmentId, bool includeDetails = false, CancellationToken cancellationToken = default);
+
     Task<AttemptAnswerAnnotation?> GetAttemptAnswerAnnotationAsync(
         Guid attemptId,
         Guid questionId,
@@ -109,3 +127,4 @@ public interface IAssignmentRepository
 
     void UpdateAttemptAnswerAnnotation(AttemptAnswerAnnotation annotation);
 }
+

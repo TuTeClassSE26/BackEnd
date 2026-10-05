@@ -15,22 +15,22 @@
 | **SMTP Email Integration** | Gửi email xác minh bằng link và password-reset OTP qua `IEmailSender` |
 | **User Token Hashing** | Token một lần dùng sinh bằng CSPRNG, PostgreSQL chỉ lưu SHA-256 hash |
 | **Role-based Authorization** | Phân quyền Teacher / Student / Admin |
-| **EF Core 8** | ORM — chỉ dùng trong Infrastructure |
-| **PostgreSQL 17.10** | Database chính |
-| **Npgsql** | Provider EF Core / ADO.NET cho PostgreSQL |
+| **PostgreSQL 17.10 & pgvector** | Database chính & Vector Database lưu trữ Embedding HNSW |
+| **Npgsql & Pgvector.EntityFrameworkCore** | Provider EF Core / ADO.NET cho PostgreSQL và Vector Search |
 | **Soft Delete + Audit Fields** | Xóa mềm; lưu Created/Modified (ai, lúc nào) |
 | **Specific repositories** | `IUserRepository`… trong Application; impl + EF trong Infrastructure |
 | **IUnitOfWork** | `SaveChangesAsync` — DbContext implement, không expose `DbSet` lên Application |
 | **SignalR** | Realtime in-app: `AppHub` `/hubs/app`; `NotificationsChanged` (inbox học tập); `ChatChanged` / `ChatReadChanged` (invalidation chat, không kèm nội dung tin) |
 | **Hangfire** | Background job (nhắc học phí, báo cáo…) — chưa dùng cho notifications |
-| **RabbitMQ** | Message broker cho **import đề thi** (outbox `OutboxMessages`). Notifications in-app **không** dùng RabbitMQ; dùng bảng `NotificationOutbox` + BackgroundService. Chat dùng bảng `ChatOutbox` + `ChatOutboxProcessor` (tách khỏi inbox học tập). File chat dùng `ChatStorage` + `ChatAttachmentCleanupProcessor` |
+| **RabbitMQ** | Exam import, rubric generation and async essay grading via OutboxMessages. Notifications use NotificationOutbox + BackgroundService |
 | **Redis** | Cache, tối ưu đọc thường xuyên |
-| **Amazon S3 / MinIO** | Object storage: import đề (`ObjectStorage`) và đính kèm chat private (`ChatStorage`, prefix `chat/`) |
-| **HttpClient (`IAiService`)** | Gọi AI Service (repo Git riêng) qua HTTP |
+| **S3-compatible storage (AWSSDK.S3)** | IObjectStorageService for exam import and answer files; signed URLs; separate chat storage port |
+| **HttpClient (`IAiService`, `IEssayGradingAiClient`)** | External AI HTTP integration: OCR, grading, rubric generation and official ingest |
 | **Docker / Docker Compose** | Đóng gói và chạy local (API + DB + Redis + RabbitMQ) |
 | **Swagger / OpenAPI** | Tài liệu và thử API khi dev |
 | **IPasswordHasher** | Hash/verify mật khẩu (Identity PasswordHasher) — dùng chung Auth + ChangePassword |
 | **xUnit + Moq** | Unit test |
+
 # Bổ sung thanh toán gói dịch vụ (2026-09-18)
 
 - NuGet `payOS` **2.1.0**, đặt tại Infrastructure; dùng SDK tạo/lấy/hủy link và xác minh chữ ký webhook.
@@ -38,3 +38,7 @@
 - PostgreSQL row lock + transaction Read Committed và unique indexes đảm bảo một đơn chỉ cấp quyền một lần.
 - BackgroundService đối soát mỗi phút; không cần bổ sung Hangfire. Tuition/VietQR độc lập.
 - Hướng dẫn: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).
+
+## Essay grading / OCR (source reconciliation 2026-10-04)
+
+The text/OCR correction adds no packages. Application coordinates AI/storage ports; Infrastructure implements HTTP/S3. System.Text.Json handles wire/rubric JSON. OCR providers live in the external AI service. EssayBatchJobTracker stores process-local progress, not durable Redis/database jobs; restart or multiple replicas can lose/distribute progress. PostgreSQL stores grading results. SignalR publishes essay/rubric progress and invalidation.

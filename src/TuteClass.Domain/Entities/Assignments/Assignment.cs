@@ -1,4 +1,4 @@
-﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Common;
 using TuteClass.Domain.Entities.Schedules;
 
 namespace TuteClass.Domain.Entities.Assignments;
@@ -32,8 +32,6 @@ public class Assignment : AuditableEntity
     public string? AssignmentType { get; set; }
 
     public bool AllowLateSubmission { get; set; }
-
-    public string? Rubric { get; set; }
 
     public bool AIGenerated { get; set; }
 

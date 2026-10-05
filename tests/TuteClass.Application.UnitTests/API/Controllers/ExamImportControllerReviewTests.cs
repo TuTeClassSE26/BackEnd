@@ -25,6 +25,7 @@ public sealed class ExamImportControllerReviewTests
     {
         // Arrange
         var jobId = Guid.NewGuid();
+        const string rubric = "{\"steps\":[{\"stepNumber\":1,\"maxScore\":1}],\"methods\":[]}";
         _assignmentServiceMock
             .Setup(r => r.GetReviewAsync(jobId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ExamImportReviewDto(
@@ -46,7 +47,8 @@ public sealed class ExamImportControllerReviewTests
                         Score: 1.0m,
                         Explanation: null,
                         Choices: [new ExamImportReviewChoiceDto(Guid.NewGuid(), "2", true, 1)],
-                        ReviewIssues: [])
+                        ReviewIssues: [],
+                        Rubric: rubric)
                 ],
                 ReviewIssues: []));
 
@@ -58,6 +60,10 @@ public sealed class ExamImportControllerReviewTests
         var response = okResult.Value.Should().BeOfType<ExamImportReviewResponse>().Subject;
         response.JobId.Should().Be(jobId);
         response.Questions.Should().HaveCount(1);
+        response.Questions[0].Rubric.Should().Be(rubric);
+        var json = System.Text.Json.JsonSerializer.Serialize(response, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
+        using var document = System.Text.Json.JsonDocument.Parse(json);
+        document.RootElement.GetProperty("questions")[0].GetProperty("rubric").GetString().Should().Be(rubric);
     }
 
     [Fact]

@@ -48,9 +48,14 @@ public sealed class OutboxProcessor(
     {
         try
         {
+            var routingKey = OutboxRoutingKeyMapper.For(
+                message.EventType,
+                options.CommandRoutingKey,
+                options.EssayGradingCommandRoutingKey);
+
             await publisher.PublishWithConfirmAsync(
                 options.CommandExchangeName,
-                OutboxRoutingKeyMapper.For(message.EventType, options.CommandRoutingKey),
+                routingKey,
                 message.EventType,
                 message.Payload,
                 message.Id,

@@ -116,6 +116,11 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
             SeedConstants.Student2ProfileId,
             now.AddDays(-20));
         await AddMembershipIfMissing(
+            SeedConstants.ClassStudentToanS3Id,
+            SeedConstants.ClassToan9Id,
+            SeedConstants.Student3ProfileId,
+            now.AddDays(-18));
+        await AddMembershipIfMissing(
             SeedConstants.ClassStudentAnhS1Id,
             SeedConstants.ClassAnhUniversityId,
             SeedConstants.Student1ProfileId,

@@ -9,6 +9,29 @@ namespace TuteClass.Infrastructure.Repositories;
 
 public sealed partial class AssignmentRepository(ApplicationDbContext context) : IAssignmentRepository
 {
+    public async Task<Assignment?> GetAssignmentByRubricIdAsync(Guid rubricId, CancellationToken cancellationToken = default)
+    {
+        var id = rubricId.ToString().ToLowerInvariant();
+        var candidates = await context.Assignments.Include(a => a.Questions).Include(a => a.Class)
+            .Where(a => !a.IsDeleted && a.Questions.Any(q => !q.IsDeleted && q.Rubric != null && q.Rubric.ToLower().Contains(id)))
+            .ToListAsync(cancellationToken);
+        foreach (var assignment in candidates)
+        foreach (var question in assignment.Questions.Where(q => !q.IsDeleted && !string.IsNullOrWhiteSpace(q.Rubric)))
+        {
+            try
+            {
+                using var json = System.Text.Json.JsonDocument.Parse(question.Rubric!);
+                foreach (var property in json.RootElement.EnumerateObject())
+                    if (property.Name.Equals("rubricId", StringComparison.OrdinalIgnoreCase)
+                        && property.Value.ValueKind == System.Text.Json.JsonValueKind.String
+                        && Guid.TryParse(property.Value.GetString(), out var found) && found == rubricId)
+                        return assignment;
+            }
+            catch (System.Text.Json.JsonException) { }
+        }
+        return null;
+    }
+
     public Task<bool> IsClassScoreVisibleAsync(Guid classId, CancellationToken cancellationToken = default)
         => context.Set<TuteClass.Domain.Entities.Classes.ClassSettings>().AsNoTracking()
             .AnyAsync(settings => settings.ClassId == classId && !settings.Class.IsDeleted && settings.AllowStudentViewGrades, cancellationToken);
@@ -374,6 +397,27 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<AssignmentAttempt>> GetAttemptsByAssignmentIdAsync(
+        Guid assignmentId,
+        bool includeDetails = false,
+        CancellationToken cancellationToken = default)
+    {
+        IQueryable<AssignmentAttempt> query = context.AssignmentAttempts;
+
+        if (includeDetails)
+        {
+            query = query
+                .Include(at => at.Student)
+                    .ThenInclude(s => s.User)
+                .Include(at => at.StudentAnswers);
+        }
+
+        return await query
+            .Where(at => at.AssignmentId == assignmentId && !at.IsDeleted)
+            .OrderByDescending(at => at.StartedAt)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task AddAttemptAsync(AssignmentAttempt attempt, CancellationToken cancellationToken = default)
     {
         await context.AssignmentAttempts.AddAsync(attempt, cancellationToken);
@@ -443,6 +487,70 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
                 .ThenInclude(attempt => attempt.StudentAnswers)
                     .ThenInclude(answer => answer.SelectedOption)
             .FirstOrDefaultAsync(assignment => assignment.AssignmentId == assignmentId, cancellationToken);
+    }
+
+    public async Task<AssignmentSubmission?> GetSubmissionByIdAsync(Guid submissionId, CancellationToken cancellationToken = default)
+    {
+        return await context.AssignmentSubmissions
+            .Include(s => s.Student)
+                .ThenInclude(st => st.User)
+            .Include(s => s.Assignment)
+            .FirstOrDefaultAsync(s => s.SubmissionId == submissionId, cancellationToken);
+    }
+
+    public async Task<AssignmentSubmission?> GetSubmissionByAssignmentAndStudentAsync(Guid assignmentId, Guid studentId, CancellationToken cancellationToken = default)
+    {
+        return await context.AssignmentSubmissions
+            .Include(s => s.Student)
+                .ThenInclude(st => st.User)
+            .FirstOrDefaultAsync(s => s.AssignmentId == assignmentId && s.StudentId == studentId, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<AssignmentSubmission>> GetSubmissionsByAssignmentAsync(Guid assignmentId, CancellationToken cancellationToken = default)
+    {
+        return await context.AssignmentSubmissions
+            .Include(s => s.Student)
+                .ThenInclude(st => st.User)
+            .Where(s => s.AssignmentId == assignmentId)
+            .OrderByDescending(s => s.SubmittedAt)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task AddSubmissionAsync(AssignmentSubmission submission, CancellationToken cancellationToken = default)
+    {
+        await context.AssignmentSubmissions.AddAsync(submission, cancellationToken);
+    }
+
+    public void UpdateSubmission(AssignmentSubmission submission)
+    {
+        context.AssignmentSubmissions.Update(submission);
+    }
+
+    public async Task<IReadOnlyList<AssignmentAttempt>> GetAttemptsByAssignmentAsync(Guid assignmentId, bool includeDetails = false, CancellationToken cancellationToken = default)
+    {
+        IQueryable<AssignmentAttempt> query = context.AssignmentAttempts;
+
+        if (includeDetails)
+        {
+            query = query
+                .Include(a => a.Student)
+                    .ThenInclude(st => st.User)
+                .Include(a => a.StudentAnswers)
+                    .ThenInclude(sa => sa.Question)
+                .Include(a => a.Assignment)
+                    .ThenInclude(asg => asg.Questions);
+        }
+        else
+        {
+            query = query
+                .Include(a => a.Student)
+                    .ThenInclude(st => st.User);
+        }
+
+        return await query
+            .Where(a => a.AssignmentId == assignmentId)
+            .OrderBy(a => a.StudentId)
+            .ToListAsync(cancellationToken);
     }
 
     public async Task<AttemptAnswerAnnotation?> GetAttemptAnswerAnnotationAsync(

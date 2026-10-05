@@ -57,6 +57,7 @@ public static class SeedConstants
 
     public static readonly Guid ClassStudentToanS1Id = Guid.Parse("66666666-6666-6666-6666-666666666601");
     public static readonly Guid ClassStudentToanS2Id = Guid.Parse("66666666-6666-6666-6666-666666666602");
+    public static readonly Guid ClassStudentToanS3Id = Guid.Parse("66666666-6666-6666-6666-666666666605");
     public static readonly Guid ClassStudentAnhS1Id = Guid.Parse("66666666-6666-6666-6666-666666666603");
     public static readonly Guid ClassStudentAnhS3Id = Guid.Parse("66666666-6666-6666-6666-666666666604");
 
@@ -144,16 +145,54 @@ public static class SeedConstants
     public static readonly Guid SeedReviewQ3OptionCId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff43");
     public static readonly Guid SeedReviewQ3OptionDId = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff44");
 
+    // Essay Demo Exam (STEM Math 12 - On-Demand AI Grading)
+    public static readonly Guid SeedEssayExamId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee03");
+    public static readonly Guid SeedEssayExamQuestion1Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee91");
+    public static readonly Guid SeedEssayExamQuestion2Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee92");
+    public static readonly Guid SeedEssayExamQuestion3Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee93");
+    public static readonly Guid SeedEssayExamQuestion4Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee94");
+    public static readonly Guid SeedEssayExamQuestion5Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee95");
+
+    // Student 1 (Minh Anh) - Attempt & Answers (Tests: Correct + Consequential Error)
+    public static readonly Guid SeedEssayExamAttemptId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeea1");
+    public static readonly Guid SeedEssayExamAnswer1Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeea2");
+    public static readonly Guid SeedEssayExamAnswer2Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeea3");
+    public static readonly Guid SeedEssayExamAnswer3Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeea4");
+    public static readonly Guid SeedEssayExamAnswer4Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeea5");
+    public static readonly Guid SeedEssayExamAnswer5Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeea6");
+
+    // Student 2 (Bảo Khang) - Attempt & Answers (Tests: Calculation Error + Skipped Step)
+    public static readonly Guid SeedEssayExamAttempt2Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee04");
+    public static readonly Guid SeedEssayExamS2Answer1Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee05");
+    public static readonly Guid SeedEssayExamS2Answer2Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee06");
+    public static readonly Guid SeedEssayExamS2Answer3Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee07");
+    public static readonly Guid SeedEssayExamS2Answer4Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee08");
+    public static readonly Guid SeedEssayExamS2Answer5Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee09");
+
+    // Student 3 (Thảo Vy) - Attempt & Answers (Tests: Logic Error / Common Pitfalls)
+    public static readonly Guid SeedEssayExamAttempt3Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeb1");
+    public static readonly Guid SeedEssayExamS3Answer1Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeb2");
+    public static readonly Guid SeedEssayExamS3Answer2Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeb3");
+    public static readonly Guid SeedEssayExamS3Answer3Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeb4");
+    public static readonly Guid SeedEssayExamS3Answer4Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeb5");
+    public static readonly Guid SeedEssayExamS3Answer5Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeb6");
+
     public static readonly Guid[] SeedAssignmentIds =
     [
-        SeedPublishedExamId
+        SeedPublishedExamId,
+        SeedEssayExamId
     ];
 
     public static readonly Guid[] SeedAssignmentQuestionIds =
     [
         SeedPublishedExamQuestion1Id,
         SeedPublishedExamQuestion2Id,
-        SeedPublishedExamQuestion3Id
+        SeedPublishedExamQuestion3Id,
+        SeedEssayExamQuestion1Id,
+        SeedEssayExamQuestion2Id,
+        SeedEssayExamQuestion3Id,
+        SeedEssayExamQuestion4Id,
+        SeedEssayExamQuestion5Id
     ];
 
     public static readonly Guid[] SeedExamImportJobIds =

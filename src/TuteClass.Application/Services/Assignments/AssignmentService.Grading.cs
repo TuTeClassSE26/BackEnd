@@ -1,14 +1,509 @@
+using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Assignments;
 
 public sealed partial class AssignmentService
 {
+    public async Task<SingleQuestionAiEvaluationResultDto> EvaluateSingleQuestionWithAiAsync(
+        Guid attemptId,
+        Guid questionId,
+        CancellationToken cancellationToken = default)
+    {
+        var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
+            currentUser, userRepository, logger, cancellationToken);
+
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId,
+            includeDetails: true,
+            asNoTracking: false,
+            cancellationToken);
+
+        if (attempt is null || attempt.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy lượt làm bài của học sinh.");
+        }
+
+        // Verify teacher ownership of the class
+        var classEntity = await classRepository.GetByIdAsync(attempt.Assignment.ClassId, cancellationToken);
+        if (classEntity is null || classEntity.TeacherId != teacher.TeacherId)
+        {
+            throw new ForbiddenException("Bạn không có quyền chấm bài thi của lớp học này.");
+        }
+
+        var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId);
+        if (question is null)
+        {
+            throw new NotFoundException("Không tìm thấy câu hỏi trong đề thi.");
+        }
+
+        if (!string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new BadRequestException("Chức năng AI soi câu chỉ áp dụng cho câu hỏi tự luận (ESSAY).", "NOT_ESSAY_QUESTION");
+        }
+
+        var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == questionId);
+        var answerText = await ResolveEssayGradingTextAsync(studentAnswer, cancellationToken);
+
+        var requestPayload = new SingleQuestionGradingRequest(
+            SubmissionId: attempt.AttemptId.ToString(),
+            QuestionId: question.QuestionId.ToString(),
+            RawProblem: question.Content,
+            MaxScore: question.Score,
+            StudentAnswerText: answerText,
+            StudentSteps: string.IsNullOrWhiteSpace(answerText) ? null : [answerText],
+            ReferenceMethod: EssayRubricInput.Build(question.Rubric, attempt.AssignmentId, question.QuestionId).ReferenceMethod);
+
+        var aiResponse = await essayGradingAiClient.EvaluateSingleQuestionAsync(requestPayload, cancellationToken);
+        var result = aiResponse.Result;
+
+        // Chuẩn hoá điểm gợi ý nếu AI trả về theo thang 10 hoặc vượt quá thang điểm thực tế của câu hỏi
+        var suggestedScore = EssayStepMapping.Score(question.Score, result.SuggestedScore, result.StepEvaluations);
+
+        // Lưu tạm kết quả gợi ý của AI vào StudentAnswer
+        var aiFeedbackJson = JsonSerializer.Serialize(result with { SuggestedScore = suggestedScore }, JsonOptions);
+        if (studentAnswer is null)
+        {
+            studentAnswer = new StudentAnswer
+            {
+                AnswerId = Guid.NewGuid(),
+                AttemptId = attemptId,
+                QuestionId = questionId,
+                AnswerText = answerText,
+                AiSuggestedScore = suggestedScore,
+                AiFeedbackJson = aiFeedbackJson,
+                GradingStatus = GradingStatuses.AiSuggested
+            };
+            await assignmentRepository.AddStudentAnswerAsync(studentAnswer, cancellationToken);
+        }
+        else
+        {
+            studentAnswer.AiSuggestedScore = suggestedScore;
+            studentAnswer.AiFeedbackJson = aiFeedbackJson;
+            if (studentAnswer.GradingStatus != GradingStatuses.TeacherConfirmed)
+                studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
+
+            assignmentRepository.UpdateStudentAnswer(studentAnswer);
+        }
+
+        assignmentRepository.UpdateAttempt(attempt);
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "AI single question evaluated: AttemptId={AttemptId}, QuestionId={QuestionId}, SuggestedScore={SuggestedScore}/{MaxScore}",
+            attemptId, questionId, suggestedScore, question.Score);
+
+        return new SingleQuestionAiEvaluationResultDto(
+            AttemptId: attemptId,
+            QuestionId: questionId,
+            SuggestedScore: suggestedScore,
+            MaxPossibleScore: question.Score,
+            ReviewStatus: result.ReviewStatus,
+            DetectedMethodName: result.DetectedMethodName,
+            StepEvaluations: result.StepEvaluations,
+            TeacherReviewReasons: result.TeacherReviewReasons,
+            DetectedAlternativeMethod: result.DetectedAlternativeMethod,
+            DetectedMethodId: result.DetectedMethodId,
+            ReferenceId: result.ReferenceId,
+            ReferenceVersion: result.ReferenceVersion,
+            OverallFeedback: result.OverallFeedback,
+            IsAutoGeneratedRubric: result.IsAutoGeneratedRubric,
+            WarningMessage: result.WarningMessage);
+    }
+
+    public async Task<SubmissionAiEvaluationResultDto> EvaluateSubmissionQuestionsWithAiAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default)
+    {
+        var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
+            currentUser, userRepository, logger, cancellationToken);
+
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId,
+            includeDetails: true,
+            asNoTracking: false,
+            cancellationToken);
+
+        if (attempt is null || attempt.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy lượt làm bài của học sinh.");
+        }
+
+        var classEntity = await classRepository.GetByIdAsync(attempt.Assignment.ClassId, cancellationToken);
+        if (classEntity is null || classEntity.TeacherId != teacher.TeacherId)
+        {
+            throw new ForbiddenException("Bạn không có quyền chấm bài thi của lớp học này.");
+        }
+
+        var essayQuestions = attempt.Assignment.Questions
+            .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(q => q.OrderIndex)
+            .ToList();
+
+        if (essayQuestions.Count == 0)
+        {
+            return new SubmissionAiEvaluationResultDto(attemptId, 0, []);
+        }
+
+        var questionItems = new List<SubmissionQuestionGradingItem>();
+        foreach (var q in essayQuestions)
+        {
+            var ans = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == q.QuestionId);
+            var text = await ResolveEssayGradingTextAsync(ans, cancellationToken);
+            questionItems.Add(new SubmissionQuestionGradingItem(
+                SubmissionId: attempt.AttemptId.ToString(),
+                QuestionId: q.QuestionId.ToString(),
+                RawProblem: q.Content,
+                MaxScore: q.Score,
+                StudentAnswerText: text,
+                StudentSteps: string.IsNullOrWhiteSpace(text) ? null : [text],
+                ReferenceMethod: EssayRubricInput.Build(q.Rubric, attempt.AssignmentId, q.QuestionId).ReferenceMethod));
+        }
+
+        var requestPayload = new SubmissionQuestionsGradingRequest(
+            SubmissionId: attempt.AttemptId.ToString(),
+            Questions: questionItems);
+
+        var aiResponse = await essayGradingAiClient.EvaluateSubmissionQuestionsAsync(requestPayload, cancellationToken);
+
+        var resultDtos = new List<SingleQuestionAiEvaluationResultDto>();
+        var now = DateTime.UtcNow;
+
+        foreach (var qResult in aiResponse.Results)
+        {
+            if (!Guid.TryParse(qResult.Question_Id_Safe(qResult.QuestionId), out var qId))
+            {
+                continue;
+            }
+
+            var question = essayQuestions.FirstOrDefault(q => q.QuestionId == qId);
+            var maxScore = question?.Score ?? qResult.MaxPossibleScore;
+            var suggestedScore = EssayStepMapping.Score(maxScore, qResult.SuggestedScore, qResult.StepEvaluations);
+
+            var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == qId);
+            var aiFeedbackJson = JsonSerializer.Serialize(qResult with { SuggestedScore = suggestedScore }, JsonOptions);
+
+            if (studentAnswer is null)
+            {
+                studentAnswer = new StudentAnswer
+                {
+                    AnswerId = Guid.NewGuid(),
+                    AttemptId = attemptId,
+                    QuestionId = qId,
+                    AnswerText = string.Empty,
+                    AiSuggestedScore = suggestedScore,
+                    AiFeedbackJson = aiFeedbackJson,
+                    GradingStatus = GradingStatuses.AiSuggested
+                };
+                await assignmentRepository.AddStudentAnswerAsync(studentAnswer, cancellationToken);
+            }
+            else
+            {
+                studentAnswer.AiSuggestedScore = suggestedScore;
+                studentAnswer.AiFeedbackJson = aiFeedbackJson;
+                if (studentAnswer.GradingStatus != GradingStatuses.TeacherConfirmed)
+                    studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
+
+                assignmentRepository.UpdateStudentAnswer(studentAnswer);
+            }
+
+            resultDtos.Add(new SingleQuestionAiEvaluationResultDto(
+                AttemptId: attemptId,
+                QuestionId: qId,
+                SuggestedScore: suggestedScore,
+                MaxPossibleScore: maxScore,
+                ReviewStatus: qResult.ReviewStatus,
+                DetectedMethodName: qResult.DetectedMethodName,
+                StepEvaluations: qResult.StepEvaluations,
+                TeacherReviewReasons: qResult.TeacherReviewReasons,
+            DetectedAlternativeMethod: qResult.DetectedAlternativeMethod,
+            DetectedMethodId: qResult.DetectedMethodId,
+            ReferenceId: qResult.ReferenceId,
+            ReferenceVersion: qResult.ReferenceVersion,
+            OverallFeedback: qResult.OverallFeedback,
+            IsAutoGeneratedRubric: qResult.IsAutoGeneratedRubric,
+            WarningMessage: qResult.WarningMessage));
+        }
+
+        assignmentRepository.UpdateAttempt(attempt);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "AI full submission evaluated: AttemptId={AttemptId}, TotalQuestionsEvaluated={Count}",
+            attemptId, resultDtos.Count);
+
+        return new SubmissionAiEvaluationResultDto(attemptId, resultDtos.Count, resultDtos);
+    }
+
+    public async Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
+        Guid assignmentId,
+        CancellationToken cancellationToken = default)
+    {
+        var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
+            currentUser, userRepository, logger, cancellationToken);
+
+        var assignment = await assignmentRepository.GetAssignmentByIdAsync(
+            assignmentId,
+            includeQuestions: true,
+            asNoTracking: true,
+            cancellationToken);
+
+        if (assignment is null || assignment.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy bài thi.");
+        }
+
+        var classEntity = await classRepository.GetByIdAsync(assignment.ClassId, cancellationToken);
+        if (classEntity is null || classEntity.TeacherId != teacher.TeacherId)
+        {
+            throw new ForbiddenException("Bạn không có quyền chấm bài thi của lớp học này.");
+        }
+
+        var submittedAttempts = await assignmentRepository.GetAttemptsByAssignmentIdAsync(
+            assignmentId,
+            includeDetails: true,
+            cancellationToken);
+
+        // Only submitted work is eligible, including previously graded attempts.
+        var targetAttempts = submittedAttempts
+            .Where(at => at.Status is AttemptStatuses.Submitted 
+                or AttemptStatuses.Graded)
+            .ToList();
+
+        var essayQuestions = assignment.Questions
+            .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        var trackingJobId = Guid.NewGuid();
+        if (targetAttempts.Count == 0 || essayQuestions.Count == 0)
+        {
+            EssayBatchJobTracker.Register(trackingJobId, assignmentId, []);
+            return new BatchClassAiGradingResultDto(assignmentId, 0, 0) { TrackingJobId = trackingJobId };
+        }
+
+        var now = DateTime.UtcNow;
+        var totalMessages = 0;
+        var totalEssayQuestionsQueued = 0;
+
+        var expected = new Dictionary<Guid, HashSet<Guid>>();
+        var childJobs = new Dictionary<Guid, Guid>();
+        foreach (var attempt in targetAttempts)
+        {
+            var questionItems = new List<SubmissionEssayGradingQuestionItem>();
+
+            foreach (var essayQ in essayQuestions)
+            {
+                var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
+                var answerText = await ResolveEssayGradingTextAsync(studentAnswer, cancellationToken);
+                var steps = new List<EssayGradingStudentWorkStep>
+                {
+                    new(1, answerText, answerText, 1.0m)
+                };
+
+                var rubricInput = EssayRubricInput.Build(essayQ.Rubric, assignmentId, essayQ.QuestionId);
+
+                questionItems.Add(new SubmissionEssayGradingQuestionItem(
+                    QuestionId: essayQ.QuestionId.ToString(),
+                    MaxPossibleScore: essayQ.Score,
+                    QuestionText: essayQ.Content,
+                    StudentWork: new EssayGradingStudentWork(
+                        SubmissionId: attempt.AttemptId.ToString(),
+                        QuestionId: essayQ.QuestionId.ToString(),
+                        OverallOcrConfidence: 1.0m,
+                        Steps: steps),
+                    Rubric: rubricInput.Rubric,
+                    ReferenceMethod: rubricInput.ReferenceMethod));
+            }
+
+            if (questionItems.Count == 0)
+            {
+                continue;
+            }
+
+            var queueMessage = new SubmissionEssayGradingQueueMessage(
+                SchemaVersion: 1,
+                MessageId: Guid.NewGuid(),
+                JobId: Guid.NewGuid(),
+                JobType: "ai.submission.grading",
+                AssignmentId: assignmentId,
+                SubmissionId: attempt.AttemptId.ToString(),
+                Subject: assignment.Class?.Subject?.SubjectName ?? "Toán",
+                Grade: null,
+                Questions: questionItems);
+
+            var outboxMessage = new OutboxMessage
+            {
+                Id = Guid.NewGuid(),
+                EventType = "EssayGradingRequested",
+                AggregateId = attempt.AttemptId.ToString(),
+                Payload = EssayGradingAiContract.Serialize(queueMessage),
+                Status = OutboxMessageStatus.Pending,
+                CreatedAt = now
+            };
+
+            logger.LogInformation("[BatchGrade] Dispatching submission QueueMessage: {Payload}", outboxMessage.Payload);
+
+            await outboxRepository.AddAsync(outboxMessage, cancellationToken);
+            childJobs[queueMessage.JobId] = attempt.AttemptId;
+            expected[attempt.AttemptId] = questionItems.Select(q => Guid.Parse(q.QuestionId)).ToHashSet();
+            totalMessages++;
+            totalEssayQuestionsQueued += questionItems.Count;
+        }
+
+        EssayBatchJobTracker.Register(trackingJobId, assignmentId, expected, childJobs);
+        try { await unitOfWork.SaveChangesAsync(cancellationToken); }
+        catch
+        {
+            foreach (var attemptId in expected.Keys) EssayBatchJobTracker.Record(trackingJobId, attemptId, [], failed: true);
+            throw;
+        }
+
+        logger.LogInformation(
+            "Batch class AI grading requested for AssignmentId={AssignmentId}, Submissions={SubmissionCount}, Messages={MessageCount}, TotalEssayQueued={EssayQuestionCount}",
+            assignmentId, targetAttempts.Count, totalMessages, totalEssayQuestionsQueued);
+
+        return new BatchClassAiGradingResultDto(assignmentId, totalMessages, totalEssayQuestionsQueued) { TrackingJobId = trackingJobId };
+    }
+
+    public async Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(
+        Guid attemptId,
+        Guid questionId,
+        ConfirmGradeAnswerInput input,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
+            currentUser, userRepository, logger, cancellationToken);
+
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId,
+            includeDetails: true,
+            asNoTracking: false,
+            cancellationToken);
+
+        if (attempt is null || attempt.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy lượt làm bài của học sinh.");
+        }
+
+        var classEntity = await classRepository.GetByIdAsync(attempt.Assignment.ClassId, cancellationToken);
+        if (classEntity is null || classEntity.TeacherId != teacher.TeacherId)
+        {
+            throw new ForbiddenException("Bạn không có quyền chấm bài thi này.");
+        }
+
+        var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId);
+        if (question is null)
+        {
+            throw new NotFoundException("Câu hỏi không thuộc bài thi này.");
+        }
+
+        if (input.FinalScore < 0 || input.FinalScore > question.Score)
+        {
+            throw new BadRequestException($"Điểm không hợp lệ. Điểm phải từ 0 đến {question.Score}.", "INVALID_SCORE");
+        }
+
+        var answer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == questionId);
+        var now = DateTime.UtcNow;
+
+        if (answer is null)
+        {
+            answer = new StudentAnswer
+            {
+                AnswerId = Guid.NewGuid(),
+                AttemptId = attemptId,
+                QuestionId = questionId,
+                AnswerText = string.Empty,
+                Score = input.FinalScore,
+                Feedback = input.FeedbackComment,
+                GradingStatus = GradingStatuses.TeacherConfirmed,
+                GradedBy = input.GradedBy ?? GradedByTypes.TeacherManual
+            };
+            await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
+        }
+        else
+        {
+            answer.Score = input.FinalScore;
+            answer.Feedback = input.FeedbackComment;
+            answer.GradingStatus = GradingStatuses.TeacherConfirmed;
+            answer.GradedBy = input.GradedBy ?? (answer.AiSuggestedScore == input.FinalScore ? GradedByTypes.AiAssistedApproved : GradedByTypes.AiOverridden);
+
+            assignmentRepository.UpdateStudentAnswer(answer);
+        }
+
+        assignmentRepository.UpdateAttempt(attempt);
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Confirmed grade for AttemptId={AttemptId}, QuestionId={QuestionId}, FinalScore={Score}, GradedBy={GradedBy}",
+            attemptId, questionId, input.FinalScore, answer.GradedBy);
+
+        return new StudentSavedAnswerDto(
+            QuestionId: questionId,
+            SelectedOptionId: answer.SelectedOptionId,
+            AnswerText: answer.AnswerText,
+            Score: answer.Score,
+            Feedback: answer.Feedback,
+            AiSuggestedScore: answer.AiSuggestedScore,
+            AiFeedbackJson: answer.AiFeedbackJson,
+            GradingStatus: answer.GradingStatus,
+            GradedBy: answer.GradedBy);
+    }
+
+    public async Task<StudentAttemptResultDto> FinalizeAttemptGradingAsync(
+        Guid attemptId,
+        CancellationToken cancellationToken = default)
+    {
+        var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
+            currentUser, userRepository, logger, cancellationToken);
+
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId,
+            includeDetails: true,
+            asNoTracking: false,
+            cancellationToken);
+
+        if (attempt is null || attempt.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy lượt làm bài của học sinh.");
+        }
+
+        var classEntity = await classRepository.GetByIdAsync(attempt.Assignment.ClassId, cancellationToken);
+        if (classEntity is null || classEntity.TeacherId != teacher.TeacherId)
+        {
+            throw new ForbiddenException("Bạn không có quyền chấm bài thi này.");
+        }
+
+        if (attempt.Assignment.Questions.Where(q => !q.IsDeleted && q.QuestionType == "ESSAY")
+            .Any(q => !attempt.StudentAnswers.Any(a => a.QuestionId == q.QuestionId && a.Score.HasValue
+                && a.GradingStatus == GradingStatuses.TeacherConfirmed)))
+            throw new BadRequestException("Confirm all essay grades before finalizing.");
+        var totalScore = attempt.StudentAnswers.Sum(a => a.Score ?? 0m);
+        var now = DateTime.UtcNow;
+
+        attempt.CompleteGrading(totalScore);
+
+        assignmentRepository.UpdateAttempt(attempt);
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Teacher finalized attempt grading: AttemptId={AttemptId}, TotalScore={TotalScore}",
+            attemptId, totalScore);
+
+        return BuildResultDto(attempt);
+    }
+
     public async Task<TeacherAssignmentGradingDto> GetTeacherGradingAsync(
         Guid assignmentId,
         CancellationToken cancellationToken = default)
@@ -187,8 +682,7 @@ public sealed partial class AssignmentService
                 answer = new StudentAnswer
                 {
                     AttemptId = attempt.AttemptId,
-                    QuestionId = grade.QuestionId,
-                    CreatedAt = DateTime.UtcNow
+                    QuestionId = grade.QuestionId
                 };
                 await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
                 attempt.StudentAnswers.Add(answer);
@@ -200,7 +694,11 @@ public sealed partial class AssignmentService
                 answer.Feedback = string.IsNullOrWhiteSpace(grade.Comment) ? null : grade.Comment.Trim();
             }
 
-            answer.UpdatedAt = DateTime.UtcNow;
+            if (grade.AiSuggestedScore.HasValue) answer.AiSuggestedScore = grade.AiSuggestedScore.Value;
+            if (!string.IsNullOrWhiteSpace(grade.AiFeedbackJson)) answer.AiFeedbackJson = grade.AiFeedbackJson;
+            if (!string.IsNullOrWhiteSpace(grade.GradingStatus)) answer.GradingStatus = grade.GradingStatus;
+            if (!string.IsNullOrWhiteSpace(grade.GradedBy)) answer.GradedBy = grade.GradedBy;
+
             assignmentRepository.UpdateStudentAnswer(answer);
         }
 
@@ -211,7 +709,6 @@ public sealed partial class AssignmentService
                 : input.GeneralComment.Trim();
         }
 
-        attempt.UpdatedAt = DateTime.UtcNow;
 
         var summary = gradingService.SummarizeAttempt(attempt);
         if (summary.PendingEssayCount > 0)
@@ -349,7 +846,11 @@ public sealed partial class AssignmentService
                     AnswerText: answer?.AnswerText,
                     Score: answer?.Score,
                     Comment: answer?.Feedback,
-                    Attachments: MapTeacherGradingAttachments(files));
+                    Attachments: MapTeacherGradingAttachments(files),
+                    AiSuggestedScore: answer?.AiSuggestedScore,
+                    AiFeedbackJson: answer?.AiFeedbackJson,
+                    GradingStatus: answer?.GradingStatus,
+                    GradedBy: answer?.GradedBy);
             }).ToList(),
             FinalScore: summary.FinalScore,
             Subtotal: summary.Subtotal,
@@ -398,4 +899,30 @@ public sealed partial class AssignmentService
 
     private static string OptionLabel(int index)
         => index >= 0 && index < 26 ? ((char)('A' + index)).ToString() : (index + 1).ToString();
+
+    private static decimal NormalizeAiScore(decimal aiSuggestedScore, decimal aiMaxScore, decimal questionScore)
+    {
+        if (questionScore <= 0) return 0m;
+
+        // Nếu AI trả về điểm lớn hơn thang điểm của câu hỏi (thường do AI trả theo thang 10 hoặc thang mặc định khác)
+        if (aiSuggestedScore > questionScore)
+        {
+            var baseMax = aiMaxScore > 0 ? aiMaxScore : 10.0m;
+            var ratio = Math.Clamp(aiSuggestedScore / baseMax, 0m, 1.0m);
+            return Math.Round(ratio * questionScore, 2);
+        }
+
+        return Math.Clamp(Math.Round(aiSuggestedScore, 2), 0m, questionScore);
+    }
+
+    private Task<string> ResolveEssayGradingTextAsync(StudentAnswer? answer, CancellationToken cancellationToken) =>
+        EssayAnswerInput.ResolveAsync(answer, essayGradingAiClient, objectStorageService,
+            storageOptions.Value.BucketName, cancellationToken);
+
+
+}
+
+file static class Extensions
+{
+    public static string Question_Id_Safe(this SubmissionQuestionGradingResultItem _, string qId) => qId;
 }

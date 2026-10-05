@@ -1112,7 +1112,6 @@ Lưu bài giáo viên giao cho một lớp (và tùy chọn gắn buổi học) 
 | IsExam | boolean | `true` = bài kiểm tra; `false` = bài tập thường |
 | AssignmentType | varchar(50) null | Homework, Project, Reading, Quiz, Midterm, Final… |
 | AllowLateSubmission | boolean | Cho phép nộp trễ (thường dùng khi không phải exam timed) |
-| Rubric | text null | Rubric chấm (text/JSON) |
 | AI_Generated | boolean | Có hỗ trợ AI khi tạo |
 | Deadline | timestamptz null | Hạn |
 | DurationMinutes | int null | Thời gian làm bài (phút) — chủ yếu khi `IsExam = true` |
@@ -1218,6 +1217,7 @@ Câu hỏi thuộc một `Assignment` (đặc biệt khi `IsExam = true`; bài t
 | AssignmentId | uuid FK | Bài chứa câu hỏi |
 | QuestionType | varchar(30) | MCQ, Essay, TrueFalse, ShortAnswer… |
 | Content | text | Nội dung câu hỏi |
+| Rubric | text null | Tiêu chí/thang điểm chi tiết dạng JSON cho câu tự luận (ESSAY) |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
 | IsDeleted | boolean | Xóa mềm |
@@ -1341,9 +1341,10 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 | SubmitReason | varchar(30) null | STUDENT_SUBMIT, TIME_EXPIRED; ANTI_CHEAT_VIOLATION giữ tương thích dữ liệu cũ |
 | LastViolationAt | timestamptz null | Thời gian server của vi phạm được tính gần nhất |
 | Score | decimal(5,2) null | Tổng điểm attempt |
-| Status | varchar(30) | InProgress, Submitted, Graded, Expired |
+| Status | varchar(30) | InProgress, Submitted, Graded, Expired, Failed |
 | ConcurrencyToken | uuid | Optimistic concurrency khi lưu đáp án / nộp / hết giờ |
 | TeacherFeedback | text null | Nhận xét chung của GV khi chấm attempt |
+| GradesPublishedAt | timestamptz null | Attempt grade publication timestamp; null before publication |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
@@ -1396,6 +1397,10 @@ Câu trả lời từng câu trong một attempt.
 | SelectedOptionId | uuid FK null | Lựa chọn MCQ |
 | Score | decimal(5,2) null | Điểm câu |
 | Feedback | text null | Nhận xét theo câu |
+| AiSuggestedScore | decimal(5,2) null | AI suggestion, separate from teacher Score |
+| AiFeedbackJson | jsonb null | HTTP camelCase result or async step_evaluations/ai_result; overwritten on re-evaluation |
+| GradingStatus | varchar(50) | UNGRADED (default), AI_SUGGESTED, AI_FAILED, TEACHER_CONFIRMED |
+| GradedBy | varchar(50) null | Teacher decision source (GradedByTypes); async receiver also uses AI marker |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
@@ -1651,7 +1656,8 @@ Lưu **chỉnh sửa của giáo viên** trên từng câu AI (không ghi đè `
 | JobId | uuid FK | Job import |
 | QuestionId | uuid | Id câu trong `result.json` (không phải `AssignmentQuestions.QuestionId`) |
 | Content | text | Nội dung câu đã sửa |
-| QuestionType | varchar(30) | Thường `MCQ` |
+| QuestionType | varchar(30) | Thường `MCQ`, `ESSAY` |
+| Rubric | text null | JSON Rubric chấm tự luận được điều chỉnh trong quá trình review |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
 | ChoicesJson | text | JSON options: OptionId, Content, IsCorrect, OrderIndex |
@@ -2506,6 +2512,88 @@ ON "AIUsageLimits"("UserId", "Month", "Year") WHERE "IsDeleted" = false;
 
 ---
 
+## 14.3 KnowledgeChunks
+
+### Mục đích
+
+Lưu trữ các đoạn tri thức chuẩn hóa (Sách giáo khoa, lời giải mẫu, phương pháp giải, rubric chấm thi) phục vụ RAG và AI Essay Grading.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| Id | uuid PK | Khóa chính (gen_random_uuid()) |
+| Content | text | Nội dung chunk tri thức |
+| ContentHash | varchar(64) | SHA-256 hash của content |
+| RawTextHash | varchar(64) | SHA-256 hash của raw text gốc |
+| Metadata | jsonb | Metadata mở rộng (chuẩn hóa LaTeX, problem/solution hash) |
+| DocType | varchar(50) null | Loại tài liệu (Textbook, Solution, Rubric, ...) |
+| Subject | varchar(50) null | Môn học (Toán, Lý, Hóa, ...) |
+| Grade | int null | Khối lớp (6–12) |
+| IsVerified | boolean | Tri thức đã được kiểm duyệt |
+| GovernanceStatus | varchar(50) | Trạng thái kiểm duyệt (approved, pending, ...) |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz | Thời điểm cập nhật |
+
+### Quan hệ
+
+```text
+KnowledgeChunks (1) ---- (N) KnowledgeChunkEmbeddings
+```
+
+### Index
+
+```sql
+CREATE INDEX idx_knowledge_chunks_doc_type ON "knowledge_chunks"("DocType");
+CREATE INDEX idx_knowledge_chunks_subject_grade ON "knowledge_chunks"("Subject", "Grade");
+CREATE INDEX idx_knowledge_chunks_content_hash ON "knowledge_chunks"("ContentHash");
+CREATE INDEX idx_knowledge_chunks_raw_text_hash ON "knowledge_chunks"("RawTextHash");
+CREATE INDEX idx_knowledge_chunks_metadata_gin ON "knowledge_chunks" USING gin ("Metadata");
+```
+
+---
+
+## 14.4 KnowledgeChunkEmbeddings
+
+### Mục đích
+
+Hỗ trợ cơ chế **Dual-Indexing & Zero-Downtime Embedding Migration**. Cho phép 1 chunk có thể liên kết nhiều vector theo từng phiên bản embedding model (`embed-v1`, `embed-v2`, ...) và số chiều vector tương ứng.
+
+### Fields
+
+| Field | Type | Description |
+|---|---|---|
+| Id | uuid PK | Khóa chính (gen_random_uuid()) |
+| KnowledgeChunkId | uuid FK | Liên kết tới `knowledge_chunks` |
+| EmbeddingVersion | varchar(50) | Phiên bản vector (embed-v1, embed-v2, ...) |
+| ModelName | varchar(100) | Tên mô hình (voyage-4, text-embedding-3-large, ...) |
+| Dimensions | int | Số chiều vector (1024, 1536, 3072, ...) |
+| Embedding | vector null | Vector embedding lưu trữ trong PostgreSQL pgvector |
+| CreatedAt | timestamptz | Thời điểm tạo |
+| UpdatedAt | timestamptz | Thời điểm cập nhật |
+
+### Quan hệ
+
+```text
+KnowledgeChunks (1) ---- (N) KnowledgeChunkEmbeddings (Cascade Delete)
+```
+
+### Index
+
+```sql
+CREATE UNIQUE INDEX ux_knowledge_chunk_embeddings_chunk_version 
+ON "knowledge_chunk_embeddings" ("KnowledgeChunkId", "EmbeddingVersion");
+
+CREATE INDEX idx_knowledge_chunk_embeddings_version_model 
+ON "knowledge_chunk_embeddings" ("EmbeddingVersion", "ModelName");
+
+CREATE INDEX idx_knowledge_chunk_embeddings_hnsw 
+ON "knowledge_chunk_embeddings" USING hnsw ("Embedding" vector_cosine_ops)
+WITH (m = 16, ef_construction = 64);
+```
+
+---
+
 # 15. Audit Log
 
 ## 15.1 ActivityLogs
@@ -3100,6 +3188,8 @@ Các bảng đã bổ sung cho kho bài tập và chống gian lận: `Assignmen
 - NotificationTemplates
 - AIRequests
 - AIUsageLimits
+- KnowledgeChunks
+- KnowledgeChunkEmbeddings
 - ActivityLogs
 
 ---
@@ -3240,3 +3330,11 @@ Sequence PostgreSQL `SubscriptionOrderCodes`: bigint, bắt đầu 1000000000, t
 - Transaction Read Committed + khóa TeacherProfiles FOR UPDATE tuần tự hóa việc ghi đơn/cấp kỳ theo giáo viên. Giao dịch và kỳ sử dụng được commit cùng nhau; unique index bảo vệ việc cấp trùng.
 
 Chi tiết API và vận hành: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).
+
+## Essay grading schema reconciliation (2026-10-04)
+
+Rubrics are stored on `AssignmentQuestions.Rubric`, not `Assignments.Rubric` (MoveRubricToAssignmentQuestion/RemoveRubricFromAssignmentsTable migrations). Import review stores them on `ExamImportQuestionCorrections.Rubric`. Dispatch normalizes scope from the containing entities; it does not repair historical JSON.
+
+`AssignmentAttempts.GradesPublishedAt` is introduced by `20261002173131_AddAttemptGradesPublishedAt`; deploy must apply this migration. AI fields on StudentAnswers have earlier migrations. The text/OCR correction adds no columns, tables or seed data and requires no seed-version bump.
+
+Existing `AnswerText` preserves authored content; non-deleted StudentAnswerAttachments preserve source images. Grading combines real text with image OCR and ignores the legacy missing-answer placeholder. `AiFeedbackJson` stores the latest suggestion, not all prior batch/HTTP payloads. AI suggestions, teacher confirmation and grade publication are separate. See [essay grading contract](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md).

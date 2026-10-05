@@ -28,7 +28,8 @@ public sealed record ExamImportReviewQuestionResponse(
     string? ImageKey = null,
     string? ImageUrl = null,
     IReadOnlyList<Guid>? SourceBlockIds = null,
-    int? PageNumber = null);
+    int? PageNumber = null,
+    string? Rubric = null);
 
 public sealed record ExamImportReviewChoiceResponse(
     Guid OptionId,
@@ -49,7 +50,8 @@ public sealed record UpdateExamImportQuestionRequest(
     decimal? Score,
     int? OrderIndex,
     string? Explanation,
-    IReadOnlyList<UpdateExamImportChoiceRequest> Choices);
+    IReadOnlyList<UpdateExamImportChoiceRequest> Choices,
+    string? Rubric = null);
 
 public sealed record UpdateExamImportChoiceRequest(
     Guid? OptionId,

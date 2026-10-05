@@ -37,5 +37,6 @@ public sealed record CalendarSessionDto(
     string? MeetingLink,
     string Status,
     bool IsFocused,
-    bool IsMuted
+    bool IsMuted,
+    string? MyAttendanceStatus
 );
