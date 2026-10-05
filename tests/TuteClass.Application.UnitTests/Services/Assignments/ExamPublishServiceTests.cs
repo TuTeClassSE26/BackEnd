@@ -12,6 +12,7 @@ using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Application.UnitTests.TestHelpers;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
@@ -32,6 +33,7 @@ public sealed class ExamPublishServiceTests
     private readonly Mock<IUnitOfWork> _unitOfWorkMock = new();
     private readonly Mock<IObjectStorageService> _objectStorageServiceMock = new();
     private readonly Mock<IEssayGradingAiClient> _essayGradingAiClientMock = new();
+    private readonly Mock<IOutboxRepository> _outboxRepositoryMock = new();
     private readonly IOptions<ObjectStorageOptions> _storageOptions = Options.Create(new ObjectStorageOptions
     {
         BucketName = "test-bucket"
@@ -57,12 +59,17 @@ public sealed class ExamPublishServiceTests
             .Setup(u => u.BeginTransactionAsync(It.IsAny<CancellationToken>()))
             .ReturnsAsync(transactionMock.Object);
 
+        _outboxRepositoryMock
+            .Setup(r => r.AddAsync(It.IsAny<OutboxMessage>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+
         _service = AssignmentServiceFactory.Create(
             _currentUserMock.Object,
             _userRepositoryMock.Object,
             _assignmentRepositoryMock.Object,
             scheduleRepository: _scheduleRepositoryMock.Object,
             examImportJobRepository: _jobRepositoryMock.Object,
+            outboxRepository: _outboxRepositoryMock.Object,
             essayGradingAiClient: _essayGradingAiClientMock.Object,
             unitOfWork: _unitOfWorkMock.Object,
             objectStorageService: _objectStorageServiceMock.Object,
@@ -278,8 +285,6 @@ public sealed class ExamPublishServiceTests
             .Callback<Assignment, CancellationToken>((assignment, _) => stored = assignment);
         _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(It.IsAny<Guid>(), true, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync(() => stored);
-        _essayGradingAiClientMock.Setup(c => c.IngestOfficialRubricAsync(It.IsAny<IngestOfficialRubricAiRequest>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(true);
         await _service.SaveExamImportDraftAsync(job.JobId);
         const string teacherRubric = "{\"isOfficial\":true,\"finalAnswer\":\"Teacher revision\"}";
         stored!.Questions.Single().Rubric = teacherRubric;
@@ -288,7 +293,13 @@ public sealed class ExamPublishServiceTests
         await _service.PublishExamAsync(job.JobId, DefaultInput(job.SessionId));
         stored.Questions.Single().Rubric.Should().Be(teacherRubric);
         _essayGradingAiClientMock.Verify(c => c.IngestOfficialRubricAsync(
-            It.Is<IngestOfficialRubricAiRequest>(r => r.QuestionId == questionId.ToString()), It.IsAny<CancellationToken>()), Times.Once);
+            It.IsAny<IngestOfficialRubricAiRequest>(), It.IsAny<CancellationToken>()), Times.Never);
+        _outboxRepositoryMock.Verify(r => r.AddAsync(
+            It.Is<OutboxMessage>(m =>
+                m.EventType == OfficialRubricIngestAiContract.EventType
+                && m.AggregateId == questionId.ToString()
+                && m.Payload.Contains("Teacher revision", StringComparison.Ordinal)),
+            It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -347,7 +358,7 @@ public sealed class ExamPublishServiceTests
     }
 
     [Fact]
-    public async Task PublishExam_WithRubric_RetriesAiIngestBeforePersistingPublishedAssignment()
+    public async Task PublishExam_WithRubric_QueuesOfficialRubricIngestOutboxWithoutBlockingPublish()
     {
         var jobId = Guid.NewGuid();
         var sessionId = Guid.NewGuid();
@@ -370,20 +381,21 @@ public sealed class ExamPublishServiceTests
             SampleAiResultWithEssayQuestion(questionId),
             [EssayRubricCorrection(jobId, questionId)]);
 
-        var attempt = 0;
-        _essayGradingAiClientMock
-            .Setup(client => client.IngestOfficialRubricAsync(
-                It.IsAny<IngestOfficialRubricAiRequest>(),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(() => ++attempt >= 3);
-
         await _service.PublishExamAsync(jobId, DefaultInput(sessionId));
 
         _essayGradingAiClientMock.Verify(
             client => client.IngestOfficialRubricAsync(
                 It.IsAny<IngestOfficialRubricAiRequest>(),
                 It.IsAny<CancellationToken>()),
-            Times.Exactly(3));
+            Times.Never);
+        _outboxRepositoryMock.Verify(
+            repository => repository.AddAsync(
+                It.Is<OutboxMessage>(message =>
+                    message.EventType == OfficialRubricIngestAiContract.EventType
+                    && message.AggregateId == questionId.ToString()
+                    && message.Status == OutboxMessageStatus.Pending),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
         _assignmentRepositoryMock.Verify(
             repository => repository.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()),
             Times.Once);
@@ -391,7 +403,7 @@ public sealed class ExamPublishServiceTests
     }
 
     [Fact]
-    public async Task PublishExam_WithRubric_WhenAiIngestFails_DoesNotPersistPublishedAssignment()
+    public async Task PublishExam_WithRubric_DoesNotFailPublishWhenAiIngestIsDeferredToOutbox()
     {
         var jobId = Guid.NewGuid();
         var sessionId = Guid.NewGuid();
@@ -419,13 +431,24 @@ public sealed class ExamPublishServiceTests
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(false);
 
-        var act = () => _service.PublishExamAsync(jobId, DefaultInput(sessionId));
+        var result = await _service.PublishExamAsync(jobId, DefaultInput(sessionId));
 
-        await act.Should().ThrowAsync<ServiceUnavailableException>();
+        result.Status.Should().Be(AssignmentStatuses.Published);
+        job.Status.Should().Be(ExamImportStatus.Published);
+        _essayGradingAiClientMock.Verify(
+            client => client.IngestOfficialRubricAsync(
+                It.IsAny<IngestOfficialRubricAiRequest>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
         _assignmentRepositoryMock.Verify(
             repository => repository.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()),
-            Times.Never);
-        _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+            Times.Once);
+        _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.AtLeastOnce);
+        _outboxRepositoryMock.Verify(
+            repository => repository.AddAsync(
+                It.Is<OutboxMessage>(message => message.EventType == OfficialRubricIngestAiContract.EventType),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
     }
 
     [Fact]
