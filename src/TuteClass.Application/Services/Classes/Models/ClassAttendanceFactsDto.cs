@@ -5,3 +5,8 @@ public sealed record PresentAttendancePairDto(Guid StudentId, Guid SessionId);
 public sealed record ClassAttendanceFactsDto(
     IReadOnlyList<CompletedAttendanceSessionDto> Sessions,
     IReadOnlyList<PresentAttendancePairDto> PresentPairs);
+
+public sealed record StudentSessionAttendanceDto(
+    DateTime StartDateTime,
+    DateTime EndDateTime,
+    string? AttendanceStatus);

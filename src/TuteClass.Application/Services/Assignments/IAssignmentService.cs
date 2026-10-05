@@ -42,6 +42,11 @@ public interface IAssignmentService
         Guid classId,
         CancellationToken cancellationToken = default);
 
+    Task<StudentDashboardDto> GetStudentDashboardAsync(
+        Guid? classId,
+        string? range,
+        CancellationToken cancellationToken = default);
+
     Task<StudentExamDetailDto> GetExamDetailAsync(Guid examId, CancellationToken cancellationToken = default);
 
     Task<StudentAttemptStartDto> StartAttemptAsync(Guid examId, CancellationToken cancellationToken = default);
