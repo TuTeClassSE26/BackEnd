@@ -22,9 +22,12 @@ public static class NotificationRecipientPolicy
                 => snapshot.ToList(),
             NotificationEventTypes.ScheduleCreated or NotificationEventTypes.ScheduleUpdated
                 or NotificationEventTypes.ScheduleCancelled or NotificationEventTypes.ScheduleRestored
-                or NotificationEventTypes.AssignmentPublished
+                or NotificationEventTypes.ScheduleDeleted
+                or NotificationEventTypes.AssignmentPublished or NotificationEventTypes.AssignmentDueSoon
+                or NotificationEventTypes.AssignmentGraded or NotificationEventTypes.AttendanceAbsenceWarning
                 => Intersect(snapshot, activeStudentUserIds),
-            NotificationEventTypes.SubmissionSubmitted
+            NotificationEventTypes.SubmissionSubmitted or NotificationEventTypes.AssignmentDeadlinePassed
+                or NotificationEventTypes.AttendanceAbsenceExceeded
                 => Intersect(snapshot, teacherUserId is null ? [] : [teacherUserId.Value]),
             NotificationEventTypes.ChatMentioned
                 => snapshot.ToList(),

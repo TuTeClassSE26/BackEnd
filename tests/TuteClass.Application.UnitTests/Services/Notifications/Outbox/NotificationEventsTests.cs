@@ -1,5 +1,6 @@
 using FluentAssertions;
 using TuteClass.Application.Services.Notifications.Outbox;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.UnitTests.Services.Notifications.Outbox;
 
@@ -168,6 +169,95 @@ public sealed class NotificationEventsTests
 
         body.Should().Be(
             "Bài \"Kiểm tra 15p\" đã được giao cho buổi 12:00–13:30 Thứ 6 11/09/2026, hạn nộp 23:59 12/09/2026.");
+    }
+
+    [Fact]
+    public void ScheduleChanged_WithSession_PointsToSession()
+    {
+        var classId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+
+        var command = NotificationEvents.ScheduleChanged(
+            NotificationEventTypes.ScheduleUpdated, "key", classId, ClassName, [Guid.NewGuid()], "t", "s", sessionId);
+
+        command.RelatedEntityType.Should().Be("ClassSession");
+        command.RelatedEntityId.Should().Be(sessionId);
+        command.ClassId.Should().Be(classId);
+    }
+
+    [Fact]
+    public void ScheduleChanged_WithoutSession_PointsToClass()
+    {
+        var classId = Guid.NewGuid();
+
+        var command = NotificationEvents.ScheduleChanged(
+            NotificationEventTypes.ScheduleDeleted, "key", classId, ClassName, [Guid.NewGuid()], "t", "s");
+
+        command.RelatedEntityType.Should().Be("Class");
+        command.RelatedEntityId.Should().Be(classId);
+    }
+
+    [Fact]
+    public void AssignmentDueSoon_KeyChangesWithDeadline()
+    {
+        var assignmentId = Guid.NewGuid();
+        var first = NotificationEvents.AssignmentDueSoon(
+            assignmentId, Guid.NewGuid(), ClassName, "Bài 1", Utc(2026, 9, 12, 16, 59), [Guid.NewGuid()]);
+        var moved = NotificationEvents.AssignmentDueSoon(
+            assignmentId, Guid.NewGuid(), ClassName, "Bài 1", Utc(2026, 9, 13, 16, 59), [Guid.NewGuid()]);
+
+        first.OperationKey.Should().NotBe(moved.OperationKey);
+        first.Category.Should().Be(NotificationCategory.Assignment);
+        first.RelatedEntityType.Should().Be("Assignment");
+        first.Summary.Should().Contain("23:59 12/09/2026");
+    }
+
+    [Fact]
+    public void AssignmentDeadlinePassed_SummaryShowsSubmittedOverTotal()
+    {
+        var command = NotificationEvents.AssignmentDeadlinePassed(
+            Guid.NewGuid(), Guid.NewGuid(), ClassName, "Bài 1", Utc(2026, 9, 12, 16, 59), 7, 12, Guid.NewGuid());
+
+        command.Summary.Should().Contain("7/12 học sinh đã làm bài");
+        command.Category.Should().Be(NotificationCategory.Submission);
+        command.RelatedEntityType.Should().Be("Assignment");
+    }
+
+    [Fact]
+    public void AssignmentGraded_PointsToAttemptResult()
+    {
+        var attemptId = Guid.NewGuid();
+        var command = NotificationEvents.AssignmentGraded(attemptId, Guid.NewGuid(), ClassName, "Bài 1", Guid.NewGuid());
+
+        command.Category.Should().Be(NotificationCategory.Result);
+        command.RelatedEntityType.Should().Be("AssignmentAttempt");
+        command.RelatedEntityId.Should().Be(attemptId);
+        command.OperationKey.Should().Be($"assignment.graded:{attemptId:D}");
+    }
+
+    [Fact]
+    public void AttendanceAbsenceWarning_KeyedPerMilestone()
+    {
+        var classStudentId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var at10 = NotificationEvents.AttendanceAbsenceWarning(classStudentId, classId, ClassName, 10, 2, 20, Guid.NewGuid());
+        var at15 = NotificationEvents.AttendanceAbsenceWarning(classStudentId, classId, ClassName, 15, 3, 20, Guid.NewGuid());
+
+        at10.OperationKey.Should().NotBe(at15.OperationKey);
+        at10.Category.Should().Be(NotificationCategory.Attendance);
+        at10.Summary.Should().Be("Bạn đã nghỉ 2/20 buổi của lớp Toán Demo.");
+    }
+
+    [Fact]
+    public void AttendanceAbsenceExceeded_PointsToStudentProfile()
+    {
+        var studentId = Guid.NewGuid();
+        var command = NotificationEvents.AttendanceAbsenceExceeded(
+            Guid.NewGuid(), studentId, Guid.NewGuid(), ClassName, "Nguyễn An", 6, 20, Guid.NewGuid());
+
+        command.RelatedEntityType.Should().Be("Student");
+        command.RelatedEntityId.Should().Be(studentId);
+        command.Summary.Should().Be("Nguyễn An đã nghỉ 6/20 buổi của lớp Toán Demo.");
     }
 
     private static DateTime Utc(int year, int month, int day, int hour, int minute)

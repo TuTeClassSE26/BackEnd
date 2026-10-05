@@ -8,7 +8,7 @@ public sealed partial class AssignmentService
 {
     private async Task<StudentAttemptResultDto> BuildVisibleResultAsync(AssignmentAttempt attempt, CancellationToken cancellationToken)
     {
-        var allSubmitted = await assignmentRepository.HaveAllStudentsSubmittedAsync(attempt.AssignmentId, attempt.Assignment.ClassId, cancellationToken);
+        var allSubmitted = await AreScoresReleasableAsync(attempt.Assignment, cancellationToken);
         var allowViewScore = await assignmentRepository.IsClassScoreVisibleAsync(attempt.Assignment.ClassId, cancellationToken);
         var showScores = allSubmitted && allowViewScore && attempt.Status == AttemptStatuses.Graded;
         var result = BuildResultDto(attempt);
