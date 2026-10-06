@@ -65,7 +65,8 @@ public class KnowledgeChunkConfiguration : IEntityTypeConfiguration<KnowledgeChu
             .HasDatabaseName("idx_knowledge_chunks_metadata_gin");
 
         builder.HasIndex(x => x.ContentHash)
-            .HasDatabaseName("idx_knowledge_chunks_content_hash");
+            .IsUnique()
+            .HasDatabaseName("uq_knowledge_chunks_content_hash");
 
         builder.HasIndex(x => x.RawTextHash)
             .HasDatabaseName("idx_knowledge_chunks_raw_text_hash");

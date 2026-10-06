@@ -16,6 +16,16 @@ public sealed class EssayGradingRabbitMqConsumer(
     ILogger<EssayGradingRabbitMqConsumer> logger) : BackgroundService
 {
     private const string RetryCountHeader = "x-retry-count";
+    private static readonly string[] EventRoutingKeys =
+    [
+        EssayGradingAiContract.ProgressRoutingKey,
+        EssayGradingAiContract.CompletedRoutingKey,
+        EssayGradingAiContract.FailedRoutingKey,
+        EssayGradingAiContract.RubricBatchCompletedRoutingKey,
+        EssayGradingAiContract.RubricBatchFailedRoutingKey,
+        EssayGradingAiContract.SubmissionGradingCompletedRoutingKey,
+        EssayGradingAiContract.SubmissionGradingFailedRoutingKey
+    ];
     private IModel? _channel;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -58,7 +68,7 @@ public sealed class EssayGradingRabbitMqConsumer(
                     "Essay grading consumer is listening: Queue={Queue}, Exchange={Exchange}, Binding={Binding}",
                     options.Value.EssayGradingEventQueueName,
                     options.Value.EventExchangeName,
-                    options.Value.EssayGradingEventRoutingKey);
+                    string.Join(", ", EventRoutingKeys));
 
                 await channelClosed.Task.WaitAsync(stoppingToken);
             }
@@ -126,7 +136,9 @@ public sealed class EssayGradingRabbitMqConsumer(
 
             if (isPermanent || retryCount >= options.Value.ConsumerMaxRetryCount)
             {
-                var deadLetterReason = isPermanent ? "PERMANENT_SCHEMA_OR_PARSE_ERROR" : "MAX_RETRIES_EXCEEDED";
+                var deadLetterReason = ex is NotSupportedException
+                    ? "UNSUPPORTED_ROUTING_KEY"
+                    : isPermanent ? "PERMANENT_SCHEMA_OR_PARSE_ERROR" : "MAX_RETRIES_EXCEEDED";
                 await RepublishThenAckAsync(
                     consumerChannel,
                     delivery,
@@ -204,11 +216,18 @@ public sealed class EssayGradingRabbitMqConsumer(
         channel.ExchangeDeclare(settings.DeadLetterExchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
 
         channel.QueueDeclare(settings.EssayGradingEventQueueName, durable: true, exclusive: false, autoDelete: false, arguments: null);
-        channel.QueueBind(settings.EssayGradingEventQueueName, settings.EventExchangeName, settings.EssayGradingEventRoutingKey);
-        channel.QueueBind(settings.EssayGradingEventQueueName, settings.EventExchangeName, EssayGradingAiContract.RubricBatchCompletedRoutingKey);
-        channel.QueueBind(settings.EssayGradingEventQueueName, settings.CommandExchangeName, EssayGradingAiContract.RubricBatchCompletedRoutingKey);
-        channel.QueueBind(settings.EssayGradingEventQueueName, settings.EventExchangeName, EssayGradingAiContract.SubmissionGradingCompletedRoutingKey);
-        channel.QueueBind(settings.EssayGradingEventQueueName, settings.CommandExchangeName, EssayGradingAiContract.SubmissionGradingCompletedRoutingKey);
+        // Durable queues retain bindings; remove the previous wildcard and command-exchange bindings.
+        foreach (var legacyPattern in new[] { EssayGradingAiContract.EventBindingPattern, settings.EssayGradingEventRoutingKey }.Distinct())
+        {
+            channel.QueueUnbind(settings.EssayGradingEventQueueName, settings.EventExchangeName, legacyPattern, null);
+        }
+        channel.ExchangeDeclare(settings.CommandExchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
+        foreach (var routingKey in EventRoutingKeys)
+        {
+            channel.QueueUnbind(settings.EssayGradingEventQueueName, settings.CommandExchangeName, routingKey, null);
+            channel.QueueBind(settings.EssayGradingEventQueueName, settings.EventExchangeName, routingKey);
+        }
+        channel.QueueUnbind(settings.EssayGradingEventQueueName, settings.CommandExchangeName, EssayGradingAiContract.EventBindingPattern, null);
 
         channel.QueueDeclare(
             settings.EssayGradingEventRetryQueueName,
@@ -220,7 +239,14 @@ public sealed class EssayGradingRabbitMqConsumer(
                 ["x-message-ttl"] = settings.ConsumerRetryDelayMilliseconds,
                 ["x-dead-letter-exchange"] = settings.EventExchangeName
             });
-        channel.QueueBind(settings.EssayGradingEventRetryQueueName, settings.RetryExchangeName, settings.EssayGradingEventRoutingKey);
+        foreach (var legacyPattern in new[] { EssayGradingAiContract.EventBindingPattern, settings.EssayGradingEventRoutingKey }.Distinct())
+        {
+            channel.QueueUnbind(settings.EssayGradingEventRetryQueueName, settings.RetryExchangeName, legacyPattern, null);
+        }
+        foreach (var routingKey in EventRoutingKeys)
+        {
+            channel.QueueBind(settings.EssayGradingEventRetryQueueName, settings.RetryExchangeName, routingKey);
+        }
 
         channel.QueueDeclare(
             settings.EssayGradingEventDeadLetterQueueName,
@@ -228,7 +254,11 @@ public sealed class EssayGradingRabbitMqConsumer(
             exclusive: false,
             autoDelete: false,
             arguments: null);
-        channel.QueueBind(settings.EssayGradingEventDeadLetterQueueName, settings.DeadLetterExchangeName, settings.EssayGradingEventRoutingKey);
+        // Include unsupported keys within these families without capturing exam-import dead letters.
+        foreach (var pattern in new[] { "essay.grading.#", "rubric.generate.batch.#", "submission.grading.#" })
+        {
+            channel.QueueBind(settings.EssayGradingEventDeadLetterQueueName, settings.DeadLetterExchangeName, pattern);
+        }
 
         channel.BasicQos(prefetchSize: 0, prefetchCount: settings.ConsumerPrefetchCount, global: false);
     }

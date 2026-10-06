@@ -176,7 +176,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ContentHash")
-                        .HasDatabaseName("idx_knowledge_chunks_content_hash");
+                        .IsUnique()
+                        .HasDatabaseName("uq_knowledge_chunks_content_hash");
 
                     b.HasIndex("DocType")
                         .HasDatabaseName("idx_knowledge_chunks_doc_type");
@@ -1252,6 +1253,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Rubric")
+                        .HasColumnType("text");
 
                     b.Property<decimal>("Score")
                         .HasPrecision(5, 2)
