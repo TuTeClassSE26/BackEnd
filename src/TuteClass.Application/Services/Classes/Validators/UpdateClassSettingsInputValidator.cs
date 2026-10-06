@@ -64,6 +64,11 @@ public sealed class UpdateClassSettingsInputValidator : AbstractValidator<Update
             .NotNull()
             .WithMessage("Settings are required.");
 
+        RuleFor(x => x.Settings.TuitionCycleMonths).InclusiveBetween(1, 120).When(x => x.Settings is not null);
+        RuleFor(x => x.Settings.TuitionCycleSessions).InclusiveBetween(1, 10000).When(x => x.Settings is not null);
+        RuleFor(x => x.Settings.TuitionStartMonth).InclusiveBetween(1, 12).When(x => x.Settings is not null);
+        RuleFor(x => x.FeeAmount).Must(x => decimal.Truncate(x) == x && x <= 9999999999m);
+
         RuleFor(x => x.Settings.SessionDurationMinutes)
             .InclusiveBetween(
                 TeachingScheduleDefaults.MinSessionDurationMinutes,

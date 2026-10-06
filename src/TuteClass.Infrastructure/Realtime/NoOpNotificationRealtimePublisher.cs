@@ -4,6 +4,8 @@ namespace TuteClass.Infrastructure.Realtime;
 
 public sealed class NoOpNotificationRealtimePublisher : INotificationRealtimePublisher
 {
+    public Task PublishTuitionChangedAsync(Guid userId, Guid classId, CancellationToken cancellationToken = default) => Task.CompletedTask;
+
     public Task PublishInboxChangedAsync(
         Guid userId,
         Guid eventId,

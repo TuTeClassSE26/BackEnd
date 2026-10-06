@@ -7,6 +7,9 @@
 // No backend entity, migration or live database has been changed.
 // PostgreSQL aliases: timestamptz = timestamp with time zone; varchar(n) = character varying(n).
 // Source: ApplicationDbContextModelSnapshot.cs, migration 20260917055731_DropChatNotificationPreferences.
+// Tuition/ClassSettings fields and the tuition-payment index were synchronized with
+// 20261005165148_AddTuitionSettlement and 20261005201227_AddSessionTuitionCycles on 2026-10-06;
+// other modules retain their existing projection.
 //
 // CANVAS LAYOUT (guidance only; DBML does not store table coordinates or line bend points):
 // Put Identity near Classes and Chat, not at the opposite edge of the canvas.
@@ -345,6 +348,9 @@ Table ClassSettings [headercolor: #475569] {
   AllowStudentViewGrades boolean [not null]
   RequireStudentApproval boolean [not null]
   SessionDurationMinutes integer [not null]
+  TuitionCycleMonths integer [not null, default: 1, note: 'Monthly: positive integer 1..120']
+  TuitionCycleSessions integer [not null, default: 8, note: 'PerSession: positive integer 1..10000; bill when class completes cycle']
+  TuitionStartMonth integer [not null, default: 1]
 }
 
 Table ClassInvitations [headercolor: #475569] {
@@ -863,7 +869,15 @@ Table TuitionInvoices [headercolor: #475569] {
   Amount numeric(12,2) [not null]
   DueDate timestamptz [not null]
   Month integer [not null]
-  Status varchar(30) [not null]
+  PeriodMonths integer [not null, default: 1]
+  PeriodStart timestamptz [not null]
+  PeriodEnd timestamptz [not null]
+  PeriodNumber integer [not null, default: 1]
+  CycleSessions integer [not null, default: 0]
+  FeeType varchar(30) [not null]
+  UnitAmount numeric(12,2) [not null]
+  Units integer [not null]
+  Status varchar(30) [not null, note: 'Unpaid, Pending, Paid; overdue is derived from DueDate']
   Year integer [not null]
   CreatedAt timestamptz [not null]
   DeletedAt timestamptz
@@ -873,7 +887,7 @@ Table TuitionInvoices [headercolor: #475569] {
 
   indexes {
     (StudentId, ClassId, Month, Year)
-    (ClassId, StudentId, Month, Year) [name: 'UX_TuitionInvoices_ClassId_StudentId_Month_Year', unique]
+    (ClassId, StudentId, PeriodStart) [name: 'UX_TuitionInvoices_ClassId_StudentId_PeriodStart', unique, note: 'Partial: IsDeleted = false']
   }
 }
 
@@ -884,6 +898,14 @@ Table TuitionPayments [headercolor: #475569] {
   Note text
   PaidAt timestamptz [not null]
   PaymentMethod varchar(50) [not null]
+  Status varchar(30) [not null, note: 'Pending, Confirmed, Rejected']
+  ReportedByUserId uuid [not null, note: 'Business audit, not a database FK']
+  ReviewedByUserId uuid [note: 'Business audit, not a database FK']
+  ReviewedAt timestamptz
+  BankBin varchar(6)
+  BankAccountNumber varchar(50)
+  BankAccountHolderName varchar(255)
+  TransferContent varchar(25)
   CreatedAt timestamptz [not null]
   DeletedAt timestamptz
   DeletedByUserId uuid
@@ -891,7 +913,7 @@ Table TuitionPayments [headercolor: #475569] {
   UpdatedAt timestamptz
 
   indexes {
-    InvoiceId
+    InvoiceId [name: 'IX_TuitionPayments_InvoiceId', unique, note: 'Partial index: IsDeleted = false AND Status IN (Pending, Confirmed); DBML cannot enforce this predicate']
   }
 }
 

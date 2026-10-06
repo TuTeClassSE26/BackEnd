@@ -5,4 +5,7 @@ public record ClassSettingsDto(
     bool AllowStudentLeave,
     bool AllowStudentViewGrades,
     bool AllowFeedActivity,
-    int SessionDurationMinutes);
+    int SessionDurationMinutes,
+    int TuitionCycleMonths = 1,
+    int TuitionStartMonth = 1,
+    int TuitionCycleSessions = 8);

@@ -351,19 +351,11 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
             await operation(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
-        catch (DbUpdateException exception) when (IsSerializationFailure(exception.InnerException))
+        catch (Exception exception) when (IsSerializationFailure(exception))
         {
             await transaction.RollbackAsync(cancellationToken);
             throw new TransactionConflictException(
-                "The transaction conflicted with another schedule update.",
-                exception);
-        }
-        catch (PostgresException exception) when (
-            exception.SqlState is PostgresErrorCodes.SerializationFailure or PostgresErrorCodes.DeadlockDetected)
-        {
-            await transaction.RollbackAsync(cancellationToken);
-            throw new TransactionConflictException(
-                "The transaction conflicted with another schedule update.",
+                "Dữ liệu vừa được cập nhật bởi thao tác khác. Vui lòng tải lại và kiểm tra trạng thái.",
                 exception);
         }
         catch
@@ -402,10 +394,13 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
         } && string.Equals(actualConstraintName, constraintName, StringComparison.Ordinal);
 
     private static bool IsSerializationFailure(Exception? exception)
-        => exception is PostgresException
-        {
-            SqlState: PostgresErrorCodes.SerializationFailure or PostgresErrorCodes.DeadlockDetected
-        };
+    {
+        // Npgsql's execution strategy can wrap DbUpdateException in InvalidOperationException.
+        for (var current = exception; current is not null; current = current.InnerException)
+            if (current is PostgresException { SqlState: PostgresErrorCodes.SerializationFailure or PostgresErrorCodes.DeadlockDetected })
+                return true;
+        return false;
+    }
 
     private sealed class EfTransactionAdapter(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction) : IApplicationTransaction
     {

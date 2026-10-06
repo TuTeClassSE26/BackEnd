@@ -9,6 +9,29 @@ public sealed class CreateClassInputValidatorTests
 {
     private readonly CreateClassInputValidator _validator = new();
 
+    [Theory]
+    [InlineData("{\"tuitionCycleMonths\":2.5}")]
+    [InlineData("{\"tuitionCycleSessions\":3.3}")]
+    public void FractionalCycles_CannotDeserializeToIntegerContract(string json)
+    {
+        var options = new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        FluentActions.Invoking(() => System.Text.Json.JsonSerializer.Deserialize<ClassSettingsInput>(json, options))
+            .Should().Throw<System.Text.Json.JsonException>();
+    }
+
+    [Theory]
+    [InlineData(0, 8, false)]
+    [InlineData(-1, 8, false)]
+    [InlineData(1, 0, false)]
+    [InlineData(1, -2, false)]
+    [InlineData(5, 12, true)]
+    public void TuitionCycles_RequirePositiveIntegers(int months, int sessions, bool valid)
+    {
+        var input = new CreateClassInput("Toán 9A", null, Guid.NewGuid(), ClassGradeLevels.Grade9,
+            Settings: new ClassSettingsInput(TuitionCycleMonths: months, TuitionCycleSessions: sessions));
+        _validator.Validate(input).IsValid.Should().Be(valid);
+    }
+
     [Fact]
     public void Validate_ValidInput_ShouldNotHaveAnyErrors()
     {

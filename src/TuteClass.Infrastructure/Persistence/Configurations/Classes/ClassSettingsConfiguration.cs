@@ -12,6 +12,9 @@ public class ClassSettingsConfiguration : IEntityTypeConfiguration<ClassSettings
         builder.ToTable("ClassSettings");
 
         builder.HasKey(s => s.ClassId);
+        builder.Property(s => s.TuitionCycleMonths).HasDefaultValue(1);
+        builder.Property(s => s.TuitionCycleSessions).HasDefaultValue(8);
+        builder.Property(s => s.TuitionStartMonth).HasDefaultValue(1);
 
         builder.Property(s => s.RequireStudentApproval)
             .IsRequired()

@@ -247,7 +247,10 @@ public sealed class ClassService(
                 AllowStudentLeave = settingsInput.AllowStudentLeave,
                 AllowStudentViewGrades = settingsInput.AllowStudentViewGrades,
                 AllowFeedActivity = settingsInput.AllowFeedActivity,
-                SessionDurationMinutes = settingsInput.SessionDurationMinutes
+                SessionDurationMinutes = settingsInput.SessionDurationMinutes,
+                TuitionCycleMonths = settingsInput.TuitionCycleMonths,
+                TuitionStartMonth = settingsInput.TuitionStartMonth,
+                TuitionCycleSessions = settingsInput.TuitionCycleSessions
             }
         };
 
@@ -309,7 +312,7 @@ public sealed class ClassService(
                 settings.AllowStudentLeave,
                 settings.AllowStudentViewGrades,
                 settings.AllowFeedActivity,
-                settings.SessionDurationMinutes),
+                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions),
             classEntity.CreatedAt);
     }
 
@@ -2161,6 +2164,9 @@ public sealed class ClassService(
         classEntity.ClassSettings.AllowStudentViewGrades = input.Settings.AllowStudentViewGrades;
         classEntity.ClassSettings.AllowFeedActivity = input.Settings.AllowFeedActivity;
         classEntity.ClassSettings.SessionDurationMinutes = input.Settings.SessionDurationMinutes;
+        classEntity.ClassSettings.TuitionCycleMonths = input.Settings.TuitionCycleMonths;
+        classEntity.ClassSettings.TuitionStartMonth = input.Settings.TuitionStartMonth;
+        classEntity.ClassSettings.TuitionCycleSessions = input.Settings.TuitionCycleSessions;
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
@@ -2275,7 +2281,7 @@ public sealed class ClassService(
                 settings.AllowStudentLeave,
                 settings.AllowStudentViewGrades,
                 settings.AllowFeedActivity,
-                settings.SessionDurationMinutes));
+                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions));
     }
 
     public async Task<ClassMembersDto> GetClassMembersAsync(

@@ -6,6 +6,12 @@ public class ClassSettings
 {
     public Guid ClassId { get; set; }
 
+    public int TuitionCycleMonths { get; set; } = 1;
+
+    public int TuitionCycleSessions { get; set; } = 8;
+
+    public int TuitionStartMonth { get; set; } = 1;
+
     public bool RequireStudentApproval { get; set; } = false;
 
     public bool AllowStudentLeave { get; set; } = true;

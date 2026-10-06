@@ -7,4 +7,7 @@ public record ClassSettingsRequest(
     bool AllowStudentLeave = true,
     bool AllowStudentViewGrades = false,
     bool AllowFeedActivity = true,
-    int SessionDurationMinutes = TeachingScheduleDefaults.DefaultSessionDurationMinutes);
+    int SessionDurationMinutes = TeachingScheduleDefaults.DefaultSessionDurationMinutes,
+    int TuitionCycleMonths = 1,
+    int TuitionStartMonth = 1,
+    int TuitionCycleSessions = 8);
