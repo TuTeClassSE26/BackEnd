@@ -58,7 +58,9 @@ public sealed partial class AssignmentService
             ? await assignmentRepository.GetPublishedExamsForStudentAsync(student.StudentId, scopedClassId, cancellationToken)
             : await assignmentRepository.GetPublishedExamsForStudentAsync(student.StudentId, cancellationToken);
 
+        var previousFrom = from?.AddDays(normalizedRange == "90d" ? -90 : -30);
         var visibleScores = new List<VisibleScore>();
+        var previousScores = new List<VisibleScore>();
         foreach (var assignment in assignments.Where(item => !item.IsDeleted && item.IsExam && item.Status == AssignmentStatuses.Published))
         {
             var latest = assignment.Attempts.OrderByDescending(attempt => attempt.StartedAt).FirstOrDefault();
@@ -71,12 +73,24 @@ public sealed partial class AssignmentService
             }
 
             var scoredAt = latest.GradesPublishedAt ?? latest.SubmittedAt ?? assignment.Deadline;
-            if (from is DateTime start && (scoredAt is null || scoredAt < start)) continue;
-            visibleScores.Add(new VisibleScore(
+            var visibleScore = new VisibleScore(
                 assignment.Title,
                 assignment.Class?.ClassName ?? string.Empty,
                 decimal.Round(score / total * 10m, 2, MidpointRounding.AwayFromZero),
-                scoredAt ?? now));
+                scoredAt ?? now,
+                latest.AttemptId,
+                assignment.ClassId);
+            if (from is DateTime start)
+            {
+                if (scoredAt is null || scoredAt < previousFrom) continue;
+                if (scoredAt < start)
+                {
+                    previousScores.Add(visibleScore);
+                    continue;
+                }
+            }
+
+            visibleScores.Add(visibleScore);
         }
 
         return new StudentDashboardDto(
@@ -92,9 +106,10 @@ public sealed partial class AssignmentService
             BuildScoreMonths(visibleScores, from, now),
             visibleScores
                 .OrderByDescending(item => item.ScoredAt)
-                .Select(item => new StudentDashboardScoreRowDto(item.Title, item.ClassName, item.Score))
+                .Select(item => new StudentDashboardScoreRowDto(item.Title, item.ClassName, item.Score, MonthLabel(item.ScoredAt), item.AttemptId, item.ClassId))
                 .ToList(),
-            visibleScores.Count == 0 ? null : decimal.Round(visibleScores.Average(item => item.Score), 2, MidpointRounding.AwayFromZero),
+            AverageOf(visibleScores),
+            normalizedRange == "all" ? PreviousMonthAverage(visibleScores) : AverageOf(previousScores),
             visibleScores.Count);
     }
 
@@ -139,6 +154,26 @@ public sealed partial class AssignmentService
         return months;
     }
 
+    private static decimal? AverageOf(IReadOnlyList<VisibleScore> scores)
+        => scores.Count == 0
+            ? null
+            : decimal.Round(scores.Average(item => item.Score), 2, MidpointRounding.AwayFromZero);
+
+    private static decimal? PreviousMonthAverage(IReadOnlyList<VisibleScore> scores)
+    {
+        var months = scores
+            .OrderBy(item => item.ScoredAt)
+            .GroupBy(item => MonthLabel(item.ScoredAt))
+            .ToList();
+        return months.Count < 2 ? null : AverageOf(months[^2].ToList());
+    }
+
+    private static string MonthLabel(DateTime utc)
+    {
+        var local = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), VietnamTimeZone());
+        return local.ToString("MM/yyyy");
+    }
+
     private static TimeZoneInfo VietnamTimeZone()
     {
         foreach (var id in new[] { "SE Asia Standard Time", "Asia/Ho_Chi_Minh" })
@@ -151,5 +186,5 @@ public sealed partial class AssignmentService
         return TimeZoneInfo.Utc;
     }
 
-    private sealed record VisibleScore(string Title, string ClassName, decimal Score, DateTime ScoredAt);
+    private sealed record VisibleScore(string Title, string ClassName, decimal Score, DateTime ScoredAt, Guid AttemptId, Guid ClassId);
 }

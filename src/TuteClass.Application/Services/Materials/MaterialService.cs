@@ -63,6 +63,14 @@ public sealed partial class MaterialService(IMaterialRepository materials, ISche
         await SessionAsync(sessionId, await UserAsync(ct), false, ct);
         return (await materials.ListSessionAsync(sessionId, ct)).Select(Map).ToList();
     }
+    public async Task<IReadOnlyList<StudentSharedMaterialDto>> ListForStudentAsync(Guid? classId, CancellationToken ct)
+    {
+        var user = await UserAsync(ct);
+        if (user.StudentProfile is null) throw new ForbiddenException("Chỉ học sinh được xem tài liệu của lớp.");
+        if (classId is Guid requested && !await classes.ActiveEnrollmentExistsAsync(requested, user.StudentProfile.StudentId, ct))
+            throw new ForbiddenException("Bạn không có quyền xem tài liệu của lớp học này.");
+        return await materials.ListSharedWithStudentAsync(user.StudentProfile.StudentId, classId, ct);
+    }
     public async Task<MaterialDto> UploadAsync(string kind, string fileName, Stream file, Guid? sessionId, CancellationToken ct, Guid? folderId = null)
     {
         var user = await TeacherAsync(ct);

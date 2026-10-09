@@ -10,6 +10,7 @@ public interface IMaterialService
     Task MoveFileAsync(Guid id, Guid? folderId, CancellationToken ct);
     Task<MaterialPage> ListAsync(string? kind, string? search, int page, CancellationToken ct);
     Task<IReadOnlyList<MaterialDto>> ListSessionAsync(Guid sessionId, CancellationToken ct);
+    Task<IReadOnlyList<StudentSharedMaterialDto>> ListForStudentAsync(Guid? classId, CancellationToken ct);
     Task<MaterialDto> UploadAsync(string kind, string fileName, Stream file, Guid? sessionId, CancellationToken ct, Guid? folderId = null);
     Task<MaterialDto> AddLinkAsync(string title, string url, Guid? sessionId, CancellationToken ct, Guid? folderId = null);
     Task AttachAsync(Guid sessionId, Guid materialId, CancellationToken ct);

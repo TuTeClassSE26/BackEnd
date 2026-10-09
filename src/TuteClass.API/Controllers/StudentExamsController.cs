@@ -4,6 +4,8 @@ using TuteClass.API.Contracts.Assignments;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Materials;
+using TuteClass.Application.Services.Materials.Models;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.API.Controllers;
@@ -11,7 +13,7 @@ namespace TuteClass.API.Controllers;
 [Authorize(Roles = RoleNames.Student)]
 [ApiController]
 [Route("api/student")]
-public sealed class StudentExamsController(IAssignmentService studentExamService) : ControllerBase
+public sealed class StudentExamsController(IAssignmentService studentExamService, IMaterialService materialService) : ControllerBase
 {
     [HttpPost("attempts/{attemptId:guid}/questions/{questionId:guid}/files/{attachmentId:guid}/ocr")]
     public async Task<ActionResult<TuteClass.Application.Services.EssayGrading.Models.OcrProcessResultDto>> OcrEssayAnswerAttachment(
@@ -62,6 +64,13 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
 
         return Ok(response);
     }
+
+    [HttpGet("materials")]
+    [ProducesResponseType(typeof(IReadOnlyList<StudentSharedMaterialDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<StudentSharedMaterialDto>>> GetSharedMaterials(
+        CancellationToken cancellationToken,
+        [FromQuery] Guid? classId = null)
+        => Ok(await materialService.ListForStudentAsync(classId, cancellationToken));
 
     [HttpGet("dashboard")]
     [ProducesResponseType(typeof(StudentDashboardDto), StatusCodes.Status200OK)]

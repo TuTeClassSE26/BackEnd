@@ -1,6 +1,7 @@
 namespace TuteClass.Application.Services.Materials.Models;
 
 public sealed record MaterialDto(Guid MaterialId, string Title, string? FileName, string Kind, long FileSize, DateTime CreatedAt, string? Link, Guid? FolderId = null);
+public sealed record StudentSharedMaterialDto(Guid MaterialId, string Title, string? FileName, string Kind, DateTime CreatedAt, Guid ClassId, string ClassName, string? Link);
 public sealed record MaterialFolderDto(Guid FolderId, Guid? ParentFolderId, string Name);
 public sealed record MaterialLibraryDto(IReadOnlyList<MaterialFolderDto> Folders, MaterialPage Files);
 public sealed record MaterialPage(IReadOnlyList<MaterialDto> Items, int TotalCount);

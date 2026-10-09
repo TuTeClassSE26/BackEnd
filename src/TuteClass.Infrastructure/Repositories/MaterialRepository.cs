@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Materials.Models;
 using TuteClass.Domain.Entities.Materials;
 using TuteClass.Infrastructure.Persistence;
 
@@ -21,6 +22,27 @@ public sealed class MaterialRepository(ApplicationDbContext db) : IMaterialRepos
     public async Task<IReadOnlyList<LearningMaterial>> ListSessionAsync(Guid sessionId, CancellationToken ct)
         => await db.Set<SessionMaterial>().Where(x => x.SessionId == sessionId)
             .Select(x => x.Material).Where(x => !x.IsDeleted).OrderByDescending(x => x.CreatedAt).ToListAsync(ct);
+    public async Task<IReadOnlyList<StudentSharedMaterialDto>> ListSharedWithStudentAsync(Guid studentId, Guid? classId, CancellationToken ct)
+    {
+        var query = db.Set<SessionMaterial>().AsNoTracking().Where(x =>
+            !x.Material.IsDeleted && !x.Session.IsDeleted && !x.Session.Class.IsDeleted &&
+            x.Session.Class.ClassStudents.Any(student => !student.IsDeleted && student.Status == "Active" && student.StudentId == studentId));
+        if (classId is Guid selected) query = query.Where(x => x.Session.ClassId == selected);
+        var rows = await query.Select(x => new StudentSharedMaterialDto(
+            x.MaterialId,
+            x.Material.Title,
+            x.Material.FileName,
+            x.Material.MaterialType,
+            x.Material.CreatedAt,
+            x.Session.ClassId,
+            x.Session.Class.ClassName,
+            x.Material.MaterialType == "links" ? x.Material.FileUrl : null)).ToListAsync(ct);
+        return rows
+            .GroupBy(item => (item.MaterialId, item.ClassId))
+            .Select(group => group.First())
+            .OrderByDescending(item => item.CreatedAt)
+            .ToList();
+    }
     public Task<bool> CanReadAsync(Guid materialId, Guid userId, CancellationToken ct)
         => db.Set<SessionMaterial>().AnyAsync(x => x.MaterialId == materialId && !x.Material.IsDeleted && !x.Session.IsDeleted &&
             !x.Session.Class.IsDeleted && (x.Session.Class.Teacher.UserId == userId ||
