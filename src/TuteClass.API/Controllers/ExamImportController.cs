@@ -84,7 +84,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
                 request.DifficultyDistribution.Easy,
                 request.DifficultyDistribution.Medium,
                 request.DifficultyDistribution.Hard),
-            request.Chapter);
+            request.Chapter,
+            request.TrueFalseCount);
 
         var result = await assignmentService.StartAssignmentAiGenerateAsync(input, cancellationToken);
 

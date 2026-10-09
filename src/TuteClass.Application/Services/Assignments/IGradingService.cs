@@ -25,6 +25,11 @@ public interface IGradingService
     void GradeMcqAnswers(AssignmentAttempt attempt);
 
     /// <summary>
+    /// Writes đúng/sai <see cref="StudentAnswer.Score"/> from per-statement verdicts.
+    /// </summary>
+    void GradeTrueFalseAnswers(AssignmentAttempt attempt);
+
+    /// <summary>
     /// Read-only summary from persisted question scores. No scoring side effects.
     /// </summary>
     GradingResult SummarizeAttempt(AssignmentAttempt attempt);

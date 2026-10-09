@@ -10,7 +10,8 @@ public sealed record ExamImportAiGenerateRequest(
     int EssayCount,
     decimal TotalScore,
     ExamImportAiDifficultyDistributionRequest DifficultyDistribution,
-    string? Chapter = null);
+    string? Chapter = null,
+    int TrueFalseCount = 0);
 
 public sealed record ExamImportAiDifficultyDistributionRequest(
     double Easy,

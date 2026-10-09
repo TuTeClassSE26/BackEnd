@@ -87,12 +87,12 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Chủ đề không được để trống.", "INVALID_TOPICS");
         }
 
-        if (input.McqCount < 0 || input.EssayCount < 0)
+        if (input.McqCount < 0 || input.EssayCount < 0 || input.TrueFalseCount < 0)
         {
             throw new BadRequestException("Số câu hỏi không hợp lệ.", "INVALID_QUESTION_COUNTS");
         }
 
-        var questionCount = input.McqCount + input.EssayCount;
+        var questionCount = input.McqCount + input.EssayCount + input.TrueFalseCount;
         if (questionCount is < 1 or > 50)
         {
             throw new BadRequestException("Tổng số câu phải từ 1 đến 50.", "INVALID_QUESTION_COUNTS");
@@ -195,7 +195,7 @@ public sealed partial class AssignmentService
                 QuestionCount: questionCount,
                 QuestionDistribution: new AssignmentGenerateQuestionDistribution(
                     Mcq: input.McqCount,
-                    TrueFalse: 0,
+                    TrueFalse: input.TrueFalseCount,
                     Essay: input.EssayCount),
                 DifficultyDistribution: new AssignmentGenerateDifficultyDistribution(
                     Easy: difficulty.Easy,
