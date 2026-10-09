@@ -23,12 +23,13 @@ public static class AssignmentGenerationResultMapper
             }
 
             var questionType = ReadString(question, "questionType", "question_type")?.Trim().ToLowerInvariant();
+            orderIndex++;
             if (questionType is "true_false" or "truefalse")
             {
+                mapped.Add(MapTrueFalse(question, orderIndex));
                 continue;
             }
 
-            orderIndex++;
             if (questionType is "mcq")
             {
                 mapped.Add(MapMcq(question, orderIndex));
@@ -70,6 +71,19 @@ public static class AssignmentGenerationResultMapper
             correctLabels.Add(modelAnswer);
         }
 
+        // Prefer verified keys only. Do not expose modelAnswer as Answer when it
+        // disagrees with correctLabels — ExamImportResultLoader would OR both and
+        // mark multiple choices correct (FE "Nhiều đáp án").
+        string? answerKey = null;
+        if (correctLabels.Count > 0)
+        {
+            answerKey = correctLabels.First();
+        }
+        else if (!string.IsNullOrWhiteSpace(modelAnswer))
+        {
+            answerKey = modelAnswer;
+        }
+
         var choices = new List<ExamImportParsedChoice>();
         if (question.TryGetProperty("choices", out var choicesElement)
             && choicesElement.ValueKind == JsonValueKind.Array)
@@ -105,11 +119,58 @@ public static class AssignmentGenerationResultMapper
             Explanation: explanation,
             Choices: choices,
             Options: null,
-            ReviewIssues: [],
+            ReviewIssues: MapVerificationReviewIssues(question),
             Sequence: orderIndex,
             Stem: stem,
-            Answer: modelAnswer,
+            Answer: answerKey,
             Answers: correctLabels.Count > 0 ? correctLabels.ToList() : null,
+            Rubric: null);
+    }
+
+    private static ExamImportParsedQuestion MapTrueFalse(JsonElement question, int orderIndex)
+    {
+        var stem = ReadString(question, "stem") ?? string.Empty;
+        var score = ReadDecimal(question, "score") ?? 1m;
+        var explanation = ReadString(question, "solution");
+        var choices = new List<ExamImportParsedChoice>();
+        if (question.TryGetProperty("statements", out var statementsElement)
+            && statementsElement.ValueKind == JsonValueKind.Array)
+        {
+            var statementIndex = 0;
+            foreach (var statement in statementsElement.EnumerateArray())
+            {
+                statementIndex++;
+                var label = ReadString(statement, "id")?.Trim().ToLowerInvariant();
+                if (string.IsNullOrWhiteSpace(label))
+                {
+                    label = ((char)('a' + statementIndex - 1)).ToString();
+                }
+
+                var content = ReadString(statement, "content") ?? string.Empty;
+                var isCorrect = ReadNullableBool(statement, "isCorrect", "is_correct") ?? false;
+                choices.Add(new ExamImportParsedChoice(
+                    OptionId: Guid.NewGuid(),
+                    Content: content,
+                    IsCorrect: isCorrect,
+                    OrderIndex: statementIndex,
+                    Label: label));
+            }
+        }
+
+        return new ExamImportParsedQuestion(
+            QuestionId: Guid.NewGuid(),
+            OrderIndex: orderIndex,
+            QuestionType: "TRUE_FALSE",
+            Content: stem,
+            Score: score,
+            Explanation: explanation,
+            Choices: choices,
+            Options: null,
+            ReviewIssues: MapVerificationReviewIssues(question),
+            Sequence: orderIndex,
+            Stem: stem,
+            Answer: null,
+            Answers: null,
             Rubric: null);
     }
 
@@ -152,11 +213,100 @@ public static class AssignmentGenerationResultMapper
             Explanation: explanation,
             Choices: [],
             Options: null,
-            ReviewIssues: [],
+            ReviewIssues: MapVerificationReviewIssues(question),
             Sequence: orderIndex,
             Stem: stem,
             Answer: explanation ?? finalAnswer,
             Rubric: rubric);
+    }
+
+    internal static IReadOnlyList<ExamImportReviewIssue> MapVerificationReviewIssues(JsonElement question)
+    {
+        var status = ReadString(question, "verificationStatus", "verification_status")?.Trim().ToLowerInvariant();
+        var reasons = ReadStringArray(question, "rejectReasons", "reject_reasons");
+        var needsReview = status is "needs_review" or "needs-review";
+        if (reasons.Count == 0 && !needsReview)
+        {
+            return [];
+        }
+
+        if (reasons.Count == 0)
+        {
+            return
+            [
+                new ExamImportReviewIssue(
+                    Code: "aiVerificationNeedsReview",
+                    Message: HumanizeRejectReason("needs_review"),
+                    Severity: "warning",
+                    Field: null,
+                    IssueId: Guid.NewGuid())
+            ];
+        }
+
+        return reasons
+            .Select(reason => new ExamImportReviewIssue(
+                Code: ToReviewIssueCode(reason),
+                Message: HumanizeRejectReason(reason),
+                Severity: "warning",
+                Field: null,
+                IssueId: Guid.NewGuid()))
+            .ToList();
+    }
+
+    private static string ToReviewIssueCode(string reason)
+    {
+        var trimmed = reason.Trim();
+        if (string.IsNullOrWhiteSpace(trimmed))
+        {
+            return "aiVerificationNeedsReview";
+        }
+
+        // Stable camelCase-ish codes for FE i18n keys.
+        return trimmed switch
+        {
+            "llm_verifier_conflict" => "llmVerifierConflict",
+            "llm_verifier_unsure" => "llmVerifierUnsure",
+            "llm_review_fix_failed" => "llmReviewFixFailed",
+            "openai_prompt_rejected" => "openaiPromptRejected",
+            "essay_stem_invalid" => "essayStemInvalid",
+            "multiple_valid_choices" => "multipleValidChoices",
+            "missing_correct_choice" => "missingCorrectChoice",
+            "no compatible checker" => "noCompatibleChecker",
+            "model answer disagrees with checked key" => "modelAnswerDisagrees",
+            "equivalent choices" => "equivalentChoices",
+            "stem is too close to a retrieved sample problem" => "nearCopySample",
+            "duplicate within assignment" => "duplicateWithinAssignment",
+            "stem does not ask a task" => "stemHasNoTask",
+            "latex braces or dollar signs are unbalanced" => "invalidLatex",
+            "options are incomplete or duplicated" => "optionsInvalid",
+            _ => "aiVerification:" + trimmed
+        };
+    }
+
+    private static string HumanizeRejectReason(string reason)
+    {
+        return reason.Trim().ToLowerInvariant() switch
+        {
+            "needs_review" or "needs-review" => "AI đánh dấu câu này cần giáo viên kiểm tra lại.",
+            "llm_verifier_conflict" => "Đáp án generator xung đột với LLM verifier độc lập.",
+            "llm_verifier_unsure" => "LLM verifier không chắc — cần giáo viên xem lại.",
+            "llm_review_fix_failed" => "LLM review/fix không trả được đáp án hợp lệ — cần giáo viên xem lại.",
+            "openai_prompt_rejected" => "OpenAI từ chối prompt (policy) — câu này cần giáo viên xem lại hoặc tạo lại.",
+            "essay_stem_invalid" => "Stem yêu cầu tìm đối tượng không tồn tại — cần tạo lại câu hỏi.",
+            "multiple_valid_choices" => "Nhiều hơn một phương án đúng toán — cần chỉnh lại lựa chọn.",
+            "missing_correct_choice" => "Không có phương án đúng khớp đáp án — cần chỉnh lại lựa chọn.",
+            "no compatible checker" => "Chưa có checker tự động phù hợp cho dạng câu này.",
+            "model answer disagrees with checked key" => "Đáp án model không khớp khóa đã kiểm tra.",
+            "equivalent choices" => "Các phương án tương đương nhau — cần chỉnh lại.",
+            "stem is too close to a retrieved sample problem" => "Đề quá giống mẫu trong kho kiến thức.",
+            "duplicate within assignment" => "Câu trùng ý với câu khác trong cùng đề.",
+            "stem does not ask a task" => "Stem chưa nêu rõ yêu cầu cho học sinh.",
+            "latex braces or dollar signs are unbalanced" => "LaTeX chưa cân bằng dấu ngoặc hoặc $.",
+            "options are incomplete or duplicated" => "Phương án thiếu hoặc bị trùng.",
+            _ => string.IsNullOrWhiteSpace(reason)
+                ? "Câu hỏi cần kiểm tra lại trước khi xuất bản."
+                : $"AI verification: {reason.Trim()}"
+        };
     }
 
     private static string BuildSampleAnswerFromCheckpoints(JsonElement methodElement)
@@ -275,5 +425,25 @@ public static class AssignmentGenerationResultMapper
                 out var parsed) => parsed,
             _ => null
         };
+    }
+
+    private static bool? ReadNullableBool(JsonElement element, params string[] names)
+    {
+        foreach (var name in names)
+        {
+            if (!element.TryGetProperty(name, out var value))
+            {
+                continue;
+            }
+
+            return value.ValueKind switch
+            {
+                JsonValueKind.True => true,
+                JsonValueKind.False => false,
+                _ => null
+            };
+        }
+
+        return null;
     }
 }

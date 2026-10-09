@@ -10,7 +10,8 @@ public sealed record StartAssignmentAiGenerateInput(
     int EssayCount,
     decimal TotalScore,
     AssignmentAiDifficultyDistribution DifficultyDistribution,
-    string? Chapter = null);
+    string? Chapter = null,
+    int TrueFalseCount = 0);
 
 public sealed record AssignmentAiDifficultyDistribution(
     double Easy,

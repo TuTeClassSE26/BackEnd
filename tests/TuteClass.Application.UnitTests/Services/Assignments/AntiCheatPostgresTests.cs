@@ -279,6 +279,9 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture)
             new GradingService().GradeMcqAnswers(attempt);
         }
 
+        public void GradeTrueFalseAnswers(AssignmentAttempt attempt) =>
+            new GradingService().GradeTrueFalseAnswers(attempt);
+
         public GradingResult SummarizeAttempt(AssignmentAttempt attempt) =>
             new GradingService().SummarizeAttempt(attempt);
 

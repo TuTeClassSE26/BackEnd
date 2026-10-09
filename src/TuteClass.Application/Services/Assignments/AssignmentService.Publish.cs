@@ -185,7 +185,7 @@ public sealed partial class AssignmentService
                     existingQuestion.Rubric = mq.Rubric;
                 }
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     var choiceOptionIds = mq.Choices.Select(c => c.OptionId).Where(id => id != Guid.Empty).ToHashSet();
                     var optionsToRemove = existingQuestion.Options.Where(o => !choiceOptionIds.Contains(o.OptionId)).ToList();
@@ -236,7 +236,7 @@ public sealed partial class AssignmentService
                     Rubric = mq.Rubric,
                 };
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     foreach (var opt in mq.Choices)
                     {
