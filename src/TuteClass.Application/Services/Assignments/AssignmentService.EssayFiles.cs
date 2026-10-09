@@ -248,7 +248,6 @@ public sealed partial class AssignmentService
 
         attachment.DeletedByUserId = student.UserId;
 
-
         try
         {
             await unitOfWork.SaveChangesAsync(cancellationToken);

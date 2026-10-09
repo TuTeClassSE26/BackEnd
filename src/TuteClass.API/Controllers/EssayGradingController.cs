@@ -1,3 +1,4 @@
+using TuteClass.API.Contracts.EssayGrading;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.Application.Services.Assignments;
@@ -12,6 +13,43 @@ namespace TuteClass.API.Controllers;
 public sealed class EssayGradingController(
     IEssayGradingService essayGradingService) : ControllerBase
 {
+    [HttpGet("api/v1/teacher-reference/attachments/{attachmentId:guid}/preview")]
+    [ProducesResponseType(typeof(TeacherReferencePreview), StatusCodes.Status200OK)]
+    public async Task<ActionResult<TeacherReferencePreview>> GetTeacherReferencePreview(Guid attachmentId, CancellationToken ct)
+    {
+        Response.Headers.CacheControl = "no-store";
+        return Ok(await essayGradingService.GetTeacherReferencePreviewAsync(attachmentId, ct));
+    }
+    [HttpGet("api/v1/assignments/{assignmentId:guid}/questions/{questionId:guid}/teacher-reference")]
+    [ProducesResponseType(typeof(TeacherReferenceState), StatusCodes.Status200OK)]
+    public async Task<ActionResult<TeacherReferenceState>> GetTeacherReference(Guid assignmentId, Guid questionId, CancellationToken ct)
+        => Ok(await essayGradingService.GetTeacherReferenceAsync(assignmentId, questionId, ct));
+
+    [HttpPut("api/v1/assignments/{assignmentId:guid}/questions/{questionId:guid}/teacher-reference")]
+    [ProducesResponseType(typeof(TeacherReferenceState), StatusCodes.Status200OK)]
+    public async Task<ActionResult<TeacherReferenceState>> UpdateTeacherReference(Guid assignmentId, Guid questionId, [FromBody] UpdateTeacherReferenceRequest input, CancellationToken ct)
+        => Ok(await essayGradingService.UpdateTeacherReferenceAsync(assignmentId, questionId, input.ToInput(), ct));
+
+    [HttpPost("api/v1/assignments/{assignmentId:guid}/questions/{questionId:guid}/teacher-reference/attachments")]
+    [RequestSizeLimit(6 * 1024 * 1024)]
+    [ProducesResponseType(typeof(TeacherReferenceState), StatusCodes.Status200OK)]
+    public async Task<ActionResult<TeacherReferenceState>> UploadTeacherReference(Guid assignmentId, Guid questionId,
+        [FromForm] IFormFile file, [FromForm] int expectedVersion, CancellationToken ct)
+    {
+        await using var stream = file.OpenReadStream();
+        return Ok(await essayGradingService.UploadTeacherReferenceAsync(assignmentId, questionId, expectedVersion, stream, file.FileName, file.Length, ct));
+    }
+
+    [HttpPost("api/v1/assignments/{assignmentId:guid}/questions/{questionId:guid}/teacher-reference/extract")]
+    [ProducesResponseType(typeof(TeacherReferenceState), StatusCodes.Status200OK)]
+    public async Task<ActionResult<TeacherReferenceState>> ExtractTeacherReference(Guid assignmentId, Guid questionId, [FromBody] ReferenceVersionRequest input, CancellationToken ct)
+        => Ok(await essayGradingService.ExtractTeacherReferenceAsync(assignmentId, questionId, input.ToInput(), ct));
+
+    [HttpPost("api/v1/assignments/{assignmentId:guid}/questions/{questionId:guid}/teacher-reference/approve")]
+    [ProducesResponseType(typeof(TeacherReferenceState), StatusCodes.Status200OK)]
+    public async Task<ActionResult<TeacherReferenceState>> ApproveTeacherReference(Guid assignmentId, Guid questionId, [FromBody] ApproveTeacherReferenceRequest input, CancellationToken ct)
+        => Ok(await essayGradingService.ApproveTeacherReferenceAsync(assignmentId, questionId, input.ToInput(), ct));
+
     // ==========================================
     // GROUP A: Submissions & Paper Answer OCR
     // ==========================================
@@ -21,10 +59,10 @@ public sealed class EssayGradingController(
     [ProducesResponseType(typeof(StudentSubmissionResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<StudentSubmissionResultDto>> Submit(
-        [FromBody] StudentSubmissionInput input,
+        [FromBody] StudentSubmissionRequest input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.SubmitStudentAnswerAsync(input, cancellationToken);
+        var result = await essayGradingService.SubmitStudentAnswerAsync(input.ToInput(), cancellationToken);
         return Ok(result);
     }
 
@@ -32,10 +70,10 @@ public sealed class EssayGradingController(
     [HttpPost("api/content-processing/ocr-student-answer")]
     [ProducesResponseType(typeof(OcrProcessResultDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<OcrProcessResultDto>> ProcessOcr(
-        [FromBody] OcrProcessInput input,
+        [FromBody] OcrProcessRequest input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.ProcessOcrAsync(input, cancellationToken);
+        var result = await essayGradingService.ProcessOcrAsync(input.ToInput(), cancellationToken);
         return Ok(result);
     }
 
@@ -47,10 +85,10 @@ public sealed class EssayGradingController(
     [HttpPost("api/essay-grading/generate-rubric")]
     [ProducesResponseType(typeof(RubricDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<RubricDto>> GenerateRubric(
-        [FromBody] GenerateRubricInput input,
+        [FromBody] GenerateRubricRequest input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.GenerateRubricAsync(input, cancellationToken);
+        var result = await essayGradingService.GenerateRubricAsync(input.ToInput(), cancellationToken);
         return Ok(result);
     }
 
@@ -58,10 +96,10 @@ public sealed class EssayGradingController(
     [HttpPost("api/rubrics/generate-batch")]
     [ProducesResponseType(typeof(BatchRubricGenerateResultDto), StatusCodes.Status202Accepted)]
     public async Task<ActionResult<BatchRubricGenerateResultDto>> GenerateRubricsBatch(
-        [FromBody] BatchRubricGenerateInput input,
+        [FromBody] BatchRubricGenerateRequest input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.GenerateRubricsBatchAsync(input, cancellationToken);
+        var result = await essayGradingService.GenerateRubricsBatchAsync(input.ToInput(), cancellationToken);
         return Accepted(result);
     }
 
@@ -69,10 +107,10 @@ public sealed class EssayGradingController(
     [HttpPost("api/rubrics")]
     [ProducesResponseType(typeof(RubricDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<RubricDto>> CreateRubric(
-        [FromBody] SaveRubricInput input,
+        [FromBody] SaveRubricRequest input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.SaveRubricAsync(input, cancellationToken);
+        var result = await essayGradingService.SaveRubricAsync(input.ToInput(), cancellationToken);
         return Ok(result);
     }
 
@@ -81,10 +119,10 @@ public sealed class EssayGradingController(
     [ProducesResponseType(typeof(RubricDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<RubricDto>> UpdateRubric(
         [FromRoute] Guid id,
-        [FromBody] SaveRubricInput input,
+        [FromBody] SaveRubricRequest input,
         CancellationToken cancellationToken)
     {
-        var saveInput = input with { RubricId = id };
+        var saveInput = input.ToInput() with { RubricId = id };
         var result = await essayGradingService.SaveRubricAsync(saveInput, cancellationToken);
         return Ok(result);
     }
@@ -139,10 +177,10 @@ public sealed class EssayGradingController(
     [HttpPost("api/essay-grading/evaluate-single-question")]
     [ProducesResponseType(typeof(SingleQuestionEvaluationResultDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<SingleQuestionEvaluationResultDto>> EvaluateSingleQuestion(
-        [FromBody] EvaluateSingleQuestionInput input,
+        [FromBody] EvaluateSingleQuestionRequest input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.EvaluateSingleQuestionAsync(input, cancellationToken);
+        var result = await essayGradingService.EvaluateSingleQuestionAsync(input.ToInput(), cancellationToken);
         return Ok(result);
     }
 
@@ -151,10 +189,10 @@ public sealed class EssayGradingController(
     [HttpPost("api/essay-grading/grade-submission")]
     [ProducesResponseType(typeof(SubmissionEvaluationResultDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<SubmissionEvaluationResultDto>> GradeSubmission(
-        [FromBody] GradeSubmissionInput input,
+        [FromBody] GradeSubmissionRequest input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.GradeSubmissionAsync(input, cancellationToken);
+        var result = await essayGradingService.GradeSubmissionAsync(input.ToInput(), cancellationToken);
         return Ok(result);
     }
 
@@ -163,10 +201,10 @@ public sealed class EssayGradingController(
     [HttpPost("api/essay-grading/batch-grade-job")]
     [ProducesResponseType(typeof(BatchGradeJobStatusDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<BatchGradeJobStatusDto>> StartBatchGradeJob(
-        [FromBody] StartBatchGradeJobInput input,
+        [FromBody] StartBatchGradeJobRequest input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.StartBatchGradeJobAsync(input, cancellationToken);
+        var result = await essayGradingService.StartBatchGradeJobAsync(input.ToInput(), cancellationToken);
         return Ok(result);
     }
 
@@ -189,12 +227,10 @@ public sealed class EssayGradingController(
     [HttpPost("api/essay-grading/publish-grades")]
     [ProducesResponseType(typeof(PublishGradesResultDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<PublishGradesResultDto>> PublishGrades(
-        [FromBody] PublishGradesInput input,
+        [FromBody] PublishGradesRequest input,
         CancellationToken cancellationToken)
     {
-        var result = await essayGradingService.PublishGradesAsync(input, cancellationToken);
+        var result = await essayGradingService.PublishGradesAsync(input.ToInput(), cancellationToken);
         return Ok(result);
     }
 }
-
-public sealed record ConfirmRubricRequest(bool ApplyRegrade = false);

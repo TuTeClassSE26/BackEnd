@@ -17,6 +17,7 @@ public class AssignmentQuestion : SoftDeletableEntity
     public int OrderIndex { get; set; }
 
     public string? Rubric { get; set; }
+    public string? TeacherReferenceJson { get; set; }
 
     public Assignment Assignment { get; set; } = null!;
 

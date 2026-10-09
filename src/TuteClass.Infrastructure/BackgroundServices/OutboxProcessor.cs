@@ -16,6 +16,7 @@ public sealed class OutboxProcessor(
     IExamImportJobRepository examImportJobRepository,
     IUnitOfWork unitOfWork,
     IRabbitMqPublisher publisher,
+    IEssayGradingAiClient essayGradingAiClient,
     IOptions<RabbitMqOptions> rabbitOptions,
     ILogger<OutboxProcessor> logger) : IOutboxProcessor
 {
@@ -46,6 +47,12 @@ public sealed class OutboxProcessor(
         RabbitMqOptions options,
         CancellationToken cancellationToken)
     {
+        if (string.Equals(message.EventType, OfficialRubricIngestAiContract.EventType, StringComparison.Ordinal))
+        {
+            await ProcessOfficialRubricIngestAsync(message, claimId, options, cancellationToken);
+            return;
+        }
+
         try
         {
             var routingKey = OutboxRoutingKeyMapper.For(
@@ -88,6 +95,7 @@ public sealed class OutboxProcessor(
             if (message.Status == OutboxMessageStatus.Failed &&
                 !string.Equals(message.EventType, QuestionEditAiContract.EventType, StringComparison.Ordinal) &&
                 !string.Equals(message.EventType, DocumentPreviewAiContract.EventType, StringComparison.Ordinal) &&
+                !string.Equals(message.EventType, OfficialRubricIngestAiContract.EventType, StringComparison.Ordinal) &&
                 Guid.TryParse(message.AggregateId, out var jobId))
             {
                 job = await examImportJobRepository.GetByIdAsync(jobId, asNoTracking: false, cancellationToken);
@@ -112,6 +120,62 @@ public sealed class OutboxProcessor(
         logger.LogInformation("Outbox message {OutboxId} was confirmed and marked PUBLISHED.", message.Id);
     }
 
+    private async Task ProcessOfficialRubricIngestAsync(
+        OutboxMessage message,
+        Guid claimId,
+        RabbitMqOptions options,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var command = OfficialRubricIngestAiContract.Deserialize(message.Payload)
+                ?? throw new InvalidOperationException("Official rubric ingest payload is invalid.");
+
+            var request = new IngestOfficialRubricAiRequest(
+                QuestionId: command.QuestionId,
+                RawProblem: command.RawProblem,
+                IsOfficial: command.IsOfficial,
+                OfficialSolution: command.OfficialSolution,
+                Subject: command.Subject,
+                Grade: command.Grade,
+                Topic: command.Topic,
+                Rubric: command.Rubric);
+
+            var succeeded = await essayGradingAiClient.IngestOfficialRubricAsync(request, cancellationToken);
+            if (!succeeded)
+            {
+                throw new InvalidOperationException("AI ingest-official-rubric returned a non-success response.");
+            }
+
+            message.MarkAsPublished(claimId);
+            await PersistOutcomeAsync(message, null, cancellationToken);
+            logger.LogInformation(
+                "Official rubric ingest completed after publish: OutboxId={OutboxId}, QuestionId={QuestionId}",
+                message.Id,
+                command.QuestionId);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(
+                ex,
+                "Official rubric ingest failed after publish: OutboxId={OutboxId}, Attempt={Attempt}, MaxAttempts={MaxAttempts}",
+                message.Id,
+                message.RetryCount + 1,
+                options.OutboxMaxRetryCount);
+
+            message.MarkAsFailed(
+                claimId,
+                "OFFICIAL_RUBRIC_INGEST_FAILED",
+                options.OutboxMaxRetryCount,
+                TimeSpan.FromSeconds(options.OutboxRetryDelaySeconds));
+            await PersistOutcomeAsync(message, null, cancellationToken);
+        }
+    }
+
     private async Task PersistOutcomeAsync(
         OutboxMessage message,
         TuteClass.Domain.Entities.Assignments.ExamImportJob? job,
@@ -131,9 +195,9 @@ public sealed class OutboxProcessor(
             {
                 await transaction.RollbackAsync(CancellationToken.None);
             }
-            catch (Exception rollbackException)
+            catch
             {
-                logger.LogError(rollbackException, "Failed to roll back outbox outcome for OutboxId={OutboxId}", message.Id);
+                // ignored
             }
 
             throw;

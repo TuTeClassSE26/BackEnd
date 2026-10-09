@@ -1,10 +1,13 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
@@ -19,6 +22,8 @@ public sealed partial class AssignmentService
         UploadExamImportInput input,
         CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(input);
+        await (uploadExamImportInputValidator ?? new UploadExamImportValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
         // 1. Authorization: Only authenticated teachers can import exams
         if (!currentUser.IsAuthenticated || currentUser.UserId is null)
         {
@@ -133,6 +138,7 @@ public sealed partial class AssignmentService
             GradeId = inputGradeStorage,
             SessionId = input.SessionId,
             OriginalFileName = safeFileName,
+            Source = ExamImportSource.File,
             OriginalBucket = null,
             OriginalKey = null,
             PreviewBucket = null,
@@ -142,7 +148,6 @@ public sealed partial class AssignmentService
             ErrorCode = null,
             ErrorMessage = null,
             CompletedAt = null,
-            CreatedByUserId = userId
         };
         job.MarkAsUploading(bucket, objectKey);
 
@@ -666,7 +671,7 @@ public sealed partial class AssignmentService
                     existingQuestion.Rubric = mq.Rubric;
                 }
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     var choiceOptionIds = mq.Choices.Select(c => c.OptionId).Where(id => id != Guid.Empty).ToHashSet();
                     var optionsToRemove = existingQuestion.Options.Where(o => !choiceOptionIds.Contains(o.OptionId)).ToList();
@@ -695,7 +700,6 @@ public sealed partial class AssignmentService
                                 Content = opt.Content,
                                 IsCorrect = opt.IsCorrect,
                                 OrderIndex = opt.OrderIndex,
-                                CreatedAt = DateTime.UtcNow
                             });
                         }
                     }
@@ -718,10 +722,9 @@ public sealed partial class AssignmentService
                     Score = mq.Score,
                     OrderIndex = mq.OrderIndex,
                     Rubric = mq.Rubric,
-                    CreatedAt = DateTime.UtcNow
                 };
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     foreach (var opt in mq.Choices)
                     {
@@ -732,7 +735,6 @@ public sealed partial class AssignmentService
                             Content = opt.Content,
                             IsCorrect = opt.IsCorrect,
                             OrderIndex = opt.OrderIndex,
-                            CreatedAt = DateTime.UtcNow
                         });
                     }
                 }
@@ -789,8 +791,6 @@ public sealed partial class AssignmentService
             AIGenerated = true,
             Status = AssignmentStatuses.Draft,
             CreatedByTeacherId = teacherId,
-            CreatedAt = DateTime.UtcNow,
-            CreatedByUserId = currentUser.UserId
         };
     }
 }

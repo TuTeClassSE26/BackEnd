@@ -1,8 +1,10 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Application.Services.Assignments.Models;
-using TuteClass.Application.Services.Assignments.Validators;
 using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
@@ -67,6 +69,8 @@ public sealed partial class AssignmentService
                 "INVALID_STATE_TRANSITION");
         }
 
+        // A replay returns the original settings; validate new input only for a new publication.
+        await (publishExamInputValidator ?? new PublishExamValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
         ValidatePublicationSettings(input);
         var examName = ResolveExamName(input.ExamName, job.ExamName);
         job.ExamName = examName;
@@ -140,8 +144,6 @@ public sealed partial class AssignmentService
             {
                 AssignmentId = Guid.NewGuid(),
                 CreatedByTeacherId = teacher.TeacherId,
-                CreatedAt = DateTime.UtcNow,
-                CreatedByUserId = currentUser.UserId
             };
         }
 
@@ -183,7 +185,7 @@ public sealed partial class AssignmentService
                     existingQuestion.Rubric = mq.Rubric;
                 }
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     var choiceOptionIds = mq.Choices.Select(c => c.OptionId).Where(id => id != Guid.Empty).ToHashSet();
                     var optionsToRemove = existingQuestion.Options.Where(o => !choiceOptionIds.Contains(o.OptionId)).ToList();
@@ -211,7 +213,6 @@ public sealed partial class AssignmentService
                                 Content = opt.Content,
                                 IsCorrect = opt.IsCorrect,
                                 OrderIndex = opt.OrderIndex,
-                                CreatedAt = DateTime.UtcNow
                             });
                         }
                     }
@@ -233,10 +234,9 @@ public sealed partial class AssignmentService
                     Score = mq.Score,
                     OrderIndex = mq.OrderIndex,
                     Rubric = mq.Rubric,
-                    CreatedAt = DateTime.UtcNow
                 };
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     foreach (var opt in mq.Choices)
                     {
@@ -247,7 +247,6 @@ public sealed partial class AssignmentService
                             Content = opt.Content,
                             IsCorrect = opt.IsCorrect,
                             OrderIndex = opt.OrderIndex,
-                            CreatedAt = DateTime.UtcNow
                         });
                     }
                 }
@@ -258,7 +257,7 @@ public sealed partial class AssignmentService
 
         job.AssignmentId = assignment.AssignmentId;
 
-        await IngestOfficialRubricsOrThrowAsync(
+        await EnqueueOfficialRubricIngestAsync(
             assignment,
             job.Subject?.SubjectName,
             job.GradeId,
@@ -367,7 +366,6 @@ public sealed partial class AssignmentService
 
         return ToPublishedResult(job, assignment);
     }
-
 
     private static void ValidatePublicationSettings(PublishExamInput input)
     {

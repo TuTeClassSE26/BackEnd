@@ -1,5 +1,3 @@
-using Pgvector;
-
 namespace TuteClass.Domain.Entities.Ai;
 
 public class KnowledgeChunkEmbedding
@@ -14,7 +12,7 @@ public class KnowledgeChunkEmbedding
 
     public int Dimensions { get; set; } = 1024;
 
-    public Vector? Embedding { get; set; }
+    public float[]? Embedding { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

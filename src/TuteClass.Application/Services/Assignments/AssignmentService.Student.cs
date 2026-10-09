@@ -1,7 +1,10 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.Assignments.Validators;
+using TuteClass.Application.Services.Assignments.Models;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
-using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
@@ -231,7 +234,6 @@ public sealed partial class AssignmentService
             StartedAt = now,
             ExpiresAt = expiresAtForNewAttempt,
             Status = AttemptStatuses.InProgress,
-            CreatedAt = now
         };
 
         await assignmentRepository.AddAttemptAsync(attempt, cancellationToken);
@@ -515,6 +517,7 @@ public sealed partial class AssignmentService
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (saveStudentAnswerInputValidator ?? new SaveStudentAnswerValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         var student = await RequireStudentAsync(cancellationToken);
         var attempt = await assignmentRepository.GetAttemptByIdAsync(
@@ -576,7 +579,8 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Câu hỏi không thuộc đề thi này.", "INVALID_QUESTION");
         }
 
-        var isEssay = string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase);
+        var isEssay = AssignmentQuestionTypes.IsEssay(question);
+        var isTrueFalse = AssignmentQuestionTypes.IsTrueFalse(question);
         if (isEssay)
         {
             if (input.SelectedOptionId.HasValue)
@@ -585,6 +589,17 @@ public sealed partial class AssignmentService
                     "Câu hỏi tự luận không được chọn phương án.",
                     "ESSAY_OPTION_NOT_ALLOWED");
             }
+        }
+        else if (isTrueFalse)
+        {
+            if (input.SelectedOptionId.HasValue)
+            {
+                throw new BadRequestException(
+                    "Câu đúng/sai không chọn một phương án.",
+                    "TRUE_FALSE_OPTION_NOT_ALLOWED");
+            }
+
+            ValidateTrueFalseVerdicts(question, input.AnswerText);
         }
         else
         {
@@ -605,7 +620,7 @@ public sealed partial class AssignmentService
             }
         }
 
-        var normalizedAnswerText = isEssay
+        var normalizedAnswerText = isEssay || isTrueFalse
             ? input.AnswerText?.Trim() ?? string.Empty
             : null;
 
@@ -621,24 +636,23 @@ public sealed partial class AssignmentService
                 AnswerId = Guid.NewGuid(),
                 AttemptId = attemptId,
                 QuestionId = questionId,
-                SelectedOptionId = isEssay ? null : input.SelectedOptionId,
+                SelectedOptionId = isEssay || isTrueFalse ? null : input.SelectedOptionId,
                 AnswerText = normalizedAnswerText,
-                CreatedAt = DateTime.UtcNow
             };
             await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
         }
         else
         {
-            existingAnswer.SelectedOptionId = isEssay ? null : input.SelectedOptionId;
+            existingAnswer.SelectedOptionId = isEssay || isTrueFalse ? null : input.SelectedOptionId;
             existingAnswer.AnswerText = normalizedAnswerText;
-            existingAnswer.UpdatedAt = DateTime.UtcNow;
+
             assignmentRepository.UpdateStudentAnswer(existingAnswer);
         }
 
         // Touch the attempt concurrency token in the same transaction as the answer.
         // A simultaneous submit must either include this answer or win and make the
         // retry observe a terminal state.
-        attempt.UpdatedAt = DateTime.UtcNow;
+
         assignmentRepository.UpdateAttempt(attempt);
 
         try
@@ -739,7 +753,7 @@ public sealed partial class AssignmentService
         }
 
         attempt.SubmitReason = AttemptSubmitReasons.StudentSubmit;
-        attempt.UpdatedAt = DateTime.UtcNow;
+
         assignmentRepository.UpdateAttempt(attempt);
         try
         {
@@ -867,6 +881,25 @@ public sealed partial class AssignmentService
                 continue;
             }
 
+            if (AssignmentQuestionTypes.IsTrueFalse(q))
+            {
+                if (!answerMap.TryGetValue(q.QuestionId, out var trueFalseAnswer)
+                    || string.IsNullOrWhiteSpace(trueFalseAnswer.AnswerText))
+                {
+                    unansweredCount++;
+                }
+                else if (trueFalseAnswer.Score >= q.Score && q.Score > 0)
+                {
+                    correctCount++;
+                }
+                else
+                {
+                    wrongCount++;
+                }
+
+                continue;
+            }
+
             if (answerMap.TryGetValue(q.QuestionId, out var ans) && ans.SelectedOptionId.HasValue)
             {
                 if (q.Options.Any(option => option.IsCorrect && option.OptionId == ans.SelectedOptionId.Value))
@@ -949,7 +982,7 @@ public sealed partial class AssignmentService
         {
             attempt.MarkAsSubmitted(expiresAt);
             attempt.SubmitReason = AttemptSubmitReasons.TimeExpired;
-            attempt.UpdatedAt = DateTime.UtcNow;
+
             assignmentRepository.UpdateAttempt(attempt);
 
             try
@@ -992,12 +1025,48 @@ public sealed partial class AssignmentService
     {
         await EnsureMcqAnswerRowsAsync(attempt, cancellationToken);
         gradingService.GradeMcqAnswers(attempt);
+        gradingService.GradeTrueFalseAnswers(attempt);
         foreach (var answer in attempt.StudentAnswers.Where(item => !item.IsDeleted))
         {
             assignmentRepository.UpdateStudentAnswer(answer);
         }
 
         return gradingService.SummarizeAttempt(attempt);
+    }
+
+    private static void ValidateTrueFalseVerdicts(AssignmentQuestion question, string? answerText)
+    {
+        if (string.IsNullOrWhiteSpace(answerText))
+        {
+            return;
+        }
+
+        var verdicts = TrueFalseScoring.TryParse(answerText);
+        if (verdicts is null)
+        {
+            throw new BadRequestException(
+                "Bài làm đúng/sai không đúng định dạng.",
+                "INVALID_TRUE_FALSE_ANSWER");
+        }
+
+        var optionIds = question.Options.Select(option => option.OptionId).ToHashSet();
+        var seen = new HashSet<Guid>();
+        foreach (var (optionId, _) in verdicts)
+        {
+            if (!optionIds.Contains(optionId))
+            {
+                throw new BadRequestException(
+                    "Mệnh đề không thuộc câu hỏi này.",
+                    "INVALID_STATEMENT");
+            }
+
+            if (!seen.Add(optionId))
+            {
+                throw new BadRequestException(
+                    "Mỗi mệnh đề chỉ được chọn một lần.",
+                    "DUPLICATE_STATEMENT");
+            }
+        }
     }
 
     private async Task EnsureMcqAnswerRowsAsync(
@@ -1011,7 +1080,8 @@ public sealed partial class AssignmentService
 
         foreach (var question in attempt.Assignment.Questions)
         {
-            if (!AssignmentQuestionTypes.IsMcq(question) || existingIds.Contains(question.QuestionId))
+            if ((!AssignmentQuestionTypes.IsMcq(question) && !AssignmentQuestionTypes.IsTrueFalse(question))
+                || existingIds.Contains(question.QuestionId))
             {
                 continue;
             }
@@ -1020,7 +1090,6 @@ public sealed partial class AssignmentService
             {
                 AttemptId = attempt.AttemptId,
                 QuestionId = question.QuestionId,
-                CreatedAt = DateTime.UtcNow
             };
             await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
             if (!attempt.StudentAnswers.Contains(answer))
@@ -1047,7 +1116,7 @@ public sealed partial class AssignmentService
         var gradingResult = precomputedResult ?? gradingService.GradeAttempt(attempt);
         attempt.MarkAsExpired(gradingResult.FinalScore ?? gradingResult.Score, expiresAt);
         attempt.SubmitReason = AttemptSubmitReasons.TimeExpired;
-        attempt.UpdatedAt = DateTime.UtcNow;
+
         assignmentRepository.UpdateAttempt(attempt);
 
         try
@@ -1103,7 +1172,7 @@ public sealed partial class AssignmentService
                 attempt.MarkAsGraded(result.Score, submittedAt);
         }
         attempt.SubmitReason = reason;
-        attempt.UpdatedAt = DateTime.UtcNow;
+
         return result;
     }
 
@@ -1115,7 +1184,11 @@ public sealed partial class AssignmentService
     {
         if (attempt.ExpiresAt is { } persistedExpiresAt && persistedExpiresAt != default)
         {
-            return persistedExpiresAt;
+            // Keep an earlier saved expiry, but never exceed duration or submission deadline.
+            var bounded = assignment.DurationMinutes is > 0
+                ? Min(attempt.StartedAt.AddMinutes(assignment.DurationMinutes.Value), assignment.Deadline)
+                : assignment.Deadline;
+            return Min(persistedExpiresAt, bounded);
         }
 
         return ResolveExpiresAtFromStart(attempt.StartedAt, assignment);

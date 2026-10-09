@@ -10,6 +10,44 @@ namespace TuteClass.Application.UnitTests.Infrastructure.ExternalServices;
 
 public class EssayGradingAiClientTests
 {
+    private sealed class ReferenceHandler : HttpMessageHandler
+    {
+        public string? Path { get; private set; }
+        public string? Body { get; private set; }
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            Path = request.RequestUri!.AbsolutePath;
+            Body = await request.Content!.ReadAsStringAsync(ct);
+            using var json = System.Text.Json.JsonDocument.Parse(Body);
+            var input = json.RootElement;
+            var response = System.Text.Json.JsonSerializer.Serialize(new {
+                schemaVersion = 1, jobId = input.GetProperty("jobId").GetGuid(),
+                assignmentId = input.GetProperty("assignmentId").GetGuid(), questionId = input.GetProperty("questionId").GetGuid(),
+                referenceVersion = input.GetProperty("referenceVersion").GetInt32(), status = "reviewRequired",
+                teacherReference = new { text = "partial text", attachments = new[] { new { status = "ocrFailed", errorCode = "EMPTY_OCR" } } },
+                rawSolution = (string?)null, processed = new { key = "content/job/teacher-reference.json" }
+            });
+            return new(HttpStatusCode.OK) { Content = new StringContent(response, Encoding.UTF8, "application/json") };
+        }
+    }
+
+    [Fact]
+    public async Task TeacherReference_UsesInternalContractAndPreservesReviewRequiredDetails()
+    {
+        var handler = new ReferenceHandler();
+        var client = new EssayGradingAiClient(new HttpClient(handler) { BaseAddress = new Uri("http://ai.test") },
+            Options.Create(new AiServiceOptions()), NullLogger<EssayGradingAiClient>.Instance);
+        var result = await client.ExtractTeacherReferenceAsync(new(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), 2,
+            new("notes", [new(Guid.NewGuid(), 0, "pdf", new("teacher-references/revision-2/answer.pdf"), "answer.pdf", "application/pdf")])));
+        Assert.Equal("/api/v1/essay-grading/extract-teacher-reference", handler.Path);
+        using var json = System.Text.Json.JsonDocument.Parse(handler.Body!);
+        Assert.Equal("teacher-references/revision-2/answer.pdf", json.RootElement.GetProperty("teacherReference")
+            .GetProperty("attachments")[0].GetProperty("source").GetProperty("key").GetString());
+        Assert.Equal("reviewRequired", result.Status);
+        Assert.Null(result.RawSolution);
+        Assert.Equal("EMPTY_OCR", result.TeacherReference.GetProperty("attachments")[0].GetProperty("errorCode").GetString());
+        Assert.Equal("content/job/teacher-reference.json", result.Processed.GetProperty("key").GetString());
+    }
     private sealed class Handler(string body, bool fallback) : HttpMessageHandler
     {
         public List<string> Paths { get; } = [];

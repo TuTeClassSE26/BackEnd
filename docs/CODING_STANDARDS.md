@@ -157,7 +157,7 @@ Mỗi entity = 1 file `{Entity}Configuration.cs` trong `Configurations/{Module}/
 |---|---|
 | Fluent API only | Không Data Annotation trên Domain entity |
 | Index + soft-delete filter | `HasFilter("\"IsDeleted\" = false")` |
-| FK | `DeleteBehavior.Restrict` — tránh cascade xóa nhầm |
+| FK | Mặc định `DeleteBehavior.Restrict`. Cascade chỉ dành cho các quan hệ phụ thuộc được liệt kê trong Database Design §19.1 |
 | Tên bảng/index | Khớp [TuteClass_Database_Design.md](TuteClass_Database_Design.md) |
 | Migration | Commit cùng PR; không sửa migration đã merge |
 
@@ -167,7 +167,8 @@ Ví dụ: `Persistence/Configurations/Classes/ClassEntityConfiguration.cs`.
 
 - `ApplicationDbContext` implement `IUnitOfWork` (`SaveChangesAsync` và transaction callback không lộ kiểu EF). Dùng transaction callback khi một use case phải kiểm tra rồi ghi atomically.
 - Soft-delete global query filter đặt ở DbContext
-- `AuditableEntityInterceptor` tự set `CreatedAt`, `UpdatedByUserId` — Service **không** set tay audit field
+- `AuditableEntityInterceptor` tự set `CreatedAt`, `UpdatedAt`, `CreatedByUserId`, `UpdatedByUserId` theo base entity — Service **không** set tay audit field trên entity kế thừa `SoftDeletableEntity`.
+- Ngoại lệ: entity hard-delete (`ClassNote`, `ClassTodo`), outbox/log không kế thừa base và timestamp nghiệp vụ (`JoinedAt`, `SubmittedAt`, `GradesPublishedAt`, `UpdatedAt` trong rubric JSON) được quản lý riêng. `ClassInvitation.CreatedByUserId` là FK nghiệp vụ bắt buộc chỉ người tạo lời mời, không thuộc `AuditableEntity`. Worker import có thể truyền `CreatedByUserId` của người khởi tạo vì worker không có JWT.
 - **EF chỉ nằm ở Infrastructure** — Application không reference package EF
 
 Đăng ký DI trong `Infrastructure/DependencyInjection.cs`:
@@ -302,7 +303,7 @@ API chỉ đăng ký presentation (Swagger, Controllers, auth policy). Không đ
 ## Validation
 
 - Validator nằm `Services/{Module}/Validators/` (vd. `UpdateMyProfileValidator.cs`).
-- Service gọi `ValidateAndThrowAppAsync` ở đầu method (FluentValidation scan theo assembly khi DI).
+- Service gọi `ValidateAndThrowAppAsync` ở đầu method (FluentValidation scan theo assembly khi DI). Ngoại lệ publication replay: kiểm tra quyền và trả kết quả đã phát hành trước khi validate settings mới, để giữ tính idempotent.
 - API **không** validate business rule — chỉ model binding cơ bản nếu cần.
 
 ## Logging (ILogger)
@@ -318,6 +319,7 @@ API chỉ đăng ký presentation (Swagger, Controllers, auth policy). Không đ
 ## Migration
 
 - Đổi entity/config → `dotnet ef migrations add ...` → commit migration cùng PR.
+- Bắt buộc tạo migration bằng lệnh EF CLI; không tạo thủ công file migration/designer, không viết lại hoặc gộp nội dung migration đã sinh. Nếu kết quả sai, sửa model/snapshot nền, dùng `dotnet ef migrations remove` cho migration chưa áp dụng rồi chạy `dotnet ef migrations add` lại.
 - Cập nhật [TuteClass_Database_Design.md](TuteClass_Database_Design.md) khi schema thay đổi.
 - Không sửa migration đã merge trên máy người khác — tạo migration mới.
 - Sau khi pull code: chạy `database update` trước khi chạy API.
@@ -394,9 +396,9 @@ Helper: `TestHelpers/MockCurrentUser.cs`.
 |---|---|
 | Service (happy path, not found, unauthorized…) | Controller mỏng (chỉ gọi Service) |
 | Validator rules | Auto-generated migration |
-| | EF mapping / repository impl (integration test sau) |
+| | EF mapping / repository impl cần kiểm tra bằng persistence/integration tests |
 
-Integration test (Infrastructure/API + DB thật) sẽ bổ sung sau — không nằm trong project này.
+Hiện tại project này cũng chứa `Infrastructure/` và `API/` tests, gồm EF InMemory và PostgreSQL integration tests cho Assignments/Subscriptions. PostgreSQL tests dùng database test riêng qua `ANTICHEAT_TEST_CONNECTION` và `SUBSCRIPTION_TEST_CONNECTION`; chỉ đặt `SKIP_POSTGRES_TESTS=1` khi chủ động bỏ qua và phải báo rõ số test bị skip. Không dùng database ứng dụng để kiểm thử migration.
 
 ---
 
@@ -415,3 +417,5 @@ Ví dụ **UpdateMyProfile**:
 |---|---|
 | Application | `Services/Users/UserProfileService.cs`, `Models/`, `Validators/` |
 | API | `Contracts/Users/UpdateMyProfileRequest.cs`, `Controllers/UsersController.cs` |
+
+Input shape errors use Application `ValidationException`: HTTP 400, `code=ValidationFailed`, field messages in `errors`. Business-state errors retain their existing codes. Publication replay keeps ignoring new settings after ownership checks.

@@ -1,3 +1,6 @@
+using FluentValidation;
+using TuteClass.Application.Common.Validation;
+using TuteClass.Application.Services.EssayGrading.Validators;
 using TuteClass.Application.Services.Assignments;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -14,7 +17,7 @@ using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.EssayGrading;
 
-public sealed class EssayGradingService(
+public sealed partial class EssayGradingService(
     IAssignmentRepository assignmentRepository,
     IExamImportJobRepository examImportJobRepository,
     IOutboxRepository outboxRepository,
@@ -25,7 +28,21 @@ public sealed class EssayGradingService(
     ICurrentUser currentUser,
     IUserRepository userRepository,
     IAssignmentService assignmentService,
-    IClassRepository classRepository) : IEssayGradingService
+    IClassRepository classRepository,
+    Microsoft.Extensions.Options.IOptions<TuteClass.Application.Services.Assignments.Models.ObjectStorageOptions>? referenceStorageOptions = null,
+    IValidator<GenerateRubricInput>? generateRubricInputValidator = null,
+    IValidator<SaveRubricInput>? saveRubricInputValidator = null,
+    IValidator<ConfirmRubricInput>? confirmRubricInputValidator = null,
+    IValidator<EvaluateSingleQuestionInput>? evaluateSingleQuestionInputValidator = null,
+    IValidator<GradeSubmissionInput>? gradeSubmissionInputValidator = null,
+    IValidator<StartBatchGradeJobInput>? startBatchGradeJobInputValidator = null,
+    IValidator<StudentSubmissionInput>? studentSubmissionInputValidator = null,
+    IValidator<OcrProcessInput>? ocrProcessInputValidator = null,
+    IValidator<PublishGradesInput>? publishGradesInputValidator = null,
+    IValidator<BatchRubricGenerateInput>? batchRubricGenerateInputValidator = null,
+    IValidator<UpdateTeacherReferenceInput>? updateTeacherReferenceInputValidator = null,
+    IValidator<ApproveTeacherReferenceInput>? approveTeacherReferenceInputValidator = null,
+    IValidator<ReferenceVersionInput>? referenceVersionInputValidator = null) : IEssayGradingService
 {
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -38,13 +55,27 @@ public sealed class EssayGradingService(
     public async Task<RubricDto> GenerateRubricAsync(GenerateRubricInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (generateRubricInputValidator ?? new GenerateRubricValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
 
+        string? storedSolution = null;
+        AssignmentQuestion? referenceQuestion = null;
         if (input.AssignmentId.HasValue && input.AssignmentId != Guid.Empty)
         {
             var assignment = await assignmentRepository.GetAssignmentByIdAsync(input.AssignmentId.Value, true, true, cancellationToken)
                 ?? throw new NotFoundException("Assignment not found.");
             await RequireOwnedAssignmentAsync(assignment, cancellationToken);
+            var activeQuestions = assignment.Questions.Where(q => !q.IsDeleted).ToList();
+            if (input.QuestionId.HasValue || activeQuestions.Count == 1)
+            {
+                var question = input.QuestionId.HasValue ? activeQuestions.FirstOrDefault(q => q.QuestionId == input.QuestionId)
+                    : activeQuestions[0];
+                referenceQuestion = question
+                    ?? throw new BadRequestException("QuestionId must belong to the assignment.");
+                storedSolution = ApprovedReferenceSolution(referenceQuestion.TeacherReferenceJson);
+            }
+            else if (activeQuestions.Any(q => q.TeacherReferenceJson is not null))
+                throw new BadRequestException("QuestionId is required to use the approved teacher reference.");
         }
         logger.LogInformation(
             "[GenerateRubric] START — QuestionContent(len={ContentLen}), MaxScore={MaxScore}, " +
@@ -93,8 +124,8 @@ public sealed class EssayGradingService(
                 SessionInfo: safeSessionInfo,
                 TeacherFeedback: input.TeacherFeedback,
                 CurrentRubric: input.CurrentRubric,
-                RawSolution: input.RawSolution,
-                ExistingSolutionKey: input.ExistingSolutionKey);
+                RawSolution: referenceQuestion?.TeacherReferenceJson is not null ? storedSolution : input.RawSolution,
+                ExistingSolutionKey: referenceQuestion?.TeacherReferenceJson is not null ? null : input.ExistingSolutionKey);
 
             var aiResponse = await essayGradingAiClient.GenerateRubricAsync(aiRequest, cancellationToken);
             
@@ -146,12 +177,18 @@ public sealed class EssayGradingService(
             steps.Count,
             string.Join(", ", steps.Select(s => $"Step{s.StepNumber}={s.MaxScore}")));
 
+        if (referenceQuestion is not null)
+        {
+            var latest = await RequireReferenceQuestionAsync(input.AssignmentId!.Value, referenceQuestion.QuestionId, cancellationToken);
+            if (latest.TeacherReferenceJson != referenceQuestion.TeacherReferenceJson)
+                throw new ConflictException("Teacher reference changed during rubric generation. Generate again with the current version.");
+        }
         var targetAssignmentId = input.AssignmentId ?? Guid.Empty;
         var rubricId = Guid.NewGuid();
         var rubric = new RubricDto(
             RubricId: rubricId,
             AssignmentId: targetAssignmentId,
-            QuestionId: input.QuestionId,
+            QuestionId: input.QuestionId ?? referenceQuestion?.QuestionId,
             IsOfficial: false, // Default: AI-suggested draft
             SessionInfo: input.SessionInfo,
             Steps: steps,
@@ -170,10 +207,10 @@ public sealed class EssayGradingService(
         return rubric;
     }
 
-
     public async Task<RubricDto> SaveRubricAsync(SaveRubricInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (saveRubricInputValidator ?? new SaveRubricValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         logger.LogInformation(
             "[SaveRubric] START — AssignmentId={AssignmentId}, RubricId={RubricId}, " +
@@ -227,10 +264,8 @@ public sealed class EssayGradingService(
             Methods: input.Methods);
 
         question.Rubric = JsonSerializer.Serialize(rubric, JsonOptions);
-        question.UpdatedAt = DateTime.UtcNow;
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
-
 
         logger.LogInformation(
             "[SaveRubric] DONE — RubricId={RubricId}, AssignmentId={AssignmentId}, " +
@@ -281,10 +316,10 @@ public sealed class EssayGradingService(
         return ParseRubric(rawRubricJson);
     }
 
-
     public async Task<ConfirmRubricResultDto> ConfirmAndRegradeAsync(ConfirmRubricInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (confirmRubricInputValidator ?? new ConfirmRubricValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         // Find assignment containing this rubric or match directly
         var assignment = await FindAssignmentByRubricIdAsync(input.RubricId, cancellationToken);
@@ -340,7 +375,7 @@ public sealed class EssayGradingService(
                 Rubric: updatedRubric), cancellationToken);
         if (!ingested) throw new ServiceUnavailableException("Không thể đồng bộ rubric chính thức với AI.");
         targetQuestion.Rubric = JsonSerializer.Serialize(updatedRubric, JsonOptions);
-        targetQuestion.UpdatedAt = DateTime.UtcNow;
+
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         Guid? batchJobId = null;
@@ -352,7 +387,6 @@ public sealed class EssayGradingService(
 
         logger.LogInformation("Locked Rubric {RubricId} as official. ApplyRegrade={ApplyRegrade}, JobId={JobId}",
             input.RubricId, input.ApplyRegrade, batchJobId);
-
 
         return new ConfirmRubricResultDto(
             RubricId: input.RubricId,
@@ -367,6 +401,7 @@ public sealed class EssayGradingService(
     public async Task<OcrProcessResultDto> ProcessOcrAsync(OcrProcessInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (ocrProcessInputValidator ?? new OcrProcessValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
 
         logger.LogInformation(
@@ -421,6 +456,7 @@ public sealed class EssayGradingService(
     public async Task<StudentSubmissionResultDto> SubmitStudentAnswerAsync(StudentSubmissionInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (studentSubmissionInputValidator ?? new StudentSubmissionValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         logger.LogInformation(
             "[SubmitAnswer] START — StudentId={StudentId}, AssignmentId={AssignmentId}, " +
@@ -533,6 +569,7 @@ public sealed class EssayGradingService(
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (evaluateSingleQuestionInputValidator ?? new EvaluateSingleQuestionValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
 
         logger.LogInformation(
@@ -823,6 +860,7 @@ public sealed class EssayGradingService(
     public async Task<SubmissionEvaluationResultDto> GradeSubmissionAsync(GradeSubmissionInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (gradeSubmissionInputValidator ?? new GradeSubmissionValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         // Can be submission ID or attempt ID
         var submission = await assignmentRepository.GetSubmissionByIdAsync(input.SubmissionIdOrAttemptId, cancellationToken);
@@ -889,7 +927,7 @@ public sealed class EssayGradingService(
                     sa.AiFeedbackJson = JsonSerializer.Serialize(eval, JsonOptions);
                     if (sa.GradingStatus != GradingStatuses.TeacherConfirmed)
                         sa.GradingStatus = GradingStatuses.AiSuggested;
-                    sa.UpdatedAt = DateTime.UtcNow;
+
                     assignmentRepository.UpdateStudentAnswer(sa);
                 }
             }
@@ -905,7 +943,7 @@ public sealed class EssayGradingService(
 
         if (attempt is not null)
         {
-            attempt.UpdatedAt = DateTime.UtcNow;
+
             assignmentRepository.UpdateAttempt(attempt);
         }
 
@@ -924,6 +962,8 @@ public sealed class EssayGradingService(
 
     public async Task<BatchGradeJobStatusDto> StartBatchGradeJobAsync(StartBatchGradeJobInput input, CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(input);
+        await (startBatchGradeJobInputValidator ?? new StartBatchGradeJobValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
         var result = await assignmentService.BatchGradeClassWithAiAsync(input.AssignmentId, cancellationToken);
         return EssayBatchJobTracker.Get(result.TrackingJobId)
             ?? throw new ServiceUnavailableException("Không thể khởi tạo theo dõi chấm bài.");
@@ -942,6 +982,7 @@ public sealed class EssayGradingService(
     public async Task<PublishGradesResultDto> PublishGradesAsync(PublishGradesInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (publishGradesInputValidator ?? new PublishGradesValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         logger.LogInformation("[PublishGrades] START — AssignmentId={AssignmentId}", input.AssignmentId);
 
@@ -955,7 +996,7 @@ public sealed class EssayGradingService(
         foreach (var sub in submissions.Where(s => !s.IsDeleted && string.Equals(s.Status, "Graded", StringComparison.OrdinalIgnoreCase)))
         {
             sub.Status = "PUBLISHED";
-            sub.UpdatedAt = publishedAt;
+
             assignmentRepository.UpdateSubmission(sub);
             count++;
         }
@@ -965,7 +1006,7 @@ public sealed class EssayGradingService(
             if (!essayQuestions.All(q => att.StudentAnswers.Any(a => a.QuestionId == q.QuestionId
                     && a.Score.HasValue && a.GradingStatus == GradingStatuses.TeacherConfirmed))) continue;
             att.GradesPublishedAt = publishedAt;
-            att.UpdatedAt = publishedAt;
+
             assignmentRepository.UpdateAttempt(att);
             count++;
         }
@@ -1047,8 +1088,6 @@ public sealed class EssayGradingService(
         return generatedSteps;
     }
 
-
-
     private Task<Assignment?> FindAssignmentByRubricIdAsync(Guid rubricId, CancellationToken cancellationToken)
         => assignmentRepository.GetAssignmentByRubricIdAsync(rubricId, cancellationToken);
 
@@ -1092,6 +1131,7 @@ public sealed class EssayGradingService(
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        await (batchRubricGenerateInputValidator ?? new BatchRubricGenerateValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
 
         Guid? parsedJobId = ParseGuidNullable(input.JobId);
         Guid? parsedAssignmentId = ParseGuidNullable(input.AssignmentId);
@@ -1113,6 +1153,8 @@ public sealed class EssayGradingService(
         var now = DateTime.UtcNow;
         var questionsToProcess = new List<(Guid QuestionId, string Content, decimal Score)>();
         var snapshots = new List<RubricGenerationSnapshot>();
+        var referenceSolutions = new Dictionary<Guid, string?>();
+        var currentRubrics = new Dictionary<Guid, object?>();
 
         string? batchSubject = "Toán";
         int batchGrade = 10;
@@ -1146,6 +1188,14 @@ public sealed class EssayGradingService(
                 .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
+            Assignment? referenceAssignment = null;
+            if (job.AssignmentId.HasValue)
+            {
+                referenceAssignment = await assignmentRepository.GetAssignmentByIdAsync(job.AssignmentId.Value, true, true, cancellationToken);
+                if (referenceAssignment is null || referenceAssignment.IsDeleted) throw new NotFoundException("Linked draft assignment not found.");
+                await RequireOwnedAssignmentAsync(referenceAssignment, cancellationToken);
+            }
+
             if (parsedQuestionIds != null && parsedQuestionIds.Count > 0)
             {
                 essayQuestions = essayQuestions
@@ -1158,10 +1208,18 @@ public sealed class EssayGradingService(
                     CorrectionId = Guid.NewGuid(), JobId = parsedJobId.Value, QuestionId = question.QuestionId,
                     Content = question.Content, QuestionType = question.QuestionType, Score = question.Score,
                     OrderIndex = question.OrderIndex, Explanation = question.Explanation, Rubric = question.Rubric,
-                    ChoicesJson = "[]", CreatedAt = now, CreatedByUserId = currentUser.UserId
+                    ChoicesJson = "[]"
                 }, cancellationToken);
             questionsToProcess.AddRange(essayQuestions.Select(q => (q.QuestionId, q.Content, q.Score)));
-            snapshots.AddRange(essayQuestions.Select(q => new RubricGenerationSnapshot(q.QuestionId, q.Content, q.Score, q.Rubric)));
+            snapshots.AddRange(essayQuestions.Select(q => new RubricGenerationSnapshot(q.QuestionId, q.Content, q.Score, q.Rubric,
+                referenceAssignment?.Questions.FirstOrDefault(aq => aq.QuestionId == q.QuestionId && !aq.IsDeleted)?.TeacherReferenceJson,
+                referenceAssignment?.AssignmentId)));
+            foreach (var question in essayQuestions)
+            {
+                currentRubrics[question.QuestionId] = string.IsNullOrWhiteSpace(question.Rubric) ? null : JsonSerializer.Deserialize<JsonElement>(question.Rubric);
+                referenceSolutions[question.QuestionId] = ApprovedReferenceSolution(referenceAssignment?.Questions
+                    .FirstOrDefault(q => q.QuestionId == question.QuestionId && !q.IsDeleted)?.TeacherReferenceJson);
+            }
         }
 
         else if (parsedAssignmentId.HasValue)
@@ -1177,7 +1235,7 @@ public sealed class EssayGradingService(
             batchTopic = assignment.Title;
 
             var essayQuestions = assignment.Questions
-                .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+                .Where(q => !q.IsDeleted && string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
             if (parsedQuestionIds != null && parsedQuestionIds.Count > 0)
@@ -1188,7 +1246,12 @@ public sealed class EssayGradingService(
             }
 
             questionsToProcess.AddRange(essayQuestions.Select(q => (q.QuestionId, q.Content, q.Score)));
-            snapshots.AddRange(essayQuestions.Select(q => new RubricGenerationSnapshot(q.QuestionId, q.Content, q.Score, q.Rubric)));
+            snapshots.AddRange(essayQuestions.Select(q => new RubricGenerationSnapshot(q.QuestionId, q.Content, q.Score, q.Rubric, q.TeacherReferenceJson, assignment.AssignmentId)));
+            foreach (var question in essayQuestions)
+            {
+                referenceSolutions[question.QuestionId] = ApprovedReferenceSolution(question.TeacherReferenceJson);
+                currentRubrics[question.QuestionId] = string.IsNullOrWhiteSpace(question.Rubric) ? null : JsonSerializer.Deserialize<JsonElement>(question.Rubric);
+            }
         }
 
         if (questionsToProcess.Count == 0)
@@ -1214,7 +1277,11 @@ public sealed class EssayGradingService(
             {
                 questionId = item.QuestionId,
                 questionContent = item.Content,
-                maxScore = item.Score
+                maxScore = item.Score,
+                rawSolution = referenceSolutions.GetValueOrDefault(item.QuestionId),
+                existingSolutionKey = (string?)null,
+                currentRubric = currentRubrics.GetValueOrDefault(item.QuestionId),
+                teacherFeedback = (string?)null
             }).ToList()
         };
 

@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Pgvector;
 using TuteClass.Domain.Entities.Ai;
 
 namespace TuteClass.Infrastructure.Persistence.Configurations.Ai;
@@ -30,7 +32,14 @@ public class KnowledgeChunkEmbeddingConfiguration : IEntityTypeConfiguration<Kno
             .IsRequired();
 
         builder.Property(x => x.Embedding)
-            .HasColumnType("vector(1024)");
+            .HasConversion(
+                values => values == null ? null : new Vector(values),
+                vector => vector == null ? null : vector.ToArray())
+            .HasColumnType("vector(1024)")
+            .Metadata.SetValueComparer(new ValueComparer<float[]?>(
+                (left, right) => left == null ? right == null : right != null && left.SequenceEqual(right),
+                values => values == null ? 0 : values.Aggregate(0, (hash, value) => HashCode.Combine(hash, value)),
+                values => values == null ? null : values.ToArray()));
 
         builder.Property(x => x.CreatedAt)
             .HasDefaultValueSql("NOW()")

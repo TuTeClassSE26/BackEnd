@@ -42,7 +42,9 @@ public sealed record ExamImportParsedQuestion(
     [property: JsonPropertyName("answers")] IReadOnlyList<string>? Answers = null,
     [property: JsonPropertyName("image")] string? Image = null,
     [property: JsonPropertyName("sourceBlockIds")] IReadOnlyList<Guid>? SourceBlockIds = null,
-    [property: JsonPropertyName("metadata")] IReadOnlyDictionary<string, JsonElement>? Metadata = null)
+    [property: JsonPropertyName("metadata")] IReadOnlyDictionary<string, JsonElement>? Metadata = null,
+    [property: JsonPropertyName("rubric")] string? Rubric = null,
+    [property: JsonPropertyName("statements")] IReadOnlyList<ExamImportParsedStatement>? Statements = null)
 {
     /// <summary>
     /// Document position in the exam. AI <c>result.json</c> does not send
@@ -56,10 +58,43 @@ public sealed record ExamImportParsedQuestion(
         ? Stem
         : Content ?? string.Empty;
 
-    public IReadOnlyList<ExamImportParsedChoice> ResolvedChoices => Choices ?? Options ?? [];
+    public IReadOnlyList<ExamImportParsedChoice> ResolvedChoices =>
+        Statements is { Count: > 0 } && IsTrueFalseQuestion(QuestionType)
+            ? MapStatements(Statements)
+            : Choices ?? Options ?? [];
+
+    private static bool IsTrueFalseQuestion(string? questionType) =>
+        string.Equals(questionType, "true_false", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(questionType, "TRUE_FALSE", StringComparison.OrdinalIgnoreCase);
+
+    private static IReadOnlyList<ExamImportParsedChoice> MapStatements(
+        IReadOnlyList<ExamImportParsedStatement> statements)
+    {
+        var choices = new List<ExamImportParsedChoice>(statements.Count);
+        for (var index = 0; index < statements.Count; index++)
+        {
+            var statement = statements[index];
+            var label = string.IsNullOrWhiteSpace(statement.Id)
+                ? ((char)('a' + index)).ToString()
+                : statement.Id.Trim().ToLowerInvariant();
+            choices.Add(new ExamImportParsedChoice(
+                OptionId: null,
+                Content: statement.Content,
+                IsCorrect: statement.IsCorrect ?? false,
+                OrderIndex: index + 1,
+                Label: label));
+        }
+
+        return choices;
+    }
 
     public IReadOnlySet<Guid> ResolvedSourceBlockIds => SourceBlockIds?.ToHashSet() ?? new HashSet<Guid>();
 }
+
+public sealed record ExamImportParsedStatement(
+    [property: JsonPropertyName("id")] string? Id,
+    [property: JsonPropertyName("content")] string? Content,
+    [property: JsonPropertyName("isCorrect")] bool? IsCorrect = null);
 
 public sealed record ExamImportParsedChoice(
     [property: JsonPropertyName("optionId")] Guid? OptionId,

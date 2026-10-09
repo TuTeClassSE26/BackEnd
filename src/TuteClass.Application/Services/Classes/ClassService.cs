@@ -769,7 +769,6 @@ public sealed class ClassService(
                 StudentId = studentId,
                 JoinedAt = joinedAt,
                 Status = ClassStudentStatus.Active.ToString(),
-                CreatedAt = joinedAt,
                 IsDeleted = false
             };
             await classRepository.AddEnrollmentAsync(targetEnrollment, cancellationToken);
@@ -791,11 +790,9 @@ public sealed class ClassService(
         {
             targetEnrollment.Status = ClassStudentStatus.Active.ToString();
             targetEnrollment.JoinedAt = joinedAt;
-            targetEnrollment.UpdatedAt = joinedAt;
         }
 
         sourceEnrollment.Status = ClassStudentStatus.Removed.ToString();
-        sourceEnrollment.UpdatedAt = joinedAt;
 
         var transferredUserId = sourceEnrollment.Student?.UserId;
         if (transferredUserId is Guid studentUserId)
@@ -1882,7 +1879,6 @@ public sealed class ClassService(
             enrollment = existingEnrollment;
             enrollment.Status = enrollmentStatus.ToString();
             enrollment.JoinedAt = joinedAt;
-            enrollment.UpdatedAt = joinedAt;
         }
 
         invitation.UsedCount++;
@@ -1991,7 +1987,6 @@ public sealed class ClassService(
 
         var leftAt = dateTime.UtcNow;
         enrollment.Status = ClassStudentStatus.Left.ToString();
-        enrollment.UpdatedAt = leftAt;
 
         await communicationService.OnStudentLeftAsync(classEntity.ClassId, userId, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -2439,7 +2434,6 @@ public sealed class ClassService(
 
         var removedAt = dateTime.UtcNow;
         enrollment.Status = ClassStudentStatus.Removed.ToString();
-        enrollment.UpdatedAt = removedAt;
 
         var removedUserId = enrollment.Student?.UserId;
         if (removedUserId is Guid studentUserId)

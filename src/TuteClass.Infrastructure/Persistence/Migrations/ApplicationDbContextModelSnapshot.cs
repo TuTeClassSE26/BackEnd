@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using Pgvector;
 using TuteClass.Infrastructure.Persistence;
 
 #nullable disable
@@ -20,6 +21,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                 .HasAnnotation("ProductVersion", "8.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+            NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "vector");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.HasSequence("SubscriptionOrderCodes")
@@ -109,6 +111,143 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasFilter("\"IsDeleted\" = false");
 
                     b.ToTable("AIUsageLimits", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunk", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ContentHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("DocType")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("GovernanceStatus")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasDefaultValue("approved");
+
+                    b.Property<int?>("Grade")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsVerified")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Metadata")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasDefaultValueSql("'{}'::jsonb");
+
+                    b.Property<string>("RawTextHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("Subject")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContentHash")
+                        .IsUnique()
+                        .HasDatabaseName("uq_knowledge_chunks_content_hash");
+
+                    b.HasIndex("DocType")
+                        .HasDatabaseName("idx_knowledge_chunks_doc_type");
+
+                    b.HasIndex("Metadata")
+                        .HasDatabaseName("idx_knowledge_chunks_metadata_gin");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Metadata"), "gin");
+
+                    b.HasIndex("RawTextHash")
+                        .HasDatabaseName("idx_knowledge_chunks_raw_text_hash");
+
+                    b.HasIndex("Subject", "Grade")
+                        .HasDatabaseName("idx_knowledge_chunks_subject_grade");
+
+                    b.ToTable("knowledge_chunks", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunkEmbedding", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<int>("Dimensions")
+                        .HasColumnType("integer");
+
+                    b.Property<Vector>("Embedding")
+                        .HasColumnType("vector(1024)");
+
+                    b.Property<string>("EmbeddingVersion")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<Guid>("KnowledgeChunkId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ModelName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Embedding")
+                        .HasDatabaseName("idx_knowledge_chunk_embeddings_hnsw");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Embedding"), "hnsw");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("Embedding"), new[] { "vector_cosine_ops" });
+
+                    b.HasIndex("EmbeddingVersion", "ModelName")
+                        .HasDatabaseName("idx_knowledge_chunk_embeddings_version_model");
+
+                    b.HasIndex("KnowledgeChunkId", "EmbeddingVersion")
+                        .IsUnique()
+                        .HasDatabaseName("ux_knowledge_chunk_embeddings_chunk_version");
+
+                    b.ToTable("knowledge_chunk_embeddings", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.QuestionTopic", b =>
@@ -386,9 +525,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("LessonId")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("Rubric")
-                        .HasColumnType("text");
-
                     b.Property<Guid?>("SessionId")
                         .HasColumnType("uuid");
 
@@ -498,9 +634,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentAttempt", b =>
                 {
-                    b.Property<DateTime?>("GradesPublishedAt")
-                        .HasColumnType("timestamp with time zone");
-
                     b.Property<Guid>("AttemptId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
@@ -522,6 +655,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<DateTime?>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("GradesPublishedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("IsDeleted")
@@ -681,9 +817,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<string>("Rubric")
+                        .HasColumnType("text");
+
                     b.Property<decimal>("Score")
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)");
+
+                    b.Property<string>("TeacherReferenceJson")
+                        .HasColumnType("text");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -948,6 +1090,13 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("SessionId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasDefaultValue("File");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -1105,6 +1254,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<string>("Rubric")
+                        .HasColumnType("text");
+
                     b.Property<decimal>("Score")
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)");
@@ -1258,6 +1410,13 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("AiFeedbackJson")
+                        .HasColumnType("jsonb");
+
+                    b.Property<decimal?>("AiSuggestedScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
                     b.Property<string>("AnswerText")
                         .HasColumnType("text");
 
@@ -1275,6 +1434,17 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("Feedback")
                         .HasColumnType("text");
+
+                    b.Property<string>("GradedBy")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("GradingStatus")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasDefaultValue("UNGRADED");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
@@ -4484,6 +4654,17 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunkEmbedding", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Ai.KnowledgeChunk", "KnowledgeChunk")
+                        .WithMany("Embeddings")
+                        .HasForeignKey("KnowledgeChunkId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("KnowledgeChunk");
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.QuestionTopic", b =>
                 {
                     b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentQuestion", "Question")
@@ -5626,6 +5807,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunk", b =>
+                {
+                    b.Navigation("Embeddings");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Analytics.Topic", b =>

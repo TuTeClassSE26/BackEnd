@@ -221,7 +221,7 @@ public static class ExamImportResultLoader
                     ImageUrl: null,
                     SourceBlockIds: aiMetadata.SourceBlockIds,
                     PageNumber: pageNumber,
-                    Rubric: corr.Rubric));
+                    Rubric: corr.Rubric ?? pq.Rubric));
             }
             else
             {
@@ -251,7 +251,7 @@ public static class ExamImportResultLoader
                     ImageUrl: null,
                     SourceBlockIds: aiMetadata.SourceBlockIds,
                     PageNumber: pageNumber,
-                    Rubric: null));
+                    Rubric: pq.Rubric));
             }
         }
 
@@ -518,6 +518,15 @@ public static class ExamImportResultLoader
                         "ESSAY_CHOICES_NOT_ALLOWED");
                 }
             }
+            else if (AssignmentQuestionTypes.IsTrueFalse(question.QuestionType))
+            {
+                if (question.Choices.Count < 2 || question.Choices.Any(choice => string.IsNullOrWhiteSpace(choice.Content)))
+                {
+                    throw new BadRequestException(
+                        $"Câu đúng/sai thứ {question.OrderIndex} phải có ít nhất 2 mệnh đề hợp lệ.",
+                        "INVALID_STATEMENTS");
+                }
+            }
             else if (string.Equals(question.QuestionType, "MCQ", StringComparison.Ordinal))
             {
                 if (question.Choices.Count < 2 || question.Choices.Any(choice => string.IsNullOrWhiteSpace(choice.Content)))
@@ -593,6 +602,7 @@ public static class ExamImportResultLoader
                 OrderIndex = question.OrderIndex,
                 ChoicesJson = JsonSerializer.Serialize(question.Choices, JsonOptions),
                 Explanation = question.Explanation,
+                Rubric = question.Rubric,
                 CreatedAt = now,
                 CreatedByUserId = createdByUserId
             });
@@ -882,6 +892,13 @@ public static class ExamImportResultLoader
             }
         }
 
+        // When Answers is already populated (e.g. AI generation correctLabels),
+        // do not also merge Answer — that field may be a conflicting model key.
+        if (labels.Count > 0)
+        {
+            return labels;
+        }
+
         if (!string.IsNullOrWhiteSpace(answer))
         {
             foreach (var part in answer.Split(',', ';', '/', '|', ' '))
@@ -937,6 +954,11 @@ public static class ExamImportResultLoader
         if (normalized is "essay" or "tu_luan" or "open" or "open_ended")
         {
             return "ESSAY";
+        }
+
+        if (normalized is "true_false" or "truefalse" or "dung_sai")
+        {
+            return "TRUE_FALSE";
         }
 
         return raw.Trim().ToUpperInvariant();

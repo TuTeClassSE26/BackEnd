@@ -8,6 +8,7 @@ public sealed class GradingService : IGradingService
     public GradingResult GradeAttempt(AssignmentAttempt attempt)
     {
         GradeMcqAnswers(attempt);
+        GradeTrueFalseAnswers(attempt);
         return SummarizeAttempt(attempt);
     }
 
@@ -51,6 +52,53 @@ public sealed class GradingService : IGradingService
         }
     }
 
+    public void GradeTrueFalseAnswers(AssignmentAttempt attempt)
+    {
+        ArgumentNullException.ThrowIfNull(attempt);
+        ArgumentNullException.ThrowIfNull(attempt.Assignment);
+
+        var answerMap = BuildAnswerMap(attempt);
+        foreach (var question in attempt.Assignment.Questions)
+        {
+            if (!AssignmentQuestionTypes.IsTrueFalse(question))
+            {
+                continue;
+            }
+
+            if (!answerMap.TryGetValue(question.QuestionId, out var studentAnswer))
+            {
+                continue;
+            }
+
+            var questionScore = Math.Max(question.Score, 0.0m);
+            var verdicts = TrueFalseScoring.TryParse(studentAnswer.AnswerText);
+            var options = question.Options.Where(option => !option.IsDeleted).ToList();
+            if (verdicts is null || verdicts.Count == 0 || options.Count == 0)
+            {
+                studentAnswer.Score = 0.0m;
+                studentAnswer.Feedback = verdicts is null ? "Bài làm không hợp lệ" : "Chưa trả lời";
+                continue;
+            }
+
+            var byOption = verdicts
+                .GroupBy(verdict => verdict.OptionId)
+                .ToDictionary(group => group.Key, group => group.Last().Value);
+            var matched = 0;
+            foreach (var option in options)
+            {
+                if (byOption.TryGetValue(option.OptionId, out var value) && value == option.IsCorrect)
+                {
+                    matched++;
+                }
+            }
+
+            studentAnswer.Score = TrueFalseScoring.Score(options.Count, matched, questionScore);
+            studentAnswer.Feedback = matched == options.Count
+                ? "Chính xác"
+                : $"Đúng {matched}/{options.Count} ý";
+        }
+    }
+
     public GradingResult SummarizeAttempt(AssignmentAttempt attempt)
     {
         ArgumentNullException.ThrowIfNull(attempt);
@@ -91,6 +139,36 @@ public sealed class GradingService : IGradingService
                     var essayScore = Math.Max(awarded.Value, 0.0m);
                     essayEarned += essayScore;
                     awardedSum += essayScore;
+                }
+
+                continue;
+            }
+
+            if (AssignmentQuestionTypes.IsTrueFalse(question))
+            {
+                mcqMax += questionMax;
+                var verdicts = TrueFalseScoring.TryParse(studentAnswer?.AnswerText);
+                if (verdicts is { Count: > 0 })
+                {
+                    if (awarded is { } trueFalseScore && trueFalseScore >= questionMax && questionMax > 0)
+                    {
+                        correctCount++;
+                    }
+                    else
+                    {
+                        wrongCount++;
+                    }
+                }
+                else
+                {
+                    unansweredCount++;
+                }
+
+                if (awarded is { } earnedTrueFalse)
+                {
+                    var clamped = Math.Max(earnedTrueFalse, 0.0m);
+                    mcqEarned += clamped;
+                    awardedSum += clamped;
                 }
 
                 continue;

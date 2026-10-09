@@ -1,3 +1,4 @@
+using TuteClass.API.Contracts.Assignments;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.Application.Services.Assignments;
@@ -78,11 +79,11 @@ public sealed class TeacherGradingController(IAssignmentService assignmentServic
     public async Task<ActionResult<StudentSavedAnswerDto>> ConfirmGradeAnswer(
         [FromRoute] Guid attemptId,
         [FromRoute] Guid questionId,
-        [FromBody] ConfirmGradeAnswerInput input,
+        [FromBody] ConfirmGradeAnswerRequest request,
         CancellationToken cancellationToken)
     {
         var result = await assignmentService.ConfirmGradeAnswerAsync(
-            attemptId, questionId, input, cancellationToken);
+            attemptId, questionId, new ConfirmGradeAnswerInput(request.FinalScore, request.FeedbackComment, request.GradedBy), cancellationToken);
         return Ok(result);
     }
 
