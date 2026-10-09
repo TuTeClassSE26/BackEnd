@@ -335,7 +335,7 @@ public sealed partial class AssignmentService
                 SchemaVersion: 1,
                 MessageId: Guid.NewGuid(),
                 JobId: Guid.NewGuid(),
-                JobType: "ai.submission.grading",
+                JobType: EssayGradingAiContract.JobType,
                 AssignmentId: assignmentId,
                 SubmissionId: attempt.AttemptId.ToString(),
                 Subject: assignment.Class?.Subject?.SubjectName ?? "Toán",
