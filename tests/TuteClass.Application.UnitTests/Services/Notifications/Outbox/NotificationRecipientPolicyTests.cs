@@ -37,6 +37,21 @@ public sealed class NotificationRecipientPolicyTests
     }
 
     [Fact]
+    public void SessionMaterialAdded_ExcludesPendingMembers()
+    {
+        var active = Guid.NewGuid();
+        var pending = Guid.NewGuid();
+
+        var result = NotificationRecipientPolicy.FilterEligible(
+            NotificationEventTypes.SessionMaterialAdded,
+            [active, pending],
+            Guid.NewGuid(),
+            [active]);
+
+        result.Should().Equal(active);
+    }
+
+    [Fact]
     public void ScheduleRestored_OnlyActiveStudents()
     {
         var active = Guid.NewGuid();

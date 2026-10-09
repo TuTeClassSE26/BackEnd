@@ -7,6 +7,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Materials;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Entities.Schedules;
@@ -17,7 +18,7 @@ public sealed partial class MaterialService(IMaterialRepository materials, ISche
     IClassRepository classes, IUserRepository users, ICurrentUser current, IUnitOfWork uow,
     IObjectStorageService storage, IOptions<ObjectStorageOptions> storageOptions, ILogger<MaterialService> logger,
     IValidator<MaterialTitleInput> titleValidator, IValidator<MaterialFilterInput> filterValidator,
-    IValidator<MaterialLinkInput> linkValidator) : IMaterialService
+    IValidator<MaterialLinkInput> linkValidator, INotificationOutboxWriter notifications) : IMaterialService
 {
     private async Task<User> UserAsync(CancellationToken ct)
     {
@@ -107,6 +108,7 @@ public sealed partial class MaterialService(IMaterialRepository materials, ISche
             catch (Exception cleanup) { logger.LogWarning(cleanup, "Unable to clean orphan material {MaterialId}", material.MaterialId); }
             throw;
         }
+        if (session is not null) await NotifySessionMaterialAsync(session, material, ct);
         return Map(material);
     }
     public async Task<MaterialDto> AddLinkAsync(string title, string url, Guid? sessionId, CancellationToken ct, Guid? folderId = null)
@@ -116,14 +118,30 @@ public sealed partial class MaterialService(IMaterialRepository materials, ISche
         await linkValidator.ValidateAndThrowAppAsync(new MaterialLinkInput(title, url), ct);
         var material = new LearningMaterial { Title = title.Trim(), MaterialType = "links", FileUrl = url.Trim(), UploadedByUserId = user.UserId, ClassId = session?.ClassId };
         await SaveNewMaterialAsync(material, sessionId, folderId, ct);
+        if (session is not null) await NotifySessionMaterialAsync(session, material, ct);
         return Map(material);
     }
     public async Task AttachAsync(Guid sessionId, Guid materialId, CancellationToken ct)
     {
-        await SessionAsync(sessionId, await TeacherAsync(ct), true, ct);
-        await OwnedAsync(materialId, ct);
+        var session = await SessionAsync(sessionId, await TeacherAsync(ct), true, ct);
+        var material = await OwnedAsync(materialId, ct);
         if (await materials.GetAttachmentAsync(sessionId, materialId, ct) != null) return;
         materials.Attach(new SessionMaterial { SessionId = sessionId, MaterialId = materialId });
+        await NotifySessionMaterialAsync(session, material, ct);
+    }
+    private async Task NotifySessionMaterialAsync(ClassSession session, LearningMaterial material, CancellationToken ct)
+    {
+        var studentUserIds = await classes.GetActiveStudentUserIdsForClassAsync(session.ClassId, ct);
+        await notifications.EnqueueAsync(
+            NotificationEvents.SessionMaterialAdded(
+                session.SessionId,
+                material.MaterialId,
+                session.ClassId,
+                material.Title,
+                session.StartDateTime,
+                session.EndDateTime,
+                studentUserIds),
+            ct);
         await uow.SaveChangesAsync(ct);
     }
     public async Task DetachAsync(Guid sessionId, Guid materialId, CancellationToken ct)

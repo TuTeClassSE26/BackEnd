@@ -24,6 +24,7 @@ public static class NotificationRecipientPolicy
                 or NotificationEventTypes.ScheduleCancelled or NotificationEventTypes.ScheduleRestored
                 or NotificationEventTypes.ScheduleDeleted
                 or NotificationEventTypes.AssignmentPublished or NotificationEventTypes.AssignmentDueSoon
+                or NotificationEventTypes.SessionMaterialAdded
                 or NotificationEventTypes.AssignmentGraded or NotificationEventTypes.AttendanceAbsenceWarning
                 => Intersect(snapshot, activeStudentUserIds),
             NotificationEventTypes.SubmissionSubmitted or NotificationEventTypes.AssignmentDeadlinePassed
