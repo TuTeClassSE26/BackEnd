@@ -16,8 +16,8 @@ public sealed class EssayAnswerInputTests
     public async Task EmptyAnswerWithoutImagesCannotBeGraded(string text)
     {
         await Assert.ThrowsAsync<BadRequestException>(() => EssayAnswerInput.ResolveAsync(
-            new StudentAnswer { AnswerText = text }, Mock.Of<IEssayGradingAiClient>(),
-            Mock.Of<IObjectStorageService>(), "bucket"));
+            new StudentAnswer { AnswerText = text }, Mock.Of<IEssayGradingAiClient>(MockBehavior.Strict),
+            Mock.Of<IObjectStorageService>(MockBehavior.Strict), "bucket"));
     }
 
     [Theory]

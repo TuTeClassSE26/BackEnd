@@ -59,7 +59,7 @@ public sealed class EssayGradingEventMessageProcessor(IEssayGradingEventService 
                 break;
 
             default:
-                throw new InvalidOperationException($"Routing key '{routingKey}' is not supported by essay grading event processor.");
+                throw new NotSupportedException($"Routing key '{routingKey}' is not supported by essay grading event processor.");
         }
     }
 
