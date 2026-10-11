@@ -32,9 +32,17 @@ public class TuitionInvoice : SoftDeletableEntity
 
     public decimal Amount { get; set; }
 
+    public decimal? AdjustedAmount { get; set; }
+
     public string Status { get; set; } = string.Empty;
 
     public DateTime DueDate { get; set; }
+
+    public DateTime? ReviewDeadline { get; set; }
+
+    public DateTime? PublishedAt { get; set; }
+
+    public ICollection<TuitionInvoiceSession> Sessions { get; set; } = [];
 
     public ClassEntity Class { get; set; } = null!;
 

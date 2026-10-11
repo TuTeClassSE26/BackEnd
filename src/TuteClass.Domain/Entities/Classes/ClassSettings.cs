@@ -12,6 +12,10 @@ public class ClassSettings
 
     public int TuitionStartMonth { get; set; } = 1;
 
+    public bool TuitionPerSessionPricing { get; set; }
+
+    public DateTime? TuitionEffectiveFrom { get; set; }
+
     public bool RequireStudentApproval { get; set; } = false;
 
     public bool AllowStudentLeave { get; set; } = true;

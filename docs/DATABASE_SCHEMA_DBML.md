@@ -324,6 +324,8 @@ Table Classes [headercolor: #475569] {
 }
 
 Table ClassStudents [headercolor: #475569] {
+  TuitionStartDate date
+  TuitionEndDate date
   ClassStudentId uuid [pk, not null]
   ClassId uuid [not null]
   StudentId uuid [not null]
@@ -351,6 +353,8 @@ Table ClassSettings [headercolor: #475569] {
   TuitionCycleMonths integer [not null, default: 1, note: 'Monthly: positive integer 1..120']
   TuitionCycleSessions integer [not null, default: 8, note: 'PerSession: positive integer 1..10000; bill when class completes cycle']
   TuitionStartMonth integer [not null, default: 1]
+  TuitionPerSessionPricing boolean [not null, default: false, note: 'Explicit opt-in; FeeAmount becomes a per-session price']
+  TuitionEffectiveFrom timestamptz
 }
 
 Table ClassInvitations [headercolor: #475569] {
@@ -867,6 +871,9 @@ Table TuitionInvoices [headercolor: #475569] {
   ClassId uuid [not null]
   StudentId uuid [not null]
   Amount numeric(12,2) [not null]
+  AdjustedAmount numeric(12,2) [note: 'Effective payable amount; original Amount is retained']
+  ReviewDeadline timestamptz
+  PublishedAt timestamptz
   DueDate timestamptz [not null]
   Month integer [not null]
   PeriodMonths integer [not null, default: 1]
@@ -877,7 +884,7 @@ Table TuitionInvoices [headercolor: #475569] {
   FeeType varchar(30) [not null]
   UnitAmount numeric(12,2) [not null]
   Units integer [not null]
-  Status varchar(30) [not null, note: 'Unpaid, Pending, Paid; overdue is derived from DueDate']
+  Status varchar(30) [not null, note: 'Draft, Review, Unpaid, Pending, Paid; only published debt can be overdue']
   Year integer [not null]
   CreatedAt timestamptz [not null]
   DeletedAt timestamptz
@@ -1548,3 +1555,28 @@ Ref: UserTokens.UserId > Users.UserId [color: #64748B]
 
 
 
+
+// Tuition changes 2026-10-11; snapshot migration AddPerStudentTuitionReviewCycles.
+Table TuitionInvoiceSessions {
+  InvoiceId uuid [not null]
+  SessionId uuid [not null, note: 'Snapshot identifier; no FK to mutable/deletable session']
+  StartDateTime timestamptz [not null]
+  UnitAmount numeric(12,2) [not null]
+  indexes { (InvoiceId, SessionId) [pk] }
+}
+Ref: TuitionInvoiceSessions.InvoiceId > TuitionInvoices.InvoiceId [delete: cascade]
+
+Table TuitionDateChanges {
+  ChangeId uuid [pk, not null]
+  ClassId uuid [not null]
+  StudentId uuid [not null]
+  ChangedByUserId uuid [not null]
+  ChangedAt timestamptz [not null]
+  Reason varchar(1000) [not null]
+  PreviousStartDate date [not null]
+  PreviousEndDate date
+  StartDate date [not null]
+  EndDate date
+  InvoiceChangesJson jsonb [not null, note: 'Before/after amounts and session identifiers; immutable history']
+  indexes { (ClassId, StudentId, ChangedAt) }
+}

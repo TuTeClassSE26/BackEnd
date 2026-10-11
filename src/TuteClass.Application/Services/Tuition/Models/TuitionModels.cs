@@ -7,7 +7,15 @@ public sealed record TuitionPaymentDto(Guid PaymentId, string PaymentMethod, str
 public sealed record TuitionInvoiceDto(Guid InvoiceId, Guid ClassId, string ClassName, Guid StudentId,
     string StudentName, int Month, int Year, int PeriodMonths, decimal Amount, DateTime DueDate,
     string Status, bool IsOverdue, string FeeType, decimal UnitAmount, int Units,
-    IReadOnlyList<TuitionPaymentDto> Payments, DateTime PeriodStart, DateTime PeriodEnd, int PeriodNumber, int CycleSessions);
+    IReadOnlyList<TuitionPaymentDto> Payments, DateTime PeriodStart, DateTime PeriodEnd, int PeriodNumber, int CycleSessions,
+    DateTime? ReviewDeadline = null, DateTime? PublishedAt = null, IReadOnlyList<TuitionSessionDto>? Sessions = null);
+public sealed record TuitionSessionDto(Guid SessionId, DateTime StartDateTime, decimal UnitAmount);
+public sealed record TuitionDatesInput(DateOnly StartDate, DateOnly? EndDate, string Reason, string? ExpectedFingerprint = null);
+public sealed record TuitionDatesDto(DateOnly StartDate, DateOnly? EndDate);
+public sealed record TuitionDateInvoicePreview(Guid InvoiceId, decimal Before, decimal After, int AddedSessions, int RemovedSessions);
+public sealed record TuitionDatesPreview(string Fingerprint, IReadOnlyList<TuitionDateInvoicePreview> Invoices);
+public sealed record TuitionSettingsPreviewInput(string FeeType, decimal FeeAmount, int CycleSessions);
+public sealed record TuitionSettingsPreviewRow(string StudentName, decimal Before, decimal After, int Units, string Status);
 public sealed record TuitionCheckoutDto(Guid InvoiceId, string BankBin, string BankName,
     string AccountNumber, string AccountHolder, decimal Amount, string TransferContent, string QrUrl,
     string QrTransferContent);

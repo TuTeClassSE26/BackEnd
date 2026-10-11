@@ -139,3 +139,12 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 - Assignments and EssayGrading input validators live in their module `Validators/` folders and run through `ValidateAndThrowAppAsync`. DB ownership/state/score-policy checks remain in services.
 - Domain embeddings use `float[]`; Pgvector conversion and equality/snapshot comparison belong to Infrastructure configurations.
 - Auth HTTP records are in `API/Contracts/Auth/`; TeacherGrading confirmation uses `Contracts/Assignments/ConfirmGradeAnswerRequest` and maps to the service input.
+
+## Tuition cycles (2026-10-11)
+
+- Application: TuitionService containing payment, editing, preview and cycle calculation methods; payment input validation under Services/Tuition/Validators. Existing ClassService serializes tuition settings updates and records the last billing date when membership ends.
+- Domain: TuitionInvoiceSession snapshots and TuitionDateChange immutable history. TuitionInvoiceStatus distinguishes estimates, review and published debt.
+- Infrastructure: TuitionBillingWorker invokes Application reconciliation every minute. Configurations/Tuition maps snapshots/history; existing TuitionRepository owns EF queries and locks.
+- API: existing TuitionController; request records under Contracts/Tuition. No new notification or Dashboard approval module in this stage.
+
+Tuition compliance update (2026-10-12): date and settings preview inputs have Application validators. TuitionService plans date changes on detached copies using its SynchronizeCycles method, then applies the same plan after fingerprint verification. Editing and calculation are kept in TuitionService.cs.

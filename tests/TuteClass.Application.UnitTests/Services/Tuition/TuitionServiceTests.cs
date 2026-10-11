@@ -223,10 +223,11 @@ public sealed class TuitionServiceTests
     }
 
     [Fact]
-    public async Task RemovedStudent_CannotOpenQr()
+    public async Task FormerStudent_CanPayOwnOutstandingInvoice()
     {
         AsStudent(); classroom.ClassStudents.Single().Status = "Left";
-        await FluentActions.Awaiting(() => service.CheckoutAsync(invoice.InvoiceId, default)).Should().ThrowAsync<ForbiddenException>();
+        var checkout = await service.CheckoutAsync(invoice.InvoiceId, default);
+        checkout.Amount.Should().Be(invoice.Amount);
     }
 
     [Fact]
@@ -262,5 +263,82 @@ public sealed class TuitionServiceTests
         realtime.Setup(x => x.PublishTuitionChangedAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>())).ThrowsAsync(new Exception("offline"));
         await service.ReceiveCashAsync(invoice.InvoiceId, default);
         invoice.Status.Should().Be("Paid");
+    }
+
+    [Theory]
+    [InlineData("Draft")]
+    [InlineData("Review")]
+    public async Task UnpublishedPeriod_CannotCheckoutOrReport(string status)
+    {
+        AsStudent(); invoice.Status = status;
+        await FluentActions.Awaiting(() => service.CheckoutAsync(invoice.InvoiceId, default)).Should().ThrowAsync<ConflictException>();
+        await FluentActions.Awaiting(() => service.ReportTransferAsync(invoice.InvoiceId, BankInput(), default)).Should().ThrowAsync<ConflictException>();
+        invoice.TuitionPayments.Should().BeEmpty();
+    }
+
+    private void PrepareDateCorrection()
+    {
+        classroom.ClassSettings!.TuitionPerSessionPricing = true;
+        Session(10, 1); Session(10, 3); Session(10, 4);
+        invoice.FeeType = "PerSession"; invoice.UnitAmount = 100000;
+        invoice.PeriodStart = classroom.ClassSessions.ElementAt(1).StartDateTime;
+        invoice.PeriodEnd = classroom.ClassSessions.Last().EndDateTime;
+        foreach (var s in classroom.ClassSessions.Skip(1)) invoice.Sessions.Add(new TuitionInvoiceSession
+            { InvoiceId = invoice.InvoiceId, SessionId = s.SessionId, StartDateTime = s.StartDateTime, UnitAmount = 100000 });
+        repository.Setup(x => x.GetClassInvoicesAsync(classroom.ClassId, It.IsAny<CancellationToken>())).ReturnsAsync(new[] { invoice });
+    }
+
+    [Fact]
+    public async Task LateStudentDateCorrection_RequiresPreview_PreservesOriginalAmountAndRecordsHistory()
+    {
+        PrepareDateCorrection();
+        var input = new TuitionDatesInput(new DateOnly(2026, 10, 4), null, "Nhập sai ngày bắt đầu");
+        var preview = await service.ChangeDatesAsync(classroom.ClassId, invoice.StudentId, input, true, default);
+        invoice.Amount.Should().Be(200000); invoice.AdjustedAmount.Should().BeNull();
+        preview.Invoices.Single().After.Should().Be(100000);
+        await service.ChangeDatesAsync(classroom.ClassId, invoice.StudentId, input with { ExpectedFingerprint = preview.Fingerprint }, false, default);
+        invoice.Amount.Should().Be(200000); invoice.AdjustedAmount.Should().Be(100000);
+        repository.Verify(x => x.AddDateChangeAsync(It.Is<TuitionDateChange>(c => c.Reason == input.Reason && c.ChangedByUserId == teacherUserId), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Theory]
+    [InlineData("Paid")]
+    [InlineData("Pending")]
+    public async Task PaidOrPendingInvoice_DateCorrectionIsLocked(string status)
+    {
+        PrepareDateCorrection(); invoice.Status = status;
+        await FluentActions.Awaiting(() => service.ChangeDatesAsync(classroom.ClassId, invoice.StudentId,
+            new(new DateOnly(2026, 10, 4), null, "Sửa ngày"), true, default)).Should().ThrowAsync<ConflictException>();
+    }
+
+    [Fact]
+    public async Task DatePreview_RepartitionsDrafts_AndDoesNotMutateTrackedData()
+    {
+        PrepareDateCorrection();
+        invoice.Status = "Draft";
+        classroom.ClassSettings!.TuitionCycleSessions = 2;
+        var input = new TuitionDatesInput(new DateOnly(2026, 10, 1), null, "Correct enrollment date");
+        var originalStart = classroom.ClassStudents.Single().TuitionStartDate;
+        var preview = await service.ChangeDatesAsync(classroom.ClassId, invoice.StudentId, input, true, default);
+        preview.Invoices.Should().HaveCount(2);
+        preview.Invoices.Sum(i => i.After).Should().Be(300000);
+        invoice.Status.Should().Be("Draft");
+        invoice.Sessions.Should().HaveCount(2);
+        classroom.ClassStudents.Single().TuitionStartDate.Should().Be(originalStart);
+        var repeated = await service.ChangeDatesAsync(classroom.ClassId, invoice.StudentId, input, true, default);
+        repeated.Fingerprint.Should().Be(preview.Fingerprint);
+        await service.ChangeDatesAsync(classroom.ClassId, invoice.StudentId,
+            input with { ExpectedFingerprint = preview.Fingerprint }, false, default);
+        invoice.Sessions.Should().HaveCount(2);
+        invoice.Status.Should().Be("Review");
+        repository.Verify(x => x.AddInvoicesAsync(It.Is<IReadOnlyList<TuitionInvoice>>(items => items.Count == 1 && items[0].Amount == 100000), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task StudentFromFirstClassDay_PublishedInvoiceIsLocked()
+    {
+        PrepareDateCorrection(); classroom.ClassStudents.Single().JoinedAt = new DateTime(2026, 10, 1, 0, 0, 0, DateTimeKind.Utc);
+        await FluentActions.Awaiting(() => service.ChangeDatesAsync(classroom.ClassId, invoice.StudentId,
+            new(new DateOnly(2026, 10, 4), null, "Sửa ngày"), true, default)).Should().ThrowAsync<ConflictException>();
     }
 }

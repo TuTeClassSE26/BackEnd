@@ -1,0 +1,5 @@
+namespace TuteClass.API.Contracts.Tuition;
+
+public sealed record ReportTransferRequest(string BankBin, string AccountNumber, string AccountHolder);
+public sealed record TuitionDatesRequest(DateOnly StartDate, DateOnly? EndDate, string Reason, string? ExpectedFingerprint = null);
+public sealed record TuitionSettingsPreviewRequest(string FeeType, decimal FeeAmount, int CycleSessions);

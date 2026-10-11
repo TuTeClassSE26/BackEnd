@@ -40,7 +40,8 @@ public sealed class ClassService(
     IDateTime dateTime,
     ILogger<ClassService> logger,
     INotificationOutboxWriter notificationOutboxWriter,
-    ICommunicationService communicationService) : IClassService
+    ICommunicationService communicationService,
+    TuteClass.Application.Services.Tuition.ITuitionService? tuitionService = null) : IClassService
 {
     private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB
     private const string DuplicateClassNameCode = "Class.DuplicateName";
@@ -250,6 +251,8 @@ public sealed class ClassService(
                 SessionDurationMinutes = settingsInput.SessionDurationMinutes,
                 TuitionCycleMonths = settingsInput.TuitionCycleMonths,
                 TuitionStartMonth = settingsInput.TuitionStartMonth,
+                TuitionPerSessionPricing = settingsInput.TuitionPerSessionPricing,
+                TuitionEffectiveFrom = settingsInput.TuitionPerSessionPricing ? DateTime.SpecifyKind(dateTime.UtcNow.AddHours(7).Date.AddHours(-7), DateTimeKind.Utc) : null,
                 TuitionCycleSessions = settingsInput.TuitionCycleSessions
             }
         };
@@ -312,7 +315,7 @@ public sealed class ClassService(
                 settings.AllowStudentLeave,
                 settings.AllowStudentViewGrades,
                 settings.AllowFeedActivity,
-                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions),
+                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions, settings.TuitionPerSessionPricing),
             classEntity.CreatedAt);
     }
 
@@ -793,9 +796,12 @@ public sealed class ClassService(
         {
             targetEnrollment.Status = ClassStudentStatus.Active.ToString();
             targetEnrollment.JoinedAt = joinedAt;
+            targetEnrollment.TuitionStartDate = null;
+            targetEnrollment.TuitionEndDate = null;
         }
 
         sourceEnrollment.Status = ClassStudentStatus.Removed.ToString();
+        sourceEnrollment.TuitionEndDate = DateOnly.FromDateTime(dateTime.UtcNow.AddHours(7));
 
         var transferredUserId = sourceEnrollment.Student?.UserId;
         if (transferredUserId is Guid studentUserId)
@@ -1882,6 +1888,8 @@ public sealed class ClassService(
             enrollment = existingEnrollment;
             enrollment.Status = enrollmentStatus.ToString();
             enrollment.JoinedAt = joinedAt;
+            enrollment.TuitionStartDate = null;
+            enrollment.TuitionEndDate = null;
         }
 
         invitation.UsedCount++;
@@ -1990,6 +1998,7 @@ public sealed class ClassService(
 
         var leftAt = dateTime.UtcNow;
         enrollment.Status = ClassStudentStatus.Left.ToString();
+        enrollment.TuitionEndDate = DateOnly.FromDateTime(dateTime.UtcNow.AddHours(7));
 
         await communicationService.OnStudentLeftAsync(classEntity.ClassId, userId, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -2110,7 +2119,11 @@ public sealed class ClassService(
     {
         await updateClassSettingsInputValidator.ValidateAndThrowAppAsync(input, cancellationToken);
 
+        await using var settingsTransaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
+        await classRepository.LockClassesForUpdateAsync([classId], cancellationToken);
         var (classEntity, teacherProfile) = await EnsureTeacherOwnsClassWithDetailsAsync(classId, cancellationToken);
+        if (tuitionService is not null && classEntity.ClassSettings?.TuitionPerSessionPricing == true)
+            await tuitionService.ListAsync(classId, cancellationToken);
 
         var trimmedClassName = input.ClassName.Trim();
         var normalizedClassName = ClassNameNormalizer.Normalize(trimmedClassName);
@@ -2167,8 +2180,13 @@ public sealed class ClassService(
         classEntity.ClassSettings.TuitionCycleMonths = input.Settings.TuitionCycleMonths;
         classEntity.ClassSettings.TuitionStartMonth = input.Settings.TuitionStartMonth;
         classEntity.ClassSettings.TuitionCycleSessions = input.Settings.TuitionCycleSessions;
+        if (input.Settings.TuitionPerSessionPricing && !classEntity.ClassSettings.TuitionPerSessionPricing)
+            classEntity.ClassSettings.TuitionEffectiveFrom = DateTime.SpecifyKind(dateTime.UtcNow.AddHours(7).Date.AddHours(-7), DateTimeKind.Utc);
+        classEntity.ClassSettings.TuitionPerSessionPricing |= input.Settings.TuitionPerSessionPricing;
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        if (tuitionService is not null) await tuitionService.ListAsync(classId, cancellationToken);
+        if (settingsTransaction is not null) await settingsTransaction.CommitAsync(cancellationToken);
 
         logger.LogInformation(
             "Class settings updated; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassId={ClassId}, " +
@@ -2281,7 +2299,7 @@ public sealed class ClassService(
                 settings.AllowStudentLeave,
                 settings.AllowStudentViewGrades,
                 settings.AllowFeedActivity,
-                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions));
+                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions, settings.TuitionPerSessionPricing));
     }
 
     public async Task<ClassMembersDto> GetClassMembersAsync(
@@ -2440,6 +2458,7 @@ public sealed class ClassService(
 
         var removedAt = dateTime.UtcNow;
         enrollment.Status = ClassStudentStatus.Removed.ToString();
+        enrollment.TuitionEndDate = DateOnly.FromDateTime(dateTime.UtcNow.AddHours(7));
 
         var removedUserId = enrollment.Student?.UserId;
         if (removedUserId is Guid studentUserId)

@@ -4,12 +4,16 @@ using System.Text;
 using System.Text.RegularExpressions;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
+using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Tuition.Models;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Entities.Tuition;
 using TuteClass.Domain.Enums;
+using System.Security.Cryptography;
+using System.Text.Json;
+using TuteClass.Application.Services.Tuition.Validators;
 
 namespace TuteClass.Application.Services.Tuition;
 
@@ -26,25 +30,47 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
             await EnsureAutomaticInvoicesAsync(id, ct);
         var invoices = await repository.ListAsync(UserId, classId, ct);
         return invoices.Select(i => new TuitionInvoiceDto(i.InvoiceId, i.ClassId, i.Class.ClassName,
-            i.StudentId, i.Student.User.FullName, i.Month, i.Year, i.PeriodMonths, i.Amount, i.DueDate,
-            i.Status, i.Status != "Paid" && i.DueDate < clock.UtcNow, i.FeeType, i.UnitAmount, i.Units,
+            i.StudentId, i.Student.User.FullName, i.Month, i.Year, i.PeriodMonths, i.AdjustedAmount ?? i.Amount, i.DueDate,
+            i.Status, i.Status is "Unpaid" or "Pending" && i.DueDate < clock.UtcNow, i.FeeType, i.UnitAmount, i.Units,
             i.TuitionPayments.OrderByDescending(p => p.CreatedAt).Select(p => new TuitionPaymentDto(
                 p.PaymentId, p.PaymentMethod, p.Status, p.CreatedAt, p.ReviewedAt,
                 p.ReportedByUserId, p.ReviewedByUserId, p.BankBin, p.BankAccountNumber,
                 p.BankAccountHolderName, p.TransferContent)).ToList(), i.PeriodStart, i.PeriodEnd,
-            i.PeriodNumber, i.CycleSessions)).ToList();
+            i.PeriodNumber, i.CycleSessions, i.ReviewDeadline, i.PublishedAt,
+            i.Sessions.OrderBy(s => s.StartDateTime).Select(s => new TuitionSessionDto(s.SessionId, s.StartDateTime, s.UnitAmount)).ToList())).ToList();
     }
 
-    private async Task EnsureAutomaticInvoicesAsync(Guid classId, CancellationToken ct)
+    public async Task ReconcileAsync(CancellationToken ct)
+    {
+        foreach (var id in await repository.GetBillingClassIdsAsync(ct))
+        {
+            unitOfWork.ClearTrackedChanges();
+            try { await EnsureAutomaticInvoicesAsync(id, ct, true); }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+            catch (Exception ex) { logger.LogWarning(ex, "Tuition reconciliation failed for ClassId={ClassId}", id); }
+        }
+    }
+
+    private async Task EnsureAutomaticInvoicesAsync(Guid classId, CancellationToken ct, bool background = false)
     {
         await unitOfWork.ExecuteInTransactionAsync(async token =>
         {
             await repository.LockClassAsync(classId, token);
             var classroom = await repository.GetClassAsync(classId, token);
-            if (classroom is null || classroom.FeeType == "Free" || classroom.FeeAmount <= 0) return;
+            if (classroom is null) return;
             // Recheck access after taking the lock: membership may have changed since the list query.
-            if (classroom.Teacher.UserId != UserId && !classroom.ClassStudents.Any(s =>
-                s.Student.UserId == UserId && s.Status == "Active")) return;
+            if (!background && classroom.Teacher.UserId != UserId && !classroom.ClassStudents.Any(s =>
+                s.Student.UserId == UserId && s.Status is "Active" or "Left" or "Removed")) return;
+            if (classroom.ClassSettings?.TuitionPerSessionPricing == true)
+            {
+                var invoices = await repository.GetClassInvoicesAsync(classId, token);
+                var result = SynchronizeCycles(classroom, invoices, clock.UtcNow);
+                await repository.RemoveDraftInvoicesAsync(result.Removed, token);
+                await repository.AddInvoicesAsync(result.Added, token);
+                await unitOfWork.SaveChangesAsync(token);
+                return;
+            }
+            if (classroom.FeeType == "Free" || classroom.FeeAmount <= 0) return;
             var memberships = classroom.ClassStudents.Where(s => s.Status == "Active").ToList();
             if (memberships.Count == 0) return;
             var months = classroom.ClassSettings?.TuitionCycleMonths ?? 1;
@@ -144,6 +170,7 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
 
     public async Task ReportTransferAsync(Guid invoiceId, ReportTransferInput input, CancellationToken ct)
     {
+        await new Validators.ReportTransferInputValidator().ValidateAndThrowAppAsync(input, ct);
         await unitOfWork.ExecuteInTransactionAsync(async token =>
         {
             var invoice = await StudentInvoiceAsync(invoiceId, true, token);
@@ -152,9 +179,9 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
             if (checkout.BankBin != input.BankBin || checkout.AccountNumber != input.AccountNumber || checkout.AccountHolder != input.AccountHolder)
                 throw new ConflictException("Giáo viên đã thay đổi tài khoản nhận tiền. Vui lòng đóng và mở lại QR, kiểm tra với giáo viên nếu đã chuyển tiền.");
             invoice.Status = "Pending";
-            var payment = new TuitionPayment { InvoiceId = invoiceId, Amount = invoice.Amount,
+            var payment = new TuitionPayment { InvoiceId = invoiceId, Amount = invoice.AdjustedAmount ?? invoice.Amount,
                 PaymentMethod = "VietQR", Status = "Pending", ReportedByUserId = UserId,
-                CreatedAt = clock.UtcNow, BankBin = checkout.BankBin, BankAccountNumber = checkout.AccountNumber,
+                BankBin = checkout.BankBin, BankAccountNumber = checkout.AccountNumber,
                 BankAccountHolderName = checkout.AccountHolder, TransferContent = checkout.QrTransferContent,
                 Note = checkout.TransferContent };
             invoice.TuitionPayments.Add(payment);
@@ -190,8 +217,8 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
         {
             var invoice = await TeacherInvoiceAsync(invoiceId, token);
             EnsureUnpaid(invoice);
-            var payment = new TuitionPayment { InvoiceId = invoiceId, Amount = invoice.Amount,
-                PaymentMethod = "Cash", Status = "Confirmed", PaidAt = clock.UtcNow, CreatedAt = clock.UtcNow,
+            var payment = new TuitionPayment { InvoiceId = invoiceId, Amount = invoice.AdjustedAmount ?? invoice.Amount,
+                PaymentMethod = "Cash", Status = "Confirmed", PaidAt = clock.UtcNow,
                 ReportedByUserId = UserId, ReviewedByUserId = UserId, ReviewedAt = clock.UtcNow };
             invoice.TuitionPayments.Add(payment);
             await repository.AddPaymentAsync(payment, token);
@@ -211,6 +238,8 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
 
     private async Task<TuitionInvoice> TeacherInvoiceAsync(Guid id, CancellationToken ct)
     {
+        var snapshot = await repository.GetInvoiceAsync(id, false, ct) ?? throw new NotFoundException("Không tìm thấy khoản thu.");
+        await repository.LockClassAsync(snapshot.ClassId, ct);
         var invoice = await repository.GetInvoiceAsync(id, true, ct) ?? throw new NotFoundException("Không tìm thấy khoản thu.");
         if (invoice.Class.Teacher.UserId != UserId) throw new ForbiddenException("Bạn không quản lý khoản thu này.");
         return invoice;
@@ -218,12 +247,17 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
 
     private async Task<TuitionInvoice> StudentInvoiceAsync(Guid id, bool forUpdate, CancellationToken ct)
     {
+        if (forUpdate)
+        {
+            var snapshot = await repository.GetInvoiceAsync(id, false, ct) ?? throw new NotFoundException("Không tìm thấy khoản thu.");
+            await repository.LockClassAsync(snapshot.ClassId, ct);
+        }
         var invoice = await repository.GetInvoiceAsync(id, forUpdate, ct) ?? throw new NotFoundException("Không tìm thấy khoản thu.");
         var user = await users.GetByIdWithProfilesAsync(UserId, true, ct);
         if (user?.Role.RoleName != RoleNames.Student || user.StudentProfile?.StudentId != invoice.StudentId)
             throw new ForbiddenException("Bạn không có quyền thanh toán khoản thu này.");
         var classroom = await repository.GetClassAsync(invoice.ClassId, ct) ?? throw new NotFoundException("Không tìm thấy lớp.");
-        if (!classroom.ClassStudents.Any(s => s.StudentId == invoice.StudentId && s.Status == ClassStudentStatus.Active.ToString()))
+        if (!classroom.ClassStudents.Any(s => s.StudentId == invoice.StudentId && s.Status is "Active" or "Left" or "Removed"))
             throw new ForbiddenException("Bạn không còn là học sinh đang học trong lớp.");
         return invoice;
     }
@@ -271,9 +305,10 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
         studentName = studentName[..nameLength];
         var content = $"{classCode}-{period}-{studentName}";
         var holder = Ascii(teacher.BankAccountHolderName);
-        var url = $"https://img.vietqr.io/image/{bank.Bin}-{teacher.BankAccountNumber}-compact2.png?amount={invoice.Amount.ToString("0", CultureInfo.InvariantCulture)}&addInfo={Uri.EscapeDataString(content)}&accountName={Uri.EscapeDataString(holder)}";
+        var amount = invoice.AdjustedAmount ?? invoice.Amount;
+        var url = $"https://img.vietqr.io/image/{bank.Bin}-{teacher.BankAccountNumber}-compact2.png?amount={amount.ToString("0", CultureInfo.InvariantCulture)}&addInfo={Uri.EscapeDataString(content)}&accountName={Uri.EscapeDataString(holder)}";
         return new TuitionCheckoutDto(invoice.InvoiceId, bank.Bin, bank.Name, teacher.BankAccountNumber,
-            teacher.BankAccountHolderName, invoice.Amount, content, url, content);
+            teacher.BankAccountHolderName, amount, content, url, content);
     }
 
     private static string Compact(string value) => Regex.Replace(new string(value.Replace('đ', 'd').Replace('Đ', 'D')
@@ -283,4 +318,259 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
     private static string Ascii(string value) => Regex.Replace(new string(value.Replace('đ', 'd').Replace('Đ', 'D')
         .Normalize(NormalizationForm.FormD).Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).ToArray())
         .ToUpperInvariant(), "[^A-Z0-9 ]", "");
+
+    public async Task<TuitionDatesDto> GetDatesAsync(Guid classId, Guid studentId, CancellationToken ct)
+    {
+        var classroom = await TeacherClassAsync(classId, ct);
+        var member = classroom.ClassStudents.SingleOrDefault(s => s.StudentId == studentId)
+            ?? throw new NotFoundException("Không tìm thấy học sinh trong lớp.");
+        return new(member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt)), member.TuitionEndDate);
+    }
+
+    public async Task<TuitionDatesPreview> ChangeDatesAsync(Guid classId, Guid studentId, TuitionDatesInput input, bool preview, CancellationToken ct)
+    {
+        await new TuitionDatesInputValidator().ValidateAndThrowAppAsync(input, ct);
+        TuitionDatesPreview result = null!;
+        await unitOfWork.ExecuteInTransactionAsync(async token =>
+        {
+            await repository.LockClassAsync(classId, token);
+            var classroom = await TeacherClassAsync(classId, token);
+            if (classroom.ClassSettings?.TuitionPerSessionPricing != true)
+                throw new ConflictException("Cần cấu hình học phí mỗi buổi trước khi sửa ngày tính tiền.");
+            var member = classroom.ClassStudents.SingleOrDefault(s => s.StudentId == studentId)
+                ?? throw new NotFoundException("Không tìm thấy học sinh trong lớp.");
+            var oldStart = member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt));
+            var firstClassDate = classroom.ClassSessions.Where(s => s.Status == "Completed" && s.EndDateTime <= clock.UtcNow)
+                .Select(s => DateOnly.FromDateTime(LocalDate(s.StartDateTime))).DefaultIfEmpty(oldStart).Min();
+            var invoices = (await repository.GetClassInvoicesAsync(classId, token)).Where(i => i.StudentId == studentId).ToList();
+            var originals = invoices;
+            invoices = originals.Select(CloneInvoice).ToList();
+            var previous = originals.ToDictionary(i => i.InvoiceId, i => new { Amount = i.AdjustedAmount ?? i.Amount, Ids = i.Sessions.Select(s => s.SessionId).ToHashSet() });
+            var firstInvoice = invoices.OrderBy(i => i.PeriodStart).FirstOrDefault();
+            var changes = new List<TuitionDateInvoicePreview>();
+            var snapshots = new List<object>();
+            foreach (var invoice in invoices.Where(i => !TuitionInvoiceStatus.IsUnpublished(i.Status)))
+            {
+                var sessions = classroom.ClassSessions.Where(s => s.Status == "Completed" && s.EndDateTime <= clock.UtcNow
+                    && (s.StartDateTime >= invoice.PeriodStart || invoice == firstInvoice)
+                    && s.StartDateTime < invoice.PeriodEnd.AddTicks(invoice.FeeType == "Monthly" ? 0 : 1)
+                    && (!classroom.ClassSettings.TuitionEffectiveFrom.HasValue || s.StartDateTime >= classroom.ClassSettings.TuitionEffectiveFrom.Value)
+                    && DateOnly.FromDateTime(LocalDate(s.StartDateTime)) >= input.StartDate
+                    && (!input.EndDate.HasValue || DateOnly.FromDateTime(LocalDate(s.StartDateTime)) <= input.EndDate))
+                    .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
+                var beforeIds = invoice.Sessions.Select(s => s.SessionId).ToHashSet();
+                var afterIds = sessions.Select(s => s.SessionId).ToHashSet();
+                var after = decimal.Round(invoice.UnitAmount * sessions.Count, 0, MidpointRounding.AwayFromZero);
+                if (beforeIds.SetEquals(afterIds)) continue;
+                if (!TuitionInvoiceStatus.IsUnpublished(invoice.Status)
+                    && (oldStart <= firstClassDate || invoice.Status is "Paid" or "Pending" || invoice.Sessions.Count == 0))
+                    throw new ConflictException("Khoản đã phát hành chỉ được điều chỉnh cho học sinh vào muộn, chưa thanh toán và chưa báo chuyển khoản.");
+                changes.Add(new(invoice.InvoiceId, invoice.AdjustedAmount ?? invoice.Amount, after,
+                    afterIds.Except(beforeIds).Count(), beforeIds.Except(afterIds).Count()));
+                snapshots.Add(new { invoice.InvoiceId, Before = invoice.AdjustedAmount ?? invoice.Amount, After = after,
+                    invoice.PeriodStart, invoice.PeriodEnd, BeforeSessions = beforeIds.Order(), AfterSessions = afterIds.Order() });
+                if (!TuitionInvoiceStatus.IsUnpublished(invoice.Status))
+                {
+                    invoice.AdjustedAmount = after;
+                    invoice.Units = sessions.Count;
+                    if (after == 0) invoice.Status = "Paid";
+                    if (sessions.Count > 0 && sessions[0].StartDateTime < invoice.PeriodStart) invoice.PeriodStart = sessions[0].StartDateTime;
+                    foreach (var detail in invoice.Sessions.Where(s => !afterIds.Contains(s.SessionId)).ToList()) invoice.Sessions.Remove(detail);
+                    foreach (var session in sessions.Where(s => !beforeIds.Contains(s.SessionId)))
+                        invoice.Sessions.Add(new TuitionInvoiceSession { InvoiceId = invoice.InvoiceId, SessionId = session.SessionId,
+                            StartDateTime = session.StartDateTime, UnitAmount = invoice.UnitAmount });
+                }
+            }
+            var simulatedClass = new ClassEntity {
+                ClassId = classroom.ClassId, FeeType = classroom.FeeType, FeeAmount = classroom.FeeAmount,
+                Status = classroom.Status, ClassSettings = classroom.ClassSettings, ClassSessions = classroom.ClassSessions,
+                ClassStudents = [new ClassStudent { StudentId = member.StudentId, Student = member.Student,
+                    Status = member.Status, JoinedAt = member.JoinedAt, UpdatedAt = member.UpdatedAt,
+                    TuitionStartDate = input.StartDate, TuitionEndDate = input.EndDate }]
+            };
+            var synchronized = SynchronizeCycles(simulatedClass, invoices, clock.UtcNow);
+            var planned = invoices.Except(synchronized.Removed).Concat(synchronized.Added).OrderBy(i => i.PeriodNumber).ToList();
+            changes.Clear();
+            foreach (var item in planned.Concat(synchronized.Removed))
+            {
+                var before = previous.GetValueOrDefault(item.InvoiceId);
+                HashSet<Guid> afterIds = synchronized.Removed.Contains(item) ? [] : item.Sessions.Select(s => s.SessionId).ToHashSet();
+                HashSet<Guid> beforeIds = before?.Ids ?? [];
+                var amount = synchronized.Removed.Contains(item) ? 0 : item.AdjustedAmount ?? item.Amount;
+                if (before?.Amount == amount && beforeIds.SetEquals(afterIds)) continue;
+                changes.Add(new(item.InvoiceId, before?.Amount ?? 0, amount, afterIds.Except(beforeIds).Count(), beforeIds.Except(afterIds).Count()));
+            }
+            // New invoice IDs are generated at persistence time; hash stable period and session data instead.
+            var serialized = JsonSerializer.Serialize(new { input.StartDate, input.EndDate, input.Reason, oldStart, member.TuitionEndDate,
+                Snapshots = snapshots,
+                Before = originals.OrderBy(i => i.PeriodNumber).Select(i => new { i.InvoiceId, i.Status, i.Amount, i.AdjustedAmount, i.ReviewDeadline,
+                    Sessions = i.Sessions.Select(s => s.SessionId).Order() }),
+                After = planned.Select(i => new { i.PeriodNumber, i.Status, i.Amount, i.AdjustedAmount, i.PeriodStart, i.PeriodEnd,
+                    Sessions = i.Sessions.Select(s => s.SessionId).Order() }) });
+            var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(serialized)));
+            result = new(fingerprint, changes);
+            if (preview) return;
+            if (input.ExpectedFingerprint != fingerprint) throw new ConflictException("Dữ liệu đã thay đổi. Vui lòng xem trước lại.");
+            await repository.AddDateChangeAsync(new TuitionDateChange { ClassId = classId, StudentId = studentId,
+                ChangedByUserId = UserId, ChangedAt = clock.UtcNow, Reason = input.Reason.Trim(), PreviousStartDate = oldStart,
+                PreviousEndDate = member.TuitionEndDate, StartDate = input.StartDate, EndDate = input.EndDate,
+                InvoiceChangesJson = serialized }, token);
+            member.TuitionStartDate = input.StartDate; member.TuitionEndDate = input.EndDate;
+            foreach (var target in originals.Where(i => !synchronized.Removed.Any(r => r.InvoiceId == i.InvoiceId)))
+                ApplyInvoice(target, planned.Single(i => i.InvoiceId == target.InvoiceId));
+            await repository.RemoveDraftInvoicesAsync(originals.Where(i => synchronized.Removed.Any(r => r.InvoiceId == i.InvoiceId)).ToList(), token);
+            foreach (var added in synchronized.Added) added.Class = classroom;
+            await repository.AddInvoicesAsync(synchronized.Added, token);
+            await unitOfWork.SaveChangesAsync(token);
+        }, ct);
+        return result;
+    }
+
+    public async Task<IReadOnlyList<TuitionSettingsPreviewRow>> PreviewSettingsAsync(Guid classId, TuitionSettingsPreviewInput input, CancellationToken ct)
+    {
+        await new TuitionSettingsPreviewInputValidator().ValidateAndThrowAppAsync(input, ct);
+        var classroom = await TeacherClassAsync(classId, ct);
+        var invoices = await repository.GetClassInvoicesAsync(classId, ct);
+        var before = invoices.Where(i => TuitionInvoiceStatus.IsUnpublished(i.Status))
+            .GroupBy(i => i.StudentId).ToDictionary(g => g.Key, g => g.Sum(i => i.Amount));
+        classroom.FeeType = input.FeeType; classroom.FeeAmount = input.FeeAmount;
+        classroom.ClassSettings ??= new TuteClass.Domain.Entities.Classes.ClassSettings { ClassId = classId };
+        if (!classroom.ClassSettings.TuitionPerSessionPricing) classroom.ClassSettings.TuitionEffectiveFrom =
+            DateTime.SpecifyKind(clock.UtcNow.AddHours(7).Date.AddHours(-7), DateTimeKind.Utc);
+        classroom.ClassSettings.TuitionCycleSessions = input.CycleSessions;
+        var result = SynchronizeCycles(classroom, invoices, clock.UtcNow);
+        return invoices.Except(result.Removed).Where(i => TuitionInvoiceStatus.IsUnpublished(i.Status)).Concat(result.Added)
+            .GroupBy(i => i.StudentId).Select(g => new TuitionSettingsPreviewRow(g.First().Student.User.FullName,
+                before.GetValueOrDefault(g.Key), g.Sum(i => i.Amount), g.Sum(i => i.Units), g.First().Status)).ToList();
+    }
+    private static TuitionInvoice CloneInvoice(TuitionInvoice source)
+    {
+        var clone = new TuitionInvoice { InvoiceId = source.InvoiceId, ClassId = source.ClassId,
+            StudentId = source.StudentId, Student = source.Student, Class = source.Class };
+        ApplyInvoice(clone, source);
+        return clone;
+    }
+
+    private static void ApplyInvoice(TuitionInvoice target, TuitionInvoice source)
+    {
+        target.Month = source.Month; target.Year = source.Year; target.PeriodMonths = source.PeriodMonths;
+        target.PeriodStart = source.PeriodStart; target.PeriodEnd = source.PeriodEnd;
+        target.PeriodNumber = source.PeriodNumber; target.CycleSessions = source.CycleSessions;
+        target.FeeType = source.FeeType; target.UnitAmount = source.UnitAmount; target.Units = source.Units;
+        target.Amount = source.Amount; target.AdjustedAmount = source.AdjustedAmount; target.Status = source.Status;
+        target.DueDate = source.DueDate; target.ReviewDeadline = source.ReviewDeadline; target.PublishedAt = source.PublishedAt;
+        var ids = source.Sessions.Select(s => s.SessionId).ToHashSet();
+        foreach (var detail in target.Sessions.Where(s => !ids.Contains(s.SessionId)).ToList()) target.Sessions.Remove(detail);
+        foreach (var detail in source.Sessions)
+        {
+            var existing = target.Sessions.SingleOrDefault(s => s.SessionId == detail.SessionId);
+            if (existing is null) { existing = new TuitionInvoiceSession { InvoiceId = target.InvoiceId, SessionId = detail.SessionId }; target.Sessions.Add(existing); }
+            existing.StartDateTime = detail.StartDateTime; existing.UnitAmount = detail.UnitAmount;
+        }
+    }
+
+    private static DateTime LocalDate(DateTime utc) => utc.AddHours(7).Date;
+
+
+    internal static (List<TuitionInvoice> Added, List<TuitionInvoice> Removed) SynchronizeCycles(
+        ClassEntity classroom, IReadOnlyList<TuitionInvoice> existing, DateTime now)
+    {
+        var added = new List<TuitionInvoice>();
+        var removed = new List<TuitionInvoice>();
+        if (classroom.FeeType == "Free" || classroom.FeeAmount <= 0)
+            return (added, existing.Where(i => TuitionInvoiceStatus.IsUnpublished(i.Status)).ToList());
+        var cycleSize = classroom.ClassSettings?.TuitionCycleSessions ?? 8;
+        if (cycleSize is < 1 or > 10000) throw new BadRequestException("Chu kỳ phải từ 1 đến 10.000 buổi.");
+        var effective = classroom.ClassSettings?.TuitionEffectiveFrom;
+        foreach (var member in classroom.ClassStudents.Where(m => m.Status is "Active" or "Left" or "Removed"))
+        {
+            var studentInvoices = existing.Where(i => i.StudentId == member.StudentId).ToList();
+            var published = studentInvoices.Where(i => !TuitionInvoiceStatus.IsUnpublished(i.Status)).ToList();
+            var drafts = studentInvoices.Where(i => TuitionInvoiceStatus.IsUnpublished(i.Status))
+                .OrderBy(i => i.PeriodNumber).ToList();
+            var final = member.Status != "Active" || classroom.Status is "Completed" or "Archived";
+            var firstDate = member.TuitionStartDate?.ToDateTime(TimeOnly.MinValue) ?? LocalDate(member.JoinedAt);
+            var lastDate = member.TuitionEndDate?.ToDateTime(TimeOnly.MinValue)
+                ?? (member.Status != "Active" ? LocalDate(member.UpdatedAt ?? now) : LocalDate(now));
+            final |= member.TuitionEndDate.HasValue && lastDate <= LocalDate(now);
+            var completed = classroom.ClassSessions.Where(s => s.Status == "Completed" && s.EndDateTime <= now
+                && LocalDate(s.StartDateTime) >= firstDate
+                && LocalDate(s.StartDateTime) <= lastDate
+                && (!effective.HasValue || s.StartDateTime >= effective.Value)
+                && !published.Any(i => i.Sessions.Any(x => x.SessionId == s.SessionId)
+                    || (i.Sessions.Count == 0 && s.StartDateTime >= i.PeriodStart && s.StartDateTime < i.PeriodEnd)))
+                .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
+            var batches = new List<List<ClassSession>>();
+            if (classroom.FeeType == "Monthly")
+                batches.AddRange(completed.GroupBy(s => (LocalDate(s.StartDateTime).Year, LocalDate(s.StartDateTime).Month))
+                    .Select(g => g.ToList()));
+            else
+                for (var offset = 0; offset < completed.Count; offset += cycleSize)
+                    batches.Add(completed.Skip(offset).Take(cycleSize).ToList());
+
+            var ordinal = published.Select(i => i.PeriodNumber).DefaultIfEmpty(0).Max();
+            for (var index = 0; index < batches.Count; index++)
+            {
+                var batch = batches[index];
+                var invoice = index < drafts.Count ? drafts[index] : new TuitionInvoice
+                {
+                    ClassId = classroom.ClassId, Class = classroom, StudentId = member.StudentId,
+                    Student = member.Student, Status = TuitionInvoiceStatus.Draft
+                };
+                if (index >= drafts.Count) added.Add(invoice);
+                var oldSize = invoice.CycleSessions;
+                var oldType = invoice.FeeType;
+                var oldSessions = invoice.Sessions.Select(s => s.SessionId).ToHashSet();
+                var localStart = LocalDate(batch[0].StartDateTime);
+                // First billed session distinguishes a final partial period from a later re-enrollment in the same month.
+                invoice.PeriodStart = batch[0].StartDateTime;
+                invoice.PeriodEnd = classroom.FeeType == "Monthly"
+                    ? ToUtc(new DateTime(localStart.Year, localStart.Month, 1).AddMonths(1)) : batch.Max(s => s.EndDateTime);
+                invoice.Month = localStart.Month; invoice.Year = localStart.Year;
+                invoice.PeriodNumber = ++ordinal;
+                invoice.PeriodMonths = classroom.FeeType == "Monthly" ? 1 : 0;
+                invoice.CycleSessions = classroom.FeeType == "Monthly" ? 0 : cycleSize;
+                invoice.FeeType = classroom.FeeType;
+                invoice.UnitAmount = classroom.FeeAmount;
+                invoice.Units = batch.Count;
+                invoice.Amount = decimal.Round(invoice.UnitAmount * invoice.Units, 0, MidpointRounding.AwayFromZero);
+                if (invoice.Amount > 9999999999m) throw new BadRequestException("Số tiền học phí vượt giới hạn.");
+                var ids = batch.Select(s => s.SessionId).ToHashSet();
+                foreach (var obsolete in invoice.Sessions.Where(s => !ids.Contains(s.SessionId)).ToList())
+                    invoice.Sessions.Remove(obsolete);
+                foreach (var session in batch)
+                {
+                    var detail = invoice.Sessions.SingleOrDefault(s => s.SessionId == session.SessionId);
+                    if (detail is null)
+                    {
+                        detail = new TuitionInvoiceSession { InvoiceId = invoice.InvoiceId, SessionId = session.SessionId };
+                        invoice.Sessions.Add(detail);
+                    }
+                    detail.StartDateTime = session.StartDateTime; detail.UnitAmount = invoice.UnitAmount;
+                }
+                var ready = final || (classroom.FeeType == "Monthly" ? invoice.PeriodEnd <= now : batch.Count == cycleSize);
+                if (!ready)
+                {
+                    invoice.Status = TuitionInvoiceStatus.Draft; invoice.ReviewDeadline = null;
+                }
+                else if (final || classroom.FeeType == "Monthly") Publish(invoice, now);
+                else
+                {
+                    if (!invoice.ReviewDeadline.HasValue || oldSize != cycleSize || oldType != classroom.FeeType
+                        || !oldSessions.SetEquals(ids)) invoice.ReviewDeadline = now.AddHours(48);
+                    invoice.Status = TuitionInvoiceStatus.Review;
+                    if (invoice.ReviewDeadline <= now) Publish(invoice, now);
+                }
+            }
+            removed.AddRange(drafts.Skip(batches.Count));
+        }
+        return (added, removed);
+    }
+
+    private static void Publish(TuitionInvoice invoice, DateTime now)
+    {
+        invoice.Status = TuitionInvoiceStatus.Unpaid;
+        invoice.PublishedAt = now;
+        invoice.DueDate = now.AddDays(7);
+    }
 }

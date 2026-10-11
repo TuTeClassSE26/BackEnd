@@ -12,4 +12,8 @@ public interface ITuitionService
     Task ReportTransferAsync(Guid invoiceId, ReportTransferInput input, CancellationToken ct);
     Task ReviewAsync(Guid invoiceId, bool received, CancellationToken ct);
     Task ReceiveCashAsync(Guid invoiceId, CancellationToken ct);
+    Task ReconcileAsync(CancellationToken ct);
+    Task<TuitionDatesDto> GetDatesAsync(Guid classId, Guid studentId, CancellationToken ct);
+    Task<TuitionDatesPreview> ChangeDatesAsync(Guid classId, Guid studentId, TuitionDatesInput input, bool preview, CancellationToken ct);
+    Task<IReadOnlyList<TuitionSettingsPreviewRow>> PreviewSettingsAsync(Guid classId, TuitionSettingsPreviewInput input, CancellationToken ct);
 }

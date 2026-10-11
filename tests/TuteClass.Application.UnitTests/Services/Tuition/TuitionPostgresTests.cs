@@ -18,16 +18,16 @@ namespace TuteClass.Application.UnitTests.Services.Tuition;
 
 public sealed class TuitionPostgresTests
 {
-    [Fact]
+    [TuteClass.Application.UnitTests.Services.Subscriptions.PostgresFact]
     public async Task ConcurrentAutomaticBillingReportingAndCashCollection_ProduceOnlyOneInvoiceAndActivePayment()
     {
         var connection = LocalIntegrationSettings.ApplicationConnection;
         var host = new NpgsqlConnectionStringBuilder(connection).Host;
         // This integration test must never mutate a remote database.
-        if (host is not ("localhost" or "127.0.0.1" or "::1")) return;
+        host.Should().BeOneOf("localhost", "127.0.0.1", "::1");
         var options = new DbContextOptionsBuilder<ApplicationDbContext>().UseNpgsql(connection, o => o.UseVector()).Options;
         await using var db = new ApplicationDbContext(options);
-        if (!await db.Database.CanConnectAsync()) return;
+        (await db.Database.CanConnectAsync()).Should().BeTrue("a connection failure must not be reported as a passing test");
         var suffix = Guid.NewGuid().ToString("N");
         var teacher = new TeacherProfile { BankName = "970436", BankAccountNumber = "0012345678", BankAccountHolderName = "TEST TEACHER",
             User = new User { Email = $"tuition-teacher-{suffix}@test.invalid", FullName = "Tuition integration teacher", Provider = "local", Status = "Active",
@@ -83,6 +83,7 @@ public sealed class TuitionPostgresTests
             // The new index must permit multiple completed session cycles within the same month.
             classroom.FeeType = "PerSession";
             classroom.ClassSettings!.TuitionCycleSessions = 2;
+            classroom.ClassSettings.TuitionPerSessionPricing = true;
             for (var day = 1; day <= 4; day++)
                 db.ClassSessions.Add(new ClassSession { ClassId = classroom.ClassId,
                     Status = "Completed", Location = "Test",
@@ -90,16 +91,33 @@ public sealed class TuitionPostgresTests
                     EndDateTime = new DateTime(2026, 11, day, 3, 0, 0, DateTimeKind.Utc) });
             await db.SaveChangesAsync();
             testTime = new DateTime(2026, 11, 10, 0, 0, 0, DateTimeKind.Utc);
+            // Preview newly formed periods and persist exactly the same amounts through EF tracking.
+            (await Execute(teacher.UserId, async s => {
+                var input = new TuteClass.Application.Services.Tuition.Models.TuitionDatesInput(new DateOnly(2026, 11, 1), null, "Verify actual enrollment date");
+                var preview = await s.ChangeDatesAsync(classroom.ClassId, student.StudentId, input, true, default);
+                preview.Invoices.Should().HaveCount(2);
+                preview.Invoices.Sum(i => i.After).Should().Be(2000000);
+                var saved = await s.ChangeDatesAsync(classroom.ClassId, student.StudentId,
+                    input with { ExpectedFingerprint = preview.Fingerprint }, false, default);
+                saved.Invoices.Sum(i => i.After).Should().Be(preview.Invoices.Sum(i => i.After));
+            })).Should().BeTrue();
             (await Execute(student.UserId, async s => { await s.ListAsync(classroom.ClassId, default); })).Should().BeTrue();
             (await Execute(student.UserId, async s => { await s.ListAsync(classroom.ClassId, default); })).Should().BeTrue();
             var cycles = await db.TuitionInvoices.AsNoTracking().Where(i => i.ClassId == classroom.ClassId && i.Month == 11).ToListAsync();
             cycles.Should().HaveCount(2);
             cycles.Should().OnlyContain(i => i.Units == 2 && i.CycleSessions == 2 && i.PeriodMonths == 0);
+            cycles.Should().OnlyContain(i => i.Status == "Review" && i.ReviewDeadline == testTime.AddHours(48));
+            testTime = testTime.AddHours(48);
+            (await Execute(student.UserId, async s => { await s.ListAsync(classroom.ClassId, default); })).Should().BeTrue();
+            cycles = await db.TuitionInvoices.AsNoTracking().Where(i => i.ClassId == classroom.ClassId && i.Month == 11).ToListAsync();
+            cycles.Should().HaveCount(2);
+            cycles.Should().OnlyContain(i => i.Status == "Unpaid" && i.PublishedAt == testTime);
         }
         finally
         {
             // Remove only records created by this fixture, respecting the existing FK order.
             await db.TuitionPayments.Where(p => p.Invoice.ClassId == classroom.ClassId).ExecuteDeleteAsync();
+            await db.Set<TuteClass.Domain.Entities.Tuition.TuitionDateChange>().Where(c => c.ClassId == classroom.ClassId).ExecuteDeleteAsync();
             await db.TuitionInvoices.Where(i => i.ClassId == classroom.ClassId).ExecuteDeleteAsync();
             await db.ClassSessions.Where(s => s.ClassId == classroom.ClassId).ExecuteDeleteAsync();
             await db.ClassStudents.Where(s => s.ClassId == classroom.ClassId).ExecuteDeleteAsync();

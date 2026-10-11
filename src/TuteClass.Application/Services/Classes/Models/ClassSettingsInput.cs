@@ -10,4 +10,4 @@ public record ClassSettingsInput(
     int SessionDurationMinutes = TeachingScheduleDefaults.DefaultSessionDurationMinutes,
     int TuitionCycleMonths = 1,
     int TuitionStartMonth = 1,
-    int TuitionCycleSessions = 8);
+    int TuitionCycleSessions = 8, bool TuitionPerSessionPricing = false);

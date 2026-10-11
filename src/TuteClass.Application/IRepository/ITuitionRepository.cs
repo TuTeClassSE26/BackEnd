@@ -16,4 +16,7 @@ public interface ITuitionRepository
     Task<IReadOnlyList<TuitionInvoice>> GetClassInvoicesAsync(Guid classId, CancellationToken ct);
     Task AddInvoicesAsync(IEnumerable<TuitionInvoice> invoices, CancellationToken ct);
     Task AddPaymentAsync(TuitionPayment payment, CancellationToken ct);
+    Task RemoveDraftInvoicesAsync(IEnumerable<TuitionInvoice> invoices, CancellationToken ct);
+    Task<IReadOnlyList<Guid>> GetBillingClassIdsAsync(CancellationToken ct);
+    Task AddDateChangeAsync(TuitionDateChange change, CancellationToken ct);
 }

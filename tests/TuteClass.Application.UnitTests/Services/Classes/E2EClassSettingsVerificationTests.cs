@@ -267,7 +267,7 @@ public sealed class E2EClassSettingsVerificationTests
         deletedClass.IsDeleted.Should().BeTrue();
         deletedClass.DeletedAt.Should().NotBeNull();
         deletedClass.DeletedByUserId.Should().Be(owner.UserId);
-        (await db.ClassSettings.CountAsync(s => s.ClassId == classId)).Should().Be(1);
+        (await db.ClassSettings.IgnoreQueryFilters().CountAsync(s => s.ClassId == classId)).Should().Be(1);
         (await db.ClassStudents.IgnoreQueryFilters().CountAsync(s => s.ClassStudentId == classStudentId)).Should().Be(1);
         (await db.Assignments.IgnoreQueryFilters().CountAsync(a => a.AssignmentId == assignmentId)).Should().Be(1);
         (await db.ClassSessions.IgnoreQueryFilters().CountAsync(s => s.SessionId == sessionId)).Should().Be(1);

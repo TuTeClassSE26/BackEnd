@@ -1809,6 +1809,12 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasDefaultValue(8);
 
+                    b.Property<DateTime?>("TuitionEffectiveFrom")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("TuitionPerSessionPricing")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("TuitionStartMonth")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
@@ -1850,6 +1856,12 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.Property<Guid>("StudentId")
                         .HasColumnType("uuid");
+
+                    b.Property<DateOnly?>("TuitionEndDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("TuitionStartDate")
+                        .HasColumnType("date");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -4131,11 +4143,61 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionDateChange", b =>
+                {
+                    b.Property<Guid>("ChangeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("ChangedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ChangedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly?>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("InvoiceChangesJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<DateOnly?>("PreviousEndDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("PreviousStartDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("ChangeId");
+
+                    b.HasIndex("ClassId", "StudentId", "ChangedAt");
+
+                    b.ToTable("TuitionDateChanges", (string)null);
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionInvoice", b =>
                 {
                     b.Property<Guid>("InvoiceId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<decimal?>("AdjustedAmount")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
 
                     b.Property<decimal>("Amount")
                         .HasPrecision(12, 2)
@@ -4186,6 +4248,12 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("PeriodStart")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("PublishedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("ReviewDeadline")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -4217,6 +4285,26 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasFilter("\"IsDeleted\" = false");
 
                     b.ToTable("TuitionInvoices", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionInvoiceSession", b =>
+                {
+                    b.Property<Guid>("InvoiceId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("StartDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("UnitAmount")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.HasKey("InvoiceId", "SessionId");
+
+                    b.ToTable("TuitionInvoiceSessions", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionPayment", b =>
@@ -5821,6 +5909,17 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionInvoiceSession", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Tuition.TuitionInvoice", "Invoice")
+                        .WithMany("Sessions")
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Invoice");
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionPayment", b =>
                 {
                     b.HasOne("TuteClass.Domain.Entities.Tuition.TuitionInvoice", "Invoice")
@@ -6072,6 +6171,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Tuition.TuitionInvoice", b =>
                 {
+                    b.Navigation("Sessions");
+
                     b.Navigation("TuitionPayments");
                 });
 
