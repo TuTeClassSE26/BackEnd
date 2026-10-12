@@ -54,6 +54,11 @@ public sealed partial class MaterialServiceTests : IDisposable
         schedules.Setup(x => x.GetSessionWithDetailsAsync(It.IsAny<Guid>(), true, It.IsAny<CancellationToken>()))
             .ReturnsAsync((Guid id, bool _, CancellationToken _) => id == first.SessionId ? first : id == second.SessionId ? second : null);
         classes.Setup(x => x.ActiveEnrollmentExistsAsync(room.ClassId, student.StudentProfile.StudentId, It.IsAny<CancellationToken>())).ReturnsAsync(true);
+        classes.Setup(x => x.GetActiveStudentUserIdsForClassAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(Array.Empty<Guid>());
+        var notifications = new Mock<INotificationOutboxWriter>();
+        notifications.Setup(x => x.EnqueueAsync(It.IsAny<NotificationOutboxEnqueueCommand>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
         storage.Setup(x => x.UploadAsync(It.IsAny<Stream>(), "test", It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .Returns(async (Stream content, string _, string key, string _, CancellationToken ct) => {
                 using var copy = new MemoryStream(); await content.CopyToAsync(copy, ct); files[key] = copy.ToArray(); return key;
@@ -61,7 +66,7 @@ public sealed partial class MaterialServiceTests : IDisposable
         storage.Setup(x => x.DownloadAsync("test", It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((string _, string key, CancellationToken _) => new MemoryStream(files[key]));
         service = new MaterialService(new MaterialRepository(db), schedules.Object, classes.Object, users.Object, current.Object,
-            db, storage.Object, Options.Create(new ObjectStorageOptions { BucketName = "test" }), NullLogger<MaterialService>.Instance, new MaterialTitleValidator(), new MaterialFilterValidator(), new MaterialLinkValidator(new MaterialTitleValidator()));
+            db, storage.Object, Options.Create(new ObjectStorageOptions { BucketName = "test" }), NullLogger<MaterialService>.Instance, new MaterialTitleValidator(), new MaterialFilterValidator(), new MaterialLinkValidator(new MaterialTitleValidator()), notifications.Object);
     }
     private void Login(User user) => current.SetupGet(x => x.UserId).Returns(user.UserId);
     private Task<MaterialDto> Upload(Guid? session = null) => service.UploadAsync("docs", "bài học.pdf", new MemoryStream(Encoding.ASCII.GetBytes("%PDF-1.7 test")), session, default);

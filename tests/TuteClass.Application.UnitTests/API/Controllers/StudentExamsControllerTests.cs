@@ -5,6 +5,7 @@ using Moq;
 using TuteClass.API.Contracts.Assignments;
 using TuteClass.API.Controllers;
 using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Materials;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
 
@@ -17,7 +18,7 @@ public sealed class StudentExamsControllerTests
 
     public StudentExamsControllerTests()
     {
-        _controller = new StudentExamsController(_studentExamServiceMock.Object);
+        _controller = new StudentExamsController(_studentExamServiceMock.Object, new Mock<IMaterialService>().Object);
     }
 
     [Fact]
