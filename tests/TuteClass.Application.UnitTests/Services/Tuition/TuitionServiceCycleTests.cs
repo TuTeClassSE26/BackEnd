@@ -118,4 +118,25 @@ public sealed class TuitionServiceCycleTests
         var i = TuitionService.SynchronizeCycles(c, [], Now).Added.Single();
         i.Units.Should().Be(5); i.Amount.Should().Be(500000); i.Status.Should().Be("Unpaid");
     }
+
+    [Fact]
+    public void Monthly_UsesConfiguredDateRangeAndCountsOnlyCompletedSessions()
+    {
+        var c = Classroom(count: 5);
+        c.FeeType = "Monthly";
+        c.ClassSettings!.TuitionPerSessionPricing = false;
+        c.ClassSettings.TuitionStartDate = new DateOnly(2026, 10, 2);
+        c.ClassSettings.TuitionEndDate = new DateOnly(2026, 10, 4);
+        c.ClassSessions.ElementAt(2).Status = "Cancelled";
+
+        var periods = TuitionService.SynchronizeMonthlyCycles(c, [], Now).Added;
+
+        periods.Should().ContainSingle();
+        var invoice = periods.Single();
+        invoice.PeriodStart.Should().Be(new DateTime(2026, 10, 1, 17, 0, 0, DateTimeKind.Utc));
+        invoice.PeriodEnd.Should().Be(new DateTime(2026, 10, 4, 17, 0, 0, DateTimeKind.Utc));
+        invoice.Units.Should().Be(2);
+        invoice.Amount.Should().Be(200000);
+        invoice.Status.Should().Be("Unpaid");
+    }
 }

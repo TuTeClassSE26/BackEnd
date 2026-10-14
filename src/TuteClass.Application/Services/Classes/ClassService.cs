@@ -246,11 +246,12 @@ public sealed class ClassService(
             {
                 RequireStudentApproval = settingsInput.RequireStudentApproval,
                 AllowStudentLeave = settingsInput.AllowStudentLeave,
-                AllowStudentViewGrades = settingsInput.AllowStudentViewGrades,
                 AllowFeedActivity = settingsInput.AllowFeedActivity,
                 SessionDurationMinutes = settingsInput.SessionDurationMinutes,
                 TuitionCycleMonths = settingsInput.TuitionCycleMonths,
                 TuitionStartMonth = settingsInput.TuitionStartMonth,
+                TuitionStartDate = settingsInput.TuitionStartDate,
+                TuitionEndDate = settingsInput.TuitionEndDate,
                 TuitionPerSessionPricing = settingsInput.TuitionPerSessionPricing,
                 TuitionEffectiveFrom = settingsInput.TuitionPerSessionPricing ? DateTime.SpecifyKind(dateTime.UtcNow.AddHours(7).Date.AddHours(-7), DateTimeKind.Utc) : null,
                 TuitionCycleSessions = settingsInput.TuitionCycleSessions
@@ -284,7 +285,7 @@ public sealed class ClassService(
             "RequestedByUserId={RequestedByUserId}, SubjectId={SubjectId}, GradeLevel={GradeLevel}, " +
             "ClassNameLength={ClassNameLength}, ClassNameFingerprint={ClassNameFingerprint}, HasImage={HasImage}, " +
             "RequireStudentApproval={RequireStudentApproval}, AllowStudentLeave={AllowStudentLeave}, " +
-            "AllowStudentViewGrades={AllowStudentViewGrades}, AllowFeedActivity={AllowFeedActivity}, " +
+            "AllowFeedActivity={AllowFeedActivity}, " +
             "SessionDurationMinutes={SessionDurationMinutes}",
             classEntity.ClassId,
             teacherProfile.TeacherId,
@@ -296,7 +297,6 @@ public sealed class ClassService(
             classEntity.ImageUrl is not null,
             classEntity.ClassSettings.RequireStudentApproval,
             classEntity.ClassSettings.AllowStudentLeave,
-            classEntity.ClassSettings.AllowStudentViewGrades,
             classEntity.ClassSettings.AllowFeedActivity,
             classEntity.ClassSettings.SessionDurationMinutes);
 
@@ -313,9 +313,9 @@ public sealed class ClassService(
             new ClassSettingsDto(
                 settings.RequireStudentApproval,
                 settings.AllowStudentLeave,
-                settings.AllowStudentViewGrades,
                 settings.AllowFeedActivity,
-                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions, settings.TuitionPerSessionPricing),
+                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions, settings.TuitionPerSessionPricing,
+                settings.TuitionStartDate, settings.TuitionEndDate),
             classEntity.CreatedAt);
     }
 
@@ -2174,11 +2174,12 @@ public sealed class ClassService(
 
         classEntity.ClassSettings.RequireStudentApproval = input.Settings.RequireStudentApproval;
         classEntity.ClassSettings.AllowStudentLeave = input.Settings.AllowStudentLeave;
-        classEntity.ClassSettings.AllowStudentViewGrades = input.Settings.AllowStudentViewGrades;
         classEntity.ClassSettings.AllowFeedActivity = input.Settings.AllowFeedActivity;
         classEntity.ClassSettings.SessionDurationMinutes = input.Settings.SessionDurationMinutes;
         classEntity.ClassSettings.TuitionCycleMonths = input.Settings.TuitionCycleMonths;
         classEntity.ClassSettings.TuitionStartMonth = input.Settings.TuitionStartMonth;
+        classEntity.ClassSettings.TuitionStartDate = input.FeeType == "Monthly" ? input.Settings.TuitionStartDate : null;
+        classEntity.ClassSettings.TuitionEndDate = input.FeeType == "Monthly" ? input.Settings.TuitionEndDate : null;
         classEntity.ClassSettings.TuitionCycleSessions = input.Settings.TuitionCycleSessions;
         if (input.Settings.TuitionPerSessionPricing && !classEntity.ClassSettings.TuitionPerSessionPricing)
             classEntity.ClassSettings.TuitionEffectiveFrom = DateTime.SpecifyKind(dateTime.UtcNow.AddHours(7).Date.AddHours(-7), DateTimeKind.Utc);
@@ -2192,7 +2193,7 @@ public sealed class ClassService(
             "Class settings updated; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, ClassId={ClassId}, " +
             "GradeLevel={GradeLevel}, FeeType={FeeType}, Status={Status}, " +
             "RequireStudentApproval={RequireStudentApproval}, AllowStudentLeave={AllowStudentLeave}, " +
-            "AllowStudentViewGrades={AllowStudentViewGrades}, AllowFeedActivity={AllowFeedActivity}, " +
+            "AllowFeedActivity={AllowFeedActivity}, " +
             "SessionDurationMinutes={SessionDurationMinutes}",
             currentUser.UserId,
             teacherProfile.TeacherId,
@@ -2202,7 +2203,6 @@ public sealed class ClassService(
             classEntity.Status,
             classEntity.ClassSettings.RequireStudentApproval,
             classEntity.ClassSettings.AllowStudentLeave,
-            classEntity.ClassSettings.AllowStudentViewGrades,
             classEntity.ClassSettings.AllowFeedActivity,
             classEntity.ClassSettings.SessionDurationMinutes);
 
@@ -2275,7 +2275,6 @@ public sealed class ClassService(
             ClassId = classEntity.ClassId,
             RequireStudentApproval = false,
             AllowStudentLeave = true,
-            AllowStudentViewGrades = false,
             AllowFeedActivity = true,
             SessionDurationMinutes = TeachingScheduleDefaults.DefaultSessionDurationMinutes
         };
@@ -2297,9 +2296,9 @@ public sealed class ClassService(
             Settings: new ClassSettingsDto(
                 settings.RequireStudentApproval,
                 settings.AllowStudentLeave,
-                settings.AllowStudentViewGrades,
                 settings.AllowFeedActivity,
-                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions, settings.TuitionPerSessionPricing));
+                settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions, settings.TuitionPerSessionPricing,
+                settings.TuitionStartDate, settings.TuitionEndDate));
     }
 
     public async Task<ClassMembersDto> GetClassMembersAsync(
@@ -2360,27 +2359,10 @@ public sealed class ClassService(
     {
         var (classEntity, userId) = await EnsureClassParticipantAsync(classId, cancellationToken);
 
-        var classWithSettings = await classRepository.GetByIdWithSettingsAsync(classId, cancellationToken)
-            ?? throw new NotFoundException(nameof(ClassEntity), classId);
-
-        var allowStudentViewGrades = classWithSettings.ClassSettings?.AllowStudentViewGrades ?? false;
-
         var user = await userRepository.GetByIdWithProfilesAsync(userId, asNoTracking: true, cancellationToken)
             ?? throw new NotFoundException("User", userId);
 
         var isTeacher = user.TeacherProfile is not null && classEntity.TeacherId == user.TeacherProfile.TeacherId;
-
-        if (!isTeacher)
-        {
-            if (!allowStudentViewGrades)
-            {
-                logger.LogWarning(
-                    "Student grade access denied by class settings; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}",
-                    userId,
-                    classId);
-                throw new ForbiddenException("Teacher has disabled grade viewing for students in this class.");
-            }
-        }
 
         var (activeEnrollments, _) = await classRepository.GetEnrollmentsForClassAsync(
             classId,
@@ -2415,16 +2397,14 @@ public sealed class ClassService(
         }
 
         logger.LogInformation(
-            "Class grades loaded; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, IsTeacher={IsTeacher}, AllowStudentViewGrades={AllowStudentViewGrades}",
+            "Class grades loaded; RequestedByUserId={RequestedByUserId}, ClassId={ClassId}, IsTeacher={IsTeacher}",
             userId,
             classId,
-            isTeacher,
-            allowStudentViewGrades);
+            isTeacher);
 
         return new ClassGradesDto(
             ClassId: classEntity.ClassId,
             ClassName: classEntity.ClassName,
-            AllowStudentViewGrades: allowStudentViewGrades,
             Grades: grades);
     }
 

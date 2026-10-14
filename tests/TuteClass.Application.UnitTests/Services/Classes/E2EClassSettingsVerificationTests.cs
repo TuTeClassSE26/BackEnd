@@ -60,7 +60,6 @@ public sealed class E2EClassSettingsVerificationTests
                 {
                     requireStudentApproval = false,
                     allowStudentLeave = true,
-                    allowStudentViewGrades = false,
                     allowFeedActivity = true
                 }
             });
@@ -99,6 +98,8 @@ public sealed class E2EClassSettingsVerificationTests
             root.GetProperty("status").GetString().Should().Be("Active");
             root.GetProperty("settings").GetProperty("allowStudentLeave").GetBoolean().Should().BeTrue();
             root.GetProperty("settings").GetProperty("sessionDurationMinutes").GetInt32().Should().Be(90);
+            root.GetProperty("settings").GetProperty("tuitionStartDate").ValueKind.Should().Be(JsonValueKind.Null);
+            root.GetProperty("settings").GetProperty("tuitionEndDate").ValueKind.Should().Be(JsonValueKind.Null);
         }
 
         var updatePayload = new
@@ -114,9 +115,10 @@ public sealed class E2EClassSettingsVerificationTests
             {
                 requireStudentApproval = true,
                 allowStudentLeave = false,
-                allowStudentViewGrades = true,
                 allowFeedActivity = false,
-                sessionDurationMinutes = 120
+                sessionDurationMinutes = 120,
+                tuitionStartDate = "2026-11-02",
+                tuitionEndDate = "2026-11-30"
             }
         };
 
@@ -150,7 +152,6 @@ public sealed class E2EClassSettingsVerificationTests
             {
                 requireStudentApproval = false,
                 allowStudentLeave = true,
-                allowStudentViewGrades = false,
                 allowFeedActivity = true
             }
         };
@@ -184,6 +185,8 @@ public sealed class E2EClassSettingsVerificationTests
         using (var completedDocument = JsonDocument.Parse(await completedGetResponse.Content.ReadAsStringAsync()))
         {
             completedDocument.RootElement.GetProperty("status").GetString().Should().Be("Completed");
+            completedDocument.RootElement.GetProperty("settings").GetProperty("tuitionStartDate").GetString().Should().Be("2026-11-02");
+            completedDocument.RootElement.GetProperty("settings").GetProperty("tuitionEndDate").GetString().Should().Be("2026-11-30");
         }
 
         db.ChangeTracker.Clear();
@@ -196,12 +199,13 @@ public sealed class E2EClassSettingsVerificationTests
         updatedClass.FeeType.Should().Be("Monthly");
         updatedClass.FeeAmount.Should().Be(500000m);
         updatedClass.Status.Should().Be("Completed");
+        updatedClass.ClassSettings!.TuitionStartDate.Should().Be(new DateOnly(2026, 11, 2));
+        updatedClass.ClassSettings.TuitionEndDate.Should().Be(new DateOnly(2026, 11, 30));
         updatedClass.SubjectId.Should().Be(originalClass.SubjectId);
         updatedClass.TeacherId.Should().Be(originalClass.TeacherId);
         updatedClass.ClassSettings.Should().NotBeNull();
         updatedClass.ClassSettings!.RequireStudentApproval.Should().BeTrue();
         updatedClass.ClassSettings.AllowStudentLeave.Should().BeFalse();
-        updatedClass.ClassSettings.AllowStudentViewGrades.Should().BeTrue();
         updatedClass.ClassSettings.AllowFeedActivity.Should().BeFalse();
         updatedClass.ClassSettings.SessionDurationMinutes.Should().Be(120);
 

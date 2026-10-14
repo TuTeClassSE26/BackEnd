@@ -54,7 +54,7 @@ public sealed class TuitionRepository(ApplicationDbContext context) : ITuitionRe
     }
 
     public async Task<IReadOnlyList<Guid>> GetBillingClassIdsAsync(CancellationToken ct) =>
-        await context.Classes.Where(c => c.ClassSettings != null && c.ClassSettings.TuitionPerSessionPricing)
+        await context.Classes.Where(c => c.FeeType == "PerSession")
             .OrderBy(c => c.ClassId).Select(c => c.ClassId).ToListAsync(ct);
 
     public async Task AddDateChangeAsync(TuitionDateChange change, CancellationToken ct) =>

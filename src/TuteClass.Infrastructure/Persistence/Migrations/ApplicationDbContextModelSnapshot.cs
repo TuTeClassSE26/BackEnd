@@ -462,11 +462,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<bool>("AllowLateSubmission")
                         .HasColumnType("boolean");
 
-                    b.Property<bool>("AllowViewScore")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(false);
-
                     b.Property<string>("AssignmentType")
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
@@ -1784,11 +1779,6 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(true);
 
-                    b.Property<bool>("AllowStudentViewGrades")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(false);
-
                     b.Property<bool>("RequireStudentApproval")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
@@ -1812,8 +1802,14 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<DateTime?>("TuitionEffectiveFrom")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateOnly?>("TuitionEndDate")
+                        .HasColumnType("date");
+
                     b.Property<bool>("TuitionPerSessionPricing")
                         .HasColumnType("boolean");
+
+                    b.Property<DateOnly?>("TuitionStartDate")
+                        .HasColumnType("date");
 
                     b.Property<int>("TuitionStartMonth")
                         .ValueGeneratedOnAdd()
