@@ -252,8 +252,8 @@ public sealed class ClassService(
                 TuitionStartMonth = settingsInput.TuitionStartMonth,
                 TuitionStartDate = settingsInput.TuitionStartDate,
                 TuitionEndDate = settingsInput.TuitionEndDate,
-                TuitionPerSessionPricing = settingsInput.TuitionPerSessionPricing,
-                TuitionEffectiveFrom = settingsInput.TuitionPerSessionPricing ? DateTime.SpecifyKind(dateTime.UtcNow.AddHours(7).Date.AddHours(-7), DateTimeKind.Utc) : null,
+                TuitionPerSessionPricing = false,
+                TuitionEffectiveFrom = null,
                 TuitionCycleSessions = settingsInput.TuitionCycleSessions
             }
         };
@@ -315,7 +315,7 @@ public sealed class ClassService(
                 settings.AllowStudentLeave,
                 settings.AllowFeedActivity,
                 settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions, settings.TuitionPerSessionPricing,
-                settings.TuitionStartDate, settings.TuitionEndDate),
+                settings.TuitionStartDate, settings.TuitionEndDate, settings.TuitionEffectiveFrom),
             classEntity.CreatedAt);
     }
 
@@ -2122,7 +2122,7 @@ public sealed class ClassService(
         await using var settingsTransaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
         await classRepository.LockClassesForUpdateAsync([classId], cancellationToken);
         var (classEntity, teacherProfile) = await EnsureTeacherOwnsClassWithDetailsAsync(classId, cancellationToken);
-        if (tuitionService is not null && classEntity.ClassSettings?.TuitionPerSessionPricing == true)
+        if (tuitionService is not null && (classEntity.FeeType == "PerSession" || input.FeeType == "PerSession"))
             await tuitionService.ListAsync(classId, cancellationToken);
 
         var trimmedClassName = input.ClassName.Trim();
@@ -2181,9 +2181,10 @@ public sealed class ClassService(
         classEntity.ClassSettings.TuitionStartDate = input.FeeType == "Monthly" ? input.Settings.TuitionStartDate : null;
         classEntity.ClassSettings.TuitionEndDate = input.FeeType == "Monthly" ? input.Settings.TuitionEndDate : null;
         classEntity.ClassSettings.TuitionCycleSessions = input.Settings.TuitionCycleSessions;
-        if (input.Settings.TuitionPerSessionPricing && !classEntity.ClassSettings.TuitionPerSessionPricing)
+        var perSessionPricing = input.FeeType == "PerSession";
+        if (perSessionPricing && !classEntity.ClassSettings.TuitionPerSessionPricing)
             classEntity.ClassSettings.TuitionEffectiveFrom = DateTime.SpecifyKind(dateTime.UtcNow.AddHours(7).Date.AddHours(-7), DateTimeKind.Utc);
-        classEntity.ClassSettings.TuitionPerSessionPricing |= input.Settings.TuitionPerSessionPricing;
+        classEntity.ClassSettings.TuitionPerSessionPricing = perSessionPricing;
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         if (tuitionService is not null) await tuitionService.ListAsync(classId, cancellationToken);
@@ -2298,7 +2299,7 @@ public sealed class ClassService(
                 settings.AllowStudentLeave,
                 settings.AllowFeedActivity,
                 settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions, settings.TuitionPerSessionPricing,
-                settings.TuitionStartDate, settings.TuitionEndDate));
+                settings.TuitionStartDate, settings.TuitionEndDate, settings.TuitionEffectiveFrom));
     }
 
     public async Task<ClassMembersDto> GetClassMembersAsync(
