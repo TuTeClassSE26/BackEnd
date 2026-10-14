@@ -17,7 +17,7 @@ public sealed record StudentExamSummaryDto(
     Guid? LatestAttemptId,
     Guid ClassId = default,
     bool AllStudentsCompleted = false,
-    bool AllowViewScore = false);
+    bool CanViewScore = false);
 
 public sealed record StudentExamDetailDto(
     Guid ExamId,
@@ -118,7 +118,7 @@ public sealed record StudentAttemptResultDto(
     string SessionStatus = "SUBMITTED",
     string? SubmitReason = null,
     bool AllStudentsCompleted = false,
-    bool AllowViewScore = false,
+    bool CanViewScore = false,
     IReadOnlyList<StudentQuestionResultDto>? Questions = null);
 
 public sealed record StudentQuestionResultDto(

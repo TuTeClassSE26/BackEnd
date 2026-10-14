@@ -56,13 +56,14 @@ public sealed partial class AssignmentService
         var summaries = new List<StudentExamSummaryDto>();
         foreach (var assignment in assignments.Where(a => !a.IsDeleted && a.IsExam && a.Status == AssignmentStatuses.Published))
         {
-            var allowViewScore = await assignmentRepository.IsClassScoreVisibleAsync(assignment.ClassId, cancellationToken);
-            var completed = await AreScoresReleasableAsync(assignment, cancellationToken);
+            var completed = await assignmentRepository.HaveAllStudentsSubmittedAsync(
+                assignment.AssignmentId, assignment.ClassId, cancellationToken);
+            var canViewScore = completed || assignment.Deadline is { } deadline && deadline <= DateTime.UtcNow;
             var latest = assignment.Attempts.OrderByDescending(at => at.StartedAt).FirstOrDefault();
             summaries.Add(new StudentExamSummaryDto(assignment.AssignmentId, assignment.Title, assignment.Description,
                 assignment.Class?.ClassName ?? string.Empty, assignment.Class?.Subject?.SubjectName ?? string.Empty,
                 assignment.Questions.Count, assignment.DurationMinutes, assignment.TotalScore, assignment.CreatedAt,
-                assignment.Deadline, latest?.Status ?? "NotStarted", latest?.AttemptId, assignment.ClassId, completed, allowViewScore));
+                assignment.Deadline, latest?.Status ?? "NotStarted", latest?.AttemptId, assignment.ClassId, completed, canViewScore));
         }
         return summaries;
     }

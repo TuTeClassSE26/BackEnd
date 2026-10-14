@@ -343,7 +343,6 @@ public sealed class ExamDay2EndToEndTests
         // -------------------------------------------------------------
         // Step 12: Student Views Result API
         // -------------------------------------------------------------
-        assignmentRepoMock.Setup(a => a.IsClassScoreVisibleAsync(classId, It.IsAny<CancellationToken>())).ReturnsAsync(true);
         assignmentRepoMock.Setup(a => a.HaveAllStudentsSubmittedAsync(createdExamId, classId, It.IsAny<CancellationToken>())).ReturnsAsync(true);
         var finalResult = await studentExamService.GetAttemptResultAsync(attemptId);
         finalResult.Score.Should().Be(10.0m);

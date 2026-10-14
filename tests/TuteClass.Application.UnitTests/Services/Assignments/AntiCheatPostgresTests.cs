@@ -113,15 +113,9 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture)
         review.AllStudentsCompleted.Should().BeTrue();
         review.Questions.Should().ContainSingle();
         review.Questions![0].CorrectOptionIds.Should().BeNull();
-        var settings = new ClassSettings { ClassId = assignment.ClassId, AllowStudentViewGrades = true };
-        db.Set<ClassSettings>().Add(settings);
-        await db.SaveChangesAsync();
         var released = await service.GetAttemptResultAsync(scenario.AttemptId);
         released.Score.Should().Be(10);
         released.Questions![0].CorrectOptionIds.Should().Contain(scenario.OptionId);
-        settings.AllowStudentViewGrades = false;
-        await db.SaveChangesAsync();
-        (await service.GetAttemptResultAsync(scenario.AttemptId)).Score.Should().BeNull();
     }
 
     private static ReportViolationInput Report(string type = ExamViolationTypes.TabSwitch, Guid? incident = null, Guid? key = null)

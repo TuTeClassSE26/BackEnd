@@ -347,12 +347,13 @@ Table ClassSettings [headercolor: #475569] {
   ClassId uuid [pk, not null]
   AllowFeedActivity boolean [not null]
   AllowStudentLeave boolean [not null]
-  AllowStudentViewGrades boolean [not null]
   RequireStudentApproval boolean [not null]
   SessionDurationMinutes integer [not null]
   TuitionCycleMonths integer [not null, default: 1, note: 'Monthly: positive integer 1..120']
   TuitionCycleSessions integer [not null, default: 8, note: 'PerSession: positive integer 1..10000; bill when class completes cycle']
   TuitionStartMonth integer [not null, default: 1]
+  TuitionStartDate date
+  TuitionEndDate date
   TuitionPerSessionPricing boolean [not null, default: false, note: 'Explicit opt-in; FeeAmount becomes a per-session price']
   TuitionEffectiveFrom timestamptz
 }

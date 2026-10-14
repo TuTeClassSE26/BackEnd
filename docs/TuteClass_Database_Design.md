@@ -572,12 +572,13 @@ Cấu hình thiết lập riêng cho từng lớp học (1:1 với `Classes`) �
 | ClassId | uuid PK, FK | Khóa chính và khóa ngoại liên kết `Classes(ClassId)` |
 | RequireStudentApproval | boolean | Yêu cầu duyệt học sinh khi tham gia (Mặc định: false) |
 | AllowStudentLeave | boolean | Cho phép học sinh tự rời lớp (Mặc định: true) |
-| AllowStudentViewGrades | boolean | Cho phép học sinh xem bảng điểm (Mặc định: false) |
 | AllowFeedActivity | boolean | Bật/tắt bảng tin hoạt động (Mặc định: true) |
 | SessionDurationMinutes | int | Thời lượng một buổi học của lớp, phút. Mặc định **90**. Calendar dùng để tạo slot; Create/Edit Session phải đúng duration này. |
 | TuitionCycleMonths | int | Số tháng/kỳ khi Monthly, nguyên dương 1–120, mặc định **1** |
 | TuitionCycleSessions | int | Số buổi lớp hoàn thành/kỳ khi PerSession, nguyên dương 1–10000, mặc định **8** |
 | TuitionStartMonth | int | Tháng bắt đầu chu kỳ (1–12), mặc định **1** |
+| TuitionStartDate | date nullable | Ngày bắt đầu kỳ thu Monthly do giáo viên chọn; buổi hoàn thành từ ngày này được tính theo kỳ. |
+| TuitionEndDate | date nullable | Ngày kết thúc kỳ Monthly do giáo viên chọn (tính cả ngày này); các kỳ tiếp theo tiếp tục theo độ dài TuitionCycleMonths. |
 
 ### Quan hệ
 

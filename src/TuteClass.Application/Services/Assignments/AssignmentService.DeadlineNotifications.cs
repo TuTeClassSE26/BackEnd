@@ -102,8 +102,7 @@ public sealed partial class AssignmentService
         }
 
         if (!await AreScoresReleasableAsync(assignment, cancellationToken) ||
-            await assignmentRepository.HasAttemptsAwaitingGradingAsync(assignmentId, cancellationToken) ||
-            !await assignmentRepository.IsClassScoreVisibleAsync(assignment.ClassId, cancellationToken))
+            await assignmentRepository.HasAttemptsAwaitingGradingAsync(assignmentId, cancellationToken))
         {
             return;
         }

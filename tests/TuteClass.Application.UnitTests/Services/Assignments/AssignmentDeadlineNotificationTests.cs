@@ -79,7 +79,7 @@ public sealed class AssignmentDeadlineNotificationTests
     {
         var assignment = PublishedAssignment(DateTime.UtcNow.AddHours(-1));
         var recipients = new[] { new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid()), new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid()) };
-        SetupGrading(assignment, awaitingGrading: false, scoresVisible: true, recipients);
+        SetupGrading(assignment, awaitingGrading: false, allSubmitted: true, recipients);
 
         await CreateService().TryNotifyGradingCompletedAsync(assignment.AssignmentId);
 
@@ -92,7 +92,7 @@ public sealed class AssignmentDeadlineNotificationTests
     public async Task GradingCompleted_SkipsWhileAttemptsAwaitGrading()
     {
         var assignment = PublishedAssignment(DateTime.UtcNow.AddHours(-1));
-        SetupGrading(assignment, awaitingGrading: true, scoresVisible: true, [new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid())]);
+        SetupGrading(assignment, awaitingGrading: true, allSubmitted: true, [new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid())]);
 
         await CreateService().TryNotifyGradingCompletedAsync(assignment.AssignmentId);
 
@@ -103,9 +103,7 @@ public sealed class AssignmentDeadlineNotificationTests
     public async Task GradingCompleted_SkipsBeforeDeadlineUnlessAllSubmitted()
     {
         var assignment = PublishedAssignment(DateTime.UtcNow.AddDays(1));
-        SetupGrading(assignment, awaitingGrading: false, scoresVisible: true, [new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid())]);
-        _assignments.Setup(x => x.HaveAllStudentsSubmittedAsync(assignment.AssignmentId, _classId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(false);
+        SetupGrading(assignment, awaitingGrading: false, allSubmitted: false, [new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid())]);
 
         await CreateService().TryNotifyGradingCompletedAsync(assignment.AssignmentId);
 
@@ -113,24 +111,24 @@ public sealed class AssignmentDeadlineNotificationTests
     }
 
     [Fact]
-    public async Task GradingCompleted_SkipsWhenClassHidesScores()
+    public async Task GradingCompleted_NotifiesAfterDeadlineEvenWhenSomeStudentsDidNotSubmit()
     {
         var assignment = PublishedAssignment(DateTime.UtcNow.AddHours(-1));
-        SetupGrading(assignment, awaitingGrading: false, scoresVisible: false, [new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid())]);
+        SetupGrading(assignment, awaitingGrading: false, allSubmitted: false, [new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid())]);
 
         await CreateService().TryNotifyGradingCompletedAsync(assignment.AssignmentId);
 
-        _enqueued.Should().BeEmpty();
+        _enqueued.Where(x => x.EventType == NotificationEventTypes.AssignmentGraded).Should().ContainSingle();
     }
 
-    private void SetupGrading(Assignment assignment, bool awaitingGrading, bool scoresVisible, IReadOnlyList<GradedAttemptRecipient> recipients)
+    private void SetupGrading(Assignment assignment, bool awaitingGrading, bool allSubmitted, IReadOnlyList<GradedAttemptRecipient> recipients)
     {
         _assignments.Setup(x => x.GetAssignmentByIdAsync(assignment.AssignmentId, false, true, It.IsAny<CancellationToken>()))
             .ReturnsAsync(assignment);
         _assignments.Setup(x => x.HasAttemptsAwaitingGradingAsync(assignment.AssignmentId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(awaitingGrading);
-        _assignments.Setup(x => x.IsClassScoreVisibleAsync(_classId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(scoresVisible);
+        _assignments.Setup(x => x.HaveAllStudentsSubmittedAsync(assignment.AssignmentId, assignment.ClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(allSubmitted);
         _assignments.Setup(x => x.GetGradedAttemptRecipientsAsync(assignment.AssignmentId, _classId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(recipients);
     }
