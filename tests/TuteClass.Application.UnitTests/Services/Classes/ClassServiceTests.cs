@@ -663,7 +663,6 @@ public sealed class ClassServiceTests
             Settings: new ClassSettingsInput(
                 RequireStudentApproval: true,
                 AllowStudentLeave: false,
-                AllowStudentViewGrades: true,
                 AllowFeedActivity: true));
 
         var sut = CreateSut(currentUser);
@@ -683,7 +682,6 @@ public sealed class ClassServiceTests
 
         result.Settings.RequireStudentApproval.Should().BeTrue();
         result.Settings.AllowStudentLeave.Should().BeFalse();
-        result.Settings.AllowStudentViewGrades.Should().BeTrue();
         result.Settings.AllowFeedActivity.Should().BeTrue();
         result.Settings.SessionDurationMinutes.Should().Be(90);
 
@@ -708,7 +706,6 @@ public sealed class ClassServiceTests
         log["HasImage"].Should().Be(true);
         log["RequireStudentApproval"].Should().Be(true);
         log["AllowStudentLeave"].Should().Be(false);
-        log["AllowStudentViewGrades"].Should().Be(true);
         log["AllowFeedActivity"].Should().Be(true);
         log.Values.Should().NotContain("Toán 12A1");
         log.Values.Should().NotContain("Lớp chuyên toán");
@@ -902,7 +899,6 @@ public sealed class ClassServiceTests
         // Assert
         result.Settings.RequireStudentApproval.Should().BeFalse();
         result.Settings.AllowStudentLeave.Should().BeTrue();
-        result.Settings.AllowStudentViewGrades.Should().BeFalse();
         result.Settings.AllowFeedActivity.Should().BeTrue();
     }
 
@@ -2722,7 +2718,6 @@ public sealed class ClassServiceTests
                 ClassId = classId,
                 RequireStudentApproval = true,
                 AllowStudentLeave = false,
-                AllowStudentViewGrades = true,
                 AllowFeedActivity = true
             }
         };
@@ -2747,7 +2742,6 @@ public sealed class ClassServiceTests
         result.Status.Should().Be("Active");
         result.Settings.RequireStudentApproval.Should().BeTrue();
         result.Settings.AllowStudentLeave.Should().BeFalse();
-        result.Settings.AllowStudentViewGrades.Should().BeTrue();
         result.Settings.AllowFeedActivity.Should().BeTrue();
         result.Settings.SessionDurationMinutes.Should().Be(90);
     }
@@ -2867,7 +2861,6 @@ public sealed class ClassServiceTests
             Settings: new ClassSettingsInput(
                 RequireStudentApproval: true,
                 AllowStudentLeave: false,
-                AllowStudentViewGrades: true,
                 AllowFeedActivity: true,
                 SessionDurationMinutes: 120));
 
@@ -3610,134 +3603,6 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
-    public async Task GetClassGrades_StudentWhenAllowStudentViewGradesIsFalse_ThrowsForbidden()
-    {
-        var studentUserId = Guid.NewGuid();
-        var studentId = Guid.NewGuid();
-        var classId = Guid.NewGuid();
-        var teacherId = Guid.NewGuid();
-
-        _userRepositoryMock
-            .Setup(x => x.GetByIdWithProfilesAsync(studentUserId, true, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new User
-            {
-                UserId = studentUserId,
-                StudentProfile = new StudentProfile { StudentId = studentId, UserId = studentUserId }
-            });
-
-        var classEntity = new ClassEntity
-        {
-            ClassId = classId,
-            TeacherId = teacherId,
-            ClassName = "Lớp Hóa 10",
-            ClassSettings = new ClassSettings
-            {
-                ClassId = classId,
-                AllowStudentViewGrades = false
-            }
-        };
-
-        _classRepositoryMock
-            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(classEntity);
-        _classRepositoryMock
-            .Setup(x => x.GetByIdWithSettingsAsync(classId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(classEntity);
-        _classRepositoryMock
-            .Setup(x => x.ActiveEnrollmentExistsAsync(classId, studentId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(true);
-
-        var sut = CreateSut(
-            classRepository: _classRepositoryMock.Object,
-            userRepository: _userRepositoryMock.Object,
-            currentUser: MockCurrentUser.CreateAuthenticated(studentUserId).Object);
-
-        var act = () => sut.GetClassGradesAsync(classId);
-
-        await act.Should().ThrowAsync<ForbiddenException>()
-            .WithMessage("Teacher has disabled grade viewing for students in this class.");
-    }
-
-    [Fact]
-    public async Task GetClassGrades_StudentWhenAllowStudentViewGradesIsTrue_ReturnsStudentOwnGrade()
-    {
-        var studentUserId = Guid.NewGuid();
-        var studentId = Guid.NewGuid();
-        var classId = Guid.NewGuid();
-        var teacherId = Guid.NewGuid();
-
-        _userRepositoryMock
-            .Setup(x => x.GetByIdWithProfilesAsync(studentUserId, true, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new User
-            {
-                UserId = studentUserId,
-                StudentProfile = new StudentProfile { StudentId = studentId, UserId = studentUserId }
-            });
-
-        var classEntity = new ClassEntity
-        {
-            ClassId = classId,
-            TeacherId = teacherId,
-            ClassName = "Lớp Hóa 10",
-            ClassSettings = new ClassSettings
-            {
-                ClassId = classId,
-                AllowStudentViewGrades = true
-            }
-        };
-
-        _classRepositoryMock
-            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(classEntity);
-        _classRepositoryMock
-            .Setup(x => x.GetByIdWithSettingsAsync(classId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(classEntity);
-        _classRepositoryMock
-            .Setup(x => x.ActiveEnrollmentExistsAsync(classId, studentId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(true);
-
-        _classRepositoryMock
-            .Setup(x => x.GetEnrollmentsForClassAsync(
-                classId,
-                ClassStudentStatus.Active.ToString(),
-                null,
-                null,
-                0,
-                int.MaxValue,
-                null,
-                null,
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync((
-            [
-                new ClassStudent
-                {
-                    ClassStudentId = Guid.NewGuid(),
-                    ClassId = classId,
-                    StudentId = studentId,
-                    Status = ClassStudentStatus.Active.ToString(),
-                    Student = new StudentProfile
-                    {
-                        StudentId = studentId,
-                        User = new User { UserId = studentUserId, FullName = "Học sinh A" }
-                    }
-                }
-            ], 1));
-
-        var sut = CreateSut(
-            classRepository: _classRepositoryMock.Object,
-            userRepository: _userRepositoryMock.Object,
-            currentUser: MockCurrentUser.CreateAuthenticated(studentUserId).Object);
-
-        var result = await sut.GetClassGradesAsync(classId);
-
-        result.ClassId.Should().Be(classId);
-        result.AllowStudentViewGrades.Should().BeTrue();
-        result.Grades.Should().HaveCount(1);
-        result.Grades[0].StudentId.Should().Be(studentId);
-        result.Grades[0].StudentName.Should().Be("Học sinh A");
-    }
-
-    [Fact]
     public async Task GetClassGrades_TeacherOwner_ReturnsAllGradesEvenIfSettingIsFalse()
     {
         var teacherUserId = Guid.NewGuid();
@@ -3762,7 +3627,6 @@ public sealed class ClassServiceTests
             ClassSettings = new ClassSettings
             {
                 ClassId = classId,
-                AllowStudentViewGrades = false
             }
         };
 
@@ -3820,7 +3684,6 @@ public sealed class ClassServiceTests
         var result = await sut.GetClassGradesAsync(classId);
 
         result.ClassId.Should().Be(classId);
-        result.AllowStudentViewGrades.Should().BeFalse();
         result.Grades.Should().HaveCount(2);
         result.Grades.Select(g => g.StudentName).Should().Contain(["Học sinh 1", "Học sinh 2"]);
     }
