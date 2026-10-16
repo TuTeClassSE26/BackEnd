@@ -139,3 +139,13 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 - Assignments and EssayGrading input validators live in their module `Validators/` folders and run through `ValidateAndThrowAppAsync`. DB ownership/state/score-policy checks remain in services.
 - Domain embeddings use `float[]`; Pgvector conversion and equality/snapshot comparison belong to Infrastructure configurations.
 - Auth HTTP records are in `API/Contracts/Auth/`; TeacherGrading confirmation uses `Contracts/Assignments/ConfirmGradeAnswerRequest` and maps to the service input.
+
+
+### STEM Visual review
+
+- Application/Services/Assignments/StemVisualService.cs owns review, generation, publication and event use cases.
+- Application/Services/Assignments/Models/StemVisualDtos.cs contains inputs and response DTOs; Validators/ validates HTTP input shapes.
+- Application/IRepository/IStemVisualRepository.cs is the persistence port; Infrastructure/Repositories/StemVisualRepository.cs owns EF queries.
+- API/Contracts/Assignments/StemVisualRequests.cs maps HTTP requests to Application inputs.
+- Each of the four visual entities has its own EF configuration under Infrastructure/Persistence/Configurations/Assignments/.
+- Object storage uses IObjectStorageService and its Infrastructure implementation; the Application service has no EF dependency.

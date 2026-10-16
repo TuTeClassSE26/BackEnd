@@ -11,6 +11,19 @@ public sealed class S3ObjectStorageService(
     IAmazonS3 s3Client,
     ILogger<S3ObjectStorageService> logger) : IObjectStorageService
 {
+    public async Task UploadImmutableAsync(Stream content, string bucketName, string objectKey, string contentType,
+        CancellationToken cancellationToken = default)
+    {
+        var request = new PutObjectRequest { BucketName = bucketName, Key = objectKey,
+            InputStream = content, ContentType = contentType };
+        request.Headers["If-None-Match"] = "*";
+        try { await s3Client.PutObjectAsync(request, cancellationToken); }
+        catch (AmazonS3Exception ex) when (ex.StatusCode == HttpStatusCode.PreconditionFailed)
+        {
+            // Caller verifies stored size/checksum before reusing the immutable object.
+        }
+    }
+
     public async Task<string> UploadAsync(
         Stream content,
         string bucketName,

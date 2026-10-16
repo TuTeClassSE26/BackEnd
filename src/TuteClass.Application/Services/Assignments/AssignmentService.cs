@@ -44,7 +44,8 @@ public sealed partial class AssignmentService(
     IValidator<SaveAttemptAnnotationsInput>? saveAttemptAnnotationsInputValidator = null,
     IValidator<SaveStudentAnswerInput>? saveStudentAnswerInputValidator = null,
     IValidator<ReportViolationInput>? reportViolationInputValidator = null,
-    IValidator<ExamImportFigureUploadInput>? examImportFigureUploadInputValidator = null) : IAssignmentService
+    IValidator<ExamImportFigureUploadInput>? examImportFigureUploadInputValidator = null,
+    IStemVisualService? stemVisualService = null) : IAssignmentService
 {
     public async Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(
         Guid classId,
@@ -110,7 +111,9 @@ public sealed partial class AssignmentService(
                 sessionLesson = new TeacherAssignmentSessionLessonDto(
                     assignment.Session.Lesson.LessonId,
                     LessonNumber: null,
-                    assignment.Session.Lesson.Title);
+                    string.IsNullOrWhiteSpace(assignment.Session.Lesson.Title)
+                        ? null
+                        : assignment.Session.Lesson.Title);
             }
 
             session = new TeacherAssignmentSessionDto(

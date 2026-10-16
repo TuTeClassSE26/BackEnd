@@ -69,6 +69,9 @@ public sealed partial class AssignmentService
                 "INVALID_STATE_TRANSITION");
         }
 
+        if (stemVisualService is not null)
+            await stemVisualService.ValidatePublishExpectationAsync(jobId, input.ExpectedReviewVersion, input.ExpectedQuestions, cancellationToken);
+
         // A replay returns the original settings; validate new input only for a new publication.
         await (publishExamInputValidator ?? new PublishExamValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
         ValidatePublicationSettings(input);
@@ -283,6 +286,11 @@ public sealed partial class AssignmentService
         await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
         try
         {
+            if (stemVisualService is not null)
+            {
+                await stemVisualService.ValidatePublishExpectationAsync(jobId, input.ExpectedReviewVersion, input.ExpectedQuestions, cancellationToken);
+                await stemVisualService.ValidateAndPinPublicationAsync(job, assignment, cancellationToken);
+            }
             if (isNewAssignment)
             {
                 await assignmentRepository.AddAssignmentAsync(assignment, cancellationToken);

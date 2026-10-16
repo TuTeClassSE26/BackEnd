@@ -255,7 +255,8 @@ public sealed class ExamImportRabbitMqConsumer(
             {
                 settings.EventRoutingKey,
                 QuestionEditAiContract.EventBindingPattern,
-                AssignmentGenerateAiContract.EventBindingPattern
+                AssignmentGenerateAiContract.EventBindingPattern,
+                StemVisualContract.EventBindingPattern
             }
             .Where(pattern => !string.IsNullOrWhiteSpace(pattern))
             .Distinct(StringComparer.Ordinal)
@@ -263,7 +264,8 @@ public sealed class ExamImportRabbitMqConsumer(
     }
 
     private static bool IsPermanent(Exception exception)
-        => exception is JsonException or NotSupportedException or ExamImportEventContractException;
+        => exception is JsonException or NotSupportedException or ExamImportEventContractException
+            || exception is TuteClass.Application.Common.Exceptions.ConflictException { Code: "STEM_VISUAL_CONFLICT" };
 
     private static int GetRetryCount(IBasicProperties properties)
     {

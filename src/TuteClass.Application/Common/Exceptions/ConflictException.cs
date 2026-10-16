@@ -9,4 +9,5 @@ public sealed class ConflictException : Exception
     }
 
     public string Code { get; }
+    public object? CurrentBindings { get; init; }
 }

@@ -115,6 +115,9 @@ public sealed partial class AssignmentService
             "Review loaded for JobId={JobId}: QuestionCount={QuestionCount}, CorrectionCount={CorrectionCount}, IssueCount={IssueCount}",
             jobId, mergedQuestions.Count, corrections?.Count ?? 0, globalIssues.Count);
 
+        if (stemVisualService is not null)
+            mergedQuestions = (await stemVisualService.EnrichReviewAsync(jobId, mergedQuestions, cancellationToken)).ToList();
+
         return new ExamImportReviewDto(
             JobId: job.JobId,
             Status: job.Status.ToApiValue(),
@@ -129,7 +132,7 @@ public sealed partial class AssignmentService
             DurationMinutes: parsedResult.DurationMinutes is > 0
                 ? parsedResult.DurationMinutes
                 : null,
-            FigureUrls: figureUrls);
+            FigureUrls: figureUrls, ReviewVersion: job.ConcurrencyToken);
     }
 
     public async Task<ExamImportReviewQuestionDto> UpdateQuestionAsync(
@@ -252,6 +255,14 @@ public sealed partial class AssignmentService
 
         examImportJobRepository.Update(job);
 
+        var materialChange = patch.Content != originalQuestion.Content || questionType != originalQuestion.QuestionType
+            || explanation != originalQuestion.Explanation
+            || JsonSerializer.Serialize(sanitizedChoices, JsonOptions) != JsonSerializer.Serialize(originalQuestion.Choices, JsonOptions)
+            || !string.IsNullOrWhiteSpace(input.Rubric) && input.Rubric != originalQuestion.Rubric;
+        if (stemVisualService is not null && materialChange)
+            await stemVisualService.InvalidateEditAsync(jobId, questionId,
+                System.Text.Json.JsonSerializer.SerializeToElement(input, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)), cancellationToken);
+
         try
         {
             await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -269,7 +280,7 @@ public sealed partial class AssignmentService
             jobId, questionId, teacher.TeacherId,
             questionType, score, sanitizedChoices.Count);
 
-        return new ExamImportReviewQuestionDto(
+        var updatedQuestion = new ExamImportReviewQuestionDto(
             QuestionId: questionId,
             OrderIndex: orderIndex,
             QuestionType: questionType,
@@ -283,7 +294,9 @@ public sealed partial class AssignmentService
             ImageKey: originalQuestion.ImageKey,
             ImageUrl: originalQuestion.ImageUrl,
             SourceBlockIds: originalQuestion.SourceBlockIds,
-            PageNumber: originalQuestion.PageNumber);
+            PageNumber: originalQuestion.PageNumber, Rubric: input.Rubric ?? originalQuestion.Rubric);
+        return stemVisualService is null ? updatedQuestion
+            : (await stemVisualService.EnrichReviewAsync(jobId, [updatedQuestion], cancellationToken)).Single();
     }
 
     public async Task<ExamImportQuestionScoresDto> UpdateQuestionScoresAsync(

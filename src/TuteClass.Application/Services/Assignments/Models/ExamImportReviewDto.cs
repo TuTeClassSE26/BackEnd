@@ -12,7 +12,7 @@ public sealed record ExamImportReviewDto(
     IReadOnlyList<ExamImportReviewQuestionDto> Questions,
     IReadOnlyList<ExamImportReviewIssueDto> ReviewIssues,
     int? DurationMinutes = null,
-    IReadOnlyDictionary<string, string>? FigureUrls = null);
+    IReadOnlyDictionary<string, string>? FigureUrls = null, Guid? ReviewVersion = null);
 
 public sealed record ExamImportReviewQuestionDto(
     Guid QuestionId,
@@ -29,7 +29,8 @@ public sealed record ExamImportReviewQuestionDto(
     string? ImageUrl = null,
     IReadOnlyList<Guid>? SourceBlockIds = null,
     int? PageNumber = null,
-    string? Rubric = null);
+    string? Rubric = null, int? QuestionVersion = null, string? QuestionSnapshotHash = null,
+    QuestionVisualDto? Visual = null);
 
 public sealed record ExamImportReviewChoiceDto(
     Guid OptionId,

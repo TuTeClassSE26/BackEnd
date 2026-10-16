@@ -68,7 +68,8 @@ public sealed record StudentQuestionDto(
     string QuestionType,
     string Content,
     decimal Score,
-    IReadOnlyList<StudentChoiceDto> Choices);
+    IReadOnlyList<StudentChoiceDto> Choices,
+    PublishedVisualDto? Visual = null, int? QuestionVersion = null, string? QuestionSnapshotHash = null);
 
 public sealed record StudentChoiceDto(
     Guid OptionId,

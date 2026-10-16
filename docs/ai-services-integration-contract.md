@@ -650,3 +650,6 @@ Trước khi bàn giao module AI, team AI-Services cần đảm bảo:
 - [ ] Đảm bảo mỗi câu hỏi trắc nghiệm (`MCQ`) có ít nhất 2 choices và đúng 1 choice có `isCorrect: True` (hoặc có `answer` trùng khớp với `label`).
 - [ ] Bắn `ExamImportCompletedEvent` với `status: "reviewRequired"` và 2 reference `preview`, `result` hợp lệ.
 - [ ] Bắn `ExamImportFailedEvent` khi gặp lỗi không thể xử lý để Backend giải phóng trạng thái chờ của giáo viên.
+# Xác nhận câu hỏi đã sửa cho STEM Visual
+
+Sau khi giáo viên sửa câu hỏi, backend tạo revision mới có `verificationStatus: needs_review` và không cho tạo hình. Giáo viên xem nội dung và đáp án rồi gọi `POST /api/exam-imports/{jobId}/questions/{questionId}/visuals/confirm-question` với `questionVersion` và `snapshotHash` lấy từ GET visuals. Backend kiểm quyền và version/hash, tạo revision kế tiếp với `teacherVerification` gồm `verifiedByUserId` và `verifiedAt` nằm trong snapshot/hash. `verificationStatus` vẫn phản ánh kết quả AI; xác nhận giáo viên là điều kiện đủ riêng cho visual. Mỗi lần sửa tiếp lại cần xác nhận revision mới.

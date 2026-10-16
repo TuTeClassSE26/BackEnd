@@ -1146,6 +1146,37 @@ public sealed class ExamImportServiceTests
         result[0].Session!.Lesson.Should().BeNull();
     }
 
+    [Fact]
+    public async Task GetDraftsByClass_KeepsUnnamedLessonWithNullTitle()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var lessonId = Guid.NewGuid();
+        SetupAuthenticatedTeacher(userId, teacherId);
+        _classRepositoryMock
+            .Setup(repository => repository.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId });
+        _examImportJobRepositoryMock
+            .Setup(repository => repository.GetDraftsByClassIdAsync(classId, teacherId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new ExamImportJob
+            {
+                TeacherId = teacherId,
+                Status = ExamImportStatus.ReviewRequired,
+                Session = new ClassSession
+                {
+                    SessionId = Guid.NewGuid(),
+                    Lesson = new Lesson { LessonId = lessonId, Title = " " }
+                }
+            }]);
+
+        var result = await _service.GetDraftsByClassAsync(classId);
+
+        result.Should().ContainSingle();
+        result[0].Session!.Lesson!.LessonId.Should().Be(lessonId);
+        result[0].Session!.Lesson!.Title.Should().BeNull();
+    }
+
     [Theory]
     [InlineData(ExamImportStatus.Queued, "QUEUED", 10, "queued")]
     [InlineData(ExamImportStatus.Processing, "PROCESSING", 55, "extracting")]

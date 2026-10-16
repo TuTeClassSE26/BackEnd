@@ -65,7 +65,7 @@ public sealed partial class AssignmentService
             cancellationToken);
     }
 
-    public Task HandleAssignmentGenerateCompletedEventAsync(
+    public async Task HandleAssignmentGenerateCompletedEventAsync(
         AssignmentGenerateCompletedEvent evt,
         CancellationToken cancellationToken = default)
     {
@@ -77,7 +77,14 @@ public sealed partial class AssignmentService
             throw new ExamImportEventContractException("AI assignment completed event is missing questions.");
         }
 
-        return ProcessAssignmentGenerateEventAsync(
+        if (stemVisualService is not null)
+        {
+            var replayJob = await examImportJobRepository.GetByIdAsync(evt.JobId, asNoTracking: true, cancellationToken);
+            if (replayJob is not null)
+                await stemVisualService.ValidateGenerationReplayAsync(replayJob, evt.Questions, cancellationToken);
+        }
+
+        await ProcessAssignmentGenerateEventAsync(
             evt.MessageId,
             evt.JobId,
             "ASSIGNMENT_GENERATE_COMPLETED",
@@ -88,6 +95,9 @@ public sealed partial class AssignmentService
                     throw new ExamImportEventContractException(
                         "AI assignment completed event was delivered to a non-AI import job.");
                 }
+
+                if (stemVisualService is not null)
+                    await stemVisualService.ValidateGenerationReplayAsync(job, evt.Questions, ct);
 
                 if (job.Status is ExamImportStatus.ReviewRequired or ExamImportStatus.Verified or
                     ExamImportStatus.Published or ExamImportStatus.Failed)
@@ -100,7 +110,9 @@ public sealed partial class AssignmentService
                     job.MarkAsProcessing(Math.Max(job.Progress, 95), "savingArtifacts");
                 }
 
-                var parsed = AssignmentGenerationResultMapper.ToExamImportResult(job.ExamName, evt.Questions);
+                var parsed = stemVisualService is null
+                    ? AssignmentGenerationResultMapper.ToExamImportResult(job.ExamName, evt.Questions)
+                    : await stemVisualService.PrepareGenerationAsync(job, evt.Questions, ct);
                 if (parsed.Questions is null || parsed.Questions.Count == 0)
                 {
                     job.MarkAsFailed(
@@ -115,15 +127,24 @@ public sealed partial class AssignmentService
                     throw new InvalidOperationException("Object storage bucket is not configured.");
                 }
 
-                var resultKey = ExamImportStorageKeyHelper.BuildResultKey(job.JobId);
                 var payload = JsonSerializer.Serialize(parsed, ExamImportAiContract.JsonOptions);
+                var resultKey = stemVisualService is null
+                    ? ExamImportStorageKeyHelper.BuildResultKey(job.JobId)
+                    : $"exam-import/{job.JobId}/results/{StemSnapshotProfile.Hash(Encoding.UTF8.GetBytes(payload))}.json";
                 await using var stream = new MemoryStream(Encoding.UTF8.GetBytes(payload));
-                await objectStorageService.UploadAsync(
-                    stream,
-                    bucket,
-                    resultKey,
-                    "application/json",
-                    ct);
+                if (stemVisualService is null)
+                    await objectStorageService.UploadAsync(stream, bucket, resultKey, "application/json", ct);
+                else
+                {
+                    await objectStorageService.UploadImmutableAsync(stream, bucket, resultKey, "application/json", ct);
+                    await using var stored = await objectStorageService.DownloadAsync(bucket, resultKey, ct)
+                        ?? throw new ExamImportEventContractException("Immutable generated result artifact is missing.");
+                    var expectedBytes = Encoding.UTF8.GetBytes(payload);
+                    var verifiedBytes = new byte[expectedBytes.Length];
+                    await stored.ReadExactlyAsync(verifiedBytes, ct);
+                    if (!verifiedBytes.AsSpan().SequenceEqual(expectedBytes) || stored.ReadByte() != -1)
+                        throw new ExamImportEventContractException("Immutable generated result bytes mismatch.");
+                }
 
                 job.MarkAsReviewRequired(
                     previewBucket: null,

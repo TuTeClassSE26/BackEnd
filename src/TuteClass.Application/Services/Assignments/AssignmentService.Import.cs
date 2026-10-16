@@ -344,7 +344,9 @@ public sealed partial class AssignmentService
                 lessonDto = new ExamImportDraftSessionLessonDto(
                     LessonId: job.Session.Lesson.LessonId,
                     LessonNumber: null,
-                    Title: job.Session.Lesson.Title);
+                    Title: string.IsNullOrWhiteSpace(job.Session.Lesson.Title)
+                        ? null
+                        : job.Session.Lesson.Title);
             }
 
             sessionDto = new ExamImportDraftSessionDto(
