@@ -3,7 +3,7 @@ namespace TuteClass.API.Contracts.Assignments;
 public sealed record TeacherAssignmentSessionLessonResponse(
     Guid LessonId,
     int? LessonNumber,
-    string Title);
+    string? Title);
 
 public sealed record TeacherAssignmentSessionResponse(
     Guid SessionId,

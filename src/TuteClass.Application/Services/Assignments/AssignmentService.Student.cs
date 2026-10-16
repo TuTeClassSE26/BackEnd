@@ -340,6 +340,19 @@ public sealed partial class AssignmentService
                     .ToList()))
             .ToList();
 
+        if (stemVisualService is not null)
+        {
+            for (var index = 0; index < studentQuestions.Count; index++)
+            {
+                var question = attempt.Assignment.Questions.Single(q => q.QuestionId == studentQuestions[index].QuestionId);
+                studentQuestions[index] = studentQuestions[index] with
+                {
+                    Visual = await stemVisualService.GetPublishedAsync(question, cancellationToken),
+                    QuestionVersion = question.PublishedQuestionVersion, QuestionSnapshotHash = question.PublishedSnapshotHash
+                };
+            }
+        }
+
         var savedAnswers = attempt.StudentAnswers
             .Select(a => new StudentSavedAnswerDto(
                 QuestionId: a.QuestionId,

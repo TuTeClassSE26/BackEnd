@@ -46,3 +46,12 @@ The text/OCR correction adds no packages. Application coordinates AI/storage por
 ## Vector persistence boundary (2026-10-04)
 
 Domain exposes embedding values as `float[]`; only Infrastructure uses Pgvector/Vector via an EF value converter and array value comparer. PostgreSQL storage remains `vector(1024)` with HNSW.
+
+
+### STEM Visual review integration
+
+STEM Visual uses the existing EF Core/PostgreSQL persistence, RabbitMQ outbox/event consumer,
+FluentValidation and S3 object storage; no new package or runtime dependency is introduced.
+StemVisual configuration is bound with IOptions and validated at startup. Immutable uploads use
+conditional create (If-None-Match: *) followed by size/checksum verification before reuse.
+Application owns review/publication rules; Infrastructure implements repositories and storage.

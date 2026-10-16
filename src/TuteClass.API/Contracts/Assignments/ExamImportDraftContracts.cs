@@ -19,7 +19,7 @@ public sealed record ExamImportDraftSessionResponse(
 public sealed record ExamImportDraftSessionLessonResponse(
     Guid LessonId,
     int? LessonNumber,
-    string Title);
+    string? Title);
 
 public sealed record ExamImportSaveDraftResponse(
     Guid JobId,

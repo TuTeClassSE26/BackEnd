@@ -24,10 +24,10 @@ public static class ExamImportQuestionPatchSanitizer
         var resolvedType = string.IsNullOrWhiteSpace(questionType)
             ? fallbackQuestionType.Trim().ToUpperInvariant()
             : questionType.Trim().ToUpperInvariant();
-        if (resolvedType is not ("MCQ" or "ESSAY"))
+        if (resolvedType is not ("MCQ" or "TRUE_FALSE" or "ESSAY"))
         {
             throw new BadRequestException(
-                "Chỉ hỗ trợ câu hỏi MCQ hoặc ESSAY.",
+                "Chỉ hỗ trợ câu hỏi MCQ, TRUE_FALSE hoặc ESSAY.",
                 "UNSUPPORTED_QUESTION_TYPE");
         }
 
@@ -47,7 +47,8 @@ public static class ExamImportQuestionPatchSanitizer
         }
         else
         {
-            if (choices is null || choices.Count < 2)
+            var isTrueFalse = resolvedType == "TRUE_FALSE";
+            if (choices is null || choices.Count < (isTrueFalse ? 1 : 2))
             {
                 throw new BadRequestException(
                     "Câu hỏi trắc nghiệm phải có ít nhất 2 phương án lựa chọn.",
@@ -62,7 +63,7 @@ public static class ExamImportQuestionPatchSanitizer
             }
 
             var correctAnswerCount = choices.Count(choice => choice.IsCorrect);
-            if (correctAnswerCount == 0)
+            if (!isTrueFalse && correctAnswerCount == 0)
             {
                 throw new BadRequestException(
                     "Câu hỏi MCQ phải có ít nhất một đáp án đúng.",
@@ -76,8 +77,8 @@ public static class ExamImportQuestionPatchSanitizer
                     IsCorrect: c.IsCorrect,
                     OrderIndex: idx + 1,
                     Label: string.IsNullOrWhiteSpace(c.Label)
-                        ? ((char)('A' + Math.Clamp(idx, 0, 25))).ToString()
-                        : c.Label.Trim().ToUpperInvariant()))
+                        ? ((char)((isTrueFalse ? 'a' : 'A') + Math.Clamp(idx, 0, 25))).ToString()
+                        : isTrueFalse ? c.Label.Trim().ToLowerInvariant() : c.Label.Trim().ToUpperInvariant()))
                 .ToList();
 
             if (sanitizedChoices.GroupBy(choice => choice.OptionId).Any(group => group.Count() > 1))
