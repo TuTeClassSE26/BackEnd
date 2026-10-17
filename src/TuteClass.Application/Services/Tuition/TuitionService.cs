@@ -252,7 +252,7 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 invoice.CycleSessions = 0; invoice.FeeType = classroom.FeeType;
                 invoice.UnitAmount = classroom.FeeAmount; invoice.Units = sessions.Count;
                 invoice.Amount = decimal.Round(classroom.FeeAmount * sessions.Count, 0, MidpointRounding.AwayFromZero);
-                if (invoice.Amount > 9999999999m) throw new BadRequestException("Sá»‘ tiá»n há»c phÃ­ vÆ°á»£t giá»›i háº¡n.");
+                if (invoice.Amount > 9999999999m) throw new BadRequestException("Số tiền học phí vượt giới hạn.");
                 if (!final && periodEnd > LocalDate(now).AddDays(1))
                 {
                     invoice.Status = TuitionInvoiceStatus.Draft;

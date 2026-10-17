@@ -137,6 +137,26 @@ public sealed class TuitionServiceCycleTests
         invoice.PeriodEnd.Should().Be(new DateTime(2026, 10, 4, 17, 0, 0, DateTimeKind.Utc));
         invoice.Units.Should().Be(2);
         invoice.Amount.Should().Be(200000);
+        invoice.Sessions.Should().HaveCount(2);
         invoice.Status.Should().Be("Unpaid");
+    }
+
+    [Fact]
+    public void Monthly_ChargesThePeriodFeeOnce_AndKeepsPublishedAmount()
+    {
+        var c = Classroom(count: 4);
+        c.FeeType = "Monthly";
+        c.ClassSettings!.TuitionStartDate = new DateOnly(2026, 10, 1);
+        c.ClassSettings.TuitionEndDate = new DateOnly(2026, 10, 31);
+        var periods = TuitionService.SynchronizeMonthlyCycles(c, [], Now).Added;
+        periods.Should().ContainSingle();
+        periods[0].Status.Should().Be("Draft");
+        periods[0].Units.Should().Be(4);
+        periods[0].Amount.Should().Be(400000);
+        TuitionService.SynchronizeMonthlyCycles(c, periods, new DateTime(2026, 10, 31, 0, 0, 0, DateTimeKind.Utc));
+        periods[0].Status.Should().Be("Unpaid");
+        c.FeeAmount = 250000;
+        TuitionService.SynchronizeMonthlyCycles(c, periods, new DateTime(2026, 11, 2, 0, 0, 0, DateTimeKind.Utc));
+        periods[0].Amount.Should().Be(400000);
     }
 }
