@@ -1,0 +1,932 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tieng-anh",
+  "grade": 7,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: Hobbies",
+      "lessons": [
+        {
+          "name": "Unit 1 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Healthy living",
+      "lessons": [
+        {
+          "name": "Unit 2 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Community service",
+      "lessons": [
+        {
+          "name": "Unit 3 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Project."
+            }
+          ]
+        },
+        {
+          "name": "Review 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1."
+            }
+          ]
+        },
+        {
+          "name": "Review 1 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1 Language."
+            }
+          ]
+        },
+        {
+          "name": "Review 1 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1 Skills."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Music and arts",
+      "lessons": [
+        {
+          "name": "Unit 4 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Food and drink",
+      "lessons": [
+        {
+          "name": "Unit 5 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: A visit to a school",
+      "lessons": [
+        {
+          "name": "Unit 6 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Project."
+            }
+          ]
+        },
+        {
+          "name": "Review 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2."
+            }
+          ]
+        },
+        {
+          "name": "Review 2 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2 Language."
+            }
+          ]
+        },
+        {
+          "name": "Review 2 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2 Skills."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Traffic",
+      "lessons": [
+        {
+          "name": "Unit 7 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Films",
+      "lessons": [
+        {
+          "name": "Unit 8 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Festivals around the world",
+      "lessons": [
+        {
+          "name": "Unit 9 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Project."
+            }
+          ]
+        },
+        {
+          "name": "Review 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3."
+            }
+          ]
+        },
+        {
+          "name": "Review 3 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3 Language."
+            }
+          ]
+        },
+        {
+          "name": "Review 3 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3 Skills."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Energy sources",
+      "lessons": [
+        {
+          "name": "Unit 10 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: Travelling in the future",
+      "lessons": [
+        {
+          "name": "Unit 11 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: English speaking countries",
+      "lessons": [
+        {
+          "name": "Unit 12 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 A Closer Look 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 A Closer Look 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Communication."
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Skills 1."
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Skills 2."
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Project."
+            }
+          ]
+        },
+        {
+          "name": "Review 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4."
+            }
+          ]
+        },
+        {
+          "name": "Review 4 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4 Language."
+            }
+          ]
+        },
+        {
+          "name": "Review 4 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4 Skills."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

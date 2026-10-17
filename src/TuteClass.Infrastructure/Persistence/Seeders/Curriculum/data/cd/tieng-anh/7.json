@@ -1,0 +1,54 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 7,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Language focus: Past experiences",
+      "lessons": [
+        {
+          "name": "Vocabulary and pronunciation",
+          "knowledge": [
+            {
+              "name": "Từ vựng chủ đề",
+              "requirement": "Sử dụng được vốn từ của chủ đề Past experiences trong câu đúng ngữ pháp đã học."
+            }
+          ]
+        },
+        {
+          "name": "Grammar in context",
+          "knowledge": [
+            {
+              "name": "Mẫu câu",
+              "requirement": "Kể được một trải nghiệm đã xảy ra bằng thì quá khứ đơn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Skills",
+      "lessons": [
+        {
+          "name": "Reading and listening",
+          "knowledge": [
+            {
+              "name": "Ý chính",
+              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+            }
+          ]
+        },
+        {
+          "name": "Speaking and writing",
+          "knowledge": [
+            {
+              "name": "Sản sinh ngôn ngữ",
+              "requirement": "Kể được một trải nghiệm đã xảy ra bằng thì quá khứ đơn."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

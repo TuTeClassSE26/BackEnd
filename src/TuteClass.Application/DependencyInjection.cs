@@ -9,6 +9,7 @@ using TuteClass.Application.Services.Assignments.Validators;
 using TuteClass.Application.Services.Auth;
 using TuteClass.Application.Services.Classes;
 using TuteClass.Application.Services.Communication;
+using TuteClass.Application.Services.Curriculum;
 using TuteClass.Application.Services.Health;
 using TuteClass.Application.Services.Materials;
 using TuteClass.Application.Services.Notifications.Dispatch;
@@ -38,6 +39,7 @@ public static class DependencyInjection
         services.AddScoped<IClassService, ClassService>();
         services.AddScoped<IScheduleService, ScheduleService>();
         services.AddScoped<ISubjectService, SubjectService>();
+        services.AddScoped<ICurriculumCatalog, CurriculumCatalogService>();
         services.AddScoped<ITuitionService, TuitionService>();
         services.AddScoped<IMaterialService, MaterialService>();
         services.AddScoped<AssignmentService>();

@@ -1,0 +1,3239 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "ngu-van",
+  "grade": 4,
+  "programLabel": "Tiếng Việt",
+  "chapters": [
+    {
+      "name": "Tuần 1",
+      "lessons": [
+        {
+          "name": "Bài 1: Điều kì diệu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Điều kì diệu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Điều kì diệu",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản “Điều kì diệu”."
+            },
+            {
+              "name": "Hiểu được nghĩa của các từ ngữ, hình ảnh giàu cảm xúc trong bài."
+            },
+            {
+              "name": "Nhận xét được các ý chính của bài thơ."
+            },
+            {
+              "name": "Cảm nhận được tình cảm, cảm xúc của tác giả."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Danh từ",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là danh từ."
+            },
+            {
+              "name": "Phân biệt được các từ chỉ người, từ chỉ vật, từ chỉ hiện tượng tự nhiên, từ chỉ thời gian,…"
+            },
+            {
+              "name": "Xác định được danh từ trong câu."
+            },
+            {
+              "name": "Biết đặt câu với danh từ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu đoạn văn và câu chủ đề",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn."
+            },
+            {
+              "name": "Hiểu được ý chính của đoạn văn."
+            },
+            {
+              "name": "Xác định được câu chủ đề của đoạn và vị trí của câu chủ đề."
+            },
+            {
+              "name": "Viết được câu chủ đề của đoạn văn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thi nhạc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thi nhạc."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thi nhạc",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản “Thi nhạc”."
+            },
+            {
+              "name": "Hiểu được nghĩa của các từ ngữ, hình ảnh giàu cảm xúc trong bài."
+            },
+            {
+              "name": "Nhận xét được các ý chính của văn bản."
+            },
+            {
+              "name": "Cảm nhận được tình cảm, cảm xúc của tác giả."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết đoạn văn nêu ý kiến",
+          "knowledge": [
+            {
+              "name": "Biết cách viết đoạn văn nêu ý kiến, dẫn dắt câu chuyện định kể."
+            },
+            {
+              "name": "Luyện tập viết câu chủ đề của đoạn văn."
+            },
+            {
+              "name": "Thể hiện được ý kiến cá nhân của bản thân."
+            },
+            {
+              "name": "Nêu được lý do thích hoặc không thích câu chuyện được kể."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Tôi và bạn",
+          "knowledge": [
+            {
+              "name": "Biết cách giới thiệu về đặc điểm nổi bật của bản thân."
+            },
+            {
+              "name": "Biết kết hợp lời nói với cử chỉ, điệu bộ, nét mặt,… trong khi giới thiệu."
+            },
+            {
+              "name": "Lắng nghe bạn nói, biết nhận xét, đánh giá lời giới thiệu của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về nội dung bài học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 2",
+      "lessons": [
+        {
+          "name": "Bài 3: Anh em sinh đôi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Anh em sinh đôi."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Anh em sinh đôi",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản “Anh em sinh đôi”."
+            },
+            {
+              "name": "Hiểu được nghĩa của các từ ngữ, chi tiết đặc sắc trong truyện."
+            },
+            {
+              "name": "Nhận xét được nội dung của truyện."
+            },
+            {
+              "name": "Hiểu được thông điệp, bài học được truyền đạt qua văn bản."
+            },
+            {
+              "name": "Cảm nhận được tình cảm, cảm xúc của tác giả."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Danh từ chung, danh từ riêng",
+          "knowledge": [
+            {
+              "name": "Củng cố kiến thức về danh từ."
+            },
+            {
+              "name": "Phân biệt được danh từ chung, danh từ riêng."
+            },
+            {
+              "name": "Nắm được quy tắc viết hoa danh từ riêng."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm ý cho đoạn văn nêu ý kiến",
+          "knowledge": [
+            {
+              "name": "Biết dẫn dắt câu chuyện đã học, đã đọc, đã nghe."
+            },
+            {
+              "name": "Biết cách nêu ý kiến của bản thân khi viết đoạn văn."
+            },
+            {
+              "name": "Nêu được lý do khi bản thân thích hoặc không thích câu chuyện được kể."
+            },
+            {
+              "name": "Biết cách tìm ý cho đoạn văn nêu ý kiến."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Công chúa và người dẫn chuyện",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Công chúa và người dẫn chuyện."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Công chúa và người dẫn chuyện",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản “Công chúa và người dẫn chuyện”."
+            },
+            {
+              "name": "Hiểu được nghĩa của các từ ngữ, chi tiết đặc sắc trong truyện."
+            },
+            {
+              "name": "Nhận xét được nội dung của truyện."
+            },
+            {
+              "name": "Hiểu được thông điệp, bài học được truyền đạt qua văn bản."
+            },
+            {
+              "name": "Cảm nhận được tình cảm, cảm xúc của tác giả."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu ý kiến",
+          "knowledge": [
+            {
+              "name": "Biết dẫn dắt câu chuyện đã học, đã đọc, đã nghe."
+            },
+            {
+              "name": "Biết cách nêu ý kiến của bản thân khi viết đoạn văn."
+            },
+            {
+              "name": "Nêu được lý do khi bản thân thích hoặc không thích câu chuyện được kể."
+            },
+            {
+              "name": "Viết được đoạn văn nêu ý kiến về một câu chuyện đã đọc hoặc đã nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 22)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Đọc mở rộng (trang 22)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 3",
+      "lessons": [
+        {
+          "name": "Bài 5: Thằn lằn xanh và tắc kè",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Thằn lằn xanh và tắc kè."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thằn lằn xanh và tắc kè",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và đọc diễn cảm bài Thằn lằn xanh và tắc k è, biết nhấn giọng vào những từ ngữ cần thiết để thể hiện tâm trạng, cảm xúc của nhân vật trong bài."
+            },
+            {
+              "name": "Nhận biết được bối cảnh, diễn biến các sự việc qua lời kể của tác giả câu chuyện. Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào lời nói của nhân vật. Hiểu điều tác giả muốn nói qua bài đọc: Mỗi loài vật đều có những đặc tính riêng với một môi trường sống…",
+              "requirement": "Nhận biết được bối cảnh, diễn biến các sự việc qua lời kể của tác giả câu chuyện. Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào lời nói của nhân vật. Hiểu điều tác giả muốn nói qua bài đọc: Mỗi loài vật đều có những đặc tính riêng với một môi trường sống phù hợp với những đặc tính đó. Cần trân trọng những đặc điểm của mình và biết lựa chọn hoàn cảnh sống phù hợp với những đặc điểm đó."
+            },
+            {
+              "name": "Biết tôn trọng sự khác biệt của mỗi người, biết trân trọng môi trường sống; biết chia sẻ để hiểu hơn về bản thân mình và những người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về danh từ",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là danh từ."
+            },
+            {
+              "name": "Phân biệt được các từ chỉ người, từ chỉ vật, từ chỉ hiện tượng tự nhiên, từ chỉ thời gian,…"
+            },
+            {
+              "name": "Xác định được danh từ trong câu."
+            },
+            {
+              "name": "Biết đặt câu với danh từ."
+            },
+            {
+              "name": "Biết nhận diện và phân loại một số nhóm danh từ theo đặc điểm về nghĩa."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết đoạn văn nêu ý kiến",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn."
+            },
+            {
+              "name": "Hiểu được ý chính của đoạn văn."
+            },
+            {
+              "name": "Xác định được câu chủ đề của đoạn và vị trí của câu chủ đề."
+            },
+            {
+              "name": "Viết được câu chủ đề của đoạn văn."
+            },
+            {
+              "name": "Biết chỉnh sửa bài viết đoạn văn nêu ý kiến dựa trên các nhận xét của thầy cô."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Nghệ sĩ trống",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Nghệ sĩ trống."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Nghệ sĩ trống",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Nghệ sĩ trống . Biết đọc lời người dẫn chuyện, lời nói của người dân trên đảo, lời độc thoại của cô bé Mi-lô... với giọng điệu phù hợp."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của cô bé Mi-lô thể hiện qua hình dáng, điệu bộ, hành động, suy nghĩ,..., nhận biết được cách liên tưởng, so sánh, nhân hoá,... trong việc xây dựng nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Để thực hiện ước mơ, mỗi ng…",
+              "requirement": "Nhận biết được đặc điểm của cô bé Mi-lô thể hiện qua hình dáng, điệu bộ, hành động, suy nghĩ,..., nhận biết được cách liên tưởng, so sánh, nhân hoá,... trong việc xây dựng nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Để thực hiện ước mơ, mỗi người cần nỗ lực, cố gắng vượt lên hoàn cảnh, vượt lên khó khăn."
+            },
+            {
+              "name": "Biết chia sẻ suy nghĩ, nhận thức, cách đánh giá của mình về ước mơ, đam mê của bạn bè. Biết thể hiện sự trân trọng đối với những cố gắng, nỗ lực thực hiện ước mơ của bạn bè: không kì thị giới tính."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết báo cáo thảo luận nhóm",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu cách viết báo cáo thảo luận nhóm."
+            },
+            {
+              "name": "Trao đổi về những điểm cần lưu ý khi viết báo cáo thảo luận"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện: Bốn anh tài",
+          "knowledge": [
+            {
+              "name": "Nghe hiểu câu chuyện Bốn anh tài; trả lời câu hỏi dưới tranh."
+            },
+            {
+              "name": "Kể lại được 1 – 2 đoạn trong câu chuyện dựa vào tranh và câu hỏi gợi ý (không bắt buộc kể đúng nguyên văn câu chuyện)."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về nội dung bài học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 4",
+      "lessons": [
+        {
+          "name": "Bài 7: Những bức chân dung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Những bức chân dung."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Những bức chân dung",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và đọc diễn cảm bài Những bức chân dung , biết nhấn giọng vào các từ ngữ gợi tả, gợi cảm và những từ ngữ cần thiết để thể hiện tâm trạng, cảm xúc của nhân vật trong bài."
+            },
+            {
+              "name": "Nhận biết được các nhân vật qua ngoại hình, hành động và lời nói của nhân vật nhận biết các sự việc xảy ra. Hiểu điều tác giả muốn nói qua văn bản: Mỗi người đều có một vẻ đẹp riêng, không ai giống ai, không nên thay đổi vẻ riêng của mình theo bất cứ m…",
+              "requirement": "Nhận biết được các nhân vật qua ngoại hình, hành động và lời nói của nhân vật nhận biết các sự việc xảy ra. Hiểu điều tác giả muốn nói qua văn bản: Mỗi người đều có một vẻ đẹp riêng, không ai giống ai, không nên thay đổi vẻ riêng của mình theo bất cứ một tiêu chuẩn nào, vì điều đó sẽ tạo ra những vẻ đẹp rập khuôn, nhàm chán."
+            },
+            {
+              "name": "Biết cảm thụ nghệ thuật, biết khám phá vẻ đẹp riêng của mỗi người và trân trọng vẻ đẹp ấy. Biết tôn trọng sự đa dạng về hình thức của mọi người."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Quy tắc viết tên cơ quan, tổ chức",
+          "knowledge": [
+            {
+              "name": "Biết quy tắc viết tên cơ quan, tổ chức."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho báo cáo thảo luận nhóm",
+          "knowledge": [
+            {
+              "name": "Biết lập dàn ý cho báo cáo thảo luận nhóm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Đò ngang",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Đò ngang."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Đò ngang",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Đò ngang . Biết đọc đúng lời người dẫn chuyện, lời nói của đò ngang và lời nói của thuyền mành với giọng điệu phù hợp."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của đò ngang và thuyền mành thể hiện qua hình dáng, điệu bộ, hành động, suy nghĩ;... nhận biết được cách liên tưởng, so sánh, nhân hoá... trong việc xây dựng nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Mỗi người cần phả…",
+              "requirement": "Nhận biết được đặc điểm của đò ngang và thuyền mành thể hiện qua hình dáng, điệu bộ, hành động, suy nghĩ;... nhận biết được cách liên tưởng, so sánh, nhân hoá... trong việc xây dựng nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Mỗi người cần phải làm tốt công việc của mình, bởi mỗi công việc có một giá trị riêng, việc nào cũng mang lại lợi ích cho cuộc sống, việc nào cũng đáng quý, đáng trân trọng."
+            },
+            {
+              "name": "Biết chia sẻ suy nghĩ, đánh giá về công việc của mình và của người khác. Biết khám phá giá trị của công việc và cuộc sống quanh mình. Biết học hỏi từ những điều gần gũi, quen thuộc và trân trọng những điều mình có thể học hỏi được."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết báo cáo thảo luận nhóm",
+          "knowledge": [
+            {
+              "name": "Đọc mở rộng một câu chuyện có nhân vật mang điểm nổi bật về ngoại hình hoặc tính cách."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 37)",
+          "knowledge": [
+            {
+              "name": "Đọc mở rộng một câu chuyện có nhân vật mang điểm nổi bật về ngoại hình hoặc tính cách."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 5",
+      "lessons": [
+        {
+          "name": "Bài 9: Bầu trời trong quả trứng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Bầu trời trong quả trứng."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bầu trời trong quả trứng",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Bầu trời trong quả trứng , biết nhẫn giọng vào những từ ngữ cần thiết để thể hiện cảm xúc, suy nghĩ của nhân vật chú gà con."
+            },
+            {
+              "name": "Nhận biết được trình tự các sự việc qua lời kể chuyện của chú gà con, gắn với thời gian, không gian (địa điểm) cụ thể, nhận xét được đặc điểm, sự thay đổi của cuộc sống cùng những cảm xúc, nghĩ suy của nhân vật ứng với sự thay đổi của không gian và thờ…",
+              "requirement": "Nhận biết được trình tự các sự việc qua lời kể chuyện của chú gà con, gắn với thời gian, không gian (địa điểm) cụ thể, nhận xét được đặc điểm, sự thay đổi của cuộc sống cùng những cảm xúc, nghĩ suy của nhân vật ứng với sự thay đổi của không gian và thời gian."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua bài thơ theo cảm nhận của mình (VD: Mỗi chặng đường cuộc sống có những điều thú vị riêng.)."
+            },
+            {
+              "name": "Biết thể hiện sự đồng cảm với niềm vui của những người xung quanh, thân thiện với bạn bè qua cách chuyện trò."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Động từ",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là động từ."
+            },
+            {
+              "name": "Biết động từ là từ chỉ hoạt động, trạng thái của sự vật."
+            },
+            {
+              "name": "Tìm được động từ trong các câu tục ngữ, đặt được câu có chứa động từ phù hợp."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Nhận biết được cách viết bài văn thuật lại một sự việc (cấu tạo của bài văn, cách thuật lại các hoạt động theo trình tự ...)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Tiếng nói của cỏ cây",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Tiếng nói của cỏ cây."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tiếng nói của cỏ cây",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Tiếng nói của cỏ cây . Biết đọc diễn cảm phù hợp với lời đối thoại giữa các nhân vật, nhấn giọng đúng từ ngữ, thể hiện được cảm xúc, suy nghĩ của nhân vật qua giọng đọc."
+            },
+            {
+              "name": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể; nhận xét được đặc điểm, sự thay đổi của sự vật theo thời gian và cảm xúc, suy nghĩ, băn khoăn của nhân vật trước sự thay đổi."
+            },
+            {
+              "name": "Có ý thức quan sát, tìm hiểu thế giới xung quanh, ham học hỏi, có mong muốn mở mang hiểu biết và chia sẻ hiểu biết của mình với người thân và bạn bè."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Biết dựa vào nội dung câu chuyện để tập lí giải giải thích sự thay đổi của sự vật."
+            },
+            {
+              "name": "Lập được dàn ý cho bài văn thuật lại một sự việc theo đúng yêu cầu của kiểu bài."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trải nghiệm đáng nhớ",
+          "knowledge": [
+            {
+              "name": "Nói được trước nhóm, trước lớp về một trải nghiệm đáng nhớ của bản thân."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 6",
+      "lessons": [
+        {
+          "name": "Bài 11: Tập làm văn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Tập làm văn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tập làm văn",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài đọc Tập làm văn , biết đọc phân biệt lời kể chuyện của bạn nhỏ (nhân vật xưng “tôi”) và những câu văn bạn viết trong bài tập làm văn của mình, biết nhẫn giọng vào những từ ngữ cần thiết để thể hiện cảm xúc, suy nghĩ của nhân vật."
+            },
+            {
+              "name": "Nhận biết được trình tự các sự việc qua lời kể chuyện của bạn nhỏ (trên đường đi đỏ dọc về quê đến khi về đến quê, quá trình quan sát cây hoa hồng, việc tưới nước cho cây, tương ứng với việc bắt đầu viết bài tập làm văn cho đến khi hoàn thành bài viết)."
+            },
+            {
+              "name": "Hiểu vì sao bài văn của bạn nhỏ có thêm các chi tiết đặc sắc. Hiểu điều tác giả muốn nói qua câu chuyện. (Ví dụ: Muốn viết bài văn miêu tả, cần có những trải nghiệm thực tế, cần quan sát kĩ sự vật được miêu tả, cần phát huy trí tưởng tượng của người vi…",
+              "requirement": "Hiểu vì sao bài văn của bạn nhỏ có thêm các chi tiết đặc sắc. Hiểu điều tác giả muốn nói qua câu chuyện. (Ví dụ: Muốn viết bài văn miêu tả, cần có những trải nghiệm thực tế, cần quan sát kĩ sự vật được miêu tả, cần phát huy trí tưởng tượng của người viết...)."
+            },
+            {
+              "name": "Có ý thức đổi mới phương pháp học tập, ham tìm tòi, khám phá để việc học tập đạt kết quả tốt và có tinh thần học tập nghiêm túc."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về động từ",
+          "knowledge": [
+            {
+              "name": "Nhận biết được động từ chỉ hoạt động nói chung và động từ chỉ hoạt động di chuyển nói riêng."
+            },
+            {
+              "name": "Tìm được động từ thích hợp với hoạt động được thể hiện trong tranh."
+            },
+            {
+              "name": "Đặt được câu với động từ chỉ hoạt động."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của bài văn."
+            },
+            {
+              "name": "Viết được bài văn thuật lại một sự việc đã chứng kiến hoặc tham gia."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Nhà phát minh 6 tuổi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Nhà phát minh 6 tuổi."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Nhà phát minh 6 tuổi",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Nhà phát minh 6 tuổi . Biết đọc lời người dẫn chuyện, lời của nhân vật trong câu chuyện (cha của Ma-ri-a) với giọng điệu phù hợp."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của nhân vật thể hiện qua điệu bộ, hành động, suy nghĩ, lời nói. Hiểu điều tác giả muốn nói qua câu chuyện: Những trải nghiệm và khám phá sẽ đem lại niềm vui cho mỗi người."
+            },
+            {
+              "name": "Biết chia sẻ suy nghĩ, nhận thức về những hoạt động trải nghiệm, khám phá trong cuộc sống. Biết thể hiện sự trân trọng, niềm vui đối với những trải nghiệm, khám phá."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết bài văn kể lại một câu chuyện",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu cách viết bài văn kể lại một câu chuyện."
+            },
+            {
+              "name": "Thể hiện được ý kiến cá nhân của bản thân."
+            },
+            {
+              "name": "Nêu được lý do thích hoặc không thích câu chuyện được kể."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 54)",
+          "knowledge": [
+            {
+              "name": "Đọc mở rộng theo yêu cầu (đọc bài thơ, bài văn viết về trải nghiệm trong cuộc sống)."
+            },
+            {
+              "name": "Biết ghi vào phiếu đọc sách các thông tin về bài đọc."
+            },
+            {
+              "name": "Biết trao đổi với bạn về một trải nghiệm thú vị của mình với người thân."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 7",
+      "lessons": [
+        {
+          "name": "Bài 13: Con vẹt xanh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Con vẹt xanh."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Con vẹt xanh",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Con vẹt xanh . Biết đọc diễn cảm các đoạn hội thoại phù hợp với tâm lí, cảm xúc của nhân vật."
+            },
+            {
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện. Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm và lời nói của nhân vật."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Cần biết nói năng lễ phép với người lớn và biết sửa lỗi khi mắc lỗi."
+            },
+            {
+              "name": "Biết yêu thương và bảo vệ động vật; biết cách giao tiếp với người hơn tuổi một cách lịch sự, lễ phép; biết nhận lỗi và sửa lỗi khi mắc lỗi."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về động từ",
+          "knowledge": [
+            {
+              "name": "Luyện tập về động từ."
+            },
+            {
+              "name": "Nhận diện một số động từ theo đặc điểm về nghĩa."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện viết mở bài, kết bài cho bài văn kể lại một câu chuyện",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn."
+            },
+            {
+              "name": "Hiểu được ý chính của đoạn văn."
+            },
+            {
+              "name": "Xác định được câu chủ đề của đoạn và vị trí của câu chủ đề."
+            },
+            {
+              "name": "Biết viết mở bài trực tiếp, mở bài gián tiếp; kết bài mở rộng và kết bài không mở rộng cho bài văn kể lại một câu chuyện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Chân trời cuối phố",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Chân trời cuối phố."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chân trời cuối phố",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Chân trời cuối phố . Biết đọc diễn cảm phù hợp với lời kể, tả trong bài."
+            },
+            {
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện. Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động và suy nghĩ của nhân vật."
+            },
+            {
+              "name": "Hiểu được điều tác giả muốn nói qua câu chuyện: Cuộc sống xung quanh chúng ta có rất nhiều điều mà chúng ta chưa biết, giống như những chân trời mở ra vô tận. Chỉ cần chúng ta có khát khao khám phá, chúng ta sẽ được trải nghiệm rất nhiều điều thú vị qu…",
+              "requirement": "Hiểu được điều tác giả muốn nói qua câu chuyện: Cuộc sống xung quanh chúng ta có rất nhiều điều mà chúng ta chưa biết, giống như những chân trời mở ra vô tận. Chỉ cần chúng ta có khát khao khám phá, chúng ta sẽ được trải nghiệm rất nhiều điều thú vị quanh mình."
+            },
+            {
+              "name": "Có ý thức quan sát, chú ý đến những sự việc xảy ra quanh mình; có mong muốn trải nghiệm và khám phá thế giới xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn kể lại một câu chuyện",
+          "knowledge": [
+            {
+              "name": "Biết lập dàn ý cho bài văn kể lại một câu chuyện."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Việc làm có ích",
+          "knowledge": [
+            {
+              "name": "Nói và nghe về một việc có ích đã làm cùng bạn bè hoặc người thân."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 8",
+      "lessons": [
+        {
+          "name": "Bài 15: Gặt chữ trên non",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Gặt chữ trên non."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Gặt chữ trên non",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Gặt chữ trên non , biết nhấn giọng vào những từ ngữ cần thiết để thể hiện cảm xúc, suy nghĩ của bạn nhỏ."
+            },
+            {
+              "name": "Nhận biết được diễn biến cảm xúc của bạn nhỏ trên đường đi học, gắn với thời gian, không gian (địa điểm) cụ thể, nêu được những cảm xúc, suy nghĩ của bạn nhỏ khi đi học (đi tìm cái chữ)."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua bài thơ: Trẻ em ở miền núi phải trải qua rất nhiều khó khăn để được đến lớp, được đi học là niềm vui, niềm mong ước của các bạn"
+            },
+            {
+              "name": "Biết trân trọng cảm xúc của các bạn học sinh vùng núi khi đi học, trân trọng những cố gắng vượt qua nhiều khó khăn để đi học."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Cách dùng và công dụng của từ điển",
+          "knowledge": [
+            {
+              "name": "Biết cách dùng từ điển và nắm được các công dụng của từ điển."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết một bài văn kể lại một câu chuyện",
+          "knowledge": [
+            {
+              "name": "Biết cách viết bài văn kể lại một câu chuyện đã đọc hoặc đã nghe."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Trước ngày xa quê",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Trước ngày xa quê."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Trước ngày xa quê",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Trước ngày xa quê . Biết đọc diễn cảm phù hợp với dòng cảm xúc của nhân vật trong câu chuyện"
+            },
+            {
+              "name": "Nhận biết được đặc điểm của nhân vật thể hiện qua hành động, tâm trạng, cảm xúc,....; nhận biết được những chi tiết, sự việc chính trong diễn biến câu chuyện,..."
+            },
+            {
+              "name": "Hiểu điểu tác giả muốn nói qua câu chuyện: Tình yêu, sự gắn bó với quê hương là tình cảm tự nhiên của con người, hãy luôn nhớ, luôn yêu quê hương mình bằng những tình cảm đẹp đẽ nhất."
+            },
+            {
+              "name": "Biết trân trọng cảm xúc của bản thân, bạn bè và những người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn kể lại một câu chuyện",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm sau khi trả bài văn kể lại một câu chuyện đã đọc hoặc đã nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 68)",
+          "knowledge": [
+            {
+              "name": "Biết trao đổi với bạn trong nhóm, trong lớp về những trải nghiệm được nói đến trong câu chuyện đã đọc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 9",
+      "lessons": [
+        {
+          "name": "Tiết 1, 2 (trang 69, 70)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tiết 1, 2 (trang 69, 70)."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 3, 4 (trang 70, 71)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tiết 3, 4 (trang 70, 71)."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 5 (trang 72)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tiết 5 (trang 72)."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 6, 7 (trang 73, 74, 75)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tiết 6, 7 (trang 73, 74, 75)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 10",
+      "lessons": [
+        {
+          "name": "Bài 17: Vẽ màu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Vẽ màu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Vẽ màu",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Vẽ màu , biết nhấn giọng vào những từ ngữ cần thiết để thể hiện cảm xúc, suy nghĩ của bạn nhỏ khi vẽ tranh."
+            },
+            {
+              "name": "Nhận biết được màu sắc của các sự vật, cách gọi màu sắc của sự vật trong bài thơ, nhận xét được đặc điểm, cách gọi màu sắc của sự vật cũng những cảm xúc, suy nghĩ của bạn nhỏ."
+            },
+            {
+              "name": "Hiểu được tác giả muốn nói qua bài thơ: Cần trân trọng, phát huy năng lượng tưởng tượng, sáng tạo của mỗi cá nhân."
+            },
+            {
+              "name": "Biết thể hiện sự trân trọng những sáng tạo của bản thân, bạn bè và những người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Biện pháp nhân hóa",
+          "knowledge": [
+            {
+              "name": "Nắm được khái niệm biện pháp nhân hóa và nhận biết được biện pháp nhân hóa."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết đoạn văn tưởng tượng",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn."
+            },
+            {
+              "name": "Hiểu được ý chính của đoạn văn."
+            },
+            {
+              "name": "Xác định được câu chủ đề của đoạn và vị trí của câu chủ đề."
+            },
+            {
+              "name": "Viết được câu chủ đề của đoạn văn."
+            },
+            {
+              "name": "Biết chỉnh sửa bài viết đoạn văn nêu ý kiến dựa trên các nhận xét của thầy cô."
+            },
+            {
+              "name": "Biết cách viết đoạn văn tưởng tượng dựa trên một câu chuyện đã được đọc hoặc được nghe."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Đồng cỏ nở hoa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Đồng cỏ nở hoa."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Đồng cỏ nở hoa",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Đồng có nở hoa . Biết đọc lời người dẫn chuyện, lời nói của các nhân vật (Bống, ông hoạ sĩ) trong câu chuyện với giọng điệu phù hợp."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của nhân vật thể hiện qua điệu bộ, hành động, suy nghĩ,...; nhận biết được cách liên tưởng, so sánh,... trong việc xây dựng nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Đam mê hội hoạ sẽ đem đến niềm vui cho các bạn nhỏ."
+            },
+            {
+              "name": "Biết chia sẻ niềm vui sáng tạo với người thân và những người xung quanh. Biết trân trọng những sản phẩm được tạo ra từ hoạt động sáng tạo của bản thân và bạn bè."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm ý cho đoạn văn tưởng tượng",
+          "knowledge": [
+            {
+              "name": "Biết tìm ý cho đoạn văn tưởng tượng dựa vào câu chuyện đã đọc hoặc đã nghe."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Chúng em sáng tạo",
+          "knowledge": [
+            {
+              "name": "Biết cách giới thiệu về một sản phẩm tự tay làm ra."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 11",
+      "lessons": [
+        {
+          "name": "Bài 19: Thanh âm của núi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Thanh âm của núi."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thanh âm của núi",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Thanh âm của núi . Biết đọc diễn cảm, phù hợp với lời kể, tả giàu hình ảnh, giàu cảm xúc trong bài."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả cây khèn, tiếng khèn, người thổi khèn cùng cảnh vật miền núi Tây Bắc qua lời văn miêu tả, biểu cảm của tác giả. Nhận xét được ý chính của mỗi đoạn trong bài. Cảm nhận được tình cảm, cảm xúc của tác giả đối vớ…",
+              "requirement": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả cây khèn, tiếng khèn, người thổi khèn cùng cảnh vật miền núi Tây Bắc qua lời văn miêu tả, biểu cảm của tác giả. Nhận xét được ý chính của mỗi đoạn trong bài. Cảm nhận được tình cảm, cảm xúc của tác giả đối với cái hay, cái đẹp của nghệ thuật truyền thống, tài năng của nghệ sĩ dân gian."
+            },
+            {
+              "name": "Có ý thức quan sát, khám phá những điều kì diệu, thể hiện sự sáng tạo của bàn tay, khối óc con người."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về biện pháp nhân hóa",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các vật, hiện tượng được nhân hóa, biện pháp nhân hóa và nói, viết được câu văn sử dụng biện pháp nhân hóa."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn tưởng tượng",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn tưởng tượng dựa vào câu chuyện đã đọc hoặc đã nghe, bước đầu xây dựng được những chi tiết thể hiện sự sáng tạo."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Bầu trời mùa thu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Bầu trời mùa thu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bầu trời mùa thu",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu đoạn và toàn bộ câu chuyện Bầu trời mùa thu . Biết đọc diễn cảm lời đối thoại của các nhân vật trong câu chuyện nhấn giọng đúng từ ngữ, thể hiện được cảm xúc, suy nghĩ của nhân vật qua giọng đọc."
+            },
+            {
+              "name": "Sử dụng được từ điển học sinh để tìm nghĩa của một số từ."
+            },
+            {
+              "name": "Nhận biết được sự việc gắn với thời gian, địa điểm cụ thể, nhận biết được các cách thể hiện sự sáng tạo riêng của mỗi nhân vật trong thực hiện công việc, nhiệm vụ."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện. Biết học cách sáng tạo của các nhân vật trong miêu tả sự vật."
+            },
+            {
+              "name": "Có nhu cầu, có ý thức tạo ra được những sản phẩm có tính sáng tạo."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết đoạn văn tưởng tượng",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ưu điểm và nhược điểm trong đoạn văn tưởng tượng đã viết. Biết chỉnh sửa đoạn văn cho hay hơn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 92)",
+          "knowledge": [
+            {
+              "name": "Tìm đọc được sách báo để có thêm 1 những hiểu biết về các thành tựu của khoa học, công nghệ, viết được phiếu đọc sách theo mẫu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 12",
+      "lessons": [
+        {
+          "name": "Bài 21: Làm thỏ con bằng giấy",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Làm thỏ con bằng giấy."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Làm thỏ con bằng giấy",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài đọc Làm thỏ con bằng giấy . Biết ngắt nghỉ câu phù hợp sau dấu chấm, dấu phẩy; nhấn giọng vào những từ ngữ, chi tiết quan trọng trong văn bản."
+            },
+            {
+              "name": "Nhận biết được thông tin quan trọng trong bài đọc Làm thỏ con bằng giấy (dụng cụ, vật liệu, các bước làm thỏ con bằng giấy....). Hiểu nội dung khái quát của bài đọc: Những hướng dẫn cụ thể để làm thỏ con bằng giấy."
+            },
+            {
+              "name": "Biết cách sắp xếp các hoạt động khi thực hiện một công việc, biết vận dụng các điều đã được học vào thực tế và chia sẻ với mọi người xung quanh; biết trân trọng những đồ vật do mình tự làm ra."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Tính từ",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là tính từ."
+            },
+            {
+              "name": "Biết tính từ là từ chỉ đặc điểm của sự vật, hoạt động, trạng thái,... biết dùng tính từ để miêu tả đặc điểm của sự vật."
+            },
+            {
+              "name": "Tìm được tính từ trong các đoạn văn, câu văn."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết hướng dẫn thực hiện một công việc",
+          "knowledge": [
+            {
+              "name": "Nắm được cấu trúc của bài viết hướng dẫn thực hiện một công việc."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Bức tường có nhiều phép lạ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Bức tường có nhiều phép lạ."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bức tường có nhiều phép lạ",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Bức tường có nhiều phép lạ . Biết đọc diễn cảm các từ ngữ và các đoạn hội thoại phù hợp với tâm lý, cảm xúc của nhân vật."
+            },
+            {
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện. Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm và lời nói của nhân vật."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Để làm một bài văn nói chung và văn miêu tả nói riêng, chúng ta cần phối hợp giữa quan sát thực tế và tưởng tượng, tái hiện lại những hình ảnh đã từng gặp trong trí nhớ."
+            },
+            {
+              "name": "Có ý thức vận dụng kiến thức đã học vào cuộc sống để đem lại niềm vui cho chính bản thần và mọi người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết hướng dẫn thực hiện một công việc",
+          "knowledge": [
+            {
+              "name": "Biết cách viết bài văn hướng dẫn thực hiện một công việc."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nhà phát minh và bà cụ",
+          "knowledge": [
+            {
+              "name": "Nghe hiểu câu chuyện Nhà phát minh và bà cụ, kể lại được câu chuyện dựa vào tranh (không bắt buộc kể đúng nguyên văn câu chuyện theo lời GV kể)."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về nội dung bài học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 13",
+      "lessons": [
+        {
+          "name": "Bài 23: Bét-tô-ven và Bản xô-nát Ánh trăng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Bét-tô-ven và Bản xô-nát Ánh trăng."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bét-tô-ven và Bản xô-nát Ánh trăng",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Bét-tô-ven và bản xô-nát “Ánh trăng” ."
+            },
+            {
+              "name": "Biết đọc diễn cảm với giọng kể ca ngợi, khâm phục tài năng và lòng nhân ái của nhà soạn nhạc cổ điển vĩ đại Bét-tô-ven. Biết đọc diễn cảm lời người dẫn chuyện."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Bản xô-nát Ánh trăng được ra đời không chỉ bởi tài năng, đam mê âm nhạc của nhà soạn nhạc vĩ đại Bét-tô-ven mà còn bởi lòng nhân ái, luôn thấu hiểu và đồng cảm với con người, đặc biệt là những con người có số…",
+              "requirement": "Hiểu điều tác giả muốn nói qua câu chuyện: Bản xô-nát Ánh trăng được ra đời không chỉ bởi tài năng, đam mê âm nhạc của nhà soạn nhạc vĩ đại Bét-tô-ven mà còn bởi lòng nhân ái, luôn thấu hiểu và đồng cảm với con người, đặc biệt là những con người có số phận không may mắn."
+            },
+            {
+              "name": "Biết trân trọng giá trị của những sáng tạo nghệ thuật, đặc biệt những sáng tạo nghệ thuật có cội nguồn tư lòng nhân ái."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về tính từ",
+          "knowledge": [
+            {
+              "name": "Luyện tập về tính từ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết đơn",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu cách viết đơn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Người tìm đường lên các vì sao",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Người tìm đường lên các vì sao."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Người tìm đường lên các vì sao",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Người tìm đường lên các vì sao. Biết đọc diễn cảm với giọng điệu ca ngợi, khâm phục nhà khoa học, đọc đúng lời thoại của các nhân vật trong câu chuyện."
+            },
+            {
+              "name": "Hiểu được nhờ lòng say mê khoa học, khổ công nghiên cứu, kiên trì tìm tòi, sáng tạo suốt 40 năm của nhà khoa học Xi-ôn-cốp-xki để thực hiện thành công ước mơ tìm đường lên các vì sao."
+            },
+            {
+              "name": "Tìm đọc thêm sách, truyện viết về nhà khóa học, nắm được những thông tin trong câu chuyện và chia sẻ với người thân. Nêu được suy nghĩ, nhận thức, đánh giá của mình về thông tin ấy."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đơn",
+          "knowledge": [
+            {
+              "name": "Dựa vào mẫu đơn đã học, viết được đơn theo yêu cầu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 107)",
+          "knowledge": [
+            {
+              "name": "Đọc mở rộng theo yêu cầu (tự tìm đọc câu chuyện về một nhà khoa học, nắm được những thông tin trong câu chuyện, ghi được thông tin vào phiếu đọc sách)."
+            },
+            {
+              "name": "Biết chia sẻ thông tin về một nhà khoa học hoặc một phát minh đã đọc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 14",
+      "lessons": [
+        {
+          "name": "Bài 25: Bay cùng ước mơ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Bay cùng ước mơ."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bay cùng ước mơ",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Bay cùng ước mơ . Biết đọc diễn cảm với giọng đọc phù hợp, nhấn giọng vào những từ ngữ cần thiết để thể hiện tâm trạng, cảm xúc của nhân vật."
+            },
+            {
+              "name": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể. Hiểu suy nghĩ, cảm xúc của nhân vật, nêu được đặc điểm của các nhân vật trong câu chuyện dựa vào hành động, lời nói của nhân vật."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Ai cũng có ước mơ và ước mơ nào cũng rất đẹp. Có ước mơ, chia sẻ về ước mơ và nuôi dưỡng ước mơ là cách để chúng ta cố gắng phấn đấu cho một tương lai tốt đẹp hơn."
+            },
+            {
+              "name": "Biết hình thành và nuôi dưỡng ước mơ, tôn trọng ước mơ của bản thân và người khác, nỗ lực trong hành trình thực hiện ước mơ của mình."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về tính từ",
+          "knowledge": [
+            {
+              "name": "Biết nhận diện, sử dụng tính từ trong các trường hợp cụ thể biết sử dụng các từ chỉ mức độ kết hợp với tính từ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Nhận biết cấu trúc một bài văn miêu tả con vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Con trai người làm vườn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Con trai người làm vườn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Con trai người làm vườn",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Con trai người làm vườn. Biết đọc diễn cảm các đoạn hội thoại phù hợp với tâm lí, cảm xúc của nhân vật trong câu chuyện."
+            },
+            {
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện."
+            },
+            {
+              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm và lời nói của nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Cử quyết tâm, kiên trì và cố gắng, chúng ta sẽ thực hiện được ước mơ của mình."
+            },
+            {
+              "name": "Biết nuôi dưỡng ước mơ và quyết tâm thực hiện ước mơ, biết bảo vệ ước mơ và lựa chọn của mình, biết tôn trọng ước mơ và lựa chọn của người khác."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Quan sát con vật",
+          "knowledge": [
+            {
+              "name": "Biết quan sát, tìm ý cho bài văn miêu tả một con vật."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Ước mơ của em",
+          "knowledge": [
+            {
+              "name": "Nói và nghe về một ước mơ của em."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 15",
+      "lessons": [
+        {
+          "name": "Bài 27: Nếu em có một khu vườn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Nếu em có một khu vườn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Nếu em có một khu vườn",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài đọc Nếu em có một khu vườn . Biết đọc diễn cảm phù hợp với cảm xúc của người viết."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của khu vườn, của các loài cây thể hiện qua những hình ảnh, bộ phận của cây được miêu tả."
+            },
+            {
+              "name": "Thấy được ích lợi mà khu vườn mang lại cho bạn nhỏ, những cảm xúc của bạn nhỏ khi viết về những loài cây thân thuộc trong khu vườn mơ ước của mình."
+            },
+            {
+              "name": "Biết và trân trọng mơ ước của bản thân, bạn bè và những người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Dấu gạch ngang",
+          "knowledge": [
+            {
+              "name": "Nhận biết được công dụng của dấu gạch ngang."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện viết đoạn văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn."
+            },
+            {
+              "name": "Biết cách viết một đoạn văn miêu tả con vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Bốn mùa mơ ước",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Bốn mùa mơ ước."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bốn mùa mơ ước",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Bốn mùa mơ ước , biết nhẫn giọng vào những từ ngữ thể hiện cảm xúc về ước mơ của bạn nhỏ."
+            },
+            {
+              "name": "Nhận biết được những ước mơ của bạn nhỏ trong bài thơ."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn trong bài thơ nói qua bài thơ: Ước mơ của mỗi người đều rất đẹp, rất đáng trân trọng. Con người cần nuôi dưỡng những hoài bão, ước mơ đẹp đẽ, hướng tới những điều tốt đẹp trong cuộc sống, cho mọi người xung quanh và cho bản thân…",
+              "requirement": "Hiểu điều tác giả muốn trong bài thơ nói qua bài thơ: Ước mơ của mỗi người đều rất đẹp, rất đáng trân trọng. Con người cần nuôi dưỡng những hoài bão, ước mơ đẹp đẽ, hướng tới những điều tốt đẹp trong cuộc sống, cho mọi người xung quanh và cho bản thân mình."
+            },
+            {
+              "name": "Có những ước mơ đẹp, biết trận trọng ước mơ của bản thân, bạn bè và những người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Biết lập dàn ý cho bài văn miêu tả con vật."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 124)",
+          "knowledge": [
+            {
+              "name": "Đọc được bài thơ về ước mơ và viết phiếu đọc sách theo mẫu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 16",
+      "lessons": [
+        {
+          "name": "Bài 29: Ở vương quốc tương lai",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Ở vương quốc tương lai."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ở vương quốc tương lai",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm văn bản kịch Ở Vương quốc Tương Lai . Biết đọc ngắt giọng để phân biệt tên nhân vật với lời nói của nhân vật. Biết đọc với giọng hồn nhiên, thể hiện được tâm trạng háo hức, thán phục hoặc thái độ tự tin, tự hào phù hợp với mỗi nhân…",
+              "requirement": "Đọc đúng và diễn cảm văn bản kịch Ở Vương quốc Tương Lai . Biết đọc ngắt giọng để phân biệt tên nhân vật với lời nói của nhân vật. Biết đọc với giọng hồn nhiên, thể hiện được tâm trạng háo hức, thán phục hoặc thái độ tự tin, tự hào phù hợp với mỗi nhân vật."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của các nhân vật trong vở kịch (thể hiện qua hành động, lời nói )."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua vở kịch: Ước mơ của các bạn nhỏ về một cuộc sống đầy đủ, hạnh phúc. Ở đó, trẻ em là những nhà phát minh sáng tạo, góp sức mình phục vụ cuộc sống."
+            },
+            {
+              "name": "Biết tìm đọc thêm các bài văn miêu tả con vật, trao đổi với người thân về đặc điểm con vật trong bài văn của mình."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về dấu gạch ngang",
+          "knowledge": [
+            {
+              "name": "Nắm được tác dụng của dấu gạch ngang, biết sử dụng đẩu gạch ngang trong văn cảnh cụ thể. Viết được câu có sử dụng dấu gạch ngang với công dụng đã học."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn miêu tả con vật dựa vào dàn ý đã lập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Cánh chim nhỏ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Cánh chim nhỏ."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cánh chim nhỏ",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Cánh chim nhỏ . Biết đọc diễn cảm, nhẫn giọng các từ ngữ gọi là sự vật, các từ ngữ gọi là suy nghĩ, cảm xúc của các nhân vật trong câu chuyện."
+            },
+            {
+              "name": "Hiểu được những điều tưởng như giản dị, bình thường quanh chúng ta lại là ước mơ của nhiều người khác."
+            },
+            {
+              "name": "Biết yêu thương, chia sẻ, động viên và giúp đỡ những người kém may mắn hơn mình."
+            },
+            {
+              "name": "Biết chia sẻ suy nghĩ, cảm xúc của bản thân về nhân vật trong bài đọc."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ưu điểm, nhược điểm bài văn miêu tả con vật của mình, viết lại được 1 – 2 đoạn trong bài văn của minh cho hay hơn."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Đôi cánh của ngựa trắng",
+          "knowledge": [
+            {
+              "name": "Nghe hiểu câu chuyện Đôi cánh của ngựa trắng; kể lại được câu chuyện dựa vào tranh (không bắt buộc kể đang nguyên văn câu chuyện theo lời GV kể)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 17",
+      "lessons": [
+        {
+          "name": "Bài 31: Nếu chúng mình có phép lạ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 31: Nếu chúng mình có phép lạ."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Nếu chúng mình có phép lạ",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Nếu chúng mình có phép lạ , biết nhấn giọng vào những từ ngữ cần thiết để thể hiện cảm xúc, mơ ước của bạn nhỏ."
+            },
+            {
+              "name": "Biết trận trọng ước mơ của bản thân, bạn bè và những người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về danh từ, động từ, tình từ",
+          "knowledge": [
+            {
+              "name": "Biết được sự khác biệt giữa danh từ, động từ, tính từ và nhận diện được chúng trong ngữ cảnh (văn bản)."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết thư",
+          "knowledge": [
+            {
+              "name": "HS sẽ: Biết cách viết một bức thư."
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Anh Ba",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 32: Anh Ba."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Anh Ba",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Anh Ba . Biết đọc diễn cảm lời dẫn chuyện, lời thoại của các nhân vật trong bài."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả ý chí, quyết tâm, lòng hăng hái của Bác Hồ khi tìm đường cứu nước. Nhận biết được ý chính của mỗi đoạn trong bài. Cảm nhận được tình cảm, cảm xúc của tác giả – người kể chuyện đối với Bác Hồ."
+            },
+            {
+              "name": "Có ý thức học hỏi, tự tin vào bản thân, có quyết tâm thực hiện những dự định của mình."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết thư",
+          "knowledge": [
+            {
+              "name": "Viết được một bức thư gửi người thân hoặc bạn bè ở xa."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 137)",
+          "knowledge": [
+            {
+              "name": "Đọc một câu chuyện kể về ước mơ, ghi lại được những thông tin quan trọng về câu chuyện đã đọc và trao đổi được những suy nghĩ, cảm xúc của mình về câu chuyện ấy với các bạn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 18",
+      "lessons": [
+        {
+          "name": "Tiết 1, 2 (trang 138, 139, 140)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tiết 1, 2 (trang 138, 139, 140)."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 3, 4 (trang 140, 141)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tiết 3, 4 (trang 140, 141)."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 5 (trang 142)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tiết 5 (trang 142)."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 6, 7 (trang 143, 144, 145)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tiết 6, 7 (trang 143, 144, 145)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 19",
+      "lessons": [
+        {
+          "name": "Bài 1: Hải thượng lãn ông",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Hải thượng lãn ông."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Hải thượng lãn ông",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản Hải Thượng Lãn Ông . Biết nhấn giọng vào những từ ngữ chứa thông tin quan trọng; biết ngắt, nghỉ hơi sau dấu câu."
+            },
+            {
+              "name": "Nắm được ý chính của mỗi đoạn trong bài. Hiểu điều tác giả muốn nói qua bài đọc: Hải Thượng Lãn Ông không chỉ là một người thầy thuốc hết lòng thương yêu và chăm sóc người bệnh mà còn là một tấm gương sáng về ý thức tự học để trở thành thầy thuốc giỏi,…",
+              "requirement": "Nắm được ý chính của mỗi đoạn trong bài. Hiểu điều tác giả muốn nói qua bài đọc: Hải Thượng Lãn Ông không chỉ là một người thầy thuốc hết lòng thương yêu và chăm sóc người bệnh mà còn là một tấm gương sáng về ý thức tự học để trở thành thầy thuốc giỏi, một bậc danh y của nước ta."
+            },
+            {
+              "name": "Biết yêu thương, chia sẻ, giúp đỡ những người gặp khó khăn trong cuộc sống."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Câu",
+          "knowledge": [
+            {
+              "name": "Biết được câu là một tập hợp từ, thường diễn đạt một ý trọn vẹn, các từ trong câu được sắp xếp theo một trật tự hợp lí, chữ cái đầu câu phải viết hoa, cuối câu phải có dấu kết thúc câu."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết đoạn văn nêu tình cảm, cảm xúc",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đoạn văn nêu tình cảm, cảm xúc."
+            },
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn."
+            },
+            {
+              "name": "Hiểu được ý chính của đoạn văn."
+            },
+            {
+              "name": "Xác định được câu chủ đề của đoạn và vị trí của câu chủ đề."
+            },
+            {
+              "name": "Viết được câu chủ đề của đoạn văn."
+            },
+            {
+              "name": "Biết chỉnh sửa bài viết đoạn văn nêu ý kiến dựa trên các nhận xét của thầy cô."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Vệt phấn trên mặt bàn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Vệt phấn trên mặt bàn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Vệt phấn trên mặt bàn",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Vệt phấn trên mặt bàn . Biết đọc diễn cảm phù hợp với lời miêu tả tâm trạng của nhân vật trong câu chuyện."
+            },
+            {
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian và địa điểm cụ thể; hiểu được suy nghĩ, cảm xúc của nhân vật thể hiện qua hình dáng, điệu bộ, hành động."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Tình cảm bạn bè là tài sản vô giá, cần biết nâng niu, trân trọng. Trong lớp học có thể có bạn gặp khó khăn nào đó. Cần biết thông cảm với những khó khăn của bạn và tìm cách giúp đỡ. Trong câu chuyện Vệt phấn t…",
+              "requirement": "Hiểu điều tác giả muốn nói qua câu chuyện: Tình cảm bạn bè là tài sản vô giá, cần biết nâng niu, trân trọng. Trong lớp học có thể có bạn gặp khó khăn nào đó. Cần biết thông cảm với những khó khăn của bạn và tìm cách giúp đỡ. Trong câu chuyện Vệt phấn trên mặt bàn , lúc đầu Minh đã bực mình vì bị Thi Ca đụng tay khi cậu đang viết. Nhưng khi biết Thi Ca phải đi viện chữa tay phải bị đau thì cậu đã rất hối hận về việc làm của mình và cảm thấy rất thương bạn."
+            },
+            {
+              "name": "Biết đồng cảm, chia sẻ và giúp đỡ bạn bè."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm ý cho đoạn văn nêu tình cảm, cảm xúc về một người gần gũi, thân thiết",
+          "knowledge": [
+            {
+              "name": "Biết tìm ý cho đoạn văn nêu tình cảm, cảm xúc về một người gần gũi, thân thiết."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Giúp bạn",
+          "knowledge": [
+            {
+              "name": "Biết thảo luận để tìm giải pháp giúp một bạn có hoàn cảnh khó khăn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 20",
+      "lessons": [
+        {
+          "name": "Bài 3: Ông bụt đã đến",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Ông bụt đã đến."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ông bụt đã đến",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm câu chuyện Ông Bụt đã đến , biết thể hiện cảm xúc theo đúng lời của mỗi nhân vật trong câu chuyện, đặc biệt là nhân vật cô bé Mai và mẹ của Mai; có giọng đọc phân biệt lời nhân vật và lời người dẫn chuyện."
+            },
+            {
+              "name": "Hiểu được nội dung câu chuyện, nhớ các tình tiết cơ bản của câu chuyện, biết nhận xét, đánh giá về các nhân vật (cô bé Mai, ông nhạc sĩ) trong câu chuyện."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua toàn bộ nội dung câu chuyện: Câu chuyện thể hiện tấm lòng nhân hậu của ông nhạc sĩ, người đã âm thầm mang đến niềm vui cho cô bé Mai."
+            },
+            {
+              "name": "Biết yêu thương những người xung quanh, có ý thức sống tốt hơn, nhận ra được vẻ đẹp của cuộc sống (thể hiện qua nhân vật ông nhạc sĩ trong câu chuyện)."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Hai thành phần chính của câu",
+          "knowledge": [
+            {
+              "name": "Hiểu và nhận diện được hai thành phần chính của câu chủ ngữ và vị ngữ; nhớ được khái niệm hai thành phần này, biết kết hợp chủ ngữ và vị ngữ để tạo thành câu đúng ngữ pháp và ngữ nghĩa."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu tình cảm, cảm xúc về một người gần gũi, thân thiết",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn nêu tình cảm, cảm xúc về một người gần gũi, thân thiết."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Quả ngọt cuối mùa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Quả ngọt cuối mùa."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Quả ngọt cuối mùa",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Qủa ngọt cuối mùa , Biết nhấn giọng vào những từ ngữ cần thiết để thể hiện được cảm xúc, suy nghĩ của nhà thơ với người bà của mình."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua bài thơ: Bài thơ thể hiện hình ảnh một người bà rất đỗi bình dị, hết lòng vì con, vì cháu. Đồng thời, bài thơ cũng là tiếng lòng, là sự yêu thương, trân trọng của tác giả đối với người bà của mình."
+            },
+            {
+              "name": "Bồi dưỡng tình yêu thương với người thân trong gia đình, với người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm ý cho đoạn văn nêu tình cảm, cảm xúc về một nhân vật trong văn học",
+          "knowledge": [
+            {
+              "name": "Tìm được ý cho đoạn văn nêu tình cảm, cảm xúc về một nhân vật trong tác phẩm văn học mà em đã đọc, đã nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 23)",
+          "knowledge": [
+            {
+              "name": "Tự đọc thêm được một số câu chuyện kể về tình yêu thương giữa con người với con người hoặc giữa con người với loài vật. Nhớ lại được những thông tin cơ bản cũng như trao đổi được với bạn về nội dung câu chuyện mà em đã đọc, đã nghe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 21",
+      "lessons": [
+        {
+          "name": "Bài 5: Tờ báo tường của tôi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Tờ báo tường của tôi."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tờ báo tường của tôi",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Tờ báo tường của tôi . Biết đọc diễn cảm phù hợp với lời đối thoại của các nhân vật trong câu chuyện."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của nhân vật thể hiện qua hình dáng, điệu bộ, hành động, lời nói, suy nghĩ,..."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Câu chuyện thể hiện sự dũng cảm, tấm lòng nhân hậu của cậu bé. Cậu đã can đảm vượt qua nỗi sợ hãi cùng với những khó khăn khi một mình phải chạy trên con đường rừng vắng vẻ vào lúc chiều muộn để báo tin cho cá…",
+              "requirement": "Hiểu điều tác giả muốn nói qua câu chuyện: Câu chuyện thể hiện sự dũng cảm, tấm lòng nhân hậu của cậu bé. Cậu đã can đảm vượt qua nỗi sợ hãi cùng với những khó khăn khi một mình phải chạy trên con đường rừng vắng vẻ vào lúc chiều muộn để báo tin cho các chú bộ đội kịp thời cứu giúp người bị nạn."
+            },
+            {
+              "name": "Hiểu được giá trị và biết làm những việc thể hiện tình yêu thương và biết quan tâm đến người khác."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về chủ ngữ",
+          "knowledge": [
+            {
+              "name": "Luyện tập về chủ ngữ, biết đặt câu có chủ ngủ là người, vật, hiện tượng tự nhiên,..."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu tình cảm, cảm xúc về một nhân vật trong văn học",
+          "knowledge": [
+            {
+              "name": "Biết viết đoạn văn nêu tình cảm, cảm xúc về một nhân vật trong một câu chuyện hoặc bài thơ đã đọc, đã nghe."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Tiếng ru",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Tiếng ru."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tiếng ru",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Tiếng ru , biết nhẫn giọng vào những từ ngữ cần thiết để thể hiện lời khuyên nhủ, mong ước của cha mẹ dành cho con cái."
+            },
+            {
+              "name": "Nhận biết được các hình ảnh thơ trong việc biểu đạt nội dung của mỗi khổ thơ. Hiểu điều tác giả muốn nói qua bài thơ: Con người sống giữa cộng đồng phải yêu thương anh em, bạn bè, đóng chỉ."
+            },
+            {
+              "name": "Sử dụng được một tính từ trong bài thơ để viết câu Xác định được chủ ngữ, vị ngữ của câu đã viết."
+            },
+            {
+              "name": "Biết thể hiện tình cảm, sự trân trọng với người thân và bạn bè."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết đoạn văn nêu tình cảm, cảm xúc về một nhân vật trong văn học",
+          "knowledge": [
+            {
+              "name": "Củng cố được kĩ năng viết đoạn văn nêu tình cảm, cảm xúc về một nhân vật; học được của bạn: Nhận ra lời và biết cách sửa lỗi bài viết của bạn; nhận ra lỗi và biết cách sửa lỗi bài viết theo nhận xét, góp ý của thầy cô."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện: Bài học quý",
+          "knowledge": [
+            {
+              "name": "Biết kể lại câu chuyện Bài học quý dựa vào tranh minh hoạ và câu hỏi gợi ý."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về nội dung bài học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 22",
+      "lessons": [
+        {
+          "name": "Bài 7: Con muốn làm một cái cây",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Con muốn làm một cái cây."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Con muốn làm một cái cây",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Con muốn làm một cái cây . Biết đọc diễn cảm thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện, biết ngắt, nghỉ hơi sau dấu câu."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của nhân vật thể hiện qua từ ngữ, câu trong bài đọc. Nhận biết được ý chính của mỗi đoạn trong bài."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Khi chúng ta yêu thương và quan tâm đến ai đó, chúng ta thường làm những việc đem lại niềm vui cho người đó. Cậu bé trong câu chuyện nhận được nhiều tình yêu thương từ những người thân yêu trong gia đình (ông…",
+              "requirement": "Hiểu điều tác giả muốn nói qua câu chuyện: Khi chúng ta yêu thương và quan tâm đến ai đó, chúng ta thường làm những việc đem lại niềm vui cho người đó. Cậu bé trong câu chuyện nhận được nhiều tình yêu thương từ những người thân yêu trong gia đình (ông nội, bố, mẹ) và cô giáo; ngược lại, cậu cũng dành nhiều yêu thương cho ông nội và bạn bè của mình."
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thương, biết giúp đỡ bạn bè khi gặp khó khăn."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về vị ngữ",
+          "knowledge": [
+            {
+              "name": "Nhận diện được thành phần vị ngữ của câu; hiểu được vị ngữ cho biết điều gì được nêu ở chủ ngữ; dựa vào ngữ cảnh, tìm được vị ngữ phù hợp với chủ ngữ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết hướng dẫn một sản phẩm",
+          "knowledge": [
+            {
+              "name": "Hiểu được cách viết hướng dẫn sử dụng một sản phẩm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Trên khóm tre đầu ngõ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Trên khóm tre đầu ngõ."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Trên khóm tre đầu ngõ",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Trên khóm tre đầu ngõ . Biết đọc diễn cảm phù hợp với lời trò chuyện, lời chia sẻ tình cảm, cảm xúc của nhân vật Bua Kham trong câu chuyện."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của nhân vật thể hiện qua suy nghĩ, cử chỉ, hành động, tình cảm,..."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện Trên khóm tre đầu ngữ: bài học về tình yêu thương giữa con người với loài vật."
+            },
+            {
+              "name": "Củng cố kiến thức về bộ phận chủ ngữ. Vị ngữ của câu; biết viết câu có đủ chủ ngữ và vị ngữ theo nội dung nhất định (qua phần luyện tập sau văn bản đọc)."
+            },
+            {
+              "name": "Yêu thơ văn, ngày một nâng cao hứng thú đọc sách. Hiểu, trận trọng thiên nhiên tươi đẹp. Thêm yêu thương con người và mọi vật xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết hướng dẫn sử dụng một sản phẩm",
+          "knowledge": [
+            {
+              "name": "Biết viết hướng dẫn sử dụng một sản phẩm."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 38)",
+          "knowledge": [
+            {
+              "name": "Đọc mở rộng theo yêu cầu (đọc bài thơ nói về tình yêu thương giữa con người với con người hoặc giữa con người với loài vật) và viết thông tin vào phiếu đọc sách theo mẫu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 23",
+      "lessons": [
+        {
+          "name": "Bài 9: Sự tích con Rồng cháu Tiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Sự tích con Rồng cháu Tiên."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Sự tích con Rồng cháu Tiên",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm câu chuyện Sự tích con Rồng cháu Tiên , biết nhấn giọng vào những từ ngủ cần thiết để thể hiện cảm xúc."
+            },
+            {
+              "name": "Nhận biết được các nhân vật, các tình tiết, nội dung chính của câu chuyện."
+            },
+            {
+              "name": "Hiểu được điều tác giả muốn nói qua câu chuyện: Câu chuyện giải thích về nguồn gốc dân tộc Việt theo trí tưởng tượng của người xưa (cùng sinh ra từ một cái bọc trăm trứng của mẹ Âu Cơ và cha Lạc Long Quân). Biết cách tóm tắt một văn bản truyện."
+            },
+            {
+              "name": "Hiểu và tự hào về nguồn gốc dân tộc Việt, biết ơn và trân trọng nguồn cội."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về hai thành phần chính của câu",
+          "knowledge": [
+            {
+              "name": "Luyện tập chung về hai thành phần chính của cậu Hiểu sâu hơn về sự tương hợp ngữ nghĩa giữa hai thành phần. Tiếp tục phân biệt các kiểu vị ngữ (vị ngữ nêu hoạt động, trạng thái; vị ngữ nêu đặc điểm và vị ngữ giới thiệu, nhận xét)."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn kể lại một câu chuyện",
+          "knowledge": [
+            {
+              "name": "Biết cách lập dàn ý cho bài văn kể lại câu chuyện về một nhân vật lịch sử mà em đã đọc, đã nghe."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Cảm xúc Trường Sa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Cảm xúc Trường Sa."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cảm xúc Trường Sa",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Cảm xúc Trường Sa , biết nhãn giọng vào những từ ngữ bộc lộ cảm xúc về cảnh vật, cuộc sống của những người lính ở Trường Sa."
+            },
+            {
+              "name": "Dựa vào lời thơ và tranh minh hoạ, hiểu ý nghĩa của mỗi hình ảnh thơ, hiểu điều tác giả muốn nói qua bài thơ: Đất nước Việt Nam bao gồm cả những hòn đảo, quần đảo lớn nhỏ, cả vùng biển vùng trời ngoài khơi xa, nơi hằng ngày, hằng giờ có biết bao con ng…",
+              "requirement": "Dựa vào lời thơ và tranh minh hoạ, hiểu ý nghĩa của mỗi hình ảnh thơ, hiểu điều tác giả muốn nói qua bài thơ: Đất nước Việt Nam bao gồm cả những hòn đảo, quần đảo lớn nhỏ, cả vùng biển vùng trời ngoài khơi xa, nơi hằng ngày, hằng giờ có biết bao con người thầm lặng hi sinh, chịu muôn vàn gian nguy để bảo vệ toàn vẹn lãnh thổ của chúng ta."
+            },
+            {
+              "name": "Biết thể hiện tình cảm, cảm xúc trước những tấm gương hi sinh vì quê hương, đất nước."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn kể lại một câu chuyện",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn kể lại một câu chuyện về một nhân vật lịch sử mà em đã đọc, đã nghe."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Những tấm gương sáng",
+          "knowledge": [
+            {
+              "name": "Nói được ý kiến của mình về một người đã lao động hoặc chiến đấu, hi sinh để đem lại cuộc sống hạnh phúc, bình yên cho mọi người."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 24",
+      "lessons": [
+        {
+          "name": "Bài 11: Sáng tháng năm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Sáng tháng năm."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Sáng tháng năm",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Sáng tháng Năm , biết nhấn giọng vào những từ ngữ thể hiện cảm xúc của tác giả bài thơ."
+            },
+            {
+              "name": "Nhận biết được tình cảm của nhà thơ đối với Bác Hồ: vui sướng và hạnh phúc khi được về thăm Bác; quyến luyến và thân thiết như được gặp người cha thân thương của mình; ngưỡng mộ và kính trọng trước hình ảnh lớn lao của một vị lãnh tụ của đất nước..."
+            },
+            {
+              "name": "Hiểu diều tác giả muốn nói qua bài thơ: Bài thơ ghi lại một lần lên thăm Bác của nhà thơ Tố Hữu; qua đó, nhà thơ thể hiện tình yêu thương sâu nặng, sự kính trọng đặc biệt đối với Bác Hồ."
+            },
+            {
+              "name": "Bồi dưỡng tình yêu, sự biết ơn, lòng kính trọng đối với Chủ tịch Hồ Chí Minh nói riêng và những vị anh hùng dân tộc nói chung. Trân trọng lịch sử và những giá trị truyền thống của người Việt."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Trạng ngữ",
+          "knowledge": [
+            {
+              "name": "Nắm được khái niệm về thành phần trạng ngữ thành phần phụ của câu. Nhận diện được trạng ngữ trong câu và hiểu được nội dung của nó."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn kể lại một câu chuyện",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm về cách viết bài văn kể lại một câu chuyện về một nhân vật lịch sử, nhận thức được ưu, khuyết điểm trong bài của bạn và của minh, biết tham gia sửa lỗi chung, biết tự sửa lỗi."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Chàng trai làng Phù Ủng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Chàng trai làng Phù Ủng."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chàng trai làng Phù Ủng",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm câu chuyện Chàng trai làng Phù Ủng, biết nhấn giọng vào những từ ngữ thể hiện cảm xúc, biết phân biệt lời người dẫn chuyện với lời nhân vật."
+            },
+            {
+              "name": "Nhận biết được các nhân vật, các tình tiết, nội dung chính của câu chuyện."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Câu chuyện nói về một vị tướng tài giỏi của dân tộc Việt Nam – Phạm Ngũ Lão. Vị tướng này đã lập nhiều chiến công hiển hách, đặc biệt đã giúp nhà Trần hai lần đánh tan giặc Nguyên."
+            },
+            {
+              "name": "Hiểu và tự hào về lịch sử dựng nước và giữ nước của cha ông biết ơn những thế hệ đi trước."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu ý kiến",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn nêu lí do em thích một câu chuyện về tình yêu thương hoặc lòng biết ơn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 54)",
+          "knowledge": [
+            {
+              "name": "Tự đọc được một số bài thơ hoặc bài ca dao về lòng biết ơn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 25",
+      "lessons": [
+        {
+          "name": "Bài 13: Vườn của ông tôi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Vườn của ông tôi."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Vườn của ông tôi",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Vườn của ông tôi . Biết đọc diễn cảm phù hợp với lời trò chuyện và lời kể, lời chia sẻ tình cảm, cảm xúc của bà và cháu trong câu chuyện."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của nhân vật thể hiện qua lời nói, cử chỉ, hành động, tình cảm...."
+            },
+            {
+              "name": "Hiểu được nội dung câu chuyện Vườn của ông tôi Câu chuyện kể về khu vườn của người ông, qua đó thể hiện sự trân trọng, lòng biết ơn của cháu con đối với ông, người đã làm nên khu vườn đó."
+            },
+            {
+              "name": "Biết thể hiện tình nghĩa, lòng biết ơn đối với người thân cũng như mọi người xung quanh"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Trạng ngữ chỉ thời gian, nơi chốn",
+          "knowledge": [
+            {
+              "name": "Biết ý nghĩa, dấu hiệu hình thức của trạng ngữ chỉ thời gian, nơi chốn; biết nhận diện trạng ngữ chỉ thời gian, nơi chốn của một câu trong đoạn văn"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết đoạn văn nêu ý kiến",
+          "knowledge": [
+            {
+              "name": "Nâng cao kĩ năng viết đoạn văn nêu ý kiến; nêu lí do yêu thích một câu chuyện về lòng yêu thương hoặc lòng biết ơn (thông qua giờ trả bài)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Trong lời mẹ hát",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Trong lời mẹ hát."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Trong lời mẹ hát",
+          "knowledge": [
+            {
+              "name": "Dọc đúng và diễn cảm bài thơ Trong lời mẹ hát ; biết nhấn giọng vào những từ ngữ thể hiện tình cảm, cảm xúc của bạn nhỏ đối với người mẹ của mình."
+            },
+            {
+              "name": "Nhận biết được vẻ đẹp, ý nghĩa của lời mẹ ru đối với cuộc đời người con; lòng biết ơn của người con đối với mẹ. Hiểu điều tác giả muốn nói qua bài thơ."
+            },
+            {
+              "name": "Nhận diện biện pháp nhân hoá, biết viết cứu có trạng ngữ chỉ thời gian hoặc nơi chốn (qua luyện tập sau văn bản dọc)."
+            },
+            {
+              "name": "Hiểu và biết ơn công lao của cha mẹ hay người nuôi dưỡng, dạy dỗ mình. Có ý thức rèn luyện để đến đáp công ơn ấy. Hiểu ý nghĩa và trân trọng những bài hát ru của bà, của mẹ."
+            },
+            {
+              "name": "Thêm tự tin trong giao tiếp, biết chia sẻ cảm xúc với bạn bè, người thân."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Lập được dàn ý bài văn thuật lại một sự việc được tham gia hoặc chứng kiến (thể hiện truyền thống Uống nước nhớ nguồn )."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Truyền thống uống nước nhớ nguồn",
+          "knowledge": [
+            {
+              "name": "Thuật lại được một sự việc thể hiện truyền thống Uống nước nhớ nguồn và biết chia sẻ cảm xúc, suy nghĩ về sự việc đó."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về nội dung bài học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 26",
+      "lessons": [
+        {
+          "name": "Bài 15: Người thầy đầu tiên của bố tôi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Người thầy đầu tiên của bố tôi."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Người thầy đầu tiên của bố tôi",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Người thầy đầu tiên của bố tôi . Biết đọc diễn cảm thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện, biết ngắt, nghỉ hơi sau dấu câu."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của nhân vật thể hiện qua từ ngữ, câu trong bài đọc. Nhận biết được ý chính của mỗi đoạn trong bài."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Học trò luôn kính trọng và biết ơn thầy cô giáo đã dạy dỗ minh nên người. Thấy cô giáo cũng vô cùng thương yêu và luôn dành cho học trò những tình cảm tốt đẹp nhất."
+            },
+            {
+              "name": "Biết trân trọng công sức của thầy cô giáo trong sự nghiệp trồng người."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Trạng ngữ chỉ nguyên nhân, mục đích",
+          "knowledge": [
+            {
+              "name": "Biết phân biệt và sử dụng đúng trạng ngữ chỉ nguyên nhân và trạng ngữ chỉ mục đích."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Biết viết bài văn thuật lại một sự việc."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Ngựa biên phòng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Ngựa biên phòng."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ngựa biên phòng",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ, biết nhấn giọng vào những từ ngữ cần thiết để thể hiện cảm xúc; biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ."
+            },
+            {
+              "name": "Nhận biết và hiểu được các hình ảnh trong thơ, nhận biết được biện pháp so sánh trong việc xây dựng các hình ảnh thơ."
+            },
+            {
+              "name": "Hiểu được điều tác giả muốn nói qua bài thơ: Các chú bộ đội biên phòng đang vất vả ngày đêm canh giữ, bảo vệ biên cương của Tổ quốc. Đồng hành cùng các chú bộ đội biên phòng, cùng chung khó khăn, gian khổ là những chú ngựa biên phòng. Bài thơ nhắc chún…",
+              "requirement": "Hiểu được điều tác giả muốn nói qua bài thơ: Các chú bộ đội biên phòng đang vất vả ngày đêm canh giữ, bảo vệ biên cương của Tổ quốc. Đồng hành cùng các chú bộ đội biên phòng, cùng chung khó khăn, gian khổ là những chú ngựa biên phòng. Bài thơ nhắc chúng ta không quên đóng góp của các chú ngựa biên phòng, khuyên chúng ta biết ơn các chú bộ đội biên phòng."
+            },
+            {
+              "name": "Có ý thức chăm sóc, bảo vệ các con vật có ích và biết ơn những người đã chịu nhiều vất vả, hi sinh để chúng ta có cuộc sống bình yên, hạnh phúc."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Củng cố kiến thức viết bài văn thuật lại một sự việc; nhận ra lỗi trong bài của mình và sửa lỗi theo nhận xét; học được điều hay từ bài viết của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 69)",
+          "knowledge": [
+            {
+              "name": "Đọc mở rộng theo yêu cầu."
+            },
+            {
+              "name": "Biết chia sẻ với bạn những điều thú vị trong câu chuyện về lòng biết ơn. Biết ghi chép những thông tin cơ bản vào phiếu đọc sách."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 27",
+      "lessons": [
+        {
+          "name": "Tiết 1, 2 (trang 70, 71)",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm các văn bản được học: bước đầu biết nhấn giọng ở các từ ngữ quan trọng, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 85 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, bước đầu hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Bước đầu biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn…",
+              "requirement": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, bước đầu hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Bước đầu biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác giả muốn nêu ra trong văn bản). Bước đầu nhận biết được các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... thể hiện đặc điểm, tính cách của nhân vật."
+            },
+            {
+              "name": "Nhận biết được trình tự sắp xếp các sự việc trong câu chuyện. Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại trong văn bản truyện hoặc kịch. Nhận biết bố cục của văn bản.…",
+              "requirement": "Nhận biết được trình tự sắp xếp các sự việc trong câu chuyện. Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại trong văn bản truyện hoặc kịch. Nhận biết bố cục của văn bản. Nhận biết được thông tin của văn bản qua hình ảnh, số liệu,..."
+            },
+            {
+              "name": "Bước đầu nêu được tình cảm, suy nghĩ về văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hoặc cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống của nhân vật trong văn bản."
+            },
+            {
+              "name": "Viết được bài văn thuật lại một sự việc, kể chuyện có nội dung gắn với các chủ điểm được học; viết được đoạn văn nêu ý kiến (nêu lí do yêu thích câu chuyện đã đọc hoặc đã nghe). Bước đầu biết viết theo các bước, xác định nội dung viết; quan sát và tìm…",
+              "requirement": "Viết được bài văn thuật lại một sự việc, kể chuyện có nội dung gắn với các chủ điểm được học; viết được đoạn văn nêu ý kiến (nêu lí do yêu thích câu chuyện đã đọc hoặc đã nghe). Bước đầu biết viết theo các bước, xác định nội dung viết; quan sát và tìm tư liệu để tìm ý và lập dàn ý; viết được đoạn văn bài văn theo dàn ý đã lập; chỉnh sửa bài văn đoạn văn (về bố cục, dùng từ, đặt câu, chính tả)."
+            },
+            {
+              "name": "Biết nói theo đề tài phù hợp với chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tải, bước đầu thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ả…",
+              "requirement": "Biết nói theo đề tài phù hợp với chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tải, bước đầu thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ,...). Kể lại được sự việc đã tham gia, bước đầu biết chia sẻ suy nghĩ, cảm xúc về sự việc đó. Bước đầu biết trình bày những lí lẽ để củng cố ý kiến hoặc nhận định về một vấn đề gần gũi với đời sống. Nghe và hiểu chủ đề, những chi tiết quan trọng trong câu chuyện, bước đầu biết kết hợp nghe và ghi lại những nội dung quan trọng khi nghe ý kiến của người khác. Biết tuân thủ quy tắc luân phiên lượt lời, tập trung vào vấn đề trao đổi, thảo luận. Biết đóng góp ý kiến trong quá trình trao đổi thảo luận."
+            },
+            {
+              "name": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tử và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài…",
+              "requirement": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tử và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài học. Phân biệt được danh từ, động từ, danh từ riêng và danh từ chung."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 3, 4 (trang 71, 72, 73)",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm các văn bản được học: bước đầu biết nhấn giọng ở các từ ngữ quan trọng, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 85 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, bước đầu hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Bước đầu biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn…",
+              "requirement": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, bước đầu hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Bước đầu biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác giả muốn nêu ra trong văn bản). Bước đầu nhận biết được các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... thể hiện đặc điểm, tính cách của nhân vật."
+            },
+            {
+              "name": "Nhận biết được trình tự sắp xếp các sự việc trong câu chuyện. Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại trong văn bản truyện hoặc kịch. Nhận biết bố cục của văn bản.…",
+              "requirement": "Nhận biết được trình tự sắp xếp các sự việc trong câu chuyện. Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại trong văn bản truyện hoặc kịch. Nhận biết bố cục của văn bản. Nhận biết được thông tin của văn bản qua hình ảnh, số liệu,..."
+            },
+            {
+              "name": "Bước đầu nêu được tình cảm, suy nghĩ về văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hoặc cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống của nhân vật trong văn bản."
+            },
+            {
+              "name": "Viết được bài văn thuật lại một sự việc, kể chuyện có nội dung gắn với các chủ điểm được học; viết được đoạn văn nêu ý kiến (nêu lí do yêu thích câu chuyện đã đọc hoặc đã nghe). Bước đầu biết viết theo các bước, xác định nội dung viết; quan sát và tìm…",
+              "requirement": "Viết được bài văn thuật lại một sự việc, kể chuyện có nội dung gắn với các chủ điểm được học; viết được đoạn văn nêu ý kiến (nêu lí do yêu thích câu chuyện đã đọc hoặc đã nghe). Bước đầu biết viết theo các bước, xác định nội dung viết; quan sát và tìm tư liệu để tìm ý và lập dàn ý; viết được đoạn văn bài văn theo dàn ý đã lập; chỉnh sửa bài văn đoạn văn (về bố cục, dùng từ, đặt câu, chính tả)."
+            },
+            {
+              "name": "Biết nói theo đề tài phù hợp với chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tải, bước đầu thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ả…",
+              "requirement": "Biết nói theo đề tài phù hợp với chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tải, bước đầu thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ,...). Kể lại được sự việc đã tham gia, bước đầu biết chia sẻ suy nghĩ, cảm xúc về sự việc đó. Bước đầu biết trình bày những lí lẽ để củng cố ý kiến hoặc nhận định về một vấn đề gần gũi với đời sống. Nghe và hiểu chủ đề, những chi tiết quan trọng trong câu chuyện, bước đầu biết kết hợp nghe và ghi lại những nội dung quan trọng khi nghe ý kiến của người khác. Biết tuân thủ quy tắc luân phiên lượt lời, tập trung vào vấn đề trao đổi, thảo luận. Biết đóng góp ý kiến trong quá trình trao đổi thảo luận."
+            },
+            {
+              "name": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tử và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài…",
+              "requirement": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tử và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài học. Phân biệt được danh từ, động từ, danh từ riêng và danh từ chung."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 5 (trang 74)",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm các văn bản được học: bước đầu biết nhấn giọng ở các từ ngữ quan trọng, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 85 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, bước đầu hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Bước đầu biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn…",
+              "requirement": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, bước đầu hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Bước đầu biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác giả muốn nêu ra trong văn bản). Bước đầu nhận biết được các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... thể hiện đặc điểm, tính cách của nhân vật."
+            },
+            {
+              "name": "Nhận biết được trình tự sắp xếp các sự việc trong câu chuyện. Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại trong văn bản truyện hoặc kịch. Nhận biết bố cục của văn bản.…",
+              "requirement": "Nhận biết được trình tự sắp xếp các sự việc trong câu chuyện. Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại trong văn bản truyện hoặc kịch. Nhận biết bố cục của văn bản. Nhận biết được thông tin của văn bản qua hình ảnh, số liệu,..."
+            },
+            {
+              "name": "Bước đầu nêu được tình cảm, suy nghĩ về văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hoặc cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống của nhân vật trong văn bản."
+            },
+            {
+              "name": "Viết được bài văn thuật lại một sự việc, kể chuyện có nội dung gắn với các chủ điểm được học; viết được đoạn văn nêu ý kiến (nêu lí do yêu thích câu chuyện đã đọc hoặc đã nghe). Bước đầu biết viết theo các bước, xác định nội dung viết; quan sát và tìm…",
+              "requirement": "Viết được bài văn thuật lại một sự việc, kể chuyện có nội dung gắn với các chủ điểm được học; viết được đoạn văn nêu ý kiến (nêu lí do yêu thích câu chuyện đã đọc hoặc đã nghe). Bước đầu biết viết theo các bước, xác định nội dung viết; quan sát và tìm tư liệu để tìm ý và lập dàn ý; viết được đoạn văn bài văn theo dàn ý đã lập; chỉnh sửa bài văn đoạn văn (về bố cục, dùng từ, đặt câu, chính tả)."
+            },
+            {
+              "name": "Biết nói theo đề tài phù hợp với chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tải, bước đầu thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ả…",
+              "requirement": "Biết nói theo đề tài phù hợp với chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tải, bước đầu thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ,...). Kể lại được sự việc đã tham gia, bước đầu biết chia sẻ suy nghĩ, cảm xúc về sự việc đó. Bước đầu biết trình bày những lí lẽ để củng cố ý kiến hoặc nhận định về một vấn đề gần gũi với đời sống. Nghe và hiểu chủ đề, những chi tiết quan trọng trong câu chuyện, bước đầu biết kết hợp nghe và ghi lại những nội dung quan trọng khi nghe ý kiến của người khác. Biết tuân thủ quy tắc luân phiên lượt lời, tập trung vào vấn đề trao đổi, thảo luận. Biết đóng góp ý kiến trong quá trình trao đổi thảo luận."
+            },
+            {
+              "name": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tử và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài…",
+              "requirement": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tử và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài học. Phân biệt được danh từ, động từ, danh từ riêng và danh từ chung."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 6, 7 (trang 75, 76, 77, 78)",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm các văn bản được học: bước đầu biết nhấn giọng ở các từ ngữ quan trọng, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 85 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, bước đầu hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Bước đầu biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn…",
+              "requirement": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, bước đầu hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Bước đầu biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác giả muốn nêu ra trong văn bản). Bước đầu nhận biết được các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... thể hiện đặc điểm, tính cách của nhân vật."
+            },
+            {
+              "name": "Nhận biết được trình tự sắp xếp các sự việc trong câu chuyện. Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại trong văn bản truyện hoặc kịch. Nhận biết bố cục của văn bản.…",
+              "requirement": "Nhận biết được trình tự sắp xếp các sự việc trong câu chuyện. Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại trong văn bản truyện hoặc kịch. Nhận biết bố cục của văn bản. Nhận biết được thông tin của văn bản qua hình ảnh, số liệu,..."
+            },
+            {
+              "name": "Bước đầu nêu được tình cảm, suy nghĩ về văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hoặc cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống của nhân vật trong văn bản."
+            },
+            {
+              "name": "Viết được bài văn thuật lại một sự việc, kể chuyện có nội dung gắn với các chủ điểm được học; viết được đoạn văn nêu ý kiến (nêu lí do yêu thích câu chuyện đã đọc hoặc đã nghe). Bước đầu biết viết theo các bước, xác định nội dung viết; quan sát và tìm…",
+              "requirement": "Viết được bài văn thuật lại một sự việc, kể chuyện có nội dung gắn với các chủ điểm được học; viết được đoạn văn nêu ý kiến (nêu lí do yêu thích câu chuyện đã đọc hoặc đã nghe). Bước đầu biết viết theo các bước, xác định nội dung viết; quan sát và tìm tư liệu để tìm ý và lập dàn ý; viết được đoạn văn bài văn theo dàn ý đã lập; chỉnh sửa bài văn đoạn văn (về bố cục, dùng từ, đặt câu, chính tả)."
+            },
+            {
+              "name": "Biết nói theo đề tài phù hợp với chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tải, bước đầu thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ả…",
+              "requirement": "Biết nói theo đề tài phù hợp với chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tải, bước đầu thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ,...). Kể lại được sự việc đã tham gia, bước đầu biết chia sẻ suy nghĩ, cảm xúc về sự việc đó. Bước đầu biết trình bày những lí lẽ để củng cố ý kiến hoặc nhận định về một vấn đề gần gũi với đời sống. Nghe và hiểu chủ đề, những chi tiết quan trọng trong câu chuyện, bước đầu biết kết hợp nghe và ghi lại những nội dung quan trọng khi nghe ý kiến của người khác. Biết tuân thủ quy tắc luân phiên lượt lời, tập trung vào vấn đề trao đổi, thảo luận. Biết đóng góp ý kiến trong quá trình trao đổi thảo luận."
+            },
+            {
+              "name": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tử và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài…",
+              "requirement": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tử và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài học. Phân biệt được danh từ, động từ, danh từ riêng và danh từ chung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 28",
+      "lessons": [
+        {
+          "name": "Bài 17: Cây đa quê hương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Cây đa quê hương."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cây đa quê hương",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Cây đa quê hương . Biết đọc diễn cảm phù hợp với lời kể, tả của nhân vật xưng “tôi” trong bài, thể hiện được cảm xúc, suy nghĩ của nhân vật qua giọng đọc."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả cây đa, nhận biết được vẻ đẹp của cây đa và vẻ đẹp của làng quê Việt Nam qua lời miêu tả. Hiểu tình cảm yêu thương, gắn bó tha thiết của tác giả đối với cây đa, đối với quê hương qua những kỉ niệm được nhắc n…",
+              "requirement": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả cây đa, nhận biết được vẻ đẹp của cây đa và vẻ đẹp của làng quê Việt Nam qua lời miêu tả. Hiểu tình cảm yêu thương, gắn bó tha thiết của tác giả đối với cây đa, đối với quê hương qua những kỉ niệm được nhắc nhớ trong bài."
+            },
+            {
+              "name": "Biết thể hiện tình cảm, cảm xúc trước những cảnh vật thân thuộc của quê hương, biết đồng cảm với tình yêu quê hương của nhân vật trong tác phẩm nghệ thuật hoặc của mọi người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Trạng ngữ chỉ phương tiện",
+          "knowledge": [
+            {
+              "name": "Nhận biết được trạng ngữ chỉ phương tiện của câu, hiểu trạng ngữ chỉ phương tiện bổ sung thông tin về phương tiện của sự việc được nổi đến trong câu."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu cách viết bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Nhận biết được cách viết bài văn tả cây cối: bố cục bài văn, trình tự miêu tả cây (miêu là đặc điểm từng bộ phận của cây,...)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Bước mùa xuân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Bước mùa xuân."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bước mùa xuân",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Bước mùa xuân , biết nhấn giọng vào những từ ngữ cần thiết để thể hiện cảm xúc trước vẻ đẹp của cảnh vật khi đất trời đang chuyển dần sang mùa xuân."
+            },
+            {
+              "name": "Nhận biết được vẻ đẹp của cảnh vật trong mùa xuân gắn với thời gian, không gian (địa điểm) cụ thể; bước đầu hiểu được những cảm nhận tinh tế của tác giả qua những sự đổi thay của cảnh vật khi mùa xuân đang tới; thấy được tình yêu thiên nhiên, tình yêu…",
+              "requirement": "Nhận biết được vẻ đẹp của cảnh vật trong mùa xuân gắn với thời gian, không gian (địa điểm) cụ thể; bước đầu hiểu được những cảm nhận tinh tế của tác giả qua những sự đổi thay của cảnh vật khi mùa xuân đang tới; thấy được tình yêu thiên nhiên, tình yêu quê hương, làng cảnh Việt Nam mà tác giả gửi gắm qua tác phẩm."
+            },
+            {
+              "name": "Biết rung động trước những cảnh đẹp của quê hương, đất nước, biết bày tỏ tình cảm, cảm xúc của mình đối với quê hương."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm hiểu các viết bài văn miêu tả cây cối (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được cách viết bài văn miêu tả cây cối (cấu tạo bài văn, trình tự miêu tả,...)."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Những miền quê yêu dấu",
+          "knowledge": [
+            {
+              "name": "Nói theo chủ đề Những miền quê yêu dấu, nếu được những hình ảnh đặc sắc, tiêu biểu về quê hương"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 29",
+      "lessons": [
+        {
+          "name": "Bài 19: Đi hội chùa Hương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Đi hội chùa Hương."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Đi hội chùa Hương",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Đi hội chùa Hương , biết nhấn giọng vào những từ ngữ thể hiện vẻ đẹp của chùa Hương thơ mộng, thể hiện cảm xúc của người đi hội trước cảnh đẹp và không khí lễ hội ở chùa Hương."
+            },
+            {
+              "name": "Nhận biết được vẻ đẹp của chùa Hương qua cảnh vật thiên nhiên (có hoa lá, có hương thơm, có âm thanh của tiếng nhạc, lời ca...), qua không khí lễ hội (đông vui, tấp nập....), qua ý nghĩa của lễ hội (để lễ Phật, để ngắm cảnh đẹp đất nước, để trao gửi yê…",
+              "requirement": "Nhận biết được vẻ đẹp của chùa Hương qua cảnh vật thiên nhiên (có hoa lá, có hương thơm, có âm thanh của tiếng nhạc, lời ca...), qua không khí lễ hội (đông vui, tấp nập....), qua ý nghĩa của lễ hội (để lễ Phật, để ngắm cảnh đẹp đất nước, để trao gửi yêu thương....)."
+            },
+            {
+              "name": "Hiểu được những cảm xúc chân thực, niềm tự hào của tác giả đối với quê hương, đất nước."
+            },
+            {
+              "name": "Thêm yêu quý, trân trọng cảnh đẹp, lễ hội ở quê hương; biết đồng cảm với niềm vui, niềm tự hào của bạn bè và người xung quanh về cảnh đẹp quê hương."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Dấu ngoặc kép",
+          "knowledge": [
+            {
+              "name": "Biết thêm một công dụng của dấu ngoặc kép: dùng để đánh dấu tên tác phẩm (bài thơ, bài văn,...) hoặc tên tài liệu (tạp chí, báo,...); biết dùng dấu ngoặc kép đánh dấu tên tác phẩm, tài liệu khi viết."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Quan sát cây cối",
+          "knowledge": [
+            {
+              "name": "Biết quan sát cây cối để có thể lập dàn ý, viết bài văn miêu tả cây cối (ở những bài sau) được tốt hơn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Chiều ngoại ô",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Chiều ngoại ô."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chiều ngoại ô",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Chiều ngoại ô . Biết đọc diễn cảm phù hợp với lời kể, tả của nhân vật xưng “tôi” trong bài, thể hiện được cảm xúc, suy nghĩ của nhân vật qua giọng đọc."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả cảnh vật đặc trưng của vùng ngoại ô qua lời kể, tả, biểu cảm của nhân vật “tôi”."
+            },
+            {
+              "name": "Hiểu tình cảm yêu thiên nhiên, yêu quê thương, sự gắn bó sâu sắc của tác giả đối với cảnh vật quê hương qua việc cảm nhận cảnh vật bằng mọi giác quan. Biết tóm tắt hoặc nhận biết các ý trong mỗi đoạn văn."
+            },
+            {
+              "name": "Biết yêu quê hương, đất nước, biết bày tỏ tình cảm, cảm xúc của mình đối với quê hương."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện viết đoạn văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn miêu tả cây cối (cây ăn quả) có đủ mở bài, thân bài, kết bài; biết miêu tả cây theo trình tự hợp lí."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 97)",
+          "knowledge": [
+            {
+              "name": "Đọc mở rộng về chủ điểm quê hương, đất nước."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 30",
+      "lessons": [
+        {
+          "name": "Bài 21: Những cánh buồm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Những cánh buồm."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Những cánh buồm",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản Những cánh buồm . Biết đọc diễn cảm phù hợp với lời kể, tả giàu hình ảnh, giàu cảm xúc trong bài."
+            },
+            {
+              "name": "Hiểu nghĩa của từ ngữ, hình ảnh miêu tả cánh buồm qua lời văn miêu tả, biểu cảm của tác giả."
+            },
+            {
+              "name": "Hiểu được điều bài đọc muốn nói thông qua hình ảnh cánh buồm: Tình yêu, sự gắn bó với làng quê của tác giả. Cảm nhận được cảm xúc của tác giả đối với vẻ đẹp bình dị của đất nước, quê hương."
+            },
+            {
+              "name": "Biết thể hiện tình cảm, cảm xúc trước những cảnh vật của quê hương, biết đồng cảm với tình yêu quê hương của nhân vật trong tác phẩm nghệ thuật hoặc của những người xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Dấu ngoặc đơn",
+          "knowledge": [
+            {
+              "name": "Biết được công dụng của dấu ngoặc đơn; biết dùng dấu ngoặc đơn khi viết."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện viết mở bài, kết bài cho bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Biết viết đoạn mở bài, đoạn kết bài cho bài văn miêu tả cây cối (cây cho bóng mát, cây ăn quả, cây hoa,...). theo những cách khác nhau."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Cái cầu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Cái cầu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cái cầu",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Cái câu ; biết nhấn giọng vào những từ ngữ thể hiện vẻ đẹp bình dị, thân thuộc của những cái cầu cũng như vẻ đẹp của một vùng quê nông thôn yên ả; thể hiện tình cảm, cảm xúc của bạn nhỏ đối với làng quê, với người thân của…",
+              "requirement": "Đọc đúng và diễn cảm bài thơ Cái câu ; biết nhấn giọng vào những từ ngữ thể hiện vẻ đẹp bình dị, thân thuộc của những cái cầu cũng như vẻ đẹp của một vùng quê nông thôn yên ả; thể hiện tình cảm, cảm xúc của bạn nhỏ đối với làng quê, với người thân của mình."
+            },
+            {
+              "name": "Biết thêm về những cây cầu (cầu Hàm Rồng có xe lửa đi qua, cầu tre đung đưa như võng, cầu ao mẹ thường đãi đỗ,...), vẻ đẹp của những hình ảnh liên tưởng độc đáo (cầu của nhện, của chim sáo, của kiến,...)."
+            },
+            {
+              "name": "Hiểu nội dung bài thơ: ca ngợi vẻ đẹp của quê hương, thể hiện tình cảm của bạn nhỏ đối với gia đình, đối với quê hương."
+            },
+            {
+              "name": "Hiểu thêm về biện pháp so sánh, nhân hoá; biết sử dụng so sánh, nhân hoá trong câu nói (qua luyện tập sau văn bản đọc)."
+            },
+            {
+              "name": "Thêm yêu thương, gắn bó với cha mẹ, với người thân trong gia đình; yêu mến và tự hào về cảnh đẹp quê hương."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Biết lập dàn ý cho bài văn miêu tả cây cối."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện: Về quê ngoại",
+          "knowledge": [
+            {
+              "name": "Nghe – hiểu và kể lại được câu chuyện Về quê ngoại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 31",
+      "lessons": [
+        {
+          "name": "Bài 23: Đường đi Sa Pa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Đường đi Sa Pa."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Đường đi Sa Pa",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài đọc Đường đi Sa Pa . Biết đọc diễn cảm phù hợp với lời kể, tả giàu hình ảnh, giàu cảm xúc trong bài."
+            },
+            {
+              "name": "Hiểu nghĩa của từ ngữ, hình ảnh miêu tả vẻ đẹp của Sa Pa qua lời văn miêu tả, biểu cảm của tác giả."
+            },
+            {
+              "name": "Hiểu được điều tác giả muốn nói thông qua bài đọc: vẻ đẹp của thiên nhiên đất nước và tình yêu của tác giả dành cho đất nước."
+            },
+            {
+              "name": "Biết thể hiện tình cảm, cảm xúc trước những cảnh đẹp của quê hương, đất nước."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập viết tên cơ quan, tổ chức",
+          "knowledge": [
+            {
+              "name": "Ôn lại quy tắc viết hoa tên cơ quan, tổ chức."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Biết viết bài văn miêu tả cây cối."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Quê ngoại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Quê ngoại."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Quê ngoại",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Quê ngoại . Biết đọc diễn cảm thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện; biết ngắt, nghỉ hơi sau dấu câu."
+            },
+            {
+              "name": "Nhận biết được đặc điểm của nhân vật thể hiện qua các từ ngủ, các câu trong bài đọc. Nhận biết được ý chính của mỗi đoạn trong bài."
+            },
+            {
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Chúng ta ai ai cũng có quê hương. Những kỉ niệm về quê hương bao giờ cũng rất đẹp. Đặc biệt khi ta đi xa thì nỗi nhớ quê hương càng da diết."
+            },
+            {
+              "name": "Biết trận trọng những vẻ đẹp của quê hương."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Củng cố kiến thức viết bài văn miêu tả cây cối. Học được điều hay từ bài viết của bạn. Nhận ra lỗi trong bài của mình và tự sửa theo góp ý của thầy cô."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 111)",
+          "knowledge": [
+            {
+              "name": "Biết chia sẻ với bạn những điều thú vị trong bài thơ (hoặc bài ca dao) về quê hương, đất nước mà em đã đọc. Biết ghi chép những thông tin cơ bản về bài thơ (ca dao) vào phiếu đọc sách."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 32",
+      "lessons": [
+        {
+          "name": "Bài 25: Khu bảo tồn động vật hoang dã Ngô-rông-gô-rô",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Khu bảo tồn động vật hoang dã Ngô-rông-gô-rô."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Khu bảo tồn động vật hoang dã Ngô-rông-gô-rô",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Khu bảo tồn động vật hoang dã Ngô-rông-gô-nô."
+            },
+            {
+              "name": "Nhận biết được thông tinh chính trong bài. Hiểu nghĩa của các chi tiết, hình ảnh miêu tả cảnh vật. Nhận biết được ý chính của mỗi đoạn trong bài."
+            },
+            {
+              "name": "Hiểu được điều tác giả muốn nói thông qua bài đọc: Bài đọc giới thiệu về khu bảo tồn động vật hoang dã Ngô-rông-ngô-rô thuộc châu Phi, nơi đây có rất nhiều loài động vật quý hiếm, chúng được sinh sống tự do và hoàn toàn không sợ bị săn bắn."
+            },
+            {
+              "name": "Có ý thức bảo vệ môi trường sống của động vật."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Lựa chọn từ ngữ",
+          "knowledge": [
+            {
+              "name": "Biết lựa chọn từ ngữ để biểu đạt nghĩa."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn tưởng tượng",
+          "knowledge": [
+            {
+              "name": "Biết lập dàn ý đoạn văn tưởng tượng dựa vào câu chuyện đã nghe, đã đọc."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Ngôi nhà của yêu thương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Ngôi nhà của yêu thương."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ngôi nhà của yêu thương",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm văn bản – lá thư Ngôi nhà của yêu thương , biết nhấn giọng vào những từ ngữ cần thiết thể hiện cảm xúc, những câu nói thể hiện sự quan tâm của người viết thư."
+            },
+            {
+              "name": "Nhận biết được nội dung bức thư: Sự yêu thương, thấu hiểu, sẻ chia của tác giả bức thư – bạn Lương Thanh Bình – đối với những bạn nhỏ không nhà trên Trái Đất. Qua đó, người viết thể hiện ước muốn cháy bỏng của mình về một thế giới hòa bình, ấm no cho t…",
+              "requirement": "Nhận biết được nội dung bức thư: Sự yêu thương, thấu hiểu, sẻ chia của tác giả bức thư – bạn Lương Thanh Bình – đối với những bạn nhỏ không nhà trên Trái Đất. Qua đó, người viết thể hiện ước muốn cháy bỏng của mình về một thế giới hòa bình, ấm no cho trẻ em, nơi mà tất cả trẻ em đều có nhà để ở, nơi không có bom đạn, chiến tranh."
+            },
+            {
+              "name": "Biết yêu thương và chia sẻ với những hoàn cảnh khó khăn của trẻ em trên toàn thế giới; hiểu và phần nào xác định được trách nhiệm của bản thân đối với những vấn đề chung toàn cầu: vấn đề nhà ở, vấn đề hoà bình, vấn đề bảo vệ động vật,..."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết đoạn văn tưởng tượng",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm về cách viết bài văn tưởng tượng, biết được ưu, nhược điểm trong bài của bạn và của mình, biết tham gia sửa lỗi chung, biết tự sửa lỗi ở bài viết của mình."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Chung tay bảo vệ động vật",
+          "knowledge": [
+            {
+              "name": "Trình bày được quan điểm cá nhân về những cách bảo vệ động vật. Biết sử dụng lí lẽ để bảo vệ ý kiến của mình hoặc tranh luận với bạn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 33",
+      "lessons": [
+        {
+          "name": "Bài 27: Băng tan",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Băng tan."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Băng tan",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Băng tan . Biết đọc diễn cảm phù hợp với lời kể, lời miêu tả."
+            },
+            {
+              "name": "Nhận biết được thông tin chính trong bài. Hiểu nghĩa của các chi tiết, hình ảnh miêu tả. Nhận biết được ý chính của mỗi đoạn trong bài"
+            },
+            {
+              "name": "Hiểu được điều tác giả muốn nói thông qua văn bản: Con người cần chung tay bảo vệ môi trường để thoát khỏi những thảm hoạ do băng tan"
+            },
+            {
+              "name": "Có ý thức bảo vệ, giữ gìn môi trường."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập lựa chọn từ ngữ",
+          "knowledge": [
+            {
+              "name": "Hiểu nghĩa và biết sử dụng một số từ Hán Việt phù hợp với ngữ cảnh."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn tưởng tượng (trang 122)",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn kết thúc khác cho một câu chuyện đã đọc, đã nghe."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Chuyến du lịch thú vị",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Chuyến du lịch thú vị."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chuyến du lịch thú vị",
+          "knowledge": [
+            {
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Chuyến du lịch thú vị . Biết đọc diễn cảm phù hợp với lời kể, lời đối thoại của các nhân vật trong bải."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả vẻ đẹp của tháp Ép-phen qua lời đối thoại của các nhân vật."
+            },
+            {
+              "name": "Cảm nhận được thái độ trân trọng của tác giả đối với nước Pháp, với thủ đô Pa-ri. Nhận biết được ý chính của mỗi đoạn trong bài."
+            },
+            {
+              "name": "Có nhu cầu học hỏi, tìm hiểu văn hoá của các quốc gia trên thế giới."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Hướng dẫn cách viết thư",
+          "knowledge": [
+            {
+              "name": "Biết được cách viết thư điện tử, gửi tệp (file) đính kèm."
+            }
+          ]
+        },
+        {
+          "name": "Đọc mở rộng (trang 126)",
+          "knowledge": [
+            {
+              "name": "Đọc mở rộng được bài viết về một số công trình kiến trúc nổi tiếng trên thế giới."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 34",
+      "lessons": [
+        {
+          "name": "Bài 29: Lễ hội ở Nhật Bản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Lễ hội ở Nhật Bản."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Lễ hội ở Nhật Bản",
+          "knowledge": [
+            {
+              "name": "Đọc đúng bài Lễ hội ở Nhật Bản, biết nhấn giọng vào những từ ngữ thể hiện thông tin quan trọng về lễ hội ở Nhật Bản, thể hiện niềm tự hào của các bạn nhỏ Nhật Bản về lễ hội trên đất nước mình."
+            },
+            {
+              "name": "Biết được một số lễ hội đặc trưng của Nhật Bản (về thời gian tổ chức lễ hội, ý nghĩa của lễ hội, các hoạt động diễn ra trong lễ hội,...); thấy được vẻ đẹp của một đất nước từ sự quan tâm, yêu thương của toàn xã hội dành cho thiếu nhi. Hiếu điều tác giả…",
+              "requirement": "Biết được một số lễ hội đặc trưng của Nhật Bản (về thời gian tổ chức lễ hội, ý nghĩa của lễ hội, các hoạt động diễn ra trong lễ hội,...); thấy được vẻ đẹp của một đất nước từ sự quan tâm, yêu thương của toàn xã hội dành cho thiếu nhi. Hiếu điều tác giả muốn nói qua thông tin về một số lễ hội ở Nhật Bản."
+            },
+            {
+              "name": "Thêm yêu lễ hội, yêu truyền thống văn hoá của quê hương; ham mê đọc sách báo để hiểu biết thêm về phong tục, tập quán, về thiên nhiên và cuộc sống tươi đẹp của các quốc gia trên thế giới."
+            },
+            {
+              "name": "Phát triển óc tưởng tượng, thể hiện ước mơ trong sáng của bản thân."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về dấu câu",
+          "knowledge": [
+            {
+              "name": "Luyện tập sử dụng các dấu câu đã học theo công dụng cụ thể: dấu gạch ngang để đánh dấu các ý liệt kê và nối từ ngữ trong một liên danh; dấu ngoặc kép để đánh dấu tên tác phẩm hoặc tài liệu; dấu ngoặc đơn để đánh dấu phần chú thích."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết thư",
+          "knowledge": [
+            {
+              "name": "Biết thực hành viết thư điện tử trong tình huống cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Ngày hội",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Ngày hội."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ngày hội",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm bài thơ Ngày hội , giọng đọc hào hứng, vui tươi, biết nhấn giọng ở những chỗ thể hiện cảm xúc, biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ."
+            },
+            {
+              "name": "Nhận biết và hiểu được các hình ảnh thơ, hiểu được nội dung và thông điệp tác giả muốn nói qua bài thơ."
+            },
+            {
+              "name": "Có ý thức chung tay bảo vệ môi trường và xây dựng thế giới hoà bình."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết giấy mời",
+          "knowledge": [
+            {
+              "name": "Biết viết giấy mời theo mẫu."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Cuộc sống xanh",
+          "knowledge": [
+            {
+              "name": "Biết kể lại một việc đã tham gia góp phần giữ môi trường sống xanh, sạch, đẹp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 35",
+      "lessons": [
+        {
+          "name": "Ôn tập và đánh giá cuối năm học",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập và đánh giá cuối năm học."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 1, 2 (trang 134, 135, 136)",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm các văn bản truyện, kịch, thơ, văn bản miêu tả được học: nhấn giọng đúng từ ngữ, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 90 tiếng trong 1 phút. Đọc thầm, đọc lướt nhanh hơn lớp 3. Biết sử dụng từ điển học sin…",
+              "requirement": "Đọc đúng và diễn cảm các văn bản truyện, kịch, thơ, văn bản miêu tả được học: nhấn giọng đúng từ ngữ, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 90 tiếng trong 1 phút. Đọc thầm, đọc lướt nhanh hơn lớp 3. Biết sử dụng từ điển học sinh để tìm từ và nghĩa của tủ ngữ trong bài đọc. Biết ghi vào phiếu đọc sách (hoặc sổ tay, vở ghi chép) những chi tiết, nội dung hữu ích cho mình."
+            },
+            {
+              "name": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác…",
+              "requirement": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác giả muốn nêu ra trong văn bản)."
+            },
+            {
+              "name": "Nhận biết được đặc điểm, tính cách của nhân vật thể hiện qua các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại của các n…",
+              "requirement": "Nhận biết được đặc điểm, tính cách của nhân vật thể hiện qua các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại của các nhân vật trong văn bản truyện hoặc kịch. Hiểu tác dụng của biện pháp nhân hoá."
+            },
+            {
+              "name": "Nêu được suy nghĩ, tình cảm của bản thân về nội dung, ý nghĩa của văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hay cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống c…",
+              "requirement": "Nêu được suy nghĩ, tình cảm của bản thân về nội dung, ý nghĩa của văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hay cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống của nhân vật trong văn bản."
+            },
+            {
+              "name": "Đọc hiểu văn bản thông tin: Nhận biết được những thông tin chính của văn bản. Tóm tắt được văn bản đã đọc. Nhận biết được đặc điểm của một số loại văn bản thông tin thông dụng, đơn giản (văn bản chỉ dẫn các bước thực hiện công việc hoặc cách làm cách s…",
+              "requirement": "Đọc hiểu văn bản thông tin: Nhận biết được những thông tin chính của văn bản. Tóm tắt được văn bản đã đọc. Nhận biết được đặc điểm của một số loại văn bản thông tin thông dụng, đơn giản (văn bản chỉ dẫn các bước thực hiện công việc hoặc cách làm cách sử dụng một sản phẩm; thư, đơn, báo cáo công việc). Nhận biết bố cục của văn bản: phần đầu, phần giữa (phần chính), phần cuối. Nhận biết được thông tin của văn bản qua hình ảnh, số liệu... Nêu được vấn đề gợi ra từ văn bản có ý nghĩa đối với bản thân hay cộng đồng."
+            },
+            {
+              "name": "Viết được đoạn văn nêu tình cảm, cảm xúc của bản thân về một nhân vật trong văn học hoặc một người gần gũi, thân thiết. Viết được bài văn miêu tả con vật hoặc miêu tả cây cối.Viết được bài văn kể lại một câu chuyện đã nghe, đã đọc... Bước đầu biết viết…",
+              "requirement": "Viết được đoạn văn nêu tình cảm, cảm xúc của bản thân về một nhân vật trong văn học hoặc một người gần gũi, thân thiết. Viết được bài văn miêu tả con vật hoặc miêu tả cây cối.Viết được bài văn kể lại một câu chuyện đã nghe, đã đọc... Bước đầu biết viết theo các bước: xác định nội dung viết; quan sát và tìm tư liệu để tìm ý và lập dàn ý; viết được đoạn văn/ bài văn theo dàn ý đã lập; chỉnh sửa bài văn/ đoạn văn (về bố cục, dùng từ, đặt câu, chính tả)."
+            },
+            {
+              "name": "Biết nói theo đề tài phù hợp chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tài, thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ...)…",
+              "requirement": "Biết nói theo đề tài phù hợp chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tài, thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ...). Kể lại được sự việc đã tham gia và biết chia sẻ cảm xúc, suy nghĩ về sự việc đó. Trình bày những lí lẽ để củng cố một ý kiến hoặc nhận định về một vấn đề gần gũi với đời sống. Nghe và hiểu chủ đề, những chi tiết quan trọng trong câu chuyện, bước đầu kết hợp nghe và ghi lại những nội dung quan trọng khi nghe ý kiến của người khác. Biết tuân thủ quy tắc luân phiên lượt lời, tập trung vào vấn đề trao đổi, thảo luận. Biết đóng góp ý kiến trong quá trình trao đổi thảo luận."
+            },
+            {
+              "name": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tủ và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ đơn giản và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện…",
+              "requirement": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tủ và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ đơn giản và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài học. Nhận biết câu và các thành phần chủ ngữ, vị ngữ, trạng ngữ của câu. Biết sử dụng đầu gạch ngang dấu gạch nối.... Nhận biết đặc điểm và hiểu tác dụng của biện pháp nhân hoá. Nhận biết được câu chủ đề của đoạn văn, cấu trúc của văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 3, 4 (trang 136, 137, 138)",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm các văn bản truyện, kịch, thơ, văn bản miêu tả được học: nhấn giọng đúng từ ngữ, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 90 tiếng trong 1 phút. Đọc thầm, đọc lướt nhanh hơn lớp 3. Biết sử dụng từ điển học sin…",
+              "requirement": "Đọc đúng và diễn cảm các văn bản truyện, kịch, thơ, văn bản miêu tả được học: nhấn giọng đúng từ ngữ, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 90 tiếng trong 1 phút. Đọc thầm, đọc lướt nhanh hơn lớp 3. Biết sử dụng từ điển học sinh để tìm từ và nghĩa của tủ ngữ trong bài đọc. Biết ghi vào phiếu đọc sách (hoặc sổ tay, vở ghi chép) những chi tiết, nội dung hữu ích cho mình."
+            },
+            {
+              "name": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác…",
+              "requirement": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác giả muốn nêu ra trong văn bản)."
+            },
+            {
+              "name": "Nhận biết được đặc điểm, tính cách của nhân vật thể hiện qua các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại của các n…",
+              "requirement": "Nhận biết được đặc điểm, tính cách của nhân vật thể hiện qua các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại của các nhân vật trong văn bản truyện hoặc kịch. Hiểu tác dụng của biện pháp nhân hoá."
+            },
+            {
+              "name": "Nêu được suy nghĩ, tình cảm của bản thân về nội dung, ý nghĩa của văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hay cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống c…",
+              "requirement": "Nêu được suy nghĩ, tình cảm của bản thân về nội dung, ý nghĩa của văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hay cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống của nhân vật trong văn bản."
+            },
+            {
+              "name": "Đọc hiểu văn bản thông tin: Nhận biết được những thông tin chính của văn bản. Tóm tắt được văn bản đã đọc. Nhận biết được đặc điểm của một số loại văn bản thông tin thông dụng, đơn giản (văn bản chỉ dẫn các bước thực hiện công việc hoặc cách làm cách s…",
+              "requirement": "Đọc hiểu văn bản thông tin: Nhận biết được những thông tin chính của văn bản. Tóm tắt được văn bản đã đọc. Nhận biết được đặc điểm của một số loại văn bản thông tin thông dụng, đơn giản (văn bản chỉ dẫn các bước thực hiện công việc hoặc cách làm cách sử dụng một sản phẩm; thư, đơn, báo cáo công việc). Nhận biết bố cục của văn bản: phần đầu, phần giữa (phần chính), phần cuối. Nhận biết được thông tin của văn bản qua hình ảnh, số liệu... Nêu được vấn đề gợi ra từ văn bản có ý nghĩa đối với bản thân hay cộng đồng."
+            },
+            {
+              "name": "Viết được đoạn văn nêu tình cảm, cảm xúc của bản thân về một nhân vật trong văn học hoặc một người gần gũi, thân thiết. Viết được bài văn miêu tả con vật hoặc miêu tả cây cối.Viết được bài văn kể lại một câu chuyện đã nghe, đã đọc... Bước đầu biết viết…",
+              "requirement": "Viết được đoạn văn nêu tình cảm, cảm xúc của bản thân về một nhân vật trong văn học hoặc một người gần gũi, thân thiết. Viết được bài văn miêu tả con vật hoặc miêu tả cây cối.Viết được bài văn kể lại một câu chuyện đã nghe, đã đọc... Bước đầu biết viết theo các bước: xác định nội dung viết; quan sát và tìm tư liệu để tìm ý và lập dàn ý; viết được đoạn văn/ bài văn theo dàn ý đã lập; chỉnh sửa bài văn/ đoạn văn (về bố cục, dùng từ, đặt câu, chính tả)."
+            },
+            {
+              "name": "Biết nói theo đề tài phù hợp chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tài, thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ...)…",
+              "requirement": "Biết nói theo đề tài phù hợp chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tài, thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ...). Kể lại được sự việc đã tham gia và biết chia sẻ cảm xúc, suy nghĩ về sự việc đó. Trình bày những lí lẽ để củng cố một ý kiến hoặc nhận định về một vấn đề gần gũi với đời sống. Nghe và hiểu chủ đề, những chi tiết quan trọng trong câu chuyện, bước đầu kết hợp nghe và ghi lại những nội dung quan trọng khi nghe ý kiến của người khác. Biết tuân thủ quy tắc luân phiên lượt lời, tập trung vào vấn đề trao đổi, thảo luận. Biết đóng góp ý kiến trong quá trình trao đổi thảo luận."
+            },
+            {
+              "name": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tủ và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ đơn giản và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện…",
+              "requirement": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tủ và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ đơn giản và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài học. Nhận biết câu và các thành phần chủ ngữ, vị ngữ, trạng ngữ của câu. Biết sử dụng đầu gạch ngang dấu gạch nối.... Nhận biết đặc điểm và hiểu tác dụng của biện pháp nhân hoá. Nhận biết được câu chủ đề của đoạn văn, cấu trúc của văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 5 (trang 138)",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm các văn bản truyện, kịch, thơ, văn bản miêu tả được học: nhấn giọng đúng từ ngữ, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 90 tiếng trong 1 phút. Đọc thầm, đọc lướt nhanh hơn lớp 3. Biết sử dụng từ điển học sin…",
+              "requirement": "Đọc đúng và diễn cảm các văn bản truyện, kịch, thơ, văn bản miêu tả được học: nhấn giọng đúng từ ngữ, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 90 tiếng trong 1 phút. Đọc thầm, đọc lướt nhanh hơn lớp 3. Biết sử dụng từ điển học sinh để tìm từ và nghĩa của tủ ngữ trong bài đọc. Biết ghi vào phiếu đọc sách (hoặc sổ tay, vở ghi chép) những chi tiết, nội dung hữu ích cho mình."
+            },
+            {
+              "name": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác…",
+              "requirement": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác giả muốn nêu ra trong văn bản)."
+            },
+            {
+              "name": "Nhận biết được đặc điểm, tính cách của nhân vật thể hiện qua các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại của các n…",
+              "requirement": "Nhận biết được đặc điểm, tính cách của nhân vật thể hiện qua các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại của các nhân vật trong văn bản truyện hoặc kịch. Hiểu tác dụng của biện pháp nhân hoá."
+            },
+            {
+              "name": "Nêu được suy nghĩ, tình cảm của bản thân về nội dung, ý nghĩa của văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hay cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống c…",
+              "requirement": "Nêu được suy nghĩ, tình cảm của bản thân về nội dung, ý nghĩa của văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hay cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống của nhân vật trong văn bản."
+            },
+            {
+              "name": "Đọc hiểu văn bản thông tin: Nhận biết được những thông tin chính của văn bản. Tóm tắt được văn bản đã đọc. Nhận biết được đặc điểm của một số loại văn bản thông tin thông dụng, đơn giản (văn bản chỉ dẫn các bước thực hiện công việc hoặc cách làm cách s…",
+              "requirement": "Đọc hiểu văn bản thông tin: Nhận biết được những thông tin chính của văn bản. Tóm tắt được văn bản đã đọc. Nhận biết được đặc điểm của một số loại văn bản thông tin thông dụng, đơn giản (văn bản chỉ dẫn các bước thực hiện công việc hoặc cách làm cách sử dụng một sản phẩm; thư, đơn, báo cáo công việc). Nhận biết bố cục của văn bản: phần đầu, phần giữa (phần chính), phần cuối. Nhận biết được thông tin của văn bản qua hình ảnh, số liệu... Nêu được vấn đề gợi ra từ văn bản có ý nghĩa đối với bản thân hay cộng đồng."
+            },
+            {
+              "name": "Viết được đoạn văn nêu tình cảm, cảm xúc của bản thân về một nhân vật trong văn học hoặc một người gần gũi, thân thiết. Viết được bài văn miêu tả con vật hoặc miêu tả cây cối.Viết được bài văn kể lại một câu chuyện đã nghe, đã đọc... Bước đầu biết viết…",
+              "requirement": "Viết được đoạn văn nêu tình cảm, cảm xúc của bản thân về một nhân vật trong văn học hoặc một người gần gũi, thân thiết. Viết được bài văn miêu tả con vật hoặc miêu tả cây cối.Viết được bài văn kể lại một câu chuyện đã nghe, đã đọc... Bước đầu biết viết theo các bước: xác định nội dung viết; quan sát và tìm tư liệu để tìm ý và lập dàn ý; viết được đoạn văn/ bài văn theo dàn ý đã lập; chỉnh sửa bài văn/ đoạn văn (về bố cục, dùng từ, đặt câu, chính tả)."
+            },
+            {
+              "name": "Biết nói theo đề tài phù hợp chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tài, thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ...)…",
+              "requirement": "Biết nói theo đề tài phù hợp chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tài, thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ...). Kể lại được sự việc đã tham gia và biết chia sẻ cảm xúc, suy nghĩ về sự việc đó. Trình bày những lí lẽ để củng cố một ý kiến hoặc nhận định về một vấn đề gần gũi với đời sống. Nghe và hiểu chủ đề, những chi tiết quan trọng trong câu chuyện, bước đầu kết hợp nghe và ghi lại những nội dung quan trọng khi nghe ý kiến của người khác. Biết tuân thủ quy tắc luân phiên lượt lời, tập trung vào vấn đề trao đổi, thảo luận. Biết đóng góp ý kiến trong quá trình trao đổi thảo luận."
+            },
+            {
+              "name": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tủ và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ đơn giản và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện…",
+              "requirement": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tủ và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ đơn giản và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài học. Nhận biết câu và các thành phần chủ ngữ, vị ngữ, trạng ngữ của câu. Biết sử dụng đầu gạch ngang dấu gạch nối.... Nhận biết đặc điểm và hiểu tác dụng của biện pháp nhân hoá. Nhận biết được câu chủ đề của đoạn văn, cấu trúc của văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Tiết 6, 7 (trang 139, 140, 141)",
+          "knowledge": [
+            {
+              "name": "Đọc đúng và diễn cảm các văn bản truyện, kịch, thơ, văn bản miêu tả được học: nhấn giọng đúng từ ngữ, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 90 tiếng trong 1 phút. Đọc thầm, đọc lướt nhanh hơn lớp 3. Biết sử dụng từ điển học sin…",
+              "requirement": "Đọc đúng và diễn cảm các văn bản truyện, kịch, thơ, văn bản miêu tả được học: nhấn giọng đúng từ ngữ, thể hiện được cảm xúc qua giọng đọc.... Tốc độ đọc khoảng 80 – 90 tiếng trong 1 phút. Đọc thầm, đọc lướt nhanh hơn lớp 3. Biết sử dụng từ điển học sinh để tìm từ và nghĩa của tủ ngữ trong bài đọc. Biết ghi vào phiếu đọc sách (hoặc sổ tay, vở ghi chép) những chi tiết, nội dung hữu ích cho mình."
+            },
+            {
+              "name": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác…",
+              "requirement": "Hiểu nội dung bài đọc (nhận biết được một số chi tiết và nội dung chính, những thông tin chính của bài đọc, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý, hướng dẫn). Biết tóm tắt văn bản, nêu được chủ đề của văn bản (vấn đề chủ yếu mà tác giả muốn nêu ra trong văn bản)."
+            },
+            {
+              "name": "Nhận biết được đặc điểm, tính cách của nhân vật thể hiện qua các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại của các n…",
+              "requirement": "Nhận biết được đặc điểm, tính cách của nhân vật thể hiện qua các từ ngữ miêu tả hình dáng, điệu bộ, hành động.... Nhận biết mối quan hệ giữa các nhân vật trong câu chuyện thể hiện qua cách xưng hô. Nhận biết được hình ảnh trong thơ, lời thoại của các nhân vật trong văn bản truyện hoặc kịch. Hiểu tác dụng của biện pháp nhân hoá."
+            },
+            {
+              "name": "Nêu được suy nghĩ, tình cảm của bản thân về nội dung, ý nghĩa của văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hay cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống c…",
+              "requirement": "Nêu được suy nghĩ, tình cảm của bản thân về nội dung, ý nghĩa của văn bản, biết giải thích vì sao mình yêu thích văn bản, ý nghĩa của văn bản đối với bản thân hay cộng đồng, nêu được cách ứng xử của bản thân khi gặp tình huống tương tự như tình huống của nhân vật trong văn bản."
+            },
+            {
+              "name": "Đọc hiểu văn bản thông tin: Nhận biết được những thông tin chính của văn bản. Tóm tắt được văn bản đã đọc. Nhận biết được đặc điểm của một số loại văn bản thông tin thông dụng, đơn giản (văn bản chỉ dẫn các bước thực hiện công việc hoặc cách làm cách s…",
+              "requirement": "Đọc hiểu văn bản thông tin: Nhận biết được những thông tin chính của văn bản. Tóm tắt được văn bản đã đọc. Nhận biết được đặc điểm của một số loại văn bản thông tin thông dụng, đơn giản (văn bản chỉ dẫn các bước thực hiện công việc hoặc cách làm cách sử dụng một sản phẩm; thư, đơn, báo cáo công việc). Nhận biết bố cục của văn bản: phần đầu, phần giữa (phần chính), phần cuối. Nhận biết được thông tin của văn bản qua hình ảnh, số liệu... Nêu được vấn đề gợi ra từ văn bản có ý nghĩa đối với bản thân hay cộng đồng."
+            },
+            {
+              "name": "Viết được đoạn văn nêu tình cảm, cảm xúc của bản thân về một nhân vật trong văn học hoặc một người gần gũi, thân thiết. Viết được bài văn miêu tả con vật hoặc miêu tả cây cối.Viết được bài văn kể lại một câu chuyện đã nghe, đã đọc... Bước đầu biết viết…",
+              "requirement": "Viết được đoạn văn nêu tình cảm, cảm xúc của bản thân về một nhân vật trong văn học hoặc một người gần gũi, thân thiết. Viết được bài văn miêu tả con vật hoặc miêu tả cây cối.Viết được bài văn kể lại một câu chuyện đã nghe, đã đọc... Bước đầu biết viết theo các bước: xác định nội dung viết; quan sát và tìm tư liệu để tìm ý và lập dàn ý; viết được đoạn văn/ bài văn theo dàn ý đã lập; chỉnh sửa bài văn/ đoạn văn (về bố cục, dùng từ, đặt câu, chính tả)."
+            },
+            {
+              "name": "Biết nói theo đề tài phù hợp chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tài, thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ...)…",
+              "requirement": "Biết nói theo đề tài phù hợp chủ điểm được học: nói rõ ràng, tập trung vào mục đích và để tài, thể hiện được thái độ tự tin, biết kết hợp cử chỉ, điệu bộ để tăng hiệu quả giao tiếp (có thể kết hợp sử dụng các phương tiện hỗ trợ như tranh ảnh, sơ đồ...). Kể lại được sự việc đã tham gia và biết chia sẻ cảm xúc, suy nghĩ về sự việc đó. Trình bày những lí lẽ để củng cố một ý kiến hoặc nhận định về một vấn đề gần gũi với đời sống. Nghe và hiểu chủ đề, những chi tiết quan trọng trong câu chuyện, bước đầu kết hợp nghe và ghi lại những nội dung quan trọng khi nghe ý kiến của người khác. Biết tuân thủ quy tắc luân phiên lượt lời, tập trung vào vấn đề trao đổi, thảo luận. Biết đóng góp ý kiến trong quá trình trao đổi thảo luận."
+            },
+            {
+              "name": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tủ và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ đơn giản và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện…",
+              "requirement": "Nhận biết được quy tắc viết hoa tên riêng của cơ quan, tổ chức. Nhận biết công dụng của từ điển, biết cách tìm tủ và nghĩa của từ trong từ điển. Bước đầu hiểu nghĩa của một số thành ngữ đơn giản và nghĩa của một số yếu tố Hán Việt thông dụng xuất hiện trong bài học. Nhận biết câu và các thành phần chủ ngữ, vị ngữ, trạng ngữ của câu. Biết sử dụng đầu gạch ngang dấu gạch nối.... Nhận biết đặc điểm và hiểu tác dụng của biện pháp nhân hoá. Nhận biết được câu chủ đề của đoạn văn, cấu trúc của văn bản."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "hoa-hoc",
+  "grade": 9,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chương 6: Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại",
+      "lessons": [
+        {
+          "name": "Bài 18: Tính chất chung của kim loại",
+          "knowledge": [
+            {
+              "name": "Nêu được tính chất vật lí của kim loại."
+            },
+            {
+              "name": "Trình bày được tính chất hóa học cơ bản của kim loại: Tác dụng với phi kim (oxygen, lưu huỳnh, chlorine), nước hoặc hơi nước, dung dịch hydrochloric acid, dung dịch muối."
+            },
+            {
+              "name": "Mô tả được một số khác biệt về tính chất giữa các kim loại thông dụng (nhôm, sắt, vàng,...)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Dãy hoạt động hoá học",
+          "knowledge": [
+            {
+              "name": "Tiến hành được một số thí nghiệm hoặc mô tả được thí nghiệm (qua hình vẽ hoặc học liệu điện tử thí nghiệm) khi cho kim loại tiếp xúc với nước, ydrochloric acid,..."
+            },
+            {
+              "name": "Nêu được dãy hoạt động hoá học (K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au)."
+            },
+            {
+              "name": "Trình bày được ý nghĩa của dãy hoạt động hoá học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Tách kim loại và việc sử dụng hợp kim",
+          "knowledge": [
+            {
+              "name": "Nêu được phương pháp tách kim loại theo mức độ hoạt động hóa học của chúng."
+            },
+            {
+              "name": "Trình bày được quá trình tách một số kim loại có nhiều ứng dụng như:"
+            },
+            {
+              "name": "+ Tách sắt ra khỏi iron (III) oxide bởi carbon oxide;"
+            },
+            {
+              "name": "+ Tách nhôm ra khỏi aluminium oxide bởi phản ứng điện phân;"
+            },
+            {
+              "name": "+ Tách kẽm ra khỏi zinc sulfide bởi oxygen và carbon (than)."
+            },
+            {
+              "name": "Nêu được khái niệm hợp kim."
+            },
+            {
+              "name": "Giải thích vì sao trong một số trường hợp thực tiễn, kim loại được sử dụng dưới dạng hợp kim."
+            },
+            {
+              "name": "Nêu được thành phần, tính chất đặc trưng của một số hợp kim phổ biến, quan trọng, hiện đại."
+            },
+            {
+              "name": "Trình bày được các giai đoạn cơ bản của quá trình sản xuất gang; quá trình sản xuất thép."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Sự khác nhau cơ bản giữa phi kim và kim loại",
+          "knowledge": [
+            {
+              "name": "Nêu được ứng dụng của một số đơn chất phi kim thiết thực trong cuộc sống (than, lưu huỳnh, khí chlorine,…)."
+            },
+            {
+              "name": "Chỉ ra được sự khác nhau cơ bản về một số tính chất giữa phi kim và kim loại: khả năng dẫn điện, nhiệt độ nóng chảy, nhiệt độ sôi, khối lượng riêng; khả năng tạo ion dương, ion âm; phản ứng với oxygen tạo oxide acid, oxide base."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu",
+      "lessons": [
+        {
+          "name": "Bài 22: Giới thiệu về hợp chất hữu cơ",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm hợp chất hữu cơ, hóa học hữu cơ."
+            },
+            {
+              "name": "Nêu được khái niệm công thức phân tử, công thức cấu tạo và ý nghĩa của nó; đặc điểm cấu tạo hợp chất hữu cơ."
+            },
+            {
+              "name": "Phân biệt được chất vô cơ hay hữu cơ theo công thức phân tử."
+            },
+            {
+              "name": "Trình bày được sự phân loại sơ bộ hợp chất hữu cơ gồm hydrocarbon và dẫn xuất của hydrocarbon."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Alkane",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm hydrocarbon, alkane."
+            },
+            {
+              "name": "Viết được công thức cấu tạo và gọi tên được một số alkane đơn giản và thông dụng (C1 – C4)."
+            },
+            {
+              "name": "Viết được phương trình hóa học phản ứng đốt cháy của butane."
+            },
+            {
+              "name": "Tiến hành được (hoặc quan sát qua học liệu điện tử) thí nghiệm đốt cháy butane từ đó rút ra được tính chất hóa học cơ bản của alkane."
+            },
+            {
+              "name": "Trình bày được ứng dụng làm nhiên liệu của alkane trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Alkene",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về alkene."
+            },
+            {
+              "name": "Viết được công thức cấu tạo và nêu được tính chất vật lí của ethylene."
+            },
+            {
+              "name": "Trình bày được tính chất hóa học của ethylene (phản ứng cháy, phản ứng làm mất màu nước bromine, phản ứng trùng hợp). Viết được các phương trình hóa học xảy ra."
+            },
+            {
+              "name": "Tiến hành được thí nghiệm (hoặc quan sát thí nghiệm) của ethylene: phản ứng đốt cháy, phản ứng mất màu nước bromine, quan sát và giải thích được tính chất hóa học cơ bản của alkene."
+            },
+            {
+              "name": "Trình bày được một số ứng dụng của ethylene: tổng hợp ethylic alcohol, tổng hợp nhựa polyethylene (PE)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Nguồn nhiên liệu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Nguồn nhiên liệu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Ethylic aalcohol và Acetic acid",
+      "lessons": [
+        {
+          "name": "Bài 26: Ethylic alcohol",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Ethylic alcohol."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Acetic acid",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Acetic acid."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 9: Lipid. Carbohydrate. Protein. Polymer",
+      "lessons": [
+        {
+          "name": "Bài 28: Lipid",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Lipid."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Carbohydrate. Glucose và saccharose",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Carbohydrate. Glucose và saccharose."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Tinh bột và cellulose",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Tinh bột và cellulose."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Protein",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 31: Protein."
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Polymer",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 32: Polymer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 10: Khai thác tài nguyên từ vỏ trái đất",
+      "lessons": [
+        {
+          "name": "Bài 33: Sơ lược về hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 33: Sơ lược về hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Khai thác đá vôi. Công nghiệp silicate",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 34: Khai thác đá vôi. Công nghiệp silicate."
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Khai thác nhiên liệu hoá thạch. Nguồn carbon. Chu trình carbon và sự ấm lên toàn cầu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 35: Khai thác nhiên liệu hoá thạch. Nguồn carbon. Chu trình carbon và sự ấm lên toàn cầu."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

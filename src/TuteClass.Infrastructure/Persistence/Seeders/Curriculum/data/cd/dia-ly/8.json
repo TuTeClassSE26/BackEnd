@@ -1,0 +1,368 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "dia-ly",
+  "grade": 8,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Vị trí địa lí và phạm vi lãnh thổ, địa hình và khoáng sản Việt Nam",
+      "lessons": [
+        {
+          "name": "Giáo án Địa Lí 8 Bài 1: Vị trí và phạm vị lãnh thổ Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực đặc thù môn Địa lí."
+            },
+            {
+              "name": "Năng lực nhận thức khoa học địa lí:"
+            },
+            {
+              "name": "+ Trình bày được đặc điểm vị trí địa lí Việt Nam."
+            },
+            {
+              "name": "+ Phân tích ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ đối với sự hình thành đặc điểm địa lí tự nhiên Việt Nam"
+            },
+            {
+              "name": "Năng lực tìm hiểu địa lí:"
+            },
+            {
+              "name": "+ Sử dụng bản đồ vị trí Việt Nam trong khu vực Đông Nam Á để trình bày được đặc điểm vị trí địa lí, phạm vi lãnh thổ Việt Nam."
+            },
+            {
+              "name": "+Sử dụng các tranh ảnh liên quan đến tự nhiên Việt Nam để phát hiện kiến thức."
+            },
+            {
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Trả lời các câu hỏi vận dụng liên hệ giữa địa phương nơi em sinh sống và các địa phương khác."
+            },
+            {
+              "name": "1.2. Năng lực chung ."
+            },
+            {
+              "name": "Năng lực tự chủ và tự học:"
+            },
+            {
+              "name": "+ Chủ động, tích cực thực hiện các nhiệm vụ học tập tìm hiểu về vị trí địa lí, phạm vi và đặc điểm tự nhiên của Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 2: Địa hình Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực đặc thù môn Địa lí."
+            },
+            {
+              "name": "Năng lực nhận thức khoa học địa lí:"
+            },
+            {
+              "name": "+ Trình bày được một trong những đặc điểm chủ yếu của địa hình Việt Nam."
+            },
+            {
+              "name": "+ Trình bày được đặc điểm của các khu vực địa hình đồi núi, địa hìn đồng bằng, địa hình bờ biển và thềm lục địa."
+            },
+            {
+              "name": "Năng lực tìm hiểu địa lí:"
+            },
+            {
+              "name": "+ Sử dụng bản đồ để trình bày được đặc điểm địa hình Việt Nam, đặc điểm các khu vực địa hình."
+            },
+            {
+              "name": "+ Sử dụng tranh ảnh, sơ đồ, video các tài liệu liên quan phân biệt, nhận diện đặc điểm các dạng địa hình"
+            },
+            {
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức đã học để tìm hiểu đặc điểm địa hình địa phương nơi em sinh sống và các địa phương khác."
+            },
+            {
+              "name": "1.2. Năng lực chung ."
+            },
+            {
+              "name": "Năng lực tự chủ và tự học:"
+            },
+            {
+              "name": "+ Chủ động, tích cực thực hiện các nhiệm vụ học tập tìm hiểu về đặc điểm địa hình nước ta và đặc điểm các khu vực địa hình."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 3: Thực hành: Tìm hiểu về ảnh hưởng của địa hình đối với sự phân hoá tự nhiên và khai thác kinh tế",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.3. Năng lực đặc thù môn Địa lí."
+            },
+            {
+              "name": "Năng lực nhận thức khoa học địa lí:"
+            },
+            {
+              "name": "+ Tìm được ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế ở nước ta."
+            },
+            {
+              "name": "Năng lực tìm hiểu địa lí:"
+            },
+            {
+              "name": "+ Sử dụng bản đồ địa hình, tranh ảnh, sơ đồ, video để tìm ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế."
+            },
+            {
+              "name": "+ Sử dụng năng lực Internet để tìm các ví dụ về sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế."
+            },
+            {
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức đã học để làm bài báo báo thực hành."
+            },
+            {
+              "name": "1.4. Năng lực chung ."
+            },
+            {
+              "name": "Năng lực tự chủ và tự học:"
+            },
+            {
+              "name": "+ Chủ động, tích cực thực hiện các nhiệm vụ thực hành tìm các ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế ở nước ta."
+            },
+            {
+              "name": "+ Biết đánh giá được kết quả bản thân đạt được sau từng hoạt động trong bài học."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 4: Khoáng sản Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Khí hậu và thuỷ văn Việt Nam",
+      "lessons": [
+        {
+          "name": "Giáo án Địa Lí 8 Bài 5: Khí hậu Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 6: Thực hành: Vẽ và phân tích biểu đồ khí hậu",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 7: Thuỷ văn Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 8: Tác động của biến đổi khí hậu đối với khí hậu và thuỷ văn Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Thổ nhưỡng và sinh vật Việt Nam",
+      "lessons": [
+        {
+          "name": "Giáo án Địa Lí 8 Bài 9: Thổ nhưỡng Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực đặc thù môn Địa lí"
+            },
+            {
+              "name": "Năng lực nhận thức khoa học địa lí:"
+            },
+            {
+              "name": "+ Chứng minh được tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng."
+            },
+            {
+              "name": "+ Trình bày được đặc điểm phân bố của ba nhóm đất chính."
+            },
+            {
+              "name": "+ Phân tích được đặc điểm và giá trị sử dụng của đất feralit và đất phù sa."
+            },
+            {
+              "name": "+ Chứng minh được tính cấp thiết của vấn đề chống thoái hóa đất và nêu được một số giải pháp chống thoái hóa đất."
+            },
+            {
+              "name": "Năng lực tìm hiểu địa lí:"
+            },
+            {
+              "name": "+ Phát hiện nội dung kiến thức địa lí từ tranh ảnh, video"
+            },
+            {
+              "name": "+ Sơ đồ hóa kiến thức về tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng"
+            },
+            {
+              "name": "+ Sử dụng bản đồ phân bố các loại đất chính ở Việt Nam để kể tên và trình bày được đặc điểm phân bố của 3 nhóm đất chính ở nước ta."
+            },
+            {
+              "name": "+ Tìm được nội dung địa lí trong một đoạn thông tin."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 10: Đặc điểm chung của sinh vật và vấn để bảo tồn đa dạng sinh học ở Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực đặc thù môn Địa lí"
+            },
+            {
+              "name": "Năng lực nhận thức khoa học địa lí:"
+            },
+            {
+              "name": "+ Chứng minh được sự đa dạng của sinh vật Việt Nam."
+            },
+            {
+              "name": "+ Chứng minh được tính cấp thiết của vấn đề bảo tồn đa dạng sinh học ở Việt Nam."
+            },
+            {
+              "name": "+ Nêu được một số giải pháp để bảo tồn đa dạng sinh học của Việt Nam"
+            },
+            {
+              "name": "Năng lực tìm hiểu địa lí:"
+            },
+            {
+              "name": "+ Phát hiện nội dung kiến thức về đa dạng sinh học và suy giảm đa dạng sinh học từ các bài báo, video GV cung cấp"
+            },
+            {
+              "name": "+ Sơ đồ hóa kiến thức, triển lãm ảnh về sự đa dạng sinh học ở Việt Nam."
+            },
+            {
+              "name": "+ Sử dụng bản đồ phân bố phân bố sinh vật Việt Nam, xã định được các vườn quốc gia, khu dự trữ sinh quyển, các thảm thực vật…"
+            },
+            {
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Tìm kiếm và thu thập các thông tin về một loài động vật trong sách đỏ Việt Nam hoặc một vườn quốc gia/khu dự trữ sinh quyển để viết báo cáo."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Biển đảo Việt Nam",
+      "lessons": [
+        {
+          "name": "Giáo án Địa Lí 8 Bài 11: Phạm vi Biển Đông: Các vùng biển của Việt Nam ở Biển Đông: Đặc điểm tự nhiên vùng biển đảo Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực đặc thù môn Địa lí"
+            },
+            {
+              "name": "Năng lực nhận thức khoa học địa lí:"
+            },
+            {
+              "name": "+ Trình bày được phạm vi của biển Đông."
+            },
+            {
+              "name": "+ Trình bày được đặc điểm tự nhiên vùng biển đảo Việt Nam."
+            },
+            {
+              "name": "+ Trình bày được các bộ phận của vùng biển của Việt Nam ở biển Đông"
+            },
+            {
+              "name": "Năng lực tìm hiểu địa lí:"
+            },
+            {
+              "name": "+ Xác định được trên bản đồ hình 11.1 phạm vi biển Đông, các nước và vùng lãnh thổ có chung biển Đông với Việt Nam"
+            },
+            {
+              "name": "+ Xác định được trên bản đồ hình 11.3; 11.4 các mốc xác định đường cơ sở, đường phân chia vịnh Bắc Bộ giữa Việt Nam, Trung Quốc; các đảo lớn của nước ta."
+            },
+            {
+              "name": "+ Xác định được trên sơ đồ hình 11.2 khái quát các bộ phận hợp thành vùng biển Việt Nam"
+            },
+            {
+              "name": "+ Xác định được trên lược đồ hình 11.5 các dòng biển hoạt động trên biển Đông."
+            },
+            {
+              "name": "+ Phát hiện được nội dung kiến thức địa lí từ văn bản, tranh ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 12: Môi trường và tài nguyên biển đảo Việt Nam",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực đặc thù môn Địa lí"
+            },
+            {
+              "name": "Năng lực nhận thức khoa học địa lí:"
+            },
+            {
+              "name": "+ Nêu được đặc điểm môi trường biển đảo và vấn đề bảo vệ môi trường biển đảo Việt Nam"
+            },
+            {
+              "name": "+ Trình bày được các tài nguyên biển và thềm lục địa Việt Nam"
+            },
+            {
+              "name": "Năng lực tìm hiểu địa lí:"
+            },
+            {
+              "name": "+ Phát hiện được nội dung kiến thức địa lí từ văn bản, tranh ảnh."
+            },
+            {
+              "name": "+ Đánh giá được ảnh hưởng của các tài nguyên biển và thềm lục địa đối với sự phát triển kinh tế - xã hội nước ta."
+            },
+            {
+              "name": "+ Xác định được sự phân bố của các tài nguyên khoáng sản, các bãi biển đẹp, các bãi tôm, bãi cá trên bản đồ."
+            },
+            {
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Tìm hiểu các dẫn chứng để chứng minh được môi trường biển đảo nước ta đang bị ô nhiễm; Tìm hiểu về một trong số các nguồn tài nguyên biển đảo nước ta và việc khai thác các tài nguyên này."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung Lịch Sử & Địa Lí 8",
+      "lessons": [
+        {
+          "name": "Chủ đề chung Lịch Sử & Địa Lí 8",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 8."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

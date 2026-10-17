@@ -1,0 +1,31 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "hoa-hoc",
+  "grade": 6,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Mạch Hóa học: Chất và sự biến đổi",
+      "lessons": [
+        {
+          "name": "Khái niệm",
+          "knowledge": [
+            {
+              "name": "Chất và sự biến đổi",
+              "requirement": "Phân biệt được chất tinh khiết, hỗn hợp và một biến đổi vật lí, hóa học đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Thí nghiệm",
+          "knowledge": [
+            {
+              "name": "Quan sát thí nghiệm",
+              "requirement": "Mô tả được hiện tượng thí nghiệm minh họa: Phân biệt được chất tinh khiết, hỗn hợp và một biến đổi vật lí, hóa học đơn giản."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

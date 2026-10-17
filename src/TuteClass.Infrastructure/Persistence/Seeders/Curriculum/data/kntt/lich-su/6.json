@@ -1,0 +1,328 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "lich-su",
+  "grade": 6,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Vì sao phải học lịch sử",
+      "lessons": [
+        {
+          "name": "Bài 1: Lịch Sử và cuộc sống",
+          "knowledge": [
+            {
+              "name": "Sau bài học này, giúp HS:"
+            },
+            {
+              "name": "Nêu được các khái niệm lịch sử và môn Lịch sử."
+            },
+            {
+              "name": "Hiểu được lịch sử là những gì đã diễn ra trong quá khứ"
+            },
+            {
+              "name": "Giải thích được vì sao cần học lịch sử."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Dựa vào đâu để biết và phục dựng lại lịch sử?",
+          "knowledge": [
+            {
+              "name": "Phân biệt được các nguồn tư liệu chính: hiện vật, chữ viết, truyền miệng, gốc,..."
+            },
+            {
+              "name": "Trình bày được ý nghĩa và giá trị của các nguồn sử liệu đó."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thời gian trong lịch sử",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Mộ số khái niệm: âm lịch, dương lịch, công nguyên, thập kỉ, thế kỉ, thiên niên kỉ…"
+            },
+            {
+              "name": "Cách tính thời thời gian trong lịch sử."
+            },
+            {
+              "name": "Cách độc, ghi các mốc thời gian trong lịch sử"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Xã hội nguyên thủy",
+      "lessons": [
+        {
+          "name": "Bài 4: Nguồn gốc loài người",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Quá trình tiến hóa từ vượn thành người trên Trái Đất"
+            },
+            {
+              "name": "Dấu tích và các địa điểm tìm thấy dấu tích Người tối cổ ở Đông Nam Á và Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Xã hội nguyên thủy",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Các giai đoạn tiến triển của xã hội nguyên thuỷ."
+            },
+            {
+              "name": "Đời sống vật chất và tinh thần của người nguyên thuỷ."
+            },
+            {
+              "name": "Vai trò của lao động đối với quá trình phát triển của con người và xã hội loài người thời nguyên thuỷ."
+            },
+            {
+              "name": "Đời sống của người nguyên thủy trên đất nước Việt Nam"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Sự biến chuyển và phân hóa của xã hội nguyên thủy",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Quá trình phát hiện ra kim loại và vai trò của kim loại đối với sự chuyển biến từ xã hội nguyên thuỷ sang xã hội có giai cấp."
+            },
+            {
+              "name": "Sự tan rã của xã hội nguyên thuỷ và sự hình thành xã hội có giai cấp trên thế giới và ở Việt Nam."
+            },
+            {
+              "name": "Sự phân hoá không triệt để của xã hội nguyên thuỷ ở phương Đông."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Xã hội cổ đại",
+      "lessons": [
+        {
+          "name": "Bài 7: Ai Cập và Lưỡng Hà cổ đại",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Tác động của điều kiện tự nhiên đến sự hình thành của các nền văn minh Ai Cập và Lưỡng Hà cổ đại."
+            },
+            {
+              "name": "Quá trình thành lập nhà nước Ai Cập và Lưỡng Hà cổ đại."
+            },
+            {
+              "name": "Những thành tựu văn hoá tiêu biểu của cư dân Ai Cập và Lưỡng Hà cổ đại."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Ấn Độ cổ đại",
+          "knowledge": [
+            {
+              "name": "Nêu được điều kiện tự nhiên của lưu vực sông Ấn, sông Hằng ảnh hưởng đến sự hình hình của văn minh Ấn Độ."
+            },
+            {
+              "name": "Trình bày được những điểm chính về chế độ xã hội của Ấn Độ cổ đại."
+            },
+            {
+              "name": "Nêu được những thành tựu văn hóa tiêu biểu của Ấn Độ cổ đại."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Trung Quốc từ thời cổ đại đến thế kỉ VII",
+          "knowledge": [
+            {
+              "name": "Trình bày được những đặc điểm về điều kiện tự nhiên của Trung Quốc cổ đại."
+            },
+            {
+              "name": "Mô tả được sơ lược quá trình thống nhất và sự xác lập chế độ phong kiến dưới thời Tần Thủy Hoàng."
+            },
+            {
+              "name": "Xây dựng được đường thời gian từ nhà Hán, Nam – Bắc triều đến nhà Tùy."
+            },
+            {
+              "name": "Nêu được những thành tựu chủ yếu của văn minh Trung Quốc trước thế kỉ VII."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Hy Lạp và La Mã cổ đại",
+          "knowledge": [
+            {
+              "name": "Giới thiệu và nhận xét được những tác động về điều kiện tự nhiên đối với sự phát triển của Hy Lạp và La Mã cổ đại."
+            },
+            {
+              "name": "Trình bày được tổ chức nhà nước thành bang ở Hy Lạp cổ đại và nhà nước đế chế La Mã cổ đại."
+            },
+            {
+              "name": "Nêu được những thành tựu văn hóa tiêu biểu của Hy Lạp và La Mã cổ đại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Đông Nam Á từ những thế kỉ tiếp giáp đầu công nguyên đến thế kỉ X",
+      "lessons": [
+        {
+          "name": "Bài 11: Các quốc gia sơ kì ở Đông Nam Á",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Vị trí địa lí của khu vực Đông Nam Á."
+            },
+            {
+              "name": "Quá trình xuất hiện và sự giao lưu thương mại của các quốc gia sơ kì ở Đông Nam Á từ đầu Công nguyên đến thế kỉ VII"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Sự hình thành và bước đầu phát triển của các vương quốc phong kiến ở Đông Nam Á (từ thế kỉ VII đến thế kỉ X",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Sự hình thành và bước đầu phát triển của các vương quốc phong kiến ở Đông Nam Á (từ thế kỉ VII đến thế kỉ X)"
+            },
+            {
+              "name": "Tác động của quá trình giao lưu thương mại ở các vương quốc phong kiến Đông Nam Á đến thế kỉ X"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Giao lưu văn hóa ở Đông Nam Á từ đầu Công nguyên đến thế kỉ X",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Giao lưu văn hóa ở Đông Nam Á từ đầu Công nguyên đến thế kỉ X."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Việt Nam từ khoảng thế kỉ VII trước công nguyên đến đầu thế kỉ X",
+      "lessons": [
+        {
+          "name": "Bài 14: Nhà nước Văn Lang - Âu Lạc",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Khoảng thời giạn thành lập và phạm vi không gian của nước Văn Lang – Âu Lạc trên lược đồ"
+            },
+            {
+              "name": "Tổ chức nhà nước của Văn Lang – Âu Lạc"
+            },
+            {
+              "name": "Đời sống vật chất và tinh thần của cư dân Văn Lang – Âu Lạc"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Chính sách cai trị của các triều đại phong kiến phương Bắc và sự chuyển biến của xã hội Âu Lạc",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Chính sách cai trị của các triểu đại phong kiến phương Bắc: tổ chức bộ máy cai trị, chính sách bóc lột về kinh tế và đồng hoá về văn hoá, xã hội."
+            },
+            {
+              "name": "Những chuyển biến về kinh tế, xã hội, văn hoá ở Việt Nam thời Bắc thuộc."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Cuộc đấu tranh bảo tồn và phát triển văn hóa dân tộc của người Việt",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Những biểu hiện trong việc giữ gìn văn hóa của người Việt trong thời kì Bắc thuộc"
+            },
+            {
+              "name": "Sự phát triển của văn hóa dân tộc trên cơ sở tiếp thu có chọn lọc, văn hóa Trung Hoa trong thời kì Bắc thuộc"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Bước ngoặt lịch sử đầu thế kỉ X",
+          "knowledge": [
+            {
+              "name": "Những nét chính về các cuộc vận động giành quyền tự chủ của nhân dân Việt Nam dưới sự lãnh đạo của họ Khúc và họ Dương"
+            },
+            {
+              "name": "Những nét chính về trận chiến Bạch Đằng lịch sử năm 938 và những điểm độc đáo trong cách tổ chức đánh giặc của Ngô Quyền"
+            },
+            {
+              "name": "Ý nghĩa lịch sử của chiến thắng Bạch Đằng năm 938"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Vương quốc Chăm-pa từ thế kỉ II đến thế kỉ X",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Sự thành lập, quá trình phát triển của vương quốc Chăm-pa"
+            },
+            {
+              "name": "Những nét chính về tổ chức xã hội và kinh tế của Chăm-pa"
+            },
+            {
+              "name": "Một số thành tựu văn hóa của vương quốc Chăm-pa"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Vương quốc Phù Nam",
+          "knowledge": [
+            {
+              "name": "Thông qua bài học, HS nắm được:"
+            },
+            {
+              "name": "Quá trình hình thành, phát triển và suy vong của vương quốc Phù Nam."
+            },
+            {
+              "name": "Những nét chính về tổ chức xã hội và kinh tế của Phù Nam."
+            },
+            {
+              "name": "Một số thành tựu văn hoá của Phù Nam."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

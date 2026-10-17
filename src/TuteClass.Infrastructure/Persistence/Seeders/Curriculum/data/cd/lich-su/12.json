@@ -1,0 +1,267 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "lich-su",
+  "grade": 12,
+  "programLabel": "Lịch sử",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Thế giới trong và sau Chiến tranh lạnh",
+      "lessons": [
+        {
+          "name": "Bài 1: Liên hợp quốc",
+          "knowledge": [
+            {
+              "name": "Nêu được bối cảnh lịch sử và quá trình hình thành Liên hợp quốc; Trình bày được mục tiêu, nguyên tắc hoạt động cơ bản của Liên hợp quốc; Biết cách sưu tầm và sử dụng tư liệu lịch sử để tìm hiểu về quá trình thành lập Liên hợp quốc."
+            },
+            {
+              "name": "Nêu được vai trò của Liên hợp quốc trong việc duy trì hòa bình, anh ninh quốc tế."
+            },
+            {
+              "name": "Trình bày được vai trò của Liên hợp quốc trong việc thúc đẩy phát triển, tạo môi trường thuận lợi để phát triển kinh tế, tài chính, thương mại quốc tế, nâng cao đời sống người dân; trong việc đảm bảo quyền con người, phát triển văn hóa, xã hội."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+          "knowledge": [
+            {
+              "name": "Trình bày được quá trình hình thành và tồn tại của Trật tự thế giới hai cực I-an-ta."
+            },
+            {
+              "name": "Nêu được nguyên nhân dẫn đến sự sụp đổ của Trật tự thế giới hai cực I-an-ta."
+            },
+            {
+              "name": "Phân tích được tác động của sự sụp đổ Trật tự thế giới hai cực I-an-ta đối với tình hình thế giới."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Trật tự thế giới sau Chiến tranh lạnh",
+          "knowledge": [
+            {
+              "name": "Nêu được xu thế phát triển chính của thế giới sau Chiến tranh lạnh."
+            },
+            {
+              "name": "Trình bày được khái niệm đa cực, xu thế đa cực trong quan hệ quốc tế sau Chiến tranh lạnh."
+            },
+            {
+              "name": "Vận dụng được những hiểu biết về thế giới sau Chiến tranh lạnh để giải thích những vấn đề thời sự trong quan hệ quốc tế."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: ASEAN: những chặng đường lịch sử",
+      "lessons": [
+        {
+          "name": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "knowledge": [
+            {
+              "name": "Trình bày được quá trình hình thành và mục đích thành lập của ASEAN."
+            },
+            {
+              "name": "Trình bày được quá trình phát triển từ ASEAN 5 đến ASEAN 10."
+            },
+            {
+              "name": "Nêu được các giai đoạn phát triển chính của ASEAN từ năm 1967 đến nay."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Cộng đồng ASEAN: từ ý tưởng đến hiện thực",
+          "knowledge": [
+            {
+              "name": "Nêu được nét chính về ý tưởng, mục tiêu và kế hoạch xây dựng Cộng đồng ASEAN."
+            },
+            {
+              "name": "Trình bày được nội dung ba trụ cột của Cộng đồng ASEAN."
+            },
+            {
+              "name": "Nêu được những thách thức và triển vọng của Cộng đồng ASEAN."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Cách mạng tháng Tám năm 1945, chiến tranh giải phóng dân tộc và chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam (từ tháng 8 năm 1945 đến nay)",
+      "lessons": [
+        {
+          "name": "Bài 6: Cách mạng tháng Tám năm 1945",
+          "knowledge": [
+            {
+              "name": "Trình bày được nét khái quát về bối cảnh lịch sử, diễn biến chính của Cách mạng tháng Tám năm 1945."
+            },
+            {
+              "name": "Nêu được nguyên nhân thắng lợi của Cách mạng tháng Tám năm 1945."
+            },
+            {
+              "name": "Phân tích được ý nghĩa và bài học kinh nghiệm của Cách mạng tháng Tám năm 1945."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945 - 1954)",
+          "knowledge": [
+            {
+              "name": "Biết cách sưu tầm và sử dụng tư liệu lịch sử để tìm hiểu về cuộc kháng chiến chống thực dân Pháp."
+            },
+            {
+              "name": "Trình bày được nét khái quát về bối cảnh lịch sử, diễn biến chính của cuộc kháng chiến chống thực dân Pháp."
+            },
+            {
+              "name": "Nêu được nguyên nhân thắng lợi của cuộc kháng chiến chống thực dân Pháp."
+            },
+            {
+              "name": "Phân tích được ý nghĩa lịch sử của cuộc kháng chiến chống thực dân Pháp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975)",
+          "knowledge": [
+            {
+              "name": "Biết cách sưu tầm và sử dụng tư liệu lịch sử để tìm hiểu về cuộc kháng chiến chống Mỹ, cứu nước."
+            },
+            {
+              "name": "Trình bày được những nét khái quát về bối cảnh lịch sử, các giai đoạn phát triển chính của cuộc kháng chiến chống Mỹ, cứu nước."
+            },
+            {
+              "name": "Nêu được nguyên nhân thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước."
+            },
+            {
+              "name": "Phân tích được ý nghĩa lịch sử của cuộc kháng chiến kháng chiến chống Mỹ, cứu nước."
+            },
+            {
+              "name": "Trân trọng, tự hào về truyền thống bất khuất của cha ông ta trong cuộc kháng chiến chống Mỹ, cứu nước, tham gia vào công tác đền ơn đáp nghĩa ở địa phương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Đấu tranh bảo vệ Tổ quốc từ sau tháng 4 năm 1975 đến nay. Một số bài học lịch sử của các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay",
+          "knowledge": [
+            {
+              "name": "Biết cách sưu tầm và sử dụng tư liệu lịch sử để tìm hiểu về các cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4/1975 đến nay."
+            },
+            {
+              "name": "Trình bày được những nét khái quát về bối cảnh lịch sử, diễn biến chính của cuộc đấu tranh bảo vệ Tổ quốc ở vùng biên giới Tây Nam và biên giới phía Bắc (từ sáng tháng 4/1975 đến những năm 80 của thế kỉ XX); cuộc đấu tranh bảo vệ chủ quyền quốc gia ở B…",
+              "requirement": "Trình bày được những nét khái quát về bối cảnh lịch sử, diễn biến chính của cuộc đấu tranh bảo vệ Tổ quốc ở vùng biên giới Tây Nam và biên giới phía Bắc (từ sáng tháng 4/1975 đến những năm 80 của thế kỉ XX); cuộc đấu tranh bảo vệ chủ quyền quốc gia ở Biển Đông từ sau tháng 4 – 1975 đến nay."
+            },
+            {
+              "name": "Nêu được ý nghĩa lịch sử của cuộc đấu tranh bảo vệ Tổ quốc từ sau thàng 4/1975 đến nay."
+            },
+            {
+              "name": "Nêu được những bài học cơ bản của các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay."
+            },
+            {
+              "name": "Phân tích được giá trị thực tiễn của những bài học lịch sử của các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay. Trân trọng những bài học kinh nghiệm trong lịch sử và sẵn sàng góp phần tham gia bảo vệ Tổ quốc khi Tổ quốc cần."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay",
+      "lessons": [
+        {
+          "name": "Bài 10: Khái quát về công cuộc Đổi mới từ năm 1986 đến nay",
+          "knowledge": [
+            {
+              "name": "Trình bày được những nội dung chính các giai đoạn của công cuộc Đổi mới đất nước từ năm 1986 đến nay."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thành tựu cơ bản và bài học của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay",
+          "knowledge": [
+            {
+              "name": "Trình bày được thành tựu cơ bản của công cuộc Đổi mới ở Việt Nam về chính trị, kinh tế, xã hội, văn hóa và hội nhập quốc tế."
+            },
+            {
+              "name": "Nêu được một số bài học kinh nghiệm của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Lịch sử đối ngoại của Việt Nam thời cận - hiện đại",
+      "lessons": [
+        {
+          "name": "Bài 12: Hoạt động đối ngoại của Việt Nam từ đầu thế kỉ XX đến năm 1975",
+          "knowledge": [
+            {
+              "name": "Nêu được những hoạt động đối ngoại chủ yếu của Việt Nam trong đấu tranh giành độc lập dân tộc (từ đầu thế kỉ XX đến Cách mạng tháng Tám năm 1945), trong kháng chiến chống Pháp (1945 – 1954), trong kháng chiến chống Mỹ (1954 – 1975)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay",
+          "knowledge": [
+            {
+              "name": "Nêu được những hoạt động đối ngoại chủ yếu của Việt Nam trong giai đoạn 1975 – 1985 và giai đoạn từ năm 1986 đến nay."
+            },
+            {
+              "name": "Tự hào về truyền thống ngoại giao của cha ông trong lịch sử, góp phần vào việc xây dựng hình ảnh đẹp, thân thiện của đất nước Việt Nam trong cộng đồng quốc tế."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Hồ Chí Minh trong lịch sử Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 14: Khái quát về cuộc đời và sự nghiệp của Hồ Chí Minh",
+          "knowledge": [
+            {
+              "name": "Nêu được một số yếu tố ảnh hưởng đến cuộc đời và sự nghiệp của Hồ Chí Minh."
+            },
+            {
+              "name": "Tóm tắt được những nét cơ bản trong tiểu sử của Hồ Chí Minh."
+            },
+            {
+              "name": "Nêu được tiến trình hoạt động cách mạng của Hồ Chí Minh."
+            },
+            {
+              "name": "Biết cách sưu tầm và sử dụng tư liệu lịch sử để tìm hiểu về cuộc đời và sự nghiệp của Hồ Chí Minh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Hồ Chí Minh - Anh hùng giải phóng dân tộc",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được hành trình đi tìm đường cứu nước của Hồ Chí Minh trên lược đồ; Nêu được nội dung cơ bản của con đường cứu nước của Hồ Chí Minh và vai trò, ý nghĩa của sự kiện Hồ Chí Minh tìm ra con đường cứu nước."
+            },
+            {
+              "name": "Trình bày được quá trình chuẩn bị của Hồ Chí Minh cho sự ra đời của Đảng Cộng sản Việt Nam; Nêu được vai trò của Hồ Chí Minh đối với việc thành lập Đảng Cộng sản Việt Nam và ý nghĩa của sự kiện này."
+            },
+            {
+              "name": "Nêu được vai trò của Hồ Chí Minh đối với cuộc chuẩn bị cho giải phóng dân tộc (1941 – 1945); ý nghĩa của việc thành lập Mặt trận Việt Minh (19-5-1941) và vai trò của Hồ Chí Minh; vai trò của Hồ Chí Minh đối với thắng lợi của Cách mạng tháng Tám năm 194…",
+              "requirement": "Nêu được vai trò của Hồ Chí Minh đối với cuộc chuẩn bị cho giải phóng dân tộc (1941 – 1945); ý nghĩa của việc thành lập Mặt trận Việt Minh (19-5-1941) và vai trò của Hồ Chí Minh; vai trò của Hồ Chí Minh đối với thắng lợi của Cách mạng tháng Tám năm 1945 và lập ra nước Việt Nam Dân chủ Cộng hòa."
+            },
+            {
+              "name": "Nêu được vai trò của Hồ Chí Minh trong cuộc kháng chiến chống thực dân Pháp (1945 – 1954) và kháng chiến chống Mỹ, cứu nước (1954 – 1969)."
+            },
+            {
+              "name": "Có ý thức trân trọng công lao, đóng góp của Hồ Chí Minh đối với cách mạng Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Dấu ấn Hồ Chí Minh trong lòng nhân dân thế giới và Việt Nam",
+          "knowledge": [
+            {
+              "name": "Nêu được nguyên nhân nhân dân thế giới đánh giá cao những cống hiến và giá trị tư tưởng, văn hóa của Chủ tịch Hồ Chí Minh; nêu được nguyên nhân Chủ tịch Hồ Chí Minh sống mãi đối với dân tộc Việt Nam."
+            },
+            {
+              "name": "Có ý thức trân trọng những cống hiến và giá trị tư tưởng văn hóa của Chủ tịch Hồ Chí Minh, tích cực tham gia phong trào học tập và làm theo tư tưởng, đạo đức và phong cách Hồ Chí Minh."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.09.23.1";
+    public const string CurrentVersion = "2026.10.16.1";
 
     public const string DemoPassword = "Password123!";
 
@@ -30,6 +30,40 @@ public static class SeedConstants
     public static readonly Guid Student2ProfileId = Guid.Parse("22222222-2222-2222-2222-222222222203");
     public static readonly Guid Student3ProfileId = Guid.Parse("22222222-2222-2222-2222-222222222204");
 
+    /// <summary>
+    /// Học viên 4–10: vào Toán 9A và Anh giao tiếp ĐH (cùng Minh Anh, Bảo Khang, Thảo Vy → mỗi lớp 10).
+    /// </summary>
+    public static readonly DemoStudentSeed[] SharedClassStudents =
+    [
+        new(Guid.Parse("11111111-1111-1111-1111-111111111106"), Guid.Parse("22222222-2222-2222-2222-222222222205"), "Hoàng Phúc", "student4@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111107"), Guid.Parse("22222222-2222-2222-2222-222222222206"), "Ngọc Lan", "student5@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111108"), Guid.Parse("22222222-2222-2222-2222-222222222207"), "Quang Huy", "student6@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111109"), Guid.Parse("22222222-2222-2222-2222-222222222208"), "Mai Chi", "student7@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-11111111110a"), Guid.Parse("22222222-2222-2222-2222-222222222209"), "Đức Anh", "student8@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-11111111110b"), Guid.Parse("22222222-2222-2222-2222-22222222220a"), "Phương Linh", "student9@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-11111111110c"), Guid.Parse("22222222-2222-2222-2222-22222222220b"), "Gia Hân", "student10@tuteclass.local", "THCS Demo")
+    ];
+
+    /// <summary>
+    /// Học viên 11–20: chỉ thuộc Toán 9B. Không trùng sĩ số Toán 9A nên vẫn đổi lớp 9A → 9B được.
+    /// </summary>
+    public static readonly DemoStudentSeed[] ClassToan9BStudents =
+    [
+        new(Guid.Parse("11111111-1111-1111-1111-11111111110d"), Guid.Parse("22222222-2222-2222-2222-22222222220c"), "Khánh Vy", "student11@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-11111111110e"), Guid.Parse("22222222-2222-2222-2222-22222222220d"), "Minh Khoa", "student12@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-11111111110f"), Guid.Parse("22222222-2222-2222-2222-22222222220e"), "Hà My", "student13@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111110"), Guid.Parse("22222222-2222-2222-2222-22222222220f"), "Tuấn Kiệt", "student14@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111111"), Guid.Parse("22222222-2222-2222-2222-222222222210"), "Thanh Hà", "student15@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111112"), Guid.Parse("22222222-2222-2222-2222-222222222211"), "Quốc Bảo", "student16@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111113"), Guid.Parse("22222222-2222-2222-2222-222222222212"), "Lan Anh", "student17@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111114"), Guid.Parse("22222222-2222-2222-2222-222222222213"), "Nhật Minh", "student18@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111115"), Guid.Parse("22222222-2222-2222-2222-222222222214"), "Bảo Trâm", "student19@tuteclass.local", "THCS Demo"),
+        new(Guid.Parse("11111111-1111-1111-1111-111111111116"), Guid.Parse("22222222-2222-2222-2222-222222222215"), "Hoàng Nam", "student20@tuteclass.local", "THCS Demo")
+    ];
+
+    public static IEnumerable<DemoStudentSeed> AdditionalDemoStudents =>
+        SharedClassStudents.Concat(ClassToan9BStudents);
+
     public static readonly Guid SubjectToanId = Guid.Parse("33333333-3333-3333-3333-333333333301");
     public static readonly Guid SubjectLyId = Guid.Parse("33333333-3333-3333-3333-333333333302");
     public static readonly Guid SubjectHoaId = Guid.Parse("33333333-3333-3333-3333-333333333303");
@@ -47,6 +81,10 @@ public static class SeedConstants
     public static readonly Guid SubjectGdcdId = Guid.Parse("33333333-3333-3333-3333-333333333315");
     public static readonly Guid SubjectCongNgheId = Guid.Parse("33333333-3333-3333-3333-333333333316");
     public static readonly Guid SubjectKhacId = Guid.Parse("33333333-3333-3333-3333-333333333317");
+
+    public static readonly Guid TextbookSeriesKnttId = Guid.Parse("c1c1c1c1-c1c1-c1c1-c1c1-c1c1c1c1c101");
+    public static readonly Guid TextbookSeriesCanhDieuId = Guid.Parse("c1c1c1c1-c1c1-c1c1-c1c1-c1c1c1c1c102");
+    public static readonly Guid TextbookSeriesChanTroiId = Guid.Parse("c1c1c1c1-c1c1-c1c1-c1c1-c1c1c1c1c103");
 
     public static readonly Guid TeacherSubjectToanId = Guid.Parse("44444444-4444-4444-4444-444444444401");
     public static readonly Guid TeacherSubjectAnhId = Guid.Parse("44444444-4444-4444-4444-444444444402");
@@ -240,7 +278,8 @@ public static class SeedConstants
         TeacherUserId,
         Student1UserId,
         Student2UserId,
-        Student3UserId
+        Student3UserId,
+        ..AdditionalDemoStudents.Select(s => s.UserId)
     ];
 
     public static readonly Guid[] SeedSubjectIds =
@@ -277,6 +316,14 @@ public static class SeedConstants
         TeacherEmail,
         Student1Email,
         Student2Email,
-        Student3Email
+        Student3Email,
+        ..AdditionalDemoStudents.Select(s => s.Email)
     ];
 }
+
+public readonly record struct DemoStudentSeed(
+    Guid UserId,
+    Guid ProfileId,
+    string FullName,
+    string Email,
+    string School);

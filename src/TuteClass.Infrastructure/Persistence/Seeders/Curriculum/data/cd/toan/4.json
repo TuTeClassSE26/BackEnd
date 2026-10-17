@@ -1,0 +1,77 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "toan",
+  "grade": 4,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Số tự nhiên và bốn phép tính",
+      "lessons": [
+        {
+          "name": "Số có nhiều chữ số",
+          "knowledge": [
+            {
+              "name": "Đọc viết số lớn",
+              "requirement": "Đọc, viết, so sánh số tự nhiên có nhiều chữ số."
+            }
+          ]
+        },
+        {
+          "name": "Nhân, chia số có nhiều chữ số",
+          "knowledge": [
+            {
+              "name": "Nhân chia",
+              "requirement": "Nhân, chia số có nhiều chữ số với số có không quá hai chữ số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phân số",
+      "lessons": [
+        {
+          "name": "Khái niệm phân số",
+          "knowledge": [
+            {
+              "name": "Phân số",
+              "requirement": "Nhận biết tử số, mẫu số và so sánh được một số phân số đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Phép tính với phân số",
+          "knowledge": [
+            {
+              "name": "Cộng trừ phân số",
+              "requirement": "Cộng, trừ được hai phân số cùng mẫu số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hình học",
+      "lessons": [
+        {
+          "name": "Góc và đường thẳng",
+          "knowledge": [
+            {
+              "name": "Góc vuông, góc nhọn, góc tù",
+              "requirement": "Nhận biết và vẽ được góc vuông, góc nhọn, góc tù."
+            }
+          ]
+        },
+        {
+          "name": "Hình bình hành, hình thoi",
+          "knowledge": [
+            {
+              "name": "Chu vi và diện tích",
+              "requirement": "Nhận biết hình bình hành, hình thoi và tính chu vi."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

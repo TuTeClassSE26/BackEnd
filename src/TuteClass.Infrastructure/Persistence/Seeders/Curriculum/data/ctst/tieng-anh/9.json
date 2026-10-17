@@ -1,0 +1,54 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tieng-anh",
+  "grade": 9,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Language focus: Community and environment",
+      "lessons": [
+        {
+          "name": "Vocabulary and pronunciation",
+          "knowledge": [
+            {
+              "name": "Từ vựng chủ đề",
+              "requirement": "Sử dụng được vốn từ của chủ đề Community and environment trong câu đúng ngữ pháp đã học."
+            }
+          ]
+        },
+        {
+          "name": "Grammar in context",
+          "knowledge": [
+            {
+              "name": "Mẫu câu",
+              "requirement": "Trình bày ý kiến đơn giản về cộng đồng và môi trường."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Skills",
+      "lessons": [
+        {
+          "name": "Reading and listening",
+          "knowledge": [
+            {
+              "name": "Ý chính",
+              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+            }
+          ]
+        },
+        {
+          "name": "Speaking and writing",
+          "knowledge": [
+            {
+              "name": "Sản sinh ngôn ngữ",
+              "requirement": "Trình bày ý kiến đơn giản về cộng đồng và môi trường."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

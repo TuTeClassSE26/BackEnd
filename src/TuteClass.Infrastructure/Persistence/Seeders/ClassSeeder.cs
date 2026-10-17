@@ -70,7 +70,7 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
                 ClassName = "Toán 9B",
                 NormalizedClassName = ClassNameNormalizer.Normalize("Toán 9B"),
                 GradeLevel = ClassGradeLevel.Grade9.ToStorageValue(),
-                Description = "Lớp Toán 9B demo (đích đổi lớp — chưa có học viên)",
+                Description = "Lớp Toán 9B demo",
                 FeeType = ClassFeeType.Monthly.ToString(),
                 FeeAmount = 1_200_000m,
                 Status = ClassStatus.Active.ToString(),
@@ -81,13 +81,25 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
             });
         }
 
+        var toan9B = await db.Classes
+            .IgnoreQueryFilters()
+            .FirstOrDefaultAsync(c => c.ClassId == SeedConstants.ClassToan9BId, cancellationToken);
+        if (toan9B is not null
+            && toan9B.Description == "Lớp Toán 9B demo (đích đổi lớp — chưa có học viên)")
+        {
+            toan9B.Description = "Lớp Toán 9B demo";
+        }
+
         await db.SaveChangesAsync(cancellationToken);
 
         async Task AddMembershipIfMissing(Guid id, Guid classId, Guid studentId, DateTime joinedAt)
         {
             var exists = await db.ClassStudents
                 .IgnoreQueryFilters()
-                .AnyAsync(cs => cs.ClassStudentId == id, cancellationToken);
+                .AnyAsync(
+                    cs => cs.ClassStudentId == id
+                        || (cs.ClassId == classId && cs.StudentId == studentId && !cs.IsDeleted),
+                    cancellationToken);
             if (exists)
             {
                 return;
@@ -131,9 +143,44 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
             SeedConstants.Student3ProfileId,
             now.AddDays(-10));
 
+        await AddMembershipIfMissing(
+            Guid.Parse("66666666-6666-6666-6666-666666666622"),
+            SeedConstants.ClassAnhUniversityId,
+            SeedConstants.Student2ProfileId,
+            now.AddDays(-12));
+
+        for (var index = 0; index < SeedConstants.SharedClassStudents.Length; index++)
+        {
+            var student = SeedConstants.SharedClassStudents[index];
+            var slot = index + 4;
+            await AddMembershipIfMissing(
+                MembershipId(1, slot),
+                SeedConstants.ClassToan9Id,
+                student.ProfileId,
+                now.AddDays(-16 + index));
+            await AddMembershipIfMissing(
+                MembershipId(2, slot),
+                SeedConstants.ClassAnhUniversityId,
+                student.ProfileId,
+                now.AddDays(-9 + index));
+        }
+
+        for (var index = 0; index < SeedConstants.ClassToan9BStudents.Length; index++)
+        {
+            var student = SeedConstants.ClassToan9BStudents[index];
+            await AddMembershipIfMissing(
+                MembershipId(3, index),
+                SeedConstants.ClassToan9BId,
+                student.ProfileId,
+                now.AddDays(-25 + index));
+        }
+
         await db.SaveChangesAsync(cancellationToken);
         logger.LogInformation("ClassSeeder: demo classes and memberships ready.");
     }
+
+    private static Guid MembershipId(int series, int slot) =>
+        Guid.Parse($"66666666-6666-6666-6666-6666666666{series:X1}{slot:X1}");
 
     private static ClassSettings CreateDefaultSettings() => new()
     {

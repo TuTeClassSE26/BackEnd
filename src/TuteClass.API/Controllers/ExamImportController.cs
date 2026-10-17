@@ -76,7 +76,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             request.SubjectId,
             request.GradeId,
             request.SessionId,
-            request.Topics ?? [],
+            request.TextbookSeriesId,
+            request.KnowledgeNodeIds ?? [],
             request.McqCount,
             request.EssayCount,
             request.TotalScore,
@@ -84,7 +85,6 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
                 request.DifficultyDistribution.Easy,
                 request.DifficultyDistribution.Medium,
                 request.DifficultyDistribution.Hard),
-            request.Chapter,
             request.TrueFalseCount);
 
         var result = await assignmentService.StartAssignmentAiGenerateAsync(input, cancellationToken);

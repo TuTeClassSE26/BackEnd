@@ -1,0 +1,54 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 10,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Ngữ liệu truyện và thơ",
+      "lessons": [
+        {
+          "name": "Truyện",
+          "knowledge": [
+            {
+              "name": "Người kể chuyện",
+              "requirement": "Phân tích được vai trò của người kể chuyện ngôi thứ nhất hoặc ngôi thứ ba."
+            }
+          ]
+        },
+        {
+          "name": "Thơ",
+          "knowledge": [
+            {
+              "name": "Biện pháp tu từ",
+              "requirement": "Chỉ ra và nêu tác dụng của một biện pháp tu từ trong bài thơ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Viết",
+      "lessons": [
+        {
+          "name": "Nghị luận xã hội",
+          "knowledge": [
+            {
+              "name": "Đề tài đời sống",
+              "requirement": "Viết bài nghị luận về một hiện tượng đời sống có luận điểm rõ."
+            }
+          ]
+        },
+        {
+          "name": "Nghị luận văn học",
+          "knowledge": [
+            {
+              "name": "Chi tiết nghệ thuật",
+              "requirement": "Phân tích được ý nghĩa của một chi tiết nghệ thuật."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

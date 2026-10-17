@@ -1,0 +1,865 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "toan",
+  "grade": 9,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+      "lessons": [
+        {
+          "name": "Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn",
+          "knowledge": [
+            {
+              "name": "Nhận biết phương trình, hệ hai phương trình bậc nhất hai ẩn."
+            },
+            {
+              "name": "Nhận biết được nghiệm của phương trình và hệ hai phương trình bậc nhất hai ẩn."
+            },
+            {
+              "name": "Viết được nghiệm và biểu diễn hình học tất cả các nghiệm của phương trình bậc nhất hai ẩn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+          "knowledge": [
+            {
+              "name": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+            },
+            {
+              "name": "Tìm nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng MTCT."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số."
+            },
+            {
+              "name": "Luyện tập tìm nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng máy tính cầm tay."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Giải bài toán bằng cách lập hệ phương trình",
+          "knowledge": [
+            {
+              "name": "Giải một số bài toán bằng cách lập hệ hai phương trình bậc nhất hai ẩn."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 1",
+          "knowledge": [
+            {
+              "name": "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+      "lessons": [
+        {
+          "name": "Bài 4: Phương trình quy về phương trình bậc nhất một ẩn",
+          "knowledge": [
+            {
+              "name": "Giải phương trình tích dạng (ax + b)(cx + d) = 0."
+            },
+            {
+              "name": "Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Bất đẳng thức và tính chất",
+          "knowledge": [
+            {
+              "name": "Nhắc lại thứ tự trên tập số thực (các kí hiệu >, ≥, <, ≤)."
+            },
+            {
+              "name": "Nhận biết bất đẳng thức, tính chất của bất đẳng thức."
+            },
+            {
+              "name": "Nhận biết tính chất của bất đẳng thức liên quan đến phép cộng và phép nhân."
+            },
+            {
+              "name": "Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn."
+            },
+            {
+              "name": "Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Bất phương trình bậc nhất một ẩn",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm bất phương trình bậc nhất một ẩn."
+            },
+            {
+              "name": "Nhận biết nghiệm của bất phương trình bậc nhất một ẩn."
+            },
+            {
+              "name": "Giải bất phương trình bậc nhất một ẩn."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập kĩ năng giải phương trình và bất phương trình bậc nhất một ẩn, các phương trình quy về phương trình bậc nhất một ẩn."
+            },
+            {
+              "name": "Ôn tập kĩ năng áp dụng cách giải phương trình và bất phương trình bậc nhất một ẩn để giải quyết các bài toán thực tế liên quan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Căn bậc hai và căn bậc ba",
+      "lessons": [
+        {
+          "name": "Bài 7: Căn bậc hai và căn thức bậc hai",
+          "knowledge": [
+            {
+              "name": "Nhận biết căn bậc hai của số thực không âm. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai của một số thực không âm bằng máy tính cầm tay."
+            },
+            {
+              "name": "Nhận biết căn thức bậc hai của một biểu thức đại số, điều kiện xác định của căn thức bậc hai; tính được giá trị căn thức bậc hai tại những giá trị đã cho của biến."
+            },
+            {
+              "name": "Sử dụng được hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Khai căn bậc hai với phép nhân và phép chia",
+          "knowledge": [
+            {
+              "name": "Nhận biết cách khai căn bậc hai của một tích, một thương."
+            },
+            {
+              "name": "Nhận biết cách nhân và chia các căn bậc hai."
+            },
+            {
+              "name": "Vận dụng tính toán đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một tích, một thương)."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Luyện tập về căn bậc hai và căn thức bậc hai."
+            },
+            {
+              "name": "Luyện tập về phép nhân, phép chia căn bậc hai."
+            },
+            {
+              "name": "Bổ sung kĩ năng tính giá trị của căn thức (rút gọn rồi mới tính giá trị)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+          "knowledge": [
+            {
+              "name": "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai."
+            },
+            {
+              "name": "Thực hiện phép trục căn thức bậc hai ở mẫu."
+            },
+            {
+              "name": "Rút gọn biểu thức chứa căn bậc hai."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Căn bậc ba và căn thức bậc ba",
+          "knowledge": [
+            {
+              "name": "Nhận biết căn bậc ba của một số thực."
+            },
+            {
+              "name": "Nhận biết căn thức bậc ba của một biểu thức đại số."
+            },
+            {
+              "name": "Tính được giá trị (đúng hoặc gần đúng) căn bậc ba của một số thực bằng MTCT."
+            },
+            {
+              "name": "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Luyện tập kĩ năng biến đổi và rút gọn các biểu thức chứa căn bậc hai và bậc ba."
+            },
+            {
+              "name": "Luyện tập giải quyết một số tình huống thực tiễn cần sử dụng căn bậc hai và căn bậc ba."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập về căn bậc hai, căn thức bậc hai, căn bậc ba, căn thức bậc ba và các tính chất."
+            },
+            {
+              "name": "Ôn tập biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Hệ thức lượng trong tam giác vuông",
+      "lessons": [
+        {
+          "name": "Bài 11: Tỉ số lượng giác của góc nhọn",
+          "knowledge": [
+            {
+              "name": "Nhận biết sin, côsin, tang, côtang của góc nhọn."
+            },
+            {
+              "name": "Giải thích bảng tỉ số lượng giác của các góc 30°, 45°, 60°."
+            },
+            {
+              "name": "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau."
+            },
+            {
+              "name": "Biết dùng máy tính cầm tay để tính sin, côsin, tang, côtang của một góc nhọn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Giải thích một số hệ thức giữa cạnh và góc trong tam giác vuông."
+            },
+            {
+              "name": "Giải tam giác vuông."
+            },
+            {
+              "name": "Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Luyện tập sử dụng tỉ số lượng giác của một góc nhọn và bảng tỉ số lượng giác của các góc đặc biệt để giải toán."
+            },
+            {
+              "name": "Luyện tập sử dụng MTCT để tính tỉ số lượng giác và tìm góc trong giải toán."
+            },
+            {
+              "name": "Luyện tập giải tam giác vuông và vận dụng tỉ số lượng giác để giải quyết một số bài toán thực tế (tính độ dài, khoảng cách, tính độ lớn góc…)."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập các kiến thức trong chương IV: Hệ thức lượng trong tam giác vuông; Các hệ thức giữa cạnh, góc trong tam giác vuông; Giải tam giác vuông."
+            },
+            {
+              "name": "Vận dụng hệ thức lượng trong tam giác vuông để giải quyết một số vấn đề thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Đường tròn",
+      "lessons": [
+        {
+          "name": "Bài 13: Mở đầu về đường tròn",
+          "knowledge": [
+            {
+              "name": "Nhận biết một điểm thuộc hay không thuộc một đường tròn."
+            },
+            {
+              "name": "Nhận biết hai điểm đối xứng nhau qua một tâm, qua một trục."
+            },
+            {
+              "name": "Nhận biết tâm đối xứng và trục đối xứng của đường tròn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Cung và dây của một đường tròn",
+          "knowledge": [
+            {
+              "name": "Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính."
+            },
+            {
+              "name": "Nhận biết góc ở tâm, cung bị chắn."
+            },
+            {
+              "name": "Nhận biết và xác định số đo của một cung."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+          "knowledge": [
+            {
+              "name": "Tính độ dài cung tròn."
+            },
+            {
+              "name": "Tính diện tích hình quạt tròn và hình vành khuyên."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố kiến thức về đường tròn và tính đối xứng của đường tròn, cung và dây của một đường tròn, cung tròn và hình quạt tròn."
+            },
+            {
+              "name": "Luyện tập sử dụng tính đối xứng của đường tròn, quan hệ giữa dây và đường kính, góc và số đo của cung, hình quạt tròn vào giải quyết các bài toán hình học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Vị trí tương đối của đường thẳng và đường tròn",
+          "knowledge": [
+            {
+              "name": "Mô tả và vẽ hình biểu thị ba vị trí tương đối của đường thẳng và đường tròn: cắt nhau, tiếp xúc nhau, không giao nhau."
+            },
+            {
+              "name": "Nhận biết tiếp tuyến của đường tròn dựa vào định nghĩa hoặc dấu hiệu nhận biết."
+            },
+            {
+              "name": "Áp dụng tính chất của hai tiếp tuyến cắt nhau trong giải toán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Vị trí tương đối của hai đường tròn",
+          "knowledge": [
+            {
+              "name": "Nhận biết các vị trí tương đối của hai đường tròn."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Luyện tập xác định vị trị tương đối của đường thẳng và đường tròn, vị trí tương đối của hai đường tròn."
+            },
+            {
+              "name": "Luyện tập sử dụng vị trí tương đối của đường thẳng và đường tròn, vị trí tương đối của hai đường tròn để giải các bài tập hình học."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 5",
+          "knowledge": [
+            {
+              "name": "Ôn tập kiến thức về vị trí tương đối giữa đường thẳng và đường tròn, giữa hai đường tròn; định lí hai tiếp tuyến cắt nhau."
+            },
+            {
+              "name": "Ôn tập kĩ năng nhận biết vị trí tương đối giữa đường thẳng và đường tròn, giữa hai đường tròn dựa vào dấu hiệu nhận biết."
+            },
+            {
+              "name": "Ôn tập kĩ năng sử dụng các kiến thức đã học ở chương V để giải các bài toán hình học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoạt động thực hành trải nghiệm",
+      "lessons": [
+        {
+          "name": "Pha chế dung dịch theo nồng độ yêu cầu",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu về nồng độ phần trăm và thiết kế bảng tính Excel để phục vụ việc tính toán lượng chất tan và dung môi theo yêu cầu."
+            }
+          ]
+        },
+        {
+          "name": "Tính chiều cao và xác định khoảng cách",
+          "knowledge": [
+            {
+              "name": "Xác định được khoảng cách giữa hai điểm hoặc chiều cao của vật thể trong thực tế bằng cách vận dụng kiến thức đã học về tỉ số lượng giác của góc nhọn trong tam giác vuông."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+      "lessons": [
+        {
+          "name": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+          "knowledge": [
+            {
+              "name": "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 )."
+            },
+            {
+              "name": "Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 )."
+            },
+            {
+              "name": "Nhận biết tính đối xứng trục và trục đối xứng của đồ thị hàm số y = a x 2 ( a ≠ 0 ). ."
+            },
+            {
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với hàm số y = a x 2 ( a ≠ 0 ). ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Phương trình bậc hai một ẩn",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm phương trình bậc hai một ẩn."
+            },
+            {
+              "name": "Giải phương trình bậc hai một ẩn."
+            },
+            {
+              "name": "Tính nghiệm của phương trình bậc hai một ẩn bằng máy tính cầm tay."
+            },
+            {
+              "name": "Vận dụng phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Nhận biết hàm số y = ax 2 (a ≠ 0)."
+            },
+            {
+              "name": "Vẽ được đồ thị hàm số y = ax 2 (a ≠ 0)."
+            },
+            {
+              "name": "Vận dụng được công thức nghiệm của phương trình bậc hai một ẩn."
+            },
+            {
+              "name": "Tìm được nghiệm của phương trình bậc hai bằng máy tính cầm tay."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Định lí Viète và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Giải thích định lí Viète."
+            },
+            {
+              "name": "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Giải bài toán bằng cách lập phương trình",
+          "knowledge": [
+            {
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố, rèn luyện các kĩ năng:"
+            },
+            {
+              "name": "+ Áp dụng định lí Viète để nhẩm nghiệm."
+            },
+            {
+              "name": "+ Tìm hai số khi biết tổng và tích của chúng."
+            },
+            {
+              "name": "+ Tìm giá trị của các biểu thức đối xứng đơn giản chứa các nghiệm của phương trình bậc hai."
+            },
+            {
+              "name": "Củng cố rèn luyện kĩ năng giải bài toán bằng cách lập phương trình bậc hai."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 6",
+          "knowledge": [
+            {
+              "name": "Ôn tập các kiến thức trong chương VI: Hàm số y = ax 2 (a ≠ 0), phương trình bậc hai một ẩn, định lí Viète."
+            },
+            {
+              "name": "Ôn tập giải phương trình bậc hai một ẩn, sử dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng."
+            },
+            {
+              "name": "Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Tần số và tần số tương đối",
+      "lessons": [
+        {
+          "name": "Bài 22: Bảng tần số và biểu đồ tần số",
+          "knowledge": [
+            {
+              "name": "Thiết lập được bảng tần số, biểu đồ tần số."
+            },
+            {
+              "name": "Giải thích được ý nghĩa, vai trò của tần số trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối",
+          "knowledge": [
+            {
+              "name": "Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối."
+            },
+            {
+              "name": "Giải thích được ý nghĩa, vai trò của tần số tương đối trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng lập bảng tần số và bảng tần số tương đối."
+            },
+            {
+              "name": "Củng cố kĩ năng vẽ biểu đồ tần số dạng biểu đồ đoạn thẳng và biểu đồ hình quạt tròn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ",
+          "knowledge": [
+            {
+              "name": "Thiết lập bảng tần số ghép nhóm, bảng tần số tương đối ghép nhóm."
+            },
+            {
+              "name": "Vẽ biểu đồ để biểu diễn bảng tần số ghép nhóm."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 7",
+          "knowledge": [
+            {
+              "name": "Ôn tập và hệ thống hóa các kiến thức của chương VII: Tần số và tần số tương đối cho mẫu dữ liệu không ghép nhóm và ghép nhóm, các loại biểu đồ biểu diễn bảng tần số và bảng tần số tương đối."
+            },
+            {
+              "name": "Ôn tập kĩ năng lập bảng tần số và bảng tần số tương đối, vẽ biểu đồ biểu diễn bảng tần số và bảng tần số tương đối cho mẫu dữ liệu không ghép nhóm và ghép nhóm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+      "lessons": [
+        {
+          "name": "Bài 25: Phép thử ngẫu nhiên và không gian mẫu",
+          "knowledge": [
+            {
+              "name": "Nhận biết phép thử ngẫu nhiên và không gian mẫu của phép thử."
+            },
+            {
+              "name": "Mô tả được không gian mẫu của phép thử và tính được số phần tử của không gian mẫu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Xác suất của biến cố liên quan tới phép thử",
+          "knowledge": [
+            {
+              "name": "Biết tính xác suất của biến cố liên quan đến phép thử gồm một hoặc hai hành động, thực nghiệm đơn giản tiến hành liên tiếp hay đồng thời."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử."
+            },
+            {
+              "name": "Rèn luyện kĩ năng mô tả không gian mẫu và tính xác suất của biến cố."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 8",
+          "knowledge": [
+            {
+              "name": "Ôn tập các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan đến phép thử."
+            },
+            {
+              "name": "Ôn tập kĩ năng mô tả không gian mẫu và tính xác suất của biến cố."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+      "lessons": [
+        {
+          "name": "Bài 27: Góc nội tiếp",
+          "knowledge": [
+            {
+              "name": "Nhận biết góc nội tiếp của một đường tròn."
+            },
+            {
+              "name": "Nhận biết cung bị chắn bởi góc nội tiếp của một đường tròn."
+            },
+            {
+              "name": "Giải thích mối liên hệ giữa số đo góc nội tiếp với số đo góc ở tâm chắn cùng một cung."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết được định nghĩa đường tròn ngoại tiếp tam giác."
+            },
+            {
+              "name": "Xác định được tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông, tam giác đều."
+            },
+            {
+              "name": "Nhận biết được định nghĩa đường tròn nội tiếp một tam giác."
+            },
+            {
+              "name": "Xác định được tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Nhắc lại được khái niệm góc nội tiếp của đường tròn và định lí về số đo của góc nội tiếp so với số đo cung bị chắn."
+            },
+            {
+              "name": "Nhắc lại được khái niệm đường tròn ngoại tiếp một tam giác và cách xác định tâm, bán kính của đường tròn ngoại tiếp của tam giác vuông, tam giác đều."
+            },
+            {
+              "name": "Nhắc lại được khái niệm đường tròn nội tiếp một tam giác và cách xác định tâm, bán kính của đường tròn nội tiếp của tam giác đều."
+            },
+            {
+              "name": "Vận dụng các tính chất của góc nội tiếp, tâm đường tròn ngoại tiếp, nội tiếp một tam giác để làm các bài toán hình học đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Tứ giác nội tiếp",
+          "knowledge": [
+            {
+              "name": "Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng ."
+            },
+            {
+              "name": "Xác định được tâm và bán kính đường tròn ngoại tiếp hình chữ nhật, hình vuông."
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với đường tròn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Đa giác đều",
+          "knowledge": [
+            {
+              "name": "Nhận dạng được đa giác đều. Nhận biết được những hình phẳng có dạng đa giác đều trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo,..."
+            },
+            {
+              "name": "Nhận biết được vẻ đẹp của thế giới tự nhiên biểu hiện qua tính đều."
+            },
+            {
+              "name": "Nhận biết được phép quay. Mô tả được các phép quay giữ nguyên hình đa giác đều."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Nhắc lại được khái niệm tứ giác nội tiếp một đường tròn và định lí về tổng hai góc đối của một tứ giác nội tiếp."
+            },
+            {
+              "name": "Luyện tập xác định tâm và tính được bán kính của đường tròn ngoại tiếp hình chữ nhật, hình vuông."
+            },
+            {
+              "name": "Luyện tập nhận biết các loại đa giác đều đơn giản và các phép quay giữ nguyên đa giác đều đó."
+            },
+            {
+              "name": "Vận dụng các tính chất của góc nội tiếp, góc trong tứ giác nội tiếp để làm các bài toán hình học đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 9",
+          "knowledge": [
+            {
+              "name": "Vận dụng mối liên hệ giữa số đo góc nội tiếp để tính được số đo các góc có các cạnh chứa các dây cung của một đường tròn."
+            },
+            {
+              "name": "Ôn tập các kiến thức trong chương IX: Góc nội tiếp, tứ giác nội tiếp, đa giác đều và phép quay."
+            },
+            {
+              "name": "Ôn tập tính số đo các góc nội tiếp của đường tròn, xác định cạnh và góc của đa giác đều, xác định các yếu tố của phép quay."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 10: Một số hình khối trong thực tiễn",
+      "lessons": [
+        {
+          "name": "Bài 31: Hình trụ và hình nón",
+          "knowledge": [
+            {
+              "name": "Mô tả đường sinh, chiều cao, bán kính đáy của hình trụ; mô tả đỉnh, đường sinh, chiều cao, bán kính đáy của hình nón."
+            },
+            {
+              "name": "Tạo lập hình trụ, hình nón."
+            },
+            {
+              "name": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón."
+            },
+            {
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình trụ, hình nón."
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Hình cầu",
+          "knowledge": [
+            {
+              "name": "Mô tả tâm, bán kính của hình cầu, mặt cầu."
+            },
+            {
+              "name": "Tạo lập được hình cầu, mặt cầu. Nhận biết được phần chung của mặt phẳng và hình cầu."
+            },
+            {
+              "name": "Tính diện tích mặt cầu, thể tích hình cầu."
+            },
+            {
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính diện tích mặt cầu, thể tích hình cầu."
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố và rèn luyện các kĩ năng:"
+            },
+            {
+              "name": "Tính diện tích xung quanh, thể tích hình trụ, hình nón."
+            },
+            {
+              "name": "Tính diện tích mặt cầu, thể tích hình cầu."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 10",
+          "knowledge": [
+            {
+              "name": "Ôn tập các kiến thức trong chương X: Hình trụ và hình nón, hình cầu."
+            },
+            {
+              "name": "Ôn tập các công thức tính diện tích xung quanh của hình trụ và hình nón, diện tích mặt cầu và thể tích mặt cầu."
+            },
+            {
+              "name": "Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoạt động thực hành trải nghiệm",
+      "lessons": [
+        {
+          "name": "Giải phương trình, hệ phương trình và vẽ đồ thị hàm số với phần mềm GeoGebra",
+          "knowledge": [
+            {
+              "name": "Sử dụng phần mềm GeoGebra để giải phương trình một ẩn, giải hệ hai phương trình bậc nhất hai ẩn và vẽ đồ thị của hàm số."
+            }
+          ]
+        },
+        {
+          "name": "Vẽ hình đơn giản với phần mềm GeoGebra",
+          "knowledge": [
+            {
+              "name": "Sử dụng phần mềm GeoGebra để vẽ đường tròn, hình quạt tròn và các hình khối đã học như hình cầu, hình nón và hình trụ."
+            }
+          ]
+        },
+        {
+          "name": "Xác định tần số, tần số tương đối, vẽ các biểu đồ biểu diễn bảng tần số, tần số tương đối bằng Excel",
+          "knowledge": [
+            {
+              "name": "Sử dụng phần mềm Excel để thiết lập bảng tần số, tần số tương đối và vẽ các biểu đồ biểu diễn các bảng thống kê."
+            }
+          ]
+        },
+        {
+          "name": "Gene trội trong các thế hệ lai",
+          "knowledge": [
+            {
+              "name": "Kiểm chứng lại các quy luật di truyền của Mendel về tỉ lệ kiểu gene, kiểu hình trong các thế hệ lai, khi lai hai bố mẹ khác nhau về một cặp tính trạng thuần chủng tương phản bằng cách tính xác suất, mô phỏng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài tập ôn tập cuối năm",
+      "lessons": [
+        {
+          "name": "Bài tập ôn tập cuối năm",
+          "knowledge": [
+            {
+              "name": "Ôn tập các kiến thức đã học trong cả năm học."
+            },
+            {
+              "name": "Vận dụng được các kiến thức đã học trong năm học để giải quyết một số vấn đề thực tiễn."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

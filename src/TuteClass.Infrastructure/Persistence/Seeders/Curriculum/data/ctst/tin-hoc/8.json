@@ -1,0 +1,333 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 8,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và cộng đồng",
+      "lessons": [
+        {
+          "name": "Bài 1: Lịch Sử phát triển máy tính",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Trình bày được sơ lược lịch sử phát triển máy tính."
+            },
+            {
+              "name": "Nêu được ví dụ cho thấy sự phát triển máy tính đã đem đến những thay đổi lớn lao cho xã hội loài người."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 2: Thông tin trong môi trường số",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Nêu được các đặc điểm của thông tin số."
+            },
+            {
+              "name": "Trình bày được tầm quan trọng của việc biết khai thác các nguồn thông tin đáng tin cậy, nêu được ví dụ minh họa."
+            },
+            {
+              "name": "Sử dụng được công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số, nêu được ví dụ minh họa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thông tin với giải quyết vấn đề",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Chủ động tìm kiếm được thông tin để thực hiện nhiệm vụ cụ thể."
+            },
+            {
+              "name": "Đánh giá được lợi ích của thông tin tìm được trong giải quyết vấn đề, nêu được ví dụ minh họa."
+            },
+            {
+              "name": "Sử dụng được công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số, nêu được ví dụ minh họa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 4: Sử dụng công nghệ kĩ thuật số",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Nhận biết và giải thích được một số biểu hiện vi phạm đạo đức, pháp luật, thiếu văn hoá khi sử dụng công nghệ kĩ thuật số."
+            },
+            {
+              "name": "Bảo đảm được các sản phẩm số do bản thân tạo ra thể hiện được đạo đức, tính văn hoá và không vi phạm pháp luật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Ứng dụng Tin học",
+      "lessons": [
+        {
+          "name": "Bài 5: Sử dụng địa chỉ tương đối, tuyệt đối trong công thức",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Giải thích được sự thay đổi địa chỉ tương đối trong công thức khi sao chép công thức."
+            },
+            {
+              "name": "Giải thích được sự khác nhau giữa địa chỉ tương đối và địa chỉ tuyệt đối của một ô tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Sắp xếp, lọc dữ liệu",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Thực hiện được các thao tác sắp xếp, lọc dữ liệu."
+            },
+            {
+              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng sắp xếp, lọc dữ liệu."
+            },
+            {
+              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế."
+            },
+            {
+              "name": "Sao chép được dữ liệu từ tệp văn bản sang trang tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Tạo, chỉnh sửa biểu đồ",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Thực hiện được các thao tác tạo biểu đồ."
+            },
+            {
+              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng tạo biểu đồ."
+            },
+            {
+              "name": "Sao chép được dữ liệu từ tệp trình chiếu sang trang tính."
+            },
+            {
+              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8A: Thêm hình minh họa cho văn bản",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Thực hiện được các thao tác vẽ hình đồ họa trong văn bản."
+            },
+            {
+              "name": "Thực hiện được các thao tác chèn thêm, co dãn, xóa hình ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9A: Trình bày văn bản",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Tạo được danh sách dạng liệt kê, đánh số trang, thêm đầu trang và chân trang."
+            },
+            {
+              "name": "Tạo được một số sản phẩm là văn bản có tính thẩm mĩ phục vụ nhu cầu thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10A: Trình bày trang chiếu",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Sử dụng được màu sắc, cỡ chữ hài hòa và hợp lí với nội dung trang chiếu."
+            },
+            {
+              "name": "Đưa được vào trang chiếu đường dẫn đến video hay tài liệu khác."
+            },
+            {
+              "name": "Thực hiện được đánh số trang, thêm chân trang cho trang chiếu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11A: Sử dụng bản mẫu",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Sử dụng được các bản mẫu cho bài trình chiếu."
+            },
+            {
+              "name": "Tạo được các sản phẩm số phục vụ học tập, giao lưu và trao đổi thông tin."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8B: Xử lí ảnh",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Biết một số thao tác cơ bản chỉnh sửa ảnh kĩ thuật số."
+            },
+            {
+              "name": "Thực hiện được chọn vùng ảnh, thay đổi độ sáng, màu sắc, độ rực màu, độ sáng của đối tượng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9B: Ghép ảnh",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Thực hiện được thêm, xóa, thay đổi kích thước, di chuyển ảnh, thay đổi thứ tự lớp (layers)."
+            },
+            {
+              "name": "Biết được vai trò của lớp ảnh trong xử lí ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10B: Xoay, cắt, thêm chữ vào ảnh",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Thực hiện được xoay ảnh, cắt ảnh, thêm chữ vào ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11B: Tẩy, tạo hiệu ứng cho ảnh",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Thực hiện tẩy chi tiết không mong muốn trên bức ảnh; áp dụng hiệu ứng để tạo bức ảnh phác hoạ, làm mờ viền bức ảnh để làm nổi bật đối tượng, tạo hiệu ứng chuyển động cho ảnh."
+            },
+            {
+              "name": "Thực hiện được việc lựa chọn kiểu tệp để lưu trữ kết quả xử lí ánh phù hợp với mục đích sử dụng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 12: Thuật toán, chương trình máy tính",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Mô tả được kịch bản đơn giản dưới dạng thuật toán và tạo được một số chương trình đơn giản."
+            },
+            {
+              "name": "Thể hiện được cấu trúc tuần tự phục trong chương trình."
+            },
+            {
+              "name": "Hiểu được chương trình là dãy các lệnh điều khiển máy tính thực hiện một thuật toán."
+            },
+            {
+              "name": "Nêu được khái niệm biến, hằng, kiểu dữ liệu và sử dụng được các khái niệm này ở các chương trình đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Cấu trúc rẽ nhánh",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Thể hiện được cấu trúc rẽ nhánh trong chương trình."
+            },
+            {
+              "name": "Nêu được biểu thức và sử dụng được khái niệm này ở các chương trình đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Cấu trúc lặp",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Gỡ lỗi chương trình",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Hướng nghiệp với tin học",
+      "lessons": [
+        {
+          "name": "Bài 16: Tin học và nghề nghiệp",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Nêu được một số nghề nghiệp mà ứng dụng tin học sẽ làm tăng hiệu quả công việc."
+            },
+            {
+              "name": "Nêu được tên một số nghề thuộc lĩnh vực tin học và một số nghề liên quan đến ứng dụng tin học."
+            },
+            {
+              "name": "Nhận thức và trình bày được vấn đề bình đẳng giới trong việc sử dụng máy tính và trong ứng dụng tin học, nêu được ví dụ minh hoạ."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

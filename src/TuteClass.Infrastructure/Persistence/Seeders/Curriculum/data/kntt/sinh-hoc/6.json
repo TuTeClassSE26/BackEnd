@@ -1,0 +1,31 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "sinh-hoc",
+  "grade": 6,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Mạch Sinh học: Tế bào và cơ thể",
+      "lessons": [
+        {
+          "name": "Kiến thức",
+          "knowledge": [
+            {
+              "name": "Tế bào và cơ thể",
+              "requirement": "Nêu được tế bào là đơn vị sống và phân biệt được tế bào thực vật, động vật ở mức cơ bản."
+            }
+          ]
+        },
+        {
+          "name": "Quan sát",
+          "knowledge": [
+            {
+              "name": "Sơ đồ hoặc mẫu vật",
+              "requirement": "Đọc được sơ đồ hoặc mẫu vật để minh họa: Nêu được tế bào là đơn vị sống và phân biệt được tế bào thực vật, động vật ở mức cơ bản."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

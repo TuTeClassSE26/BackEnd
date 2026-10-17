@@ -1,0 +1,602 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "dia-ly",
+  "grade": 11,
+  "programLabel": "Địa lý",
+  "chapters": [
+    {
+      "name": "Bài 1: Sự khác biệt về trình độ phát triển kinh tế - xã hội của các nhóm nước",
+      "lessons": [
+        {
+          "name": "Bài 1: Sự khác biệt về trình độ phát triển kinh tế - xã hội của các nhóm nước",
+          "knowledge": [
+            {
+              "name": "Phân biệt được các nước trên thế giới theo trình độ phát triển kinh tế: nước phát triển và nước đang phát triển với các chỉ tiêu về thu nhập bình quân (tính theo GNI/người); cơ cấu kinh tế và chỉ số phát triển con người."
+            },
+            {
+              "name": "Trình bày được sự khác biệt về kinh tế và một số khía cạnh xã hội của các nhóm nước."
+            },
+            {
+              "name": "Sử dụng được bản đồ để xác định sự phân bố của các nhóm nước."
+            },
+            {
+              "name": "Phân tích các bảng số liệu về kinh tế - xã hội của các nhóm nước."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 2: Thực hành: Tìm hiểu về kinh tế - xã hội của các nhóm nước",
+      "lessons": [
+        {
+          "name": "Bài 2: Thực hành: Tìm hiểu về kinh tế - xã hội của các nhóm nước",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thực hành: Tìm hiểu về kinh tế - xã hội của các nhóm nước."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 3: Toàn cầu hóa và khu vực hóa kinh tế",
+      "lessons": [
+        {
+          "name": "Bài 3: Toàn cầu hóa và khu vực hóa kinh tế",
+          "knowledge": [
+            {
+              "name": "Trình bày được các biểu hiện, hệ quả của toàn cầu hoá kinh tế, phân tích ảnh hưởng của toàn cầu hoá kinh tế đối với các nước trên thế giới."
+            },
+            {
+              "name": "Trình bày được các biểu hiện, hệ quả của khu vực hoá kinh tế; phân tích được ý nghĩa của khu vực hoá kinh tế đối với các nước trên thế giới."
+            },
+            {
+              "name": "Trình bày được một số tổ chức khu vực và quốc tế: Quỹ Tiền tệ Quốc tế (IMF), Tổ chức Thương mại Thế giới (WTO)…"
+            },
+            {
+              "name": "Tìm hiểu lý do hình thành các tổ chức liên kết kinh tế khu vực."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 4: Thực hành: Tìm hiểu về toàn cầu hóa, khu vực hóa",
+      "lessons": [
+        {
+          "name": "Bài 4: Thực hành: Tìm hiểu về toàn cầu hóa, khu vực hóa",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "Năng lực đặc thù:"
+            },
+            {
+              "name": "+ Tìm hiểu địa lí: Sưu tầm và hệ thống hoá được các tư liệu, số liệu về toàn cầu hoá, khu vực hoá"
+            },
+            {
+              "name": "+ Vận dụng kiến thức, kĩ năng đã học vào thực tiễn: Trao đổi, thảo luận được về cơ hội và thách thức của toàn cầu hoá, khu vực hoá đối với các nước đang phát triển"
+            },
+            {
+              "name": "Năng lực chung: năng lực sử dụng ngôn ngữ , năng lực tự học, năng lực giải quyết vấn đề, năng lực hợp tác."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 5: Một số tổ chức quốc tế và khu vực",
+      "lessons": [
+        {
+          "name": "Bài 5: Một số tổ chức quốc tế và khu vực",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 6: Một số vấn đề về an ninh toàn cầu",
+      "lessons": [
+        {
+          "name": "Bài 6: Một số vấn đề về an ninh toàn cầu",
+          "knowledge": [
+            {
+              "name": "Nêu được một số vấn đề an ninh toàn cầu hiện nay"
+            },
+            {
+              "name": "Khẳng định được sự cần thiết phải bảo vệ hoà bình."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 7: Thực hành: Tìm hiểu nền kinh tế tri thức",
+      "lessons": [
+        {
+          "name": "Khu vực Mỹ La tinh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Khu vực Mỹ La tinh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 8: Tự nhiên, dân cư, xã hội và kinh tế Mỹ Latinh",
+      "lessons": [
+        {
+          "name": "Bài 8: Tự nhiên, dân cư, xã hội và kinh tế Mỹ Latinh",
+          "knowledge": [
+            {
+              "name": "1 . Kiến thức:"
+            },
+            {
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí và một số đặc điểm nổi bật về tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế - xã hội."
+            },
+            {
+              "name": "Trình bày được vấn đề đô thị hoá, một số vấn đề về dân cư, xã hội và phân tích ảnh hưởng đến phát triển kinh tế - xã hội."
+            },
+            {
+              "name": "Trình bày và giải thích được tình hình phát triển kinh tế chung của khu vực."
+            },
+            {
+              "name": "Đọc được bản đồ, rút ra nhận xét; phân tích được số liệu, tư liệu."
+            },
+            {
+              "name": "Khai thác được thông tin từ các nguồn khác nhau về địa lí khu vực Mỹ Latinh."
+            },
+            {
+              "name": "Vẽ được biểu đồ, rút ra nhận xét."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 9: Thực hành: Tìm hiểu tình hình kinh tế - xã hội của Cộng hòa liên bang Braxin",
+      "lessons": [
+        {
+          "name": "Liên minh châu Âu (EU)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Liên minh châu Âu (EU)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 10: Liên minh châu Âu",
+      "lessons": [
+        {
+          "name": "Bài 10: Liên minh châu Âu",
+          "knowledge": [
+            {
+              "name": "1. Yêu cầu cần đạt"
+            },
+            {
+              "name": "Xác định được quy mô, mục tiêu, thể chế hoạt động của EU."
+            },
+            {
+              "name": "Phân tích được vị thế của EU trong nền kinh tế Thế giới và một số biểu hiện của hợp tác và liên kết trong khu vực."
+            },
+            {
+              "name": "Đọc được bản đồ, rút ra nhận xét, phân tích được số liệu, tư liệu,"
+            },
+            {
+              "name": "Vẽ được biểu đồ, nhận xét."
+            },
+            {
+              "name": "Khai thác được thông tin từ các nguồn khác nhau về địa lí của EU, hệ thống hóa và trình bày theo chủ đề."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 11: Thực hành: Tìm hiểu sự phát triển công nghiệp của Cộng hòa liên bang Đức",
+      "lessons": [
+        {
+          "name": "Khu vực Đông Nam Á",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Khu vực Đông Nam Á."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 12: Tự nhiên, dân cư, xã hội và kinh tế Đông Nam Á",
+      "lessons": [
+        {
+          "name": "Bài 12: Tự nhiên, dân cư, xã hội và kinh tế Đông Nam Á",
+          "knowledge": [
+            {
+              "name": "I. Tự nhiên"
+            },
+            {
+              "name": "1. Vị trí địa lí và lãnh thổ."
+            },
+            {
+              "name": "Nằm ở phía đông nam của châu Á."
+            },
+            {
+              "name": "Hầu hết lãnh thổ nằm trong khu vực nội chí tuyến."
+            },
+            {
+              "name": "Nằm trong khu vực khí hậu gió mùa châu Á."
+            },
+            {
+              "name": "Là cầu nối giữa lục địa Á - Âu với lục địa Ô-xtrây-li-a; giữa Thái Bình Dương và Ấn Độ Dương"
+            },
+            {
+              "name": "Là nơi có các tuyến đường biển quốc tế quan trọng và là nơi giao thoa với các nền văn hóa lớn trên thế giới (Trung Hoa, Ấn Độ, Nhật Bản,…)."
+            },
+            {
+              "name": "Gồm 11 quốc gia với diện tích: 4,5 triệu km2 được chia làm hai khu vực địa lí: Đông Nam Á lục địa và Đông Nam Á hải đảo."
+            },
+            {
+              "name": "Bao gồm hệ thống các bán đảo, đảo, quần đảo xen các vịnh biển phức tạp."
+            },
+            {
+              "name": "⇒Ý nghĩa:"
+            },
+            {
+              "name": "Thuận lợi: có vị trí địa chính trị rất quan trọng, dễ dàng giao lưu phát triển kinh tế, đặc biệt là phát triển kinh tế biển, đa dạng về văn hóa, xã hội."
+            },
+            {
+              "name": "Khó khăn: Chịu sự cạnh tranh của nhiều quốc gia lớn (các tranh chấp về lãnh thổ, cạnh tranh về kinh tế…), chịu nhiều thiên tai (điển hình là bão nhiệt đới, sóng thần,…)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 13: Hiệp hội các quốc gia Đông Nam Á",
+      "lessons": [
+        {
+          "name": "Bài 13: Hiệp hội các quốc gia Đông Nam Á",
+          "knowledge": [
+            {
+              "name": "Nêu được mục tiêu của ASEAN, so sánh được mục tiêu của ASEAN với EU; cơ chế hoạt động, một số hợp táccụ thể trong kinh tế, văn hoá, y tế.Phân tích được các thành tựu và thách thức của ASEAN."
+            },
+            {
+              "name": "Chứng minh được sự hợp tác đa dạng và vai trò của Việt Nam trong ASEAN."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 14: Thực hành: Tìm hiểu hoạt động kinh tế đối ngoại Đông Nam Á",
+      "lessons": [
+        {
+          "name": "Khu vực Tây Nam Á",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Khu vực Tây Nam Á."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 15: Tự nhiên, dân cư, xã hội và kinh tế Tây Á",
+      "lessons": [
+        {
+          "name": "Bài 15: Tự nhiên, dân cư, xã hội và kinh tế Tây Á",
+          "knowledge": [
+            {
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí, của một số đặc điểm nổi bật về tự nhiên, dân cư, xã hội đến phát triển kinh tế - xã hội."
+            },
+            {
+              "name": "Trình bày và giải thích được tình hình phát triển kinh tế chung của khu vực."
+            },
+            {
+              "name": "Đọc được bản đồ, rút ra nhận xét, phân tích được số liệu, tư liệu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 16: Thực hành: Tìm hiểu về tài nguyên dầu mỏ và việc khai thác dầu mỏ ở Tây Nam Á",
+      "lessons": [
+        {
+          "name": "Hợp chủng quốc Hoa Kỳ (Hoa Kỳ)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hợp chủng quốc Hoa Kỳ (Hoa Kỳ)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 17: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Hoa Kỳ",
+      "lessons": [
+        {
+          "name": "Bài 17: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Hoa Kỳ",
+          "knowledge": [
+            {
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí, đặc điểm tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế - xã hội."
+            },
+            {
+              "name": "Phân tích được tác động của quy mô và sự gia tăng dân số, sự đa dạng về chủng tộc, nhập cư, sự phân bố dân cư tới phát triển kinh tế - xã hội."
+            },
+            {
+              "name": "Vẽ được biểu đồ, nhận xét và giải thích."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 18: Kinh tế Hoa Kỳ",
+      "lessons": [
+        {
+          "name": "Liên Bang Nga",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Liên Bang Nga."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 19: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Liên Bang Nga",
+      "lessons": [
+        {
+          "name": "Bài 19: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Liên Bang Nga",
+          "knowledge": [
+            {
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ Liên bang Nga."
+            },
+            {
+              "name": "Trình bày được đặc điểm tự nhiên, tài nguyên thiên nhiên (Nga giàu tài nguyên đặc biệt có trữ lượng than, dầu, khí đứng hàng đầu thế giới) và phân tích được thuận lợi, khó khăn về tự nhiên đối với sự phát triển kinh tế."
+            },
+            {
+              "name": "Phân tích được đặc điểm dân cư và ảnh hưởng của chúng tới kinh tế"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 20: Kinh tế Liên Bang Nga",
+      "lessons": [
+        {
+          "name": "Bài 20: Kinh tế Liên Bang Nga",
+          "knowledge": [
+            {
+              "name": "Trình bày được tình hình phát triển các ngành kinh tế đặc điểm nổi bật của một số vùng kinh tế Liên bang Nga."
+            },
+            {
+              "name": "Đọc được bản đồ, rút ra nhận xét; phân tích được số liệu, tư liệu, vẽ được biểu đồ."
+            },
+            {
+              "name": "Sưu tầm, hệ thống hóa được các thông tin, hình ảnh về địa lí Liên bang Nga từ các nguồn khác nhau."
+            },
+            {
+              "name": "Ghi nhớ một số địa danh: Thủ đô Mat - xco - va, thành phố Xanh Pê - tec - bua."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 21: Thực hành: Tìm hiểu tình hình kinh tế - xã hội Liên Bang Nga",
+      "lessons": [
+        {
+          "name": "Nhật Bản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Nhật Bản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 22: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Nhật Bản",
+      "lessons": [
+        {
+          "name": "Bài 22: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Nhật Bản",
+          "knowledge": [
+            {
+              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ của Nhật Bản."
+            },
+            {
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí đến phát triển kinh tế - xã hội Nhật Bản."
+            },
+            {
+              "name": "Trình bày được đặc điểm điều kiện tự nhiên và tài nguyên thiên nhiên của Nhật Bản. Phân tích được ảnh hưởng của điều kiện tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế - xã hội Nhật Bản."
+            },
+            {
+              "name": "Trình bày được đặc điểm dân cư và xã hội của Nhật Bản; phân tích được đặc điểm dân cư đến phát triển kinh tế - xã hội."
+            },
+            {
+              "name": "Rèn kỹ năng khai thác thông tin từ bản đồ, bảng số liệu, video clip."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 23: Kinh tế Nhật Bản",
+      "lessons": [
+        {
+          "name": "Bài 23: Kinh tế Nhật Bản",
+          "knowledge": [
+            {
+              "name": "Trình bày và giải thích được tình hình phát triển kinh tế của Nhật Bản."
+            },
+            {
+              "name": "Trình bày và giải thích được sự phân bố của các ngành kinh tế : Nông nghiệp, lâm nghiệp và thủy sản; Công nghiệp; Dịch vụ."
+            },
+            {
+              "name": "Phân tích và trình bày được đặc điểm nổi bật của bốn vùng kinh tế."
+            },
+            {
+              "name": "Xác định và ghi nhớ một số địa danh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 24: Thực hành: Tìm hiểu về hoạt động kinh tế đối ngoại Nhật Bản",
+      "lessons": [
+        {
+          "name": "Cộng hoà nhân dân Trung Hoa (Trung Quốc)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Cộng hoà nhân dân Trung Hoa (Trung Quốc)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 25: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Trung Quốc",
+      "lessons": [
+        {
+          "name": "Bài 25: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Trung Quốc",
+          "knowledge": [
+            {
+              "name": "1. Yêu cầu cần đạt"
+            },
+            {
+              "name": "Trình bày được ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ, đặc điểm tự nhiên và tài nguyên thiên nhiên đến phát triển kinh - xã hội của Trung Quốc."
+            },
+            {
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ, đặc điểm tự nhiên đến phát triển kinh tế xã hội của Trung Quốc."
+            },
+            {
+              "name": "Trình bày được đặc điểm dân cư, xã hội tới phát triển kinh tế - xã hội của Trung Quốc."
+            },
+            {
+              "name": "Phân tích được tác động của các đặc điểm dân cư, xã hội tới phát triển kinh tế - xã hội của Trung Quốc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 26: Kinh tế Trung Quốc",
+      "lessons": [
+        {
+          "name": "Bài 26: Kinh tế Trung Quốc",
+          "knowledge": [
+            {
+              "name": "I. Khát quá chung"
+            },
+            {
+              "name": "a. Thành tựu"
+            },
+            {
+              "name": "Quy mô GDP của Trung Quốc tăng nhanh và liên tục, đạt 14722,7 tỷ USD (năm 2020), trở thành nước có quy mô GDP đứng thứ hai thế giới (sau Hoa Kỳ)."
+            },
+            {
+              "name": "Liên tục trong nhiều năm, nền kinh tế Trung Quốc đạt mức tăng trưởng cao và ổn định."
+            },
+            {
+              "name": "Năm 2020 Trung Quốc đã trở thành một trong những quốc gia thu hút FDI hàng đầu thế giới"
+            },
+            {
+              "name": "Cơ cấu kinh tế chuyển dịch theo hướng tích cực."
+            },
+            {
+              "name": "Đời sống nhân dân được cải thiện, thu nhập bình quân đầu người liên tục tăng."
+            },
+            {
+              "name": "b. Nguyên nhân"
+            },
+            {
+              "name": "⇒ Công cuộc hiện đại hóa mang lại những thay đổi lớn trong nền kinh tế Trung Quốc."
+            },
+            {
+              "name": "c. Vị thế của nền kinh tế Trung Quốc"
+            },
+            {
+              "name": "Vị thế của nền kinh tế Trung Quốc và nhiều mặt như: kinh tế, chính trị, khoa học - công nghệ, văn hóa, đối ngoại, quốc phòng,... ngày càng được khẳng định trên thế giới."
+            },
+            {
+              "name": "5. Tiêu chí đánh giá"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 27: Thực hành: Tìm hiểu sự thay đổi của nền kinh tế tại vùng duyên hải Trung Quốc",
+      "lessons": [
+        {
+          "name": "Ô-Xtrây-Li-A",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ô-Xtrây-Li-A."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 28: Thực hành: Tìm hiểu về kinh tế Ô-xtrây-li-a",
+      "lessons": [
+        {
+          "name": "Cộng hoà Nam Phi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Cộng hoà Nam Phi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 29: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Cộng hoà Nam Phi",
+      "lessons": [
+        {
+          "name": "Bài 29: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Cộng hoà Nam Phi",
+          "knowledge": [
+            {
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí, đặc điểm tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế."
+            },
+            {
+              "name": "Phân tích được tác động của đặc điểm dân cư, xã hội tới phát triển kinh tế - xã hội."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 30: Kinh tế Cộng hoà Nam Phi",
+      "lessons": [
+        {
+          "name": "Bài 30: Kinh tế Cộng hoà Nam Phi",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái quát sự phát triển nền kinh tế, các đặc điểm nổi bật của các ngành kinh tế."
+            },
+            {
+              "name": "Đọc được bản đồ, rút ra nhận xét, phân tích được bảng số liệu, tư liệu."
+            },
+            {
+              "name": "Khai thác, chọn lọc, thu thập được tư liệu từ nhiều nguồn khác nhau về địa lí Cộng hòa Nam Phi."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

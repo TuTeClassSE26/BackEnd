@@ -1,0 +1,96 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "hoa-hoc",
+  "grade": 6,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Phần 2: Chất và sự biến đổi của chất",
+      "lessons": [
+        {
+          "name": "Phần 2: Chất và sự biến đổi của chất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Phần 2: Chất và sự biến đổi của chất."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Các thể của chất",
+      "lessons": [
+        {
+          "name": "Bài 5: Sự đa dạng của chất",
+          "knowledge": [
+            {
+              "name": "Nêu được sự đa dạng của chất"
+            },
+            {
+              "name": "Trình bày được đặc điểm cơ bản ba thể của chất"
+            },
+            {
+              "name": "Đưa ra được một số ví dụ về đặc điểm cơ bản của ba thể chất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Tính chất và sự chuyển thể của chất",
+          "knowledge": [
+            {
+              "name": "Nêu được một số tính chất của chất, khái niệm về sự nóng chảy, sự sôi, sự bay hơi, sự ngưng tự, sự đông đặc."
+            },
+            {
+              "name": "Tiến hành được thí nghiệm về sự chuyển thể"
+            },
+            {
+              "name": "Trình bày được quá trình diễn ra sự chuyển thể: nóng chảy, đông đặc, bay hơi, ngưng tụ, sôi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Hỗn hợp",
+      "lessons": [
+        {
+          "name": "Bài 10: Hỗn hợp, chất tinh khiết, dung dịch",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm hỗn hợp, chất tinh khiết."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm để biết dung môi, dung dịch là gì; phân biệt được dung môi và dung dịch."
+            },
+            {
+              "name": "Phân biệt được hỗn hợp đồng nhất và hỗn hợp không đồng nhất."
+            },
+            {
+              "name": "Quan sát một số hiện tượng trong thực tiễn để phân biệt được dung dịch với huyền phù, nhũ tương."
+            },
+            {
+              "name": "Nhận ra được một số khí cũng có thể hoà tan trong nước để tạo thành một dung dịch; các chất rắn hoà tan và không hoà tan trong nước."
+            },
+            {
+              "name": "Nêu được các yếu tố ảnh hưởng đến lượng chất rắn hoà tan trong nước."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Tách chất ra khỏi hỗn hợp",
+          "knowledge": [
+            {
+              "name": "Trình bày được một số cách đơn giản để tách chất ra khỏi hỗn hợp và ứng dụng của các cách tách đó."
+            },
+            {
+              "name": "Sử dụng được một số dụng cụ, thiết bị cơ bản để tách chất ra khỏi hỗn hợp bằng cách lọc, cô cạn, chiết."
+            },
+            {
+              "name": "Chi ra được mối liên hệ giữa tính chất vật lí của một số chất thông thường với phương pháp tách chúng ra khỏi hỗn hợp và ứng dụng của các chất trong thực tiễn."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

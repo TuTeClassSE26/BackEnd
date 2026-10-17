@@ -1,0 +1,646 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "sinh-hoc",
+  "grade": 11,
+  "programLabel": "Sinh học",
+  "chapters": [
+    {
+      "name": "Chương 1: Trao đổi chất và chuyển hóa năng lượng ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 1: Khái quát về trao đổi chất và chuyển hóa năng lượng ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Phân tích được vai trò của trao đổi chất và chuyển hóa năng lượng đối với sinh vật."
+            },
+            {
+              "name": "Nêu được các dấu hiệu đặc trưng của trao đổi chất và chuyển hóa năng lượng."
+            },
+            {
+              "name": "Dựa vào sơ đồ chuyển hóa năng lượng trong sinh giới, mô tả được tóm tắt ba giai đoạn chuyển hóa năng lượng."
+            },
+            {
+              "name": "Trình bày được mối quan hệ giữa trao đổi chất và chuyển hóa năng lượng ở cấp tế bào và cơ thể."
+            },
+            {
+              "name": "Nêu được các phương thức trao đổi chất và chuyển hóa năng lượng. Lấy được ví dụ minh họa."
+            },
+            {
+              "name": "Nêu được khái niệm tự dưỡng và dị dưỡng. Phân tích được vai trò của sinh vật tự dưỡng trong sinh giới."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Trao đổi nước và khoáng ở thực vật",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm dinh dưỡng ở thực vật và vai trò sinh lí của một số nguyên tố khoáng. Trình bày vai trò của nước trong cây và vai trò sinh lí của một số nguyên tố khoáng đối với thực vật. Quan sát và nhận biết được một số biểu hiện của cây thiếu kho…",
+              "requirement": "Nêu được khái niệm dinh dưỡng ở thực vật và vai trò sinh lí của một số nguyên tố khoáng. Trình bày vai trò của nước trong cây và vai trò sinh lí của một số nguyên tố khoáng đối với thực vật. Quan sát và nhận biết được một số biểu hiện của cây thiếu khoáng."
+            },
+            {
+              "name": "Dựa vào sơ đồ, mô tả được quá trình trao đổi nước gồm: hấp thụ nước ở rễ, vận chuyển nước ở thân và thoát hơi nước ở lá."
+            },
+            {
+              "name": "Trình bày được cơ chế hấp thụ nước và khoáng ở tế bào lông hút của rễ."
+            },
+            {
+              "name": "Nêu được sự vận chuyển các chất trong cây theo hai dòng: dòng mạch gỗ và dòng mạch rây. Nêu được sự vận chuyển các chất hữu cơ trong mạch rây cung cấp cho các hoạt động sống của cây và dự trữ trong cây. Trình bày được động lực vận chuyển nước và khoáng…",
+              "requirement": "Nêu được sự vận chuyển các chất trong cây theo hai dòng: dòng mạch gỗ và dòng mạch rây. Nêu được sự vận chuyển các chất hữu cơ trong mạch rây cung cấp cho các hoạt động sống của cây và dự trữ trong cây. Trình bày được động lực vận chuyển nước và khoáng trong cây."
+            },
+            {
+              "name": "Trình bày được cơ chế đóng, mở khí khổng thực hiện chức năng điều tiết quá trình thoát hơi nước. Giải thích được vai trò quan trọng của sự thoát hơi nước đối với đời sống cây."
+            },
+            {
+              "name": "Nêu được các nguồn cung cấp nitrogen cho cây, Trình bày được quá trình hấp thụ và biến đổi nitrate và ammonium ở thực vật."
+            },
+            {
+              "name": "Phân tích được một số nhân tố ảnh hưởng đến trao đổi nước ở thực vật. Trình bày được các nhân tố ảnh hưởng đến quá trình dinh dưỡng khoáng ở cây. Ứng dụng được kiến thức này vào thực tiễn. Giải thích được sự cân bằng nước và việc tưới tiêu hợp lý; các…",
+              "requirement": "Phân tích được một số nhân tố ảnh hưởng đến trao đổi nước ở thực vật. Trình bày được các nhân tố ảnh hưởng đến quá trình dinh dưỡng khoáng ở cây. Ứng dụng được kiến thức này vào thực tiễn. Giải thích được sự cân bằng nước và việc tưới tiêu hợp lý; các phản ứng chống chịu hạn, chống chịu ngập úng, chống chịu mặn của thực vật và chọn giống cây trồng có khả năng chống chịu."
+            },
+            {
+              "name": "Phân tích được vai trò của phân bón đối với năng suất cây trồng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành: Thí nghiệm trao đổi nước ở thực vật và trông cây bằng thủy canh, khí canh",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các thí nghiệm chứng minh sự hút nước ở rễ; vận chuyển nước ở thân và thoát hơi nước ở lá."
+            },
+            {
+              "name": "Thực hành tưới nước chăm sóc cây."
+            },
+            {
+              "name": "Thực hành quan sát được cấu tạo khí khổng ở lá."
+            },
+            {
+              "name": "Thực hiện được các bài thực hành về thủy canh, khí canh."
+            },
+            {
+              "name": "1. Năng lực"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Quang hợp ở thực vật",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm quang hợp ở thực vật. Viết được phương trình quang hợp. Nêu được vai trò của quang hợp ở thực vật."
+            },
+            {
+              "name": "Trình bày được vai trò của sản phẩm quang hợp trong tổng hợp chất hữu cơ đối với sinh giới."
+            },
+            {
+              "name": "Trình bày được vai trò của hệ sắc tố quang hợp. Nêu được các sản phẩm của pha sáng."
+            },
+            {
+              "name": "Nêu được các con đường đồng hóa carbon trong quang hợp. Chứng minh được sự thích nghi của thực vật C 4 và CAM trong điều kiện môi trường bất lợi."
+            },
+            {
+              "name": "Phân tích được ảnh hưởng của các điều kiện môi trường đến quang hợp."
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa quang hợp và năng suất cây trồng."
+            },
+            {
+              "name": "Vận dụng được hiểu biết về quang hợp để giải thích được một số biện pháp kĩ thuật và công nghệ nâng cao năng suất cây trồng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành: Quan sát lục lạp và tách chiết sắc tố; chứng minh sự hình thành sản phẩm quang hợp",
+          "knowledge": [
+            {
+              "name": "Thực hiện đúng quy trình tách chiết các sắc tố (diệp lục a, b; carotene và xanthophyll) trong lá cây."
+            },
+            {
+              "name": "Thiết kế và thực hiện được các thí nghiệm về sự hình thành tinh bột, thải khí oxygen trong quá trình quang hợp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Hô hấp ở thực vật",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm hô hấp ở thực vật"
+            },
+            {
+              "name": "Phân tích được vai trò của hô hấp ở thực vật."
+            },
+            {
+              "name": "Trình bày được sơ đồ các giai đoạn của hô hấp ở thực vật."
+            },
+            {
+              "name": "Phân tích được ảnh hưởng của các điều kiện môi trường đến hô hấp ở thực vật."
+            },
+            {
+              "name": "Vận dụng được những hiểu biết về hô hấp giải thích các vấn đề thực tiễn."
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa quang hợp và hô hấp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành: Một số thí nghiệm về hô hấp ở thực vật",
+          "knowledge": [
+            {
+              "name": "Thực hiện được một số thí nghiệm hô hấp ở thực vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Dinh dưỡng và tiêu hóa ở động vật",
+          "knowledge": [
+            {
+              "name": "Trình bày được quá trình dinh dưỡng ở động vật."
+            },
+            {
+              "name": "Dựa vào sơ đồ (hoặc hình ảnh), trình bày được các hình thức tiêu hóa ở động vật."
+            },
+            {
+              "name": "Giải thích được vai trò của việc sử dụng thực phẩm sạch trong đời sống con người."
+            },
+            {
+              "name": "Xây dựng chế độ ăn uống và các biện pháp dinh dưỡng phù hợp với mọi lứa tuổi và trạng thái cơ thế."
+            },
+            {
+              "name": "Tìm hiểu được các bênh tiêu hóa ở người và các bệnh học đường liên quan đến dinh dưỡng như béo phì, suy dinh dưỡng."
+            },
+            {
+              "name": "Phòng được các bệnh về tiêu hóa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Hô hấp ở động vật",
+          "knowledge": [
+            {
+              "name": "Phân tích được vai trò của hô hấp ở động vật."
+            },
+            {
+              "name": "Dựa vào hình ảnh, sơ đồ, trình bày được các hình thức trao đổi khí."
+            },
+            {
+              "name": "Giải thích được một số hiện tượng trong thực tiễn liên quan đến các hình thức trao đổi khí."
+            },
+            {
+              "name": "Tìm hiểu được các bệnh về đường hô hấp."
+            },
+            {
+              "name": "Giải thích được tác hại của ô nhiễm môi trường không khí đến hô hấp và tác hại của thuốc lá đối với sức khỏe."
+            },
+            {
+              "name": "Vận dụng hiểu biết về hô hấp trao đổi khí đề phòng các bệnh về đường hô hấp."
+            },
+            {
+              "name": "Trình bày được ý nghĩa của việc xử phạt người hút thuốc lá nơi công cộng và cấm trẻ em dưới 16 tuổi hút thuốc lá."
+            },
+            {
+              "name": "Giải thích được vai trò của thể dục, thể thao; thực hiện được việc tập thể dục, thể thao đều đặn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Tuần hoàn ở động vật",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái quát hệ vận chuyển trong cơ thể động vật. Nêu được một số dạng hệ vận chuyển ở các nhóm động vật khác nhau."
+            },
+            {
+              "name": "Dựa vào hình ảnh, sơ đồ, phân biệt được các dạng tuần hoàn ở động vật."
+            },
+            {
+              "name": "Trình bày được cấu tạo và hoạt động của tim, sự phù hợp giữa cấu tạo và chức năng của tim. Giải thích khả năng tự phát nhịp gây nên tính tự động của tim."
+            },
+            {
+              "name": "Dựa vào hình ảnh, sơ đồ, mô tả được cấu tạo và hoạt động của hệ mạch."
+            },
+            {
+              "name": "Mô tả được quá trình vận chuyển máu trong hệ mạch (huyết áp, vận tốc máu và sự trao đổi chất giữa máu với tế bào)."
+            },
+            {
+              "name": "Nêu được hoạt động của tim mạch được điều hòa bằng cơ chế thần kinh và cơ chế thể dịch."
+            },
+            {
+              "name": "Kể được các bệnh thường gặp về hệ tuần hoàn và trình bày một số biện pháp phòng chống các bệnh tim mạch."
+            },
+            {
+              "name": "Phân tích được tác hại của việc lạm dụng rượu bia đối với sức khỏe con người, đánh giá được ý nghĩa việc xử phạt người tham gia giao thông sử dụng rượu, bia."
+            },
+            {
+              "name": "Trình bày đượcvai trò của thể dục, thể thao đối với tuần hoàn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành: Tìm hiểu hoạt động của hệ tuần hoàn",
+          "knowledge": [
+            {
+              "name": "Đo được huyết áp ở người và nhận biết được trạng thái sức khỏe từ kết quả đo."
+            },
+            {
+              "name": "Đếm nhịp tim người ở các trạng thái hoạt động khác nhau và giải thích kết quả."
+            },
+            {
+              "name": "Mổ được tim ếch và tìm hiểu tính tự động của tim."
+            },
+            {
+              "name": "Tìm hiểu được vai trò của dây thân kinh giao cảm và đối giao cảm, tác động của adrenaline đến hoạt động của tim."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Miễn dịch ở động vật và người",
+          "knowledge": [
+            {
+              "name": "Nêu được các nguyên nhân bên trong và bên ngoài gây nên các bệnh ở động vật và người."
+            },
+            {
+              "name": "Phát biểu được khái niệm miễn dịch"
+            },
+            {
+              "name": "Mô tả được khái quát về hệ miễn dịch ở người."
+            },
+            {
+              "name": "Phân biệt được miễn dịch không đặc hiệu và miễn dịch đặc hiệu"
+            },
+            {
+              "name": "Trình bày được cơ chế mắc bệnh và cơ chế chống bệnh ở động vật."
+            },
+            {
+              "name": "Giải thích được vì sao nguy cơ mắc bệnh ở người rất lớn nhưng xã suất bị bệnh rất nhỏ."
+            },
+            {
+              "name": "Giải thích được cơ sở của hiện tượng dị ứng với chất kích thích, thức ăn; cơ chế thử phản ứng khi tiêm kháng sinh."
+            },
+            {
+              "name": "Trình bày được quá trình phá vỡ hệ miễn dịch của các tác nhân gây bệnh trong cơ thể người bệnh."
+            },
+            {
+              "name": "Phân tích được vai trò của việc chủ động tiêm phòng vaccine."
+            },
+            {
+              "name": "Điều tra việc thực hiện tiêm phòng bệnh, dịch trong trường học hoặc tại địa phương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Bài tiết và cân bằng nội môi",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm bài tiết. Trình bày được vai trò của bài tiết."
+            },
+            {
+              "name": "Trình bày đượcvai trò của thận trong bài tiết và cân bằng nội môi."
+            },
+            {
+              "name": "Nêu được các khái niệm: nội môi, cân bằng động."
+            },
+            {
+              "name": "Giải thích được cơ chế điều hòa nội môi"
+            },
+            {
+              "name": "Kể được tên một số cơ quan tham gia điều hòa cân bằng nội môi"
+            },
+            {
+              "name": "Nêu được tầm quan trọng của việc xét nghiệm định kì các chỉ số sinh hóa liên quan đến cân bằng nội môi. Giải thích đươc các kết quả xét nghiệm."
+            },
+            {
+              "name": "Vận dụng được kiến thức bài tiết để phòng chống được một số bệnh liên quan đến thận và bài tiết."
+            },
+            {
+              "name": "Trình bày được các biện pháp bảo vệ thận."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Cảm ứng ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 14: Khái quát về cảm ứng ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm cảm ứng ở sinh vật."
+            },
+            {
+              "name": "Trình bày được vai trò của cảm ứng đối với sinh vật và cơ chế cảm ứng ở sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Cảm ứng ở thực vật",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm cảm ứng ở thực vật."
+            },
+            {
+              "name": "Phân tích được đặc điểm và cơ chế cảm ứng ở thực vật."
+            },
+            {
+              "name": "Nêu được một số hình thức biểu hiện của cảm ứng ở thực vật."
+            },
+            {
+              "name": "Vận dụng được hiểu biết về cảm ứng ở thực vật để giải thích một số hiện tượng thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Thực hành: Cảm ứng ở thực vật",
+          "knowledge": [
+            {
+              "name": "Quan sát được hiện tượng cảm ứng ở một số loại cây"
+            },
+            {
+              "name": "Thực hiện được thí nghiệm về cảm ứng ở một số loại cây"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Cảm ứng ở động vật",
+          "knowledge": [
+            {
+              "name": "Trình bày được các hình thức cảm ứng ở các nhóm động vật khác nhau."
+            },
+            {
+              "name": "Dựa vào hình vẽ (hoặc sơ đồ), phân biệt được hệ thần kinh dạng ống với hệ thần kinh dạng lưới và dạng chuỗi hạch; nêu được cấu tạo và chức năng của tế bào thần kinh; mô tả được cấu tạo synapse và quá trình truyền tin qua synapse."
+            },
+            {
+              "name": "Nêu được khái niệm phản xạ và phân tích được một cung phản xạ."
+            },
+            {
+              "name": "Nêu được các dạng thụ thể, vai trò của chúng; vai trò các cảm giác vị giác, xúc giác và khứu giác trong cung phản xạ."
+            },
+            {
+              "name": "Phân tích được cơ chế thu nhận và phản ứng kích thích của các cơ quan cảm giác; đáp ứng của cơ xương trong cung phản xạ."
+            },
+            {
+              "name": "Phân biệt được phản xạ không điều kiện và phản xạ có điều kiện. Nêu được đặc điểm và phân loại được phản xạ không điều kiện. Trình bày được đặc điểm, các điều kiện và cơ chế hình thành phản xạ có điều kiện. Lấy được các ví dụ minh họa."
+            },
+            {
+              "name": "Giải thích được cơ chế giảm đau khi uống và tiêm thuốc giảm đau."
+            },
+            {
+              "name": "Nêu được một số bệnh do tổn thương hệ thần kinh, đề xuất được các biện pháp bảo vệ hệ thần kinh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Tập tính ở động vật",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm tập tính ở động vật."
+            },
+            {
+              "name": "Phân tích được vai trò của tập tính đối với đời sống động vật."
+            },
+            {
+              "name": "Lấy được một số ví dụ minh hoạ các dạng tập tính ở động vật."
+            },
+            {
+              "name": "Phân biệt được tập tính bẩm sinh và tập tính học được Lấy được ví dụ minh hoa."
+            },
+            {
+              "name": "Lấy được ví dụ chứng minh pheromone là chất được sử dụng như những tín hiệu hoá học của các cá thể cùng loài."
+            },
+            {
+              "name": "Nêu được một số hình thức học tập ở động vật. lấy được ví dụ minh hoa."
+            },
+            {
+              "name": "Giải thích được cơ chế học tập ở người."
+            },
+            {
+              "name": "Trình bày được một số ứng dụng của tập tính động vật trong thực tiễn."
+            },
+            {
+              "name": "Quan sát và mô tả được tập tính của một số động vật."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Sinh trưởng và phát triển ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 19: Khái quát về sinh trưởng và phát triển ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm sinh trưởng và phát triển ở sinh vật và trình bày được các dấu hiệu đặc trưng của sinh trưởng và phát triển ở sinh vật."
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa sinh trưởng và phát triển."
+            },
+            {
+              "name": "Nêu được khái niệm vòng đời và tuổi thọ của sinh vật Lấy được ví dụ minh hoa."
+            },
+            {
+              "name": "Trình bày được một số yếu tổ ảnh hưởng đến tuổi thọ của con người và ứng dụng hiểu biết về vòng đời của sinh vật trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Sinh trưởng và phát triển ở thực vật",
+          "knowledge": [
+            {
+              "name": "Nêu được đặc điểm sinh trưởng và phát triển ở thực vật. Phân tích được một số yếu tố môi trường ảnh hưởng đến sinh trưởng và phát triển ở thực vật."
+            },
+            {
+              "name": "Nêu được khái niệm mô phân sinh. Trình bày được vai trò của mô phân sinh đối với sinh trưởng ở thực vật. Phân biệt được các loại mô phân sinh,"
+            },
+            {
+              "name": "Trình bày được quá trình sinh trưởng sơ cấp và sinh trưởng thứ cấp ở thực vật,"
+            },
+            {
+              "name": "Nêu được khái niệm và vai trò hormone thực vật. Phân biệt được các loại hormone kích thích tăng trưởng và hormone ức chế tăng trưởng."
+            },
+            {
+              "name": "Trình bày được sự tương quan các hormone thực vật và nêu được ví dụ minh hoạ."
+            },
+            {
+              "name": "Trình bày được một số ứng dụng của hormone thực vật trong thực tiễn."
+            },
+            {
+              "name": "Dựa vào sơ đồ vòng đời, trình bày được quá trình phát triển ở thực vật có hoa và các nhân tố chi phối quá trình phát triển ở thực vật có hoa. Vận dụng được hiểu biết về sinh trưởng và phát triển ở thực vật để giải thích một số ứng dụng trong thực tiễn"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Sinh trưởng và phát triển ở động vật",
+          "knowledge": [
+            {
+              "name": "Nêu được đặc điểm sinh trưởng và phát triển ở động vật. Trình bày được các giai đoạn chính trong quá trình sinh trưởng và phát triển ở động vật, các giai đoạn phát triển của con người."
+            },
+            {
+              "name": "Phân biệt các hình thức phát triển qua biến thái và không qua biến thái."
+            },
+            {
+              "name": "Phân tích được ý nghĩa của sự phát triển qua biến thái hoàn toàn đối với đời sống của động vật."
+            },
+            {
+              "name": "Trình bày được ảnh hưởng của các nhân tố bên ngoài, nhân tố bên trong, vai trò của một số hormone đến sinh trưởng và phát triển ở động vật."
+            },
+            {
+              "name": "Phân tích được khả năng điều khiển sự sinh trưởng và phát triển ở động vật."
+            },
+            {
+              "name": "Vận dụng được hiểu biết về sinh trưởng và phát triển ở động vật, vai trò của hormone vào thực tiễn; áp dụng chế độ ăn uống hợp lí."
+            },
+            {
+              "name": "Phân tích đặc điểm tuổi dậy thì ở người và ứng dụng hiểu biết về tuổi dậy thì để bảo vệ sức khoẻ, chăm sóc bản thân và người khác"
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Thực hành: Quan sát sự sinh trưởng và phát triển ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ:"
+            },
+            {
+              "name": "Thực hành quan sát được tác dụng của bấm ngọn, tỉa cành, phun kích thích tố lên cây, tính tuổi thọ cây."
+            },
+            {
+              "name": "Thực hành quan sát được quá trình biến thái ở động vật"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Sinh sản ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 23: Khái quát về sinh sản ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm sinh sản, sinh sản vô tính, sinh sản hữu tính."
+            },
+            {
+              "name": "Nêu được các dấu hiệu đặc trưng của sinh sản ở sinh vật."
+            },
+            {
+              "name": "Trình bày được vai trò của sinh sản đối với sinh vật."
+            },
+            {
+              "name": "Phân biệt được các hình thức sinh sản ở sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Sinh sản ở thực vật",
+          "knowledge": [
+            {
+              "name": "Trình bày được hình thức sinh sản sinh dưỡng ở thực vật, và nhận biết được sinh sản bằng bào tử ở một số thực vật."
+            },
+            {
+              "name": "Trình bày được các phương pháp nhân giống vô tính ở thực vật."
+            },
+            {
+              "name": "Trình bày được ứng dụng của sinh sản vô tính ở thực vật trong thực tiễn."
+            },
+            {
+              "name": "So sánh được sinh sản hữu tính với sinh sản vô tính ở thực vật."
+            },
+            {
+              "name": "Trình bày được quá trình sinh sản hữu tính ở thực vật, có hoa: Cấu tạo chung của hoa, quá trình hình thành hạt phấn, túi phôi, thụ phấn, thụ tinh, hình thành hạt, quả."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Thực hành: Nhân giống vô tính và thụ phấn ở thực vật",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ:"
+            },
+            {
+              "name": "Thực hành được nhân giống cây bằng sinh sản sinh dưỡng."
+            },
+            {
+              "name": "Thực hành thụ phấn cho cây."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Sinh sản ở động vật",
+          "knowledge": [
+            {
+              "name": "Phân biệt được các hình thức sinh sản vô tính, sinh sản hữu tính ở động vật."
+            },
+            {
+              "name": "Trình bày được quá trình sinh sản hữu tính ở động vật."
+            },
+            {
+              "name": "Phân tích được cơ chế điều hoà sinh sản ở động vật."
+            },
+            {
+              "name": "Trình bày được một số ứng dụng về điều khiển sinh sản ở động vật và sinh đẻ có kế hoạch ở người."
+            },
+            {
+              "name": "Nêu được một. số thành tựu thụ tinh trong ống nghiệm."
+            },
+            {
+              "name": "Trình bày được các biện pháp tránh thai."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Mối quan hệ giữa các quá trình sinh lí trong cơ thể và một số ngành nghề liên quan đến sinh học cơ thể",
+      "lessons": [
+        {
+          "name": "Bài 27: Cơ thể sinh vật là một hệ thống mở và tự điều chỉnh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Cơ thể sinh vật là một hệ thống mở và tự điều chỉnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Một số ngành nghề liên quan đến sinh học cơ thể",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Một số ngành nghề liên quan đến sinh học cơ thể."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

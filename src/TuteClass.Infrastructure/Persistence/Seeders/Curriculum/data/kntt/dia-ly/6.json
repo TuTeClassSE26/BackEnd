@@ -1,0 +1,436 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "dia-ly",
+  "grade": 6,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Bản đồ - Phương tiện thể hiện bề mặt Trái Đất",
+      "lessons": [
+        {
+          "name": "Bài 1: Hệ thống kinh, vĩ tuyến. Tọa độ địa lí",
+          "knowledge": [
+            {
+              "name": "Biết được kinh tuyến, vĩ tuyến, kinh tuyến gốc, vĩ tuyến gốc, các bán cầu và tọa độ"
+            },
+            {
+              "name": "địa lí, kinh độ, vĩ độ."
+            },
+            {
+              "name": "Hiểu và phân biệt được sự khác nhau giữa kinh tuyến và vĩ tuyến, giữa kinh độ và"
+            },
+            {
+              "name": "kinh tuyến, giữa vĩ độ và vĩ tuyến."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Bản đồ. Một số lưới kinh, vĩ tuyến. Phương hướng trên bản đồ",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm bản đồ, các yếu tố cơ bản của bản đổ."
+            },
+            {
+              "name": "Nhận biết được một số lưới kinh, vĩ tuyến của bản đồ thế giới."
+            },
+            {
+              "name": "Nêu được sự cần thiết của bản đồ trong học tập và đời sống"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tỉ lệ bản đồ. Tính khoảng cách thực tế dựa vào tỉ lệ bản đồ",
+          "knowledge": [
+            {
+              "name": "Biết được tỉ lệ bản đồ là gì, các loại tỉ lệ bản đồ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Kí hiệu và bảng chú giải bản đồ. Tìm đường đi trên bản đồ",
+          "knowledge": [
+            {
+              "name": "+ Hiểu rõ khái niệm ký hiệu bản đồ là gì"
+            },
+            {
+              "name": "+ Biết các loại ký hiệu được sử dụng trong bản đồ."
+            },
+            {
+              "name": "+ Biết dựa vào bản đồ lý giải để tìm hiểu đặc điểm các đối tượng địa lý trên bản đồ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Lược đồ trí nhớ",
+          "knowledge": [
+            {
+              "name": "Biết được thế nào là lược đồ trí nhớ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Trái Đất - Hành tinh của hệ mặt trời",
+      "lessons": [
+        {
+          "name": "Bài 6: Trái Đất trong hệ Mặt Trời",
+          "knowledge": [
+            {
+              "name": "Biết được vị trí của Trái Đất trong hệ Mặt Trời: vị trí, tương quan với các hành tỉnh khác,..."
+            },
+            {
+              "name": "Mô tả được hình dạng, kích thước của Trái Đất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Chuyển động tự quay quanh trục của Trái Đất và hệ quả",
+          "knowledge": [
+            {
+              "name": "Mô tả được chuyển động tự quay quanh trục của Trái Đất."
+            },
+            {
+              "name": "Trình bày được các hệ quả của chuyển động tự quay quanh trục của Trái Đất: ngày đêm luân phiên nhau, giờ trên Trái Đất (giờ địa phương/giờ khu vực), sự lệch hướng chuyển động của vật thể theo chiều kinh tuyến"
+            },
+            {
+              "name": "So sánh được giờ của hai địa điểm trên Trái Đất"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Chuyển động của Trái Đất quanh Mặt Trời và hệ quả",
+          "knowledge": [
+            {
+              "name": "Mô tả được chuyển động của Trái Đất quanh Mặt Trời: hướng, thời gian,..."
+            },
+            {
+              "name": "Mô tả được hiện tượng mùa: mùa ở các vùng vĩ độ và các bán cầu."
+            },
+            {
+              "name": "Trình bày được hiện tượng ngày đêm dài ngắn theo mùa và theo vĩ độ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Xác định phương hướng ngoài thực địa",
+          "knowledge": [
+            {
+              "name": "Xác định được phương hướng ngoài thực tế dựa vào la bàn hoặc quan sát các hiện tượng tự nhiên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Cấu tạo của Trái Đất. Vỏ Trái Đất",
+      "lessons": [
+        {
+          "name": "Bài 10: Cấu tạo của Trái Đất. Các mảng kiến tạo",
+          "knowledge": [
+            {
+              "name": "Trình bày được cấu tạo của Trái Đất gồm ba lớp."
+            },
+            {
+              "name": "Xác định được trên lược đồ các mảng kiến tạo lớn, đới tiếp giáp của hai mảng xô vào nhau"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Quá trình nội sinh và quá trình ngoại sinh. Hiện tượng tạo núi",
+          "knowledge": [
+            {
+              "name": "Phân biệt được quá trình nội sinh và quá trình ngoại sinh."
+            },
+            {
+              "name": "Trình bày được tác động đồng thời của quá trình nội sinh và quá trình ngoại sinh"
+            },
+            {
+              "name": "trong hiện tượng tạo núi"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Núi lửa và động đất",
+          "knowledge": [
+            {
+              "name": "Trình bày được nguyên nhân hình thành núi lửa, cấu tạo của núi lửa, biểu hiện trước"
+            },
+            {
+              "name": "khi núi lửa phun trào và hậu quả do núi lửa gây ra."
+            },
+            {
+              "name": "Trình bày được thế nào là động đất, nguyên nhân gây ra động đất, dấu hiệu trước khi"
+            },
+            {
+              "name": "xảy ra động đất và hậu quả do động đất gây ra."
+            },
+            {
+              "name": "Biết cách ứng phó khi có núi lửa và động đất"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Các dạng địa hình chính trên Trái Đất. Khoáng sản",
+          "knowledge": [
+            {
+              "name": "Phân biệt được các dạng địa hình chính trên Trái Đất."
+            },
+            {
+              "name": "Kể được tên một số loại khoáng sản."
+            },
+            {
+              "name": "Có ý thức bảo vệ và sử dụng tiết kiệm nguồn tài nguyên khoáng sản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thực hành: Đọc lược đồ địa hình tỉ lệ lớn và lát cắt địa hình đơn giản",
+          "knowledge": [
+            {
+              "name": "Đọc được lược đồ địa hình tỉ lệ lớn và lát cắt địa hình đơn giản"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Khí hậu và biến đổi khí hậu",
+      "lessons": [
+        {
+          "name": "Bài 15: Lớp vỏ khí của Trái Đất. Khí áp và gió",
+          "knowledge": [
+            {
+              "name": "Hiểu được vai trò của oxy, hơi nước và khí cacbonic trong khí quyển."
+            },
+            {
+              "name": "Mô tả được các tầng khí quyển, đặc điểm chính của tầng đối lưu và tầng bình lưu."
+            },
+            {
+              "name": "Kể được tên và nêu được đặc điểm về nhiệt độ, độ ẩm của một số khối khí."
+            },
+            {
+              "name": "Trình bày được sự phân bố các đai khí áp và các loại gió thổi thường xuyên trên Trái Đất."
+            },
+            {
+              "name": "Biết cách sử dụng khi áp kế."
+            },
+            {
+              "name": "Có ý thức bảo vệ bầu khí quyển và lớp ô-dôn"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Nhiệt độ không khí. Mây và mưa",
+          "knowledge": [
+            {
+              "name": "Trình bày được sự thay đổi nhiệt độ không khí trên bề mặt Trái Đất theo vĩ độ."
+            },
+            {
+              "name": "Mô tả được hiện tượng hình thành mây và mưa."
+            },
+            {
+              "name": "Biết cách sử dụng nhiệt kế, ẩm kế"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Thời tiết và khí hậu. Biến đổi khí hậu",
+          "knowledge": [
+            {
+              "name": "Phân biệt được thời tiết và khí hậu."
+            },
+            {
+              "name": "Trình bày được khái quát đặc điểm của một trong các đới khí hậu trên Trái Đất."
+            },
+            {
+              "name": "Nêu được một số biểu hiện của biến đổi khí hậu."
+            },
+            {
+              "name": "Trình bày được một số biện pháp phòng tránh thiên tai."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thực hành: Phân tích biểu đồ nhiệt độ, lượng mưa",
+          "knowledge": [
+            {
+              "name": "Phân tích được biểu đồ nhiệt độ, lượng mưa."
+            },
+            {
+              "name": "Xác định được đặc điểm về nhiệt độ và lượng mưa của một số địa điểm trên bản đồ khí hậu thế giới"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Nước trên Trái Đất",
+      "lessons": [
+        {
+          "name": "Bài 19: Thủy quyển và vòng tuần hoàn lớn của nước",
+          "knowledge": [
+            {
+              "name": "Kể tên được các thành phần chủ yếu của thuỷ quyển."
+            },
+            {
+              "name": "Mô tả được vòng tuần hoàn lớn của nước."
+            },
+            {
+              "name": "Có ý thức sử dụng hợp li và bảo vệ tài nguyên nước"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Sông và hồ. Nước ngầm và băng hà",
+          "knowledge": [
+            {
+              "name": "Mô tả được các bộ phận của một dòng sông lớn, mối quan hệ giữa mùa lũ của sông với các nguồn cấp nước sông."
+            },
+            {
+              "name": "Nêu được tầm quan trọng của việc sử dụng tổng hợp nước sông, hồ."
+            },
+            {
+              "name": "Nêu được tầm quan trọng của nước ngầm và băng hà."
+            },
+            {
+              "name": "Có ý thức sử dụng hợp lí và bảo vệ nước sông, hồ, nước ngầm và băng hà"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Biển và đại dương",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ các đại dương thế giới."
+            },
+            {
+              "name": "Nêu được sự khác biệt về nhiệt độ, độ muối giữa vùng biển nhiệt đới và vùng biển ôn đới."
+            },
+            {
+              "name": "Trình bày được các hiện tượng sóng, thuỷ triều, dòng biển"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Đất và sinh vật trên Trái Đất",
+      "lessons": [
+        {
+          "name": "Bài 22: Lớp đất trên Trái Đất",
+          "knowledge": [
+            {
+              "name": "Nêu được các tầng đất và các thành phần chính của đất."
+            },
+            {
+              "name": "Trình bày được một số nhân tố hình thành đất."
+            },
+            {
+              "name": "Kể được tên và xác định được trên bản đồ một số nhóm đất điển hình ở vùng nhiệt đới hoặc ở vùng ôn đới."
+            },
+            {
+              "name": "Có ý thức sử dụng hợp lí và bảo vệ đất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Sự sống trên Trái Đất",
+          "knowledge": [
+            {
+              "name": "Nêu được ví dụ về sự đa dạng của thế giới sinh vật ở lục địa và đại dương."
+            },
+            {
+              "name": "Yêu thiên nhiên, có ý thức bảo vệ sự đa dạng của sinh vật trên Trái Đất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Rừng nhiệt đới",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm của rừng nhiệt"
+            },
+            {
+              "name": "Có ý thức bảo vệ rừng"
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Sự phân bố các đới thiên nhiên trên Trái Đất",
+          "knowledge": [
+            {
+              "name": "Nêu được đặc điểm của các đối thiên nhiên trên Trái Đất."
+            },
+            {
+              "name": "Xác định dược trên bản đồ sự phân bố các đới thiên nhiên trên Trái Đất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Thực hành: Tìm hiểu môi trường tự nhiên địa phương",
+          "knowledge": [
+            {
+              "name": "Biết cách tìm hiểu môi trường tự nhiên qua tài liệu và tham quan địa phương."
+            },
+            {
+              "name": "Yêu thiên nhiên, có ý thức bảo vệ thiên nhiên"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Con Người và thiên nhiên",
+      "lessons": [
+        {
+          "name": "Bài 27: Dân số và sự phân bố dân cư trên thế giới",
+          "knowledge": [
+            {
+              "name": "Biết được số dàn trên thế giới. Trình bày và giải thích được đặc điểm phân bố dân cư trên thế giới."
+            },
+            {
+              "name": "Đọc được biểu đồ quy mô dân số thế giới."
+            },
+            {
+              "name": "Xác định được trên bản đồ một số thành phố đông dân nhất thế giới"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Mối quan hệ giữa con người và thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Nêu được các tác động của thiên nhiên lén hoạt động sản xuất và sinh hoạt của con người."
+            },
+            {
+              "name": "Trình bày được những tác động chủ yếu của con người tới thiên nhiên Trái Đất"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Bảo vệ tự nhiên và khai thác thông minh các tài nguyên thiên nhiên vì sự phát triển bền vững",
+          "knowledge": [
+            {
+              "name": "Nêu được ý nghĩa của việc bảo vệ tự nhiên và khai thác thông minh các tài nguyên thiên nhiên vì sự phát triển bền vững."
+            },
+            {
+              "name": "Thấy được trách nhiệm và có hành động cụ thể để bảo vệ tự nhiên và khai thác thông minh tài nguyên ở địa phương"
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Thực hành: Tìm hiểu mối quan hệ giữa con người và thiên nhiên ở địa phương",
+          "knowledge": [
+            {
+              "name": "Biết được mối quan hệ giữa con người và thiên nhiên ở địa phương."
+            },
+            {
+              "name": "Biết cách tìm hiểu môi trường tự nhiên qua tài liệu và tham quan địa phương"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

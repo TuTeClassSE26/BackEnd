@@ -1,0 +1,135 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "vat-ly",
+  "grade": 8,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 3: Khối lượng riêng, áp suất và moment lực",
+      "lessons": [
+        {
+          "name": "Bài 15: Khối lượng riêng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Khối lượng riêng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Áp suất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Áp suất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Áp suất trong chất lỏng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Áp suất trong chất lỏng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Áp suất trong chất khí",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Áp suất trong chất khí."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Tác dụng làm quay của lực – Moment lực",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Tác dụng làm quay của lực – Moment lực."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Đòn bẩy",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Đòn bẩy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Điện",
+      "lessons": [
+        {
+          "name": "Bài 21: Hiện tượng nhiễm điện",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Hiện tượng nhiễm điện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Dòng điện – Nguồn điện",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Dòng điện – Nguồn điện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Mạch điện đơn giản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Mạch điện đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Tác dụng của dòng điện",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Tác dụng của dòng điện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Cường độ dòng điện và hiệu điện thế",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Cường độ dòng điện và hiệu điện thế."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5. Nhiệt",
+      "lessons": [
+        {
+          "name": "Bài 26: Năng lượng nhiệt và nội năng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Năng lượng nhiệt và nội năng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Sự truyền nhiệt",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Sự truyền nhiệt."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Sự nở vì nhiệt",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Sự nở vì nhiệt."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

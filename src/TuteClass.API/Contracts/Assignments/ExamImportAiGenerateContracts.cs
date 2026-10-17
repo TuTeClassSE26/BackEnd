@@ -5,12 +5,12 @@ public sealed record ExamImportAiGenerateRequest(
     Guid SubjectId,
     string GradeId,
     Guid SessionId,
-    IReadOnlyList<string> Topics,
+    Guid TextbookSeriesId,
+    IReadOnlyList<Guid> KnowledgeNodeIds,
     int McqCount,
     int EssayCount,
     decimal TotalScore,
     ExamImportAiDifficultyDistributionRequest DifficultyDistribution,
-    string? Chapter = null,
     int TrueFalseCount = 0);
 
 public sealed record ExamImportAiDifficultyDistributionRequest(

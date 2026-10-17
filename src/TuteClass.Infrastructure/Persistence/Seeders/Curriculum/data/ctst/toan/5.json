@@ -1,0 +1,886 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "toan",
+  "grade": 5,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chương 1: Ôn tập và bổ sung",
+      "lessons": [
+        {
+          "name": "Bài 1: Ôn tập số tự nhiên và các phép tính",
+          "knowledge": [
+            {
+              "name": "Củng cố các kĩ năng liên quan đến số tự nhiên và dãy số tự nhiên: Đọc, viết, so sánh, thứ tự, cấu tạo số, làm tròn số,…"
+            },
+            {
+              "name": "Thực hiện được các phép tính cộng, trừ, nhân, chia các số tự nhiên; vận dụng được tính chất của phép tính để tính giá trị của biểu thức bằng cách thuận tiện; tìm được các thành phần chưa biết trong phép tính."
+            },
+            {
+              "name": "Giải quyết được vấn đề gắn với việc giải các bài toán có tới ba bước tính, vấn đề liên quan đến số liệu từ biểu đồ."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ôn tập phân số",
+          "knowledge": [
+            {
+              "name": "Củng cố về phân số: Khái niệm ban đầu về phân số, tử số, mẫu số; đọc viết được phân số; áp dụng tính chất cơ bản của phân số để so sánh hai phân số, tìm hai phân số bằng nhau và rút gọn phân số."
+            },
+            {
+              "name": "Vận dụng để giải quyết vấn đề đơn giản liên quan đến kiến thức đã học về phân số."
+            },
+            {
+              "name": "HS có cơ hội phát triển các năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Ôn tập và bổ sung các phép tính với phân số",
+          "knowledge": [
+            {
+              "name": "Củng cố các kĩ năng tính toán với phân số: Thực hiện được phép cộng, phép trừ các phân số trong trường hợp có một mẫu số chia hết cho các mẫu số còn lại và phép nhân, phép chia phân số."
+            },
+            {
+              "name": "Bổ sung: Thực hiện được phép cộng, phép trừ hai phân số khác mẫu số bằng cách lấy mẫu số chung là tích của hai mẫu số."
+            },
+            {
+              "name": "Vận dụng tính chất phép tính để tính toán thuận tiện."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến các phép tính với phân số."
+            },
+            {
+              "name": "HS có cơ hội phát triển các năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Phân số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Phân số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Tỉ số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Tỉ số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Tỉ số của số lần lặp lại một sự kiện so với tổng số lần thực hiện",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Tỉ số của số lần lặp lại một sự kiện so với tổng số lần thực hiện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Ôn tập và bổ sung bài toán liên quan đến rút về đơn vị",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Ôn tập và bổ sung bài toán liên quan đến rút về đơn vị."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Bài toán giải bằng bốn bước tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Bài toán giải bằng bốn bước tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Tìm hai số khi biết tổng và tỉ số của hai số đó",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Tìm hai số khi biết tổng và tỉ số của hai số đó."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Tìm hai số khi biết hiệu và tỉ số của hai số đó",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Tìm hai số khi biết hiệu và tỉ số của hai số đó."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Héc-ta",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Héc-ta."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Ki-lô-mét vuông",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Ki-lô-mét vuông."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Tỉ lệ bản đồ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Tỉ lệ bản đồ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Thực hành và trải nghiệm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Số thập phân",
+      "lessons": [
+        {
+          "name": "Bài 18: Số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Hàng của số thập phân. Đọc, viết số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Hàng của số thập phân. Đọc, viết số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Số thập phân bằng nhau",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Số thập phân bằng nhau."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: So sánh hai số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: So sánh hai số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Làm tròn số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Làm tròn số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Viết các số đo độ dài dưới dạng số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Viết các số đo độ dài dưới dạng số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Viết các số đo khối lượng dưới dạng số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Viết các số đo khối lượng dưới dạng số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Viết các số đo diện tích dưới dạng số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Viết các số đo diện tích dưới dạng số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Cộng hai số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Cộng hai số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Trừ hai số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Trừ hai số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Nhân một số thập phân với một số tự nhiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 31: Nhân một số thập phân với một số tự nhiên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Nhân hai số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 32: Nhân hai số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Nhân một số thập phân với 10; 100; 1000;…. Nhân một số thập phân với 0,1; 0,01; 0,001;…",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 33: Nhân một số thập phân với 10; 100; 1000;…. Nhân một số thập phân với 0,1; 0,01; 0,001;…."
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Em làm được những gì?...",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 34: Em làm được những gì?...."
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Chia một số thập phân cho một số tự nhiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 35: Chia một số thập phân cho một số tự nhiên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Chia một số tự nhiên cho một số tự nhiên mà thương là một số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 36: Chia một số tự nhiên cho một số tự nhiên mà thương là một số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Chia một số thập phân cho 10; 100; 1000;… Chia một số thập phân cho 0,1; 0,01; 0,001......",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 37: Chia một số thập phân cho 10; 100; 1000;… Chia một số thập phân cho 0,1; 0,01; 0,001......."
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 38: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 39: Chia một số tự nhiên cho một số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 39: Chia một số tự nhiên cho một số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Chia một số thập phân cho một số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 40: Chia một số thập phân cho một số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 41: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 41: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 42: Thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 42: Thực hành và trải nghiệm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Hình tam giác, hình thang, hình tròn",
+      "lessons": [
+        {
+          "name": "Bài 43: Hình tam giác",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 43: Hình tam giác."
+            }
+          ]
+        },
+        {
+          "name": "Bài 44: Diện tích hình tam giác",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 44: Diện tích hình tam giác."
+            }
+          ]
+        },
+        {
+          "name": "Bài 45: Hình thang",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 45: Hình thang."
+            }
+          ]
+        },
+        {
+          "name": "Bài 46: Diện tích hình thang",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 46: Diện tích hình thang."
+            }
+          ]
+        },
+        {
+          "name": "Bài 47: Đường tròn, hình tròn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 47: Đường tròn, hình tròn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 48: Chu vi hình tròn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 48: Chu vi hình tròn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 49: Diện tích hình tròn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 49: Diện tích hình tròn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 50: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 50: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 51: Thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 51: Thực hành và trải nghiệm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 52: Ôn tập số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 52: Ôn tập số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 53: Ôn tập các phép tính với số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 53: Ôn tập các phép tính với số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 54: Ôn tập hình học và đo lường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 54: Ôn tập hình học và đo lường."
+            }
+          ]
+        },
+        {
+          "name": "Bài 55: Ôn tập một số yếu tố thống kê và xác suất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 55: Ôn tập một số yếu tố thống kê và xác suất."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Tỉ số phần trăm",
+      "lessons": [
+        {
+          "name": "Bài 56: Tỉ số phần trăm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 56: Tỉ số phần trăm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 57: Tính tỉ số phần trăm của hai số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 57: Tính tỉ số phần trăm của hai số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 58: Tìm giá trị phần trăm của một số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 58: Tìm giá trị phần trăm của một số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 59: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 59: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 60: Sử dụng máy tính cầm tay",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 60: Sử dụng máy tính cầm tay."
+            }
+          ]
+        },
+        {
+          "name": "Bài 61: Viết các số liệu dưới dạng tỉ số phần trăm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 61: Viết các số liệu dưới dạng tỉ số phần trăm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 62: Biểu đồ hình quạt tròn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 62: Biểu đồ hình quạt tròn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 63: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 63: Em làm được những gì?."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Hình hộp chữ nhật. Hình lập phương. Hình trụ",
+      "lessons": [
+        {
+          "name": "Bài 64: Hình hộp chữ nhật, hình lập phương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 64: Hình hộp chữ nhật, hình lập phương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 65: Diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 65: Diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 66: Diện tích xung quanh và diện tích toàn phần của hình lập phương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 66: Diện tích xung quanh và diện tích toàn phần của hình lập phương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 67: Hình trụ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 67: Hình trụ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 68: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 68: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 69: Thể tích của một hình",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 69: Thể tích của một hình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 70: Xăng-ti-mét khối",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 70: Xăng-ti-mét khối."
+            }
+          ]
+        },
+        {
+          "name": "Bài 71: Đề-xi-mét khối",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 71: Đề-xi-mét khối."
+            }
+          ]
+        },
+        {
+          "name": "Bài 72: Mét khối",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 72: Mét khối."
+            }
+          ]
+        },
+        {
+          "name": "Bài 73: Thể tích hình hộp chữ nhật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 73: Thể tích hình hộp chữ nhật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 74: Thể tích hình lập phương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 74: Thể tích hình lập phương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 75: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 75: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 76: Thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 76: Thực hành và trải nghiệm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Số đo thời gian. Vận tốc, quãng đường, thời gian",
+      "lessons": [
+        {
+          "name": "Bài 77: Các đơn vị đo thời gian",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 77: Các đơn vị đo thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 78: Cộng số đo thời gian",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 78: Cộng số đo thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 79: Trừ số đo thời gian",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 79: Trừ số đo thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 80: Nhân số đo thời gian",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 80: Nhân số đo thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 81: Chia số đo thời gian",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 81: Chia số đo thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 82: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 82: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Bài 83: Vận tốc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 83: Vận tốc."
+            }
+          ]
+        },
+        {
+          "name": "Bài 84: Quãng đường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 84: Quãng đường."
+            }
+          ]
+        },
+        {
+          "name": "Bài 85: Thời gian",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 85: Thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 86: Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 86: Em làm được những gì?."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Ôn tập cuối năm",
+      "lessons": [
+        {
+          "name": "Bài 87: Ôn tập số tự nhiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 87: Ôn tập số tự nhiên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 88: Ôn tập phân số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 88: Ôn tập phân số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 89: Ôn tập số thập phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 89: Ôn tập số thập phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 90: Ôn tập phép cộng, phép trừ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 90: Ôn tập phép cộng, phép trừ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 91: Ôn tập phép cộng, phép trừ (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 91: Ôn tập phép cộng, phép trừ (tiếp theo)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 92: Ôn tập phép nhân, phép chia",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 92: Ôn tập phép nhân, phép chia."
+            }
+          ]
+        },
+        {
+          "name": "Bài 93: Ôn tập phép nhân, phép chia (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 93: Ôn tập phép nhân, phép chia (tiếp theo)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 94: Ôn tập hình phẳng và hình khối",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 94: Ôn tập hình phẳng và hình khối."
+            }
+          ]
+        },
+        {
+          "name": "Bài 95: Ôn tập độ dài, khối lượng, dung tích, nhiệt độ, tiền Việt Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 95: Ôn tập độ dài, khối lượng, dung tích, nhiệt độ, tiền Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 96: Ôn tập chu vi, diện tích, thể tích",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 96: Ôn tập chu vi, diện tích, thể tích."
+            }
+          ]
+        },
+        {
+          "name": "Bài 97: Ôn tập chu vi, diện tích, thể tích (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 97: Ôn tập chu vi, diện tích, thể tích (tiếp theo)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 98: Ôn tập số đo thời gian, vận tốc, quãng đường, thời gian",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 98: Ôn tập số đo thời gian, vận tốc, quãng đường, thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 99: Ôn tập số đo thời gian, vận tốc, quãng đường, thời gian (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 99: Ôn tập số đo thời gian, vận tốc, quãng đường, thời gian (tiếp theo)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 100: Ôn tập một số yếu tố xác suất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 100: Ôn tập một số yếu tố xác suất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 101: Ôn tập một số yếu tố thống kê",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 101: Ôn tập một số yếu tố thống kê."
+            }
+          ]
+        },
+        {
+          "name": "Bài 102: Thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 102: Thực hành và trải nghiệm."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

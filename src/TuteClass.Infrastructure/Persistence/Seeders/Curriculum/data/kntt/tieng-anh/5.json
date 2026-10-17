@@ -1,0 +1,54 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tieng-anh",
+  "grade": 5,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Language focus: My day and places",
+      "lessons": [
+        {
+          "name": "Vocabulary and pronunciation",
+          "knowledge": [
+            {
+              "name": "Từ vựng chủ đề",
+              "requirement": "Sử dụng được vốn từ của chủ đề My day and places trong câu đúng ngữ pháp đã học."
+            }
+          ]
+        },
+        {
+          "name": "Grammar in context",
+          "knowledge": [
+            {
+              "name": "Mẫu câu",
+              "requirement": "Mô tả được hoạt động hằng ngày và địa điểm quen thuộc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Skills",
+      "lessons": [
+        {
+          "name": "Reading and listening",
+          "knowledge": [
+            {
+              "name": "Ý chính",
+              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+            }
+          ]
+        },
+        {
+          "name": "Speaking and writing",
+          "knowledge": [
+            {
+              "name": "Sản sinh ngôn ngữ",
+              "requirement": "Mô tả được hoạt động hằng ngày và địa điểm quen thuộc."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

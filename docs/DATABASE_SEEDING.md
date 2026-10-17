@@ -51,7 +51,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.09.23.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.10.14.1`** (đổi khi sửa data seed).
 
 ---
 
@@ -69,7 +69,7 @@ Start API
             └─ AllowReseed = false → targeted repairs → cập nhật marker
 ```
 
-Targeted repairs hiện gọi `ServicePlanSeeder`, `TeacherSubscriptionSeeder`, rồi `AssignmentSeeder`. Vì vậy AllowReseed=false không đồng nghĩa với không ghi database; SeedOnStartup=false mới bỏ qua toàn bộ seed. Migration vẫn có thể chạy nếu ApplyMigrationsOnStartup=true.
+Targeted repairs hiện gọi `ServicePlanSeeder`, `TeacherSubscriptionSeeder`, rồi `UserSeeder`, `ClassSeeder`, `AssignmentSeeder`. Vì vậy AllowReseed=false không đồng nghĩa với không ghi database; SeedOnStartup=false mới bỏ qua toàn bộ seed. Migration vẫn có thể chạy nếu ApplyMigrationsOnStartup=true.
 
 `ServicePlanSeeder` chỉ chèn mã gói chưa tồn tại, không cập nhật giá/quyền/trạng thái của bản ghi đã có. `AssignmentSeeder` giữ cơ chế sửa dữ liệu mẫu hiện hữu. Marker version chỉ ghi phiên bản điều phối đã xử lý, không chứng minh mọi seeder đã chạy trong nhánh targeted repairs.
 
@@ -151,6 +151,8 @@ Status: `Active`.
 | `student1@tuteclass.local` | Minh Anh | Student | `Student1UserId` |
 | `student2@tuteclass.local` | Bảo Khang | Student | `Student2UserId` |
 | `student3@tuteclass.local` | Thảo Vy | Student | `Student3UserId` |
+| `student4@tuteclass.local` … `student10@tuteclass.local` | Hoàng Phúc, Ngọc Lan, Quang Huy, Mai Chi, Đức Anh, Phương Linh, Gia Hân | Student | `SharedClassStudents` |
+| `student11@tuteclass.local` … `student20@tuteclass.local` | Khánh Vy, Minh Khoa, Hà My, Tuấn Kiệt, Thanh Hà, Quốc Bảo, Lan Anh, Nhật Minh, Bảo Trâm, Hoàng Nam | Student | `ClassToan9BStudents` |
 
 Profiles:
 
@@ -172,18 +174,19 @@ ClassSettings.SessionDurationMinutes mặc định **90** (schema default).
 |---|---|---|---|---|
 | Toán 9A | Toán | `9` | Monthly 1.200.000 | `ClassToan9Id` |
 | Anh giao tiếp ĐH | Anh | `University` | PerSession 150.000 | `ClassAnhUniversityId` |
-| Toán 9B | Toán | `9` | Monthly 1.200.000 | `ClassToan9BId` (trống — demo Change Class) |
+| Toán 9B | Toán | `9` | Monthly 1.200.000 | `ClassToan9BId` |
 
-Teacher: Nguyễn Lan (`TeacherProfileId`). Status: `Active`.
+Teacher: Nguyễn Lan (`TeacherProfileId`). Status: `Active`. Mỗi lớp **10 học viên** đang học.
 
-| Membership | Class | Student |
+| Lớp | Sĩ số | Học viên |
 |---|---|---|
-| `ClassStudentToanS1Id` | Toán 9A | Minh Anh |
-| `ClassStudentToanS2Id` | Toán 9A | Bảo Khang |
-| `ClassStudentAnhS1Id` | Anh giao tiếp ĐH | Minh Anh |
-| `ClassStudentAnhS3Id` | Anh giao tiếp ĐH | Thảo Vy |
+| Toán 9A | 10 | Minh Anh, Bảo Khang, Thảo Vy + `SharedClassStudents` (student4–10) |
+| Anh giao tiếp ĐH | 10 | Cùng 10 người với Toán 9A |
+| Toán 9B | 10 | `ClassToan9BStudents` (student11–20), không trùng Toán 9A |
 
-Change Class demo: chuyển Bảo Khang (`Student2ProfileId`) từ Toán 9A → Toán 9B.
+Membership cố định cũ vẫn giữ: `ClassStudentToanS1Id`, `ClassStudentToanS2Id`, `ClassStudentToanS3Id`, `ClassStudentAnhS1Id`, `ClassStudentAnhS3Id`. Học viên bổ sung dùng Guid `66666666-6666-6666-6666-6666666666{series}{slot}`.
+
+Change Class demo: Bảo Khang vẫn chỉ ở Toán 9A (không ở Toán 9B), nên chuyển Toán 9A → Toán 9B vẫn được.
 
 ### 6.5 ClassNotes (Toán 9A — teacher tạo)
 
@@ -336,7 +339,7 @@ Tài khoản:
 ```text
 student1@tuteclass.local / Password123!   # Minh Anh — thấy bài, start/submit
 student2@tuteclass.local / Password123!   # Bảo Khang — cùng lớp Toán 9A
-student3@tuteclass.local / Password123!   # Thảo Vy — không enrolled Toán 9A → 403
+student3@tuteclass.local / Password123!   # Thảo Vy — cùng lớp Toán 9A
 teacher@tuteclass.local / Password123!    # Student APIs trả 403 (role Teacher)
 ```
 

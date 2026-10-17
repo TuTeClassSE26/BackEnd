@@ -1,0 +1,904 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "toan",
+  "grade": 2,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Tuần 1",
+      "lessons": [
+        {
+          "name": "Bài 1: Ôn tập các số đến 100",
+          "knowledge": [
+            {
+              "name": "Nhận biết được cấu tạo thập phân của số, phân tích số."
+            },
+            {
+              "name": "Đọc, viết, xếp thứ tự, so sánh được các số đến 100."
+            },
+            {
+              "name": "Nhận biết được số chục, số đơn vị của sổ có hai chữ số; ước lượng được số đồ vật theo nhóm chục."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tia số. Số liền trước, số liền sau",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Tia số. Số liền trước, số liền sau."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 2",
+      "lessons": [
+        {
+          "name": "Bài 3: Các thành phần của phép cộng, phép trừ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Các thành phần của phép cộng, phép trừ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hơn, kém nhau bao nhiêu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Hơn, kém nhau bao nhiêu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 3",
+      "lessons": [
+        {
+          "name": "Bài 5: Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Luyện tập chung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 4",
+      "lessons": [
+        {
+          "name": "Bài 7: Phép cộng (qua 10) trong phạm vi 20",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Phép cộng (qua 10) trong phạm vi 20."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 5",
+      "lessons": [
+        {
+          "name": "Bài 8: Bảng cộng (qua 10)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Bảng cộng (qua 10)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Bài toán về thêm, bớt một số đơn vị",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Bài toán về thêm, bớt một số đơn vị."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 6",
+      "lessons": [
+        {
+          "name": "Bài 10: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Luyện tập chung."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Phép trừ (qua 10) trong phạm vi 20",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Phép trừ (qua 10) trong phạm vi 20."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 7",
+      "lessons": [
+        {
+          "name": "Bài 12: Bảng trừ (qua 10)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Bảng trừ (qua 10)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Bài toán về nhiều hơn, ít hơn một số đơn vị",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Bài toán về nhiều hơn, ít hơn một số đơn vị."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 8",
+      "lessons": [
+        {
+          "name": "Bài 14: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Luyện tập chung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 9",
+      "lessons": [
+        {
+          "name": "Bài 15: Ki-lô-gam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Ki-lô-gam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Lít",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Lít."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Thực hành và trải nghiệm với các đơn vị ki–lô–gam, lít",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Thực hành và trải nghiệm với các đơn vị ki–lô–gam, lít."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 10",
+      "lessons": [
+        {
+          "name": "Bài 18: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Kiến thức ,kĩ năng"
+            },
+            {
+              "name": "Nhận biết ,cảm nhận được về khối lượng ,dung tích ;thực hiện được các phép tính cộng trừ với số đo khối lượng (kg) và số đo dung tích (l)."
+            },
+            {
+              "name": "Vận dụng giải các bài tập ,các bài toán thực tế liên quan đến các đơn vi đo ki –lô-gam và lít."
+            },
+            {
+              "name": "Phát triển năng lực và phẩm chất"
+            },
+            {
+              "name": "Phát triển năng lực giao tiếp toán học"
+            },
+            {
+              "name": "Năng lực hợp tác ,năng lực giải quyết vấn đề ,phân tích tình huống ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Phép cộng (có nhớ) số có hai chữ số với số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Kiến thức, kĩ năng"
+            },
+            {
+              "name": "Thực hiện được phép cộng (có nhớ) số có hai chữ số với số có một chữ số."
+            },
+            {
+              "name": "+ Đặt tính theo cột dọc"
+            },
+            {
+              "name": "+ Tính từ phải sang trái, lưu ý khi cộng hai số đơn vị thì nhớ 1 chục vào số chục của số hạng thứ nhất."
+            },
+            {
+              "name": "Giải được các bài toán thực tế liên quan đến phép cộng đã học."
+            },
+            {
+              "name": "Phát triển năng lực và phẩm chất"
+            },
+            {
+              "name": "Phát triển năng lực giao tiếp toán học"
+            },
+            {
+              "name": "Năng lực hợp tác, năng lực giải quyết vấn đề, phân tích tình huống."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 11",
+      "lessons": [
+        {
+          "name": "Bài 20: Phép cộng (có nhớ) số có hai chữ số với số có hai chữ số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Phép cộng (có nhớ) số có hai chữ số với số có hai chữ số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Luyện tập chung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 12",
+      "lessons": [
+        {
+          "name": "Bài 22: Phép trừ (có nhớ) số có hai chữ số với số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Phép trừ (có nhớ) số có hai chữ số với số có một chữ số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 13",
+      "lessons": [
+        {
+          "name": "Bài 23: Phép trừ (có nhớ) số có hai chữ số với số có hai chữ số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Phép trừ (có nhớ) số có hai chữ số với số có hai chữ số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Luyện tập chung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 14",
+      "lessons": [
+        {
+          "name": "Bài 25: Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Đường gấp khúc. Hình tứ giác",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Đường gấp khúc. Hình tứ giác."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 15",
+      "lessons": [
+        {
+          "name": "Bài 27: Thực hành gấp, cắt, ghép, xếp hình. Vẽ đoạn thẳng",
+          "knowledge": [
+            {
+              "name": "1. Mức độ, yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận dạng được các hình đã học."
+            },
+            {
+              "name": "Nhận biết và thực hiện được việc gấp, cắt, ghép, xếp và tạo hình gắn với việc sử dụng bộ đồ dùng học tập cá nhân."
+            },
+            {
+              "name": "Thực hiện được vẽ đoạn thẳng có độ dài cho trước"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Luyện tập chung."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Ngày-giờ, giờ-phút",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Ngày-giờ, giờ-phút."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 16",
+      "lessons": [
+        {
+          "name": "Bài 30: Ngày-tháng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Ngày-tháng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành và trải nghiệm xem đồng hồ, xem lịch",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 31: Thực hành và trải nghiệm xem đồng hồ, xem lịch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 17",
+      "lessons": [
+        {
+          "name": "Bài 32: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 32: Luyện tập chung."
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Ôn tập phép cộng, phép trừ trong phạm vi 20, 100",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 33: Ôn tập phép cộng, phép trừ trong phạm vi 20, 100."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 18",
+      "lessons": [
+        {
+          "name": "Bài 34: Ôn tập hình phẳng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 34: Ôn tập hình phẳng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Ôn tập đo lường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 35: Ôn tập đo lường."
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Ôn tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 36: Ôn tập chung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 19",
+      "lessons": [
+        {
+          "name": "Bài 37: Phép nhân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 37: Phép nhân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Thừa số, tích",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 38: Thừa số, tích."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 20",
+      "lessons": [
+        {
+          "name": "Bài 39: Bảng nhân 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 39: Bảng nhân 2."
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Bảng nhân 5",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 40: Bảng nhân 5."
+            }
+          ]
+        },
+        {
+          "name": "Bài 41: Phép chia",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 41: Phép chia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 21",
+      "lessons": [
+        {
+          "name": "Bài 42: Số bị chia, số chia, thương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 42: Số bị chia, số chia, thương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 43: Bảng chia 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 43: Bảng chia 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 22",
+      "lessons": [
+        {
+          "name": "Bài 44: Bảng chia 5",
+          "knowledge": [
+            {
+              "name": "Kiến thức, kĩ năng:"
+            },
+            {
+              "name": "Biết hình thành bảng chia 5 từ bảng nhân 5; viết, đọc được bảng nhân 5."
+            },
+            {
+              "name": "Vận dụng tính nhẩm ( dựa vào bảng chia 5)."
+            },
+            {
+              "name": "Giải một số bài tập, bài toán thực tế lien quan đến các phép chia ở bảng chia 5."
+            },
+            {
+              "name": "Phát triển năng lực và phẩm chất:"
+            },
+            {
+              "name": "Phát triển năng lực tính toán."
+            },
+            {
+              "name": "Phát triển kĩ năng hợp tác, rèn tính cẩn thận."
+            }
+          ]
+        },
+        {
+          "name": "Bài 45: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 45: Luyện tập chung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 23",
+      "lessons": [
+        {
+          "name": "Bài 46: Khối trụ, khối cầu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 46: Khối trụ, khối cầu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 47: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 47: Luyện tập chung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 24",
+      "lessons": [
+        {
+          "name": "Bài 48: Đơn vị, chục, trăm, nghìn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 48: Đơn vị, chục, trăm, nghìn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 49: Các số tròn trăm, tròn chục",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 49: Các số tròn trăm, tròn chục."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 25",
+      "lessons": [
+        {
+          "name": "Bài 50: So sánh các số tròn trăm, tròn chục",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 50: So sánh các số tròn trăm, tròn chục."
+            }
+          ]
+        },
+        {
+          "name": "Bài 51: Số có ba chữ số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 51: Số có ba chữ số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 26",
+      "lessons": [
+        {
+          "name": "Bài 52: Viết số thành tổng các trăm, chục, đơn vị",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 52: Viết số thành tổng các trăm, chục, đơn vị."
+            }
+          ]
+        },
+        {
+          "name": "Bài 53: So sánh các số có ba chữ số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 53: So sánh các số có ba chữ số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 54: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 54: Luyện tập chung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 27",
+      "lessons": [
+        {
+          "name": "Bài 55: Đề-xi-mét. Mét. Ki-lô-mét",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 55: Đề-xi-mét. Mét. Ki-lô-mét."
+            }
+          ]
+        },
+        {
+          "name": "Bài 56: Giới thiệu tiền Việt Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 56: Giới thiệu tiền Việt Nam."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 28",
+      "lessons": [
+        {
+          "name": "Bài 57: Thực hành và trải nghiệm đo độ dài",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 57: Thực hành và trải nghiệm đo độ dài."
+            }
+          ]
+        },
+        {
+          "name": "Bài 58: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 58: Luyện tập chung."
+            }
+          ]
+        },
+        {
+          "name": "Bài 59: Phép cộng (không nhớ) trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 59: Phép cộng (không nhớ) trong phạm vi 1000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 29",
+      "lessons": [
+        {
+          "name": "Bài 60: Phép cộng (có nhớ) trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": ". Kiến thức, kĩ năng"
+            },
+            {
+              "name": "HS thực hiện được phép cộng ( có nhớ) trong phạm vi 1000"
+            },
+            {
+              "name": "+ Đặt tính theo cột dọc"
+            },
+            {
+              "name": "+ Từ phải qua trái cộng hai số đơn vị, hai số chục, hai số tram với hai tình huống:"
+            },
+            {
+              "name": "nhớ 1 từ cột đơn vị sang cột chục hoặc nhớ 1 từ cột chục sang cột trăm."
+            },
+            {
+              "name": "Giải quyết được các bài toán thực tế liên quan đến phép cộng trong phạm vi đã học."
+            },
+            {
+              "name": ". Phát triển năng lực và phẩm chất"
+            },
+            {
+              "name": "Thông qua hoạt động khám phá, phát hiện các tình huống, nêu bài toán và cách giải, học sinh phát triển năng lực giao tiếp, năng lực giải quyết vấn đề."
+            },
+            {
+              "name": "Yêu thích môn học, có niềm hứng thú, say mê các con số để giải quyết bài toán"
+            },
+            {
+              "name": "Chăm chỉ: miệt mài, chú ý lắng nghe, đọc, làm bài tập, vận dụng kiến thức vào thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 61: Phép trừ (không nhớ) trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": ". Kiến thức, kĩ năng"
+            },
+            {
+              "name": "Thực hiện được phép trừ không nhớ trong phạm vi 1000"
+            },
+            {
+              "name": "Thực hiện được việc tính toán trong trường hợp có 2 dấu phép tính cộng, trừ (theo thứ tự từ trái sang phải) trong phạm vi các số và phép tính đã học."
+            },
+            {
+              "name": "Nhận biết được ý nghĩa thực tiễn của phép trừ thông qua tranh, ảnh, hình vẽ hoặc tình huống thực tiễn."
+            },
+            {
+              "name": "Giải quyết được một số vấn đề gắn với việc giải các bài tập có một bước tính (trong phạm vi các số và phép tính đã học) liên quan đến ý nghĩa thực tiễn của phép tính ( bài tập về bớt một số đơn vị, bài tập về nhiều hơn, ít hơn một số đơn vị)"
+            },
+            {
+              "name": ". Phát triển năng lực và phẩm chất"
+            },
+            {
+              "name": "Phát triển năng lực thực hiện được thao tác tư duy ở mức độ đơn giản. Nêu và trả lời được câu hỏi khi lập luận giải quyết các bài toán có lời văn nhằm phát triển năng lực giao tiếp. Lựa chọn được phép tính để giải quyết được các bài tập có một bước tín…",
+              "requirement": "Phát triển năng lực thực hiện được thao tác tư duy ở mức độ đơn giản. Nêu và trả lời được câu hỏi khi lập luận giải quyết các bài toán có lời văn nhằm phát triển năng lực giao tiếp. Lựa chọn được phép tính để giải quyết được các bài tập có một bước tính nhằm phát triển năng lực giải quyết vấn đề.Sử dụng được ngôn ngữ toán học kết hợp với ngôn ngữ thông thường để biểu đạt các nội dung văn học ở những tình huống đơn giản nhằm phát triển năng lực giao tiếp."
+            },
+            {
+              "name": "Yêu thích môn học, có niềm hứng thú, say mê các con số để giải quyết bài toán"
+            },
+            {
+              "name": "Chăm chỉ: miệt mài, chú ý lắng nghe, đọc, làm bài tập, vận dụng kiến thức vào thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 30",
+      "lessons": [
+        {
+          "name": "Bài 62: Phép trừ (có nhớ) trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 62: Phép trừ (có nhớ) trong phạm vi 1000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 31",
+      "lessons": [
+        {
+          "name": "Bài 63. Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 63. Luyện tập chung."
+            }
+          ]
+        },
+        {
+          "name": "Bài 64. Thu thập, phân loại, kiểm đếm số liệu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 64. Thu thập, phân loại, kiểm đếm số liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 65. Biểu đồ tranh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 65. Biểu đồ tranh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 32",
+      "lessons": [
+        {
+          "name": "Bài 66: Chắc chắn, có thể, không thể",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 66: Chắc chắn, có thể, không thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài 67: Thực hành và trải nghiệm thu thập, phân loại, kiểm đếm số liệu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 67: Thực hành và trải nghiệm thu thập, phân loại, kiểm đếm số liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 68: Ôn tập các số trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 68: Ôn tập các số trong phạm vi 1000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 33",
+      "lessons": [
+        {
+          "name": "Bài 69: Ôn tập phép cộng, phép trừ trong phạm vi 100",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 69: Ôn tập phép cộng, phép trừ trong phạm vi 100."
+            }
+          ]
+        },
+        {
+          "name": "Bài 70: Ôn tập phép cộng, phép trừ trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 70: Ôn tập phép cộng, phép trừ trong phạm vi 1000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 34",
+      "lessons": [
+        {
+          "name": "Bài 71: Ôn tập phép nhân, phép chia",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 71: Ôn tập phép nhân, phép chia."
+            }
+          ]
+        },
+        {
+          "name": "Bài 72: Ôn tập về hình học",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 72: Ôn tập về hình học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 35",
+      "lessons": [
+        {
+          "name": "Bài 73: Ôn tập đo lường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 73: Ôn tập đo lường."
+            }
+          ]
+        },
+        {
+          "name": "Bài 74: Ôn tập kiểm đếm số liệu và lựa chọn khả năng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 74: Ôn tập kiểm đếm số liệu và lựa chọn khả năng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 75: Ôn tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 75: Ôn tập chung."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

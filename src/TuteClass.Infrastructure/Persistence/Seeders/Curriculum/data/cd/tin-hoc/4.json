@@ -1,0 +1,302 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tin-hoc",
+  "grade": 4,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và em",
+      "lessons": [
+        {
+          "name": "Bài 1: Phần cứng máy tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Phần cứng máy tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phần mềm máy tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Phần mềm máy tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Em tập gõ hàng phím số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Em tập gõ hàng phím số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành gõ bàn phím đúng cách",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thực hành gõ bàn phím đúng cách."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và Internet Thông tin trên trang web",
+      "lessons": [
+        {
+          "name": "Bài 1: Các loại thông tin chính trên trang web",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Các loại thông tin chính trên trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tác hại của việc xem những trang web không phù hợp lứa tuổi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Tác hại của việc xem những trang web không phù hợp lứa tuổi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 1: Tìm kiếm thông tin trên Internet",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Tìm kiếm thông tin trên Internet."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Em tập tìm thông tin trên internet",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Em tập tìm thông tin trên internet."
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Tạo và xóa thư mục, đổi tên và xóa tệp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Tạo và xóa thư mục, đổi tên và xóa tệp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Di chuyển, sao chép thư mục và tệp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Di chuyển, sao chép thư mục và tệp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành tạo, sao chép, xóa thư mục và đổi tên, di chuyển tệp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Thực hành tạo, sao chép, xóa thư mục và đổi tên, di chuyển tệp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hóa trong môi trường số Bản quyền sử dụng phần mềm",
+      "lessons": [
+        {
+          "name": "Bài học: Tôn trọng quyền tác giả của phần mềm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài học: Tôn trọng quyền tác giả của phần mềm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 1: Bố cục của trang chiếu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Bố cục của trang chiếu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Định dạng văn bản trên trang chiếu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Định dạng văn bản trên trang chiếu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hiệu ứng chuyển trang chiếu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Hiệu ứng chuyển trang chiếu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Làm quen với phần mềm soạn thảo văn bản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Làm quen với phần mềm soạn thảo văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Soạn thảo văn bản tiếng việt và lưu tệp với tên mới",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Soạn thảo văn bản tiếng việt và lưu tệp với tên mới."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành mở tệp, soạn thảo và lưu tệp văn bản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Thực hành mở tệp, soạn thảo và lưu tệp văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Chèn ảnh vào văn bản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Chèn ảnh vào văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành soạn thảo văn bản có ảnh minh họa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Thực hành soạn thảo văn bản có ảnh minh họa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Các thao tác cơ bản với khối văn bản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Các thao tác cơ bản với khối văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành tổng hợp chủ đề \"Tập soạn thảo văn bản\"",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Thực hành tổng hợp chủ đề \"Tập soạn thảo văn bản\"."
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Máy tính giúp em tìm hiểu lịch sử Việt Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Máy tính giúp em tìm hiểu lịch sử Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Máy tính giúp em tìm hiểu về các quốc gia",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Máy tính giúp em tìm hiểu về các quốc gia."
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Em tìm hiểu phần mềm luyện gõ bàn phím",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Em tìm hiểu phần mềm luyện gõ bàn phím."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Luyện gõ phím Shift",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Luyện gõ phím Shift."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính Làm quen với lập trình trực quan",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm quen với lập trình trực quan",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Làm quen với lập trình trực quan."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tạo chương trình Scratch đầu tiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Tạo chương trình Scratch đầu tiên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tạo chương trình có phông nền thay đổi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Tạo chương trình có phông nền thay đổi."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Tạo chương trình có nhiều nhân vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Tạo chương trình có nhiều nhân vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5. Tạo chương trình có nhân vật chuyển động",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5. Tạo chương trình có nhân vật chuyển động."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6. Tạo chương trình có nhân vật thay đổi kích thước, màu sắc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6. Tạo chương trình có nhân vật thay đổi kích thước, màu sắc."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7. Thực hành tạo chương trình của em (Bài tập theo nhóm)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7. Thực hành tạo chương trình của em (Bài tập theo nhóm)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

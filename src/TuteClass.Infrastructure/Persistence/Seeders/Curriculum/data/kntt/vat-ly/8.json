@@ -1,0 +1,245 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "vat-ly",
+  "grade": 8,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chương 3: Khối lượng riêng và áp suất",
+      "lessons": [
+        {
+          "name": "Bài 13: Khối lượng riêng",
+          "knowledge": [
+            {
+              "name": "Nêu được định nghĩa khối lượng riêng, xác định được khối lượng riêng qua khối lượng và thể tích tương ứng."
+            },
+            {
+              "name": "Liệt kê được một số đơn vị đo khối lượng riêng thường dùng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thực hành xác định khối lượng riêng",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm để xác định được khối lượng riêng của một khối hộp chữ nhật, của một vật có hình dạng bất kì, của một lượng chất lỏng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Áp suất trên một bề mặt",
+          "knowledge": [
+            {
+              "name": "Dùng dụng cụ thực hành, khẳng định được áp suất sinh ra khi có áp lực tác dụng lên một diện tích bề mặt."
+            },
+            {
+              "name": "Liệt kê được một số đơn vị áp suất thông dụng."
+            },
+            {
+              "name": "Thảo luận được công dụng của việc tăng, giảm áp suất qua một số hiện tượng thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Áp suất chất lỏng. Áp suất khí quyển",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm khảo sát tác dụng của chất lỏng lên vật đặt trong chất lỏng."
+            },
+            {
+              "name": "Nêu được áp suất tác dụng vào chất lỏng sẽ được chất lỏng truyền đi nguyên vẹn theo mọi hướng. Lấy ví dụ minh họa."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm để chứng tỏ tồn tại áp suất khí quyển và áp suất này tác dụng theo mọi phương."
+            },
+            {
+              "name": "Mô tả được sự tạo thành tiếng động trong tai khi tai chịu sự thay đổi áp suất đột ngột."
+            },
+            {
+              "name": "Giải thích được một số ứng dụng về áp suất không khí trong đời sống (ví dụ như: giác mút, bình xịt, tàu đệm khí)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Lực đẩy Archimedes",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm khảo sát tác dụng của chất lỏng lên vật đặt trong chất lỏng."
+            },
+            {
+              "name": "Rút ra được: điều kiện định tính về vật nổi, vật chìm; định luật Archimedes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Tác dụng làm quay của lực",
+      "lessons": [
+        {
+          "name": "Bài 18: Tác dụng làm quay của lực. Moment lực",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm để mô tả được tác dụng làm quay của lực."
+            },
+            {
+              "name": "Nêu được tác dụng làm quay của lực lên một vật quanh một điểm hoặc một trục được đặc trưng bằng moment lực."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Đòn bẩy và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Biết cách dùng dụng cụ đơn giản, minh họa được đòn bẩy có thể làm thay đổi hướng tác dụng của lực."
+            },
+            {
+              "name": "Lấy được ví dụ về một số loại đòn bẩy khá nhau trong thực tiễn."
+            },
+            {
+              "name": "Sử dụng kiến thức, kĩ năng về đòn bẩy để giải quyết được một số vấn đề thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Điện",
+      "lessons": [
+        {
+          "name": "Bài 20: Hiện tượng nhiễm điện do cọ xát",
+          "knowledge": [
+            {
+              "name": "Giải thích được sơ lược nguyên nhân một vật cách điện nhiễm điện do cọ xát."
+            },
+            {
+              "name": "Giải thích được một vài hiện tượng thực tế liên quan đến sự nhiễm điện do cọ xát."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Dòng điện, nguồn điện",
+          "knowledge": [
+            {
+              "name": "Nêu được định nghĩa dòng điện là dòng chuyển dời có hướng của các hạt mang điện; phân loại được vật dẫn điện, vật không dẫn điện."
+            },
+            {
+              "name": "Nêu được nguồn điện có khả năng cung cấp năng lượng điện và liệt kê được một số nguồn điện thông dụng trong đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Mạch điện đơn giản",
+          "knowledge": [
+            {
+              "name": "Vẽ được sơ đồ mạch điện với các kí hiệu mô tả: Điện trở, biến trở, chuông điện, ampe kế, vôn kế, điốt và điốt phát quang."
+            },
+            {
+              "name": "Mắc được mạch điện đơn giản với pin, công tác, dây nối, bóng đèn."
+            },
+            {
+              "name": "Mô tả được sơ lược công dụng của cầu chì, rơle, cầu dao tự động, chuông điện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Tác dụng của dòng điện",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm để minh họa được các tác dụng cơ bản của dòng điện: nhiệt, phát sáng, hóa học, sinh lí."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Cường độ dòng điện và hiệu điện thế",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiêm để nêu được số chỉ của ampe kế là giá trị của cường độ dòng điện."
+            },
+            {
+              "name": "Thực hiện thí nghiệm để nêu được khả năng sinh ra dòng điện của pin (hay acquy) được đo bằng hiệu điện thế (còn gọi là điện áp) giữa hai cực của nó."
+            },
+            {
+              "name": "Nêu được đơn vị đo cường độ dòng điện và đơn vị đo hiệu điện thế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Thực hành đo cường độ dòng điện và hiệu điện thế",
+          "knowledge": [
+            {
+              "name": "Đo được cường độ dòng điện và hiệu điện thế bằng dụng cụ thực hành."
+            },
+            {
+              "name": "Vẽ được sơ đồ mạch điện với các kí hiệu mô tả ampe kế và vôn kế."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Nhiệt",
+      "lessons": [
+        {
+          "name": "Bài 26: Năng lượng nhiệt và nội năng",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm năng lượng nhiệt, khái niệm nội năng."
+            },
+            {
+              "name": "Nhận biết được khi một vật được làm nóng lên,làm cho nhiệtđộ của vật tăng lên thì các phân tử của vật chuyển động nhanh lên và nội năng của vật tăng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Thực hành đo năng lượng nhiệt bằng joulemeter",
+          "knowledge": [
+            {
+              "name": "Đo được năng lượng nhiệt mà vật nhận được khi bị đun nóng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Sự truyền nhiệt",
+          "knowledge": [
+            {
+              "name": "Lấy được ví dụ về hiện tượng dẫn nhiệt, đối lưu, bức xạ nhiệt và mô tả sơ lược sự truyền năng lượng trong mỗi hiện tượng đó."
+            },
+            {
+              "name": "Phân tích được một số ví dụ về công dụng của vật dẫn nhiệt tốt, công dụng của vật cách nhiệt tốt."
+            },
+            {
+              "name": "Mô tả được sự truyền năng lượng trong hiệu ứng nhà kính."
+            },
+            {
+              "name": "Vận dụng kiến thức về sự truyền nhiệt giải thích một số hiện tượng đơn giản thường gặp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Sự nở vì nhiệt",
+          "knowledge": [
+            {
+              "name": "Mô tả được hiện tượng sự nở vì nhiệt của các chất (chất rắn, chất lỏng, chất khí)."
+            },
+            {
+              "name": "Nhận biết được các chất khí khác nhau nở vì nhiệt giống nhau."
+            },
+            {
+              "name": "Nhận biết được các chất rắn, chất lỏng khác nhau nở vì nhiệt khác nhau."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm để chứng tỏ được các chất (rắn, lỏng) khác nhau nở vì nhiệt khác nhau; các chất khí khác nhau nở vì nhiệt giống nhau."
+            },
+            {
+              "name": "Lấy được ví dụ về công dụng và tác hại của sự nở vì nhiệt."
+            },
+            {
+              "name": "Vận dụng kiến thức về sự truyền nhiệt, sự nở vì nhiệt, giải thích được một số hiện tượng đơn giản thường gặp trong thực tế."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "toan",
+  "grade": 10,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Mệnh đề và tập hợp",
+      "lessons": [
+        {
+          "name": "Mệnh đề",
+          "knowledge": [
+            {
+              "name": "Mệnh đề phủ định",
+              "requirement": "Xác định được tính đúng sai của mệnh đề và phát biểu mệnh đề phủ định."
+            }
+          ]
+        },
+        {
+          "name": "Tập hợp",
+          "knowledge": [
+            {
+              "name": "Phép toán tập hợp",
+              "requirement": "Biểu diễn và thực hiện được giao, hợp, hiệu của hai tập hợp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hàm số và phương trình, bất phương trình",
+      "lessons": [
+        {
+          "name": "Hàm số bậc hai",
+          "knowledge": [
+            {
+              "name": "Đồ thị parabol",
+              "requirement": "Khảo sát được chiều biến thiên và vẽ đồ thị hàm số bậc hai."
+            }
+          ]
+        },
+        {
+          "name": "Bất phương trình bậc hai",
+          "knowledge": [
+            {
+              "name": "Tập nghiệm",
+              "requirement": "Giải được bất phương trình bậc hai bằng dấu của tam thức."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hệ thức lượng và vectơ",
+      "lessons": [
+        {
+          "name": "Hệ thức lượng trong tam giác",
+          "knowledge": [
+            {
+              "name": "Định lí côsin, sin",
+              "requirement": "Vận dụng định lí côsin và định lí sin để tính cạnh, góc."
+            }
+          ]
+        },
+        {
+          "name": "Vectơ trong mặt phẳng",
+          "knowledge": [
+            {
+              "name": "Tọa độ vectơ",
+              "requirement": "Thực hiện được cộng, trừ vectơ và tính tích vô hướng bằng tọa độ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thống kê",
+      "lessons": [
+        {
+          "name": "Số liệu và biểu đồ",
+          "knowledge": [
+            {
+              "name": "Bảng tần số",
+              "requirement": "Lập được bảng tần số và chọn biểu đồ phù hợp với mẫu số liệu."
+            }
+          ]
+        },
+        {
+          "name": "Các số đặc trưng",
+          "knowledge": [
+            {
+              "name": "Số trung bình và trung vị",
+              "requirement": "Tính được số trung bình, trung vị, mốt của mẫu số liệu không ghép nhóm."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

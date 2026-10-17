@@ -1,0 +1,328 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "dia-ly",
+  "grade": 9,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Địa lí dân cư Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 1: Dân cư và dân tộc, chất lượng cuộc sống",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm phân bố các dân tộc Việt Nam."
+            },
+            {
+              "name": "Vẽ và nhận xét được biểu đồ về gia tăng dân số."
+            },
+            {
+              "name": "Phân tích được sự thay đổi cơ cấu tuổi và giới tính của dân cư."
+            },
+            {
+              "name": "Nhận xét được sự phân hóa thu nhập theo vùng từ bảng số liệu cho trước."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phân bố dân cư và các loại hình quần cư",
+          "knowledge": [
+            {
+              "name": "Đọc hiểu bản đồ dân số Việt Nam để rút ra đặc điểm phân bố dân cư."
+            },
+            {
+              "name": "Trình bày sự khác biệt giữa quần cư thành thị và quần cư nông thôn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành: Phân tích vấn đề việc làm ở địa phương",
+          "knowledge": [
+            {
+              "name": "Phân tích được vấn đề việc làm ở địa phương."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Địa lí các ngành kinh tế Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 4: Nông nghiệp, lâm nghiệp, thuỷ sản",
+          "knowledge": [
+            {
+              "name": "Phân tích được một trong các nhân tố chính ảnh hưởng tới sự phát triển và phân bố nông nghiệp."
+            },
+            {
+              "name": "Phân tích được đặc điểm phân bố tài nguyên rừng và nguồn lợi thủy sản."
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố nông nghiệp, lâm nghiệp, thủy sản."
+            },
+            {
+              "name": "Trình bày được ý nghĩa của việc phát triển nông nghiệp xanh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành: Viết báo cáo về một số mô hình sản xuất nông nghiệp có hiệu quả",
+          "knowledge": [
+            {
+              "name": "Tìm kiếm thông tin, viết báo cáo ngắn về một số mô hình sản xuất nông nghiệp có hiệu quả."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Công nghiệp",
+          "knowledge": [
+            {
+              "name": "Phân tích được vai trò của một trong các nhân tố quan trọng ảnh hưởng đến sự phát triển và phân bố công nghiệp."
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố của một số ngành công nghiệp chủ yếu."
+            },
+            {
+              "name": "Giải thích tại sao phải phát triển công nghiệp xanh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành: Xác định các trung tâm công nghiệp chính ở nước ta",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ các trung tâm công nghiệp chính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Dịch vụ",
+          "knowledge": [
+            {
+              "name": "Phân tích được vai trò của một trong các nhân tố quan trọng ảnh hưởng tới sự phát triển và phân bố các ngành dịch vụ."
+            },
+            {
+              "name": "Xác định được trên bản đồ các tuyến đường bộ huyết mạch, các tuyến đường sắt, các cảng biển lớn và các cảng hàng không quốc tế chính."
+            },
+            {
+              "name": "Trình bày được sự phát triển ngành bưu chính viễn thông."
+            },
+            {
+              "name": "Phân tích được một số xu hướng phát triển mới trong ngành thương mại và dịch vụ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Sự phân hoá lãnh thổ",
+      "lessons": [
+        {
+          "name": "Bài 9: Vùng Trung du và miền núi Bắc Bộ",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ vị trí địa lý và phạm vi lãnh thổ của vùng."
+            },
+            {
+              "name": "Trình bày được đặc điểm phân hóa thiên nhiên giữa Đông Bắc và Tây Bắc; các thế mạnh để phát triển công nghiệp, lâm – nông – thủy sản, du lịch."
+            },
+            {
+              "name": "Nhận xét được đặc điểm nổi bật về thành phần dân tộc, phân bố dân cư và chất lượng cuộc sống dân cư."
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố một trong các ngành kinh tế của vùng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Thực hành: Vẽ sơ đồ thể hiện các thế mạnh về tư nhiên để phát triển kinh tế – xã hội của vùng Trung du và miền núi Bắc Bộ",
+          "knowledge": [
+            {
+              "name": "Vẽ sơ đồ tư duy thể hiện các thế mạnh về tự nhiên để phát triển kinh tế - xã hội của vùng Trung du và miền núi Bắc Bộ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Vùng Đồng bằng sông Hồng",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ vị trí địa lý và phạm vi lãnh thổ của vùng."
+            },
+            {
+              "name": "Trình bày được thế mạnh của vùng về tài nguyên thiên nhiên đối với sự phát triển nông – lâm – thủy sản; vấn đề phát triển kinh tế biển."
+            },
+            {
+              "name": "Phân tích được đặc điểm dân cư, nguồn lao động và ảnh hưởng của các nhân tố này đến sự phát triển kinh tế - xã hội của vùng."
+            },
+            {
+              "name": "Phân tích được vấn đề đô thị hóa ở Đồng bằng sông Hồng; vị thế của Thủ đô Hà Nội."
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố kinh tế ở vùng Đồng bằng sông Hồng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Thực hành: Sưu tầm tư liệu và trình bày về vùng kinh tế trọng điểm Bắc Bộ",
+          "knowledge": [
+            {
+              "name": "Sưu tầm tư liệu và trình bày được về Vùng kinh tế trọng điểm Bắc Bộ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Bắc Trung Bộ",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ vị trí địa lý và phạm vi lãnh thổ của vùng."
+            },
+            {
+              "name": "Trình bày được đặc điểm phân hóa của tự nhiên và giải thích ảnh hưởng của tự nhiên đến sự hình thành cơ cấu kinh tế của Bắc Trung Bộ."
+            },
+            {
+              "name": "Trình bày và giải thích được đặc điểm phân bố dân cư ở Bắc Trung Bộ."
+            },
+            {
+              "name": "Phân tích được sự phát triển và phân bố kinh tế ở Bắc Trung Bộ."
+            },
+            {
+              "name": "Phân tích được thế mạnh về du lịch, vấn đề phát triển kinh tế biển ở Bắc Trung Bộ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thực hành: Tìm hiểu vấn đề phòng chống thiên tai và ứng phó với biến đổi khí hậu ở Bắc Trung Bộ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Thực hành: Tìm hiểu vấn đề phòng chống thiên tai và ứng phó với biến đổi khí hậu ở Bắc Trung Bộ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Duyên hải Nam Trung Bộ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Duyên hải Nam Trung Bộ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Thực hành: Phân tích ảnh hưởng của hạn hán và sa mạc hoá đối với phát triển kinh tế - xã hội ở vùng khô hạn Ninh Thuận - Bình Thuận",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Thực hành: Phân tích ảnh hưởng của hạn hán và sa mạc hoá đối với phát triển kinh tế - xã hội ở vùng khô hạn Ninh Thuận - Bình Thuận."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Vùng Tây Nguyên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Vùng Tây Nguyên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thực hành: Vấn đề môi trường trong phát triển kinh tế - xã hội ở Tây Nguyên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Thực hành: Vấn đề môi trường trong phát triển kinh tế - xã hội ở Tây Nguyên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Vùng Đông Nam Bộ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Vùng Đông Nam Bộ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Thực hành: Viết báo cáo về vùng kinh tế trọng điểm phía Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Thực hành: Viết báo cáo về vùng kinh tế trọng điểm phía Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Vùng Đồng bằng sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Vùng Đồng bằng sông Cửu Long."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Thực hành: Phân tích tác động của biến đổi khí hậu đối với Đồng bằng sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Thực hành: Phân tích tác động của biến đổi khí hậu đối với Đồng bằng sông Cửu Long."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển đảo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển đảo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung Lịch Sử & Địa Lí 9 Chân trời sáng tạo",
+      "lessons": [
+        {
+          "name": "Chủ đề chung Lịch Sử & Địa Lí 9 Chân trời sáng tạo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 9 Chân trời sáng tạo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 1: Đô thị: Lịch sử và hiện tại",
+      "lessons": [
+        {
+          "name": "Chủ đề 1: Đô thị: Lịch sử và hiện tại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 1: Đô thị: Lịch sử và hiện tại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long",
+      "lessons": [
+        {
+          "name": "Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+      "lessons": [
+        {
+          "name": "Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

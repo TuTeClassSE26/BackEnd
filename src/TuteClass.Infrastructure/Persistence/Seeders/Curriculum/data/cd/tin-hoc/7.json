@@ -1,0 +1,431 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tin-hoc",
+  "grade": 7,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và cộng đồng",
+      "lessons": [
+        {
+          "name": "Bài 1: Thiết bị vào – ra cơ bản cho máy tính cá nhân",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các thiết bị vào – ra cơ bản và thông dụng nhất."
+            },
+            {
+              "name": "Biết được có nhiều loại máy tính cá nhân với các kiểu thiết bị vào – ra khác nhau."
+            },
+            {
+              "name": "Biết được một số thiết bị có thể vừa là đầu vào vừa là đầu ra."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các thiết bị vào – ra",
+          "knowledge": [
+            {
+              "name": "Biết được thiết bị vào – ra là gì."
+            },
+            {
+              "name": "Biết được một số thiết bị vào – ra qua ví dụ minh họa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành với các thiết bị vào – ra",
+          "knowledge": [
+            {
+              "name": "Kết nối được màn hình, bàn phím, chuột với máy tính để sử dụng."
+            },
+            {
+              "name": "Nêu được ví dụ cụ thể về những thao tác không đúng cách sẽ gây ra lỗi cho các thiết bị và hệ thống xử lí thông tin."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Một số chức năng của hệ điều hành",
+          "knowledge": [
+            {
+              "name": "Biết được hệ điều hành là một phần mềm đặc biệt, làm những việc khác với phần mềm ứng dụng"
+            },
+            {
+              "name": "Phân biệt được hệ điều hành với phần mềm ứng dụng."
+            },
+            {
+              "name": "Nêu được tên một số phần mềm ứng dụng đã sử dụng."
+            },
+            {
+              "name": "Biết được các biện pháp cơ bản cần thực hiện để bảo vệ an toàn dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành khám phá trình quản lí hệ thống tệp",
+          "knowledge": [
+            {
+              "name": "Biết được trình quản lí hệ thống tệp là gì và những chức năng chính của nó"
+            },
+            {
+              "name": "Hiểu được ý nghĩa quan trọng của phần mở rộng trong tên tệp"
+            },
+            {
+              "name": "Biết được tệp chương trình cũng là dữ liệu, được lưu trữ trong máy tính như mọi tệp khác."
+            },
+            {
+              "name": "Thao tác được trong cửa sổ làm việc của trình quản lí hệ thống tệp"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thực hành thao tác với tệp và thư mục",
+          "knowledge": [
+            {
+              "name": "Biết và sử dụng được một số nút lệnh thường dùng của trình quản lí hệ thống tệp File Explorer"
+            },
+            {
+              "name": "Thao tác thành thạo với tệp và thư mục: tạo, sao chép, di chuyển, đổi tên, xóa tệp và thư mục."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 1: Giới thiệu mạng xã hội",
+          "knowledge": [
+            {
+              "name": "Nêu được tên một kênh trao đổi thông tin thông dụng trên Internet và loại thông tin trao đổi trên kênh đó"
+            },
+            {
+              "name": "Nêu được một số chức năng cơ bản của một mạng xã hội. Nhận biết được một số website là mạng xã hội."
+            },
+            {
+              "name": "Sử dụng được một số chức năng cơ bản của một mạng xã hội để giao lưu và chia sẻ thông tin."
+            },
+            {
+              "name": "Nêu được ví dụ cụ thể về hậu quả của việc sử dụng thông tin vào mục đích sai trái"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành sử dụng mạng xã hội",
+          "knowledge": [
+            {
+              "name": "Tạo được tài khoản và hồ sơ cá nhân, chia sẻ thông tin trên mạng xã hội."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Trao đổi thông tin trên mạng xã hội",
+          "knowledge": [
+            {
+              "name": "Thực hành giao lưu, trao đổi thông tin trên mạng xã hội Facebook"
+            },
+            {
+              "name": "Biết được lợi ích của mạng xã hội, đồng thời nêu được ví dụ cụ thể về hậu quả của việc sử dụng thông tin vào mục đích sai trái."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hoá trong mội trường số",
+      "lessons": [
+        {
+          "name": "Bài 1: Ứng xử có văn hoá khi giao tiếp qua mạng",
+          "knowledge": [
+            {
+              "name": "Thực hiện được giao tiếp qua mạng (trực tuyến hay không trực tuyến) theo đúng quy tắc và bằng ngôn ngữ lịch sự, thể hiện ứng xử có văn hóa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ứng xử tránh rủi ro trên mạng",
+          "knowledge": [
+            {
+              "name": "Biết được tác hại của bệnh nghiệm Internet, từ đó có ý thức phòng tránh"
+            },
+            {
+              "name": "Ứng xử hợp lí khi gặp trên mạng hoặc trên các kênh thông tin số những thông tin có nội dung xấu, thông tin không phù hợp lứa tuổi"
+            },
+            {
+              "name": "Biết nhờ nười lớn giúp đỡ, tư vấn khi cần thiết, chẳng hạn khi bị bắt nạt trên mạng"
+            },
+            {
+              "name": "Nêu được một số ví dụ truy cập không hợp lệ vào các nguồn thông tin và kênh truyền thông tin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm quen với bảng tính điện tử",
+          "knowledge": [
+            {
+              "name": "Biết được phần mềm bảng tính điện tử dùng để làm gì và một số tính năng ưu việt của nó"
+            },
+            {
+              "name": "Biết được một số thành phần cơ bản trong cửa sổ làm việc của Excel và một số nhóm lệnh, nút lệnh tương tự như trong Word."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Làm quen với trang tính",
+          "knowledge": [
+            {
+              "name": "Biết được sổ tính, trang tính là gì"
+            },
+            {
+              "name": "Biết được ô, hàng, cột, tên hàng, tên cột, địa chỉ ô là gì"
+            },
+            {
+              "name": "Thực hiện được các thao tác đơn giản với ô, hàng, cột"
+            },
+            {
+              "name": "Gõ nhập được các thao tác đơn giản với ô, hàng, cột"
+            },
+            {
+              "name": "Gõ nhập được dữ liệu vào đúng ô đích"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Làm quen với trang tính (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Biết được hộp tên là gì, thanh công thức là gì và mối liên quan đến ô dữ liệu."
+            },
+            {
+              "name": "Biết được khối ô là gì"
+            },
+            {
+              "name": "Thực hiện được các thao tác sao chép, di chuyển khối ô"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Định dạng hiển thị dữ liệu số",
+          "knowledge": [
+            {
+              "name": "Biết được Excel đã làm sẵn nhiều định dạng hiển thị số liệu"
+            },
+            {
+              "name": "Thực hiện được thao tác áp dụng một số định dạng số thông dụng"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Định dạng số tiền và ngày tháng",
+          "knowledge": [
+            {
+              "name": "Biết được Excel có sẵn các định dạng số tiền và ngày tháng cho nhiều quốc gia."
+            },
+            {
+              "name": "Thực hiện được thao tác áp dụng định dạng số tiền và ngày tháng kiểu Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thực hành lập sổ theo dõi thu chi cá nhân",
+          "knowledge": [
+            {
+              "name": "Phác thảo được thiết kế sơ bộ một sổ theo dõi thu chi cá nhân"
+            },
+            {
+              "name": "Thực hiện được việc tạo lập sổ tính Excel theo thiết kế"
+            },
+            {
+              "name": "Nhập được một số ô dữ liệu vào sổ và định dạng phù hợp"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Công thức tính toán dùng địa chỉ các ô dữ liệu",
+          "knowledge": [
+            {
+              "name": "Biết được cách dùng địa chỉ ô trong công thức"
+            },
+            {
+              "name": "Thực hiện được thao tác nhập công thức với một số phép toán thông dụng trong Excel"
+            },
+            {
+              "name": "Tạo được bảng tính đơn giản có các ô là kết quả tính toán theo công thức từ các ô khác"
+            },
+            {
+              "name": "Giải thích được việc đưa các công thức vào bảng tính là một cách điều khiển tính toán tự động trên dữ liệu."
+            },
+            {
+              "name": "Biết được Excel có thể tự động điền công thức theo mẫu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Sử dụng các hàm có sẵn",
+          "knowledge": [
+            {
+              "name": "Biết được Excel có sẵn nhiều hàm xử lí dữ liệu."
+            },
+            {
+              "name": "Biết được đầu vào cho một hàm có thể là dữ liệu trực tiếp hay địa chỉ ô, địa chỉ khối ô"
+            },
+            {
+              "name": "Biết cách thức chung để nhập đầu vào, sử dụng hàm số trong công thức"
+            },
+            {
+              "name": "Sử dụng được các hàm SUM, AVERAGE, MIN, MAX, COUNT"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Định dạng trang tính và in",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các thao tác định dạng cơ bản cho trang tính, bao gồm định danggj chữ, căn chỉnh dữ liệu trong ô tính."
+            },
+            {
+              "name": "Biết cách in trang tính"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Thực hành tổng hợp",
+          "knowledge": [
+            {
+              "name": "Sử dụng được một số chức năng cơ bản của bảng tính"
+            },
+            {
+              "name": "Tạo được bảng tính để giải quyết một vài công việc cụ thể, đơn giản, thiết thực"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Luyện tập sử dụng phần mềm bảng tính (Bài tập theo nhóm)",
+          "knowledge": [
+            {
+              "name": "Sử dụng được một số chức năng cơ bản của bảng tính"
+            },
+            {
+              "name": "Tạo được bảng tính để giải quyết một vài công việc cụ thể, đơn giản, thiết thực"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Tạo bài trình chiếu",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số lợi ích cơ bản của phần mềm trình chiếu"
+            },
+            {
+              "name": "Biết tạo bài trình chiếu có tiêu đề, theo cấu trúc phân cấp"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Thực hành định dạng trang chiếu",
+          "knowledge": [
+            {
+              "name": "Thực hiện được chọn màu nền cho trang chiếu"
+            },
+            {
+              "name": "Thực hiện được định dạng văn bản cho trang chiếu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thêm hiệu ứng cho trang chiếu",
+          "knowledge": [
+            {
+              "name": "Tạo được hiệu ứng xuất hiện cho các trang chiếu và các đối tượng trên trang chiếu một cách phù hợp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Thực hành tổng hợp tạo bài trình chiếu",
+          "knowledge": [
+            {
+              "name": "Nêu được các chức năng cơ bản của phần mềm trình chiếu"
+            },
+            {
+              "name": "Tạo được bài trình chiếu phục vụ học tập và công việc trên phần mềm PowerPoint"
+            },
+            {
+              "name": "Sao chép được dữ liệu từ tệp văn bản sang tệp trình chiếu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 1: Tìm kiếm tuần tự",
+          "knowledge": [
+            {
+              "name": "Mô phỏng được hoạt động của thuật toán tìm kiếm tuần tự trên một bộ dữ liệu đầu vào có kích thước nhỏ."
+            },
+            {
+              "name": "Biết được khi dãy không có thứ tự thì phải tìm kiếm tuần tự"
+            },
+            {
+              "name": "Biết được có hai loại bài toán tìm kiếm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tìm kiếm nhị phân",
+          "knowledge": [
+            {
+              "name": "Mô phỏng được hoạt độn của thuật toán tìm kiếm nhị phân trên một bộ dữ liệu đầu vào có kích thước nhỏ."
+            },
+            {
+              "name": "Biết được tìm kiếm nhị phân nhanh hơn tìm kiếm tuần tự"
+            },
+            {
+              "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Sắp xếp chọn",
+          "knowledge": [
+            {
+              "name": "Biết được bài toán sắp xếp là gì"
+            },
+            {
+              "name": "Biết được ý tưởng sắp xếp chọn"
+            },
+            {
+              "name": "Mô phỏng được hoạt động của thuật toán sắp xếp chọn bằng các bước thủ công trên một bộ dữ liệu có kích thước nhỏ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Sắp xếp nổi bọt",
+          "knowledge": [
+            {
+              "name": "Biết được thế nào sắp xếp nổi bọt"
+            },
+            {
+              "name": "Mô phỏng được hoạt động của thuật toán sắp xếp nổi bọt cho một dãy đầu vào kích thước nhỏ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành mô phỏng các thuật toán tìm kiếm, sắp xếp",
+          "knowledge": [
+            {
+              "name": "Mô phỏng được hoạt động của một số thuật toán tìm kiếm, sắp xếp bằng các bước thủ công (không cần dùng máy tính) trên một bộ dữ liệu có kích thước nhỏ."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

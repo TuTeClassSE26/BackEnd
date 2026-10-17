@@ -1,0 +1,688 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tieng-anh",
+  "grade": 10,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: Feelings",
+      "lessons": [
+        {
+          "name": "Unit 1A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1A Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1B Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1C Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1D Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1E Word Skills."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1F Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1G Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1H Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1I Culture."
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Adventure",
+      "lessons": [
+        {
+          "name": "Unit 2A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2A Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2B Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2C Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2D Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2E Word Skills."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2F Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2G Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2H Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2I Culture."
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: On screen",
+      "lessons": [
+        {
+          "name": "Unit 3A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3A Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3B Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3C Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3D Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3E Word Skills."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3F Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3G Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3H Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3I Culture."
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Our planet",
+      "lessons": [
+        {
+          "name": "Unit 4A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4A Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4B Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4C Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4D Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4E Word Skills."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4F Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4G Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4H Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4I Culture."
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Ambition",
+      "lessons": [
+        {
+          "name": "Unit 5A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5A Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5B Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5C Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5D Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5E Word Skills."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5F Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5G Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5H Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5I Culture."
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 5",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Money",
+      "lessons": [
+        {
+          "name": "Unit 6A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6A Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6B Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6C Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6D Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6E Word Skills."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6F Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6G Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6H Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6I Culture."
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 6",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Tourism",
+      "lessons": [
+        {
+          "name": "Unit 7A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7A Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7B Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7C Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7D Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7E Word Skills."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7F Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7G Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7H Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7I Culture."
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 7",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 7."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Science",
+      "lessons": [
+        {
+          "name": "Unit 8A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8A Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8B Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8C Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8D Grammar."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8E Word Skills."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8F Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8G Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8H Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8I Culture."
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 8",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 8."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

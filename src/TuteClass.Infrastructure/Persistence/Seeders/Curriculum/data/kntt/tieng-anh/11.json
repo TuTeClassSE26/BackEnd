@@ -1,0 +1,874 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tieng-anh",
+  "grade": 11,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: A long and healthy life",
+      "lessons": [
+        {
+          "name": "Unit 1 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: The generation gap",
+      "lessons": [
+        {
+          "name": "Unit 2 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Cities of the future",
+      "lessons": [
+        {
+          "name": "Unit 3 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Project."
+            }
+          ]
+        },
+        {
+          "name": "Review 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1."
+            }
+          ]
+        },
+        {
+          "name": "Review 1 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1 Language."
+            }
+          ]
+        },
+        {
+          "name": "Review 1 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1 Skills."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: ASEAN and Viet Nam",
+      "lessons": [
+        {
+          "name": "Unit 4 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Global warming",
+      "lessons": [
+        {
+          "name": "Unit 5 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Project."
+            }
+          ]
+        },
+        {
+          "name": "Review 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2."
+            }
+          ]
+        },
+        {
+          "name": "Review 2 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2 Language."
+            }
+          ]
+        },
+        {
+          "name": "Review 2 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2 Skills."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Preserving our heritage",
+      "lessons": [
+        {
+          "name": "Unit 6 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Education options for school-leavers",
+      "lessons": [
+        {
+          "name": "Unit 7 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Becoming independent",
+      "lessons": [
+        {
+          "name": "Unit 8 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Project."
+            }
+          ]
+        },
+        {
+          "name": "Review 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3."
+            }
+          ]
+        },
+        {
+          "name": "Review 3 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3 Language."
+            }
+          ]
+        },
+        {
+          "name": "Review 3 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3 Skills."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Social issues",
+      "lessons": [
+        {
+          "name": "Unit 9 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: The ecosystem",
+      "lessons": [
+        {
+          "name": "Unit 10 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Getting Started."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Language."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Communication and Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Communication and Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Looking Back."
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Project."
+            }
+          ]
+        },
+        {
+          "name": "Review 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4."
+            }
+          ]
+        },
+        {
+          "name": "Review 4 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4 Language."
+            }
+          ]
+        },
+        {
+          "name": "Review 4 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4 Skills."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

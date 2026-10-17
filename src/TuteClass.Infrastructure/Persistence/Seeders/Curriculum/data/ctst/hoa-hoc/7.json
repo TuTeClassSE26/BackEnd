@@ -1,0 +1,96 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "hoa-hoc",
+  "grade": 7,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Nguyên tử - Nguyên tố hóa học – Sơ lược về bảng tuần hoàn các nguyên tố hóa học",
+      "lessons": [
+        {
+          "name": "Bài 2: Nguyên tử",
+          "knowledge": [
+            {
+              "name": "Trình bày được mô hình nguyên tử của Rutherford – Bohr (mô hình sắp xếp electron trong các lớp vỏ nguyên tử)."
+            },
+            {
+              "name": "Nêu được khối lượng của một nguyên tử theo đơn vị quốc tế amu (đơn vị khối lượng nguyên tử)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Nguyên tố hóa học",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm về nguyên tố hoá học và kí hiệu nguyên tố hoá học. - Viết được kí hiệu hoá học và đọc được tên của 20 nguyên tố đầu tiên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Sơ lược bảng tuần hoàn các nguyên tố hóa học",
+          "knowledge": [
+            {
+              "name": "Nêu được các nguyên tắc xây dựng bảng tuần hoàn các nguyên tố hóa học."
+            },
+            {
+              "name": "Mô tả được cấu tạo bảng tuần hoàn gồm: ô, nhóm, chu kì."
+            },
+            {
+              "name": "Sử dụng được bảng tuần hoàn để chỉ ra các nhóm nguyên tố/ nguyên tố kim loại, các nhóm nguyên tố/ nguyên tố phi kim, nhóm nguyên tố khí hiếm trong bảng tuần hoàn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Phân tử",
+      "lessons": [
+        {
+          "name": "Bài 5: Phân tử - Đơn chất – Hợp chất",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm phân tử, đơn chất, hợp chất. Đưa ra được một số ví dụ về đơn chất và hợp chất."
+            },
+            {
+              "name": "Tính được khối lượng phân tử theo đơn vị amu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Giới thiệu về liên kết hóa học",
+          "knowledge": [
+            {
+              "name": "Nêu được mô hình sắp xếp electron trong vỏ nguyên tử của một số nguyên tố khí hiếm; sự hình thành liên kết cộng hoá trị theo nguyên tắc dùng chung electron để tạo ra lớp electron ngoài cùng giống nguyên tử nguyên tố khí hiếm."
+            },
+            {
+              "name": "Nêu được sự hình thành liên kết ion theo nguyên tắc cho và nhận electron để tạo ra ion có lớp electron ngoài cùng giống nguyên tử nguyên tố khí hiếm."
+            },
+            {
+              "name": "Chỉ ra được sự khác nhau về một số tính chất của chất ion và chất cộng hóa trị."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Hóa trị và công thức hóa học",
+          "knowledge": [
+            {
+              "name": "Trình bày khái niệm hóa trị (cho chất cộng hoá trị), cách viết công thức hoá học."
+            },
+            {
+              "name": "Viết được một số công thức hóa học của một số chất đơn giản và thông dụng."
+            },
+            {
+              "name": "Nêu được mối liên hệ giữa hóa trị của nguyên tố với công thức hoá học."
+            },
+            {
+              "name": "Tính được % của các nguyên tố trong hợp chất khi biết công thức hoá học của hợp chất."
+            },
+            {
+              "name": "Xác định được công thức hoá học của hợp chất khi biết được % các nguyên tố và khối lượng phân tử."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

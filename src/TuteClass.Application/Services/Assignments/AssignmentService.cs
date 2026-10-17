@@ -8,6 +8,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Application.Services.Curriculum;
 using TuteClass.Domain.Entities.Assignments;
 
 namespace TuteClass.Application.Services.Assignments;
@@ -44,7 +45,8 @@ public sealed partial class AssignmentService(
     IValidator<SaveAttemptAnnotationsInput>? saveAttemptAnnotationsInputValidator = null,
     IValidator<SaveStudentAnswerInput>? saveStudentAnswerInputValidator = null,
     IValidator<ReportViolationInput>? reportViolationInputValidator = null,
-    IValidator<ExamImportFigureUploadInput>? examImportFigureUploadInputValidator = null) : IAssignmentService
+    IValidator<ExamImportFigureUploadInput>? examImportFigureUploadInputValidator = null,
+    ICurriculumCatalog? curriculumCatalog = null) : IAssignmentService
 {
     public async Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(
         Guid classId,

@@ -1,0 +1,54 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 11,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Thuật toán và lập trình",
+      "lessons": [
+        {
+          "name": "Khái niệm cốt lõi",
+          "knowledge": [
+            {
+              "name": "Thuật toán và lập trình",
+              "requirement": "Diễn đạt được thuật toán bằng liệt kê bước và viết chương trình có vòng lặp."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành",
+          "knowledge": [
+            {
+              "name": "Bài thực hành",
+              "requirement": "Thực hiện được nhiệm vụ thực hành tương ứng: Diễn đạt được thuật toán bằng liệt kê bước và viết chương trình có vòng lặp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hướng ứng dụng",
+      "lessons": [
+        {
+          "name": "Dự án nhỏ",
+          "knowledge": [
+            {
+              "name": "Sản phẩm số",
+              "requirement": "Hoàn thành một sản phẩm số ngắn đúng yêu cầu của chủ đề."
+            }
+          ]
+        },
+        {
+          "name": "An toàn",
+          "knowledge": [
+            {
+              "name": "Thói quen an toàn",
+              "requirement": "Nêu và thực hiện được một thói quen sử dụng thiết bị, tài khoản an toàn."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -441,6 +441,7 @@ public static class DependencyInjection
         services.AddScoped<IClassRepository, ClassRepository>();
         services.AddScoped<IScheduleRepository, ScheduleRepository>();
         services.AddScoped<ISubjectRepository, SubjectRepository>();
+        services.AddScoped<ICurriculumRepository, CurriculumRepository>();
         services.AddScoped<ITuitionRepository, TuitionRepository>();
         services.AddScoped<IMaterialRepository, MaterialRepository>();
         services.AddScoped<IAssignmentRepository, AssignmentRepository>();
@@ -477,6 +478,7 @@ public static class DependencyInjection
 
         services.AddScoped<IDataSeeder, RoleSeeder>();
         services.AddScoped<IDataSeeder, SubjectSeeder>();
+        services.AddScoped<IDataSeeder, CurriculumSeeder>();
         services.AddScoped<IDataSeeder, UserSeeder>();
         services.AddScoped<IDataSeeder, ClassSeeder>();
         services.AddScoped<IDataSeeder, ClassWorkspaceSeeder>();

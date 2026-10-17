@@ -1,0 +1,54 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tieng-anh",
+  "grade": 12,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Language focus: Study and career",
+      "lessons": [
+        {
+          "name": "Vocabulary and pronunciation",
+          "knowledge": [
+            {
+              "name": "Từ vựng chủ đề",
+              "requirement": "Sử dụng được vốn từ của chủ đề Study and career trong câu đúng ngữ pháp đã học."
+            }
+          ]
+        },
+        {
+          "name": "Grammar in context",
+          "knowledge": [
+            {
+              "name": "Mẫu câu",
+              "requirement": "Viết bài luận ngắn về học tập hoặc nghề nghiệp, có luận điểm và ví dụ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Skills",
+      "lessons": [
+        {
+          "name": "Reading and listening",
+          "knowledge": [
+            {
+              "name": "Ý chính",
+              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+            }
+          ]
+        },
+        {
+          "name": "Speaking and writing",
+          "knowledge": [
+            {
+              "name": "Sản sinh ngôn ngữ",
+              "requirement": "Viết bài luận ngắn về học tập hoặc nghề nghiệp, có luận điểm và ví dụ."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

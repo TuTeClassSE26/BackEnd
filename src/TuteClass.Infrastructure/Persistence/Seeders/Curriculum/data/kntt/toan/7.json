@@ -1,0 +1,664 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "toan",
+  "grade": 7,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Giáo án Toán 7 Chương 1: Số hữu tỉ",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 1: Tập hợp các số hữu tỉ",
+          "knowledge": [
+            {
+              "name": "● Nhận biết được số hữu tỉ và lấy được ví dụ về số hữu tỉ."
+            },
+            {
+              "name": "● Nhận biết được tập hợp các số hữu tỉ."
+            },
+            {
+              "name": "● Nhận biết được số đối của một số hữu tỉ."
+            },
+            {
+              "name": "● Nhận biết được thứ tự trong tập hợp các số hữu tỉ."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 2: Cộng, trừ, nhân, chia số hữu tỉ",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số hữu tỉ."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 3: Lũy thừa với số mũ tự nhiên của một số hữu tỉ",
+          "knowledge": [
+            {
+              "name": "● Mô tả được phép tính lũy thừa với số mũ tự nhiên của một số hữu tỉ."
+            },
+            {
+              "name": "● Nêu được các cách tính nhân, chia hai lũy thừa cùng cơ số và lũy thừa của lũy thừa."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 4: Thứ tự thực hiện các phép tính. Quy tắc chuyển vế",
+          "knowledge": [
+            {
+              "name": "● Mô tả thứ tự thực hiện các phép tính."
+            },
+            {
+              "name": "● Mô tả quy tắc chuyển vế."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 1",
+          "knowledge": [
+            {
+              "name": "● Tập hợp số hữu tỉ, thứ tự trong tập hợp số hữu tỉ, cách biểu diễn, so sánh hai số hữu tỉ."
+            },
+            {
+              "name": "● Cộng trừ nhân chia và thứ tự thực hiện phép tính trong tập hợp số hữu tỉ."
+            },
+            {
+              "name": "● Lũy thừa của số hữu tỉ"
+            },
+            {
+              "name": "● Quy tắc chuyển vế đổi dấu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giáo án Toán 7 Chương 2: Số thực",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 5: Làm quen với số thập phân vô hạn tuần hoàn",
+          "knowledge": [
+            {
+              "name": "● Nhận biết được số thập phân vô hạn tuần hoàn, chu kì của số thập phân vô hạn tuần hoàn."
+            },
+            {
+              "name": "● Nhận biết được cách làm tròn số thập phân (hữu hạn hoặc vô hạn) đến một hàng nào đó."
+            },
+            {
+              "name": "● Nhận biết về độ chính xác 50; 5; 0,5; 0,05;... của kết quả phép làm tròn số."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 6: Số vô tỉ. Căn bậc hai số học",
+          "knowledge": [
+            {
+              "name": "● Nhận biết được số vô tỉ"
+            },
+            {
+              "name": "● Nhận biết được căn bậc hai số học của một số không âm và số thập phân vô hạn không tuần hoàn."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 7: Tập hợp các số thực",
+          "knowledge": [
+            {
+              "name": "● Nhận biết được số thực và thứ tự trên trục số."
+            },
+            {
+              "name": "● Nhận biết được biểu diễn số thực trên trục số."
+            },
+            {
+              "name": "● Nhận biết được giá trị tuyệt đối của số thực."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 2",
+          "knowledge": [
+            {
+              "name": "● Số thập phân hữu hạn, số thập phân vô hạn tuần hoàn hoặc không tuần hoàn, căn bậc hai số học."
+            },
+            {
+              "name": "● Quy tắc làm tròn."
+            },
+            {
+              "name": "● Giá trị tuyệt đối của một số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giáo án Toán 7 Chương 3: Góc và đường thẳng song song",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 8: Góc ở vị trí đặc biệt. Tia phân giác của một góc",
+          "knowledge": [
+            {
+              "name": "● Nhận biết được các góc ở vị trí đặc biệt (hai góc kề bù, hai góc đối đỉnh)."
+            },
+            {
+              "name": "● Nhận biết được tia phân giác của một góc."
+            },
+            {
+              "name": "● Mô tả được tính chất hai góc đối đỉnh."
+            },
+            {
+              "name": "● Nhận biết được hai đường thẳng vuông góc."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 9: Hai đường thẳng song song và dấu hiệu nhận biết",
+          "knowledge": [
+            {
+              "name": "● Nhận biết các góc tạo bởi một đường thẳng cắt hai đường thẳng."
+            },
+            {
+              "name": "● Mô tả dấu hiệu nhận biết hai đường thẳng song song thông qua cặp góc so le trong, cặp góc động vị."
+            },
+            {
+              "name": "● Nhận biết cách vẽ hai đường thẳng song song."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 10: Tiên đề Euclid. Tính chất của hai đường thẳng song song",
+          "knowledge": [
+            {
+              "name": "● Nhận biết Tiên đề Euclid về đường thẳng song song."
+            },
+            {
+              "name": "● Mô tả một số tính chất của hai đường thẳng song song."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 11: Định lí và chứng minh định lí",
+          "knowledge": [
+            {
+              "name": "● Nhận biết được một định lí, giả thiết, kết luận của định lí."
+            },
+            {
+              "name": "● Làm quen với chứng minh định lí."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 3",
+          "knowledge": [
+            {
+              "name": "● Hai góc kề bù, hai góc đối đỉnh."
+            },
+            {
+              "name": "● Tia phân giác của một góc."
+            },
+            {
+              "name": "● Dấu hiệu nhận biết hai đường thẳng song song."
+            },
+            {
+              "name": "● Tiên đề Euclid, tính chất hai đường thẳng song song."
+            },
+            {
+              "name": "● Định lí và chứng minh đinh lí."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giáo án Toán 7 Chương 4: Tam giác bằng nhau",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 12: Tổng các góc trong một tam giác",
+          "knowledge": [
+            {
+              "name": "● Giải thích định lí về tổng các góc trong một tam giác bằng 180 o ."
+            },
+            {
+              "name": "● Hiểu, phát biểu được thế nào là tam giác vuông, cạnh góc vuông, cạnh huyền, góc phụ nhau."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 13: Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác",
+          "knowledge": [
+            {
+              "name": "● Nhận biết hai tam giác bằng nhau."
+            },
+            {
+              "name": "● Hiểu định lí về trường hợp bằng nhau cạnh – cạnh – cạnh của hai tam giác."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 14: Trường hợp bằng nhau thứ hai và thứ ba của tam giác",
+          "knowledge": [
+            {
+              "name": "● Hiểu và phát biểu được về định lí về trường hợp bằng nhau cạnh – góc – cạnh và góc – cạnh – góc của hai tam giác."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 15: Các trường hợp bằng nhau của tam giác vuông",
+          "knowledge": [
+            {
+              "name": "● Hiểu, giải thích và phát biểu được các trường hợp bằng nhau của tam giác vuông."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 16: Tam giác cân. Đường trung trực của đoạn thẳng",
+          "knowledge": [
+            {
+              "name": "● Nhận biết tam giác cân, giải thích tính chất của tam giác cân."
+            },
+            {
+              "name": "● Nhận biết đường trung trực của đoạn thẳng và các tính chất của đường trung trực."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 4",
+          "knowledge": [
+            {
+              "name": "● Định lí tổng ba góc trong một tam giác."
+            },
+            {
+              "name": "● Hai tam giác bằng nhau và ba trường hợp bằng nhau của hai tam giác."
+            },
+            {
+              "name": "● Bốn trường hợp bằng nhau của hai tam giác vuông."
+            },
+            {
+              "name": "● Tam giác cân, tam giác đều, đường trung trực của đoạn thẳng và các tính chất của chúng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giáo án Toán 7 Chương 5: Thu thập và biểu diễn dữ liệu",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 17: Thu thập và phân loại dữ liệu",
+          "knowledge": [
+            {
+              "name": "● Mô tả được phân loại dữ liệu."
+            },
+            {
+              "name": "● Hiểu được thế nào là thu thập bằng phỏng vẫn, bảng hỏi."
+            },
+            {
+              "name": "● Mô tả được tính đại diện của dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 18: Biểu đồ hình quạt tròn",
+          "knowledge": [
+            {
+              "name": "● Hiểu và biết cách đọc dữ liệu từ biểu đồ hình quạt tròn, biểu diễn dữ liệu và phát hiện quy luật từ phân tích biểu đồ hình quạt tròn."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 19: Biểu đồ đoạn thẳng",
+          "knowledge": [
+            {
+              "name": "● Biết cách đọc dữ liệu từ biểu đồ đoạn thẳng, vẽ biểu đồ đoạn thẳng."
+            },
+            {
+              "name": "● Nhận ra vấn đề, quy luật đơn giản từ việc phân tích biểu đồ đoạn thẳng."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 5",
+          "knowledge": [
+            {
+              "name": "● Thu thập và phân loại dữ liệu."
+            },
+            {
+              "name": "● Xác định tính đại diện của dữ liệu và độ tin cậy của kết luận."
+            },
+            {
+              "name": "● Biểu đồ hình quạt tròn."
+            },
+            {
+              "name": "● Biểu đồ đoạn thẳng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giáo án Toán 7 Chương 6: Tỉ lệ thức và đại lượng tỉ lệ",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 20: Tỉ lệ thức",
+          "knowledge": [
+            {
+              "name": "Nhận biết được tỉ lệ thức"
+            },
+            {
+              "name": "Nhận biết được các tính chất của tỉ lệ thức"
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 21: Tính chất của dãy tỉ số bằng nhau",
+          "knowledge": [
+            {
+              "name": "Nhận biết được dãy tỉ số bằng nhau"
+            },
+            {
+              "name": "Nhận biết được tính chất của tỉ số bằng nhau"
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 22: Đại lượng tỉ lệ thuận",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hai đại lượng tỉ lệ thuận."
+            },
+            {
+              "name": "Nhận biết được tính chất của đại lượng tỉ lệ thuận."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 23: Đại lượng tỉ lệ nghịch",
+          "knowledge": [
+            {
+              "name": "Nhận biết hai đại lượng tỉ lệ nghịch."
+            },
+            {
+              "name": "Nhận biết được tính chất của đại lượng tỉ lệ nghịch."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 6",
+          "knowledge": [
+            {
+              "name": "Củng cố khái niệm và tính chất của đại lượng tỉ lệ thuận đại lượng tỉ lệ nghịch."
+            },
+            {
+              "name": "Rèn luyện kĩ năng nhận biết các đại lượng tỉ lệ thuận và các đại lượng tỉ lệ nghịch."
+            },
+            {
+              "name": "Vận dụng được tính chất của đại lượng tỉ lệ thuận, đại lượng tỉ lệ nghịch trong giải toán."
+            },
+            {
+              "name": "Giải được một số bài toán có nội dung thực tiễn liên quan đến đại lượng tỉ lệ thuận và đại lượng tỉ lệ nghịch."
+            },
+            {
+              "name": "Hệ thống được các nội dung đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương."
+            },
+            {
+              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giáo án Toán 7 Chương 7: Biểu thức đại số và đa thức một biến",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 24: Biểu thức đại số",
+          "knowledge": [
+            {
+              "name": "Nhận biết được biểu thức số và biểu thức đại số"
+            },
+            {
+              "name": "Nhận biết được các biến trong một biểu thức đại số"
+            },
+            {
+              "name": "Nhận biết được giá trị của một biểu thức."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 25: Đa thức một biến",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đơn thức (đa thức một biến), hệ số và bậc của đơn thức."
+            },
+            {
+              "name": "Nhận biết được đa thức (một biến) và các hạng tử của nó."
+            },
+            {
+              "name": "Nhận biết được hệ số và bậc của các hạng tử trong một đa thức."
+            },
+            {
+              "name": "Nhận biết được bậc, hệ số cao nhất, hệ số tự do của một đa thức"
+            },
+            {
+              "name": "Nhận biết được nghiệm của một đa thức."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 26: Phép cộng và phép trừ đa thức một biến",
+          "knowledge": [
+            {
+              "name": "Nhận biết phép cộng và phép trừ đa thức."
+            },
+            {
+              "name": "Nhận biết các tính chất của phép cộng đa thức."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 27: Phép nhân đa thức một biến",
+          "knowledge": [
+            {
+              "name": "Nhận biết phép nhân đa thức"
+            },
+            {
+              "name": "Nhận biết các tính chất của phép nhân đa thức"
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 28: Phép chia đa thức một biến",
+          "knowledge": [
+            {
+              "name": "Nhận biết phép chia hết và phép chia có dư của các đa thức một biến."
+            },
+            {
+              "name": "Nhận biết quan hệ giữa phép chia với phép nhân đa thức."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 7",
+          "knowledge": [
+            {
+              "name": "Củng cố khái niệm đa thức một biến và các thuật ngữ: hạng tử, hệ số và bậc của hạng tử, bậc của đa thức, hệ số cao nhất và hệ số tự do của một đa thức."
+            },
+            {
+              "name": "Nâng cao kĩ năng cộng, trừ đa thức, biến đổi một biểu thức đại số đã cho thành một đa thức."
+            },
+            {
+              "name": "Tìm hiểu thêm ý nghĩa của các biểu thức đại số (đa thức một biến) trong một số bài toán thực tế."
+            },
+            {
+              "name": "Nâng cao kĩ năng thực hiện nhân và chia đa thức (bao gồm chia hết và chia có dư) và thực hiện phối hợp với cộng và trừ đa thức."
+            },
+            {
+              "name": "Hệ thống được các nội dung đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương."
+            },
+            {
+              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giáo án Toán 7 Chương 8: Làm quen với biến cố và xác suất của biến cố",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 29: Làm quen với biến cố",
+          "knowledge": [
+            {
+              "name": "Làm quen với các khái niệm biến cố ngẫu nhiên, biến cố chắc chắn, biến cố không thể qua một số ví dụ đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 30: Làm quen với xác suất của biến cố",
+          "knowledge": [
+            {
+              "name": "Làm quen với xác suất của biến cố ngẫu nhiên trong một số ví dụ đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 8",
+          "knowledge": [
+            {
+              "name": "Sự tiếp nối của Luyện tập chung nhằm ôn tập và củng cố kiến thức toàn chương:"
+            },
+            {
+              "name": "+ Các loại biến cố ngẫu nhiên"
+            },
+            {
+              "name": "+ Xác suất của biến cố ngẫu nhiên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giáo án Toán 7 Chương 9: Quan hệ giữa các yếu tố trong một tam giác",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 31: Quan hệ giữa góc và cạnh đối diện trong một tam giác",
+          "knowledge": [
+            {
+              "name": "Biết góc và cạnh đối diện trong tam giác."
+            },
+            {
+              "name": "Biết trong tam giác, góc đối diện với cạnh lớn hơn là góc lớn hơn."
+            },
+            {
+              "name": "Biết trong tam giác, cạnh đối diện với góc lớn hơn là cạnh lớn hơn."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 32: Quan hệ giữa đường vuông góc và đường xiên",
+          "knowledge": [
+            {
+              "name": "Biết khái niệm đường vuông góc và đường xiên kẻ từ một điểm đến một đường thẳng."
+            },
+            {
+              "name": "Giải thích được tính chất đường vuông góc ngắn hơn đường xiên nhờ quan hệ giữa góc và cạnh đối diện trong tam giác vuông (cạnh huyền dài hơn cạnh góc vuông, đã học ở Bài 31)"
+            },
+            {
+              "name": "Biết khoảng cách từ một điểm đến một đường thẳng."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 33: Quan hệ giữa ba cạnh của một tam giác",
+          "knowledge": [
+            {
+              "name": "Biết bất đẳng thức tam giác (liên hệ giữa độ dài một cạnh với tổng độ dài hai cạnh còn lại) và tính chất (liên hệ giữa độ dài một cạnh với hiệu độ dài hai cạnh còn lại)."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 34: Sự đồng quy của ba đường trung tuyến, ba đường phân giác trong một tam giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết đường trung tuyến của tam giác, biết ba đường trung tuyến của tam giác đồng quy tại điểm gọi là trọng tam tam giác, điểm này cách mỗi đỉnh một khoảng bằng 2 3 độ dài đường trung tuyến đi qua đỉnh đó."
+            },
+            {
+              "name": "Nhận biết đường phân giác củ tam giác; biết ba đường phân giác của tam giác đồng quy tại điểm cách đều ba cạnh của tam giác."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 35: Sự đồng quy của ba đường trung trực, ba đường cao trong một tam giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ba đường trung trực của tam giác. Biết ba đường trung trực của tam giác đồng quy tại một điểm, điểm này cách đều ba đỉnh của tam giác."
+            },
+            {
+              "name": "Nhận biết được ba đường cao của tam giác. Biết ba đường cao của tam giác đồng quy tại một điểm, điểm đó gọi là trực tâm của tam giác."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 9",
+          "knowledge": [
+            {
+              "name": "Chủ đề 1 (gồm 3 bài 31, 32, 33): So sánh, quan hệ giữa các cạnh, góc trong tam giác, khoảng cách giữa điểm và đường thẳng."
+            },
+            {
+              "name": "Chủ đề 2 (gồm 2 bài 34 và 35): Các đường trung tuyến, phân giác, trung trực, đường cao trong tam giác và sự đồng quy của chúng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giáo án Toán 7 Chương 10: Một số hình khối trong thực tiễn",
+      "lessons": [
+        {
+          "name": "Giáo án Toán 7 Bài 36: Hình hộp chữ nhật và hình lập phương",
+          "knowledge": [
+            {
+              "name": "Mô tả được các yếu tố cơ bản (đỉnh, cạnh, góc, đường chéo) của hình hộp chữ nhật và hình lập phương."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài 37: Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác",
+          "knowledge": [
+            {
+              "name": "Mô tả được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác (ví dụ: hai mặt đáy là song song; các mặt bên đều là hình chữ nhật)."
+            },
+            {
+              "name": "Tạo lập được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập cuối chương 10",
+          "knowledge": [
+            {
+              "name": "Mô tả các đặc điểm về yếu tố: đỉnh, cạnh, góc, đường chéo của hình hộp chữ nhật và hình lập phương."
+            },
+            {
+              "name": "Mô tả và tạo lập được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác."
+            },
+            {
+              "name": "Giải quyết được các vấn đề thực tiễn gắn với việc tính thể tích, tính diện tích xung quanh của hình hộp chữ nhật, hình lập phương."
+            },
+            {
+              "name": "Giải quyết được các vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác."
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Toán 7 Bài tập ôn tập cuối năm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Giáo án Toán 7 Bài tập ôn tập cuối năm."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

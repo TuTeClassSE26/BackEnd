@@ -1,0 +1,181 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "lich-su",
+  "grade": 5,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chủ đề 3: Xây dựng và bảo vệ đất nước Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 8: Đấu tranh giành độc lập thời kì Bắc thuộc",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học Lịch sử và Địa lí: kể được tên và vẽ được đường thời gian thể hiện một số cuộc khởi nghĩa tiêu biểu trong thời kì Bắc thuộc (ví dụ: 179 TCN, 40, 248, 542, 938,...)."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: sưu tầm và kể lại được một số câu chuyện về Hai Bà Trưng, Bà Triệu, Lý Bí, Phùng Hưng, Ngô Quyền,...."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Triều Lý và việc định đô ở Thăng Long",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học Lịch sử và Địa lí:"
+            },
+            {
+              "name": "+ Nêu được một số nét chính về lịch sử Việt Nam dưới Triều Lý."
+            },
+            {
+              "name": "+ Trình bày được một số câu chuyện về các nhân vật lịch sử tiêu biểu Triều Lý."
+            },
+            {
+              "name": "+ Nhận xét được về nội dung và ý nghĩa của Chiếu dời đô."
+            },
+            {
+              "name": "Tìm hiểu lịch sử và địa lí: khai thác và sử dụng được những tư liệu lịch sử như văn bản, hiện vật, tranh ảnh liên quan về Triều Lý."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học:"
+            },
+            {
+              "name": "+ Sưu tầm và kể lại được một số câu chuyện liên quan đến sự kiện và nhân vật Triều Lý."
+            },
+            {
+              "name": "+ Hoàn thành được thẻ nhớ về một nhân vật lịch sử Triều Lý theo gợi ý."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Triều Trần và kháng chiến chống Mông - Nguyên",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học Lịch sử và Địa lí:"
+            },
+            {
+              "name": "+ Trình bày được công cuộc xây dựng đất nước dưới Triều Trần."
+            },
+            {
+              "name": "+ Kể được một số câu chuyện về một số nhân vật lịch sử tiêu biểu thời Trần."
+            },
+            {
+              "name": "Tìm hiểu lịch sử và địa lí: kể lại được chiến thắng trên sông Bạch Đằng năm 1288 có sử dụng lược đồ."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: sưu tầm và kể lại được một số câu chuyện liên quan đến sự kiện và nhân vật tiêu biểu Triều Trần."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Khởi nghĩa Lam Sơn và Triều Hậu Lê",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học Lịch sử và Đ ịa lí:"
+            },
+            {
+              "name": "+ Kể lại được một số nét chính về khởi nghĩa Lam Sơn, lịch sử Việt Nam thời Hậu Lê."
+            },
+            {
+              "name": "+ Kể lại được chiến thắng Chi Lăng."
+            },
+            {
+              "name": "Tìm hiểu lịch sử và địa lí: khai thác và sử dụng được những tư liệu lịch sử như tư liệu văn bản, hiện vật, tranh ảnh, câu chuyện liên quan đến khởi nghĩa Lam Sơn và Triều Hậu Lê."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: sưu tầm và kể lại được một số câu chuyện liên quan đến sự kiện và nhân vật của khởi nghĩa Lam Sơn và Triều Hậu Lê."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Triều Nguyễn",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học Lịch sử và Địa lí:"
+            },
+            {
+              "name": "+ Nêu được một số nét chính về lịch sử Việt Nam thời Nguyễn."
+            },
+            {
+              "name": "+ Trình bày được một số câu chuyện về các nhân vật lịch sử tiêu biểu thời Nguyễn."
+            },
+            {
+              "name": "Tìm hiểu lịch sử và địa lí: Khai thác và sử dụng được những tư liệu lịch sử như tư liệu văn bản, hiện vật, tranh ảnh liên quan về Triều Nguyễn."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học:"
+            },
+            {
+              "name": "+ Sưu tầm và kể lại được một số câu chuyện liên quan đến sự kiện và nhân vật thời Nguyễn."
+            },
+            {
+              "name": "+ Vận dụng được kiến thức lịch sử để nhận xét về công lao của các nhân vật tiêu biểu: vua Gia Long, Nguyễn Trường Tộ, vua Hàm Nghi,…"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Cách mạng tháng Tám năm 1945",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học Lịch sử và Địa lí:"
+            },
+            {
+              "name": "+ Trình bày được một số nét chính về cuộc cách mạng tháng Tám ở Hà Nội, Huế, Sài Gòn."
+            },
+            {
+              "name": "+ Trình bày được một số câu chuyện về Hồ Chí Minh khi hoạt động ở Pác Bó, Tân Trào, khi viết và đọc Tuyên ngôn Độc lập; chuyện về Kim Đồng, Võ Nguyên Giáp."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: vận dụng được kiến thức lịch sử để nhận xét về công lao của các anh hùng trong cuộc kháng chiến chống Pháp vào nửa đầu thế kỉ XX: Hồ Chí Minh, Kim Đồng, Võ Nguyên Giáp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Chiến dịch Điện Biên Phủ năm 1954",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học Lịch sử và Địa lí:"
+            },
+            {
+              "name": "+ Trình bày được diễn biến chính của chiến dịch Điện Biên Phủ năm 1954 (câu chuyện về kéo pháo ở Điện Biên Phủ, chuyện bắt sống tướng Đờ Ca-xtơ-ri,...)."
+            },
+            {
+              "name": "+ Trình bày được một số câu chuyện về một số anh hùng trong chiến dịch Điện Biên Phủ năm 1954 (ví dụ: Phan Đình Giót, Tô Vĩnh Diện, Bế Văn Đàn,...)."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: sử dụng được lược đồ để trình bày diễn diễn biến chính của chiến dịch Điện Biên Phủ năm 1954."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Chiến dịch Hồ Chí Minh năm 1975",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học lịch sử và địa lí: Trình bày diễn biến chính của Chiến dịch Hồ Chí Minh năm 1975."
+            },
+            {
+              "name": "Tìm hiểu lịch sử địa lí: Tìm hiểu được một số câu chuyện về Chiến dịch Hồ Chí Minh năm 1975."
+            },
+            {
+              "name": "Vận dụng kiến thức kỹ năng đã học sử dụng được lược đồ để trình bày được diễn biến chính Chiến dịch Hồ Chí Minh năm 1975"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Đất nước Đổi mới",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học lịch sử và địa lí: Mô tả được một số hiện vật của thời bao cấp và thời kì Đổi mới ở Việt Nam."
+            },
+            {
+              "name": "Tìm hiểu lịch sử địa lí: Trình bày được một số câu chuyện về thời bao cấp ở Việt Nam."
+            },
+            {
+              "name": "Vận dụng kiến thức kỹ năng đã học sưu tầm được một số tranh ảnh hoặc vật dụng về thời kì Đổi mới ở địa phương em."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

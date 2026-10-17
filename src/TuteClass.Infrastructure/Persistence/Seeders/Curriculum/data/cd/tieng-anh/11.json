@@ -1,0 +1,54 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 11,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Language focus: Culture and society",
+      "lessons": [
+        {
+          "name": "Vocabulary and pronunciation",
+          "knowledge": [
+            {
+              "name": "Từ vựng chủ đề",
+              "requirement": "Sử dụng được vốn từ của chủ đề Culture and society trong câu đúng ngữ pháp đã học."
+            }
+          ]
+        },
+        {
+          "name": "Grammar in context",
+          "knowledge": [
+            {
+              "name": "Mẫu câu",
+              "requirement": "Đọc hiểu bài khóa ngắn và nêu được ý chính, ý phụ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Skills",
+      "lessons": [
+        {
+          "name": "Reading and listening",
+          "knowledge": [
+            {
+              "name": "Ý chính",
+              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+            }
+          ]
+        },
+        {
+          "name": "Speaking and writing",
+          "knowledge": [
+            {
+              "name": "Sản sinh ngôn ngữ",
+              "requirement": "Đọc hiểu bài khóa ngắn và nêu được ý chính, ý phụ."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

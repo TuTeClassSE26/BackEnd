@@ -1,0 +1,31 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "vat-ly",
+  "grade": 6,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Mạch Vật lí: Đo lường và chuyển động",
+      "lessons": [
+        {
+          "name": "Hiện tượng",
+          "knowledge": [
+            {
+              "name": "Đo lường và chuyển động",
+              "requirement": "Đo được độ dài, thời gian và mô tả chuyển động bằng tốc độ."
+            }
+          ]
+        },
+        {
+          "name": "Bài thực nghiệm",
+          "knowledge": [
+            {
+              "name": "Quan sát và đo",
+              "requirement": "Thực hiện được một quan sát hoặc phép đo minh họa: Đo được độ dài, thời gian và mô tả chuyển động bằng tốc độ."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

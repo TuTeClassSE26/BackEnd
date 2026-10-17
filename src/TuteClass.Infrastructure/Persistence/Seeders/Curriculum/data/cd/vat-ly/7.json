@@ -1,0 +1,323 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "vat-ly",
+  "grade": 7,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 4: Tốc độ",
+      "lessons": [
+        {
+          "name": "Bài 7: Tốc độ của chuyển động",
+          "knowledge": [
+            {
+              "name": "+ Nêu được ý nghĩa vật lí của tốc độ, xác định được tốc độ qua quãng đường vật đi được trong khoảng thời gian tương ứng, tốc độ = quãng đường vật đi chia thời gian đi quãng đường đó ."
+            },
+            {
+              "name": "+ Liệt kê được một số đơn vị đo tốc độ thường dùng."
+            },
+            {
+              "name": "+ Mô tả được sơ lược cách đo tốc độ bằng đồng hồ bấm giây và cổng quang điện trong dụng cụ thực hành ở nhà trường; thiết bị “bắn tốc độ” trong kiểm tra tốc độ các phương tiện giao thông."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Đồ thị quãng đường – thời gian",
+          "knowledge": [
+            {
+              "name": "Vẽ được đồ thị quãng đường – thời gian cho chuyển động thẳng."
+            },
+            {
+              "name": "Từ đồ thị quãng đường – thời gian cho trước, tìm được quãng đường vật đi (hoặc tốc độ, hay thời gian chuyển động của vật)."
+            },
+            {
+              "name": "Dựa vào tranh ảnh (hoặc học liệu điện tử) thảo luận để nêu được ảnh hưởng của tốc độ trong an toàn giao thông."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập Chủ đề 4",
+          "knowledge": [
+            {
+              "name": "Vận dụng được công thức tính tốc độ."
+            },
+            {
+              "name": "Dựa vào công thức tính tốc độ tìm được quãng đường, thời gian chuyển động."
+            },
+            {
+              "name": "Vẽ được đồ thị quãng đường – thời gian cho chuyển động thẳng."
+            },
+            {
+              "name": "Từ đồ thị quãng đường – thời gian cho trước, tìm được quãng đường vật đi, tốc độ, thời gian chuyển động của vật."
+            },
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Phát huy tốt vai trò của bản thân trong các hoạt động thảo luận và nhận xét, tổng kết, đánh giá kết quả làm việc của các nhóm và các bạn trong lớp."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất được cách giải hợp lí cho những bài tập đòi hỏi."
+            },
+            {
+              "name": "1.2. Năng lực đặc thù"
+            },
+            {
+              "name": "Năng lực nhận biết KHTN: Hệ thống hóa được kiến thức về tốc độ ."
+            },
+            {
+              "name": "Năng lực tìm hiểu tự nhiên: Biết cách xác định tốc độ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Âm thanh",
+      "lessons": [
+        {
+          "name": "Bài 9: Sự truyền âm",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm hiểu thông tin, đọc sách giáo khoa, quan sát tranh ảnh, để tìm hiểu về nguồn âm, âm truyền qua môi trường nào, không truyền qua được môi trường nào."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để thiết kế thí nghiệm, thực hiện thí nghiệm, hợp tác giải quyết các kết quả, tìm hiểu về nguồn âm, chứng minh càng xa nguồn âm, âm càng nhỏ và trong các môi trường khác nhau thì tốc độ truyền âm khác nhau."
+            },
+            {
+              "name": "1.2. Năng lực đặc thù"
+            },
+            {
+              "name": "Năng lực nhận biết KHTN:"
+            },
+            {
+              "name": "+ Biết được vật phát ra âm đều dao động."
+            },
+            {
+              "name": "+ Âm truyền trong các chất rắn, lỏng, khí và không truyền trong chân không."
+            },
+            {
+              "name": "Năng lực tìm hiểu tự nhiên: Dựa vào quan sát thí nghiệm, so sánh được tốc độ truyền âm qua các môi trường khác nhau."
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về sự truyền âm để nêu được các ví dụ về các môi trường truyền âm trong thực tế và giải thích được một số hiện tượng liên quan đến sự truyền âm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Biên độ, tần số, độ cao và độ to của âm",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tích cực tham gia các hoạt động, chủ động thực hiện các nhiệm vụ được giao, tìm hiểu thông tin, đọc sách giáo khoa, quan sát tranh ảnh, đoạn phim video để tìm hiểu vấn đề về biên độ, tần số, độ to và độ cao của âm."
+            },
+            {
+              "name": "Năng lực giáo tiếp và hợp tác:"
+            },
+            {
+              "name": "+ Thảo luận nhóm để thiết kế thí nghiệm, thực hiện thí nghiệm, hợp tác giải quyết vấn đề về:"
+            },
+            {
+              "name": "+ Xác định biên độ và tần số sóng âm."
+            },
+            {
+              "name": "+ Tìm được sự liên quan của độ to của âm với biên độ âm."
+            },
+            {
+              "name": "+ Sử dụng nhạc cụ chứng tỏ được độ cao của âm liên quan với tần số của âm."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo:"
+            },
+            {
+              "name": "+ Đề xuất được phương án thí nghiệm đơn giản để xác định biên độ dao động của âm và sự liên quan của độ to của âm với biên độ âm."
+            },
+            {
+              "name": "+ Đề xuất được phương án thí nghiệm đơn giản để xác định tần số sóng âm và sự liên quan của độ cao của âm với tần số âm."
+            },
+            {
+              "name": "1.2. Năng lực đặc thù"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Phản xạ âm",
+          "knowledge": [
+            {
+              "name": "Lấy được ví dụ về vật phản xạ âm tốt, vật phản xạ âm kém."
+            },
+            {
+              "name": "Giải thích được một số hiện tượng đơn giản thường gặp trong thực tế về sóng âm; đề xuất được phương án đơn giản để hạn chế tiếng ốn ảnh hưởng đến sức khỏe."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập Chủ đề 5",
+          "knowledge": [
+            {
+              "name": "Giải thích được sự truyền sóng âm trong không khí."
+            },
+            {
+              "name": "Hiểu được sự liên quan của độ to với biên độ âm, tần số với độ cao của âm."
+            },
+            {
+              "name": "So sánh được các âm về độ to và độ cao."
+            },
+            {
+              "name": "Giải thích được một số hiện tượng đơn giản thường gặp trong thực tế về sóng âm."
+            },
+            {
+              "name": "Đề xuất phương án để hạn chế tiếng ồn ảnh hưởng đến sức khỏe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Ánh sáng",
+      "lessons": [
+        {
+          "name": "Bài 12: Ánh sáng, tia sáng",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm thu được năng lượng ánh sáng, từ đó nêu được ánh sáng là một dạng của năng lượng."
+            },
+            {
+              "name": "Thực hiện thí nghiệm tạo ra được mô hình tia sáng bằng một chùm sáng hẹp song song."
+            },
+            {
+              "name": "Vẽ được hình biểu diễn vùng tối do nguồn sáng rộng và vùng tối do nguồn sáng hẹp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Sự phản xạ ánh sáng",
+          "knowledge": [
+            {
+              "name": "Phân biệt được phản xạ và phản xạ khuếch tán."
+            },
+            {
+              "name": "Vẽ được hình biểu diễn và nêu được các khái niệm: tia sáng tới, tia sáng phản xạ, pháp tuyến, góc tới, góc phản xạ, mặt phẳng tới, ảnh."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm rút ra định luật và phát biểu được định luật phản xạ ánh sáng."
+            },
+            {
+              "name": "Vận dụng được định luật phản xạ ánh sáng trong một số trường hợp đơn giản."
+            },
+            {
+              "name": "Nêu được tính chất ảnh của một vật qua gương phẳng."
+            },
+            {
+              "name": "Dựng được ảnh của một vật tạo bởi gương phẳng."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập Chủ đề 6",
+          "knowledge": [
+            {
+              "name": "Giải thích được các hiện tượng liên quan tới sự truyền ánh sáng, sự tạo vùng tối và vùng nửa tối."
+            },
+            {
+              "name": "Vận dụng được định luật phản xạ ánh sáng trong một số trường hợp."
+            },
+            {
+              "name": "Dựng được ảnh của một vật tạo bởi gương phẳng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Tính chất từ của chất",
+      "lessons": [
+        {
+          "name": "Bài 14: Nam châm",
+          "knowledge": [
+            {
+              "name": "Tiến hành thí nghiệm để nêu được:"
+            },
+            {
+              "name": "+ Sự định hướng của thanh nam châm (kim nam châm)."
+            },
+            {
+              "name": "+ Tác dụng của nam châm lên các vật liệu khác nhau."
+            },
+            {
+              "name": "Xác định được cực bắc và cực nam của một thanh nam châm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Từ trường",
+          "knowledge": [
+            {
+              "name": "Nêu được vùng không gian bao quanh nam châm (hoặc dây dẫn mang dòng điện), mà vật liệu có tính chất từ đặt trong nó chịu tác dụng lực từ, được gọi là từ trường."
+            },
+            {
+              "name": "Nêu được khái niệm từ phổ và tạo được từ phổ bằng mạt sắt và nam châm."
+            },
+            {
+              "name": "Nêu được khái niệm về đường sức từ và vẽ được đường sức từ quanh một thanh nam châm."
+            },
+            {
+              "name": "Chế tạo được nam châm đơn giản và làm thay đổi được từ trường của nó bằng thay đổi dòng điện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Từ trường Trái Đất",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh, ảnh để tìm hiểu những vấn đề liên quan đến từ trường và Trái Đất."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để tìm ra những vấn đề liên quan đến từ trường Trái Đất, la bàn."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: GQVĐ trong thực hiện sử dụng la bàn xác định hướng địa lí."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập Chủ đề 7",
+          "knowledge": [
+            {
+              "name": "Vận dụng được tính chất của nam châm, nam châm điện để giải thích một số hiện tượng liên quan tới thực tế."
+            },
+            {
+              "name": "Xác định được các cực và chiều đường sức từ của nam châm."
+            },
+            {
+              "name": "Vận dụng từ trường Trái Đất, sử dụng la bàn để tìm được hướng địa lí."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "hoa-hoc",
+  "grade": 11,
+  "programLabel": "Hóa học",
+  "chapters": [
+    {
+      "name": "Chương 1: Cân bằng hoá học",
+      "lessons": [
+        {
+          "name": "Bài 1: Khái niệm về cân bằng hoá học",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm phản ứng thuận nghịch và trạng thái cân bằng của phản ứng thuận nghịch."
+            },
+            {
+              "name": "Viết được hằng số cân bằng (K C ) của phản ứng thuận nghịch."
+            },
+            {
+              "name": "Thực hiện thí nghiệm nghiên cứu ảnh hưởng của nhiệt độ tới chuyển dịch cân bằng:"
+            },
+            {
+              "name": "(1) Phản ứng: 2NO 2 ⇌ N 2 O 4"
+            },
+            {
+              "name": "(2) Phản ứng thuỷ phân sodium acetate."
+            },
+            {
+              "name": "Vận dụng được nguyên lí chuyển dịch cân bằng Le Chatelier để giải thích ảnh hưởng của nhiệt độ, nồng độ, áp suất đến cân bằng hoá học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Cân bằng trong dung dịch nước",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm sự điện li, chất điện li, chất không điện li."
+            },
+            {
+              "name": "Trình bày được thuyết Brϕnsted – Lowry về acid – base."
+            },
+            {
+              "name": "Nêu được khái niệm và ý nghĩa của pH trong thực tiễn."
+            },
+            {
+              "name": "Viết được biểu thức tính pH và biết cách sử dụng các chất chỉ thị để xác định pH bằng các chất chỉ thị phổ biến như chất chỉ thị màu, quỳ tím, phenolphthalein, …"
+            },
+            {
+              "name": "Nêu được nguyên tắc xác định nồng độ acid, base mạnh bằng phương pháp chuẩn độ."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm chuẩn độ acid – base; chuẩn độ dung dịch base mạnh (sodium hydroxide) bằng acid mạnh (hydrochloric acid)."
+            },
+            {
+              "name": "Trình bày được ý nghĩa thực tiễn cân bằng trong dung dịch nước của ion Al 3+ ; Fe 3+ và C ⁢ O 3 2 - ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Ôn tập chương 1",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá kiến thức về cân bằng hoá học, cân bằng trong dung dịch nước."
+            },
+            {
+              "name": "Xác định được pH của một số dung dịch và nêu được ý nghĩa của pH."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Nitrogen – sulfur",
+      "lessons": [
+        {
+          "name": "Bài 4: Nitrogen",
+          "knowledge": [
+            {
+              "name": "Trình bày được:"
+            },
+            {
+              "name": "Trạng thái tự nhiên; cấu tạo nguyên tử, phân tử của nguyên tố nitrogen."
+            },
+            {
+              "name": "Tính chất vật lý và tính chất hóa học của nitrogen."
+            },
+            {
+              "name": "Ứng dụng của nitrogen trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ammonia. Muối ammonium",
+          "knowledge": [
+            {
+              "name": "Mô tả được công thức Lewis và hình học phân tử của ammonia"
+            },
+            {
+              "name": "Dựa vào đặc điểm cấu tạo của phân tử ammonia, giải thích được tính chất vật lí (tính tan), tính chất hoá học (tính base, tính khử). Viết được phương trình hoá học minh hoạ."
+            },
+            {
+              "name": "Trình bày được tính chất cơ bản của muối ammonium (dễ tan và phân li, chuyển hóa thành ammonia trong kiểm, dễ bị nhiệt phân) và nhận biết được ion ammonium trong dung dịch"
+            },
+            {
+              "name": "Vận dụng được kiến thức về cân bằng hoá học, tốc độ phản ứng, enthalpy cho phản ứng tổng hợp ammonia từ nitrogen và hydrogen trong quá trình Haber."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Một số hợp chất của nitrogen với oxygen",
+          "knowledge": [
+            {
+              "name": "Phân tích được nguồn gốc của các oxide của nitrogen trong không khí và nguyên nhân gây ra hiện tượng mưa acid."
+            },
+            {
+              "name": "Nêu được cấu tạo của phân tử HNO 3 , tính acid, tính oxi hóa mạnh trong một số ứng dụng thực tiễn quan trọng của nitric acid."
+            },
+            {
+              "name": "Giải thích được nguyên nhân, hệ quả của hiện tượng phú dưỡng (eutrophication)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Sulfur và sulfur dioxide",
+          "knowledge": [
+            {
+              "name": "Nêu được trạng thái tự nhiên của nguyên tố sulfur."
+            },
+            {
+              "name": "Trình bày được cấu tạo, tính chất vật lí, hoá học cơ bản, ứng dụng của sulfur đơn chất."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm chứng minh sulfur đơn chất vừa có tính oxi hoá vừa có tính khử."
+            },
+            {
+              "name": "Trình bày dược tính oxi hoá, tính khử và ứng dụng của sulfur dioxide."
+            },
+            {
+              "name": "Trình bày được sự hình thành sulfur dioxide do tác động của con người, tự nhiên, tác hại của sulfur dioxide và một số biện pháp làm giảm thiểu lượng sulfur dioxide thải vào không khí."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Sulfuric acid và muối sulfate",
+          "knowledge": [
+            {
+              "name": "Trình bày được tính chất vật lí, cách bảo quản, sử dụng và nguyên tắc xử lí sơ bộ khi bỏng acid."
+            },
+            {
+              "name": "Trình bày được cấu tạo phân tử H 2 SO 4 ; tính chất vật lí, tính chất hoá học cơ bản, ứng dụng của dung dịch sulfuric acid loãng, dung dịch sulfuric acid đặc và những lưu ý khi sử dụng sulfuric acid."
+            },
+            {
+              "name": "Thực hiện được một số thí nghiệm chứng minh tính oxi hoá mạnh và tính háo nước của dung dịch sulfuric acid đặc."
+            },
+            {
+              "name": "Vận dụng được kiến thức về năng lượng phản ứng, chuyển dịch cân bằng, vấn đề bảo vệ môi trường để giải thích các giai đoạn trong quá trình sản xuất sulfuric acid theo phương pháp tiếp xúc."
+            },
+            {
+              "name": "Nêu dược ứng dụng của một số muối sulfate quan trọng: barium sulfate, ammonium sulfate, calcium sulfate, magnesium sulfate và nhận biết được ion trong dung dịch bằng ion"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Ôn tập chương 2",
+          "knowledge": [
+            {
+              "name": "Lập được sơ đồ hệ thống hoá kiến thức đã học ở chương 2."
+            },
+            {
+              "name": "Vận dụng lí thuyết đã học giải các dạng bài tập liên quan."
+            },
+            {
+              "name": "Vận dụng kiến thức đã học giải quyết các vấn đề liên quan phát sinh trong thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Đại cương về hoá học hữu cơ",
+      "lessons": [
+        {
+          "name": "Bài 10: Hợp chất hữu cơ và hoá học hữu cơ",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm hợp chất hữu cơ và hoá học hữu cơ; đặc điểm chung của các hợp chất hữu cơ."
+            },
+            {
+              "name": "Phân loại được hợp chất hữu cơ (hydrocarbon và dẫn xuất)."
+            },
+            {
+              "name": "Nêu được khái niệm nhóm chức và một số loại nhóm chức cơ bản."
+            },
+            {
+              "name": "Sử dụng được bảng tín hiệu phổ hồng ngoại (IR) để xác định một số nhóm chức cơ bản"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+          "knowledge": [
+            {
+              "name": "Trình bày được nguyên tắc và cách thức tiến hành các phương pháp tách biệt và tinh chế hơp chất hữu cơ: chưng cất, chiết, kết tinh và sơ lược về sắc kí cột."
+            },
+            {
+              "name": "Thực hiện các thí nghiệm về chưng cất thường, chiết."
+            },
+            {
+              "name": "Vận dụng được các phương pháp: chưng cất thường, chiết, kết tinh để tách biệt và tinh chế một số hợp chất hữu cơ trong cuộc sống."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về công thức phân tử (CTPT) hợp chất hữu cơ (HCHC)."
+            },
+            {
+              "name": "Sử dụng được kết quả phổ khối lượng (MS) để xác định phân tử khối của HCHC."
+            },
+            {
+              "name": "Lập được CTPT HCHC từ dữ liệu phân tích nguyên tố và phân tử khối (PTK)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Cấu tạo hoá học hợp chất hữu cơ",
+          "knowledge": [
+            {
+              "name": "Trình bày được:"
+            },
+            {
+              "name": "Nội dung thuyết cấu tạo hóa học trong hóa học hữu cơ."
+            },
+            {
+              "name": "Khái niệm chất đồng đẳng và dãy đồng đẳng."
+            },
+            {
+              "name": "Chất đồng đẳng, chất đồng phân dựa vào công thức cấu tạo cụ thể của các hợp chất hữu cơ."
+            },
+            {
+              "name": "Giải thích được: Hiện tượng đồng phân trong hóa hữu cơ."
+            },
+            {
+              "name": "Viết được công thức cấu tạo của 1 số hợp chất hữu cơ đơn giản (công thức cấu tạo đầy đủ, công thức cấu tạo thu gọn)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Ôn tập chương 3",
+          "knowledge": [
+            {
+              "name": "Hệ thống hóa được các kiến thức về hoá học hữu cơ, phân loại các loại hợp chất hữu cơ;"
+            },
+            {
+              "name": "Phân biệt được các phương pháp tách biệt và tinh chế hợp chất hữu cơ, vận dụng giải quyết được các bài toán thực tiễn về tách chất và tinh chế chất hữu cơ."
+            },
+            {
+              "name": "Phân biệt được công thức phân tử, công thức cấu tạo."
+            },
+            {
+              "name": "Biết cách xác định phân tử khối của chất hữu cơ dựa vào phổ khối lượng."
+            },
+            {
+              "name": "Học sinh biết cách lập công thức phân tử của các hợp chất hữu cơ từ kết quả phân tích định tính, viết được công thức cấu tạo của một số phân tử đơn giản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Hydrocarbon",
+      "lessons": [
+        {
+          "name": "Bài 15: Alkane",
+          "knowledge": [
+            {
+              "name": "Trình bày được:"
+            },
+            {
+              "name": "+ Khái niệm về alkane, nguồn alkane trong tự nhiên, công thức chung của alkane."
+            },
+            {
+              "name": "+ Quy tắc gọi tên theo danh pháp thay thế; áp dụng gọi được tên cho một số alkane (C1-C10) mạch không phân nhánh và một số alkane mạch nhánh chứa không quá 5 nguyên tử C."
+            },
+            {
+              "name": "+ Đặc điểm về liên kết hóa học trong phân tử alkane, hình dạng phân tử của methane, ethane; phản ứng thế, cracking, reforming, phản ứng oxi hóa hoàn toàn, phản ứng oxi hóa không hoàn toàn."
+            },
+            {
+              "name": "+ Các ứng dụng của alkane trong thực tiễn và cách điều chế alkane trong công nghiệp."
+            },
+            {
+              "name": "+ Một trong các nguyên nhân gây ô nhiễm không khí là các chất trong khí thải của các phương tiện giao thông."
+            },
+            {
+              "name": "Nêu và giải thích được đặc điểm về tính chất vật lí của một số alkane."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm: hexane với dung dịch thuốc tím, với nước bromine ở nhiệt độ thường và khi đun nóng (hoặc chiếu sáng), đốt cháy hexane; quan sát mô tả các hiện tượng thí nghiệm và giải thích được tính chất hóa học của alkane."
+            },
+            {
+              "name": "Hiểu và thực hiện được một số biện pháp hạn chế ô nhiễm môi trường do các phương tiện giao thông gây ra."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Hydrocarbon không no",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về alkene và alkyne, công thức chung của alkene, alkyne; đặc điểm liên kết, hình dạng phân tử của ethylene, acetylene."
+            },
+            {
+              "name": "Gọi tên một số alkene, alkyne đơn giản (C2-C5), tên thông thường của một vài alkene, alkyne thường gặp."
+            },
+            {
+              "name": "Nêu được khái niệm và xác định được đồng phân hình học (cis – trans) trong một số trường hợp đơn giản."
+            },
+            {
+              "name": "Nêu được đặc điểm về tính chất vật lý (nhiệt độ nóng chảy, nhiệt độ sôi, tỉ khối, tính tan) của một số alkene, alkyne."
+            },
+            {
+              "name": "Trình bày được các tính chất hóa học của alkene, alkyne: phản ứng cộng hydrogen, cộng halogen (bromine), cộng hydrogen halide (HBr) và cộng nước; quy tắc Markovnikov (Mac-cop-nhi-cop); phản ứng trùng hợp của alkene; phản ứng của alk-1-yne với dung dịch…",
+              "requirement": "Trình bày được các tính chất hóa học của alkene, alkyne: phản ứng cộng hydrogen, cộng halogen (bromine), cộng hydrogen halide (HBr) và cộng nước; quy tắc Markovnikov (Mac-cop-nhi-cop); phản ứng trùng hợp của alkene; phản ứng của alk-1-yne với dung dịch AgNO 3 trong NH 3 , phản ứng oxi hóa hoàn toàn (phản ứng cháy), phản ứng oxi hóa không hoàn toàn (phản ứng làm mất màu dung dịch KMnO 4 của alkene, alkyne)."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm điều chế và thử tính chất của ethylene và acetylene (phản ứng cháy, phản ứng với nước bromine, phản ứng mất màu thuốc tím); mô tả các hiện tượng thí nghiệm và giải thích được tính chất hóa học của alkene,alkyne."
+            },
+            {
+              "name": "Trình bày được ứng dụng của các alkene và acetylene trong thực tiễn; phương pháp điều chế alkene, acetylene trong phòng thí nghiệm (phản ứng dehydrate hóa alcohol điều chế alkene, từ calcium carbide điều chế acetylene) và trong công nghiệp (phản ứng cr…",
+              "requirement": "Trình bày được ứng dụng của các alkene và acetylene trong thực tiễn; phương pháp điều chế alkene, acetylene trong phòng thí nghiệm (phản ứng dehydrate hóa alcohol điều chế alkene, từ calcium carbide điều chế acetylene) và trong công nghiệp (phản ứng cracking điều chế alkene, điều chế acetylene từ methane)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Arene (Hydrocarbon thơm)",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về arene."
+            },
+            {
+              "name": "Viết được công thức và gọi tên một số arene."
+            },
+            {
+              "name": "Trình bày được đặc điểm về tính chất vật lí, trạng thái tự nhiên của một số arene, đặc điểm liên kết và hình dạng phân tử benzene."
+            },
+            {
+              "name": "Trình bày được tính chất hóa học đặc trưng của arene (hoặc qua mô tả thí nghiệm): sản phẩm thế của benzene và toluene; phản ứng cộng chlorine, hydrogen vào vòng benzene; phản ứng oxi hóa hoàn toàn, oxi hóa nhóm alkyl."
+            },
+            {
+              "name": "Thực hiện được (hoặc quan sát qua video hoặc qua mô tả) thí nghiệm nitro hóa benzene, cộng chlorine vào benzene, oxi hóa benzene và toluene bằng dung dịch KMnO 4 ; mô tả các hiện tượng thí nghiệm và giải thích được tính chất hóa học của arene."
+            },
+            {
+              "name": "Trình bày được ứng dụng của arene và đưa ra được cách ứng xử thích hợp đối với việc sử dụng arene trong việc bảo vệ sức khỏe con người và môi trường."
+            },
+            {
+              "name": "Trình bày được phương pháp điều chế arene trong công nghiệp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Ôn tập chương 4",
+          "knowledge": [
+            {
+              "name": "Hệ thống hóa được các kiến thức về hydrocarbon;"
+            },
+            {
+              "name": "Phân biệt được đặc điểm cấu tạo phân tử các hợp chất hydrocarbon"
+            },
+            {
+              "name": "Trình bày được tính chất hóa học của các hydrocarbon."
+            },
+            {
+              "name": "Học sinh nêu được mối quan hệ giữa các loại hydrocarbon với nhau"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "lessons": [
+        {
+          "name": "Bài 19: Dẫn xuất halogen",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm dẫn xuất halogen."
+            },
+            {
+              "name": "Viết được công thức cấu tạo, gọi được tên theo danh pháp thay thế (C1 – C5) và danh pháp thường của một vài dẫn xuất halogen thường gặp."
+            },
+            {
+              "name": "Trình bày được đặc điểm về tính chất vật lí của một số dẫn xuất halogen."
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của dẫn xuất halogen: Phản ứng thế nguyên tử halogen (với OH–); Phản ứng tách hydrogen halide theo quy tắc Zaisev."
+            },
+            {
+              "name": "Thực hiện được (hoặc quan sát video) thí nghiệm thuỷ phân ethyl bromide (hoặc ethyl chloride); mô tả được các hiện tượng thí nghiệm, giải thích được tính chất hoá học của dẫn xuất halogen."
+            },
+            {
+              "name": "Trình bày được ứng dụng của các dẫn xuất halogen; tác hại của việc sử dụng các hợp chất chlorofluorocarbon (CFC) trong công nghệ làm lạnh. Đưa ra được cách ứng xử thích hợp đối với việc lạm dụng các dẫn xuất halogen trong đời sống và sản xuất (thuốc tr…",
+              "requirement": "Trình bày được ứng dụng của các dẫn xuất halogen; tác hại của việc sử dụng các hợp chất chlorofluorocarbon (CFC) trong công nghệ làm lạnh. Đưa ra được cách ứng xử thích hợp đối với việc lạm dụng các dẫn xuất halogen trong đời sống và sản xuất (thuốc trừ sâu, thuốc diệt cỏ, chất kích thích tăng trưởng thực vật...)"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Alcohol",
+          "knowledge": [
+            {
+              "name": "Nêu được:"
+            },
+            {
+              "name": "Khái niệm alcohol, công thức tổng quát của alcohol no, đơn chức, mạch hở."
+            },
+            {
+              "name": "Khái niệm về bậc của alcohol."
+            },
+            {
+              "name": "Đặc điểm liên kết và hình dạng phân tử của methanol, ethanol."
+            },
+            {
+              "name": "Trình bày được:"
+            },
+            {
+              "name": "Đặc điểm về tính chất vật lí của alcohol."
+            },
+            {
+              "name": "Tính chất hóa học của alcohol: phản ứng thế nguyên tử H của nhóm –OH ; phản ứng tạo thành alkene hoặc ether; phản ứng oxi hóa alcohol bậc 1, bậc 2 thành aldehyde, ketone bằng CuO; phản ứng cháy."
+            },
+            {
+              "name": "Ứng dụng của alcohol, tác hại của việc lạm dụng rượu bia và đồ uống có cồn."
+            },
+            {
+              "name": "Phương pháp điều chế ethanol bằng phương pháp hydrate hóa ethylene, lên men tinh bột, điều chế glycerol từ propylene."
+            },
+            {
+              "name": "Giải thích được:"
+            },
+            {
+              "name": "Ảnh hưởng của liên kết hydrogen đến nhoieetj độ sôi và khả năng hòa tan trong nước của các alcohol."
+            },
+            {
+              "name": "Các tính chất hóa học của ancohol."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Phenol",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về phenol, tên gọi, công thức cấu tạo một số phenol đơn giản, đặc điểm cấu tạo và hình dạng phân tử của phenol."
+            },
+            {
+              "name": "Nêu được tính chất vật lí của phenol."
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của phenol: phản ứng thế H ở nhóm –OH, phản ứng thế ở vòng thơm."
+            },
+            {
+              "name": "Thực hiện được (hoặc quan sát video, hoặc qua mô tả: thí nghiệm của phenol với sodium hydroxide, sodium carbonate, với nước bromine) với HNO 3 đặc trong H 2 SO 4 đặc; mô tả hiện tượng thí nghiệm, giải thích được tính chất hoá học của phenol."
+            },
+            {
+              "name": "Trình bày được ứng dụng của phenol và điều chế phenol (từ cumene và từ nhựa than đá)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Ôn tập chương 5",
+          "knowledge": [
+            {
+              "name": "Củng cố khái niệm, danh pháp, tính chất hóa học và ứng dụng của dẫn xuất halogen, alcohol và phenol."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "lessons": [
+        {
+          "name": "Bài 23: Hợp chất carbonyl",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm hợp chất Carbonyl (aldehyde, ketone)"
+            },
+            {
+              "name": "Gọi được danh pháp thay thế một số carbonyl (C 1 đến C 5 ) và tên thông thường một vài hợp chất carbonyl thường gặp."
+            },
+            {
+              "name": "Mô tả được đặc điểm liên kết của nhóm chức carbonyl, hình dạng phân tử của methanal, ethanal."
+            },
+            {
+              "name": "Nêu được đặc điểm về tính chất vật lí (trạng thái, nhiệt độ sôi, tính tan) của hợp chất carbonyl."
+            },
+            {
+              "name": "Trình bày được tính chất hoá học của aldehyde, ketone: Phản ứng khử (với NaBH 4 hoặc LiAlH 4 ); Phản ứng oxi hoá aldehyde (với nước bromine, thuốc thử Tollens, Cu(OH 2 )/OH - ); Phản ứng cộng vào nhóm carbonyl (với HCN); Phản ứng tạo iodoform."
+            },
+            {
+              "name": "Thực hiện được (hoặc quan sát qua video, hoặc qua mô tả) các thí nghiệm: phản ứng tráng bạc, phản ứng với Cu(OH) 2 /OH - , phản ứng tạo iodoform từ acetone; mô tả hiện tượng thí nghiệm, giải thích được tính chất hoá học của hợp chất carbonyl và xác địn…",
+              "requirement": "Thực hiện được (hoặc quan sát qua video, hoặc qua mô tả) các thí nghiệm: phản ứng tráng bạc, phản ứng với Cu(OH) 2 /OH - , phản ứng tạo iodoform từ acetone; mô tả hiện tượng thí nghiệm, giải thích được tính chất hoá học của hợp chất carbonyl và xác định được hợp chất có chứa nhóm CH 3 CO - ."
+            },
+            {
+              "name": "Trình bày được ứng dụng của hợp chất carbonyl và phương pháp điều chế acetaldehyde bằng cách oxi hoá ethylene, điều chế acetone từ cumene."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Carboxylic acid",
+          "knowledge": [
+            {
+              "name": "Học sinh:"
+            },
+            {
+              "name": "Nêu được khái niệm về carboxylic acid."
+            },
+            {
+              "name": "Viết được công thức cấu tạo và gọi tên một số acid theo danh pháp thay thế (C1–C5) và, một vài acid thường gặp theo tên thông thường."
+            },
+            {
+              "name": "Trình bày được đặc điểm cấu tạo và hình dạng phân tử acetic acid."
+            },
+            {
+              "name": "Nêu và giải thích được đặc điểm về tính chất vật lí (trạng thái, nhiệt độ sôi, tính tan) của carboxylic acid."
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của carboxylic acid: Thể hiện tính acid (phản ứng với chất chỉ thị; phản ứng với kim loại, oxide kim loại, base, muối) và phản ứng ester hoá."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm về phản ứng của acetic acid (hoặc citric acid) với quỳ tím, sodium carbonate (hoặc calcium carbonate), magnesium; điều chế ethyl acetate (hoặc quan sát qua video thí nghiệm); mô tả được các hiện tượng thí nghiệm và giải thích…",
+              "requirement": "Thực hiện được thí nghiệm về phản ứng của acetic acid (hoặc citric acid) với quỳ tím, sodium carbonate (hoặc calcium carbonate), magnesium; điều chế ethyl acetate (hoặc quan sát qua video thí nghiệm); mô tả được các hiện tượng thí nghiệm và giải thích được tính chất hoá học của carboxylic acid."
+            },
+            {
+              "name": "Trình bày được ứng dụng của một số carboxylic acid thông dụng và phương pháp điều chế carboxylic acid (điều chế acetic acid bằng phương pháp lên men giấm và phản ứng oxi hoá alkane)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Ôn tập chương 6",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Ôn tập chương 6."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1630 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "toan",
+  "grade": 3,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Tuần 1",
+      "lessons": [
+        {
+          "name": "Ôn tập các số đến 1000",
+          "knowledge": [
+            {
+              "name": "Ôn tập các số đến 1 000:"
+            },
+            {
+              "name": "+ Đếm, lập số, đọc – viết số, cấu tạo số (viết số thành tổng các trăm, chục và đơn vị)."
+            },
+            {
+              "name": "+ So sánh số, sắp xếp các số theo thứ tự."
+            },
+            {
+              "name": "+ Tia số."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập phép cộng, phép trừ",
+          "knowledge": [
+            {
+              "name": "Ôn tập phép cộng, phép trừ (không nhớ và có nhớ không quá một lượt) trong phạm vi 1 000."
+            },
+            {
+              "name": "Nhận biết tính chất giao hoán, tính chất kết hợp của của phép cộng qua các trường hợp cụ thể, GV khái quát bằng lời (chưa nêu tên tính chất). Vận dụng tính chất giao hoán, tính chất kết hợp để tính toán hợp lí."
+            },
+            {
+              "name": "Nhận biết ba số gia đình, quan hệ giữa phép cộng và phép trừ; dựa vào sơ đồ tách – gộp số."
+            }
+          ]
+        },
+        {
+          "name": "Cộng nhẩm, trừ nhẩm",
+          "knowledge": [
+            {
+              "name": "Ôn tập phép cộng, phép trừ nhẩm các số trong phạm vi 10, 20, các số tròn chục, tròn trăm trong phạm vi 1000."
+            },
+            {
+              "name": "Cộng nhẩm, trừ nhẩm trong một số trường hợp đơn giản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 2",
+      "lessons": [
+        {
+          "name": "Tìm số hạng",
+          "knowledge": [
+            {
+              "name": "Tìm số hạng chưa biết bằng cách: dựa vào sơ đồ tách - gộp số, quan hệ cộng trừ các bảng cộng trừ hoặc dựa vào quy tắc."
+            },
+            {
+              "name": "Vận dụng vào giải toán cơ bản."
+            }
+          ]
+        },
+        {
+          "name": "Tìm số bị trừ, tìm số trừ",
+          "knowledge": [
+            {
+              "name": "Tìm số bị trừ, số trừ bằng cách: dựa vào sơ đồ tách - gộp số, quan hệ cộng trừ, các bảng cộng trừ hoặc dựa vào quy tắc."
+            },
+            {
+              "name": "Vận dụng vào giải toán đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập phép nhân",
+          "knowledge": [
+            {
+              "name": "Ôn tập ý nghĩa phép nhân: sự lặp lại, phép nhân là cách viết khác của tổng các số hạng bằng nhau; tên gọi các thành phần của phép nhân."
+            },
+            {
+              "name": "Nhận biết tính chất giao hoán của phép nhân."
+            },
+            {
+              "name": "Vai trò của số 0 trong phép nhân."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập phép chia",
+          "knowledge": [
+            {
+              "name": "Ôn tập ý nghĩa của phép chia tương ứng với các thao tác chia thành các phần bằng nhau và chia theo nhóm; gọi tên các thành phần của phép chia; quan hệ giữa phép nhân và phép chia."
+            }
+          ]
+        },
+        {
+          "name": "Tìm thừa số",
+          "knowledge": [
+            {
+              "name": "Tìm thừa số chưa biết bằng cách: dựa vào quan hệ nhân, chia; các bảng nhân chia hoặc dựa vào quy tắc."
+            },
+            {
+              "name": "Vận dụng vào giải toán đơn giản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 3",
+      "lessons": [
+        {
+          "name": "Tìm số bị chia, tìm số chia",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Biết tên gọi của các thành phần trong phép chia. Vận dụng vào giải toán đơn giản."
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Tìm được số bị chia, số chia."
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Tìm được số bị chia, số cho trên các khối lập phương."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Dựa vào quan hệ nhân chia, các bảng nhân chia, quy tắc để tìm số bị chia, số chia"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: HS biết tìm một thành phần chưa biết của phép tính. Biết giá trị chữ số theo hàng, cấu tạo số, làm tròn, ước lượng, số liền trước, số liền sau.. Rèn kĩ năng tìm thành phần chưa biết trong bài toán"
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Thực hiện được cộng, trừ trong phạm vi 1000 (nhẩm, viết). Biết làm tính nhân (chia)"
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Biết sử dụng sơ đồ tách gộp, tranh ảnh để giải các bài toán liên quan"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Giải quyết vấn đề đơn giản liên quan đến ý nghĩa phép nhân, phép chia, quan hệ giữa phép nhân và phép chia"
+            }
+          ]
+        },
+        {
+          "name": "Mi-li-mét",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Biết tên gọi, kí hiệu, cách đọc, cách viết, độ lớn của đơn vị đo độ dài mi – li - mét. Vận dụng vào giải toán đơn giản."
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Nhận biết được đơn vị đo độ dài mi – li - mét. Thực hiện được việc ước lượng và đo dộ dài bằng thước có chia vạch mi – li - met"
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Tìm được số bị chia, số cho trên các khối lập phương."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Giải quyết vấn đề đơn giản liên quan đến các đơn vị đo độ dài. Sử dụng mối quan hệ giữa các đơn vị mi – li – mét và đề - xi – mét, mi – li – mét và xăng – ti – mét để chuyển đổi đơn vị đo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 4",
+      "lessons": [
+        {
+          "name": "Hình tam giác. Hình tứ giác",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: gọi tên các đỉnh, các cạnh của hình tam giác, tứ giác."
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Nhận biết hình tam giác, tứ giác qua trực giác và qua việc mô tả số đỉnh và số cạnh."
+            },
+            {
+              "name": "Mô hình hoá toán học: dùng bút xếp hình tam giác và hình tứ giác."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết thu nhận thông tin từ tình huống, xác định quy luật của dãy hình được lặp lại nhận ra những vấn đề đơn giản và giải quyết được vấn đề."
+            }
+          ]
+        },
+        {
+          "name": "Khối hộp chữ nhật. Khối lập phương",
+          "knowledge": [
+            {
+              "name": "Năng lực tư duy và lập luận toán học: Nhận dạng, gọi tên khối hộp chữ nhật, khối lập phương thông qua việc sử dụng đồ dùng học tập hoặc vật thật có trong cuộc sống."
+            },
+            {
+              "name": "Năng lực mô hình hoá toán học: Thông qua việc sử dụng mô hình để hình thành nhận dạng và gọi tên khối hộp chữ nhật, khối hộp lập phương."
+            },
+            {
+              "name": "Giao tiếp toán học: Trình bày, trao đổi được về các vấn đề trong bài."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết thu nhận thông tin từ tình huống, đếm hình, lắp ghép các mô hình nhận ra những vấn đề đơn giản và giải quyết được vấn đề."
+            }
+          ]
+        },
+        {
+          "name": "Xếp hình",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Gọi tên các hình phẳng và hình khối đã học."
+            },
+            {
+              "name": "Mô hình hoá toán học: Dùng các hình trong bộ xếp hình để lắp ghép các hình mới."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết thu nhận thông tin từ tình huống, đếm hình, lắp ghép các mô hình nhận ra những vấn đề đơn giản và giải quyết được vấn đề."
+            }
+          ]
+        },
+        {
+          "name": "Xem đồng hồ",
+          "knowledge": [
+            {
+              "name": "Tư duy và lặp luận toán học: Biết đọc giờ hơn, giờ kém (khi kim phút chỉ chưa quá số 6 và khi kim phút chỉ quá số 6)"
+            },
+            {
+              "name": "Mô hình hoá toán học: Biết xem đồng hồ khi kim phút chỉ từ số 1 đến số 12 (chính xác đến 5 phút )."
+            },
+            {
+              "name": "Giao tiếp toán học: Biết đọc giờ ở các đồng hồ."
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện học toán: Biết xoay kim đồng hồ theo yêu cầu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 5",
+      "lessons": [
+        {
+          "name": "Bài toán giải bằng hai bước tính",
+          "knowledge": [
+            {
+              "name": "Làm quen với “Bài toán giả bằng hai bước tính”."
+            },
+            {
+              "name": "Ôn tập: phương pháp (bốn bước) để gải bài toán có lời văn."
+            },
+            {
+              "name": "Vận dụng giải và trình bày bài giải."
+            }
+          ]
+        },
+        {
+          "name": "Làm quen với biểu thức",
+          "knowledge": [
+            {
+              "name": "Làm quen với biểu thức , giá trị của biểu thức."
+            },
+            {
+              "name": "Tính giá trị của các biểu thức đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Tính giá trị của biểu thức",
+          "knowledge": [
+            {
+              "name": "Tính giá trị của biểu thức số chỉ có phép tính cộng, trừ hoặc chỉ có phép tính nhân,chia và không có dấu ngoặc."
+            },
+            {
+              "name": "Vận dụng để giải quyết vấn đề đơn giản liên quan đến tính toán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 6",
+      "lessons": [
+        {
+          "name": "Tính giá trị của biểu thức (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Tính giá trị của biểu thức số có các phép tính cộng, trừ, nhân, chia có đến hai dấu phép tính và không có dấu ngoặc. - Vận dụng để giải quyết vấn đề đơn giản liên quan đến tính toán."
+            }
+          ]
+        },
+        {
+          "name": "Tính giá trị của biểu thức (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được biểu thức có dấu ngoặc."
+            },
+            {
+              "name": "Tính được giá trị của biểu thức số có đến hai dấu phép tính và có dấu ngoặc theo nguyên tắc thực hiện trong dấu ngoặc trước."
+            },
+            {
+              "name": "Vận dụng để giải quyết vấn đề đơn giản liên quan đến tính toán."
+            }
+          ]
+        },
+        {
+          "name": "Làm tròn số",
+          "knowledge": [
+            {
+              "name": "Làm quen với việc làm tròn số đến hàng chục, hàng trăm."
+            }
+          ]
+        },
+        {
+          "name": "Làm quen với chữ số La Mã",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ba chữ số La Mã: I, V, X."
+            },
+            {
+              "name": "Đọc, viết các số tự nhiên trong phạm vi 20 bằng cách sử dụng chữ số La Mã."
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá các kiến thức đã học về số, phép tính, giải toán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 7",
+      "lessons": [
+        {
+          "name": "Thực hành và trải nghiệm: Làm hộp bút bằng vỏ hộp đã qua sử dụng",
+          "knowledge": [
+            {
+              "name": "Ôn tập: đo độ dài, khối lượng hình chữ nhật"
+            }
+          ]
+        },
+        {
+          "name": "Bảng nhân 3",
+          "knowledge": [
+            {
+              "name": "Bảng nhân 3:"
+            },
+            {
+              "name": "+ Thành lập bảng."
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng."
+            },
+            {
+              "name": "+ Vận dụng bảng để tính nhẩm."
+            },
+            {
+              "name": "Nhắc lại các trường hợp nhân với 1, với 0 qua các ví dụ cụ thể, khái quát hoá."
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 3",
+          "knowledge": [
+            {
+              "name": "Bảng chia 3:"
+            },
+            {
+              "name": "+ Thành lập bảng."
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng (đây là yêu cầu đối với các HS có khả năng dễ dàng thuộc bảng)."
+            },
+            {
+              "name": "Tìm kết quả của phép chia trong bảng chia 3 dựa vào bảng nhân 3 (yêu cầu đối với đa"
+            },
+            {
+              "name": "số HS trong lớp)."
+            },
+            {
+              "name": "Vận dụng tình huống chia đều, chia theo nhóm vào giải toán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 8",
+      "lessons": [
+        {
+          "name": "Bảng nhân 4",
+          "knowledge": [
+            {
+              "name": "Bảng nhân 4:"
+            },
+            {
+              "name": "+ Thành lập bảng nhân"
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng"
+            },
+            {
+              "name": "+ Vận dụng bảng để tính nhẩm"
+            },
+            {
+              "name": "Làm quen với bài toán thể hiện dưới dạng bảng."
+            },
+            {
+              "name": "Nhận biết tính chất kết hợp của phép nhân và biết vận dụng tính trong trường hợp cụ thể (chưa nêu tên tính chất)"
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 4",
+          "knowledge": [
+            {
+              "name": "Bảng chia 4:"
+            },
+            {
+              "name": "+ Thành lập bảng chia"
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng"
+            },
+            {
+              "name": "Tìm kết quả của phép chia trong bảng chia dựa vào bảng nhân."
+            },
+            {
+              "name": "Làm quen với bài toán thể hiện dưới dạng bảng."
+            }
+          ]
+        },
+        {
+          "name": "Một phần hai, một phần ba, một phần tư, một phần năm",
+          "knowledge": [
+            {
+              "name": "+ Nhận biết được 1 2 ; 1 3 ; 1 4 ; 1 5 thông qua các hình ảnh trực quan."
+            },
+            {
+              "name": "+ Biết đọc 1 2 ; 1 3 ; 1 4 ; 1 5"
+            },
+            {
+              "name": "+ Xác định được 1 2 ; 1 3 ; 1 4 ; 1 5 của một nhóm đối tượng bằng việc chia thành các phần đều nhau qua hình ảnh trực quan."
+            }
+          ]
+        },
+        {
+          "name": "Nhân nhẩm, chia nhẩm",
+          "knowledge": [
+            {
+              "name": "Thực hiện được:"
+            },
+            {
+              "name": "+ Nhân nhẩm các số tròn trăm, tròn chục với số có một chữ số."
+            },
+            {
+              "name": "+ Chia nhẩm các số tròn trăm, tròn chục với số có một chữ số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 9",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Thực hiện các phép nhân, phép chia dựa vào các bảng nhân, chia đã học kết hợp với tính chất giao hoán của phép nhân."
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Vận dụng nhân nhẩm, chia nhẩm để tìm các thành phần chưa biết trong phép nhân, phép chia."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Giải quyết các vấn đề đơn giản liên quan đến phép nhân, phép chia."
+            },
+            {
+              "name": "Tích hợp: Toán học và cuộc sống."
+            }
+          ]
+        },
+        {
+          "name": "Nhân với số có một chữ số trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học: Thực hiện được phép nhân số có hai, ba chữ số với số có một chữ số (không nhớ)."
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Nhận biết cơ sở lí luận của biện pháp tính qua mô hình trực quan."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Tính giá trị biểu thức, giải toán."
+            }
+          ]
+        },
+        {
+          "name": "Nhân với số có một chữ số trong phạm vi 1000 (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học: Thực hiện được phép nhân số có hai, ba chữ số với số có một chữ số (có nhớ); thực hiện nhân nhẩm số có hai chữ số với số có một chữ số (không nhớ)."
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Nhận biết cơ sở lí luận của biện pháp tính qua mô hình trực quan."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Tính giá trị biểu thức, giải toán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 10",
+      "lessons": [
+        {
+          "name": "Phép chia hết và phép chia có dư",
+          "knowledge": [
+            {
+              "name": "Nhận biết và thực hiện được phép chia hết và phép chia có dư dưới dạng thuật toán (tính đọc)."
+            },
+            {
+              "name": "Thực hiện được việc nhẩm thương."
+            },
+            {
+              "name": "Vận dụng giải toán."
+            }
+          ]
+        },
+        {
+          "name": "Chia số có hai chữ số cho số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Nhận biết cơ sở lí luận của biện pháp tính qua mô hình trực quan."
+            },
+            {
+              "name": "Thực hiện được phép chia số có hai chữ số cho số có một chữ số (hai lượt chia)"
+            },
+            {
+              "name": "Thực hiện tính nhẩm:"
+            },
+            {
+              "name": "+ Nhân, chia số tròn chục cho số cố một chữ số."
+            },
+            {
+              "name": "+ Chia số có hai chữ số cho số có một chữ số (mỗi lượt chia đều là phép chia hết)"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Thực hiện nhân (chia) số có hai chữ số với (cho) số có một chữ số. Nhân, chia nhẩm các số tròn chục, tròn trăm."
+            },
+            {
+              "name": "Vận dụng vào giải quyết vấn đề đơn giản liên quan đến dung tích, tính giá trị của biểu thức."
+            },
+            {
+              "name": "Nhận biết phân số thông qua hình ảnh trực quan."
+            },
+            {
+              "name": "Xác định được giá trị phân số của một nhóm đồ vật qua hình ảnh trực quan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 11",
+      "lessons": [
+        {
+          "name": "Bảng nhân 6",
+          "knowledge": [
+            {
+              "name": "Bảng nhân 6:"
+            },
+            {
+              "name": "+ Thành lập bảng."
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng."
+            },
+            {
+              "name": "+ Vận dụng bảng để tính nhẩm."
+            },
+            {
+              "name": "Thực hiện tính giá trị của biểu thức."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến việc tính số mặt của khối lập phương."
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 6",
+          "knowledge": [
+            {
+              "name": "Bảng chia 6:"
+            },
+            {
+              "name": "+ Thành lập bảng"
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng (đối với HS dễ dàng thuộc bảng)."
+            },
+            {
+              "name": "Tìm kết quả phép chia trong bảng chia 6 dựa vào bảng nhân 6 (yêu cầu đối với đa số HS trong lớp)."
+            },
+            {
+              "name": "Nhận biết các phân số 1 2 ; 1 3 ; ....... ; 1 6 thông qua các hình ảnh trực quan."
+            }
+          ]
+        },
+        {
+          "name": "Gấp một số lên một số lần",
+          "knowledge": [
+            {
+              "name": "Nhận biết đối tượng này gấp đối tượng kia bao nhiêu lần qua hình ảnh trực quan."
+            },
+            {
+              "name": "Gấp một số lên nhiều lần bằng cách:"
+            },
+            {
+              "name": "+ Thực hiện phép tính"
+            },
+            {
+              "name": "+ Thể hiện bằng sơ đồ đoạn thẳng"
+            },
+            {
+              "name": "Vận dụng để giải bài toán bằng hai bước tính."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 12",
+      "lessons": [
+        {
+          "name": "Bảng nhân 7",
+          "knowledge": [
+            {
+              "name": "Thành lập bảng nhân 7."
+            },
+            {
+              "name": "Bước đầu ghi nhớ bảng nhân 7."
+            },
+            {
+              "name": "Vận dụng bảng để tính nhẩm."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến tính số ngày trong tuần, giải toán có nội dung thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 7",
+          "knowledge": [
+            {
+              "name": "Bảng chia 7:"
+            },
+            {
+              "name": "+ Thành lập bảng chia 7."
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng (yêu cầu đối với các học sinh (HS) có khả năng dễ dàng thuộc bảng)."
+            },
+            {
+              "name": "Tính kết quả phép chia trong bảng chia 7 dựa vào bảng nhân 7 (yêu cầu đối với đa số HS trong lớp)."
+            },
+            {
+              "name": "Vận dụng để thực hiện chia số có hai chữ số cho 7, giải quyết vấn đề đơn giản qua việc giải toán."
+            }
+          ]
+        },
+        {
+          "name": "Bảng nhân 8",
+          "knowledge": [
+            {
+              "name": "Thành lập bảng nhân 8."
+            },
+            {
+              "name": "Bước đầu ghi nhớ bảng nhân 8."
+            },
+            {
+              "name": "Vận dụng bảng để tính nhẩm."
+            },
+            {
+              "name": "Giải toán có nội dung thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 8",
+          "knowledge": [
+            {
+              "name": "Bảng chia 7:"
+            },
+            {
+              "name": "+ Thành lập bảng chia 8."
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng (yêu cầu đối với các học sinh (HS) có khả năng dễ dàng thuộc bảng)."
+            },
+            {
+              "name": "Tính kết quả phép chia trong bảng chia 8 dựa vào bảng nhân 8 (yêu cầu đối với đa số HS trong lớp)."
+            },
+            {
+              "name": "Vận dụng để thực hiện chia số có hai chữ số cho 8."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến nhận biết phân số."
+            }
+          ]
+        },
+        {
+          "name": "Giảm một số đi một số lần",
+          "knowledge": [
+            {
+              "name": "Giảm một số đi một số lần bằng cách:"
+            },
+            {
+              "name": "+ Thực hiện phép tính."
+            },
+            {
+              "name": "+ Thực hiện bằng sơ đồ đoạn thẳng."
+            },
+            {
+              "name": "Phân biệt giảm đi và ít hơn qua thực hành trên đồ dùng học tập."
+            },
+            {
+              "name": "Vận dụng giải quyết vấn đề thực tế đơn giản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 13",
+      "lessons": [
+        {
+          "name": "Bảng nhân 9",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học; sử dụng công cụ, phương tiện học toán; giao tiếp toán học; giải quyết vấn đề toán học"
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 9",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học; giao tiếp toán học; giải quyết vấn đề toán học"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học; giao tiếp toán học; mô hình hóa toán học; giải quyết vấn đề toán học"
+            }
+          ]
+        },
+        {
+          "name": "Xem đồng hồ",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học; giao tiếp toán học; sử dụng công cụ, phương tiện học toán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 14",
+      "lessons": [
+        {
+          "name": "Chia số có ba chữ số cho số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Thực hiện được phép chia số có ba chữ số cho số có một chữ số (cả trường hợp thương có chữ số 0). Thực hiện tính nhấm: Chia số tròn chục, tròn trăm có ba chữ số cho số có một chữ số (mỗi lượt chia đều là phép chia hết)."
+            },
+            {
+              "name": "Tư duy và lập luận toán học: chuyển đổi, so sánh các số đo với các đơn vị độ dài, thời gian. Tính giá trị của biểu thức."
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Nhận biết cơ sở lí luận của biện pháp tính qua mô hình trực quan."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Giải quyết các vấn đề đơn giản liên quan đến đo lường, phép chia."
+            }
+          ]
+        },
+        {
+          "name": "So sánh số lớn gấp mấy lần số bé",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất:"
+            },
+            {
+              "name": "Chăm chỉ: Thực hiện đầy đủ các nhiệm vụ cô giao."
+            },
+            {
+              "name": "Trách nhiệm: Tự giác trong việc tự học, hoàn thành nhiệm vụ cô giao."
+            },
+            {
+              "name": "Trung thực: Chia sẻ chân thật nhiệm vụ học tập của nhóm, cá nhân"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 15",
+      "lessons": [
+        {
+          "name": "Điểm ở giữa. Trung điểm của đoạn thẳng",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Hiểu thế nào là điểm giữa hai điểm cho trước. Trung điểm của một đoạn thẳng."
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Xác định trung điểm của đoạn thẳng qua hình ảnh trực quan."
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Thực hành đo đoạn thẳng"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết ứng dụng bài học vào thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Hình tròn",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Trình bày, trao đổi được về các vấn đề trong bài."
+            },
+            {
+              "name": "Tư duy và lập luận toán học:"
+            },
+            {
+              "name": "+ Nhận biết biểu tượng về hình tròn"
+            },
+            {
+              "name": "+ Một số yếu tố cơ bản của hình tròn: tâm, bán kính, đường kính của hình tròn."
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Sử dụng com pa để vẽ được hình tròn ."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết ứng dụng bài học vào thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Nhiệt độ. Đo nhiệt độ",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Nhận biết nhiệt độ, đơn vị đo nhiệt độ ( o C). Sử dụng nhiệt kế đọc nhiệt độ."
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Biết đơn vị đo nhiệt độ ( o C). Sử dụng nhiệt kế đọc nhiệt độ."
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Thực hành sử dụng nhiệt kế đọc nhiệt độ."
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết ứng dụng bài học vào thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 16",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Em làm được những gì?."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành và trải nghiệm."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập các số trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập các số trong phạm vi 1000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 17",
+      "lessons": [
+        {
+          "name": "Tuần 17",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 17."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 18",
+      "lessons": [
+        {
+          "name": "Ôn tập hình học và đo lường",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học:"
+            },
+            {
+              "name": "Biết xem giờ và đọc nhiệt kế. Ôn tập thống kê và xác suất: Hệ thống các kiến thức về thu thập, phân loại, kiểm đếm, biểu đồ tranh, cách sử dụng các thuật ngữ: có thể, chắc chắn, không thể."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: …."
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Ôn tập về đo lường: ước lượng và đo chiều dài."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 19",
+      "lessons": [
+        {
+          "name": "Chục nghìn",
+          "knowledge": [
+            {
+              "name": "Nhận biết các hàng từ đơn vị đến chục nghìn (vạn), quan hệ giữa các hàng."
+            },
+            {
+              "name": "Nhận biết số tròn nghìn."
+            }
+          ]
+        },
+        {
+          "name": "Các số có bốn chữ số",
+          "knowledge": [
+            {
+              "name": "Đếm, lập số, đọc, viết số, cấu tạo thập phân của số."
+            },
+            {
+              "name": "Nhận biết số tròn chục, tròn trăm, tròn nghìn trong phạm vi 10000."
+            }
+          ]
+        },
+        {
+          "name": "So sánh các số có bốn chữ số",
+          "knowledge": [
+            {
+              "name": "Khái quát hoá cách so sánh các số có bốn chữ số theo hàng."
+            },
+            {
+              "name": "Thực hiện so sánh các số có bốn chữ số."
+            },
+            {
+              "name": "Xếp thứ tự các số không quá 4 chữ số"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 20",
+      "lessons": [
+        {
+          "name": "Phép cộng các số trong phạm vi 10000",
+          "knowledge": [
+            {
+              "name": "Phát triển năng lực tư duy, lập luận toán học."
+            },
+            {
+              "name": "Phát triển năng lực giao tiếp, giải quyết vấn đề."
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ các số trong phạm vi 10000",
+          "knowledge": [
+            {
+              "name": "Xây dựng biện pháp trừ các số có bốn chữ số (không nhớ, có nhớ không quá hai lượt, không liên tiếp)."
+            },
+            {
+              "name": "Trừ nhẩm trong phạm vi 10 000."
+            },
+            {
+              "name": "Củng cố mối quan hệ giữ phép cộng và phép trừ."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến phép cộng, phép trừ trong phạm vi 10 000 và độ dài đường gấp khúc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 21",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung:"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Phát triển năng lực tự chủ và tự học qua hoạt động cá nhân."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Trao đổi, thảo luận để thực hiện các nhiệm vụ học tập."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Sử dụng các kiến thức đã học ứng dụng vào thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Tháng, năm",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung:"
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Trao đổi, thảo luận để thực hiện các nhiệm vụ học tập."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Sử dụng các kiến thức đã học ứng dụng vào thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Gam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Gam."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 22",
+      "lessons": [
+        {
+          "name": "Mi-li-lít",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học, mô hình hóa toán học, giải quyết vấn đề toán học, giao tiếp toán học."
+            }
+          ]
+        },
+        {
+          "name": "Nhân số có bốn chữ số với số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Khái quát hoá việc nhân số có bốn chữ số với số có một chữ số (không nhớ, có nhớ"
+            },
+            {
+              "name": "không quá hai lần và nhớ không liên tiếp)"
+            },
+            {
+              "name": "Thực hiện tính nhẩm, tính giá trị biểu thức, sử dụng mối quan hệ giữa phép nhân và phép chia."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến việc tính toán các số đo đại lượng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 23",
+      "lessons": [
+        {
+          "name": "Chia số có bốn chữ số cho số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Thực hiện chia số có bốn chữ số cho số có một chữ số theo thuật tính (không tường minh các tích trong mỗi lượt chia)."
+            },
+            {
+              "name": "Thực hiện cộng, trừ, nhân, chia nhẩm các số tròn nghìn."
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập nhân, chia các số có bốn chữ số với số có một chữ số."
+            },
+            {
+              "name": "Sử dụng các kiến thức về phép nhân và phép chia để giải quyết vấn đề đơn giản."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến đo lường: khối lượng, dung tích"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 24",
+      "lessons": [
+        {
+          "name": "Góc vuông, góc không vuông",
+          "knowledge": [
+            {
+              "name": "Làm quen với biểu tượng về góc, góc vuông, góc không vuông; đọc tên góc."
+            },
+            {
+              "name": "Sử dụng ê-ke để kiểm tra góc vuông, góc không vuông."
+            },
+            {
+              "name": "Sử dụng ê-ke vẽ được góc vuông trong trường hợp đơn giản."
+            },
+            {
+              "name": "Biết gấp tờ giấy để tạo hình góc vuông."
+            }
+          ]
+        },
+        {
+          "name": "Hình chữ nhật",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất:"
+            },
+            {
+              "name": "Chăm chỉ: Thực hiện đầy đủ các nhiệm vụ cô giao."
+            },
+            {
+              "name": "Trách nhiệm: Tự giác trong việc tự học, hoàn thành nhiệm vụ cô giao."
+            },
+            {
+              "name": "Trung thực: Chia sẻ chân thật nhiệm vụ học tập của nhóm, cá nhân"
+            }
+          ]
+        },
+        {
+          "name": "Hình vuông",
+          "knowledge": [
+            {
+              "name": "Nhận biết một số tính chất về cạnh và góc của hình vuông."
+            },
+            {
+              "name": "Vẽ được hình vuông trên lưới ô vuông."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến hình vuông."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 25",
+      "lessons": [
+        {
+          "name": "Chu vi hình tam giác, chu vi hình tứ giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm chu vi của một hình."
+            },
+            {
+              "name": "Tính được chu vi hình tam giác, chu vi hình tứ giác."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến chu vi hình tam giác, chu vi hình tứ giác."
+            }
+          ]
+        },
+        {
+          "name": "Chu vi hình chữ nhật",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tính chu vi hình chữ nhật."
+            },
+            {
+              "name": "Tính được chu vi hình chữ nhật ( biết chiều dài và chiều rộng)."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến chu vi hình chữ nhật."
+            }
+          ]
+        },
+        {
+          "name": "Chu vi hình vuông",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tính chu vi hình vuông."
+            },
+            {
+              "name": "Tính được chu vi hình vuông ( biết độ dài một cạnh)."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến chu vi hình vuông."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 26",
+      "lessons": [
+        {
+          "name": "Bảng thống kê số liệu",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tính chu vi hình vuông."
+            },
+            {
+              "name": "Tính được chu vi hình vuông ( biết độ dài một cạnh)."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến chu vi hình vuông."
+            }
+          ]
+        },
+        {
+          "name": "Các khả năng xảy ra của một sự kiện",
+          "knowledge": [
+            {
+              "name": "Làm quen với các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện khi thực hiện thí nghiệm đơn giản."
+            },
+            {
+              "name": "Làm quen với việc mô tả các khả năng xảy ra."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 27",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Thực hiện các phép cộng, trừ, nhân, chia trong phạm vi 10 000."
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Tư duy và lập luận Toán học, giao tiếp toán học, giải quyết vấn đề toán học, mô hình hóa toán học,"
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Tranh ảnh SGK"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Thực hiện các bài tập 1, 2, 3, 4"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm: Tính chu vi sàn phòng học, chu vi sân trường",
+          "knowledge": [
+            {
+              "name": "Ôn tập: ước lượng về đo độ dài, tính chu vi một hình."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 28",
+      "lessons": [
+        {
+          "name": "Trăm nghìn",
+          "knowledge": [
+            {
+              "name": "Nhận biết cá hàng từ hàng đơn vị đến hàng trăm nghìn, quan hệ giữa các hàng"
+            },
+            {
+              "name": "Đếm, lập số, đọc, viết số, cấu tạo thập phân của các số có 5 chữ số, giới thiệu số tròn chục nghìn trong phạm vi 100 000"
+            },
+            {
+              "name": "Tư duy và lập luận toán học; mô hình hoá toán học; giao tiếp toán học; sử dụng công cụ, phương tiện học toán"
+            }
+          ]
+        },
+        {
+          "name": "Các số có năm chữ số",
+          "knowledge": [
+            {
+              "name": "Lập số: Đếm, tổng hợp các chục nghìn, nghìn, trăm, chục, đơn vị"
+            },
+            {
+              "name": "Đọc số, viết số, cấu tạo thập phân của số. Xác định vị trí các số trên tia số."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến giá trị các chữ số theo hàng"
+            }
+          ]
+        },
+        {
+          "name": "So sánh các số có năm chữ số",
+          "knowledge": [
+            {
+              "name": "Khái quát hoá cách so sánh các số có năm chữ số theo hàng."
+            },
+            {
+              "name": "Thực hiện so sánh các số có năm chữ số."
+            },
+            {
+              "name": "Xếp thứ tự nhóm không quá bốn số trên tia số."
+            },
+            {
+              "name": "Làm tròn số đến hàng chục nghìn"
+            },
+            {
+              "name": "Tư duy và lập luận toán học; mô hình hoá toán học; giao tiếp toán học; sử dụng công cụ, phương tiện học toán tư duy và lập luận toán học; mô hình hoá toán học; giao tiếp toán học; sử dụng công cụ, phương tiện học toán"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 29",
+      "lessons": [
+        {
+          "name": "Phép cộng các số trong phạm vi 100000",
+          "knowledge": [
+            {
+              "name": "Xây dựng biện pháp cộng các số có năm chữ số (không nhớ, có nhớ không quá 2 lần, không liên tiếp)."
+            },
+            {
+              "name": "Cộng nhẩm trong phạm vi 10000, tính giá trị của biểu thức."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến phép cộng trong phạm vi 10000."
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ các số trong phạm vi 100000",
+          "knowledge": [
+            {
+              "name": "Biết trừ các số trong phạm vi 100 000 (đặt tính và tính đúng)."
+            },
+            {
+              "name": "Giải bài toán có phép trừ gắn với mối quan hệ km và m."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 30",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học, mô hình hóa toán học, giao tiếp toán học; sử dụng công cụ, phương tiện học toán."
+            }
+          ]
+        },
+        {
+          "name": "Nhân số có năm chữ số với số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học:"
+            },
+            {
+              "name": "Tư duy và lập luận toán học:"
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện học toán; mô hình hóa toán học"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 31",
+      "lessons": [
+        {
+          "name": "Chia số có năm chữ số cho số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Khái quát, chia số có 5 chữ số cho số có một chữ số ( Chai hết, chia có dư, thương có chữ số 0)."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên qua đến ý nghĩa phép tính và đo lường."
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập nhân, chia số có 5 chữ số cho số có một chữ số (nhẩm, viết)."
+            },
+            {
+              "name": "Tính giá trị của biểu thức củng cố quan hệ giữa phép nhân và phép chia."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên qua đến ý nghĩa phép tính và đo lường."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 32",
+      "lessons": [
+        {
+          "name": "Diện tích của một hình",
+          "knowledge": [
+            {
+              "name": "Nhận biết “diện tích” thông qua hoạt động so sánh diện tích các hình cụ thể."
+            },
+            {
+              "name": "Bước đầu nhận biết “diện tích bằng nhau”, “tổng diện tích” qua các biểu tượng cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Xăng-ti-mét vuông",
+          "knowledge": [
+            {
+              "name": "Nhận biết biểu tượng 1 cm 2 (diện tích của hình vuông có cạnh dài 1 cm). - Nhận biết độ lớn của 1 cm 2 , kí hiệu."
+            },
+            {
+              "name": "Bước đầu phân biệt chu vi và diện tích của hình, thực hiện phép tính với số đo diện tích."
+            }
+          ]
+        },
+        {
+          "name": "Diện tích hình chữ nhật",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tim diện tích hình chữ nhật."
+            },
+            {
+              "name": "Vận dụng quy tắc:"
+            },
+            {
+              "name": "Tính diện tích hình chữ nhật khi biết chiều dài và chiều rộng."
+            },
+            {
+              "name": "Tính chiều dài (hoặc chiều rộng) khi biết diện tích và chiều rộng (hoặc chiều dài)."
+            },
+            {
+              "name": "Phân biệt cách tính chu vi và diện tích của hình chữ nhật."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến đo lường chu vi và diện tích hình chữ nhật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 33",
+      "lessons": [
+        {
+          "name": "Diện tích hình vuông",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tính diện tích hình vuông."
+            },
+            {
+              "name": "Vận dụng quy tắc tính diện tích hình vuông khi biết độ dài cạnh hình vuông."
+            },
+            {
+              "name": "Phân biệt cách tính chu vi và diện tích của hình vuông."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến đo lường chu vi và diện tích hình vuông."
+            }
+          ]
+        },
+        {
+          "name": "Tiền Việt Nam",
+          "knowledge": [
+            {
+              "name": "Nhận biết được mệnh gái các tờ tiền Việt Nam ( Trong phạm vi 100 000 đồng) nhận biết tờ tiền 200 000 đồng và 500 000 đồng ( không yêu cầu HS đọc, viết số chỉ mệnh giá)"
+            },
+            {
+              "name": "Nắm được mối quan hệ trao đổi giữa giá trị( mệnh giá) của các loại giấy bạc đó, biết làm các phép tính cộng trừ trong các số với đơn vị là đồng"
+            },
+            {
+              "name": "Thống kê được các tờ tiền theo mệnh giá"
+            },
+            {
+              "name": "Giải quyết các vấn đề liên quan đến tiền"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập các số trong phạm vi 100000",
+          "knowledge": [
+            {
+              "name": "Tạo lập số, viết số thành tổng theo các hàng."
+            },
+            {
+              "name": "Khái quát hóa cách đọc và viết số trong phạm vi 100 000."
+            },
+            {
+              "name": "Xác định vị trí các số trên tia số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 34",
+      "lessons": [
+        {
+          "name": "Ôn tập các phép tính",
+          "knowledge": [
+            {
+              "name": "1. Năng lực: Góp phần hình thành năng lực"
+            },
+            {
+              "name": "1.1 Năng lực chung:"
+            },
+            {
+              "name": "Tự giác thực hiện nhiệm vụ học tập theo sự phân công hướng dẫn, có ý thức tham gia vào các hoạt động. (Tự chủ và tự học)"
+            },
+            {
+              "name": "Biết trao đổi, thảo luận bày tỏ ý kiến với cô giáo, có thói quen trao đổi, giúp đỡ nhau trong học tập; biết cùng nhau hoàn thành nhiệm vụ học tập theo sự hướng dẫn của thầy cô. (Giao tiếp và hợp tác)"
+            },
+            {
+              "name": "Sử dụng các kiến thức đã học ứng dụng vào thực tế. (Năng lực giải quyết vấn đề và sáng tạo)"
+            },
+            {
+              "name": "1.2 Năng lực đặc thù:"
+            },
+            {
+              "name": "Thực hiện phép tính cộng,trừ ,nhân,chia (có nhớ) trong phạm vi 100.000 . (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)"
+            },
+            {
+              "name": "Củng cố ý nghĩa của phép trừ, tên gọi các thành phần trong các phép cộng, trừ, nhân, chia đã học. (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)"
+            },
+            {
+              "name": "Bước đầu biết nhận xét (kiểm tra) các bài toán và sửa lại (nếu bài toán sai). (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập hình học và đo lường",
+          "knowledge": [
+            {
+              "name": "1. Năng lực: Góp phần hình thành năng lực"
+            },
+            {
+              "name": "1.1 Năng lực chung:"
+            },
+            {
+              "name": "Tự giác thực hiện nhiệm vụ học tập theo sự phân công hướng dẫn, có ý thức tham gia vào các hoạt động. (Tự chủ và tự học)"
+            },
+            {
+              "name": "Biết trao đổi, thảo luận bày tỏ ý kiến với cô giáo, có thói quen trao đổi, giúp đỡ nhau trong học tập; biết cùng nhau hoàn thành nhiệm vụ học tập theo sự hướng dẫn của thầy cô. (Giao tiếp và hợp tác)"
+            },
+            {
+              "name": "Sử dụng các kiến thức đã học ứng dụng vào thực tế. (Năng lực giải quyết vấn đề và sáng tạo)"
+            },
+            {
+              "name": "1.2 Năng lực đặc thù:"
+            },
+            {
+              "name": "Ôn tập về thực hiện phép tính về đổi các đơn vị đo, thời gian,hình học đã học. (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)"
+            },
+            {
+              "name": "Biết nhận xét (kiểm tra) các bài toán và sửa lại (nếu bài toán sai). (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 35",
+      "lessons": [
+        {
+          "name": "Ôn tập về một số yếu tố thống kê và xác suất",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học, mô hình hóa toán học, giao tiếp toán học;"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm: Hội chợ",
+          "knowledge": [
+            {
+              "name": "Ôn tập: ước lượng về đo độ dài, tính chu vi một hình"
+            }
+          ]
+        },
+        {
+          "name": "Kiểm tra cuối năm",
+          "knowledge": [
+            {
+              "name": "Giải quyết các vấn đề liên quan đến toán đã học."
+            },
+            {
+              "name": "Thực hiện thành thạo các phép tính và các dạng toán đã học."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "sinh-hoc",
+  "grade": 10,
+  "programLabel": "Sinh học",
+  "chapters": [
+    {
+      "name": "Chương 1: Thành phần hóa học của tế bào",
+      "lessons": [
+        {
+          "name": "Bài 4: Khái quát về tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Khái quát về tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Các nguyên tố hóa học và nước",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Các nguyên tố hóa học và nước."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Các phân tử sinh học trong tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Các phân tử sinh học trong tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành: Xác định một số thành phần hóa học của tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Thực hành: Xác định một số thành phần hóa học của tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Cấu trúc tế bào",
+      "lessons": [
+        {
+          "name": "Bài 8: Tế bào nhân sơ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Tế bào nhân sơ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Tế bào nhân thực",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Tế bào nhân thực."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Thực hành: Quan sát tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Thực hành: Quan sát tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Trao đổi chất và chuyển hóa năng lượng ở tế bào",
+      "lessons": [
+        {
+          "name": "Bài 11: Vận chuyển các chất qua màng sinh chất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Vận chuyển các chất qua màng sinh chất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Thực hành: Sự vận chuyển các chất qua màng sinh chất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Thực hành: Sự vận chuyển các chất qua màng sinh chất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Chuyển hóa vật chất và năng lượng trong tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Chuyển hóa vật chất và năng lượng trong tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thực hành: một số thí nghiệm về enzyme",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Thực hành: một số thí nghiệm về enzyme."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Tổng hợp các chất và tích lũy năng lượng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Tổng hợp các chất và tích lũy năng lượng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Phân giải các chất và giải phóng năng lượng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Phân giải các chất và giải phóng năng lượng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Thông tin giữa các tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Thông tin giữa các tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chương 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập chương 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Chu kì tế bào, phân bào và công nghê tế bào",
+      "lessons": [
+        {
+          "name": "Bài 18: Chu kỳ tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Chu kỳ tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Quá trình phân bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Quá trình phân bào."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Thực hành: Quan sát tiêu bản các kì phân bào nguyên phân và giảm phân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Thực hành: Quan sát tiêu bản các kì phân bào nguyên phân và giảm phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Công nghệ tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Công nghệ tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chương 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập chương 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Vi sinh vật và ứng dụng",
+      "lessons": [
+        {
+          "name": "Bài 22: Khái quát về vi sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Khái quát về vi sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Thực hành: Một số phương pháp nghiên cứu vi sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Thực hành: Một số phương pháp nghiên cứu vi sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Quá trình tổng hợp và phân giải ở vi sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Quá trình tổng hợp và phân giải ở vi sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Sinh trưởng và sinh sản ở vi sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Sinh trưởng và sinh sản ở vi sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Công nghệ vi sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Công nghệ vi sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Ứng dụng vi sinh vật trong thực tiến",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Ứng dụng vi sinh vật trong thực tiến."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Thực hành: Lên men",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Thực hành: Lên men."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chương 5",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập chương 5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Virus và ứng dụng",
+      "lessons": [
+        {
+          "name": "Bài 29: Virus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Virus."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Ứng dụng của virus trong y học và thực tiễn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Ứng dụng của virus trong y học và thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Virus gây bệnh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 31: Virus gây bệnh."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chương 6",
+          "knowledge": [
+            {
+              "name": "Năng lực, phẩm chất"
+            },
+            {
+              "name": "Mục tiêu"
+            },
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "a. Năng lực sinh học"
+            },
+            {
+              "name": "Nhận thức sinh học"
+            },
+            {
+              "name": "Sử dụng sơ đồ để hệ thống các nội dung cơ bản của Chương 6."
+            },
+            {
+              "name": "Tìm hiểu thế giới sống"
+            },
+            {
+              "name": "Thực hiện được các bài tập của chương."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học"
+            },
+            {
+              "name": "Vận dụng kiến thức đã học tham gia giải quyết các nhiệm vụ ôn tập."
+            },
+            {
+              "name": "b. Năng lực chung"
+            },
+            {
+              "name": "Giao tiếp và hợp tác"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

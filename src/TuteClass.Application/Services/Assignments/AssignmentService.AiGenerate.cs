@@ -75,16 +75,15 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Mã buổi học không hợp lệ.", "INVALID_SESSION");
         }
 
-        var topics = (input.Topics ?? [])
-            .SelectMany(topic => (topic ?? string.Empty).Split(
-                [',', ';'],
-                StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
-            .Where(topic => topic.Length > 0)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToList();
-        if (topics.Count == 0)
+        var topicsInput = (input.KnowledgeNodeIds ?? []).Where(id => id != Guid.Empty).Distinct().ToList();
+        if (topicsInput.Count == 0)
         {
-            throw new BadRequestException("Chủ đề không được để trống.", "INVALID_TOPICS");
+            throw new BadRequestException("Phải chọn ít nhất một nội dung kiến thức.", "INVALID_TOPICS");
+        }
+
+        if (input.TextbookSeriesId == Guid.Empty)
+        {
+            throw new BadRequestException("Bộ sách không hợp lệ.", "INVALID_TEXTBOOK_SERIES");
         }
 
         if (input.McqCount < 0 || input.EssayCount < 0 || input.TrueFalseCount < 0)
@@ -144,6 +143,20 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Khối lớp không khớp với buổi học đã chọn.", "INVALID_GRADE");
         }
 
+        if (curriculumCatalog is null)
+        {
+            throw new InvalidOperationException("Curriculum catalog is not configured.");
+        }
+
+        var selection = await curriculumCatalog.ResolveKnowledgeAsync(
+            input.SubjectId,
+            inputGradeStorage,
+            input.TextbookSeriesId,
+            topicsInput,
+            cancellationToken);
+        var topics = selection.Topics;
+        var chapter = selection.Chapter;
+
         var bucket = storageOptions.Value.BucketName;
         if (string.IsNullOrWhiteSpace(bucket))
         {
@@ -180,7 +193,6 @@ public sealed partial class AssignmentService
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         var outboxId = Guid.NewGuid();
-        var chapter = string.IsNullOrWhiteSpace(input.Chapter) ? null : input.Chapter.Trim();
         var aiCommand = new AssignmentGenerateAiCommand(
             SchemaVersion: AssignmentGenerateAiContract.SchemaVersion,
             MessageId: outboxId,
@@ -202,7 +214,7 @@ public sealed partial class AssignmentService
                     Medium: difficulty.Medium,
                     Hard: difficulty.Hard),
                 TotalScore: input.TotalScore,
-                Chapter: chapter));
+                Chapter: string.IsNullOrWhiteSpace(chapter) ? null : chapter));
 
         var outboxMessage = new OutboxMessage
         {

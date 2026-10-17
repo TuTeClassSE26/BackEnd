@@ -1,0 +1,308 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "hoa-hoc",
+  "grade": 8,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Phản ứng hoá học",
+      "lessons": [
+        {
+          "name": "Bài 2: Biến đổi vật lí và biến đổi hoá học",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nêu được khái niệm sự biến đổi vật lí, biến đổi hoá học."
+            },
+            {
+              "name": "Phân biệt được sự biến đổi vật lí, biến đổi hoá học. Đưa ra được ví dụ về sự biến đổi vật lí và sự biến đổi hoá học."
+            },
+            {
+              "name": "Tiến hành được một số thí nghiệm về sự biến đổi vật lí và biến đổi hoá học."
+            },
+            {
+              "name": "b. Năng lực chung"
+            },
+            {
+              "name": "+ Tự chủ và tự học: Chủ động, tích cực tìm hiểu các phương pháp và kĩ thuật học tập môn Khoa học tự nhiên."
+            },
+            {
+              "name": "+ Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+            },
+            {
+              "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Phản ứng hoá học và năng lượng trong các phản ứng hoá học",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nêu được khái niệm phản ứng hoá học, chất đầu và sản phẩm."
+            },
+            {
+              "name": "Nêu được sự sắp xếp khác nhau của các nguyên tử trong phân tử chất đầu và sản phẩm."
+            },
+            {
+              "name": "Chỉ ra được một số dấu hiệu chứng tỏ có phản ứng hoá học xảy ra."
+            },
+            {
+              "name": "Nêu được khái niệm và đưa ra được ví dụ về phản ứng toả nhiệt, thu nhiệt."
+            },
+            {
+              "name": "Trình bày được ứng dụng phổ biến của phản ứng toả nhiệt (đốt cháy than, xăng, dầu)."
+            },
+            {
+              "name": "b. Năng lực chung"
+            },
+            {
+              "name": "+ Tự chủ và tự học: Chủ động, tích cực tìm hiểu các phương pháp và kĩ thuật học tập môn Khoa học tự nhiên."
+            },
+            {
+              "name": "+ Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+            },
+            {
+              "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Định luật bảo toàn khối lượng và phương trình hoá học",
+          "knowledge": [
+            {
+              "name": "Tiến hành được thí nghiệm để chứng minh: Trong phản ứng hoá học, khối lượng được bảo toàn."
+            },
+            {
+              "name": "Phát biểu được định luật bảo toàn khối lượng"
+            },
+            {
+              "name": "Nêu được khái niệm phương trình hoá học và các bước lập phương trình hoá học."
+            },
+            {
+              "name": "Trình bày được ý nghĩa của phương trình hoá học."
+            },
+            {
+              "name": "Lập được sơ đồ phản ứng hoá học dạng chữ và phương trình hoá học (dùng công thức hoá học) của một số phản ứng hoá học cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Mol và tỉ khối của chất khí",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về mol (nguyên tử, phân tử)."
+            },
+            {
+              "name": "Tính được khối lượng mol (M); Chuyển đổi được giữa số mol (n) và khối lượng (m)."
+            },
+            {
+              "name": "Nêu được khái niệm thể tích mol của chất khí ở áp suất 1 bar và 25°C."
+            },
+            {
+              "name": "Sử dụng được công thức để chuyển đổi giữa số mol và thể tích chất khí ở điều kiện chuẩn: áp suất 1 bar ở 25 °C."
+            },
+            {
+              "name": "Nêu được khái niệm tỉ khối, viết được công thức tính tỉ khối của chất khí."
+            },
+            {
+              "name": "So sánh được chất khí này nặng hay nhẹ hơn chất khí khác dựa vào công thức tính tỉ khối."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Tính theo phương trình hoá học",
+          "knowledge": [
+            {
+              "name": "Tính được lượng chất trong phương trình hoá học theo số mol, khối lượng hoặc thể tích ở điều kiện 1 bar và 25 o C (đkc)."
+            },
+            {
+              "name": "Nêu được khái niệm hiệu suất của phản ứng và tính được hiệu suất của một phản ứng dựa vào lượng sản phẩm thu được theo lí thuyết và lượng sản phẩm thu được theo thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Nồng độ dung dịch",
+          "knowledge": [
+            {
+              "name": "Nêu được dung dịch là hỗn hợp lỏng đồng nhất của các chất đã tan trong nhau."
+            },
+            {
+              "name": "Nêu được định nghĩa độ tan của một chất trong nước, nồng độ phần trăm, nồng độ mol."
+            },
+            {
+              "name": "Tính được độ tan, nồng độ phần trăm, nồng độ mol theo công thức."
+            },
+            {
+              "name": "Tiến hành được thí nghiệm pha một dung dịch theo nồng độ cho trước."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Tốc độ phản ứng và chất xúc tác",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về tốc độ phản ứng (chỉ mức độ nhanh hay chậm của phản ứng hóa học)."
+            },
+            {
+              "name": "Trình bày được một số yếu tố ảnh hưởng đến tốc độ phản ứng và nêu được một số ứng dụng thực tế."
+            },
+            {
+              "name": "So sánh được tốc độ một số phản ứng hóa học."
+            },
+            {
+              "name": "Nêu được các yếu tố làm thay đổi tốc độ phản ứng."
+            },
+            {
+              "name": "Nêu được khái niệm chất xúc tác."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Một số hợp chất vô cơ. Thang pH",
+      "lessons": [
+        {
+          "name": "Bài 9: Acid",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm acid (tạo ra ion H + )"
+            },
+            {
+              "name": "Tiến hành được thí nghiệm của hydrochloric acid (làm đổi màu chất chỉ thị; phản ứng với kim loại), nêu và giải thích được hiện tượng xảy ra trong thí nghiệm (viết phương trình hóa học) và rút ra nhận xét về tính chất của acid."
+            },
+            {
+              "name": "Trình bày được một số ứng dụng của một số acid thông dụng"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Base",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm base (tạo ra ion OH - )"
+            },
+            {
+              "name": "Nêu được kiềm là các hydroxide tan tốt trong nước."
+            },
+            {
+              "name": "Tiến hành được thí nghiệm base là làm đổi màu chất chỉ thị, phản ứng với acid tạo muối, nêu và giải thích được hiện tượng và rút ra nhận xét về tính chất hóa học của base."
+            },
+            {
+              "name": "Tra được bảng tính tan để biết một số hydroxide cụ thể thuộc loại kiềm hoặc base không tan."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thang pH",
+          "knowledge": [
+            {
+              "name": "Nêu được thang pH, sử dụng pH để đánh giá độ acid – base của dung dịch."
+            },
+            {
+              "name": "Tiến hành được một số thí nghiệm đo pH (bằng giấy chỉ thị) một số loại thực phẩm (đồ uống, hoa quả…)."
+            },
+            {
+              "name": "Liên hệ được pH trong dạ dày, trong máu, trong nước mưa, trong đất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Oxide",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm oxide là hợp chất của oxygen với 1 nguyên tố khác."
+            },
+            {
+              "name": "Viết được một số phương trình hóa học tạo oxide từ kim loại/phi kim với oxygen, và phương trình hóa học khi cho:"
+            },
+            {
+              "name": "+ Oxide base tác dụng được với nước, dung dịch acid, oxide acid."
+            },
+            {
+              "name": "+ Oxide acid tác dụng được với nước, dung dịch base, oxit base."
+            },
+            {
+              "name": "Sự phân loại oxide theo khả năng phản ứng với acid/base (oxide acid, oxide base, oxide lưỡng tính và oxide trung tính)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Muối",
+          "knowledge": [
+            {
+              "name": "Khái niệm về muối (các muối thông thường là hợp chất được hình thành từ sự thay thế ion H + của acid bởi ion kim loại hoặc ion NH 4 + )."
+            },
+            {
+              "name": "Chỉ ra được một số muối tan và không tan từ bảng tính tan."
+            },
+            {
+              "name": "Trình bày được một số phương pháp điều chế muối."
+            },
+            {
+              "name": "Đọc tên một số loại muối thông dụng."
+            },
+            {
+              "name": "Tiến hành được thí nghiệm muối phản ứng với kim loại, với acid, với base, với muối; nêu và giải thích được hiện tượng xảy ra trong thí nghiệm (viết phương trình hoá học) và rút ra kết luận về tính chất hoá học của muối."
+            },
+            {
+              "name": "Mối quan hệ giữa acid, base, oxide và muối; rút ra được kết luận về tính chất hoá học của acid, base, oxide."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Phân bón hoá học",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Trình bày được vai trò của phân bón (một trong những nguồn bổ sung một số nguyên tố: đa lượng, trung lượng, vi lượng dưới dạng vô cơ và hữu cơ) đối với cây trồng."
+            },
+            {
+              "name": "+ Nêu được thành phần và tác dụng cơ bản của một số loại phân bón hoá học đối với cây trồng (phân đạm, phân lân, phân kali, phân N – P – K)."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên:"
+            },
+            {
+              "name": "+ Trình bày được ảnh hưởng của việc sử dụng phân bón hoá học (không đúng cách, không đúng liều lượng) đến môi trường của đất, nước và sức khoẻ của con người."
+            },
+            {
+              "name": "+ Đề xuất được biện pháp giảm thiểu ô nhiễm môi trường của phân bón."
+            },
+            {
+              "name": "b. Năng lực chung"
+            },
+            {
+              "name": "+ Tự chủ và tự học: Chủ động, tích cực tìm hiểu các phương pháp và kĩ thuật học tập môn Khoa học tự nhiên."
+            },
+            {
+              "name": "+ Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+            },
+            {
+              "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

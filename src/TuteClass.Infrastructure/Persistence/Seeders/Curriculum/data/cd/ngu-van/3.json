@@ -1,0 +1,1940 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 3,
+  "programLabel": "Tiếng Việt",
+  "chapters": [
+    {
+      "name": "Tuần 1",
+      "lessons": [
+        {
+          "name": "Chào năm học mới",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinhđịa phương dễ viết sai (là, nắng mới, lá cờ, năm xưa,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (hớn hở, tay bắt mặt mừng, ôm vai bá cổ, gióng giả,...)"
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Bài thơi miêu tả niềm vui của học sinh trong ngày khai trường)"
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yếu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác vui mừng, phấn khởi của các bạn nhỏ trong ngày khai trường."
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm."
+            }
+          ]
+        },
+        {
+          "name": "Lễ chào cờ đặc biệt",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( lễ , nắng, lớn, nhạc nền,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo cá dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn lớp 2"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Lễ chào cờ đặc biệt hướng về biển, đảo được tổ chức long trọng , thể hiện tình yêu tổ quốc và ý thức về chủ quyền biển đảo của Việt Nam."
+            },
+            {
+              "name": "Nhận biết cách sắp xếp ý theo trình tự thời gian."
+            },
+            {
+              "name": "Nhận biết tác dụng của dấu hai chấm; bước đầu biết sử dụng dấu hai chấm báo hiệu phần giải thích, liệt kê."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Yêu trường lớp, đất nước Việt Nam và biển đảo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 2",
+      "lessons": [
+        {
+          "name": "Bạn mới",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các tên riêng nước ngoài đã"
+            },
+            {
+              "name": "được phiên âm (4-i-a, Tét-su-ô) và các từ ngữ có âm, vần, thanh mà HS địa phương"
+            },
+            {
+              "name": "dễ viết sai, VD: lớp, khích lệ, nên, đến lượt, lúng túng, vào lớp, hành lang, ... (MB);"
+            },
+            {
+              "name": "thơ thẩn, khích lệ, một lần nữa, bức vẽ, hành lang, xôn xao,... (MT, MN)."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng/ phút. Đọc thầm nhanh hơn lớp 2."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài: thơ thẩn, khích lệ, quan sát, hành lang, bàn tán,..."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Mỗi một người có một điểm mạnh riêng mà người khác không có được, khi chơi với bạn nên hoà đồng và nhìn vào điểm mạnh của bạn để có thể học hỏi; không nên kì thị khi thấy bạn không giống mình."
+            },
+            {
+              "name": "Trả lời được các CH về nội dung bài."
+            },
+            {
+              "name": "Nhận biết các đoạn văn được sắp xếp theo trình tự thời gian."
+            },
+            {
+              "name": "Nhận biết tác dụng của dấu ngoặc kép: Dấu ngoặc kép được dùng để đánh dấu"
+            },
+            {
+              "name": "lời nói của nhân vật."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            }
+          ]
+        },
+        {
+          "name": "Mùa thu của em",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, VD: là, màu lá sen, rằm, lật trang vở,... (MB); con mắt, mở, xanh, màu lá sen, rước đèn, trang vớ... (MT, MN); ngắt nghỉ hơi đúng giữa các dòng…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, VD: là, màu lá sen, rằm, lật trang vở,... (MB); con mắt, mở, xanh, màu lá sen, rước đèn, trang vớ... (MT, MN); ngắt nghỉ hơi đúng giữa các dòng thơ, khổ thơ."
+            },
+            {
+              "name": "Tốc độ đọc khoảng 70 tiếng/phút. Đọc thầm nhanh hơn lớp 2,"
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của bài thơ: Tình cảm yêu mến của bạn nhỏ với vẻ đẹp của mùa thu – mùa bắt đầu năm học mới."
+            },
+            {
+              "name": "Luyện tập về dấu hai chấm."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Hiểu và biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 3",
+      "lessons": [
+        {
+          "name": "Nhớ lại buổi đầu đi học",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển năng lực ngôn ngữ:"
+            },
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, VD: lòng tôi, nao nức, tựu trường, trong sáng, nảy"
+            },
+            {
+              "name": "nở, rụt rè,... (MB); nảy nở, mỉm cười, quang đãng, âu yếm, bỡ ngỡ,... (MT, MN)."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 70 tiếng/phút. Đọc thầm nhanh hơn lớp 2."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài văn (Bài văn là những hồi tưởng đẹp của nhà văn Thanh Tịnh về buổi đầu ông được mẹ dắt tới trường)."
+            },
+            {
+              "name": "Biết các dấu hiệu để nhận ra đoạn văn trong bài văn."
+            },
+            {
+              "name": "1.2. Phát triển năng lực văn học:"
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "Biết chia sẻ với cảm giác bỡ ngỡ, rụt rè của nhân vật trong buổi đầu đi học."
+            }
+          ]
+        },
+        {
+          "name": "Con đã lớn thật rồi",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS lễ viết sai, VD: buồn thiu, nóng hổi, dịu dàng, cơm nóng, lặng im, xin lỗi, lớn ,... Ngắt nghỉ hơi đúng theo các dấu cấu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng/ phút…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS lễ viết sai, VD: buồn thiu, nóng hổi, dịu dàng, cơm nóng, lặng im, xin lỗi, lớn ,... Ngắt nghỉ hơi đúng theo các dấu cấu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng/ phút. Đọc thầm nhanh hơn lớp 2."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Trả lời được các CH về nội dung bài, Hiểu ý nghĩa của bài: Khi em ngoan, không hay giận dỗi và biết nhận ra lỗi của mình thì điều đó chứng tỏ em đã lớn."
+            },
+            {
+              "name": "Biết dùng dấu gạch ngang để đánh dấu lời nói trực tiếp của nhân vật trong đối thoại."
+            },
+            {
+              "name": "Biết nói đúng lượt lời trong đối thoại để thể hiện phép lịch sự."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích đối với các chỉ tiết hay trong câu chuyện."
+            },
+            {
+              "name": "+ Biết đặt tên khác cho câu chuyện."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 4",
+      "lessons": [
+        {
+          "name": "Giặt áo",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ trong bài, thanh mà học sinh địa phương dễ viết sai (giặt quần, giặt áo, rộn, chuối,...)."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (rộn, xà phòng, đốm,...)."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Khen bạn nhỏ ngoan, biết làm việc nhà; ca ngợi vẻ đẹp của công việc giặt quần áo."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Hiểu và biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác vui thích của bạn nhỏ khi làm được việc nhà, tự phục vụ minh và giúp đỡ cha mẹ."
+            },
+            {
+              "name": "+ Biết các dấu hiệu để nhận ra khổ thơ trong bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập làm văn",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng tên riêng Liu-xi-a, Cô-li-a và các từ ngữ có âm, vần, thanh mà HS dễ viết sai: đã nhiều lần, giúp đỡ, quả thật, thỉnh thoảng, chẳng lẽ,... Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Tốc độ đọc khoảng 70 tiếng/phút…",
+              "requirement": "Đọc trôi chảy toàn bài. Phát âm đúng tên riêng Liu-xi-a, Cô-li-a và các từ ngữ có âm, vần, thanh mà HS dễ viết sai: đã nhiều lần, giúp đỡ, quả thật, thỉnh thoảng, chẳng lẽ,... Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Tốc độ đọc khoảng 70 tiếng/phút. Đọc thầm nhanh hơn lớp 2."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong câu chuyện(khăn mùi soa, bí, viết lia lịa, ngắn ngủn). Trả lời được các CH về nội dung câu chuyện."
+            },
+            {
+              "name": "Hiểu ý nghĩa của câu chuyện: Học phải đi đôi với hành."
+            },
+            {
+              "name": "Biết cách dùng dấu ngoặc kép để đánh dấu lời nói trực tiếp của nhân vật."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Biết bảy tỏ sự yêu thích với hành động đẹp của nhân vật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 5",
+      "lessons": [
+        {
+          "name": "Con heo đất",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (rô bốt, lưng nó, tiền lẻ, mát lạnh,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (con heo đất, thấm thoắt, năn nỉ...)"
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài: Tình cảm thân thiết, gắn bó giữa bạn nhỏ và heo đất."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Nhận diện được bài văn xuôi kể chuyện."
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp"
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm."
+            }
+          ]
+        },
+        {
+          "name": "Thả diều",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài thơ. Phát âm đúng các từ ngữ trong bài."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (trong ngần, chơi vơi, Sông Ngân...)"
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài: Ca ngợi vẻ đẹp của những cánh diều; nói về niềm vui và những khát vọng đẹp mà trò chơi thả diều mang lại cho trẻ thơ."
+            },
+            {
+              "name": "Tiếp tục làm quen với biện pháp tu từ so sánh: nhận biết từ so sánh trong các"
+            },
+            {
+              "name": "hình ảnh so sánh."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp trong bài thơ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 6",
+      "lessons": [
+        {
+          "name": "Chú gấu Mi-sa",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển năng lực ngôn ngữ:"
+            },
+            {
+              "name": "HS đọc trôi chảy toàn bài."
+            },
+            {
+              "name": "Phát âm đúng các từ ngữ có âm, vần, thanh mà HS dễ viết sai."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng giữa các cụm từ, các câu."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài, trả lời được các câu hỏi về nội dung bài đọc."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Gấu bông Mi-sa tốt bụng, nhân hậu. Chú bỏ đi vì cô chủ không quý trọng đồ chơi nhưng lại quyết định ở lại nhà cậu bé nghèo đang ốm vì muốn mang lại niềm vui cho cậu bé vào ngày Giáng sinh."
+            },
+            {
+              "name": "HS nhận biết các từ ngữ chỉ sự vật; biết đặt câu với các từ ngữ đó."
+            },
+            {
+              "name": "1.2. Phát triển năng lực văn học:"
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích với nhân vật và hành động đẹp của nhân vật."
+            }
+          ]
+        },
+        {
+          "name": "Hai bàn tay em",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển năng lực ngôn ngữ"
+            },
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ, ngắt nghỉ hơi đúng sau mỗi dòng thơ và khổ thơ."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (ánh mai, siêng năng, giăng giăng, thủ thỉ)."
+            },
+            {
+              "name": "Hiểu nội dung từng câu thơ và ý nghĩa của bài thơ: Hai bàn tay là bạn của em. Hai bàn tay rất đẹp, rất dễ thương, rất có ích và đáng yêu."
+            },
+            {
+              "name": "Học thuộc lòng 3 khổ thơ đầu."
+            },
+            {
+              "name": "Nhận biết từ so sánh, trường hợp ẩn từ so sánh."
+            },
+            {
+              "name": "1.2. Phát triển năng lực văn học"
+            },
+            {
+              "name": "Nhận biết được bài thơ 4 chữ."
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích với một số từ ngữ hay hình ảnh đẹp, đặc biệt là hình ảnh so sánh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 7",
+      "lessons": [
+        {
+          "name": "Ngưỡng cửa",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (nơi ấy, lúc nào, xa tắp, ...)"
+            },
+            {
+              "name": "Biết ngắt nhịp đúng giữa các dòng thơ, nghỉ hơi đúng sau mỗi dòng thơ và giữa các khổ thơ."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Ngưỡng cửa là nơi thân quen với mọi người trong gia đình, là nơi chúng ta bắt đầu đến trường và đi xa hơn nữa."
+            },
+            {
+              "name": "Nhận biết từ ngữ có nghĩa giống nhau; đặt câu với những từ này."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết chia sẻ tình cảm yêu quý ngôi nhà và gia đình của mình."
+            }
+          ]
+        },
+        {
+          "name": "Cha sẽ luôn ở bên con",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh"
+            },
+            {
+              "name": "mà HS địa phương dễ viết sai: hỗn loạn, lặng đi, luôn, đáp lại, động đất, đã, giữa, sẽ, nữa, ... Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Tình yêu của người cha dành cho con và sự tin tưởng tuyệt"
+            },
+            {
+              "name": "đối của cậu bé đối với cha mình."
+            },
+            {
+              "name": "Trả lời được các CH về nội dung bài."
+            },
+            {
+              "name": "Nhận biết tác dụng của dấu chấm hỏi: Câu hỏi được dùng để hỏi về một điều chưa biết ."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 8",
+      "lessons": [
+        {
+          "name": "Quạt cho bà ngủ",
+          "knowledge": [
+            {
+              "name": "+ Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, VD: chích choè, vẫy, quạt, (MT, MN). Biết ngắt nhịp đúng giữa các dòng thơ; nghỉ hơi đúng sau mỗi dòng thơ và giữa các khổ thơ."
+            },
+            {
+              "name": "+ Hiểu nghĩa của các từ ngữ trong bài (ngẩn nắng, thìu thìu, lim dim,...). Hiểu nội dung và ý nghĩa của bài thơ (Tình cảm yêu thương, hiếu thảo của bạn nhỏ đổi với bà.)."
+            },
+            {
+              "name": "+ Biết đặt câu nói về hoạt động; ôn tập mẫu câu Ai làm gì?"
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết chia sẻ cảm giác yêu thương của bạn nhỏ với bà."
+            }
+          ]
+        },
+        {
+          "name": "Ba con búp bê",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai: bảo, hãy, gỗ, mũm mĩm, chắp, mảnh vải, ... . Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các CH về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Tình cảm giữa những người trong gia đình luôn là tình cảm đẹp nhất. Hiểu được tại sao gia đình lại được gọi là “mái ấm”."
+            },
+            {
+              "name": "Mở rộng vốn từ về gia đình,"
+            },
+            {
+              "name": "Ôn tập mẫu câu Ai làm gì?."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 9",
+      "lessons": [
+        {
+          "name": "Tuần 9",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 9."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 10",
+      "lessons": [
+        {
+          "name": "Bảy sắc cầu vồng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh mà HS địa phương dễ viết sai, VD: say sưa, lên tiếng, xanh lục, xanh lam, vi ô lết hiện lên... (MB); hoạ sĩ, phong cảnh, vẽ dở, nổi tiếng, tranh cãi, sắc biếc, vi ô lét, vut…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh mà HS địa phương dễ viết sai, VD: say sưa, lên tiếng, xanh lục, xanh lam, vi ô lết hiện lên... (MB); hoạ sĩ, phong cảnh, vẽ dở, nổi tiếng, tranh cãi, sắc biếc, vi ô lét, vut tạnh, rực rỡ,... (MT, MN). Ngắt nghỉ hơi đúng; bước đầu phân biệt được lời nhân vật trong đối thoại và lời người kể chuyện để đọc với giọng phủ hợp."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Hiếu nội dung và ý nghĩa của bải (mỗi"
+            },
+            {
+              "name": "người không nên kiêu căng, chi nghĩ đến riêng minh; cần đoàn kết, chan hoả để"
+            },
+            {
+              "name": "cùng làm cho nhau thêm đẹp và toả sáng trong cộng đồng)."
+            },
+            {
+              "name": "Biết mở rộng vốn tử ngữ i đặc điểm, bước đầu sử dụng từ chỉ đặc điểm của hoạt động trong câu; nắm được các từ có nghĩa giống nhau để sử dụng trong giao tiếp."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "Yêu thích những màu sắc, hình ảnh đẹp (về cầu vồng), những từ ngữ gợi tả,"
+            },
+            {
+              "name": "gợi cảm."
+            },
+            {
+              "name": "Cảm nhận được vẻ đẹp của tỉnh đoàn kết, yêu thương qua hình ảnh có ý nghĩa: cầu vồng."
+            }
+          ]
+        },
+        {
+          "name": "Bận",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS dễ phát âm sai và viết sai, VD: lịch, làm lửa, cấy lúa, thổi nấu,.. (MB); bận, chảy, vẫy gió, làm lửa, thổi nấu, vui nhỏ,.. (MT, MN)."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu nội dung bài thơ: Mọi người, mọi vật và cả em bé đều bận rộn làm những công việc có ích, đem niềm vui nhỏ góp vào cuộc đời chung."
+            },
+            {
+              "name": "Luyện tập nhận biết các từ đồng nghĩa, đặt được câu với từ đồng nghĩa; đặt và trả lời CH về vật hoặc người (trong câu có từ nêu đặc điểm của hoạt động)."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Biết bày tỏ thái độ yêu thích với những câu thơ có hình ảnh, giàu ý nghĩa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 11",
+      "lessons": [
+        {
+          "name": "Chia sẻ niềm vui",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh dễ viết sai (liên tục, đổ nát, sốt sắng, sắp xếp, trở ra, xúc động, niềm vui...)."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (thẫn thờ, sốt sắng, quyên góp, các tông,...)"
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của câu chuyện: Sự sẻ chia trong lúc khó khăn đáng trân quý và tấm lòng tốt bụng của người em."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết cảm nhận những chi tiết, hình ảnh chân thực trong truyện nói lên vẻ đẹp của tình yêu thương, chia sẻ của con người trong cộng đồng."
+            }
+          ]
+        },
+        {
+          "name": "Nhà rông",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (nhà rông, cao lớn, làng nào, vót nan, đan lát...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (cỏ tranh, bề thế, già làng, vót, nan...)"
+            },
+            {
+              "name": "Hiểu nội dung bài: Tả đặc điểm của nhà rông ở Tây nguyên và những sinh hoạt cộng đồng của người Tây nguyên gắn với nhà rông."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích những nét đẹp và độc đáo của nhà rông Tây nguyên."
+            },
+            {
+              "name": "+ Cảm nhận được tinh thần đoàn kết cộng đồng và bản sắc văn hóa của các dân tộc ở Tây Nguyên – Một biểu tượng của văn hóa dân tộc Việt Nam."
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 12",
+      "lessons": [
+        {
+          "name": "Ông Trạng giỏi tính toán",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (nể phục, sai lính, nặng, Việt Nam, mỗi, tóm tắt,...). Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Ca ngợi ông Lương Thế Vinh, vị Trạng Nguyên giỏi tính toán, đo lường, có đầu óc thực tế."
+            },
+            {
+              "name": "Nhận biết các từ có ý nghĩa trái ngược nhau."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yếu thích với các chi tiết hay trong câu chuyện."
+            }
+          ]
+        },
+        {
+          "name": "Cái cầu",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( xe lửa, lá tre, sâu, sắp, sang sông...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo cá dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn lớp 2"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Thể hiện tình yêu và niềm tự hào của một bạn nhỏ về người cha và chiếc cầu mà cha vừa bắc qua dòng sông sâu."
+            },
+            {
+              "name": "Tìm được ừ trái ngược nhau; đặt được câu với một trong các từ đó."
+            },
+            {
+              "name": "HTL 2 khổ thơ cuối."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "Biét chia sẻ với tình yêu và niềm tự hào của bạn nhỏ về người cha và chiếc cầu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 13",
+      "lessons": [
+        {
+          "name": "Người trí thức yêu nước",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển năng lực ngôn ngữ:"
+            },
+            {
+              "name": "Đọc thành tiếng trôi chảy câu chuyện. Phát âm đúng các từ ngữ có âm, vần dễ lẫn trong bài (rừng rậm, suối sâu, va li, nấm, pê-ni-xê-lin, sốt rét); ngắt nghỉ hơi đúng; bước đầu biết thể hiện tình cảm, cảm xúc qua giọng đọc."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài (trí thức, nấm pê-ni-xê-lin, gây, khổ công, nghiên cứu). Hiểu ý nghĩa của bài đọc: Ca ngợi tấm gương yêu nước, tinh thần làm việc hết mình và lòng dũng cảm của bác sĩ Đặng Văn Ngữ."
+            },
+            {
+              "name": "Nhận biết các từ ngữ chỉ thời gian (trả lời cho câu hỏi Khi nào?) trong bài đọc."
+            },
+            {
+              "name": "Biết thêm vốn từ ngữ về nghề nghiệp, hoạt động của nghề nghiệp đó."
+            },
+            {
+              "name": "1.2. Phát triển năng lực văn học"
+            },
+            {
+              "name": "Biết nêu nhận xét khái quát về nhân vật."
+            },
+            {
+              "name": "Biết sử dụng các từ ngữ chỉ nghề nghiệp, các từ chỉ hoạt động nghề nghiệp."
+            }
+          ]
+        },
+        {
+          "name": "Từ cậu bé làm thuê",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( làng , sản xuất sơn, giá rẻ, ,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo cá dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Ca ngợi tấm gương lao động sáng tạo, lòng yêu nước của ông Nguyễn Sơn Hà."
+            },
+            {
+              "name": "Nhận biết các từ ngữ chỉ địa điểm (trả lời cho CH Ở đâu?) trong bài đọc.."
+            },
+            {
+              "name": "Nhận biết tác dụng của dấu hai chấm; Biết sử dụng dấu hai chấm để báo hiệu bộ phận liệt kê."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Biết bày tỏ sự yêu thích với tấm gương lao động sáng tạo, lòng yêu nước của nhân vật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 14",
+      "lessons": [
+        {
+          "name": "Cùng vui chơi",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (đẹp lắm, nắng vàng, khắp nơi, bóng lá, bay lên, lộn xuống, ...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Học sinh chơi đá cầu trên sân trường; chơi thể thao cho khoẻ; chơi vui, học càng vui."
+            },
+            {
+              "name": "Mở rộng vốn từ: từ ngữ chỉ hoạt động( tìm từ ngữ chỉ hoạt động; đặt câu)"
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác vui vẻ, thoải mái của các bạn HS khi đang chơi đá cầu."
+            }
+          ]
+        },
+        {
+          "name": "Lời kêu gọi toàn dân tập thể dục",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( tức là, cả nước, nên làm,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Bác Hồ kêu gọi toàn dân tập thể dục để rèn luyện sức khoẻ, xây dựng đất nước."
+            },
+            {
+              "name": "Nhận biết được câu khiến."
+            },
+            {
+              "name": "Tìm được các cặp từ có nghĩa trái ngược nhau."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Hiểu nội dung và ý nghĩa câu Dân cường thì nước thịnh ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 15",
+      "lessons": [
+        {
+          "name": "Trong nắng chiều",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy bài thơ. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai: ruộng làng, ngồi lên, bắt lỗi, gió lốc, Pê-lê, no cỏ, giữa sân."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng ngắt nghỉ hơi đúng giữa các dòng thơ, khổ thơ."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài thơ : ( gôn, trọng tài, phản công , pê – lê, thủ môn )"
+            },
+            {
+              "name": "Hiểu nội dung bài thơ: Miêu tả cảnh các bạn nhỏ nông thôn chơi thể thao trên đồng ruộng. Cảm nhận được niềm vui của các bạn nhỏ và vẻ đẹp của nông thôn thanh bình."
+            },
+            {
+              "name": "Ôn luyện về câu khiến: Tìm được câu khiến; đặt được câu khiến."
+            },
+            {
+              "name": "Phát triển năng lực văn học"
+            },
+            {
+              "name": "+ Hiểu và biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác vui thích của bạn nhỏ khi được chơi bóng giữa đồng quê thanh bình."
+            }
+          ]
+        },
+        {
+          "name": "Người chạy cuối cùng",
+          "knowledge": [
+            {
+              "name": "Phát triển năng lực ngôn ngữ:"
+            },
+            {
+              "name": "+ Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS dễ"
+            },
+            {
+              "name": "viết sai: ma ra tông, diễn ra, nín thở, reo hò, ruy băng, động lực, ..."
+            },
+            {
+              "name": "+ Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Đọc các câu khiến, câu cảm với giọng phù hợp."
+            },
+            {
+              "name": "+ Hiểu nghĩa các từ ngữ trong câu chuyện: ma ra tông, tăng tốc, chật vật, phấn khích."
+            },
+            {
+              "name": "+ Trả lời được các CH về nội dung câu chuyện."
+            },
+            {
+              "name": "+ Hiểu ý nghĩa của câu chuyện: Có ý chí, có quyết tâm thì sẽ thành công."
+            },
+            {
+              "name": "+ Nhận biết các câu khiến trong bài đọc."
+            },
+            {
+              "name": "+ Hiểu được các hình ảnh so sánh trong bài đọc."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Biết bày tỏ sự yêu thích, khâm phục sự nỗ lực của nhân vật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 16",
+      "lessons": [
+        {
+          "name": "Tiếng đàn",
+          "knowledge": [
+            {
+              "name": "Phát triển năng lực ngôn ngữ"
+            },
+            {
+              "name": "+ Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vấn,"
+            },
+            {
+              "name": "thanh mà HS dễ viết sai: vi ô lông, nốt nhạc, hắt lên, ắc sê, nước mưa, tung"
+            },
+            {
+              "name": "lưới, lướt nhanh, sẫm màu, vũng nước,..."
+            },
+            {
+              "name": "+ Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa."
+            },
+            {
+              "name": "+ Hiểu nghĩa của các từ ngữ trong bải: lên dây, ác sê, dân chài"
+            },
+            {
+              "name": "+ Trả lời được các CH về nội dung bài."
+            },
+            {
+              "name": "+ Hiểu ý nghĩa của bài: Bài đọc miêu tả vẻ đẹp của tiếng đản và cảm xúc của bạn nhỏ khi chơi đàn."
+            },
+            {
+              "name": "+ Nhận biết và hoàn thành các hình ảnh so sánh (so sánh âm thanh với âm thanh)"
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bảy tỏ sự yêu thích đối với các chi tiết hay trong câu chuyện."
+            },
+            {
+              "name": "+ Cảm nhận được giá trị văn học của các hình ảnh so sánh."
+            }
+          ]
+        },
+        {
+          "name": "Ông lão nhân hậu",
+          "knowledge": [
+            {
+              "name": "Phát triển năng lực ngôn ngữ"
+            },
+            {
+              "name": "+ Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS dễ"
+            },
+            {
+              "name": "viết sai: chẳng lẽ, chậm rãi, lắng nghe, nổi tiếng"
+            },
+            {
+              "name": "+ Ngắt nghỉ hơi đúng giữa các cụm từ, các câu."
+            },
+            {
+              "name": "+ Đọc các câu khiến, câu cảm với giọng phù hợp."
+            },
+            {
+              "name": "+ Hiểu nghĩa các từ ngữ trong câu chuyện."
+            },
+            {
+              "name": "+ Trả lời được các CH về nội dung câu chuyện."
+            },
+            {
+              "name": "+ Hiểu ý nghĩa của câu chuyện: Những lời động viên xuất phát từ lòng nhân hậu có tác dụng to lớn đối với người khác."
+            },
+            {
+              "name": "+ Nhận biết các câu cảm trong bài đọc; biết đặt câu cảm."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Biết bày tỏ sự cảm động, ngưỡng mộ với lòng nhân hậu của nhân vật. Bước đầu nhận ra sự động viên của khán giả, thính giả, độc giả,... góp phần giúp nghệ sĩ thành công."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 17",
+      "lessons": [
+        {
+          "name": "Bàn tay cô giáo",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ phát âm sai (tia nắng, mặt nước, sóng lượn, màu nhiệm, điều lạ,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (thoắt, phô, màu nhiệm,...)"
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Bài thơ miêu tả cảnh cô giáo đang cắt dán tranh giấy. Sự khéo léo và tài năng của cô đã mang lại niềm vui cho các bạn học sinh)."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác ngạc nhiên, thán phục của các bạn nhỏ trước sự khéo léo của cô giáo và bức tranh đẹp mà cô tạo nên."
+            },
+            {
+              "name": "+ Nhận biết câu cảm, bước đầu biết đặt câu cảm để thể hiện sự ngạc nhiên, thích thú."
+            }
+          ]
+        },
+        {
+          "name": "Quà tặng chú hề",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( kì lạ, không nổi, lại có lúc, bay lên, dừng lại, hôm nọ,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn lớp 2."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài (mỏng manh, xiêu vẹo, ...). Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Bài đọc nói về niềm thích thú của bé Trang khi xem xiếc và lòng nhân hậu của cô bé."
+            },
+            {
+              "name": "Biết cách đặt và trả lời câu hỏi Vì sao?"
+            },
+            {
+              "name": "Biết cách đặt câu cảm để khen ngợi hoặc biểu hiện niềm vui."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Yêu nghệ thuật, yêu thương con người."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 18",
+      "lessons": [
+        {
+          "name": "Tuần 18",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 18."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 19",
+      "lessons": [
+        {
+          "name": "Trên hồ Ba Bể",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Trên hồ Ba Bể."
+            }
+          ]
+        },
+        {
+          "name": "Sông Hương",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển NL ngôn ngữ:"
+            },
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh ở địa phương dễ viết sai: xanh non, lung linh, trong lành, ...Ngắt nghỉ hơi đúng."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: sắc độ, Hương Giang, lụa đào, hoàng hôn, đặc ân , ... Hiểu nội dung và ý nghĩa của bài đọc: Ca ngợi vẻ đẹp thơ mộng, thanh bình của dòng sông Hương, một đặc ân của thiên nhiên dành cho Huế, thể hiện tình yêu của tác…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài: sắc độ, Hương Giang, lụa đào, hoàng hôn, đặc ân , ... Hiểu nội dung và ý nghĩa của bài đọc: Ca ngợi vẻ đẹp thơ mộng, thanh bình của dòng sông Hương, một đặc ân của thiên nhiên dành cho Huế, thể hiện tình yêu của tác giả đối với quê hương, đất nước."
+            },
+            {
+              "name": "Nhận biết hình ảnh so sánh: (sự vật với sự vật) và biết tạo hình ảnh so sánh."
+            },
+            {
+              "name": "1.2. Phát triển NL văn học:"
+            },
+            {
+              "name": "Cảm nhận được nghệ thuật miêu tả phong cảnh của tác giả qua việc sử dụng các từ chỉ màu sắc, các hình ảnh so sánh để làm nổi bật vẻ đẹp và sự biến đổi của dòng sông."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 20",
+      "lessons": [
+        {
+          "name": "Chợ nổi Cà Mau",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển năng lực ngôn ngữ"
+            },
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh"
+            },
+            {
+              "name": "học sinh dễ viết sai do ảnh hưởng của âm địa phương : chợ nổi, lúc bình minh lên, sóng nước, cầm lòng,... Ngắt nghỉ hơi đúng."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: chợ nổi, ghe, miệt vườn, xanh riết,"
+            },
+            {
+              "name": "khóm,..."
+            },
+            {
+              "name": "Hiểu được nội dung, ý nghĩa của bài đọc: Nói về những nét sinh động, độc đáo của chợ nổi Cà Mau và tình cảm của tác giả đối với vùng quê Nam bộ."
+            },
+            {
+              "name": "Nhận biết và sử dụng được phép so sánh sự vật với sự vật (so sánh vật và âm"
+            },
+            {
+              "name": "thanh), với cấu trúc so sánh có 3 yếu tố: sự vật 1 – từ so sánh – sự vật 2."
+            },
+            {
+              "name": "1.2. Phát triển năng lực văn học"
+            },
+            {
+              "name": "Cảm nhận được nghệ thuật sử dụng từ láy, từ chỉ màu sắc trong tả cảnh sinh hoạt của tác giả; cảm nhận vẻ đẹp tâm hồn, tình yêu đối với vùng quê Nam bộ của tác giả."
+            }
+          ]
+        },
+        {
+          "name": "Sự tích thành Cổ Loa",
+          "knowledge": [
+            {
+              "name": "1. Phát triển năng lực ngôn ngữ"
+            },
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng từ ngữ chứa âm vần khó do ảnh hưởng âm địa phương: lập nên, nước Âu Lạc, xâm lược, lại đổ sập xuống, lập đàn, chẳng bao lâu, Loa Thành,... . Ngắt nghỉ hơi cho đúng."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: thành Cổ Loa, An Dương Vương, Tần, đàn, phù hộ, lẫy nỏ,..."
+            },
+            {
+              "name": "Hiểu nội dung, ý nghĩa của bài: Giải thích nguồn gốc của thành Cổ Loa, nhắc nhở chúng ta nhớ về những người có công xây dựng và bảo vệ đất nước."
+            },
+            {
+              "name": "Biết tác dụng của dấu ngoặc kép; biết đặt câu có hình ảnh so sánh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 21",
+      "lessons": [
+        {
+          "name": "Sông quê",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai, VD: rộn rã, rộn rã, lắt lẻo, trong trẻo, tuổi hoa"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, chú ý các từ: xào sạt, nhã nhạc, lắt lẻo, lặng lờ, tuổi hoa. Hiểu nội dung và ý nghĩa của tuổi thơ: Dòng sông yên bình, tươi đẹp; tình cảm tha thiết của bạn nhỏ với dòng sông quê hương."
+            },
+            {
+              "name": "Nhận biết được các từ ngữ có nghĩa giống nhau trong bài thơ; biết đặt câu cảm để bày tỏ cảm xúc."
+            },
+            {
+              "name": "Cảm nhận được vẽ đẹp yên bình của dòng sông Quê và tình cảm bạn nhỏ dành cho dòng sông quê mình; bước đầu cảm nhận được giá trị gợi tả của những từ ngữ miêu tả âm thanh, hình ảnh trong bài thơ."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Cảm nhận vẻ đẹp bình yên của dòng sông quêvà tình yêu bạn nhỏ giành cho dòng sông quê mình; bước đầu cảm nhận được giá trị gợi tả của những từ ngữ miêu tả âm thanh, hình ảnh trong bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Hương làng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh, HS địa phương dễ viết sai: thoảng nhẹ, những, tưởng như, thơm mãi, chân đất, quen thuộc, đất quê, viên trứng cua, hít thở, quanh mâm, ngắt . Ngắt nghỉ hơi đúng theo các dấu…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh, HS địa phương dễ viết sai: thoảng nhẹ, những, tưởng như, thơm mãi, chân đất, quen thuộc, đất quê, viên trứng cua, hít thở, quanh mâm, ngắt . Ngắt nghỉ hơi đúng theo các dấu câu và theo ngữ nghĩa."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: mộc mạc, chân đất , đượm, ... trả lời được các câu hỏi về nội dung bài. Hiểu được nội dung, ý nghĩa cảu bà: Vẽ đẹp của làng quê hiện lên qua mùi hương quen thuộc, giản dị, mộc mạc nhưng nồng nàn và tình cảm sâu…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài, VD: mộc mạc, chân đất , đượm, ... trả lời được các câu hỏi về nội dung bài. Hiểu được nội dung, ý nghĩa cảu bà: Vẽ đẹp của làng quê hiện lên qua mùi hương quen thuộc, giản dị, mộc mạc nhưng nồng nàn và tình cảm sâu sắc của tác giả đối với thô quê."
+            },
+            {
+              "name": "Nhận biết và sử dụng được pháp tu từ so sánh ( so sánh hoạt động với hoạt động)"
+            },
+            {
+              "name": "Hiểu nghệ thuật sử dụng từ ngữ gợi tả , gợi cảm trong miêu tả Hương làng của tác giả; cảm nhận vẻ đẹp tâm hồn, tình yêu quê hương, làng xóm của tác giả."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 22",
+      "lessons": [
+        {
+          "name": "Làng em",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai: làng em, nằm lặng lẽ, dáng lúa, lưỡi liềm, lao xao, lầy lội, cần ăng ten, muốn hát, ... Ngắt nghỉ hơi đúng theo các dấu câu và theo ngữ nghĩa."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: sông Diêm, ăng ten, ... Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu được nội dung, ý nghĩa của bài: Bài thơ nói về ngôi làng nên thơ, khang trang, hiện đại và cảm xúc của bạn nhỏ rất vui sướng, yêu quý ngôi làng của mình."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "Cảm nhận được cái hay của việc sử dụng hình ảnh so sánh và các cặp từ có nghĩa trái ngược nhau trong bài; cảm nhận được tình cảm vui sướng, yêu quý làng mình của bạn nhỏ trong bài."
+            }
+          ]
+        },
+        {
+          "name": "Phép mầu trên sa mạc",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng từ phiên âm tên riêng nước ngoài I-xra-en, các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai: núi đá, nước, xen lẫn, phép mầu, khắc nghiệt, kĩ thuật, nhỏ giọt, phát triển, phủ xanh, xen giữa, xuất khẩu thuỷ sản…",
+              "requirement": "Đọc trôi chảy toàn bài. Phát âm đúng từ phiên âm tên riêng nước ngoài I-xra-en, các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai: núi đá, nước, xen lẫn, phép mầu, khắc nghiệt, kĩ thuật, nhỏ giọt, phát triển, phủ xanh, xen giữa, xuất khẩu thuỷ sản...Ngắt nghỉ hơi đúng theo các dấu câu và theo ngữ nghĩa."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: I-xra-en, sa mạc, thuỷ sản, thu nhập"
+            },
+            {
+              "name": "bình quân,... Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Trí thông minh và sự sáng tạo đã giúp người I-xra-en chiến thắng thiên nhiên khắc nghiệt, tạo nên những cánh đồng xanh tốt, những trang trại thuỷ sản trù phú trên sa mạc khô cằn, đưa I-xra-en trở thành một nước giàu mạnh."
+            },
+            {
+              "name": "Mở rộng vốn từ về nông thôn. Nhận biết và sử dụng được bộ phận trả lời cho câu hỏi Bằng gì?."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Cảm nhận được sự diệu kì trong thành quả lao động của người dân I-xra-en qua các chi tiết đối lập nhau trong văn bản (giữa những khắc nghiệt của thiên nhiên và thành quả tuyệt vời như phép mầu của người dân)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 23",
+      "lessons": [
+        {
+          "name": "Phố phường Hà Nội",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai: Long Thành, rành rành, Hàng Giày, Hàng Lờ, Hàng Nón, thật là, rủ nhau, chẳng sai, Mã Vĩ, Hàng Giày, trải xem, cũng xinh, …Ngắt nghỉ hơi đúng."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: Long Thành, rành rành, trải, ..."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài ca dao: Ca ngợi sự phong phú, đa dạng của của phố phường Hà Nội, thể hiện nét đẹp văn hoá của Thủ đô."
+            },
+            {
+              "name": "Củng cố cách viết tên riêng Việt Nam."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với cách tạo nên một bài thơ (ghép tên các phố của Hà Nội)."
+            },
+            {
+              "name": "+ Biết thể hiện ý kiến của em để nói về điều mình thích trong bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Những tấm chân tình",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh HS dễ viết sai: trở lại, không lăn nổi, nắng chói chang, nhiêu đó,mưa rào, rả rích, chủ quán, vẫy tay, loay hoay, nhiều lần nữa. Ngắt nghỉ hơi đúng theo các dấu câu và theo n…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh HS dễ viết sai: trở lại, không lăn nổi, nắng chói chang, nhiêu đó,mưa rào, rả rích, chủ quán, vẫy tay, loay hoay, nhiều lần nữa. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: tấm chân tình, choáng ngợp, hủ tiếu,"
+            },
+            {
+              "name": "tô, nhen, trông nhau, nhiêu... Trả lời được các CH về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Những ấn tượng đẹp của tác giả khi đến với Thành phố Hồ Chí Minh, đặc biệt là ấn tượng về cách sống chân tình của con người nơi đây."
+            },
+            {
+              "name": "Nhận biết các câu có sử dụng từ bằng. Biết đặt câu bày tỏ cảm xúc về một nội dung của bài đọc."
+            },
+            {
+              "name": "Phát triển năng lực văn học: Biết bày tỏ sự yêu thích đối với các câu văn"
+            },
+            {
+              "name": "hay, hình ảnh đẹp trong văn bản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 24",
+      "lessons": [
+        {
+          "name": "Trận bóng trên đường phố",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy câu chuyện. Phát âm đúng cac từ ngữ khó trong bài, ví dụ: giây lát, sững lại, lần này, xích lô, cái lưng, xin lỗi (MB); cánh trái, sút, vỉa hè, lảo đảo, khuỵu xuống, xích tới ,...(MT, MN)."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Biết thể hiện tình cảm, cảm xúc qua giọng đọc."
+            },
+            {
+              "name": "Hiểu những từ ngữ khó (bấm, cánh phải, dốc bóng, đứng tuổi, ...)"
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Không được chơi bóng ở đường phố vì nguy hiểm cho bản thân và những người đi đường; phải tôn trọng luật giao thông; tôn trọng luật lệ, quy tắc chung của cộng đồng."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Nhận biết được những chi tiết và rút ra được ý nghĩa của câu chuyện."
+            },
+            {
+              "name": "+ Hiểu cảm xúc của nhân vật trong câu chuyện."
+            },
+            {
+              "name": "+ Tự rút ra được bài học cho bản thân."
+            }
+          ]
+        },
+        {
+          "name": "Con kênh xanh giữa lòng thành phố",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng các từ khó (Ví dụ: Xơ-un, 1977, 2003, 6km) Từ ngữ có âm, vần, thanh HS dễ viết sai. (Ví dụ: là, nặng, làm sống lại, dòng nước,...(MB), rất thanh bình, đã từng, dỡ, đường dẫn nước thải, chuyển đi, hưởng, vẻ đẹp, thiê…",
+              "requirement": "Đọc trôi chảy toàn bài. Phát âm đúng các từ khó (Ví dụ: Xơ-un, 1977, 2003, 6km) Từ ngữ có âm, vần, thanh HS dễ viết sai. (Ví dụ: là, nặng, làm sống lại, dòng nước,...(MB), rất thanh bình, đã từng, dỡ, đường dẫn nước thải, chuyển đi, hưởng, vẻ đẹp, thiên nhiên (MT,MN)."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Biết thể hiện tình cảm, cảm xúc qua giọng đọc."
+            },
+            {
+              "name": "Hiểu những từ ngữ khó (cống hoá, đường cao tốc, ...) . Trả lời được các câu hỏi về nội dung bài đọc."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Ca ngợi những việc làm thiết thực của con người để góp phần làm cho môi trường sống thêm xanh, sạch, đẹp."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết trình bày bài viết có tính logic, hệ thống (ví dụ theo diễn biến thời gian)"
+            },
+            {
+              "name": "+ Biết thể hiện suy nghĩ của bản thân về một vấn đề gợi ra văn bản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 25",
+      "lessons": [
+        {
+          "name": "Rừng gỗ quý",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển năng lực ngôn ngữ"
+            },
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần HS dễ đọc sai: ông lão, nàng tiên, nào ngờ, quay lại, nằn nì, túp lều, gieo trồng, đồi trọc,.... Ngắt nghỉ hơi đúng giữa các cụm từ, các câu."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài đọc: nằn nì, đồi trọc."
+            },
+            {
+              "name": "Trả lời được các câu hỏi về nội dung bài đọc."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Khuyên mọi người trồng cây gây rừng."
+            },
+            {
+              "name": "Trả lời được câu hỏi Để làm gì?; đặt được câu khiến."
+            },
+            {
+              "name": "1.2. Phát triển năng lực văn học: Biết bày tỏ sự yêu thích những chi tiết thú vị và những hình ảnh đẹp trong bài đọc."
+            }
+          ]
+        },
+        {
+          "name": "Bên ô cửa đá",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển năng lực ngôn ngữ"
+            },
+            {
+              "name": "Đọc thành tiếng trôi chảy bài thơ. Phát âm đúng các từ ngữ trong bài có âm, vần, HS địa phương dễ đọc sai: leo dốc, lảnh lót, nắng lên, bao la, đỏ lửa,.. ngắt nghỉ hơi đúng giữa các dòng thơ, khổ thơ."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài thơ: Nói về vẻ đẹp yên bình, cuộc sống bình dị của bà con bản Mông và tình yêu của bạn HS người Mông dành cho bản mình."
+            },
+            {
+              "name": "Ôn luyện về câu: câu kể và câu cảm."
+            },
+            {
+              "name": "1.2. Phát triển năng lực văn học"
+            },
+            {
+              "name": "Hiểu và biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp. Hiểu và biết bày tỏ sự đồng cảm với tình yêu quê hương của bạn nhỏ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 26",
+      "lessons": [
+        {
+          "name": "Hội đua ghe ngo",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (ghe ngo, lễ hội, hằng năm, lướt nhanh, sặc sỡ, phum, sóc, hiệu lệnh,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Tốc dộc đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (phum, sóc, hạ thuỷ, tay đua,...)."
+            },
+            {
+              "name": "Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài: Mỗi dân tộc anh em đều có những phong tục, nét đẹp văn hoá cần trân trọng và gìn giữ."
+            },
+            {
+              "name": "Luyện tập: Đặt và trả lời câu hỏi Để làm gì?"
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết bày tỏ sự thích thú với những điều thú vị, độc đáo ở hội đua ghe ngo."
+            }
+          ]
+        },
+        {
+          "name": "Nhớ Việt Bắc",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. (nắng, thắt lưng, mơ nở, đan nón, sợi giang, rừng phách, lùng, luỹ sắt,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo cá dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn lớp 2"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài (đèo, chuốt, giang, phách,...). Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ; ca ngợi vẻ đẹp của thiên nhiên và con người Việt Bắc."
+            },
+            {
+              "name": "Biết dùng dấu hai chấm để đánh dấu phần liệt kê."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số câu thơ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết chia sẻ những cảm nhận tốt đẹp về đất và người Việt Bắc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 27",
+      "lessons": [
+        {
+          "name": "Tuần 27",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 27."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 28",
+      "lessons": [
+        {
+          "name": "Chú hải quân",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai, VD: nắng gió, trập trùng, lá cờ, mai này,... (MB); đảo nhỏ, biển trời, mỉm cười, dạt dào, sóng vỗ, bão tổ, tàu thuyền, giữ yên,... (MT, MN)."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: hải quân, trập trùng, chơi vơi, dạt dào, hiên ngang,... Hiểu nội dung và ý nghĩa của bài thơ: ca ngợi chú hải quân luôn hiên ngang, bất chấp mọi khó khăn để bảo vệ biển đảo của Việt Nam."
+            },
+            {
+              "name": "Ôn luyện về câu (câu cảm), về dấu câu (dấu hai chấm, dấu chấm than, dấu ngoặc kép)."
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích với một số câu thơ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "Biết chia sẻ tình cảm yêu mến đối với chú hải quân và ước mơ được giữ yên biển quê hương như chú."
+            }
+          ]
+        },
+        {
+          "name": "Hai Bà Trưng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn truyện. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai: thuở xưa, dân lành, thủ lạ, lòng dân, Mê Linh, chỉ lớn, giành lại, non sông, lập mưu, Luy Lâu, lần lượt,... (MB); thuở xưa, giỏi võ nghệ, tin dữ, trẩy quân…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn truyện. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai: thuở xưa, dân lành, thủ lạ, lòng dân, Mê Linh, chỉ lớn, giành lại, non sông, lập mưu, Luy Lâu, lần lượt,... (MB); thuở xưa, giỏi võ nghệ, tin dữ, trẩy quân, ẩn hiện, sụp đổ,... (MT, MN). Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Thể hiện giọng đọc phù hợp với nhân vật."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong truyện, VD: nhà Hản, đô hộ, Luy Lâu, trầy quân, giáp phục, lưu danh,... Trả lời được các CH về nội dung bài. Hiểu ý nghĩa câu chuyện: ca ngợi tinh thần bất khuất chống giặc ngoại xâm của Hai Bà Trưng và nhân dân ta. Qua…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong truyện, VD: nhà Hản, đô hộ, Luy Lâu, trầy quân, giáp phục, lưu danh,... Trả lời được các CH về nội dung bài. Hiểu ý nghĩa câu chuyện: ca ngợi tinh thần bất khuất chống giặc ngoại xâm của Hai Bà Trưng và nhân dân ta. Qua chú thích về nhà Hán, hiểu giặc ngoại xâm ở bài đọc này là một triều đại ở Trung Quốc ngày xưa."
+            },
+            {
+              "name": "Tìm các tên người, tên địa lí trong bài; biết quy tắc viết tên người, tên địa lí Việt Nam."
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích đối với các chi tiết hay trong câu chuyện."
+            },
+            {
+              "name": "Hiểu thông điệp trong lời nói của nhân vật, biết chia sẻ suy nghĩ của bản thân"
+            },
+            {
+              "name": "với người khác."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 29",
+      "lessons": [
+        {
+          "name": "Trận đánh trên không",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy câu chuyện. Đọc đúng từ ngữ : Mích, 12 cây số, công kích, vòng kính ngắm,kim khí, mi ca... Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai( lóa nắng, lộ rõ, dãy núi, lởm chởm, bay là là, đốm lửa đỏ…",
+              "requirement": "Đọc thành tiếng trôi chảy câu chuyện. Đọc đúng từ ngữ : Mích, 12 cây số, công kích, vòng kính ngắm,kim khí, mi ca... Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai( lóa nắng, lộ rõ, dãy núi, lởm chởm, bay là là, đốm lửa đỏ, ngoằn ngoèo,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng; giọng đọc nhanh gọn, mạnh mẽ."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài, VD. Mích, cây (cây số), công kích, mảnh kim khi..."
+            },
+            {
+              "name": "Hiểu nội dung bài đọc: kể về một trận đánh trên cao, chiếc máy bay Mích của ta đã hạ gục máy bay Mỹ khiến các phi công Mỹ phải nhảy đủ.Bài đọc giới thiệu một mặt trận đặc biệt mặt trận trên cao ."
+            },
+            {
+              "name": "Ôn luyện về dấu hai chấm (đánh dấu phần giải thích), dấu gạch ngang (đánh"
+            },
+            {
+              "name": "dấu lời nói trực tiếp)."
+            },
+            {
+              "name": "Phát triển năng lực văn học"
+            },
+            {
+              "name": "+ Hiểu và biết bày tỏ lòng tự hào về tinh thần yêu nước và những chiến thắng hào hùng của nhân dân ta trong công cuộc chiến đấu bảo vệ đất nước."
+            }
+          ]
+        },
+        {
+          "name": "Ở lại với chiến khu",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển năng lực ngôn ngữ:"
+            },
+            {
+              "name": "Đọc trôi chảy toàn bài."
+            },
+            {
+              "name": "Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ nói và viết sai."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng; thể hiện giọng đọc phù hợp lời kể và lời nhân vật."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài, trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Ca ngợi tinh thần yêu nước, không quản ngại khó khăn, gian khổ của các chiến sĩ nhỏ tuổi trong cuộc kháng chiến chống thực dân Pháp trước đây ."
+            },
+            {
+              "name": "Nhận biết câu khiến, biết chuyển câu kể thành câu khiến. Phân tích được hình"
+            },
+            {
+              "name": "ảnh so sánh."
+            },
+            {
+              "name": "1.2. Phát triển năng lực văn học:"
+            },
+            {
+              "name": "Biết bày tỏ tình cảm xúc động, khâm phục tinh thần yêu nước của các chiến sĩ"
+            },
+            {
+              "name": "nhỏ tuổi trong câu chuyện."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 30",
+      "lessons": [
+        {
+          "name": "Một mái nhà chung",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai, VD: lợp, xanh, lá, sâu, lòng, trong, tròn, chung, riêng, rực rỡ,... (MB); đất, biếc, xanh, nghiêng, đỏ, rực rỡ, bảy,... (MT, MN). Ngắt nghỉ hơi đún…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai, VD: lợp, xanh, lá, sâu, lòng, trong, tròn, chung, riêng, rực rỡ,... (MB); đất, biếc, xanh, nghiêng, đỏ, rực rỡ, bảy,... (MT, MN). Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. (dím, gấc, cầu vồng )"
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Mỗi vật, mỗi người có cuộc sống riêng nhưng đều có mái nhà chung là bầu trời và ngôi nhà chung là Trái Đất. Hãy yêu và giữ gìn mái nhà chung, ngôi nhà chung của tất cả chúng ta."
+            },
+            {
+              "name": "Sắp xếp được các từ ngữ vào các nhóm thích hợp."
+            },
+            {
+              "name": "Đặt được 1 câu nói lên những việc cần làm để Trái Đất thực sự là ngôi nhà"
+            },
+            {
+              "name": "chung hạnh phúc của mọi người."
+            },
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần,"
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết yêu và giữ gìn mái nhà chung, ngôi nhà chung của tất cả chúng ta."
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm."
+            }
+          ]
+        },
+        {
+          "name": "Chuyện của ông Biển",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai, VD: khai thiên lập địa, đất liền, năm, lên đường, rì rầm, reo lên, sản vật, nảy nở,... (MB); khai thiên lập địa, đất liền, suốt đêm ngày, gió mát, mỗi năm, th…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai, VD: khai thiên lập địa, đất liền, năm, lên đường, rì rầm, reo lên, sản vật, nảy nở,... (MB); khai thiên lập địa, đất liền, suốt đêm ngày, gió mát, mỗi năm, thải, nảy nở,... (MT, MN). Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: lúc khai thiên lập địa, sản vật, tấn, cứu tinh,... Trả lời được các câu hỏi về nội dung bài. Hiểu ý nghĩa của bài: không xả rác bẩn, góp phần bảo vệ môi trường."
+            },
+            {
+              "name": "Biết lựa chọn cách đề nghị, cách bày tỏ cảm xúc."
+            },
+            {
+              "name": "Hiểu ý nghĩa của các câu cảm trong bài đọc."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            },
+            {
+              "name": "+ Biết lựa chọn cách đề nghị, cách bày tỏ cảm xúc."
+            },
+            {
+              "name": "+ Hiểu ý nghĩa của các câu cảm trong bài đọc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 31",
+      "lessons": [
+        {
+          "name": "Em nghĩ về Trái Đất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Em nghĩ về Trái Đất."
+            }
+          ]
+        },
+        {
+          "name": "Những bậc đá chạm mây",
+          "knowledge": [
+            {
+              "name": "1.1. Phát triển năng lực ngôn ngữ"
+            },
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai: Hồng Lĩnh, yên lành, lên núi, lắc đầu, năm lần, ... Ngắt nghỉ hơi đúng giữa các cụm từ, các câu."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài đọc, VD: cổ, đảm đương, truông, núi Hồng Lĩnh,.. Trả lời được các câu hỏi về nội dung bài đọc."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: giải thích sự ra đời và tên gọi của Truông Ghép; ca ngợi ý chí, lỏng quyết tâm và tấm lòng vì cộng đồng của cố Đương. Đây còn là bài học ý nghĩa về việc con người biết dựa vào thiên nhiên và cải tạo thiên nhiên để có cuộc sống…",
+              "requirement": "Hiểu ý nghĩa của bài đọc: giải thích sự ra đời và tên gọi của Truông Ghép; ca ngợi ý chí, lỏng quyết tâm và tấm lòng vì cộng đồng của cố Đương. Đây còn là bài học ý nghĩa về việc con người biết dựa vào thiên nhiên và cải tạo thiên nhiên để có cuộc sống tốt."
+            },
+            {
+              "name": "Biết sử dụng câu hỏi Vì sao? Để hỏi đáp với bạn."
+            },
+            {
+              "name": "Biết đặt câu cảm."
+            },
+            {
+              "name": "1.2. Phát triển năng lực văn học"
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích những chi tiết thú vị và những hình ảnh đẹp trong bài đọc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 32",
+      "lessons": [
+        {
+          "name": "Cu-ba tươi đẹp",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (rẽ, sáng, lụa, ngọt lịm, nông trại,...)"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng và đọc đúng nhịp thơ 7 tiếng (4 – 3, 2 – 2 – 3). Tốc độ đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (Cu-ba, mai mốt, e,...)"
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Ca ngợi thiên nhiên Cu-ba tươi đẹp và bày tỏ tình cảm với đất nước Cu-ba."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Yêu thích những hình ảnh đẹp, những từ ngữ gợi tả, gợi cảm trong đoạn thơ."
+            },
+            {
+              "name": "+ Cảm nhận được những hình ảnh đẹp về đất nước Cu-ba và tình cảm yêu quý, gắn bó của nhà thơ với đất nước Cu-ba anh em."
+            }
+          ]
+        },
+        {
+          "name": "Gặp gỡ ở Lúc-xăm-bua",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Chú ý đọc đúng các tên riêng nước ngoài và"
+            },
+            {
+              "name": "từ ngữ phiên âm: Lúc-xăm-bua, Mô-ni-ca, Giết-xá-ca, In-tơ-nét; các từ ngữ có âm, vần, thanh HS dễ viết sai: lần lượt, tơ rưng, xích lô, trò chơi, lưu luyến, hoa lệ,..."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa; biết đọc phân biệt lời kế có xen lời nhân vật trong câu chuyện."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Kể lại cuộc gặp gỡ thú vị, đầy bất ngờ của đoàn cán bộ"
+            },
+            {
+              "name": "Việt Nam với học sinh trường tiểu học ở Lúc-xăm-bua thể hiện tình hữu nghị, đoàn kết giữa các dân tộc."
+            },
+            {
+              "name": "Luyện tập về cách viết tên riêng người nước ngoài; biết viết tên riêng người"
+            },
+            {
+              "name": "nước ngoài qua bài tập thực hành vận dụng."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Cảm nhận được các chi tiết thể hiện thái độ thân thiện, tình cảm yêu mềm"
+            },
+            {
+              "name": "quý trọng của các bạn thiếu nhi Lúc-xăm-bua đối với thiếu nhi Việt Nam và đìn"
+            },
+            {
+              "name": "tộc Việt Nam."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 33",
+      "lessons": [
+        {
+          "name": "Một kì quan",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ là tên riêng nước ngoài: Phnôm Pênh, Ăng-co, Ăng-co Vát, Ăng-co Thom, Bay-on, Cam-pu-chia, nói lên, niềm, kiến trúc,"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng và đọc đúng nhịp thơ 7 tiếng (4 – 3, 2 – 2 – 3). Tốc độ đọc khoảng 70 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Ca ngợi vẻ đẹp của khu di tích Ăng-co ở nước bạn Cam-pu-chia."
+            },
+            {
+              "name": "Biết viết hoa tên địa lí nước ngoài."
+            },
+            {
+              "name": "Xác định được trình tự miêu tả của bài văn: nội dung của bài văn được sắp xếp theo trình tự không gian."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Nhận diện được bài văn miêu tả cảnh vật."
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            }
+          ]
+        },
+        {
+          "name": "Nhập gia tùy tục",
+          "knowledge": [
+            {
+              "name": "Đọc rõ ràng, rành mạch, trôi chảy toàn bài. Phát âm đúng các tên riêng nước ngoài: Bru-nây, Ban-đa Xê-ri Bi-ga-oan; các từ ngữ: từ chối, tay trái, làm việc này, ..."
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng giữa các cụm từ, các câu."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong văn bản thông tin. Nắm được một số tập tục của"
+            },
+            {
+              "name": "người dân Bru-nây. Trả lời được các câu hỏi về nội dung bài."
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Nói về những tục lệ thú vị thể hiện văn hoá độc đáo của người dân Vương quốc Bru-nây; khuyên chúng ta tôn trọng phong tục tập quán của người dân những nơi chúng ta đến thăm."
+            },
+            {
+              "name": "Tìm được các câu khiến trong bài. Biết đặt câu khiến thể hiện lời khuyên, lời"
+            },
+            {
+              "name": "đề nghị."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số chi tiết hay, hình ảnh có ý nghĩa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 34",
+      "lessons": [
+        {
+          "name": "Bác sĩ Y-éc-xanh",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ dễ lẫn, VD: nghiên cứu, là ủi, thổ lộ, im lặng, vì trùng, toa, bị ẩn, băn khoăn, mãi mãi, vỡ vụn, … Ngắt nghỉ hơi đúng. Biết đọc phân biệt lời nhân vật và lời người kể chuyện với ngữ điệu phù…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ dễ lẫn, VD: nghiên cứu, là ủi, thổ lộ, im lặng, vì trùng, toa, bị ẩn, băn khoăn, mãi mãi, vỡ vụn, … Ngắt nghỉ hơi đúng. Biết đọc phân biệt lời nhân vật và lời người kể chuyện với ngữ điệu phù hợp."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài, VD: ngưỡng mộ, dịch hạch, nhiệt đới, toa hạng ba, bí ẩn, ..."
+            },
+            {
+              "name": "Hiểu ý nghĩa câu chuyện: ca ngợi lẽ sống cao đẹp của bác sĩ Y-éc- xanh: sống để yêu thương và giúp đỡ đồng loại; sẵn sàng gắn bỏ cuộc đời với mảnh đất Nha Trang nói riêng và Việt Nam nói chung."
+            },
+            {
+              "name": "Hiểu và biết sử dụng dấu hai chấm để báo hiệu bộ phận giải thích trong câu."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Hiểu và biết bày tỏ sự yêu thích với những chi tiết cảm động, lời nói hay của bác sĩ Y-éc-xanh trong câu chuyện."
+            },
+            {
+              "name": "+ Biết chia sẻ với những suy nghĩ mộc mạc, chân thành của người bác sĩ có lẽ sống cao đẹp."
+            }
+          ]
+        },
+        {
+          "name": "Người hồi sinh di tích",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng tên riêng nước ngoài, các từ ngữ có âm, vần, thanh HS dễ viết sai. Ngắt nghỉ hơi đúng ở các câu dài."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Trả lời được các câu hỏi về nội dung bài đọc."
+            },
+            {
+              "name": "Hiểu nội dung bài: Kiến trúc sư Ka-dichcó công lớn trong việc hồi sinh nhiều di tích lịch sử của Việt Nam, góp phần để thế giới công nhận những di tích ấy là Di sản văn hoá thế giới và trở thành những điểm du lịch nổi tiếng trong và ngoài nước."
+            },
+            {
+              "name": "Nhận biết được các chi tiết chân thực, hấp dẫn, có giá trị thuyết phục về địa điểm, sự kiện và con người nói đến trong bài văn."
+            },
+            {
+              "name": "Luyện tập về so sánh: biết đặt câu có hình ảnh so sánh."
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ thái độ yêu quý, tự hào về các di tích lịch sử đất nước."
+            },
+            {
+              "name": "+ Cảm nhận được niềm say mê giữ gìn di sản thế giới và hết lòng với đất nước Việt Nam của kiến trúc sư Ka-dích."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 35",
+      "lessons": [
+        {
+          "name": "Ôn tập cuối năm",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng (HTL) của HS. HS đọc trôi chảy, đạt tốc độ 80 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ đã HTL trong học kì 2."
+            },
+            {
+              "name": "Tìm và đặt được câu với từ đồng nghĩa. Chọn được từ có nghĩa trái ngược với từ đã cho để hoàn thành một số thành ngữ, tục ngữ"
+            },
+            {
+              "name": "Phát triển năng lực văn học:"
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

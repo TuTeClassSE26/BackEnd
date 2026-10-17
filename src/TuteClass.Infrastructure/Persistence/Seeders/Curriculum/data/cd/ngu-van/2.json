@@ -1,0 +1,54 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 2,
+  "programLabel": "Tiếng Việt",
+  "chapters": [
+    {
+      "name": "Đọc hiểu văn bản",
+      "lessons": [
+        {
+          "name": "Văn bản thơ và truyện",
+          "knowledge": [
+            {
+              "name": "Nhân vật và sự việc",
+              "requirement": "Nêu được nhân vật, sự việc chính của văn bản đã học."
+            }
+          ]
+        },
+        {
+          "name": "Từ ngữ",
+          "knowledge": [
+            {
+              "name": "Nghĩa của từ",
+              "requirement": "Giải nghĩa được từ ngữ quen thuộc trong bài đọc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Viết và nói",
+      "lessons": [
+        {
+          "name": "Viết đoạn văn ngắn",
+          "knowledge": [
+            {
+              "name": "Câu kể",
+              "requirement": "Viết được đoạn văn ngắn 3 đến 5 câu kể một việc đã làm."
+            }
+          ]
+        },
+        {
+          "name": "Kể chuyện",
+          "knowledge": [
+            {
+              "name": "Kể theo tranh",
+              "requirement": "Kể được câu chuyện theo tranh, có mở đầu và kết thúc."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "vat-ly",
+  "grade": 11,
+  "programLabel": "Vật lí",
+  "chapters": [
+    {
+      "name": "Chương 1: Dao động",
+      "lessons": [
+        {
+          "name": "Bài 1: Dao động điều hoà",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm đơn giản tạo ra được dao động và mô tả được một số ví dụ đơn giản về dao động tự do."
+            },
+            {
+              "name": "Vận dụng được các khái niệm: biên độ, chu kì, tần số, tần số góc, độ lệch pha để mô tả dao động điều hoà."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Mô tả dao động điều hoà",
+          "knowledge": [
+            {
+              "name": "Nêu được các khái niệm: li độ, biên độ, chu kì, tần số, tàn số góc, pha ban đầu, độ lệch phatrong dao động điều hoà."
+            },
+            {
+              "name": "Nêu được mồi liên hệ giữa chu kì, tần số, tần số góc trong dao động điều hòa."
+            },
+            {
+              "name": "Sử dụng đồ thị, phân tích và thực hiện phép tính cần thiết đề xác định được: các đại lượng đặc trưng và pha ban đầu trong dao động điều hoà."
+            },
+            {
+              "name": "Biết cách xác định độ lệch pha giữa hai dao động điều hòa cùng chu kì."
+            },
+            {
+              "name": "Từ phương trình dao động điều hòa có thể xác định được các đại lượng đặc trưng của dao động điều hòa và vẽ được đồ thị li độ - thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+          "knowledge": [
+            {
+              "name": "Viết được phương trình vận tốc và phương trình gia tốc của một vật dao động điều hòa."
+            },
+            {
+              "name": "Nhận biết được đồ thị của vận tốc và gia tốc theo thời gian là đường hình sin. Vận tốc của vật dao động sớm pha π 2 so với li độ, còn gia tốc của vật dao động ngược pha so với li độ."
+            },
+            {
+              "name": "Vẽ được đồ thị của vận tốc – thời gian; đồ thị của gia tốc – thời gian."
+            },
+            {
+              "name": "Nêu được các đặc điểm của gia tốc trong dao động điều hòa: véc tơ gia tốc luôn hướng về vị trí cân bằng và có độ lớn tỉ lệ với độ lớn của li độ. Tại vị trí cân bằng, gia tốc của vật bằng 0, còn tại vị trí biên gia tốc của vật có độ lớn cực đại."
+            },
+            {
+              "name": "Nêu được các đặc điểm của vận tốc trong dao động điều hòa: véc tơ vận tốc luôn cùng hướng với vật dao động. Tại vị trí cân bằng, vận tốc của vật có độ lớn cực đại, tại vị trí biên, vận tốc bằng 0."
+            },
+            {
+              "name": "Vận dụng được các phương trình vận tốc và gia tốc, sử dụng được đồ thị mô tả dao động điều hòa để suy ra các đại lượng vận tốc, gia tốc trong dao động điều hòa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Bài tập về dao động điều hoà",
+          "knowledge": [
+            {
+              "name": "Vận dụng được các khái niệm: biên độ, chu kì, tần số, tần số góc, độ lệch pha để mô tả dao động điều hoà."
+            },
+            {
+              "name": "Sử dụng đồ thị, phân tích và thực hiện phép tính cần thiết để xác định được: độ dịch chuyển, vận tốc và gia tốc trong dao động điều hoà."
+            },
+            {
+              "name": "Vận dụng được các phương trình về li độ và vận tốc, gia tốc của dao động điều hoà."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+          "knowledge": [
+            {
+              "name": "Biết được công thức tính động năng, thế năng, cơ năng trong dao động điều hoà"
+            },
+            {
+              "name": "Biết được sự chuyển hoá năng lượng trong dao động điều hoà."
+            },
+            {
+              "name": "Vận dụng được các công thức tính động năng, thế năng, cơ năng con lắc lò xo, con lắc đơn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+          "knowledge": [
+            {
+              "name": "Nêu được những đặc điểm của dao động tắt dần, cưỡng bức, hiện tượng cộng hưởng."
+            },
+            {
+              "name": "Nêu điều kiện để xảy ra hiện tượng cộng hưởng. Nêu ví dụ về tầm quan trọng của hiện tượng cộng hưởng."
+            },
+            {
+              "name": "Giải thích nguyên nhân dao động tắt dần"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Bài tập về sự chuyển hoá năng lượng trong dao động điều hoà",
+          "knowledge": [
+            {
+              "name": "Phân tích được sự chuyển hóa qua lại giữa động năng và thế năng trong quá trình dao động của vật dao động điều hòa."
+            },
+            {
+              "name": "Viết được các đại lượng: vận tốc; gia tốc; động năng; thế năng; năng lượng của vật dao động điều hòa và mối liên hệ giữa các đại lượng này khi biết phương trình dao động của vật."
+            },
+            {
+              "name": "Vận dụng được các kiến thức về sự chuyển hóa giữa động năng và thế năng trong dao động điều hòa để giải mốt số bài tập về dao động của con lắc đơn và con lắc lò xo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Sóng",
+      "lessons": [
+        {
+          "name": "Bài 8: Mô tả sóng",
+          "knowledge": [
+            {
+              "name": "Phát biểu được định nghĩa sóng cơ"
+            },
+            {
+              "name": "Phát biểu được định nghĩa các khái niệm liên quan đến: tốc độ truyền sóng, tần số, chu kì, bước sóng, pha."
+            },
+            {
+              "name": "Nếu được các đặc trưng của sóng như: biên độ, chu kì, tần số, bước sóng và năng lượng truyền sóng,…"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+          "knowledge": [
+            {
+              "name": "Nêu được định nghĩa sóng ngang, sóng dọc."
+            },
+            {
+              "name": "Nêu được quá trình truyền năng lượng bởi sóng."
+            },
+            {
+              "name": "Giải thích được một số tính chất sóng âm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Thực hành: Đo tần số của sóng âm",
+          "knowledge": [
+            {
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, đo được tần số của sóng âm bằng dụng cụ thực hành."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Sóng điện từ",
+          "knowledge": [
+            {
+              "name": "Biết được sóng điện từ là gì, thang sóng điện từ là gì."
+            },
+            {
+              "name": "Biết được sóng điện từ là sóng ngang."
+            },
+            {
+              "name": "Hiểu được sự khác nhau về bước sóng (hay tần số) của các loại sóng điện từ dẫn đến sự khác nhau về tính chất và công dụng của chúng."
+            },
+            {
+              "name": "Biết được dải bước sóng, tính chất cơ bản, nguồn phát, ứng dụng của ánh sáng nhìn thấy, tia hồng ngoại, tia tử ngoại, sóng vô tuyến, tia Rơn ghen, tia gamma."
+            },
+            {
+              "name": "Nhận biết được các loại bức xạ trong thang sóng điện từ dựa vào bước sóng hoặc tần số của nó."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Giao thoa sóng",
+          "knowledge": [
+            {
+              "name": "Mô tả được hiện tượng giao thoa ánh sáng trên mặt nước và tiến hành thí nghiệm Y-âng về giao thoa ánh sáng."
+            },
+            {
+              "name": "Viết được các công thức cho vị trí của các vân sáng, tối và cho khoảng vân I, xác định bước sóng."
+            },
+            {
+              "name": "Nhớ được giá trị phỏng chưng của bước sóng ứng với vài màu thông dụng: đỏ, vàng, lục…."
+            },
+            {
+              "name": "Nêu được điều kiện để xảy ra hiện tượng giao thoa ánh sáng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Sóng dừng",
+          "knowledge": [
+            {
+              "name": "Mô tả được hiện tương sóng dừng trên một sợi dây và nêu được điều kiện để có sóng dừng."
+            },
+            {
+              "name": "Giải thích được hiện tượng sóng dừng ."
+            },
+            {
+              "name": "Nêu và viết được điều kiện để có sóng dừng trên một sợi dây trong trường hợp có hai đầu cố định và dây có một đầu cố định , một đầu tự do ."
+            },
+            {
+              "name": "Giải thích được sự tạo thành sóng dừng trong một số loại nhạc cụ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Bài tập về sóng",
+          "knowledge": [
+            {
+              "name": "Từ phương trình sóng hoặc đồ thị mô tả hình ảnh của sóng tại một thời điểm xét. Xác định được các đại lượng bước sóng , biên độ, tần số, tốc độ, cường độ sóng và mô tả được tính chất chuyển động của một số phần tử sóng cho trước."
+            },
+            {
+              "name": "Vận dụng được biểu thức v= λ.f = λ/T"
+            },
+            {
+              "name": "Vận dụng được các biểu thức i = λ D a , x s = k λ D a , x t = ( k + 0 , 5 ) λ D a cho giao thoa ánh sáng qua hai khe hẹp."
+            },
+            {
+              "name": "Vận dụng được điều kiện để có sóng dừng trên dây xác định các đại lượng v,f, λ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Thực hành: Đo tốc độ truyền âm",
+          "knowledge": [
+            {
+              "name": "Thông qua bài thực hành học sinh ôn lại kiến thức về sóng dừng, sóng dừng trong cột khí; các kiến thức liên quan về tốc độ, tần số và bước sóng cũng nhiư mối liên hệ gẵ các dại lượng."
+            },
+            {
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, đo được tốc độtruyền âm bằng dụng cụ thực hành."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Điện trường",
+      "lessons": [
+        {
+          "name": "Bài 16: Lực tương tác giữa hai điện tích",
+          "knowledge": [
+            {
+              "name": "Trả lời được các câu hỏi: Có cách nào đơn giản để phát hiện xem 1 vật có bị nhiễm điện hay không. Điện tích là gì? Điện tích điểm là gì? Có mấy loại điện tích? Tương tác giữa các điện tích xảy ra như thế nào?"
+            },
+            {
+              "name": "Phát biểu được định luật Cu-lông và vận dụng định luật đó để giải được những bài tập đơn giản về cân bằng của hệ điện tích."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Khái niệm điện trường",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm điện trường, tính chất cơ bản của điện trường, định nghĩa cường độ điện trường."
+            },
+            {
+              "name": "Nêu được cách phát hiện sự tồn tại của điện trường."
+            },
+            {
+              "name": "Xác định các đặc điểm của véc tơ cường độ điện trường và đơn vị đo."
+            },
+            {
+              "name": "Xác định công thức điện trường của 1 điện tích điểm. Phát biểu được nguyên lí chồng chất điện trường."
+            },
+            {
+              "name": "Nhận biết, vẽ và nêu đặc điểm của điện phổ của một điện tích hoặc điện phổ của hai điện tích đặt gần nhau."
+            },
+            {
+              "name": "Giải quyết được các bài toán liên quan đến điện trường cơ bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Điện trường đều",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm điện trường đều"
+            },
+            {
+              "name": "Sử dụng biểu thức E=U/d, tính được cường độ của điện trường đều giữa hai bản phẳng nhiễm điện đặt song song."
+            },
+            {
+              "name": "Xác định được lực tác dụng lên điện tích đặt trong điện trường đều."
+            },
+            {
+              "name": "Thảo luận để mô tả được tác dụng của điện trường đều lên chuyển động của điện tích bay vào điện trường đều theo phương vuông góc với đường sức và nêu được ví dụ về ứng dụng của hiện tượng này."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Thế năng điện",
+          "knowledge": [
+            {
+              "name": "Nắm được kiến thức về công của lực điện, kiến thức thế năng của một điện tích trong điện trường đều và trong điện trường bất kỳ."
+            },
+            {
+              "name": "Viết được công thức tính công của lực điện khi điện trường làm di chuyển điện tích trong điện trường đều và trong điện trường bất kỳ."
+            },
+            {
+              "name": "Viết được biểu thức thế năng của một điện tích trong điện trường đều và trong điện trường bất kỳ."
+            },
+            {
+              "name": "Vận dụng được các công thức liên hệ giữa công và thế năng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Điện thế",
+          "knowledge": [
+            {
+              "name": "Nêu được điện thế tại 1 điểm đặc trưng cho điện trường tại điểm đó về thế năng và xác định bằng công dịch chuyển một điện tích dương từ vô cực về điểm đó."
+            },
+            {
+              "name": "Nêu được đơn vị đo của điện thế."
+            },
+            {
+              "name": "Biết được mối liên hệ giữa điện thế tại 2 điểm và hiệu điện thế giữa hai điểm đó."
+            },
+            {
+              "name": "Vận dụng được mối liên hệ giữa thế năng với điện thế; V = A/q; mối liên hệ giữa cường độ điện trường với điện thế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Tụ điện",
+          "knowledge": [
+            {
+              "name": "Nêu được nguyên tắc cấu tạo của tụ điện."
+            },
+            {
+              "name": "Phát biểu định nghĩa điện dung của tụ điện và nhận biết được đơn vị đo điện dung."
+            },
+            {
+              "name": "Nêu được công thức tính năng lượng của tụ điện."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Dòng điện mạch điện",
+      "lessons": [
+        {
+          "name": "Bài 22: Cường độ dòng điện",
+          "knowledge": [
+            {
+              "name": "Biết được cường độ dòng điện là một đại lượng đặc trưng cho tác dụng mạnh, yếu của dòng điện."
+            },
+            {
+              "name": "Viết được công thức tính cường độ dòng điện."
+            },
+            {
+              "name": "Biết được biểu thức liên hệ giữa cường độ dòng điện trong dây dẫn kim loại với mật độ hạt mang điện, tốc độ dịch chuyển có hướng của các hạt mang điện."
+            },
+            {
+              "name": "Vận dụng được các công thức liên quan đến cường độ dòng điện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Điện trở. Định luật Ôm",
+          "knowledge": [
+            {
+              "name": "Định nghĩa được điện trở, đơn vị đo điện trở và nêu được các nguyên nhân chính gây ra điện trở."
+            },
+            {
+              "name": "Vẽ phác và thảo luận được về đường đặc trưng I - U của vật dẫn kim loại ở nhiệt độ xác định."
+            },
+            {
+              "name": "Mô tả được sơ lược ảnh hưởng của nhiệt độ lên điện trở của đèn sợi đốt, điện trở nhiệt (thermistor)."
+            },
+            {
+              "name": "Phát biểu được định luật Ohm cho vật dẫn kim loại."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Nguồn điện",
+          "knowledge": [
+            {
+              "name": "Biết được nguồn điện là gì? Vì sao nguồn điện có thể tạo ra dòng điện. Biết được điều kiện để duy trì dòng điện."
+            },
+            {
+              "name": "Biết được khái niệm, ký hiệu suất điện động, HS viết được công thức tính suất điện động hiểu được các đại lượng trong công thức ."
+            },
+            {
+              "name": "HS biết được ảnh hưởng của điện trở trong của nguồn điện lên hiệu điện thế giữa hai cực của nguồn , viết được cộng thức tính SĐĐ của nguồn điện theo độ giảm thế và HĐT giữa hai cực của nguồn."
+            },
+            {
+              "name": "Vận dụng được các công thức của SĐĐ của nguồn điện và HĐT."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Năng lượng và công suất điện",
+          "knowledge": [
+            {
+              "name": "Biết được năng lượng điện là điện năng tiêu thụ."
+            },
+            {
+              "name": "Biết được năng lượng điện chuyển hóa thành các dạng năng lượng nào trong các dụng cụ và thiết bị điện."
+            },
+            {
+              "name": "Viết được công thức tính năng lượng điện và công suất điện."
+            },
+            {
+              "name": "Vận dụng được các công thức của năng lượng điện và công suất điện trong các thiết bị điện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Thực hành: Đo suất điện động và điện trở trong của pin điện hoá",
+          "knowledge": [
+            {
+              "name": "Biết cách khảo sát sự phụ thuộc của hiệu điện thế U giữa 2 đầu đoạn mạch chứa nguồn điện vào cường độ dòng điện I chạy trong đoạn mạch đó bằng cách đo các giá trị tương ứng của U, I và vẽ được đồ thị U=f(I) đưới dạng 1 đường thẳng để nghiệm lại định lu…",
+              "requirement": "Biết cách khảo sát sự phụ thuộc của hiệu điện thế U giữa 2 đầu đoạn mạch chứa nguồn điện vào cường độ dòng điện I chạy trong đoạn mạch đó bằng cách đo các giá trị tương ứng của U, I và vẽ được đồ thị U=f(I) đưới dạng 1 đường thẳng để nghiệm lại định luật Ôm đối với đoạn mạch chứa nguồn điện: U= E -Ir."
+            },
+            {
+              "name": "Biết cách khảo sát sự phụ thuộc của cường độ dòng điện I chạy trong mạch kín vào điện trở R của mạch ngoài bằng cách đo các giá trị tương ứng của I, R và vẽ được đồ thị y = 1 I = f ( R ) dưới dạng 1 đường thẳng để nghiệm lại định luật Ôm đối với toàn m…",
+              "requirement": "Biết cách khảo sát sự phụ thuộc của cường độ dòng điện I chạy trong mạch kín vào điện trở R của mạch ngoài bằng cách đo các giá trị tương ứng của I, R và vẽ được đồ thị y = 1 I = f ( R ) dưới dạng 1 đường thẳng để nghiệm lại định luật Ôm đối với toàn mạch: I = E R + r"
+            },
+            {
+              "name": "Biết cách lựa chọn phương án thí nghiệm để tiến hành khảo sát các quan hệ phụ thuộc giữa các đại lượng U, I hoặc I, R trong các định luật Ôm nêu trên. Từ đó có thể xác định chính xác giá trị suất điện động E và điện trở trong r của 1 pin điện hóa theo…",
+              "requirement": "Biết cách lựa chọn phương án thí nghiệm để tiến hành khảo sát các quan hệ phụ thuộc giữa các đại lượng U, I hoặc I, R trong các định luật Ôm nêu trên. Từ đó có thể xác định chính xác giá trị suất điện động E và điện trở trong r của 1 pin điện hóa theo phương pháp vôn-ampe (tức là phương pháp dùng vôn kế đo HĐT và dùng ampe kế đo cường độ dòng điện để khảo sát các tính chất và hiện tượng vật lí)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

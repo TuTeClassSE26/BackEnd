@@ -1,0 +1,54 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 6,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Truyện và ký",
+      "lessons": [
+        {
+          "name": "Truyện đồng thoại và truyện ngụ ngôn",
+          "knowledge": [
+            {
+              "name": "Nhân vật và bài học",
+              "requirement": "Nêu được bài học từ nhân vật và tình huống trong truyện."
+            }
+          ]
+        },
+        {
+          "name": "Ký",
+          "knowledge": [
+            {
+              "name": "Người kể và sự thật",
+              "requirement": "Phân biệt được yếu tố người thật, việc thật trong ký."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thơ và tiếng Việt",
+      "lessons": [
+        {
+          "name": "Thơ lục bát, thơ bốn chữ",
+          "knowledge": [
+            {
+              "name": "Vần và nhịp",
+              "requirement": "Chỉ ra được vần, nhịp và cảm xúc chủ đạo của bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Từ vựng",
+          "knowledge": [
+            {
+              "name": "Nghĩa tường minh",
+              "requirement": "Giải thích được nghĩa của từ ngữ then chốt trong văn bản."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
