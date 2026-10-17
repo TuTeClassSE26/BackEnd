@@ -51,6 +51,7 @@ public sealed class ExceptionHandlingMiddleware(
     {
         var (statusCode, title, code, errors) = exception switch
         {
+            StemVisualValidationException visual => (422, visual.Message, visual.Code, (IDictionary<string, string[]>?)null),
             ValidationException validationException => (
                 (int)HttpStatusCode.BadRequest,
                 "Validation failed",
@@ -122,11 +123,13 @@ public sealed class ExceptionHandlingMiddleware(
             title,
             code,
             errors,
+            currentBindings = (exception as ConflictException)?.CurrentBindings,
+            issues = (exception as StemVisualValidationException)?.Issues,
             traceId
         };
 
         await context.Response.WriteAsync(
-            JsonSerializer.Serialize(payload),
+            JsonSerializer.Serialize(payload, new JsonSerializerOptions(JsonSerializerDefaults.Web)),
             context.RequestAborted);
     }
 

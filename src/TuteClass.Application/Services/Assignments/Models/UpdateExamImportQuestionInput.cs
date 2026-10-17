@@ -7,7 +7,9 @@ public sealed record UpdateExamImportQuestionInput(
     int? OrderIndex,
     string? Explanation,
     IReadOnlyList<UpdateExamImportChoiceInput> Choices,
-    string? Rubric = null);
+    string? Rubric = null,
+    int? ExpectedQuestionVersion = null,
+    string? ExpectedSnapshotHash = null);
 
 public sealed record UpdateExamImportChoiceInput(
     Guid? OptionId,

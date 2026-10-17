@@ -123,6 +123,38 @@ public sealed class AssignmentServiceTests
         result[0].Session!.SessionId.Should().Be(sessionId);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("Hàm số")]
+    public async Task GetTeacherAssignmentsByClassAsync_MapsLessonTitle(string title)
+    {
+        var lessonId = Guid.NewGuid();
+        var assignment = new Assignment
+        {
+            AssignmentId = Guid.NewGuid(),
+            ClassId = _classId,
+            Title = "Bài tập",
+            Session = new ClassSession
+            {
+                SessionId = Guid.NewGuid(),
+                Lesson = new Lesson { LessonId = lessonId, Title = title }
+            }
+        };
+        _assignmentRepositoryMock
+            .Setup(repository => repository.GetTeacherAssignmentsByClassAsync(_classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherAssignmentListQueryResult(
+                [assignment], 0,
+                new Dictionary<Guid, TeacherAssignmentAttemptStats>(),
+                new Dictionary<Guid, Guid>()));
+
+        var result = await _service.GetTeacherAssignmentsByClassAsync(_classId);
+
+        result.Should().ContainSingle();
+        result[0].Session!.Lesson!.LessonId.Should().Be(lessonId);
+        result[0].Session!.Lesson!.Title.Should().Be(string.IsNullOrWhiteSpace(title) ? null : title);
+    }
+
     [Fact]
     public async Task GetTeacherAssignmentsByClassAsync_MapsImportJobIdWhenLinked()
     {

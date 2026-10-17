@@ -812,6 +812,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<int>("OrderIndex")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("PublishedQuestionVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PublishedSnapshotHash")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("PublishedVisualOperationId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("QuestionType")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -1404,6 +1413,92 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("Grades", (string)null);
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ReviewQuestionIdentity", b =>
+                {
+                    b.Property<Guid>("QuestionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ApprovedOperationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AssignmentJobId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ConcurrencyToken")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("CurrentVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("GenerationHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<int>("NextVisualVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SourceSequence")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("VisualId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("QuestionId");
+
+                    b.HasIndex("AssignmentJobId", "SourceSequence")
+                        .IsUnique();
+
+                    b.ToTable("ReviewQuestionIdentity");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ReviewQuestionRevision", b =>
+                {
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("QuestionVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("EditedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("HashProfile")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("RawQuestionJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SnapshotHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("SnapshotJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SnapshotRefJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("VerificationStatus")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("QuestionId", "QuestionVersion");
+
+                    b.ToTable("ReviewQuestionRevision");
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.StudentAnswer", b =>
                 {
                     b.Property<Guid>("AnswerId")
@@ -1534,6 +1629,141 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasFilter("\"IsDeleted\" = false");
 
                     b.ToTable("StudentAnswerAttachments", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.VisualCandidate", b =>
+                {
+                    b.Property<Guid>("OperationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ApprovedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ManifestJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ManifestRefJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("OutputRefJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("RejectedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("RejectedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("RemovedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("RemovedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("OperationId");
+
+                    b.ToTable("VisualCandidate");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.VisualOperation", b =>
+                {
+                    b.Property<Guid>("OperationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AssignmentJobId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ConcurrencyToken")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ConfigurationJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("DeadlineAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("HashProfile")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Necessity")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Policy")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("QuestionVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RequestHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SnapshotHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("SourceSequence")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TerminalHash")
+                        .HasColumnType("text");
+
+                    b.Property<string>("TerminalJson")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("VisualId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("VisualJobId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("VisualVersion")
+                        .HasColumnType("integer");
+
+                    b.HasKey("OperationId");
+
+                    b.HasIndex("IdempotencyKey")
+                        .IsUnique();
+
+                    b.HasIndex("VisualJobId")
+                        .IsUnique();
+
+                    b.HasIndex("QuestionId", "QuestionVersion");
+
+                    b.HasIndex("VisualId", "VisualVersion")
+                        .IsUnique();
+
+                    b.ToTable("VisualOperation");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Audit.ActivityLog", b =>
@@ -5085,6 +5315,24 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Submission");
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ReviewQuestionIdentity", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.ExamImportJob", null)
+                        .WithMany()
+                        .HasForeignKey("AssignmentJobId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ReviewQuestionRevision", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.ReviewQuestionIdentity", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.StudentAnswer", b =>
                 {
                     b.HasOne("TuteClass.Domain.Entities.Assignments.AssignmentAttempt", "Attempt")
@@ -5120,6 +5368,24 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Answer");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.VisualCandidate", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.VisualOperation", null)
+                        .WithOne()
+                        .HasForeignKey("TuteClass.Domain.Entities.Assignments.VisualCandidate", "OperationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.VisualOperation", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.ReviewQuestionRevision", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId", "QuestionVersion")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Audit.ActivityLog", b =>

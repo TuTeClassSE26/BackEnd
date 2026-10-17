@@ -42,6 +42,7 @@ public static class DependencyInjection
         services.AddScoped<ICurriculumCatalog, CurriculumCatalogService>();
         services.AddScoped<ITuitionService, TuitionService>();
         services.AddScoped<IMaterialService, MaterialService>();
+        services.AddScoped<IStemVisualService, StemVisualService>();
         services.AddScoped<AssignmentService>();
         services.AddScoped<IAssignmentService>(sp => sp.GetRequiredService<AssignmentService>());
         services.AddScoped<IQuestionBankService, QuestionBankService>();

@@ -1,4 +1,18 @@
 {
+  "StemVisual": {
+    "Enabled": false,
+    "ProfilesAccepted": false,
+    "Policy": "auto",
+    "HashProfile": "stem-snapshot-draft-1",
+    "StorageProfileId": "stem-private-v1",
+    "AllowedPrefix": "stem-visual/",
+    "DeadlineMinutes": 10,
+    "MaxArtifactBytes": 10485760,
+    "UrlExpiryMinutes": 10,
+    "RendererVersion": "1",
+    "ConfigVersion": "1",
+    "AcceptedTemplates": {}
+  },
   "Logging": {
     "LogLevel": {
       "Default": "Debug",
@@ -86,5 +100,29 @@
     "ConsumerPrefetchCount": 10,
     "ConsumerReconnectDelaySeconds": 5,
     "Enabled": true
+  },
+  "StemVisual": {
+    "Enabled": true,
+    "ProfilesAccepted": true,
+    "Policy": "auto",
+    "HashProfile": "stem-snapshot-draft-1",
+    "StorageProfileId": "stem-private-v1",
+    "AllowedPrefix": "stem-visual/",
+    "DeadlineMinutes": 10,
+    "MaxArtifactBytes": 10485760,
+    "UrlExpiryMinutes": 10,
+    "RendererVersion": "1",
+    "ConfigVersion": "1",
+    "AcceptedTemplates": {
+      "right_triangle_two_legs_hypotenuse_v1": "1",
+      "general_triangle_v1": "1",
+      "function_graph_v1": "1",
+      "variation_table_v1": "1",
+      "solid_geometry_v1": "1",
+      "rational_sign_table_v1": "1",
+      "piecewise_graph_v1": "1",
+      "transformed_conic_v1": "1",
+      "tetrahedron_arbitrary_section_v1": "1"
+    }
   }
 }

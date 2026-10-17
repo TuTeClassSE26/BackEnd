@@ -197,7 +197,7 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ImageUrl: q.ImageUrl,
             SourceBlockIds: q.SourceBlockIds,
             PageNumber: q.PageNumber,
-            Rubric: q.Rubric)).ToList();
+            Rubric: q.Rubric, QuestionVersion: q.QuestionVersion, QuestionSnapshotHash: q.QuestionSnapshotHash, Visual: q.Visual)).ToList();
 
         var globalIssues = review.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
             Code: i.Code,
@@ -217,7 +217,7 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             Questions: questions,
             ReviewIssues: globalIssues,
             DurationMinutes: review.DurationMinutes,
-            FigureUrls: review.FigureUrls));
+            FigureUrls: review.FigureUrls, ReviewVersion: review.ReviewVersion));
     }
 
     [HttpPost("{jobId:guid}/figures")]
@@ -276,7 +276,9 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
                 IsCorrect: c.IsCorrect,
                 OrderIndex: c.OrderIndex,
                 Label: c.Label)).ToList(),
-            Rubric: request.Rubric);
+            Rubric: request.Rubric,
+            ExpectedQuestionVersion: request.ExpectedQuestionVersion,
+            ExpectedSnapshotHash: request.ExpectedSnapshotHash);
 
         var updated = await assignmentService.UpdateQuestionAsync(jobId, questionId, input, cancellationToken);
 
@@ -304,7 +306,7 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ImageUrl: updated.ImageUrl,
             SourceBlockIds: updated.SourceBlockIds,
             PageNumber: updated.PageNumber,
-            Rubric: updated.Rubric));
+            Rubric: updated.Rubric, QuestionVersion: updated.QuestionVersion, QuestionSnapshotHash: updated.QuestionSnapshotHash, Visual: updated.Visual));
     }
 
     [HttpPut("{jobId:guid}/question-scores")]
@@ -418,7 +420,7 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             SessionId: request.SessionId,
             Deadline: request.Deadline,
             DurationMinutes: request.DurationMinutes,
-            ExamName: request.ExamName);
+            ExamName: request.ExamName, ExpectedReviewVersion: request.ExpectedReviewVersion, ExpectedQuestions: request.ExpectedQuestions?.Select(binding => binding.ToInput()).ToList());
 
         var result = await assignmentService.PublishExamAsync(jobId, input, cancellationToken);
 
@@ -515,5 +517,5 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ImageUrl: updated.ImageUrl,
             SourceBlockIds: updated.SourceBlockIds,
             PageNumber: updated.PageNumber,
-            Rubric: updated.Rubric);
+            Rubric: updated.Rubric, QuestionVersion: updated.QuestionVersion, QuestionSnapshotHash: updated.QuestionSnapshotHash, Visual: updated.Visual);
 }

@@ -3346,3 +3346,32 @@ Existing `AnswerText` preserves authored content; non-deleted StudentAnswerAttac
 ## Model/snapshot reconciliation (2026-10-04)
 
 `20261004160159_AddTeacherReferenceToAssignmentQuestion` is generated with `dotnet ef migrations add` after reconciling the baseline snapshot with previously committed rubric, AI grading and vector migrations. It adds `AssignmentQuestions.TeacherReferenceJson` and creates `IX_AttemptAnswerAnnotations_AttachmentId`; it must not recreate existing columns/tables or drop rubric data. The index supports the Restrict FK from annotations to attachments. Domain embeddings use float arrays mapped to the unchanged vector(1024) PostgreSQL column. Required dependents AIRequests, ClassNotes, ClassTodos, ClassSettings and ChatOutbox inherit visibility from their soft-deleted parent via matching query filters; IgnoreQueryFilters remains available for maintenance. Seed data and seed version do not change.
+
+
+## STEM Visual review schema (2026-10-14)
+
+Applied migrations: `20261013141444_AddStemVisualReviewIntegration`,
+`20261013142014_AddStemVisualOptionalRemoval`, `20261013153911_CompleteStemVisualFrontendContract`.
+
+| Table | Key and relationships | Stored fields |
+|---|---|---|
+| ReviewQuestionIdentity | PK QuestionId; FK AssignmentJobId ? ExamImportJobs.JobId, Restrict; unique (AssignmentJobId, SourceSequence) | SourceSequence, GenerationHash varchar(64), CurrentVersion, NextVisualVersion, VisualId, nullable ApprovedOperationId, ConcurrencyToken UUID |
+| ReviewQuestionRevision | PK (QuestionId, QuestionVersion); FK QuestionId ? ReviewQuestionIdentity.QuestionId, Restrict | RawQuestionJson, SnapshotJson, SnapshotHash varchar(64), HashProfile varchar(100), SnapshotRefJson, VerificationStatus, nullable EditedByUserId, CreatedAt timestamptz |
+| VisualOperation | PK OperationId; FK (QuestionId, QuestionVersion) ? ReviewQuestionRevision, Restrict | VisualJobId, AssignmentJobId, SourceSequence, SnapshotHash, HashProfile, VisualId, VisualVersion, IdempotencyKey varchar(200), RequestHash, Policy, ConfigurationJson, nullable CancelledAt, Status, nullable Necessity, DeadlineAt, nullable TerminalHash/TerminalJson, ConcurrencyToken UUID |
+| VisualCandidate | PK/FK OperationId ? VisualOperation.OperationId, Restrict | ManifestJson, ManifestRefJson, OutputRefJson, Status, nullable ApprovedByUserId/ApprovedAt, RemovedByUserId/RemovedAt, RejectedByUserId/RejectedAt |
+
+VisualOperation has unique indexes on VisualJobId, IdempotencyKey and (VisualId, VisualVersion),
+and an index on (QuestionId, QuestionVersion). JSON payload fields are stored as text.
+Identity and operation concurrency tokens protect concurrent edits and transitions.
+These records retain immutable review history and do not inherit soft-delete/audit bases.
+Review identity exists before an AssignmentQuestion is created at publication.
+ApprovedOperationId is an application-managed selection pointer, not a database FK.
+
+AssignmentQuestions adds nullable PublishedQuestionVersion (integer), PublishedSnapshotHash (text),
+and PublishedVisualOperationId (UUID). Publication validates their exact revision/artifact binding;
+PublishedVisualOperationId is an application-managed pointer, not a database FK.
+
+Persisted/wire visual statuses are centralized in Domain/Enums/StemVisualStatus.cs:
+PENDING, PROCESSING, REVIEW_REQUIRED, FAILED, NOT_REQUIRED, DISABLED, UNSUPPORTED,
+BLOCKED_BY_QUESTION, STALE, APPROVED, REMOVED and REJECTED. Existing wire values remain unchanged.
+No catalog or demo seed data is added or changed; existing seeders and SeedConstants.CurrentVersion remain unchanged.

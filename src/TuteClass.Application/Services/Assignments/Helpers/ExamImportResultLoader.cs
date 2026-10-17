@@ -520,10 +520,10 @@ public static class ExamImportResultLoader
             }
             else if (AssignmentQuestionTypes.IsTrueFalse(question.QuestionType))
             {
-                if (question.Choices.Count < 2 || question.Choices.Any(choice => string.IsNullOrWhiteSpace(choice.Content)))
+                if (question.Choices.Count < 1 || question.Choices.Any(choice => string.IsNullOrWhiteSpace(choice.Content)))
                 {
                     throw new BadRequestException(
-                        $"Câu đúng/sai thứ {question.OrderIndex} phải có ít nhất 2 mệnh đề hợp lệ.",
+                        $"Câu đúng/sai thứ {question.OrderIndex} phải có ít nhất 1 mệnh đề hợp lệ.",
                         "INVALID_STATEMENTS");
                 }
             }

@@ -10,7 +10,8 @@ public static class AssignmentGenerationResultMapper
 
     public static ExamImportParsedResult ToExamImportResult(
         string examName,
-        IReadOnlyList<JsonElement> questions)
+        IReadOnlyList<JsonElement> questions,
+        IReadOnlyDictionary<int, Guid>? questionIdentities = null)
     {
         var mapped = new List<ExamImportParsedQuestion>();
         var orderIndex = 0;
@@ -26,25 +27,33 @@ public static class AssignmentGenerationResultMapper
             orderIndex++;
             if (questionType is "true_false" or "truefalse")
             {
-                mapped.Add(MapTrueFalse(question, orderIndex));
+                mapped.Add(MapTrueFalse(question, orderIndex, ResolveIdentity(question, questionIdentities)));
                 continue;
             }
 
             if (questionType is "mcq")
             {
-                mapped.Add(MapMcq(question, orderIndex));
+                mapped.Add(MapMcq(question, orderIndex, ResolveIdentity(question, questionIdentities)));
                 continue;
             }
 
             if (questionType is "essay")
             {
-                mapped.Add(MapEssay(question, orderIndex));
+                mapped.Add(MapEssay(question, orderIndex, ResolveIdentity(question, questionIdentities)));
                 continue;
             }
 
             // Unknown types are skipped so publish is not blocked.
             orderIndex--;
         }
+
+        // Preserve upstream source sequence independently of display order.
+        // The integration service validates missing/duplicate/invalid source sequences before calling this adapter.
+        var supported = questions.Where(q => q.ValueKind == JsonValueKind.Object &&
+            ReadString(q, "questionType", "question_type")?.Trim().ToLowerInvariant() is "mcq" or "true_false" or "truefalse" or "essay").ToArray();
+        for (var i = 0; i < mapped.Count; i++)
+            if (supported[i].TryGetProperty("sequence", out var sequence) && sequence.TryGetInt32(out var value) && value > 0)
+                mapped[i] = mapped[i] with { Sequence = value };
 
         return new ExamImportParsedResult(
             ExamName: examName,
@@ -56,7 +65,16 @@ public static class AssignmentGenerationResultMapper
             ReviewIssues: []);
     }
 
-    private static ExamImportParsedQuestion MapMcq(JsonElement question, int orderIndex)
+    private static Guid ResolveIdentity(JsonElement question, IReadOnlyDictionary<int, Guid>? identities)
+    {
+        if (identities is null) return Guid.NewGuid();
+        if (!question.TryGetProperty("sequence", out var sequence) || sequence.ValueKind != JsonValueKind.Number
+            || !sequence.TryGetInt32(out var value) || !identities.TryGetValue(value, out var id) || id == Guid.Empty)
+            throw new ExamImportEventContractException("Missing persisted source question identity.");
+        return id;
+    }
+
+    private static ExamImportParsedQuestion MapMcq(JsonElement question, int orderIndex, Guid questionId)
     {
         var stem = ReadString(question, "stem") ?? string.Empty;
         var score = ReadDecimal(question, "score") ?? 1m;
@@ -111,7 +129,7 @@ public static class AssignmentGenerationResultMapper
         }
 
         return new ExamImportParsedQuestion(
-            QuestionId: Guid.NewGuid(),
+            QuestionId: questionId,
             OrderIndex: orderIndex,
             QuestionType: "MCQ",
             Content: stem,
@@ -127,7 +145,7 @@ public static class AssignmentGenerationResultMapper
             Rubric: null);
     }
 
-    private static ExamImportParsedQuestion MapTrueFalse(JsonElement question, int orderIndex)
+    private static ExamImportParsedQuestion MapTrueFalse(JsonElement question, int orderIndex, Guid questionId)
     {
         var stem = ReadString(question, "stem") ?? string.Empty;
         var score = ReadDecimal(question, "score") ?? 1m;
@@ -158,7 +176,7 @@ public static class AssignmentGenerationResultMapper
         }
 
         return new ExamImportParsedQuestion(
-            QuestionId: Guid.NewGuid(),
+            QuestionId: questionId,
             OrderIndex: orderIndex,
             QuestionType: "TRUE_FALSE",
             Content: stem,
@@ -174,7 +192,7 @@ public static class AssignmentGenerationResultMapper
             Rubric: null);
     }
 
-    private static ExamImportParsedQuestion MapEssay(JsonElement question, int orderIndex)
+    private static ExamImportParsedQuestion MapEssay(JsonElement question, int orderIndex, Guid questionId)
     {
         var stem = ReadString(question, "stem") ?? string.Empty;
         var score = ReadDecimal(question, "score") ?? 1m;
@@ -205,7 +223,7 @@ public static class AssignmentGenerationResultMapper
         }
 
         return new ExamImportParsedQuestion(
-            QuestionId: Guid.NewGuid(),
+            QuestionId: questionId,
             OrderIndex: orderIndex,
             QuestionType: "ESSAY",
             Content: stem,
