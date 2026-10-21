@@ -268,7 +268,6 @@ public sealed class E2EClassVerificationTests
             {
                 requireStudentApproval = true,
                 allowStudentLeave = false,
-                allowStudentViewGrades = true,
                 allowFeedActivity = false
             }
         };
@@ -301,7 +300,6 @@ public sealed class E2EClassVerificationTests
         dbClass.ClassSettings.Should().NotBeNull();
         dbClass.ClassSettings!.RequireStudentApproval.Should().BeTrue();
         dbClass.ClassSettings.AllowStudentLeave.Should().BeFalse();
-        dbClass.ClassSettings.AllowStudentViewGrades.Should().BeTrue();
         dbClass.ClassSettings.AllowFeedActivity.Should().BeFalse();
         dbClass.ClassSettings.SessionDurationMinutes.Should().Be(90);
 

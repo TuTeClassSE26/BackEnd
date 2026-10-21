@@ -91,7 +91,7 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture)
             new UserRepository(db), new AssignmentRepository(db), unitOfWork: db, gradingService: grading);
 
     [PostgresFact]
-    public async Task ReviewVisibility_WaitsForEveryActiveStudent_ThenReleasesOnlyWhenTeacherAllows()
+    public async Task ReviewVisibility_ReleasesAnswersWhenEveryActiveStudentHasSubmitted()
     {
         var scenario = await Seed();
         await using var db = fixture.Context();
@@ -112,16 +112,8 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture)
         var review = await service.GetAttemptResultAsync(scenario.AttemptId);
         review.AllStudentsCompleted.Should().BeTrue();
         review.Questions.Should().ContainSingle();
-        review.Questions![0].CorrectOptionIds.Should().BeNull();
-        var settings = new ClassSettings { ClassId = assignment.ClassId, AllowStudentViewGrades = true };
-        db.Set<ClassSettings>().Add(settings);
-        await db.SaveChangesAsync();
-        var released = await service.GetAttemptResultAsync(scenario.AttemptId);
-        released.Score.Should().Be(10);
-        released.Questions![0].CorrectOptionIds.Should().Contain(scenario.OptionId);
-        settings.AllowStudentViewGrades = false;
-        await db.SaveChangesAsync();
-        (await service.GetAttemptResultAsync(scenario.AttemptId)).Score.Should().BeNull();
+        review.Score.Should().Be(10);
+        review.Questions![0].CorrectOptionIds.Should().Contain(scenario.OptionId);
     }
 
     private static ReportViolationInput Report(string type = ExamViolationTypes.TabSwitch, Guid? incident = null, Guid? key = null)

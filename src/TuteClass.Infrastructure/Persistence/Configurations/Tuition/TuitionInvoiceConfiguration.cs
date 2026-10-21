@@ -13,11 +13,17 @@ public class TuitionInvoiceConfiguration : IEntityTypeConfiguration<TuitionInvoi
         builder.HasKey(i => i.InvoiceId);
 
         builder.Property(i => i.Amount).HasPrecision(12, 2);
+        builder.Property(i => i.AdjustedAmount).HasPrecision(12, 2);
+        builder.Property(i => i.UnitAmount).HasPrecision(12, 2);
+        builder.Property(i => i.FeeType).HasMaxLength(30);
+        // Zero is a real value for session cycles; do not replace it with the DB default.
+        builder.Property(i => i.PeriodMonths).HasDefaultValue(1).HasSentinel(-1);
+        builder.Property(i => i.PeriodNumber).HasDefaultValue(1);
         builder.Property(i => i.Status).HasMaxLength(30).IsRequired();
 
-        builder.HasIndex(i => new { i.ClassId, i.StudentId, i.Month, i.Year })
+        builder.HasIndex(i => new { i.ClassId, i.StudentId, i.PeriodStart })
             .IsUnique()
-            .HasDatabaseName("UX_TuitionInvoices_ClassId_StudentId_Month_Year")
+            .HasDatabaseName("UX_TuitionInvoices_ClassId_StudentId_PeriodStart")
             .HasFilter("\"IsDeleted\" = false");
 
         builder.HasMany(i => i.TuitionPayments)

@@ -11,7 +11,6 @@ public class AssignmentConfiguration : IEntityTypeConfiguration<Assignment>
         builder.ToTable("Assignments");
 
         builder.HasKey(a => a.AssignmentId);
-        builder.Property(a => a.AllowViewScore).HasDefaultValue(false);
         // Preserve the unfiltered owner FK index for non-bank queries and FK checks.
         builder.HasIndex(a => a.CreatedByTeacherId);
         builder.Property(a => a.ConcurrencyToken).IsConcurrencyToken();

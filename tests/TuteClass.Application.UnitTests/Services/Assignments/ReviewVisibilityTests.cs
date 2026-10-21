@@ -12,11 +12,11 @@ public class ReviewVisibilityTests
 {
     [Theory]
     [InlineData(false, false, "Graded", false, false)]
-    [InlineData(false, true, "Graded", false, false)]
-    [InlineData(true, false, "Graded", true, false)]
-    [InlineData(true, true, "Submitted", true, false)]
-    [InlineData(true, true, "Graded", true, true)]
-    public async Task Result_EnforcesAllThreeConditions(bool completed, bool released, string status, bool review, bool answersVisible)
+    [InlineData(true, false, "Graded", true, true)]
+    [InlineData(true, false, "Submitted", true, false)]
+    [InlineData(false, true, "Graded", true, true)]
+    [InlineData(false, true, "Submitted", true, false)]
+    public async Task Result_EnforcesClassSubmissionOrDeadlineAndGrading(bool completed, bool expired, string status, bool review, bool answersVisible)
     {
         var userId = Guid.NewGuid();
         var student = new StudentProfile { StudentId = Guid.NewGuid(), UserId = userId };
@@ -25,14 +25,13 @@ public class ReviewVisibilityTests
         var question = new AssignmentQuestion { QuestionId = Guid.NewGuid(), QuestionType = "SINGLE_CHOICE", Content = "Question", Score = 1 };
         var correct = new AssignmentQuestionOption { OptionId = Guid.NewGuid(), IsCorrect = true, Content = "Correct" };
         question.Options.Add(correct);
-        var assignment = new Assignment { AssignmentId = Guid.NewGuid(), AllowViewScore = !released, Questions = [question], TotalScore = 1, DurationMinutes = 60 };
+        var assignment = new Assignment { AssignmentId = Guid.NewGuid(), Deadline = expired ? DateTime.UtcNow.AddMinutes(-1) : DateTime.UtcNow.AddHours(2), Questions = [question], TotalScore = 1, DurationMinutes = 60 };
         var attempt = new AssignmentAttempt { AttemptId = Guid.NewGuid(), Assignment = assignment, AssignmentId = assignment.AssignmentId,
             StudentId = student.StudentId, Status = status, Score = 1, StartedAt = DateTime.UtcNow.AddMinutes(-5), SubmittedAt = DateTime.UtcNow,
             StudentAnswers = [new StudentAnswer { QuestionId = question.QuestionId, SelectedOptionId = correct.OptionId, Score = 1 }] };
         var repository = new Mock<IAssignmentRepository>();
         repository.Setup(x => x.GetAttemptByIdAsync(attempt.AttemptId, true, false, It.IsAny<CancellationToken>())).ReturnsAsync(attempt);
         repository.Setup(x => x.HaveAllStudentsSubmittedAsync(assignment.AssignmentId, assignment.ClassId, It.IsAny<CancellationToken>())).ReturnsAsync(completed);
-        repository.Setup(x => x.IsClassScoreVisibleAsync(assignment.ClassId, It.IsAny<CancellationToken>())).ReturnsAsync(released);
         var service = AssignmentServiceFactory.Create(MockCurrentUser.CreateAuthenticated(userId).Object, users.Object, repository.Object);
         var result = await service.GetAttemptResultAsync(attempt.AttemptId);
         result.AllStudentsCompleted.Should().Be(completed);
@@ -48,7 +47,7 @@ public class ReviewVisibilityTests
             result.CorrectCount.Should().BeNull();
             result.Questions!.All(q => q.CorrectOptionIds == null && q.EarnedScore == null && q.IsCorrect == null).Should().BeTrue();
         }
-        if (!completed)
+        if (!completed && !expired)
         {
             var detail = await service.GetAttemptQuestionsAsync(attempt.AttemptId);
             detail.Questions.Should().BeEmpty();

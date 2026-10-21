@@ -139,7 +139,7 @@ Authorization: Bearer {{accessToken}}
 GET {{TuteClass.API_HostAddress}}/api/classes/{{classId}}/members
 Authorization: Bearer {{accessToken}}
 
-### Get class grades (Teacher or Enrolled Student with AllowStudentViewGrades enabled)
+### Get class grades (Teacher or Enrolled Student)
 GET {{TuteClass.API_HostAddress}}/api/classes/{{classId}}/grades
 Authorization: Bearer {{accessToken}}
 

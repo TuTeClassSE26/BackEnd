@@ -6,11 +6,23 @@ public class ClassSettings
 {
     public Guid ClassId { get; set; }
 
+    public int TuitionCycleMonths { get; set; } = 1;
+
+    public int TuitionCycleSessions { get; set; } = 8;
+
+    public int TuitionStartMonth { get; set; } = 1;
+
+    public DateOnly? TuitionStartDate { get; set; }
+
+    public DateOnly? TuitionEndDate { get; set; }
+
+    public bool TuitionPerSessionPricing { get; set; }
+
+    public DateTime? TuitionEffectiveFrom { get; set; }
+
     public bool RequireStudentApproval { get; set; } = false;
 
     public bool AllowStudentLeave { get; set; } = true;
-
-    public bool AllowStudentViewGrades { get; set; } = false;
 
     public bool AllowFeedActivity { get; set; } = true;
 
