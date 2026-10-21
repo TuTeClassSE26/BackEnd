@@ -55,6 +55,16 @@ public static class DependencyInjection
         services.AddScoped<IDataSeeder, ServicePlanSeeder>();
         services.AddScoped<IDataSeeder, TeacherSubscriptionSeeder>();
         services.Configure<AiServiceOptions>(configuration.GetSection(AiServiceOptions.SectionName));
+        services.AddOptions<StemVisualOptions>().Bind(configuration.GetSection("StemVisual"))
+            .Validate(o => !o.Enabled || o.ProfilesAccepted, "StemVisual v2 profiles must be accepted before enabling producer.")
+            .Validate(o => !o.Enabled || o.AcceptedTemplates.Count > 0 && o.AcceptedTemplates.All(t => !string.IsNullOrWhiteSpace(t.Key) && !string.IsNullOrWhiteSpace(t.Value))
+                && !string.IsNullOrWhiteSpace(o.RendererVersion) && !string.IsNullOrWhiteSpace(o.ConfigVersion), "Visual producer requires accepted template/renderer/config versions.")
+            .Validate(o => o.HashProfile == "stem-snapshot-draft-1" && o.Policy is "off" or "auto" or "required",
+                "Unsupported STEM snapshot profile or visual policy.")
+            .Validate(o => o.DeadlineMinutes > 0 && o.MaxArtifactBytes > 0 && o.UrlExpiryMinutes > 0
+                && o.UrlExpiryMinutes <= 60 && o.AllowedPrefix == "stem-visual/" && !string.IsNullOrWhiteSpace(o.StorageProfileId),
+                "Invalid STEM visual storage/deadline limits.").ValidateOnStart();
+        services.AddScoped<IStemVisualRepository, StemVisualRepository>();
         services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
         services.Configure<AuthLinkOptions>(configuration.GetSection(AuthLinkOptions.SectionName));
         services.Configure<GoogleOAuthOptions>(configuration.GetSection(GoogleOAuthOptions.SectionName));

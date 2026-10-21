@@ -1,4 +1,5 @@
-﻿using TuteClass.Domain.Entities.Materials;
+﻿using TuteClass.Application.Services.Materials.Models;
+using TuteClass.Domain.Entities.Materials;
 
 namespace TuteClass.Application.IRepository;
 
@@ -11,6 +12,7 @@ public interface IMaterialRepository
     Task<List<LearningMaterial>> FolderFilesAsync(Guid owner, Guid folder, CancellationToken ct);
     void AddFolder(MaterialFolder folder);
     Task<IReadOnlyList<LearningMaterial>> ListSessionAsync(Guid sessionId, CancellationToken ct);
+    Task<IReadOnlyList<StudentSharedMaterialDto>> ListSharedWithStudentAsync(Guid studentId, Guid? classId, CancellationToken ct);
     Task<bool> CanReadAsync(Guid materialId, Guid userId, CancellationToken ct);
     Task<bool> IsAttachedAsync(Guid materialId, CancellationToken ct);
     Task<SessionMaterial?> GetAttachmentAsync(Guid sessionId, Guid materialId, CancellationToken ct);

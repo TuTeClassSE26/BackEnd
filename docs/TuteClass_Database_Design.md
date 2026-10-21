@@ -3399,3 +3399,31 @@ This section supersedes the monthly-price billing rules in §7 for classes that 
 - `TuitionBillingWorker` calls Application reconciliation once per minute. Class row locks and transactions serialize configuration, billing/date correction and payment mutations. Multiple workers may safely retry conflicts.
 
 Migration `20261011134811_AddPerStudentTuitionReviewCycles` was generated with EF CLI. It adds nullable invoice metadata/date fields, the explicit pricing flag and the two tables above; it does not rewrite old monetary data. Down removes the new history/detail tables, so rollback after real use loses this new metadata. Apply as a normal schema upgrade, not by resetting an existing database.
+
+## STEM Visual review schema (2026-10-14)
+
+Applied migrations: `20261013141444_AddStemVisualReviewIntegration`,
+`20261013142014_AddStemVisualOptionalRemoval`, `20261013153911_CompleteStemVisualFrontendContract`.
+
+| Table | Key and relationships | Stored fields |
+|---|---|---|
+| ReviewQuestionIdentity | PK QuestionId; FK AssignmentJobId ? ExamImportJobs.JobId, Restrict; unique (AssignmentJobId, SourceSequence) | SourceSequence, GenerationHash varchar(64), CurrentVersion, NextVisualVersion, VisualId, nullable ApprovedOperationId, ConcurrencyToken UUID |
+| ReviewQuestionRevision | PK (QuestionId, QuestionVersion); FK QuestionId ? ReviewQuestionIdentity.QuestionId, Restrict | RawQuestionJson, SnapshotJson, SnapshotHash varchar(64), HashProfile varchar(100), SnapshotRefJson, VerificationStatus, nullable EditedByUserId, CreatedAt timestamptz |
+| VisualOperation | PK OperationId; FK (QuestionId, QuestionVersion) ? ReviewQuestionRevision, Restrict | VisualJobId, AssignmentJobId, SourceSequence, SnapshotHash, HashProfile, VisualId, VisualVersion, IdempotencyKey varchar(200), RequestHash, Policy, ConfigurationJson, nullable CancelledAt, Status, nullable Necessity, DeadlineAt, nullable TerminalHash/TerminalJson, ConcurrencyToken UUID |
+| VisualCandidate | PK/FK OperationId ? VisualOperation.OperationId, Restrict | ManifestJson, ManifestRefJson, OutputRefJson, Status, nullable ApprovedByUserId/ApprovedAt, RemovedByUserId/RemovedAt, RejectedByUserId/RejectedAt |
+
+VisualOperation has unique indexes on VisualJobId, IdempotencyKey and (VisualId, VisualVersion),
+and an index on (QuestionId, QuestionVersion). JSON payload fields are stored as text.
+Identity and operation concurrency tokens protect concurrent edits and transitions.
+These records retain immutable review history and do not inherit soft-delete/audit bases.
+Review identity exists before an AssignmentQuestion is created at publication.
+ApprovedOperationId is an application-managed selection pointer, not a database FK.
+
+AssignmentQuestions adds nullable PublishedQuestionVersion (integer), PublishedSnapshotHash (text),
+and PublishedVisualOperationId (UUID). Publication validates their exact revision/artifact binding;
+PublishedVisualOperationId is an application-managed pointer, not a database FK.
+
+Persisted/wire visual statuses are centralized in Domain/Enums/StemVisualStatus.cs:
+PENDING, PROCESSING, REVIEW_REQUIRED, FAILED, NOT_REQUIRED, DISABLED, UNSUPPORTED,
+BLOCKED_BY_QUESTION, STALE, APPROVED, REMOVED and REJECTED. Existing wire values remain unchanged.
+No catalog or demo seed data is added or changed; existing seeders and SeedConstants.CurrentVersion remain unchanged.

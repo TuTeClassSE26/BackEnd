@@ -65,6 +65,11 @@ public interface IClassRepository
         DateTime now,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<StudentSessionAttendanceDto>> GetStudentSessionAttendanceAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
     /// <summary>
     /// Single enrollment for class + student. Includes Student → User and Class.
     /// </summary>

@@ -5,7 +5,7 @@ using TuteClass.Application.Services.Assignments.Models.AiContracts;
 
 namespace TuteClass.Infrastructure.Messaging;
 
-public sealed class ExamImportEventMessageProcessor(IAssignmentService eventService)
+public sealed class ExamImportEventMessageProcessor(IAssignmentService eventService, IStemVisualService? stemVisualService = null)
     : IExamImportEventMessageProcessor
 {
     public async Task ProcessAsync(
@@ -17,6 +17,13 @@ public sealed class ExamImportEventMessageProcessor(IAssignmentService eventServ
 
         switch (routingKey)
         {
+            case "ai.visual.generate.progress":
+            case "ai.visual.generate.completed":
+            case "ai.visual.generate.decided":
+            case "ai.visual.generate.failed":
+                if (stemVisualService is null) throw new ExamImportEventContractException("Visual consumer unavailable.");
+                await stemVisualService.ProcessEventAsync(routingKey, body, cancellationToken);
+                break;
             case ExamImportAiContract.ProgressRoutingKey:
                 await eventService.HandleProgressEventAsync(
                     DeserializeRequired<ExamImportProgressEvent>(body),

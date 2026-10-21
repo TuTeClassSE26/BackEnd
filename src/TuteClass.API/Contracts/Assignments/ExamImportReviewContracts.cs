@@ -1,3 +1,4 @@
+using TuteClass.Application.Services.Assignments.Models;
 namespace TuteClass.API.Contracts.Assignments;
 
 public sealed record ExamImportReviewResponse(
@@ -12,7 +13,7 @@ public sealed record ExamImportReviewResponse(
     IReadOnlyList<ExamImportReviewQuestionResponse> Questions,
     IReadOnlyList<ExamImportReviewIssueResponse> ReviewIssues,
     int? DurationMinutes = null,
-    IReadOnlyDictionary<string, string>? FigureUrls = null);
+    IReadOnlyDictionary<string, string>? FigureUrls = null, Guid? ReviewVersion = null);
 
 public sealed record ExamImportReviewQuestionResponse(
     Guid QuestionId,
@@ -29,7 +30,8 @@ public sealed record ExamImportReviewQuestionResponse(
     string? ImageUrl = null,
     IReadOnlyList<Guid>? SourceBlockIds = null,
     int? PageNumber = null,
-    string? Rubric = null);
+    string? Rubric = null, int? QuestionVersion = null, string? QuestionSnapshotHash = null,
+    TuteClass.Application.Services.Assignments.Models.QuestionVisualDto? Visual = null);
 
 public sealed record ExamImportReviewChoiceResponse(
     Guid OptionId,
@@ -51,7 +53,9 @@ public sealed record UpdateExamImportQuestionRequest(
     int? OrderIndex,
     string? Explanation,
     IReadOnlyList<UpdateExamImportChoiceRequest> Choices,
-    string? Rubric = null);
+    string? Rubric = null,
+    int? ExpectedQuestionVersion = null,
+    string? ExpectedSnapshotHash = null);
 
 public sealed record UpdateExamImportChoiceRequest(
     Guid? OptionId,
@@ -77,7 +81,8 @@ public sealed record PublishExamRequest(
     Guid SessionId,
     DateTime Deadline,
     int? DurationMinutes,
-    string? ExamName = null);
+    string? ExamName = null, Guid? ExpectedReviewVersion = null,
+    IReadOnlyList<VisualPublishBindingRequest>? ExpectedQuestions = null);
 
 public sealed record UpdateExamImportQuestionScoresRequest(
     IReadOnlyList<UpdateExamImportQuestionScoreItemRequest> Questions);

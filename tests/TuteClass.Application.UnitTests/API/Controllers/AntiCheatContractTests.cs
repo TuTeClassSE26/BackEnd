@@ -9,6 +9,7 @@ using Moq;
 using TuteClass.API.Contracts.Assignments;
 using TuteClass.API.Controllers;
 using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Materials;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
 
@@ -77,7 +78,7 @@ public sealed class AntiCheatContractTests
         service.Setup(s => s.ReportViolationAsync(attemptId,
             new ReportViolationInput(request.Type, request.IncidentId, key, request.ClientOccurredAt), It.IsAny<CancellationToken>()))
             .ReturnsAsync(expected);
-        var response = await new StudentExamsController(service.Object).ReportViolation(attemptId, key, request, default);
+        var response = await new StudentExamsController(service.Object, new Mock<IMaterialService>().Object).ReportViolation(attemptId, key, request, default);
         response.Result.Should().BeOfType<OkObjectResult>().Which.Value.Should().Be(expected);
     }
 }

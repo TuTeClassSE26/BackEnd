@@ -308,6 +308,30 @@ public static class NotificationEvents
             studentUserIds);
     }
 
+    public static NotificationOutboxEnqueueCommand SessionMaterialAdded(
+        Guid sessionId,
+        Guid materialId,
+        Guid classId,
+        string materialTitle,
+        DateTime sessionStartUtc,
+        DateTime sessionEndUtc,
+        IReadOnlyList<Guid> studentUserIds)
+    {
+        var summary = $"Tài liệu \"{materialTitle}\" đã được thêm vào buổi {FormatVietnamRange(sessionStartUtc, sessionEndUtc)}.";
+        return new(
+            NotificationEventTypes.SessionMaterialAdded,
+            $"session.material.added:{sessionId:D}:{materialId:D}",
+            NotificationCategory.Material,
+            "Tài liệu mới",
+            summary,
+            summary,
+            materialTitle,
+            "LearningMaterial",
+            materialId,
+            classId,
+            studentUserIds);
+    }
+
     public static NotificationOutboxEnqueueCommand SubmissionSubmitted(
         Guid attemptId,
         Guid classId,

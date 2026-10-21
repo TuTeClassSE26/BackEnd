@@ -7,6 +7,7 @@ public static class OutboxRoutingKeyMapper
     public static string For(string eventType, string defaultRoutingKey, string? essayGradingRoutingKey = null)
         => eventType switch
         {
+            StemVisualContract.EventType => StemVisualContract.RequestedRoutingKey,
             QuestionEditAiContract.EventType => QuestionEditAiContract.RequestedRoutingKey,
             DocumentPreviewAiContract.EventType => DocumentPreviewAiContract.RequestedRoutingKey,
             AssignmentGenerateAiContract.EventType => AssignmentGenerateAiContract.RequestedRoutingKey,

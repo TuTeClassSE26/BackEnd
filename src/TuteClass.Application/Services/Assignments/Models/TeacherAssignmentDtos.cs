@@ -31,7 +31,7 @@ public sealed record TeacherAssignmentSessionDto(
 public sealed record TeacherAssignmentSessionLessonDto(
     Guid LessonId,
     int? LessonNumber,
-    string Title);
+    string? Title);
 
 public sealed record TeacherAssignmentListQueryResult(
     IReadOnlyList<Assignment> Assignments,

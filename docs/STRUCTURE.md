@@ -148,3 +148,12 @@ Cổng HTTP: nhận request → gọi Application → trả response. Không ch�
 - API: existing TuitionController; request records under Contracts/Tuition. No new notification or Dashboard approval module in this stage.
 
 Tuition compliance update (2026-10-12): date and settings preview inputs have Application validators. TuitionService plans date changes on detached copies using its SynchronizeCycles method, then applies the same plan after fingerprint verification. Editing and calculation are kept in TuitionService.cs.
+
+### STEM Visual review
+
+- Application/Services/Assignments/StemVisualService.cs owns review, generation, publication and event use cases.
+- Application/Services/Assignments/Models/StemVisualDtos.cs contains inputs and response DTOs; Validators/ validates HTTP input shapes.
+- Application/IRepository/IStemVisualRepository.cs is the persistence port; Infrastructure/Repositories/StemVisualRepository.cs owns EF queries.
+- API/Contracts/Assignments/StemVisualRequests.cs maps HTTP requests to Application inputs.
+- Each of the four visual entities has its own EF configuration under Infrastructure/Persistence/Configurations/Assignments/.
+- Object storage uses IObjectStorageService and its Infrastructure implementation; the Application service has no EF dependency.

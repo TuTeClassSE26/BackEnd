@@ -69,6 +69,9 @@ public sealed partial class AssignmentService
                 "INVALID_STATE_TRANSITION");
         }
 
+        if (stemVisualService is not null)
+            await stemVisualService.ValidatePublishExpectationAsync(jobId, input.ExpectedReviewVersion, input.ExpectedQuestions, cancellationToken);
+
         // A replay returns the original settings; validate new input only for a new publication.
         await (publishExamInputValidator ?? new PublishExamValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
         ValidatePublicationSettings(input);
@@ -185,7 +188,7 @@ public sealed partial class AssignmentService
                     existingQuestion.Rubric = mq.Rubric;
                 }
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     var choiceOptionIds = mq.Choices.Select(c => c.OptionId).Where(id => id != Guid.Empty).ToHashSet();
                     var optionsToRemove = existingQuestion.Options.Where(o => !choiceOptionIds.Contains(o.OptionId)).ToList();
@@ -236,7 +239,7 @@ public sealed partial class AssignmentService
                     Rubric = mq.Rubric,
                 };
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     foreach (var opt in mq.Choices)
                     {
@@ -283,6 +286,11 @@ public sealed partial class AssignmentService
         await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
         try
         {
+            if (stemVisualService is not null)
+            {
+                await stemVisualService.ValidatePublishExpectationAsync(jobId, input.ExpectedReviewVersion, input.ExpectedQuestions, cancellationToken);
+                await stemVisualService.ValidateAndPinPublicationAsync(job, assignment, cancellationToken);
+            }
             if (isNewAssignment)
             {
                 await assignmentRepository.AddAssignmentAsync(assignment, cancellationToken);

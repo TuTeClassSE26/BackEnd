@@ -344,7 +344,9 @@ public sealed partial class AssignmentService
                 lessonDto = new ExamImportDraftSessionLessonDto(
                     LessonId: job.Session.Lesson.LessonId,
                     LessonNumber: null,
-                    Title: job.Session.Lesson.Title);
+                    Title: string.IsNullOrWhiteSpace(job.Session.Lesson.Title)
+                        ? null
+                        : job.Session.Lesson.Title);
             }
 
             sessionDto = new ExamImportDraftSessionDto(
@@ -671,7 +673,7 @@ public sealed partial class AssignmentService
                     existingQuestion.Rubric = mq.Rubric;
                 }
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     var choiceOptionIds = mq.Choices.Select(c => c.OptionId).Where(id => id != Guid.Empty).ToHashSet();
                     var optionsToRemove = existingQuestion.Options.Where(o => !choiceOptionIds.Contains(o.OptionId)).ToList();
@@ -724,7 +726,7 @@ public sealed partial class AssignmentService
                     Rubric = mq.Rubric,
                 };
 
-                if (string.Equals(mq.QuestionType, "MCQ", StringComparison.Ordinal))
+                if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     foreach (var opt in mq.Choices)
                     {

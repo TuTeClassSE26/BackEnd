@@ -245,6 +245,73 @@ public sealed class GradingServiceTests
         result.FinalScore.Should().BeNull();
     }
 
+    [Fact]
+    public void GradeAttempt_TrueFalseFourStatements_UsesOfficialScale()
+    {
+        var question = CreateTrueFalseQuestion(1.0m, correctFlags: [true, false, true, false]);
+        var options = question.Options.OrderBy(option => option.OrderIndex).ToList();
+        var answer = $$"""
+        [
+          {"optionId":"{{options[0].OptionId}}","value":true},
+          {"optionId":"{{options[1].OptionId}}","value":true},
+          {"optionId":"{{options[2].OptionId}}","value":true},
+          {"optionId":"{{options[3].OptionId}}","value":false}
+        ]
+        """;
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = new Assignment { TotalScore = 1.0m, Questions = [question] },
+            StudentAnswers = [new StudentAnswer { QuestionId = question.QuestionId, AnswerText = answer }]
+        };
+
+        var result = _gradingService.GradeAttempt(attempt);
+
+        attempt.StudentAnswers.Single().Score.Should().Be(0.50m);
+        result.Score.Should().Be(0.50m);
+        result.WrongCount.Should().Be(1);
+    }
+
+    [Fact]
+    public void GradeAttempt_TrueFalseEightStatements_SplitsScoreEqually()
+    {
+        var flags = Enumerable.Repeat(true, 8).ToArray();
+        var question = CreateTrueFalseQuestion(1.0m, flags);
+        var options = question.Options.OrderBy(option => option.OrderIndex).ToList();
+        var verdicts = string.Join(",", options.Select((option, index) =>
+            $$"""{"optionId":"{{option.OptionId}}","value":{{(index < 4 ? "true" : "false")}}}"""));
+        var attempt = new AssignmentAttempt
+        {
+            Assignment = new Assignment { TotalScore = 1.0m, Questions = [question] },
+            StudentAnswers = [new StudentAnswer { QuestionId = question.QuestionId, AnswerText = $"[{verdicts}]" }]
+        };
+
+        var result = _gradingService.GradeAttempt(attempt);
+
+        attempt.StudentAnswers.Single().Score.Should().Be(0.50m);
+        result.Score.Should().Be(0.50m);
+    }
+
+    private static AssignmentQuestion CreateTrueFalseQuestion(decimal score, bool[] correctFlags)
+    {
+        var questionId = Guid.NewGuid();
+        var options = correctFlags.Select((isCorrect, index) => new AssignmentQuestionOption
+        {
+            OptionId = Guid.NewGuid(),
+            QuestionId = questionId,
+            Content = $"Ý {index + 1}",
+            IsCorrect = isCorrect,
+            OrderIndex = index + 1
+        }).ToList();
+        return new AssignmentQuestion
+        {
+            QuestionId = questionId,
+            Score = score,
+            QuestionType = "TRUE_FALSE",
+            Content = "Đúng sai",
+            Options = options
+        };
+    }
+
     private static AssignmentQuestion CreateEssayQuestion(decimal score) =>
         new()
         {
