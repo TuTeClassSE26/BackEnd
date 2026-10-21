@@ -1,3 +1,4 @@
+using TuteClass.Domain.Enums;
 using FluentValidation;
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
@@ -119,7 +120,7 @@ public sealed class UserProfileService(
         }
 
         user.TeacherProfile.BankAccountNumber = Normalize(input.BankAccountNumber);
-        user.TeacherProfile.BankName = Normalize(input.BankName);
+        user.TeacherProfile.BankName = TuitionBanks.Find(input.BankName)?.Bin;
         user.TeacherProfile.BankAccountHolderName = Normalize(input.BankAccountHolderName);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -440,7 +441,7 @@ public sealed class UserProfileService(
         {
             teacherBank = new TeacherBankDto(
                 teacher.BankAccountNumber,
-                teacher.BankName,
+                TuitionBanks.Find(teacher.BankName)?.Bin ?? teacher.BankName,
                 teacher.BankAccountHolderName);
             teachingWindow = new TeachingWindowDto(
                 TeachingTimeParser.ToApiString(teacher.TeachingWindowStart),

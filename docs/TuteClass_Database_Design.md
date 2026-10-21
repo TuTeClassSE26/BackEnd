@@ -170,7 +170,7 @@ Hồ sơ mở rộng cho giáo viên — bio, gói VIP, thông tin ngân hàng n
 | Bio | text null | Giới thiệu |
 | IsVip | boolean | Cờ cũ; quyền AI hiện xác định từ TeacherSubscriptions còn hiệu lực (mục 22) |
 | BankAccountNumber | varchar(50) null | Số tài khoản ngân hàng (STK) |
-| BankName | varchar(100) null | Tên ngân hàng |
+| BankName | varchar(100) null | BIN ngân hàng nhận VietQR; tên/mã cũ được chuẩn hóa qua TuitionBanks khi đọc/cập nhật profile |
 | BankAccountHolderName | varchar(255) null | Tên chủ tài khoản |
 | TeachingWindowStart | time | Đầu khung giờ dạy (giờ Việt Nam UTC+7). Mặc định **07:00**. Áp dụng cho **mọi lớp** của giáo viên. |
 | TeachingWindowEnd | time | Cuối khung giờ dạy (giờ Việt Nam UTC+7). Mặc định **21:00**. Session phải kết thúc không sau mốc này. |
@@ -572,9 +572,13 @@ Cấu hình thiết lập riêng cho từng lớp học (1:1 với `Classes`) �
 | ClassId | uuid PK, FK | Khóa chính và khóa ngoại liên kết `Classes(ClassId)` |
 | RequireStudentApproval | boolean | Yêu cầu duyệt học sinh khi tham gia (Mặc định: false) |
 | AllowStudentLeave | boolean | Cho phép học sinh tự rời lớp (Mặc định: true) |
-| AllowStudentViewGrades | boolean | Cho phép học sinh xem bảng điểm (Mặc định: false) |
 | AllowFeedActivity | boolean | Bật/tắt bảng tin hoạt động (Mặc định: true) |
 | SessionDurationMinutes | int | Thời lượng một buổi học của lớp, phút. Mặc định **90**. Calendar dùng để tạo slot; Create/Edit Session phải đúng duration này. |
+| TuitionCycleMonths | int | Số tháng/kỳ khi Monthly, nguyên dương 1–120, mặc định **1** |
+| TuitionCycleSessions | int | Số buổi lớp hoàn thành/kỳ khi PerSession, nguyên dương 1–10000, mặc định **8** |
+| TuitionStartMonth | int | Tháng bắt đầu chu kỳ (1–12), mặc định **1** |
+| TuitionStartDate | date nullable | Ngày bắt đầu kỳ thu Monthly do giáo viên chọn; buổi hoàn thành từ ngày này được tính theo kỳ. |
+| TuitionEndDate | date nullable | Ngày kết thúc kỳ Monthly do giáo viên chọn (tính cả ngày này); các kỳ tiếp theo tiếp tục theo độ dài TuitionCycleMonths. |
 
 ### Quan hệ
 
@@ -907,7 +911,7 @@ CREATE INDEX IX_Attendance_StudentId ON "Attendance"("StudentId") WHERE "IsDelet
 
 ### Mục đích
 
-Hóa đơn học phí theo lớp — một hóa đơn / học sinh / tháng / năm.
+Khoản học phí tự động theo lớp và học sinh, thu theo số tháng hoặc số buổi. Month/Year là tháng/năm bắt đầu kỳ; PeriodMonths hoặc CycleSessions xác định độ dài kỳ. PeriodStart/PeriodEnd lưu mốc thực tế. Đơn giá, số đơn vị và tổng tiền được lưu cố định khi phát hành; giáo viên không cần thao tác chốt học phí.
 
 ### Fields
 
@@ -916,10 +920,18 @@ Hóa đơn học phí theo lớp — một hóa đơn / học sinh / tháng / n�
 | InvoiceId | uuid PK | Khóa chính |
 | ClassId | uuid FK | Lớp |
 | StudentId | uuid FK | Học sinh |
-| Month | int | Tháng (1–12) |
-| Year | int | Năm |
+| Month | int | Tháng bắt đầu kỳ (1–12) |
+| Year | int | Năm bắt đầu kỳ |
+| PeriodMonths | int | Số tháng của kỳ Monthly; bằng 0 với kỳ theo số buổi mới |
+| PeriodStart | timestamptz | Bắt đầu kỳ, dùng cùng ClassId/StudentId để chống tạo trùng |
+| PeriodEnd | timestamptz | Kết thúc kỳ: đầu kỳ kế tiếp với Monthly, lúc buổi cuối hoàn thành với PerSession |
+| PeriodNumber | int | Thứ tự kỳ, lưu cố định để tạo nội dung KyN/năm |
+| CycleSessions | int | Số buổi của kỳ PerSession; bằng 0 với kỳ Monthly và khoản thu cũ |
+| FeeType | varchar(30) | Cách tính lúc phát hành: Monthly hoặc PerSession |
+| UnitAmount | decimal(12,2) | Đơn giá tháng/buổi lúc phát hành |
+| Units | int | Số tháng/buổi tính phí |
 | Amount | decimal(12,2) | Số tiền |
-| Status | varchar(30) | Pending, PartiallyPaid, Paid, Overdue, Cancelled |
+| Status | varchar(30) | Unpaid (chưa nộp), Pending (chờ giáo viên xác nhận), Paid (đã nộp) |
 | DueDate | timestamptz | Hạn thanh toán |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
@@ -938,8 +950,8 @@ TuitionInvoices (1) ---- (N) TuitionPayments
 ### Index
 
 ```sql
-CREATE UNIQUE INDEX UX_TuitionInvoices_ClassId_StudentId_Month_Year
-ON "TuitionInvoices"("ClassId", "StudentId", "Month", "Year") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_TuitionInvoices_ClassId_StudentId_PeriodStart
+ON "TuitionInvoices"("ClassId", "StudentId", "PeriodStart") WHERE "IsDeleted" = false;
 ```
 
 ---
@@ -948,7 +960,7 @@ ON "TuitionInvoices"("ClassId", "StudentId", "Month", "Year") WHERE "IsDeleted" 
 
 ### Mục đích
 
-Ghi nhận thanh toán học phí cho hóa đơn — hỗ trợ nhiều lần trả (partial).
+Lưu lịch sử báo chuyển khoản và ghi nhận thu tiền mặt. Mỗi khoản thu có tối đa một giao dịch đang chờ hoặc đã xác nhận; các lần bị từ chối vẫn được giữ trong lịch sử. Luồng hiện tại thu đủ từng khoản, chưa hỗ trợ trả một phần.
 
 ### Fields
 
@@ -957,8 +969,16 @@ Ghi nhận thanh toán học phí cho hóa đơn — hỗ trợ nhiều lần tr
 | PaymentId | uuid PK | Khóa chính |
 | InvoiceId | uuid FK | Hóa đơn |
 | Amount | decimal(12,2) | Số tiền trả |
-| PaymentMethod | varchar(50) | Cash, BankTransfer, Momo… |
-| PaidAt | timestamptz | Thời điểm thanh toán |
+| PaymentMethod | varchar(50) | Cash hoặc VietQR |
+| Status | varchar(30) | Pending, Confirmed hoặc Rejected |
+| ReportedByUserId | uuid | Người báo chuyển khoản hoặc giáo viên ghi nhận thu tiền mặt; cột nghiệp vụ, không khai báo FK |
+| ReviewedByUserId | uuid null | Giáo viên xử lý; không khai báo FK |
+| ReviewedAt | timestamptz null | Thời điểm giáo viên xác nhận đã nhận/chưa nhận |
+| BankBin | varchar(6) null | BIN ngân hàng tại thời điểm báo chuyển khoản |
+| BankAccountNumber | varchar(50) null | Số tài khoản nhận tiền được lưu theo giao dịch |
+| BankAccountHolderName | varchar(255) null | Tên người nhận được lưu theo giao dịch |
+| TransferContent | varchar(25) null | Nội dung chuyển khoản rút gọn |
+| PaidAt | timestamptz | Thời điểm nhận tiền, chỉ dùng khi Status = Confirmed; giao dịch chưa nhận giữ giá trị mặc định của entity |
 | Note | text null | Ghi chú |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa mềm |
@@ -975,8 +995,24 @@ TuitionInvoices (1) ---- (N) TuitionPayments
 ### Index
 
 ```sql
-CREATE INDEX IX_TuitionPayments_InvoiceId ON "TuitionPayments"("InvoiceId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX "IX_TuitionPayments_InvoiceId" ON "TuitionPayments"("InvoiceId")
+WHERE "IsDeleted" = false AND "Status" IN ('Pending', 'Confirmed');
 ```
+
+### Luồng tháng/kỳ và xác nhận
+
+- Theo tháng: đơn giá × số tháng học sinh đã tham gia trong kỳ; tháng tham gia tính trọn tháng. Theo buổi: đơn giá × số buổi Completed đã kết thúc, trong kỳ và bắt đầu từ ngày học sinh tham gia; không phụ thuộc điểm danh. Lớp Free không tạo khoản thu.
+- Khoản thu tự phát hành khi tải danh sách: Monthly theo số tháng nguyên từ đầu kỳ; PerSession theo số buổi nguyên, chỉ phát hành khi lớp hoàn thành đủ số buổi. Sắp buổi Completed theo thời gian, bỏ buổi hủy/chưa hoàn thành; học sinh chỉ trả buổi từ JoinedAt. Phần chưa đủ số buổi chờ kỳ hoàn thành. Giáo viên không cần chốt; API chốt/preview thủ công đã gỡ.
+- Hạn nộp mặc định là cuối kỳ với phí tháng, cuối kỳ cộng 7 ngày với phí buổi; mốc tháng/ngày tính theo UTC+7, lưu UTC. Các khoản chưa nộp trong kỳ cũ giữ hạn gốc và hiển thị quá hạn, vẫn cho phép thanh toán. Service ngăn kỳ chồng lấn và tạo trùng khi tải đồng thời.
+- Checkout trả nội dung không dấu, không khoảng trắng theo mẫu `Toan9A-T10/2026-MinhAnh` hoặc `Toan9A-Ky1/2026-MinhAnh`. Kỳ dùng PeriodNumber lưu khi phát hành, năm là năm bắt đầu kỳ. Tên học sinh lấy hai từ cuối. Giữ tháng/kỳ và năm, rút gọn tên khi vượt 25 ký tự. Nội dung hiển thị, sao chép và QR giống nhau; lưu vào TuitionPayments.TransferContent và Note khi báo chuyển khoản.
+- Quá hạn là thuộc tính tính từ DueDate và trạng thái chưa Paid, không phải giá trị lưu trong Status. FE ưu tiên nhãn chờ xác nhận khi Pending; quá hạn vẫn cho thanh toán.
+- Học sinh báo đã chuyển: Unpaid → Pending, tạo giao dịch Pending và khóa checkout/báo thêm. Giáo viên Đã nhận: giao dịch Confirmed, khoản thu Paid. Giáo viên Chưa nhận: giao dịch Rejected, khoản thu Unpaid, mở lại checkout.
+- Tiền mặt chỉ giáo viên ghi nhận trên khoản Unpaid, tạo giao dịch Cash/Confirmed và chuyển khoản thu sang Paid. Học sinh không cần thao tác.
+- Thông tin ngân hàng được lưu trên giao dịch để đối soát sau khi giáo viên đổi profile. Các thao tác ghi dùng transaction và khóa bản ghi; chỉ khoản Confirmed được tính doanh thu.
+
+Schema bổ sung bởi migration `20261005165148_AddTuitionSettlement`, đã áp dụng vào PostgreSQL local trong phiên triển khai này. Môi trường khác cần chạy migration riêng; không suy ra trạng thái triển khai từ tài liệu. Không thay đổi dữ liệu seed hoặc seed version.
+
+Migration `20261005201227_AddSessionTuitionCycles` bổ sung chu kỳ buổi và mốc thời gian kỳ, đã áp dụng local. Khoản thu cũ được điền mốc thời gian từ Month/Year/PeriodMonths, giữ nguyên tiền/trạng thái/thanh toán. Index PeriodStart cho phép nhiều kỳ buổi trong cùng tháng. Cả hai chu kỳ dùng int, không hỗ trợ số lẻ. Đổi cài đặt không sửa khoản thu đã phát hành và không tạo kỳ mới chồng lấn. Chu kỳ buổi mặc định 8 cho lớp cũ, giáo viên có thể sửa.
 
 ---
 
@@ -2724,7 +2760,7 @@ Index bổ sung của Assignment Bank và Anti-Cheat được mô tả tại m�
 | UX_ClassInvitations_InviteToken | ClassInvitations | InviteToken | Token mời unique |
 | UX_Lessons_SessionId | Lessons | SessionId | 1 lesson / session (soft-delete filter) |
 | UX_Attendance_LessonId_StudentId | Attendance | LessonId, StudentId | 1 điểm danh / HS / buổi |
-| UX_TuitionInvoices_ClassId_StudentId_Month_Year | TuitionInvoices | ClassId, StudentId, Month, Year | 1 hóa đơn / tháng |
+| UX_TuitionInvoices_ClassId_StudentId_PeriodStart | TuitionInvoices | ClassId, StudentId, PeriodStart | 1 khoản thu / học sinh / mốc bắt đầu kỳ, lọc IsDeleted = false |
 | UX_AssignmentSubmissions_AssignmentId_StudentId | AssignmentSubmissions | AssignmentId, StudentId | 1 bài nộp / HS / bài |
 | UX_Grades_SubmissionId | Grades | SubmissionId | 1 điểm / bài nộp |
 | UX_StudentAnswers_AttemptId_QuestionId | StudentAnswers | AttemptId, QuestionId | 1 đáp án / câu / attempt |
@@ -2755,7 +2791,7 @@ Index bổ sung của Assignment Bank và Anti-Cheat được mô tả tại m�
 | IX_ClassSessions_ClassId_StartDateTime | ClassSessions | ClassId, StartDateTime | Buổi theo lớp |
 | IX_ClassSessions_PatternId | ClassSessions | PatternId | Buổi theo pattern |
 | IX_Attendance_StudentId | Attendance | StudentId | Lịch sử điểm danh |
-| IX_TuitionPayments_InvoiceId | TuitionPayments | InvoiceId | Thanh toán theo hóa đơn |
+| IX_TuitionPayments_InvoiceId | TuitionPayments | InvoiceId | Unique có điều kiện: IsDeleted = false và Status IN ('Pending', 'Confirmed') |
 | IX_LearningMaterials_ClassId | LearningMaterials | ClassId | Tài liệu theo lớp |
 | IX_LearningMaterials_LessonId | LearningMaterials | LessonId | Tài liệu theo buổi |
 | IX_Assignments_ClassId_Deadline | Assignments | ClassId, Deadline | Bài theo lớp/hạn |
@@ -2861,9 +2897,10 @@ CREATE UNIQUE INDEX UX_Attendance_LessonId_StudentId ON "Attendance"("LessonId",
 CREATE INDEX IX_Attendance_StudentId ON "Attendance"("StudentId") WHERE "IsDeleted" = false;
 
 -- Tuition / Materials
-CREATE UNIQUE INDEX UX_TuitionInvoices_ClassId_StudentId_Month_Year
-ON "TuitionInvoices"("ClassId", "StudentId", "Month", "Year") WHERE "IsDeleted" = false;
-CREATE INDEX IX_TuitionPayments_InvoiceId ON "TuitionPayments"("InvoiceId") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX UX_TuitionInvoices_ClassId_StudentId_PeriodStart
+ON "TuitionInvoices"("ClassId", "StudentId", "PeriodStart") WHERE "IsDeleted" = false;
+CREATE UNIQUE INDEX "IX_TuitionPayments_InvoiceId" ON "TuitionPayments"("InvoiceId")
+WHERE "IsDeleted" = false AND "Status" IN ('Pending', 'Confirmed');
 CREATE INDEX IX_LearningMaterials_ClassId ON "LearningMaterials"("ClassId") WHERE "IsDeleted" = false;
 CREATE INDEX IX_LearningMaterials_LessonId ON "LearningMaterials"("LessonId") WHERE "LessonId" IS NOT NULL AND "IsDeleted" = false;
 
@@ -3347,6 +3384,21 @@ Existing `AnswerText` preserves authored content; non-deleted StudentAnswerAttac
 
 `20261004160159_AddTeacherReferenceToAssignmentQuestion` is generated with `dotnet ef migrations add` after reconciling the baseline snapshot with previously committed rubric, AI grading and vector migrations. It adds `AssignmentQuestions.TeacherReferenceJson` and creates `IX_AttemptAnswerAnnotations_AttachmentId`; it must not recreate existing columns/tables or drop rubric data. The index supports the Restrict FK from annotations to attachments. Domain embeddings use float arrays mapped to the unchanged vector(1024) PostgreSQL column. Required dependents AIRequests, ClassNotes, ClassTodos, ClassSettings and ChatOutbox inherit visibility from their soft-deleted parent via matching query filters; IgnoreQueryFilters remains available for maintenance. Seed data and seed version do not change.
 
+## Tuition per-session pricing and review cycles — 2026-10-11
+
+This section supersedes the monthly-price billing rules in §7 for classes that explicitly enable `ClassSettings.TuitionPerSessionPricing`. Existing classes remain on their legacy pricing until the teacher saves the new configuration. `TuitionEffectiveFrom` records the start of the Vietnam-local activation day; earlier sessions and existing invoices are not rebilled. No seed data or seed version changes.
+
+- `Classes.FeeAmount` is the price of one session after activation. `FeeType=PerSession` collects after N sessions per student; `Monthly` collects completed sessions at the end of each calendar month; `Free` has no unpublished bills.
+- `ClassStudents.TuitionStartDate`/`TuitionEndDate` are optional date-only billing boundaries. Fallback start is JoinedAt's Vietnam date; fallback end for Left/Removed is UpdatedAt's Vietnam date. Include both boundary dates. Absence remains billable; cancelled or unfinished sessions are excluded.
+- `TuitionInvoices.Status`: Draft (estimate), Review (48-hour teacher check), Unpaid (issued), Pending (transfer awaiting confirmation), Paid (settled). ReviewDeadline is set when the system observes the complete N-session cycle. Editing the price does not extend it; changing session composition/N restarts it. Monthly and final partial cycles issue at closure. DueDate is seven days after publication.
+- The next unpublished cycle accumulates while the preceding cycle is under review or unpaid. Only unpublished invoices are recalculated. Published session snapshots prevent double billing when N changes.
+- `TuitionInvoiceSessions`: PK (InvoiceId, SessionId), StartDateTime and UnitAmount. It is a dependent snapshot; cascade from its owning invoice is an explicit exception to §19.1. No FK to ClassSessions preserves history when schedules change.
+- Published `Amount` remains the original amount. Optional `AdjustedAmount` is the amount payable after an allowed late-enrollment correction. Paid and Pending invoices cannot be corrected; students enrolled from the first class day cannot adjust published invoices. A correction resulting in zero payable is settled without a payment.
+- `TuitionDateChanges` stores actor, time, reason, old/new start/end dates and JSON with invoice amounts and session IDs before/after. This immutable audit history has independent UUID references. Saving requires the fingerprint returned by preview; stale previews return 409.
+- No credit balance, refunds or carry-forward are implemented. Former students retain access to settle their own existing debt. Students cannot approve payments or collect cash.
+- `TuitionBillingWorker` calls Application reconciliation once per minute. Class row locks and transactions serialize configuration, billing/date correction and payment mutations. Multiple workers may safely retry conflicts.
+
+Migration `20261011134811_AddPerStudentTuitionReviewCycles` was generated with EF CLI. It adds nullable invoice metadata/date fields, the explicit pricing flag and the two tables above; it does not rewrite old monetary data. Down removes the new history/detail tables, so rollback after real use loses this new metadata. Apply as a normal schema upgrade, not by resetting an existing database.
 
 ## STEM Visual review schema (2026-10-14)
 

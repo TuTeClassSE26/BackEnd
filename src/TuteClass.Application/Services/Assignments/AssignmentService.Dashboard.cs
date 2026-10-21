@@ -64,13 +64,12 @@ public sealed partial class AssignmentService
         foreach (var assignment in assignments.Where(item => !item.IsDeleted && item.IsExam && item.Status == AssignmentStatuses.Published))
         {
             var latest = assignment.Attempts.OrderByDescending(attempt => attempt.StartedAt).FirstOrDefault();
-            if (latest is not { Status: AttemptStatuses.Graded, Score: decimal score }
-                || assignment.TotalScore is not decimal total || total <= 0
-                || !await assignmentRepository.IsClassScoreVisibleAsync(assignment.ClassId, cancellationToken)
-                || !await AreScoresReleasableAsync(assignment, cancellationToken))
-            {
+            if (latest is not { Status: AttemptStatuses.Graded, Score: decimal score })
                 continue;
-            }
+            if (assignment.TotalScore is not decimal total || total <= 0)
+                continue;
+            if (!await AreScoresReleasableAsync(assignment, cancellationToken))
+                continue;
 
             var scoredAt = latest.GradesPublishedAt ?? latest.SubmittedAt ?? assignment.Deadline;
             var visibleScore = new VisibleScore(

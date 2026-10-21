@@ -8,12 +8,13 @@ public sealed partial class AssignmentService
 {
     private async Task<StudentAttemptResultDto> BuildVisibleResultAsync(AssignmentAttempt attempt, CancellationToken cancellationToken)
     {
-        var allSubmitted = await AreScoresReleasableAsync(attempt.Assignment, cancellationToken);
-        var allowViewScore = await assignmentRepository.IsClassScoreVisibleAsync(attempt.Assignment.ClassId, cancellationToken);
-        var showScores = allSubmitted && allowViewScore && attempt.Status == AttemptStatuses.Graded;
+        var allSubmitted = await assignmentRepository.HaveAllStudentsSubmittedAsync(
+            attempt.Assignment.AssignmentId, attempt.Assignment.ClassId, cancellationToken);
+        var canViewScore = allSubmitted || attempt.Assignment.Deadline is { } deadline && deadline <= DateTime.UtcNow;
+        var showScores = canViewScore && attempt.Status == AttemptStatuses.Graded;
         var result = BuildResultDto(attempt);
         var answers = attempt.StudentAnswers.ToDictionary(a => a.QuestionId);
-        var questions = allSubmitted ? attempt.Assignment.Questions.OrderBy(q => q.OrderIndex).Select(q =>
+        var questions = canViewScore ? attempt.Assignment.Questions.OrderBy(q => q.OrderIndex).Select(q =>
         {
             answers.TryGetValue(q.QuestionId, out var answer);
             var essay = string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase);
@@ -25,7 +26,8 @@ public sealed partial class AssignmentService
         }).ToList() : [];
         return result with
         {
-            AllStudentsCompleted = allSubmitted, AllowViewScore = allowViewScore,
+            AllStudentsCompleted = allSubmitted,
+            CanViewScore = canViewScore,
             Questions = questions,
             Score = showScores ? result.Score : null, TotalScore = showScores ? result.TotalScore : null,
             CorrectCount = showScores ? result.CorrectCount : null, WrongCount = showScores ? result.WrongCount : null,

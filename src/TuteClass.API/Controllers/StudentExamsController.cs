@@ -60,7 +60,7 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             AvailableFrom: e.AvailableFrom,
             AvailableUntil: e.AvailableUntil,
             AttemptStatus: e.AttemptStatus,
-            LatestAttemptId: e.LatestAttemptId, AllStudentsCompleted: e.AllStudentsCompleted, AllowViewScore: e.AllowViewScore)).ToList();
+            LatestAttemptId: e.LatestAttemptId, AllStudentsCompleted: e.AllStudentsCompleted, CanViewScore: e.CanViewScore)).ToList();
 
         return Ok(response);
     }
@@ -294,7 +294,7 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             StartedAt: result.StartedAt,
             SubmittedAt: result.SubmittedAt,
             DurationSeconds: result.DurationSeconds,
-            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, AllowViewScore: result.AllowViewScore, Questions: result.Questions));
+            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, CanViewScore: result.CanViewScore, Questions: result.Questions));
     }
 
     [HttpGet("attempts/{attemptId:guid}/result")]
@@ -323,6 +323,6 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             StartedAt: result.StartedAt,
             SubmittedAt: result.SubmittedAt,
             DurationSeconds: result.DurationSeconds,
-            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, AllowViewScore: result.AllowViewScore, Questions: result.Questions));
+            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, CanViewScore: result.CanViewScore, Questions: result.Questions));
     }
 }

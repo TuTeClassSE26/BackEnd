@@ -40,6 +40,16 @@ public sealed class CreateClassInputValidator : AbstractValidator<CreateClassInp
 
         When(x => x.Settings is not null, () =>
         {
+            RuleFor(x => x.Settings!.TuitionCycleMonths).InclusiveBetween(1, 120);
+            RuleFor(x => x.Settings!.TuitionCycleSessions).InclusiveBetween(1, 10000);
+            RuleFor(x => x.Settings!.TuitionStartMonth).InclusiveBetween(1, 12);
+            RuleFor(x => x.Settings!.TuitionStartDate)
+                .NotNull().When(x => x.Settings!.TuitionEndDate.HasValue);
+            RuleFor(x => x.Settings!.TuitionEndDate)
+                .NotNull().When(x => x.Settings!.TuitionStartDate.HasValue);
+            RuleFor(x => x.Settings!.TuitionEndDate)
+                .GreaterThanOrEqualTo(x => x.Settings!.TuitionStartDate)
+                .When(x => x.Settings!.TuitionStartDate.HasValue && x.Settings!.TuitionEndDate.HasValue);
             RuleFor(x => x.Settings!.SessionDurationMinutes)
                 .InclusiveBetween(
                     TeachingScheduleDefaults.MinSessionDurationMinutes,

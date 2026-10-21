@@ -41,10 +41,6 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
         return null;
     }
 
-    public Task<bool> IsClassScoreVisibleAsync(Guid classId, CancellationToken cancellationToken = default)
-        => context.Set<TuteClass.Domain.Entities.Classes.ClassSettings>().AsNoTracking()
-            .AnyAsync(settings => settings.ClassId == classId && !settings.Class.IsDeleted && settings.AllowStudentViewGrades, cancellationToken);
-
     public async Task<AntiCheatPage<TeacherAntiCheatAttemptDto>> GetAntiCheatReportAsync(Guid assignmentId,
         int page = 1, int pageSize = 20, CancellationToken cancellationToken = default)
     {

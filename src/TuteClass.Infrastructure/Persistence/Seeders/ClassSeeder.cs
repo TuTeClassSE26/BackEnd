@@ -186,7 +186,6 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
     {
         RequireStudentApproval = false,
         AllowStudentLeave = true,
-        AllowStudentViewGrades = false,
         AllowFeedActivity = true,
         SessionDurationMinutes = TeachingScheduleDefaults.DefaultSessionDurationMinutes
     };

@@ -12,6 +12,11 @@ public class ClassSettingsConfiguration : IEntityTypeConfiguration<ClassSettings
         builder.ToTable("ClassSettings");
 
         builder.HasKey(s => s.ClassId);
+        builder.Property(s => s.TuitionCycleMonths).HasDefaultValue(1);
+        builder.Property(s => s.TuitionCycleSessions).HasDefaultValue(8);
+        builder.Property(s => s.TuitionStartMonth).HasDefaultValue(1);
+        builder.Property(s => s.TuitionStartDate).HasColumnType("date");
+        builder.Property(s => s.TuitionEndDate).HasColumnType("date");
 
         builder.Property(s => s.RequireStudentApproval)
             .IsRequired()
@@ -20,10 +25,6 @@ public class ClassSettingsConfiguration : IEntityTypeConfiguration<ClassSettings
         builder.Property(s => s.AllowStudentLeave)
             .IsRequired()
             .HasDefaultValue(true);
-
-        builder.Property(s => s.AllowStudentViewGrades)
-            .IsRequired()
-            .HasDefaultValue(false);
 
         builder.Property(s => s.AllowFeedActivity)
             .IsRequired()

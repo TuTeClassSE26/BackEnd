@@ -53,7 +53,7 @@ public sealed class UserProfileServiceTests
         var result = await sut.GetMyProfileAsync();
 
         result.FullName.Should().Be("GV A");
-        result.TeacherBank!.BankName.Should().Be("VCB");
+        result.TeacherBank!.BankName.Should().Be("970436");
         result.StudentProfile.Should().BeNull();
         result.TeachingWindow.Should().NotBeNull();
         result.TeachingWindow!.Start.Should().Be("07:00");
@@ -113,7 +113,7 @@ public sealed class UserProfileServiceTests
 
         result.FullName.Should().Be("New Name");
         result.Phone.Should().Be("0901");
-        result.TeacherBank!.BankName.Should().Be("VCB");
+        result.TeacherBank!.BankName.Should().Be("970436");
         uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -142,10 +142,10 @@ public sealed class UserProfileServiceTests
         var sut = CreateSut(users.Object, MockCurrentUser.CreateAuthenticated(userId).Object, uow.Object);
 
         var result = await sut.UpdateTeacherBankAsync(
-            new UpdateTeacherBankInput("999", "ACB", "NEW NAME"));
+            new UpdateTeacherBankInput("999999", "970416", "NEW NAME"));
 
-        result.TeacherBank!.BankName.Should().Be("ACB");
-        result.TeacherBank.BankAccountNumber.Should().Be("999");
+        result.TeacherBank!.BankName.Should().Be("970416");
+        result.TeacherBank.BankAccountNumber.Should().Be("999999");
         result.TeacherBank.BankAccountHolderName.Should().Be("NEW NAME");
         uow.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -206,7 +206,7 @@ public sealed class UserProfileServiceTests
 
         var sut = CreateSut(users.Object, MockCurrentUser.CreateAuthenticated(userId).Object);
 
-        var act = () => sut.UpdateTeacherBankAsync(new UpdateTeacherBankInput("1", "VCB", "A"));
+        var act = () => sut.UpdateTeacherBankAsync(new UpdateTeacherBankInput("123456", "970436", "A"));
 
         await act.Should().ThrowAsync<BadRequestException>().WithMessage("*Only teachers*");
     }

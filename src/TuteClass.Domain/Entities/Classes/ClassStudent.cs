@@ -14,6 +14,10 @@ public class ClassStudent : SoftDeletableEntity
 
     public string Status { get; set; } = string.Empty;
 
+    public DateOnly? TuitionStartDate { get; set; }
+
+    public DateOnly? TuitionEndDate { get; set; }
+
     public ClassEntity Class { get; set; } = null!;
 
     public StudentProfile Student { get; set; } = null!;

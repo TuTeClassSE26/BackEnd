@@ -1195,3 +1195,26 @@ Dưới đây là các khoảng trống giữa mong đợi Frontend và triển 
 ### 4. Xem chi tiết bài làm sau khi nộp (Answer Key Review)
 - **Vấn đề:** API `GET /api/student/attempts/{attemptId}/result` hiện chỉ trả về điểm số tổng quan (`score`, `correctCount`, `wrongCount`), **chưa hỗ trợ xem lại từng câu hỏi kèm đáp án đúng của hệ thống và giải thích chi tiết** cho học sinh.
 - **Mức độ:** `NICE-TO-HAVE` (Cần mở thêm endpoint `GET /api/student/attempts/{attemptId}/review` cho học sinh nếu muốn xem lời giải sau thi).
+
+## Tuition per-student cycles — 2026-10-11
+
+Class settings add `settings.tuitionPerSessionPricing` (boolean, default false). FE explicitly saves true when adopting the new per-session price model; Monthly then means collection at calendar-month end, not a monthly unit price. Activation begins today in Vietnam time. Existing invoices keep their previous amounts.
+
+`GET /api/tuition?classId=...` includes Draft/Review estimates and published Unpaid/Pending/Paid invoices. Added fields: `reviewDeadline`, `publishedAt`, `sessions: [{sessionId,startDateTime,unitAmount}]`. `amount` is the effective payable amount. DueDate applies only to published invoices.
+
+| Endpoint | Input / behavior |
+|---|---|
+| POST /api/tuition/classes/{classId}/preview-settings | `{feeType,feeAmount,cycleSessions}`; teacher only; returns studentName/before/after/units/status rows; does not save |
+| GET /api/tuition/classes/{classId}/students/{studentId}/dates | Teacher only; returns effective startDate/endDate |
+| POST /api/tuition/classes/{classId}/students/{studentId}/preview-dates | `{startDate,endDate,reason}`; returns fingerprint and invoice changes with added/removed session counts |
+| PUT /api/tuition/classes/{classId}/students/{studentId}/dates | Same input + expectedFingerprint from preview; stale or forbidden adjustment returns 409 |
+| GET /api/tuition/{invoiceId}/checkout | Only Unpaid published invoice; returns VietQR account/amount/reference |
+| POST /api/tuition/{invoiceId}/report-transfer | `{bankBin,accountNumber,accountHolder}` matching checkout; validates shape and creates Pending payment |
+| POST /api/tuition/{invoiceId}/received or not-received | Teacher confirmation/rejection; Pending returns Paid or Unpaid |
+| POST /api/tuition/{invoiceId}/cash | Teacher records cash against Unpaid invoice |
+
+N-session cycles enter Review for 48 hours, then issue automatically; monthly cycles issue after month end. Estimates never expose QR or a report-transfer action. Teacher edits apply to unpublished cycles; published corrections only cover late enrollment and unpaid invoices. Paid/Pending amounts are locked. Rejected transfers may be reported again.
+
+FE placement: teacher Overview tuition card displays price/session and progress, with Edit linking to `/classes/{classId}/settings#tuition-settings`. The existing tuition management screen retains payment actions and adds billing-date preview/edit. Student Overview card prioritizes issued outstanding debt; estimates appear inside View details while debt exists, and become the card amount after debt is settled. Modals stay within the viewport with internal scrolling. Notification/badge/Dashboard approval changes are deferred.
+<!-- Tuition compliance update: 2026-10-12 -->
+Tuition date preview now includes newly created, removed, and repartitioned unpublished periods using the same calculator as save. New invoice IDs in a preview are provisional; save requires the returned fingerprint and persists the recalculated plan. Preview does not persist changes. Class settings retain legacy pricing unless the teacher explicitly enables `tuitionPerSessionPricing`; editing only the class name does not enable it.

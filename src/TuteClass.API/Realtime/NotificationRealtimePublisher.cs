@@ -9,6 +9,9 @@ public sealed class NotificationRealtimePublisher(
     IHubContext<AppHub> hubContext,
     ILogger<NotificationRealtimePublisher> logger) : INotificationRealtimePublisher
 {
+    public Task PublishTuitionChangedAsync(Guid userId, Guid classId, CancellationToken cancellationToken = default)
+        => hubContext.Clients.User(userId.ToString()).SendAsync("TuitionChanged", new { classId }, cancellationToken);
+
     public Task PublishInboxChangedAsync(
         Guid userId,
         Guid eventId,
