@@ -3085,6 +3085,7 @@ public sealed class ClassServiceTests
         var classId = Guid.NewGuid();
 
         SetupTeacherUser(userId, teacherId);
+        _dateTimeMock.Setup(x => x.UtcNow).Returns(new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Utc));
 
         var existingClass = new ClassEntity
         {

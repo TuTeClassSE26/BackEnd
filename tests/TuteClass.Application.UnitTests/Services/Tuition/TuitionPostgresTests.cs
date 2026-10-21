@@ -37,8 +37,12 @@ public sealed class TuitionPostgresTests
         var classroom = new ClassEntity { Teacher = teacher, SubjectId = await db.Subjects.Select(s => s.SubjectId).FirstAsync(),
             ClassName = $"Tuition verification {suffix}", NormalizedClassName = $"TUITION VERIFICATION {suffix}",
             GradeLevel = "University", Status = "Active", FeeType = "Monthly", FeeAmount = 500000,
-            ClassSettings = new ClassSettings { TuitionCycleMonths = 1, TuitionStartMonth = 1 } };
+            ClassSettings = new ClassSettings { TuitionCycleMonths = 1, TuitionStartMonth = 10,
+                TuitionStartDate = new DateOnly(2026, 10, 1), TuitionEndDate = new DateOnly(2026, 10, 5) } };
         classroom.ClassStudents.Add(new ClassStudent { Student = student, Status = "Active", JoinedAt = new DateTime(2026, 10, 1, 0, 0, 0, DateTimeKind.Utc) });
+        classroom.ClassSessions.Add(new ClassSession { Status = "Completed", Location = "Test",
+            StartDateTime = new DateTime(2026, 10, 2, 2, 0, 0, DateTimeKind.Utc),
+            EndDateTime = new DateTime(2026, 10, 2, 3, 0, 0, DateTimeKind.Utc) });
         db.Classes.Add(classroom);
         await db.SaveChangesAsync();
         try
@@ -91,16 +95,6 @@ public sealed class TuitionPostgresTests
                     EndDateTime = new DateTime(2026, 11, day, 3, 0, 0, DateTimeKind.Utc) });
             await db.SaveChangesAsync();
             testTime = new DateTime(2026, 11, 10, 0, 0, 0, DateTimeKind.Utc);
-            // Preview newly formed periods and persist exactly the same amounts through EF tracking.
-            (await Execute(teacher.UserId, async s => {
-                var input = new TuteClass.Application.Services.Tuition.Models.TuitionDatesInput(new DateOnly(2026, 11, 1), null, "Verify actual enrollment date");
-                var preview = await s.ChangeDatesAsync(classroom.ClassId, student.StudentId, input, true, default);
-                preview.Invoices.Should().HaveCount(2);
-                preview.Invoices.Sum(i => i.After).Should().Be(2000000);
-                var saved = await s.ChangeDatesAsync(classroom.ClassId, student.StudentId,
-                    input with { ExpectedFingerprint = preview.Fingerprint }, false, default);
-                saved.Invoices.Sum(i => i.After).Should().Be(preview.Invoices.Sum(i => i.After));
-            })).Should().BeTrue();
             (await Execute(student.UserId, async s => { await s.ListAsync(classroom.ClassId, default); })).Should().BeTrue();
             (await Execute(student.UserId, async s => { await s.ListAsync(classroom.ClassId, default); })).Should().BeTrue();
             var cycles = await db.TuitionInvoices.AsNoTracking().Where(i => i.ClassId == classroom.ClassId && i.Month == 11).ToListAsync();

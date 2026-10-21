@@ -65,12 +65,16 @@ public sealed class TuitionServiceTests
     public async Task ListingAsStudent_AutomaticallyCreatesMonthlyFeesWithoutTeacherClosing()
     {
         AsStudent(); classroom.FeeType = "Monthly";
-        clock.SetupGet(x => x.UtcNow).Returns(new DateTime(2026, 10, 10, 0, 0, 0, DateTimeKind.Utc));
+        classroom.ClassSettings!.TuitionCycleMonths = 1;
+        classroom.ClassSettings.TuitionStartDate = new DateOnly(2026, 10, 1);
+        classroom.ClassSettings.TuitionEndDate = new DateOnly(2026, 10, 31);
+        clock.SetupGet(x => x.UtcNow).Returns(new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc));
+        Session(10, 3); Session(10, 4); Session(10, 5);
         repository.Setup(x => x.GetAccessibleClassIdsAsync(studentUserId, classroom.ClassId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new[] { classroom.ClassId });
         await service.ListAsync(classroom.ClassId, default);
         repository.Verify(x => x.AddInvoicesAsync(It.Is<IEnumerable<TuitionInvoice>>(items =>
-            items.Single().Month == 10 && items.Single().PeriodMonths == 3 && items.Single().Amount == 300000),
+            items.Single().Month == 10 && items.Single().Units == 3 && items.Single().Amount == 300000 && items.Single().Status == "Unpaid"),
             It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -79,6 +83,8 @@ public sealed class TuitionServiceTests
     {
         classroom.FeeType = "Monthly";
         classroom.ClassSettings!.TuitionCycleMonths = 1;
+        classroom.ClassSettings.TuitionStartDate = new DateOnly(2026, 10, 1);
+        Session(10, 3); Session(11, 8);
         clock.SetupGet(x => x.UtcNow).Returns(new DateTime(2026, 11, 10, 0, 0, 0, DateTimeKind.Utc));
         repository.Setup(x => x.GetAccessibleClassIdsAsync(teacherUserId, classroom.ClassId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new[] { classroom.ClassId });
@@ -89,18 +95,21 @@ public sealed class TuitionServiceTests
         await service.ListAsync(classroom.ClassId, default);
         await service.ListAsync(classroom.ClassId, default);
         added.Should().HaveCount(2);
-        added.Single(i => i.Month == 10).DueDate.AddHours(7).Date.Should().Be(new DateTime(2026, 10, 31));
+        added.Single(i => i.Month == 10).DueDate.Should().Be(new DateTime(2026, 11, 7, 17, 0, 0, DateTimeKind.Utc));
+        added.Single(i => i.Month == 11).Status.Should().Be("Draft");
     }
 
     [Fact]
     public async Task PerSession_AutomaticallyIssuesCompletedPeriod_FromStudentJoiningDate()
     {
-        AsStudent(); Session(10, 1); Session(10, 3); Session(11, 8); Session(12, 4, "Cancelled");
+        AsStudent(); classroom.ClassSettings!.TuitionPerSessionPricing = true;
+        Session(10, 1); Session(10, 3); Session(11, 8); Session(12, 4, "Cancelled");
         repository.Setup(x => x.GetAccessibleClassIdsAsync(studentUserId, classroom.ClassId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new[] { classroom.ClassId });
         await service.ListAsync(classroom.ClassId, default);
         repository.Verify(x => x.AddInvoicesAsync(It.Is<IEnumerable<TuitionInvoice>>(items =>
-            items.Single().Units == 1 && items.Single().Amount == 100000 && items.Single().CycleSessions == 2 && items.Single().Month == 10),
+            items.Single().Units == 2 && items.Single().Amount == 200000 && items.Single().CycleSessions == 2
+            && items.Single().Month == 10 && items.Single().Status == "Review"),
             It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -116,7 +125,8 @@ public sealed class TuitionServiceTests
     [Fact]
     public async Task SessionCycles_CanCreateMultipleInvoicesInSameMonth_AndExcludeCancelledSessions()
     {
-        AsStudent(); Session(10, 3); Session(10, 4); Session(10, 5, "Cancelled"); Session(10, 6); Session(10, 7); Session(10, 8);
+        AsStudent(); classroom.ClassSettings!.TuitionPerSessionPricing = true;
+        Session(10, 3); Session(10, 4); Session(10, 5, "Cancelled"); Session(10, 6); Session(10, 7);
         repository.Setup(x => x.GetAccessibleClassIdsAsync(studentUserId, classroom.ClassId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new[] { classroom.ClassId });
         var issued = new List<TuitionInvoice>();
@@ -134,12 +144,13 @@ public sealed class TuitionServiceTests
     [Fact]
     public async Task PerSession_UnfinishedPeriodCannotBeIssuedOrPaid()
     {
-        AsStudent(); invoice.FeeType = "PerSession"; Session(10, 3);
+        AsStudent(); invoice.FeeType = "PerSession"; classroom.ClassSettings!.TuitionPerSessionPricing = true; Session(10, 3);
         clock.SetupGet(x => x.UtcNow).Returns(new DateTime(2026, 10, 10, 0, 0, 0, DateTimeKind.Utc));
         repository.Setup(x => x.GetAccessibleClassIdsAsync(studentUserId, classroom.ClassId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new[] { classroom.ClassId });
         await service.ListAsync(classroom.ClassId, default);
-        repository.Verify(x => x.AddInvoicesAsync(It.IsAny<IEnumerable<TuitionInvoice>>(), It.IsAny<CancellationToken>()), Times.Never);
+        repository.Verify(x => x.AddInvoicesAsync(It.Is<IEnumerable<TuitionInvoice>>(items =>
+            items.Single().Status == "Draft" && items.Single().Units == 1), It.IsAny<CancellationToken>()), Times.Once);
         await FluentActions.Awaiting(() => service.CheckoutAsync(invoice.InvoiceId, default)).Should().ThrowAsync<ConflictException>();
         await FluentActions.Awaiting(() => service.ReportTransferAsync(invoice.InvoiceId, BankInput(), default)).Should().ThrowAsync<ConflictException>();
     }
