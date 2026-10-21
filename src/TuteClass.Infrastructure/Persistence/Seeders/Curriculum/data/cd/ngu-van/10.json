@@ -5,46 +5,530 @@
   "programLabel": "Ngữ văn",
   "chapters": [
     {
-      "name": "Ngữ liệu truyện và thơ",
+      "name": "Tập 1 – Bài 1: Thần thoại và sử thi",
       "lessons": [
         {
-          "name": "Truyện",
+          "name": "Hê-ra-clet đi tìm táo vàng",
           "knowledge": [
             {
-              "name": "Người kể chuyện",
-              "requirement": "Phân tích được vai trò của người kể chuyện ngôi thứ nhất hoặc ngôi thứ ba."
+              "name": "Hê-ra-clet đi tìm táo vàng"
             }
           ]
         },
         {
-          "name": "Thơ",
+          "name": "Chiến thắng Mtao Mxây",
           "knowledge": [
             {
-              "name": "Biện pháp tu từ",
-              "requirement": "Chỉ ra và nêu tác dụng của một biện pháp tu từ trong bài thơ."
+              "name": "Chiến thắng Mtao Mxây"
+            }
+          ]
+        },
+        {
+          "name": "Ra-ma buộc tội",
+          "knowledge": [
+            {
+              "name": "Ra-ma buộc tội"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Viết bài văn nghị luận về một vấn đề xã hội"
+            }
+          ]
+        },
+        {
+          "name": "Thuyết trình về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Thuyết trình về một vấn đề xã hội"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá"
             }
           ]
         }
       ]
     },
     {
-      "name": "Viết",
+      "name": "Tập 1 – Bài 2: Thơ Đường luật",
       "lessons": [
         {
-          "name": "Nghị luận xã hội",
+          "name": "Cảm xúc mùa thu",
           "knowledge": [
             {
-              "name": "Đề tài đời sống",
-              "requirement": "Viết bài nghị luận về một hiện tượng đời sống có luận điểm rõ."
+              "name": "Cảm xúc mùa thu"
             }
           ]
         },
         {
-          "name": "Nghị luận văn học",
+          "name": "Tự tình (II)",
           "knowledge": [
             {
-              "name": "Chi tiết nghệ thuật",
-              "requirement": "Phân tích được ý nghĩa của một chi tiết nghệ thuật."
+              "name": "Tự tình (II)"
+            }
+          ]
+        },
+        {
+          "name": "Thu điếu",
+          "knowledge": [
+            {
+              "name": "Thu điếu"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Báo cáo kết quả nghiên cứu về một vấn đề",
+          "knowledge": [
+            {
+              "name": "Báo cáo kết quả nghiên cứu về một vấn đề"
+            }
+          ]
+        },
+        {
+          "name": "Trình bày báo cáo kết quả nghiên cứu của một vấn đề",
+          "knowledge": [
+            {
+              "name": "Trình bày báo cáo kết quả nghiên cứu của một vấn đề"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 3: Kịch bản chèo và tuồng",
+      "lessons": [
+        {
+          "name": "Xúy Vân giả dại",
+          "knowledge": [
+            {
+              "name": "Xúy Vân giả dại"
+            }
+          ]
+        },
+        {
+          "name": "Mắc mưu Thị Hến",
+          "knowledge": [
+            {
+              "name": "Mắc mưu Thị Hến"
+            }
+          ]
+        },
+        {
+          "name": "Thị Mầu lên chùa",
+          "knowledge": [
+            {
+              "name": "Thị Mầu lên chùa"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
+          "knowledge": [
+            {
+              "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm"
+            }
+          ]
+        },
+        {
+          "name": "Thảo luận về một vấn đề có những ý kiến khác nhau",
+          "knowledge": [
+            {
+              "name": "Thảo luận về một vấn đề có những ý kiến khác nhau"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 4: Văn bản thông tin",
+      "lessons": [
+        {
+          "name": "Thăng Long – Đông Đô – Hà Nội: Một hằng số văn hóa Việt Nam",
+          "knowledge": [
+            {
+              "name": "Thăng Long – Đông Đô – Hà Nội: Một hằng số văn hóa Việt Nam"
+            }
+          ]
+        },
+        {
+          "name": "Lễ hội Đền Hùng",
+          "knowledge": [
+            {
+              "name": "Lễ hội Đền Hùng"
+            }
+          ]
+        },
+        {
+          "name": "Lễ hội dân gian đặc sắc của dân tộc Chăm ở Ninh Thuận",
+          "knowledge": [
+            {
+              "name": "Lễ hội dân gian đặc sắc của dân tộc Chăm ở Ninh Thuận"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Viết bản nội quy, hướng dẫn nơi công cộng",
+          "knowledge": [
+            {
+              "name": "Viết bản nội quy, hướng dẫn nơi công cộng"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài luận về bản thân",
+          "knowledge": [
+            {
+              "name": "Viết bài luận về bản thân"
+            }
+          ]
+        },
+        {
+          "name": "Thuyết trình và thảo luận về một địa chỉ văn hóa",
+          "knowledge": [
+            {
+              "name": "Thuyết trình và thảo luận về một địa chỉ văn hóa"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Ôn tập cuối học kì I",
+      "lessons": [
+        {
+          "name": "Nội dung ôn tập",
+          "knowledge": [
+            {
+              "name": "Nội dung ôn tập"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá cuối học kì I",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá cuối học kì I"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 5: Thơ văn Nguyễn Trãi",
+      "lessons": [
+        {
+          "name": "Nguyễn Trãi – cuộc đời và sự nghiệp",
+          "knowledge": [
+            {
+              "name": "Nguyễn Trãi – cuộc đời và sự nghiệp"
+            }
+          ]
+        },
+        {
+          "name": "Đại cáo bình Ngô",
+          "knowledge": [
+            {
+              "name": "Đại cáo bình Ngô"
+            }
+          ]
+        },
+        {
+          "name": "Bảo kính cảnh giới (bài 43)",
+          "knowledge": [
+            {
+              "name": "Bảo kính cảnh giới (bài 43)"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài nghị luận về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Viết bài nghị luận về một vấn đề xã hội"
+            }
+          ]
+        },
+        {
+          "name": "Thuyết trình và thảo luận về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Thuyết trình và thảo luận về một vấn đề xã hội"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 6: Tiểu thuyết và truyện ngắn",
+      "lessons": [
+        {
+          "name": "Kiêu binh nổi loạn",
+          "knowledge": [
+            {
+              "name": "Kiêu binh nổi loạn"
+            }
+          ]
+        },
+        {
+          "name": "Người ở bến sông Châu",
+          "knowledge": [
+            {
+              "name": "Người ở bến sông Châu"
+            }
+          ]
+        },
+        {
+          "name": "Hồi trống cổ thành",
+          "knowledge": [
+            {
+              "name": "Hồi trống cổ thành"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm truyện",
+          "knowledge": [
+            {
+              "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm truyện"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá về một tác phẩm truyện",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá về một tác phẩm truyện"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 7: Thơ tự do",
+      "lessons": [
+        {
+          "name": "Đất nước",
+          "knowledge": [
+            {
+              "name": "Đất nước"
+            }
+          ]
+        },
+        {
+          "name": "Lính đảo hát tình ca trên đảo",
+          "knowledge": [
+            {
+              "name": "Lính đảo hát tình ca trên đảo"
+            }
+          ]
+        },
+        {
+          "name": "Mùa hoa mận",
+          "knowledge": [
+            {
+              "name": "Mùa hoa mận"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Phân tích, đánh giá một tác phẩm thơ",
+          "knowledge": [
+            {
+              "name": "Phân tích, đánh giá một tác phẩm thơ"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá một tác phẩm thơ",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá một tác phẩm thơ"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 8: Văn bản nghị luận",
+      "lessons": [
+        {
+          "name": "Bản sắc là hành trang",
+          "knowledge": [
+            {
+              "name": "Bản sắc là hành trang"
+            }
+          ]
+        },
+        {
+          "name": "Gió thanh lay động cành cô trúc",
+          "knowledge": [
+            {
+              "name": "Gió thanh lay động cành cô trúc"
+            }
+          ]
+        },
+        {
+          "name": "Đừng gây tổn thương",
+          "knowledge": [
+            {
+              "name": "Đừng gây tổn thương"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm văn học"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá vẻ đẹp của tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá vẻ đẹp của tác phẩm văn học"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Ôn tập cuối học kì II",
+      "lessons": [
+        {
+          "name": "Tự đánh giá cuối học kì II",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá cuối học kì II"
             }
           ]
         }

@@ -5,23 +5,212 @@
   "programLabel": "Khoa học tự nhiên",
   "chapters": [
     {
-      "name": "Mạch Sinh học: Tế bào và cơ thể",
+      "name": "Mở đầu",
       "lessons": [
         {
-          "name": "Kiến thức",
+          "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
           "knowledge": [
             {
-              "name": "Tế bào và cơ thể",
-              "requirement": "Nêu được tế bào là đơn vị sống và phân biệt được tế bào thực vật, động vật ở mức cơ bản."
+              "name": "Bài 1: Giới thiệu về khoa học tự nhiên"
             }
           ]
         },
         {
-          "name": "Quan sát",
+          "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
           "knowledge": [
             {
-              "name": "Sơ đồ hoặc mẫu vật",
-              "requirement": "Đọc được sơ đồ hoặc mẫu vật để minh họa: Nêu được tế bào là đơn vị sống và phân biệt được tế bào thực vật, động vật ở mức cơ bản."
+              "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học",
+          "knowledge": [
+            {
+              "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Tế bào – đơn vị cơ sở của sự sống",
+      "lessons": [
+        {
+          "name": "Bài 17: Tế bào",
+          "knowledge": [
+            {
+              "name": "Bài 17: Tế bào"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thực hành quan sát tế bào sinh vật",
+          "knowledge": [
+            {
+              "name": "Bài 18: Thực hành quan sát tế bào sinh vật"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 6",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Từ tế bào đến cơ thể",
+      "lessons": [
+        {
+          "name": "Bài 19: Cơ thể đơn bào và cơ thể đa bào",
+          "knowledge": [
+            {
+              "name": "Bài 19: Cơ thể đơn bào và cơ thể đa bào"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Các cấp độ tổ chức trong cơ thể đa bào",
+          "knowledge": [
+            {
+              "name": "Bài 20: Các cấp độ tổ chức trong cơ thể đa bào"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Thực hành quan sát sinh vật",
+          "knowledge": [
+            {
+              "name": "Bài 21: Thực hành quan sát sinh vật"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 7",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 8: Đa dạng thế giới sống",
+      "lessons": [
+        {
+          "name": "Bài 22: Phân loại thế giới sống",
+          "knowledge": [
+            {
+              "name": "Bài 22: Phân loại thế giới sống"
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Thực hành xây dựng khoá lưỡng phân",
+          "knowledge": [
+            {
+              "name": "Bài 23: Thực hành xây dựng khoá lưỡng phân"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Virus",
+          "knowledge": [
+            {
+              "name": "Bài 24: Virus"
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Vi khuẩn",
+          "knowledge": [
+            {
+              "name": "Bài 25: Vi khuẩn"
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Thực hành quan sát vi khuẩn. Tìm hiểu các bước làm sữa chua",
+          "knowledge": [
+            {
+              "name": "Bài 26: Thực hành quan sát vi khuẩn. Tìm hiểu các bước làm sữa chua"
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Nguyên sinh vật",
+          "knowledge": [
+            {
+              "name": "Bài 27: Nguyên sinh vật"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Nấm",
+          "knowledge": [
+            {
+              "name": "Bài 28: Nấm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Thực vật",
+          "knowledge": [
+            {
+              "name": "Bài 29: Thực vật"
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Thực hành phân loại thực vật",
+          "knowledge": [
+            {
+              "name": "Bài 30: Thực hành phân loại thực vật"
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Động vật",
+          "knowledge": [
+            {
+              "name": "Bài 31: Động vật"
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Thực hành quan sát và phân loại động vật ngoài thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Bài 32: Thực hành quan sát và phân loại động vật ngoài thiên nhiên"
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Đa dạng sinh học",
+          "knowledge": [
+            {
+              "name": "Bài 33: Đa dạng sinh học"
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Tìm hiểu sinh vật ngoài thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Bài 34: Tìm hiểu sinh vật ngoài thiên nhiên"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 8",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 8"
             }
           ]
         }

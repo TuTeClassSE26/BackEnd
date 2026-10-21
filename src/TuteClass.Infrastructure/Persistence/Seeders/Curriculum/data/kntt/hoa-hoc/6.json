@@ -5,23 +5,108 @@
   "programLabel": "Khoa học tự nhiên",
   "chapters": [
     {
-      "name": "Mạch Hóa học: Chất và sự biến đổi",
+      "name": "Chương I: Mở đầu về Khoa học tự nhiên",
       "lessons": [
         {
-          "name": "Khái niệm",
+          "name": "Bài 1: Giới thiệu về Khoa học tự nhiên",
           "knowledge": [
             {
-              "name": "Chất và sự biến đổi",
-              "requirement": "Phân biệt được chất tinh khiết, hỗn hợp và một biến đổi vật lí, hóa học đơn giản."
+              "name": "Bài 1: Giới thiệu về Khoa học tự nhiên"
             }
           ]
         },
         {
-          "name": "Thí nghiệm",
+          "name": "Bài 2: An toàn trong phòng thực hành",
           "knowledge": [
             {
-              "name": "Quan sát thí nghiệm",
-              "requirement": "Mô tả được hiện tượng thí nghiệm minh họa: Phân biệt được chất tinh khiết, hỗn hợp và một biến đổi vật lí, hóa học đơn giản."
+              "name": "Bài 2: An toàn trong phòng thực hành"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương II: Chất quanh ta",
+      "lessons": [
+        {
+          "name": "Bài 9: Sự đa dạng của chất",
+          "knowledge": [
+            {
+              "name": "Bài 9: Sự đa dạng của chất"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Các thể của chất và sự chuyển thể",
+          "knowledge": [
+            {
+              "name": "Bài 10: Các thể của chất và sự chuyển thể"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Oxygen. Không khí",
+          "knowledge": [
+            {
+              "name": "Bài 11: Oxygen. Không khí"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương III: Một số vật liệu, nguyên liệu, nhiên liệu, lương thực – thực phẩm thông dụng",
+      "lessons": [
+        {
+          "name": "Bài 12: Một số vật liệu",
+          "knowledge": [
+            {
+              "name": "Bài 12: Một số vật liệu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Một số nguyên liệu",
+          "knowledge": [
+            {
+              "name": "Bài 13: Một số nguyên liệu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Một số nhiên liệu",
+          "knowledge": [
+            {
+              "name": "Bài 14: Một số nhiên liệu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Một số lương thực, thực phẩm",
+          "knowledge": [
+            {
+              "name": "Bài 15: Một số lương thực, thực phẩm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương IV: Hỗn hợp. Tách chất ra khỏi hỗn hợp",
+      "lessons": [
+        {
+          "name": "Bài 16: Hỗn hợp các chất",
+          "knowledge": [
+            {
+              "name": "Bài 16: Hỗn hợp các chất"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Tách chất khỏi hỗn hợp",
+          "knowledge": [
+            {
+              "name": "Bài 17: Tách chất khỏi hỗn hợp"
             }
           ]
         }

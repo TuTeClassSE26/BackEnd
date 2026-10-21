@@ -63,13 +63,17 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                 {
                     ProducerReady();
                     await ReserveAsync(identity, revision, $"initial:{job.JobId}:{sequence}", null, ct,
-                        Config.Policy == "off" ? "off" : "auto");
+                        InitialPolicy(raw[index]));
                 }
             }
             questionIdentities.Add(sequence, identity.QuestionId);
         }
         return AssignmentGenerationResultMapper.ToExamImportResult(job.ExamName, raw, questionIdentities);
     }
+
+    // The figure carries data the student needs, so its absence is a failure rather than a skip.
+    private string InitialPolicy(JsonElement raw) =>
+        Config.Policy == "off" ? "off" : StemSnapshotProfile.CarriesFigureData(raw) ? "required" : "auto";
 
     public async Task ValidateGenerationReplayAsync(ExamImportJob job, IReadOnlyList<JsonElement> raw, CancellationToken ct)
     {
@@ -143,7 +147,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         // selected image or create a new snapshot version.
         var original = JsonNode.Parse(old.RawQuestionJson)!.AsObject();
         string[] visualInputs = ["stem", "questionType", "finalAnswer", "solution", "solutionMethod",
-            "teacherReference", "choices", "correctLabels", "statements"];
+            "teacherReference", "choices", "correctLabels", "statements", "figureSource", "visualRole"];
         if (visualInputs.All(key => JsonNode.DeepEquals(original[key], edited[key]))) return;
         edited["verificationStatus"] = "needs_review";
         edited["rejectReasons"] = new JsonArray("teacher_edit_requires_reverification");
@@ -459,15 +463,18 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         return reference;
     }
 
-    private async Task<ReviewQuestionIdentity> OwnedAsync(Guid jobId, Guid questionId, CancellationToken ct)
+    private async Task<ReviewQuestionIdentity?> FindOwnedAsync(Guid jobId, Guid questionId, CancellationToken ct)
     {
         var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(currentUser, users, logger, ct);
         var job = await repository.FindJobAsync(jobId, ct)
             ?? throw new NotFoundException("Không tìm thấy tiến trình tạo đề.");
         if (job.TeacherId != teacher.TeacherId) throw new ForbiddenException("Bạn không có quyền xem visual này.");
-        return await repository.FindIdentityAsync(jobId, questionId, ct)
-            ?? throw new NotFoundException("Không tìm thấy review question identity.");
+        return await repository.FindIdentityAsync(jobId, questionId, ct);
     }
+
+    private async Task<ReviewQuestionIdentity> OwnedAsync(Guid jobId, Guid questionId, CancellationToken ct)
+        => await FindOwnedAsync(jobId, questionId, ct)
+            ?? throw new NotFoundException("Không tìm thấy review question identity.");
     private Task<ReviewQuestionRevision> RevisionAsync(ReviewQuestionIdentity identity, CancellationToken ct) =>
         repository.GetRevisionAsync(identity.CurrentVersion, identity.QuestionId, ct);
     private static void Touch(ReviewQuestionIdentity identity) => identity.ConcurrencyToken = Guid.NewGuid();
@@ -556,7 +563,29 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
 
     public async Task<VisualReviewDto> GetReviewAsync(Guid jobId, Guid questionId, CancellationToken ct)
     {
-        var identity = await OwnedAsync(jobId, questionId, ct);
+        var identity = await FindOwnedAsync(jobId, questionId, ct);
+        if (identity is null)
+        {
+            // File imports and older jobs have no generated snapshot. Opening the exam must not fail.
+            return new VisualReviewDto(
+                QuestionId: questionId,
+                QuestionVersion: 0,
+                SnapshotHash: string.Empty,
+                VerificationStatus: "not_applicable",
+                Candidates: [],
+                Visual: new QuestionVisualDto(
+                    Necessity: null,
+                    GenerationStatus: StemVisualStatus.Disabled,
+                    ActiveOperationId: null,
+                    SelectedCandidate: null,
+                    ApprovedCandidate: null,
+                    CanApprove: false,
+                    CanRegenerate: false,
+                    CanRemove: false,
+                    Issues: [],
+                    CanConfirmQuestion: false,
+                    CannotRegenerateReason: null));
+        }
         var revision = await RevisionAsync(identity, ct);
         var operations = await repository.GetOperationsForQuestionAsync(questionId, ct);
         var candidates = await repository.GetCandidatesForOperationsAsync(operations.Select(o => o.OperationId).ToArray(), ct);

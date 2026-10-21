@@ -5,46 +5,182 @@
   "programLabel": "Tiếng Anh",
   "chapters": [
     {
-      "name": "Language focus: School life",
+      "name": "Unit 1: What's your favorite band?",
       "lessons": [
         {
-          "name": "Vocabulary and pronunciation",
+          "name": "Unit 1: What's your favorite band?",
           "knowledge": [
             {
-              "name": "Từ vựng chủ đề",
-              "requirement": "Sử dụng được vốn từ của chủ đề School life trong câu đúng ngữ pháp đã học."
-            }
-          ]
-        },
-        {
-          "name": "Grammar in context",
-          "knowledge": [
-            {
-              "name": "Mẫu câu",
-              "requirement": "Dùng thì hiện tại đơn để nói về thói quen học tập."
+              "name": "Unit 1: What's your favorite band?"
             }
           ]
         }
       ]
     },
     {
-      "name": "Skills",
+      "name": "Unit 2: Monkeys are amazing!",
       "lessons": [
         {
-          "name": "Reading and listening",
+          "name": "Unit 2: Monkeys are amazing!",
           "knowledge": [
             {
-              "name": "Ý chính",
-              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+              "name": "Unit 2: Monkeys are amazing!"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Where's the shark?",
+      "lessons": [
         {
-          "name": "Speaking and writing",
+          "name": "Unit 3: Where's the shark?",
           "knowledge": [
             {
-              "name": "Sản sinh ngôn ngữ",
-              "requirement": "Dùng thì hiện tại đơn để nói về thói quen học tập."
+              "name": "Unit 3: Where's the shark?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: This is my family",
+      "lessons": [
+        {
+          "name": "Unit 4: This is my family",
+          "knowledge": [
+            {
+              "name": "Unit 4: This is my family"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: I like fruit!",
+      "lessons": [
+        {
+          "name": "Unit 5: I like fruit!",
+          "knowledge": [
+            {
+              "name": "Unit 5: I like fruit!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: What time do you go to school?",
+      "lessons": [
+        {
+          "name": "Unit 6: What time do you go to school?",
+          "knowledge": [
+            {
+              "name": "Unit 6: What time do you go to school?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Review Game 1",
+      "lessons": [
+        {
+          "name": "Review Game 1",
+          "knowledge": [
+            {
+              "name": "Review Game 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Can you do this?",
+      "lessons": [
+        {
+          "name": "Unit 7: Can you do this?",
+          "knowledge": [
+            {
+              "name": "Unit 7: Can you do this?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: How much is this T-shirt?",
+      "lessons": [
+        {
+          "name": "Unit 8: How much is this T-shirt?",
+          "knowledge": [
+            {
+              "name": "Unit 8: How much is this T-shirt?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: What are you doing?",
+      "lessons": [
+        {
+          "name": "Unit 9: What are you doing?",
+          "knowledge": [
+            {
+              "name": "Unit 9: What are you doing?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: What's the weather like?",
+      "lessons": [
+        {
+          "name": "Unit 10: What's the weather like?",
+          "knowledge": [
+            {
+              "name": "Unit 10: What's the weather like?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: I went to Australia!",
+      "lessons": [
+        {
+          "name": "Unit 11: I went to Australia!",
+          "knowledge": [
+            {
+              "name": "Unit 11: I went to Australia!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: What do you usually do for New Year's?",
+      "lessons": [
+        {
+          "name": "Unit 12: What do you usually do for New Year's?",
+          "knowledge": [
+            {
+              "name": "Unit 12: What do you usually do for New Year's?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Review Game 2",
+      "lessons": [
+        {
+          "name": "Review Game 2",
+          "knowledge": [
+            {
+              "name": "Review Game 2"
             }
           ]
         }

@@ -10,6 +10,32 @@ namespace TuteClass.Application.Services.Assignments;
 
 public sealed partial class AssignmentService
 {
+    private async Task<Assignment?> FindReusableImportDraftAsync(
+        Guid teacherId,
+        IEnumerable<Guid> questionIds,
+        CancellationToken cancellationToken)
+        => await assignmentRepository.FindTeacherDraftOwningQuestionIdsAsync(
+            teacherId,
+            questionIds.Where(id => id != Guid.Empty).Distinct().ToArray(),
+            cancellationToken);
+
+    private async Task<IReadOnlySet<Guid>> LoadTakenQuestionIdsAsync(
+        IEnumerable<Guid> questionIds,
+        CancellationToken cancellationToken)
+    {
+        var ids = questionIds.Where(id => id != Guid.Empty).Distinct().ToArray();
+        if (ids.Length == 0)
+        {
+            return new HashSet<Guid>();
+        }
+
+        return await assignmentRepository.GetTakenQuestionIdsAsync(ids, cancellationToken)
+            ?? new HashSet<Guid>();
+    }
+
+    private static Guid AllocateQuestionId(Guid sourceId, IReadOnlySet<Guid> takenQuestionIds)
+        => sourceId != Guid.Empty && !takenQuestionIds.Contains(sourceId) ? sourceId : Guid.NewGuid();
+
     private static void ValidateLinkedDraft(Assignment assignment, Guid teacherId)
     {
         if (assignment.CreatedByTeacherId != teacherId)

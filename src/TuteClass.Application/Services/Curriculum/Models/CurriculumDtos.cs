@@ -26,6 +26,9 @@ public sealed record CurriculumKnowledgeDto(
     string? Requirement,
     int SortOrder);
 
+public sealed record ResolvedCurriculumTopic(Guid NodeId, string Text);
+
 public sealed record ResolvedCurriculumSelection(
     string Chapter,
-    IReadOnlyList<string> Topics);
+    IReadOnlyList<string> Topics,
+    IReadOnlyList<ResolvedCurriculumTopic> Items);

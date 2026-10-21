@@ -5,46 +5,383 @@
   "programLabel": "Ngữ văn",
   "chapters": [
     {
-      "name": "Ngữ liệu truyện và thơ",
+      "name": "Tập 1 – Bài 1: Sức hấp dẫn của truyện kể",
       "lessons": [
         {
-          "name": "Truyện",
+          "name": "Truyện về các vị thần sáng tạo thế giới",
           "knowledge": [
             {
-              "name": "Người kể chuyện",
-              "requirement": "Phân tích được vai trò của người kể chuyện ngôi thứ nhất hoặc ngôi thứ ba."
+              "name": "Truyện về các vị thần sáng tạo thế giới"
             }
           ]
         },
         {
-          "name": "Thơ",
+          "name": "Tản Viên từ Phán sự lục",
           "knowledge": [
             {
-              "name": "Biện pháp tu từ",
-              "requirement": "Chỉ ra và nêu tác dụng của một biện pháp tu từ trong bài thơ."
+              "name": "Tản Viên từ Phán sự lục"
+            }
+          ]
+        },
+        {
+          "name": "Chữ người tử tù",
+          "knowledge": [
+            {
+              "name": "Chữ người tử tù"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm truyện",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm truyện"
+            }
+          ]
+        },
+        {
+          "name": "Tê-dê",
+          "knowledge": [
+            {
+              "name": "Tê-dê"
             }
           ]
         }
       ]
     },
     {
-      "name": "Viết",
+      "name": "Tập 1 – Bài 2: Vẻ đẹp của thơ ca",
       "lessons": [
         {
-          "name": "Nghị luận xã hội",
+          "name": "Chùm thơ hai-cư Nhật Bản",
           "knowledge": [
             {
-              "name": "Đề tài đời sống",
-              "requirement": "Viết bài nghị luận về một hiện tượng đời sống có luận điểm rõ."
+              "name": "Chùm thơ hai-cư Nhật Bản"
             }
           ]
         },
         {
-          "name": "Nghị luận văn học",
+          "name": "Thu hứng",
           "knowledge": [
             {
-              "name": "Chi tiết nghệ thuật",
-              "requirement": "Phân tích được ý nghĩa của một chi tiết nghệ thuật."
+              "name": "Thu hứng"
+            }
+          ]
+        },
+        {
+          "name": "Mùa xuân chín",
+          "knowledge": [
+            {
+              "name": "Mùa xuân chín"
+            }
+          ]
+        },
+        {
+          "name": "Bản hòa âm ngôn từ trong Tiếng thu của Lưu Trọng Lư",
+          "knowledge": [
+            {
+              "name": "Bản hòa âm ngôn từ trong Tiếng thu của Lưu Trọng Lư"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm thơ",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm thơ"
+            }
+          ]
+        },
+        {
+          "name": "Cánh đồng",
+          "knowledge": [
+            {
+              "name": "Cánh đồng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 3: Nghệ thuật thuyết phục trong văn nghị luận",
+      "lessons": [
+        {
+          "name": "Hiền tài là nguyên khí của quốc gia",
+          "knowledge": [
+            {
+              "name": "Hiền tài là nguyên khí của quốc gia"
+            }
+          ]
+        },
+        {
+          "name": "Yêu và đồng cảm",
+          "knowledge": [
+            {
+              "name": "Yêu và đồng cảm"
+            }
+          ]
+        },
+        {
+          "name": "Chữ bầu lên nhà thơ",
+          "knowledge": [
+            {
+              "name": "Chữ bầu lên nhà thơ"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
+          "knowledge": [
+            {
+              "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 4: Sức sống của sử thi",
+      "lessons": [
+        {
+          "name": "Héc-to từ biệt Ăng-đrô-mác",
+          "knowledge": [
+            {
+              "name": "Héc-to từ biệt Ăng-đrô-mác"
+            }
+          ]
+        },
+        {
+          "name": "Đăm Săn đi bắt Nữ Thần Mặt Trời",
+          "knowledge": [
+            {
+              "name": "Đăm Săn đi bắt Nữ Thần Mặt Trời"
+            }
+          ]
+        },
+        {
+          "name": "Viết báo cáo nghiên cứu về một vấn đề",
+          "knowledge": [
+            {
+              "name": "Viết báo cáo nghiên cứu về một vấn đề"
+            }
+          ]
+        },
+        {
+          "name": "Ra-ma buộc tội",
+          "knowledge": [
+            {
+              "name": "Ra-ma buộc tội"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 5: Tích trò sân khấu dân gian",
+      "lessons": [
+        {
+          "name": "Xúy Vân giả dại",
+          "knowledge": [
+            {
+              "name": "Xúy Vân giả dại"
+            }
+          ]
+        },
+        {
+          "name": "Huyện đường",
+          "knowledge": [
+            {
+              "name": "Huyện đường"
+            }
+          ]
+        },
+        {
+          "name": "Múa rối nước hiện đại soi bóng tiền nhân",
+          "knowledge": [
+            {
+              "name": "Múa rối nước hiện đại soi bóng tiền nhân"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Ôn tập học kì I",
+      "lessons": [
+        {
+          "name": "Ôn tập học kì I",
+          "knowledge": [
+            {
+              "name": "Ôn tập học kì I"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 6: Nguyễn Trãi – Dành còn để trợ dân này",
+      "lessons": [
+        {
+          "name": "Tác gia Nguyễn Trãi",
+          "knowledge": [
+            {
+              "name": "Tác gia Nguyễn Trãi"
+            }
+          ]
+        },
+        {
+          "name": "Bình Ngô đại cáo",
+          "knowledge": [
+            {
+              "name": "Bình Ngô đại cáo"
+            }
+          ]
+        },
+        {
+          "name": "Bảo kính cảnh giới",
+          "knowledge": [
+            {
+              "name": "Bảo kính cảnh giới"
+            }
+          ]
+        },
+        {
+          "name": "Dục Thúy sơn",
+          "knowledge": [
+            {
+              "name": "Dục Thúy sơn"
+            }
+          ]
+        },
+        {
+          "name": "Ngôn chí",
+          "knowledge": [
+            {
+              "name": "Ngôn chí"
+            }
+          ]
+        },
+        {
+          "name": "Bạch Đằng hải khẩu",
+          "knowledge": [
+            {
+              "name": "Bạch Đằng hải khẩu"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận về một vấn đề xã hội"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 7: Quyền năng của người kể chuyện",
+      "lessons": [
+        {
+          "name": "Người cầm quyền khôi phục uy quyền",
+          "knowledge": [
+            {
+              "name": "Người cầm quyền khôi phục uy quyền"
+            }
+          ]
+        },
+        {
+          "name": "Dưới bóng hoàng lan",
+          "knowledge": [
+            {
+              "name": "Dưới bóng hoàng lan"
+            }
+          ]
+        },
+        {
+          "name": "Một chuyện đùa nho nhỏ",
+          "knowledge": [
+            {
+              "name": "Một chuyện đùa nho nhỏ"
+            }
+          ]
+        },
+        {
+          "name": "Con khướu sổ lồng",
+          "knowledge": [
+            {
+              "name": "Con khướu sổ lồng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 8: Thế giới đa dạng của thông tin",
+      "lessons": [
+        {
+          "name": "Sự sống và cái chết",
+          "knowledge": [
+            {
+              "name": "Sự sống và cái chết"
+            }
+          ]
+        },
+        {
+          "name": "Nghệ thuật truyền thống của người Việt",
+          "knowledge": [
+            {
+              "name": "Nghệ thuật truyền thống của người Việt"
+            }
+          ]
+        },
+        {
+          "name": "Phục hồi tầng ozone: Thành công hiếm hoi của nỗ lực toàn cầu",
+          "knowledge": [
+            {
+              "name": "Phục hồi tầng ozone: Thành công hiếm hoi của nỗ lực toàn cầu"
+            }
+          ]
+        },
+        {
+          "name": "Viết một văn bản nội quy hoặc văn bản hướng dẫn nơi công cộng",
+          "knowledge": [
+            {
+              "name": "Viết một văn bản nội quy hoặc văn bản hướng dẫn nơi công cộng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 9: Hành trang cuộc sống",
+      "lessons": [
+        {
+          "name": "Con đường không chọn",
+          "knowledge": [
+            {
+              "name": "Con đường không chọn"
+            }
+          ]
+        },
+        {
+          "name": "Một đời như kẻ tìm đường",
+          "knowledge": [
+            {
+              "name": "Một đời như kẻ tìm đường"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Ôn tập học kì II",
+      "lessons": [
+        {
+          "name": "Ôn tập học kì II",
+          "knowledge": [
+            {
+              "name": "Ôn tập học kì II"
             }
           ]
         }

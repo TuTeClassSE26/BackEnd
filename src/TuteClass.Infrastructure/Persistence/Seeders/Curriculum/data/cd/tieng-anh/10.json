@@ -5,46 +5,156 @@
   "programLabel": "Tiếng Anh",
   "chapters": [
     {
-      "name": "Language focus: People and places",
+      "name": "Unit 1: People",
       "lessons": [
         {
-          "name": "Vocabulary and pronunciation",
+          "name": "Unit 1: People",
           "knowledge": [
             {
-              "name": "Từ vựng chủ đề",
-              "requirement": "Sử dụng được vốn từ của chủ đề People and places trong câu đúng ngữ pháp đã học."
-            }
-          ]
-        },
-        {
-          "name": "Grammar in context",
-          "knowledge": [
-            {
-              "name": "Mẫu câu",
-              "requirement": "Viết đoạn văn ngắn mô tả người, nơi chốn, có từ nối."
+              "name": "Unit 1: People"
             }
           ]
         }
       ]
     },
     {
-      "name": "Skills",
+      "name": "Unit 2: A Day in the Life",
       "lessons": [
         {
-          "name": "Reading and listening",
+          "name": "Unit 2: A Day in the Life",
           "knowledge": [
             {
-              "name": "Ý chính",
-              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+              "name": "Unit 2: A Day in the Life"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Going Places",
+      "lessons": [
         {
-          "name": "Speaking and writing",
+          "name": "Unit 3: Going Places",
           "knowledge": [
             {
-              "name": "Sản sinh ngôn ngữ",
-              "requirement": "Viết đoạn văn ngắn mô tả người, nơi chốn, có từ nối."
+              "name": "Unit 3: Going Places"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Food",
+      "lessons": [
+        {
+          "name": "Unit 4: Food",
+          "knowledge": [
+            {
+              "name": "Unit 4: Food"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Sports",
+      "lessons": [
+        {
+          "name": "Unit 5: Sports",
+          "knowledge": [
+            {
+              "name": "Unit 5: Sports"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Destinations",
+      "lessons": [
+        {
+          "name": "Unit 6: Destinations",
+          "knowledge": [
+            {
+              "name": "Unit 6: Destinations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Communication",
+      "lessons": [
+        {
+          "name": "Unit 7: Communication",
+          "knowledge": [
+            {
+              "name": "Unit 7: Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Making Plans",
+      "lessons": [
+        {
+          "name": "Unit 8: Making Plans",
+          "knowledge": [
+            {
+              "name": "Unit 8: Making Plans"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Types of Clothing",
+      "lessons": [
+        {
+          "name": "Unit 9: Types of Clothing",
+          "knowledge": [
+            {
+              "name": "Unit 9: Types of Clothing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Lifestyles",
+      "lessons": [
+        {
+          "name": "Unit 10: Lifestyles",
+          "knowledge": [
+            {
+              "name": "Unit 10: Lifestyles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: Achievements",
+      "lessons": [
+        {
+          "name": "Unit 11: Achievements",
+          "knowledge": [
+            {
+              "name": "Unit 11: Achievements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: Decisions",
+      "lessons": [
+        {
+          "name": "Unit 12: Decisions",
+          "knowledge": [
+            {
+              "name": "Unit 12: Decisions"
             }
           ]
         }

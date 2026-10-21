@@ -5,46 +5,1224 @@
   "programLabel": "Tiếng Anh",
   "chapters": [
     {
-      "name": "Language focus: Me and my family",
+      "name": "Unit 0: Getting Started",
       "lessons": [
         {
-          "name": "Vocabulary and pronunciation",
+          "name": "Classroom language (A)",
           "knowledge": [
             {
-              "name": "Từ vựng chủ đề",
-              "requirement": "Sử dụng được vốn từ của chủ đề Me and my family trong câu đúng ngữ pháp đã học."
+              "name": "Classroom language (A)"
             }
           ]
         },
         {
-          "name": "Grammar in context",
+          "name": "Classroom language (B)",
           "knowledge": [
             {
-              "name": "Mẫu câu",
-              "requirement": "Giới thiệu tên, tuổi và thành viên gia đình bằng câu ngắn."
+              "name": "Classroom language (B)"
+            }
+          ]
+        },
+        {
+          "name": "Greetings (A)",
+          "knowledge": [
+            {
+              "name": "Greetings (A)"
+            }
+          ]
+        },
+        {
+          "name": "Greetings (B)",
+          "knowledge": [
+            {
+              "name": "Greetings (B)"
+            }
+          ]
+        },
+        {
+          "name": "Greetings (C)",
+          "knowledge": [
+            {
+              "name": "Greetings (C)"
+            }
+          ]
+        },
+        {
+          "name": "Greetings (D)",
+          "knowledge": [
+            {
+              "name": "Greetings (D)"
+            }
+          ]
+        },
+        {
+          "name": "The Alphabet (A)",
+          "knowledge": [
+            {
+              "name": "The Alphabet (A)"
+            }
+          ]
+        },
+        {
+          "name": "The Alphabet (B)",
+          "knowledge": [
+            {
+              "name": "The Alphabet (B)"
+            }
+          ]
+        },
+        {
+          "name": "Numbers (A)",
+          "knowledge": [
+            {
+              "name": "Numbers (A)"
+            }
+          ]
+        },
+        {
+          "name": "Numbers (B)",
+          "knowledge": [
+            {
+              "name": "Numbers (B)"
+            }
+          ]
+        },
+        {
+          "name": "Colors",
+          "knowledge": [
+            {
+              "name": "Colors"
             }
           ]
         }
       ]
     },
     {
-      "name": "Skills",
+      "name": "Unit 1: My classroom",
       "lessons": [
         {
-          "name": "Reading and listening",
+          "name": "Unit opener",
           "knowledge": [
             {
-              "name": "Ý chính",
-              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+              "name": "Unit opener"
             }
           ]
         },
         {
-          "name": "Speaking and writing",
+          "name": "Vocabulary 1A",
           "knowledge": [
             {
-              "name": "Sản sinh ngôn ngữ",
-              "requirement": "Giới thiệu tên, tuổi và thành viên gia đình bằng câu ngắn."
+              "name": "Vocabulary 1A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": [
+            {
+              "name": "Value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: My world",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": [
+            {
+              "name": "Value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Project 1",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 1A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 1B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: My family",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": [
+            {
+              "name": "Value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: My house",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": [
+            {
+              "name": "Value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Project 2",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 2A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 2B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 1-4 Review",
+      "lessons": [
+        {
+          "name": "Review",
+          "knowledge": [
+            {
+              "name": "Review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Cool clothes",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": [
+            {
+              "name": "Value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: My toys",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": [
+            {
+              "name": "Value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Project 3",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 3A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 3B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: My body",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": [
+            {
+              "name": "Value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Good food",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": [
+            {
+              "name": "Value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Project 4",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 4A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 4B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5-8 Review",
+      "lessons": [
+        {
+          "name": "Unit review",
+          "knowledge": [
+            {
+              "name": "Unit review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wordlist",
+      "lessons": [
+        {
+          "name": "Wordlist",
+          "knowledge": [
+            {
+              "name": "Wordlist"
             }
           ]
         }

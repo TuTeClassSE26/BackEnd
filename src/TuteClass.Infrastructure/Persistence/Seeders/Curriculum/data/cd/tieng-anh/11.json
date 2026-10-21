@@ -5,46 +5,91 @@
   "programLabel": "Tiếng Anh",
   "chapters": [
     {
-      "name": "Language focus: Culture and society",
+      "name": "Unit 1: Food for Life",
       "lessons": [
         {
-          "name": "Vocabulary and pronunciation",
+          "name": "Unit 1: Food for Life",
           "knowledge": [
             {
-              "name": "Từ vựng chủ đề",
-              "requirement": "Sử dụng được vốn từ của chủ đề Culture and society trong câu đúng ngữ pháp đã học."
-            }
-          ]
-        },
-        {
-          "name": "Grammar in context",
-          "knowledge": [
-            {
-              "name": "Mẫu câu",
-              "requirement": "Đọc hiểu bài khóa ngắn và nêu được ý chính, ý phụ."
+              "name": "Unit 1: Food for Life"
             }
           ]
         }
       ]
     },
     {
-      "name": "Skills",
+      "name": "Unit 2: Express yourself",
       "lessons": [
         {
-          "name": "Reading and listening",
+          "name": "Unit 2: Express yourself",
           "knowledge": [
             {
-              "name": "Ý chính",
-              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+              "name": "Unit 2: Express yourself"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Cities",
+      "lessons": [
         {
-          "name": "Speaking and writing",
+          "name": "Unit 3: Cities",
           "knowledge": [
             {
-              "name": "Sản sinh ngôn ngữ",
-              "requirement": "Đọc hiểu bài khóa ngắn và nêu được ý chính, ý phụ."
+              "name": "Unit 3: Cities"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: The body",
+      "lessons": [
+        {
+          "name": "Unit 4: The body",
+          "knowledge": [
+            {
+              "name": "Unit 4: The body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Challenges",
+      "lessons": [
+        {
+          "name": "Unit 5: Challenges",
+          "knowledge": [
+            {
+              "name": "Unit 5: Challenges"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Transitions",
+      "lessons": [
+        {
+          "name": "Unit 6: Transitions",
+          "knowledge": [
+            {
+              "name": "Unit 6: Transitions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Things that matter",
+      "lessons": [
+        {
+          "name": "Unit 7: Things that matter",
+          "knowledge": [
+            {
+              "name": "Unit 7: Things that matter"
             }
           ]
         }

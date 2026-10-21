@@ -154,13 +154,18 @@ public sealed class CurriculumCatalogService(ICurriculumRepository curriculumRep
             .Where(name => !string.IsNullOrWhiteSpace(name))
             .Distinct(StringComparer.Ordinal)
             .ToList();
-        var topics = ordered
-            .Select(item => string.IsNullOrWhiteSpace(item.knowledge.Requirement)
-                ? item.knowledge.Name
-                : $"{item.knowledge.Name}. {item.knowledge.Requirement}")
+        var items = ordered
+            .Select(item => new ResolvedCurriculumTopic(
+                item.knowledge.CurriculumNodeId,
+                string.IsNullOrWhiteSpace(item.knowledge.Requirement)
+                    ? item.knowledge.Name
+                    : $"{item.knowledge.Name}. {item.knowledge.Requirement}"))
             .ToList();
 
-        return new ResolvedCurriculumSelection(string.Join("; ", chapterNames), topics);
+        return new ResolvedCurriculumSelection(
+            string.Join("; ", chapterNames),
+            items.Select(item => item.Text).ToList(),
+            items);
     }
 
     internal static ClassGradeLevel RequireSchoolGrade(string? gradeId)

@@ -142,13 +142,29 @@ public sealed partial class AssignmentService
         }
         else
         {
-            isNewAssignment = true;
-            assignment = new Assignment
+            var reusableDraft = await FindReusableImportDraftAsync(
+                teacher.TeacherId,
+                mergedQuestions.Select(question => question.QuestionId),
+                cancellationToken);
+            if (reusableDraft is not null)
             {
-                AssignmentId = Guid.NewGuid(),
-                CreatedByTeacherId = teacher.TeacherId,
-            };
+                ValidateLinkedDraft(reusableDraft, teacher.TeacherId);
+                assignment = reusableDraft;
+            }
+            else
+            {
+                isNewAssignment = true;
+                assignment = new Assignment
+                {
+                    AssignmentId = Guid.NewGuid(),
+                    CreatedByTeacherId = teacher.TeacherId,
+                };
+            }
         }
+
+        var takenQuestionIds = isNewAssignment
+            ? await LoadTakenQuestionIdsAsync(mergedQuestions.Select(question => question.QuestionId), cancellationToken)
+            : new HashSet<Guid>();
 
         assignment.ClassId = selectedSession!.ClassId;
         assignment.SessionId = input.SessionId;
@@ -227,7 +243,8 @@ public sealed partial class AssignmentService
             }
             else
             {
-                canonicalQuestionId = mq.QuestionId != Guid.Empty ? mq.QuestionId : Guid.NewGuid();
+                canonicalQuestionId = AllocateQuestionId(mq.QuestionId, takenQuestionIds);
+                var keepSourceOptionIds = canonicalQuestionId == mq.QuestionId;
                 var newQuestion = new AssignmentQuestion
                 {
                     QuestionId = canonicalQuestionId,
@@ -245,7 +262,7 @@ public sealed partial class AssignmentService
                     {
                         newQuestion.Options.Add(new AssignmentQuestionOption
                         {
-                            OptionId = opt.OptionId != Guid.Empty ? opt.OptionId : Guid.NewGuid(),
+                            OptionId = keepSourceOptionIds && opt.OptionId != Guid.Empty ? opt.OptionId : Guid.NewGuid(),
                             QuestionId = canonicalQuestionId,
                             Content = opt.Content,
                             IsCorrect = opt.IsCorrect,

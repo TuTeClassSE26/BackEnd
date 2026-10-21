@@ -5,46 +5,528 @@
   "programLabel": "Tin học",
   "chapters": [
     {
-      "name": "Thuật toán và lập trình",
+      "name": "Chủ đề 1: Máy tính và xã hội tri thức",
       "lessons": [
         {
-          "name": "Khái niệm cốt lõi",
+          "name": "Bài 1: Hệ điều hành",
           "knowledge": [
             {
-              "name": "Thuật toán và lập trình",
-              "requirement": "Diễn đạt được thuật toán bằng liệt kê bước và viết chương trình có vòng lặp."
+              "name": "Trình bày được sơ lược lịch sử phát triển của các hệ điều hành thông dụng cho PC."
+            },
+            {
+              "name": "Chỉ ra được một số đặc điểm của hệ điều hành cho thiết bị di động."
+            },
+            {
+              "name": "Trình bày được một cách khái quát mối quan hệ giữa phần cứng, hệ điều hành và phần mềm ứng dụng cũng như vai trò của mỗi thành phần trong hoạt động chung của cả hệ thống."
             }
           ]
         },
         {
-          "name": "Thực hành",
+          "name": "Bài 2: Thực hành sử dụng hệ điều hành",
           "knowledge": [
             {
-              "name": "Bài thực hành",
-              "requirement": "Thực hiện được nhiệm vụ thực hành tương ứng: Diễn đạt được thuật toán bằng liệt kê bước và viết chương trình có vòng lặp."
+              "name": "Sử dụng được một số chức năng cơ bản của hệ điều hành cho máy tính cá nhân."
+            },
+            {
+              "name": "Sử dụng được vài tiện ích của hệ điều hành nâng cao hiệu quả của máy tính cá nhân."
+            },
+            {
+              "name": "Sử dụng được một một vài tiện ích cơ bản của hệ điều hành trên thiết bị di động."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Phần mềm nguồn mở và phần mềm chạy trên Internet",
+          "knowledge": [
+            {
+              "name": "Trình bày được một số khái niệm và so sánh phần mềm nguồn mở với phần mềm thương mại; Nêu được vai trò của phần mềm nguồn mở và phần mềm thương mại đối với sự phát triển của công nghệ thông tin."
+            },
+            {
+              "name": "Làm quen với phần mềm chạy trên Internet."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Bên trong máy tính",
+          "knowledge": [
+            {
+              "name": "Nhận diện được một số thiết bị trong thân máy với chức năng và các thông số đo hiệu năng của chúng."
+            },
+            {
+              "name": "Nhận biết được sơ đồ của các mạch logic AND, OR, NOT và giải thích được vai trò của các mạch logic đó trong thực hiện các tính toán nhị phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Kết nối máy tính với các thiết bị số",
+          "knowledge": [
+            {
+              "name": "Biết một số thông số cơ bản của thiết bị vào - ra thông dụng, cách kết nối với máy tính cũng như tùy chỉnh được một vài chức năng cơ bản để nâng cao hiệu quả và đáp ứng nhu cầu sử dụng."
+            },
+            {
+              "name": "Đọc hiểu và giải thích được một số thông số cơ bản của thiết bị số thông dụng trong các tài liệu để kết nối chúng với máy tính."
             }
           ]
         }
       ]
     },
     {
-      "name": "Hướng ứng dụng",
+      "name": "Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
       "lessons": [
         {
-          "name": "Dự án nhỏ",
+          "name": "Bài 6: Lưu trữ và chia sẻ tệp tin trên internet",
           "knowledge": [
             {
-              "name": "Sản phẩm số",
-              "requirement": "Hoàn thành một sản phẩm số ngắn đúng yêu cầu của chủ đề."
+              "name": "Sử dụng được một số công cụ trực tuyến như Google Drive hay Dropbox để lưu trữ và chia sẻ tệp tin."
             }
           ]
         },
         {
-          "name": "An toàn",
+          "name": "Bài 7: Thực hành tìm kiếm thông tin trên Internet",
           "knowledge": [
             {
-              "name": "Thói quen an toàn",
-              "requirement": "Nêu và thực hiện được một thói quen sử dụng thiết bị, tài khoản an toàn."
+              "name": "Sử dụng được máy tìm kiếm trên PC và thiết bị thông minh bằng cách gõ từ khóa hoặc bằng tiếng nói."
+            },
+            {
+              "name": "Xác lập được các lựa chọn theo tiêu chí tìm kiếm để nâng cao hiệu quả tìm kiếm thông tin."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Thực hành nâng cao sử dụng thư điện tử và mạng xã hội",
+          "knowledge": [
+            {
+              "name": "Biết đánh dấu và phân loại thư điện tử."
+            },
+            {
+              "name": "Khai thác được một số chức năng nâng cao của mạng xã hội."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 9: Giao tiếp an toàn trên internet",
+          "knowledge": [
+            {
+              "name": "Nêu được một số dạng lừa đảo phổ biến trên không gian số và những biện pháp phòng tránh."
+            },
+            {
+              "name": "Biết giao tiếp một cách văn minh phù hợp với các quy tắc và văn hóa ứng xử trong môi trường số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Giới thiệu các hệ cơ sở dữ liệu",
+      "lessons": [
+        {
+          "name": "Bài 10: Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí",
+          "knowledge": [
+            {
+              "name": "Biết được sự cần thiết phải lưu trữ dữ liệu và khai thác thông tin từ dữ liệu nguyên tử cho các bài toán quản lý."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Cơ sở dữ liệu",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm và các thuộc tính cơ bản của cơ sở dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm hệ quản trị cơ sở dữ liệu."
+            },
+            {
+              "name": "Hiểu được khái niệm về cơ sở dữ liệu."
+            },
+            {
+              "name": "Phân biệt được cơ sở dữ liệu tập trung và cơ sở dữ liệu phân tán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Cơ sở dữ liệu quan hệ",
+          "knowledge": [
+            {
+              "name": "Hiểu được mô hình cơ sở dữ liệu quan hệ."
+            },
+            {
+              "name": "Hiểu được các thuật ngữ cho khái niệm liên quan: Bản ghi, trường (thuộc tính), khóa, khóa chính, khóa ngoài, liên kết dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: SQL - Ngôn ngữ truy vấn có cấu trúc",
+          "knowledge": [
+            {
+              "name": "Hiểu được ở mức nguyên lý: cơ sở dữ liệu và các bảng được tạo lập, được thêm mới, cập nhật và truy xuất dữ liệu qua SQL."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Bảo mật và an toàn hệ cơ sở dữ liệu",
+          "knowledge": [
+            {
+              "name": "Hiểu được tầm quan trọng và một số biện pháp bảo vệ hệ CSDL."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Hướng nghiệp với tin học",
+      "lessons": [
+        {
+          "name": "Bài 16: Công việc quản trị cơ sở dữ liệu",
+          "knowledge": [
+            {
+              "name": "Hiểu được các công việc cần thực hiện cùng các kiến thức và kỹ năng cần thiết để quản trị cơ sở dữ liệu, các ngành học có liên quan và nhu cầu xã hội đối với công việc quản trị cơ sở dữ liệu."
+            },
+            {
+              "name": "Có thể tìm kiếm, khai thác và trao đổi thông tin hướng nghiệp liên quan đến công việc quản trị cơ sở dữ liệu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Kĩ thuật lập trình",
+      "lessons": [
+        {
+          "name": "Bài 17: Dữ liệu mảng một chiều và hai chiều",
+          "knowledge": [
+            {
+              "name": "Biết cách thiết lập và làm việc với cấu trúc dữ liệu mảng một chiều và hai chiều."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thực hành dữ liệu mảng một chiều và hai chiều",
+          "knowledge": [
+            {
+              "name": "Sử dụng được mảng một chiều và hai chiều trong lập trình."
+            },
+            {
+              "name": "Sử dụng được kiểu dữ liệu list trong một vài bài toán cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Bài toán tìm kiếm",
+          "knowledge": [
+            {
+              "name": "Biết được ý nghĩa của bài toán tìm kiếm trên thực tế."
+            },
+            {
+              "name": "Biết và thực hiện được chương trình tìm kiếm tuần tự và tìm kiếm nhị phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Thực hành bài toán tìm kiếm",
+          "knowledge": [
+            {
+              "name": "Biết được cách đọc dữ liệu từ tệp dữ liệu trong máy tính."
+            },
+            {
+              "name": "Áp dụng được thuật toán tìm kiếm trong một vài bài toán cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Các thuật toán sắp xếp đơn giản",
+          "knowledge": [
+            {
+              "name": "Biết và thực hiện được một số thuật toán sắp xếp đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Thực hành bài toán sắp xếp",
+          "knowledge": [
+            {
+              "name": "Áp dụng được thuật toán sắp xếp trong một vài bài toán cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Kiểm thử và đánh giá chương trình",
+          "knowledge": [
+            {
+              "name": "Biết được vai trò của kiểm thử làm tăng độ tin cậy của chương trình nhưng chưa chứng minh được tính đúng của chương trình."
+            },
+            {
+              "name": "Biết được các tiêu chí đánh giá hiệu quả và tính đúng của chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Đánh giá độ phức tạp thời gian thuật toán",
+          "knowledge": [
+            {
+              "name": "Biết cách phân tích độ phức tạp thời gian thuật toán."
+            },
+            {
+              "name": "Nhận biết được phép toán tích cực trong chương trình."
+            },
+            {
+              "name": "Biết và thực hiện được tính toán độ phức tạp thời gian của một số thuật toán đã biết."
+            },
+            {
+              "name": "Tính và ước lượng được thời gian thuật toán và chương trình."
+            },
+            {
+              "name": "Tính được độ phức tạp thời gian thuật toán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Thực hành xác định độ phức tạp thời gian thuật toán",
+          "knowledge": [
+            {
+              "name": "Thực hành xác định độ phức tạp thời gian thuật toán."
+            },
+            {
+              "name": "Biết cách ước lượng thời gian thuật toán, chương trình và tính được độ phức tạp thời gian thuật toán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Phương pháp làm mịn dần trong thiết kế chương trình",
+          "knowledge": [
+            {
+              "name": "Biết và giải thích được phương pháp làm mịn dần trong lập trình."
+            },
+            {
+              "name": "Vận dụng được phương pháp làm mịn dần để thiết kế chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Thực hành thiết kế chương trình theo phương pháp làm mịn dần",
+          "knowledge": [
+            {
+              "name": "Thực hành thiết kế chương trình theo phương pháp làm mịn dần."
+            },
+            {
+              "name": "Biết thiết kế và cài đặt chương trình theo phương pháp làm mịn dần."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Thiết kế chương trình theo mô đun",
+          "knowledge": [
+            {
+              "name": "Biết và vận dụng được cách thiết kế chương trình theo mô đun cho một số bài toán cụ thể."
+            },
+            {
+              "name": "Nhận biết được lợi ích của phương pháp thiết kế chương trình theo mô đun."
+            },
+            {
+              "name": "Thiết kế được chương trình theo mô đun."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Thực hành thiết kế chương trình theo mô đun",
+          "knowledge": [
+            {
+              "name": "Thực hành thiết kế một số chương trình hoàn chỉnh theo mô đun."
+            },
+            {
+              "name": "Biết thiết kế và cài đặt chương trình theo mô đun."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Thiết lập thư viện cho chương trình",
+          "knowledge": [
+            {
+              "name": "Tạo được một thư viện nhỏ của người lập trình."
+            },
+            {
+              "name": "Trình bày được cấu trúc danh sách liên kết."
+            },
+            {
+              "name": "Thiết lập được thư viện tự định nghĩa."
+            },
+            {
+              "name": "Biết cách thiết lập một danh sách liên kết đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành thiết lập thư viện chương trình",
+          "knowledge": [
+            {
+              "name": "Viết được chương trình vận dụng những kiến thức tích hợp liên môn để giải quyết vấn đề."
+            },
+            {
+              "name": "Thiết lập thư viện chương trình trong các tệp riêng lẻ rồi khai báo sử dụng thư viện đó từ tệp khác."
+            },
+            {
+              "name": "Tổng quát hóa các vấn đề thường gặp trong các lĩnh vực khoa học tự nhiên để từ đó xây dựng thành các thư viện chương trình."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Thực hành tạo và khai thác cơ sở dữ liệu",
+      "lessons": [
+        {
+          "name": "Bài 17: Quản trị cơ sở dữ liệu trên máy tính",
+          "knowledge": [
+            {
+              "name": "Biết được lợi ích của việc quản trị cơ sở dữ liệu trên máy tính."
+            },
+            {
+              "name": "Làm quen với MySQL và HeidiSQL - Bộ công cụ hỗ trợ việc quản trị cơ sở dữ liệu trên máy tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thực hành xác định cấu trúc bảng và các trường khóa",
+          "knowledge": [
+            {
+              "name": "Có được hình dung về công việc xác định các bảng dữ liệu, cấu trúc của chúng và các trường hóa trước khi bước vào tạo lập cơ sở dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Thực hành tạo lập cơ sở dữ liệu và các bảng",
+          "knowledge": [
+            {
+              "name": "Biết tạo mới một cơ sở dữ liệu thực hiện thông qua giao diện của phần mềm khách quản trị CSDL HeidiSQL."
+            },
+            {
+              "name": "Tạo được các bảng không có khóa ngoài, chỉ định được khóa chính cho mỗi bảng, khóa cấm trùng lặp cho những trường không được có giá trị trùng lặp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Thực hành tạo lập các bảng có khóa ngoài",
+          "knowledge": [
+            {
+              "name": "Biết cách tạo mới các bảng có khóa ngoài."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Thực hành cập nhật và truy xuất dữ liệu các bảng",
+          "knowledge": [
+            {
+              "name": "Biết cách cập nhật và truy xuất cơ sở dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Thực hành cập nhật bảng dữ liệu có tham chiếu",
+          "knowledge": [
+            {
+              "name": "Hiểu được cách thức nhập dữ liệu đối với các bạn có trường khóa ngoài - trường tham chiếu đến một khóa chính của bảng khác."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Thực hành truy xuất dữ liệu qua liên kết các bảng",
+          "knowledge": [
+            {
+              "name": "Hiểu được cách thức truy xuất dữ liệu qua liên kết các bảng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Thực hành sao lưu dữ liệu",
+          "knowledge": [
+            {
+              "name": "Nắm được các thao tác sao lưu và phục hồi dữ liệu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video",
+      "lessons": [
+        {
+          "name": "Bài 25: Phần mềm chỉnh sửa ảnh",
+          "knowledge": [
+            {
+              "name": "Làm quen với phần mềm chỉnh sửa ảnh."
+            },
+            {
+              "name": "Thực hiện một số thao tác cơ bản với ảnh: Phóng to, thu nhỏ, xoay, cắt ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Công cụ chỉnh màu sắc và công cụ chọn",
+          "knowledge": [
+            {
+              "name": "Biết các tham số biểu diễn màu của ảnh số."
+            },
+            {
+              "name": "Biết một số công cụ chọn đơn giản."
+            },
+            {
+              "name": "Thực hiện được một số lệnh chỉnh màu đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Công cụ vẽ và một số ứng dụng",
+          "knowledge": [
+            {
+              "name": "Biết được khái niệm lớp ảnh."
+            },
+            {
+              "name": "Biết một số công cụ vẽ đơn giản."
+            },
+            {
+              "name": "Thực hiện được một số ứng dụng để tẩy làm sạch và xóa các vết xước trên ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Tạo ảnh động",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các thao tác tạo ảnh động từ mô hình lớp ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Khám phá phần mềm làm phim",
+          "knowledge": [
+            {
+              "name": "Tạo được cái đoạn phim, nhập tư liệu từ ảnh và video có sẵn, biên tập được đoạn phim phục vụ học tập và giải trí."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Biên tập phim",
+          "knowledge": [
+            {
+              "name": "Sử dụng được một số công cụ cơ bản biên tập phim: Chỉnh sửa hình ảnh, âm thanh, tạo phụ đề, tạo các hiệu ứng chuyển cảnh, căn chỉnh thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành tạo phim hoạt hình",
+          "knowledge": [
+            {
+              "name": "Tạo được đoạn phim hoạt hình từ ảnh ,có hội thoại giữa các nhân vật và có phụ đề."
             }
           ]
         }

@@ -5,46 +5,373 @@
   "programLabel": "Tiếng Anh",
   "chapters": [
     {
-      "name": "Language focus: My school and hobbies",
+      "name": "Unit 1: Animals",
       "lessons": [
         {
-          "name": "Vocabulary and pronunciation",
+          "name": "Unit 1 Lesson 1",
           "knowledge": [
             {
-              "name": "Từ vựng chủ đề",
-              "requirement": "Sử dụng được vốn từ của chủ đề My school and hobbies trong câu đúng ngữ pháp đã học."
+              "name": "Unit 1 Lesson 1"
             }
           ]
         },
         {
-          "name": "Grammar in context",
+          "name": "Unit 1 Lesson 2",
           "knowledge": [
             {
-              "name": "Mẫu câu",
-              "requirement": "Nói và viết được câu đơn về trường lớp và sở thích."
+              "name": "Unit 1 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 1 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Science",
+          "knowledge": [
+            {
+              "name": "Unit 1 Science"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Review and Practice",
+          "knowledge": [
+            {
+              "name": "Unit 1 Review and Practice"
             }
           ]
         }
       ]
     },
     {
-      "name": "Skills",
+      "name": "Unit 2: What I can do",
       "lessons": [
         {
-          "name": "Reading and listening",
+          "name": "Unit 2 Lesson 1",
           "knowledge": [
             {
-              "name": "Ý chính",
-              "requirement": "Xác định được ý chính của đoạn đọc hoặc đoạn nghe ngắn thuộc chủ đề."
+              "name": "Unit 2 Lesson 1"
             }
           ]
         },
         {
-          "name": "Speaking and writing",
+          "name": "Unit 2 Lesson 2",
           "knowledge": [
             {
-              "name": "Sản sinh ngôn ngữ",
-              "requirement": "Nói và viết được câu đơn về trường lớp và sở thích."
+              "name": "Unit 2 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 2 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Culture",
+          "knowledge": [
+            {
+              "name": "Unit 2 Culture"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Review and Practice",
+          "knowledge": [
+            {
+              "name": "Unit 2 Review and Practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Weather",
+      "lessons": [
+        {
+          "name": "Unit 3 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 3 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 3 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 3 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Geography",
+          "knowledge": [
+            {
+              "name": "Unit 3 Geography"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Review and Practice",
+          "knowledge": [
+            {
+              "name": "Unit 3 Review and Practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Activities",
+      "lessons": [
+        {
+          "name": "Unit 4 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 4 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 4 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 4 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Culture",
+          "knowledge": [
+            {
+              "name": "Unit 4 Culture"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Review and Practice",
+          "knowledge": [
+            {
+              "name": "Unit 4 Review and Practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Getting around",
+      "lessons": [
+        {
+          "name": "Unit 5 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 5 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 5 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 5 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Culture",
+          "knowledge": [
+            {
+              "name": "Unit 5 Culture"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Review and Practice",
+          "knowledge": [
+            {
+              "name": "Unit 5 Review and Practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Describing people",
+      "lessons": [
+        {
+          "name": "Unit 6 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 6 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 6 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 6 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Art",
+          "knowledge": [
+            {
+              "name": "Unit 6 Art"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Review and Practice",
+          "knowledge": [
+            {
+              "name": "Unit 6 Review and Practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: My family",
+      "lessons": [
+        {
+          "name": "Unit 7 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 7 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 7 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 7 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Ethics",
+          "knowledge": [
+            {
+              "name": "Unit 7 Ethics"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Review and Practice",
+          "knowledge": [
+            {
+              "name": "Unit 7 Review and Practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: My friends and I",
+      "lessons": [
+        {
+          "name": "Unit 8 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 8 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 8 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 8 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Culture",
+          "knowledge": [
+            {
+              "name": "Unit 8 Culture"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Review and Practice",
+          "knowledge": [
+            {
+              "name": "Unit 8 Review and Practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Review Units 5–8",
+      "lessons": [
+        {
+          "name": "Review Units 5–8",
+          "knowledge": [
+            {
+              "name": "Review Units 5–8"
             }
           ]
         }

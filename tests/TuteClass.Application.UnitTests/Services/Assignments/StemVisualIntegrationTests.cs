@@ -130,6 +130,21 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     private Task Send<T>(string route, T evt) => service.ProcessEventAsync("ai.visual.generate." + route, JsonSerializer.SerializeToUtf8Bytes(evt, json), default);
 
     [Fact]
+    public async Task GetReview_QuestionWithoutVisualIdentity_ReturnsDisabledReview()
+    {
+        var questionId = Guid.NewGuid();
+
+        var review = await service.GetReviewAsync(job.JobId, questionId, default);
+
+        review.QuestionId.Should().Be(questionId);
+        review.Candidates.Should().BeEmpty();
+        review.Visual!.GenerationStatus.Should().Be(StemVisualStatus.Disabled);
+        review.Visual.CanRegenerate.Should().BeFalse();
+        review.Visual.CanConfirmQuestion.Should().BeFalse();
+        review.Visual.ActiveOperationId.Should().BeNull();
+    }
+
+    [Fact]
     public async Task SourceSequence_IdentityRawAndDurableSnapshotsSurviveReplay()
     {
         var parsed = await service.PrepareGenerationAsync(job, [Mcq(7), Mcq(2)], default);

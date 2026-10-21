@@ -6,17 +6,18 @@ public sealed record ExamImportAiGenerateRequest(
     string GradeId,
     Guid SessionId,
     Guid TextbookSeriesId,
-    IReadOnlyList<Guid> KnowledgeNodeIds,
-    int McqCount,
-    int EssayCount,
-    decimal TotalScore,
-    ExamImportAiDifficultyDistributionRequest DifficultyDistribution,
-    int TrueFalseCount = 0);
+    IReadOnlyList<ExamImportAiMatrixRowRequest> Matrix,
+    decimal TotalScore);
 
-public sealed record ExamImportAiDifficultyDistributionRequest(
-    double Easy,
-    double Medium,
-    double Hard);
+public sealed record ExamImportAiMatrixRowRequest(
+    Guid KnowledgeNodeId,
+    int Recognize,
+    int Understand,
+    int Apply,
+    int Mcq,
+    int TrueFalse,
+    int Essay,
+    string? RequirementText = null);
 
 public sealed record ExamImportAiGenerateResponse(
     Guid JobId,

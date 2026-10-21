@@ -358,6 +358,68 @@ public sealed class ExamPublishServiceTests
     }
 
     [Fact]
+    public async Task PublishExam_UnlinkedJob_ReusesDraftThatAlreadyOwnsQuestionIds()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var questionId = Guid.NewGuid();
+        var draftId = Guid.NewGuid();
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            ExamName = "Đề",
+            SessionId = sessionId,
+            ResultBucket = "result-bucket",
+            ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+        var session = ScheduledSession(sessionId, classId, _teacherId);
+        SetupVerifiedJobWithSession(job, session, SampleAiResultWithEssayQuestion(questionId));
+
+        var draft = new Assignment
+        {
+            AssignmentId = draftId,
+            CreatedByTeacherId = _teacherId,
+            Status = AssignmentStatuses.Draft,
+            ClassId = classId,
+            SessionId = sessionId,
+            Title = "Đề",
+            Questions =
+            [
+                new AssignmentQuestion
+                {
+                    QuestionId = questionId,
+                    AssignmentId = draftId,
+                    QuestionType = "ESSAY",
+                    Content = "nội dung cũ",
+                    Score = 1,
+                    OrderIndex = 9
+                }
+            ]
+        };
+        _assignmentRepositoryMock
+            .Setup(r => r.FindTeacherDraftOwningQuestionIdsAsync(
+                _teacherId,
+                It.IsAny<IReadOnlyCollection<Guid>>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(draft);
+
+        var result = await _service.PublishExamAsync(jobId, DefaultInput(sessionId));
+
+        result.ExamId.Should().Be(draftId);
+        job.AssignmentId.Should().Be(draftId);
+        draft.Status.Should().Be(AssignmentStatuses.Published);
+        draft.Questions.Should().ContainSingle();
+        draft.Questions.Single().QuestionId.Should().Be(questionId);
+        draft.Questions.Single().Content.Should().Be("Giải phương trình x^2 - 1 = 0");
+        _assignmentRepositoryMock.Verify(
+            r => r.AddAssignmentAsync(It.IsAny<Assignment>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Fact]
     public async Task PublishExam_WithRubric_QueuesOfficialRubricIngestOutboxWithoutBlockingPublish()
     {
         var jobId = Guid.NewGuid();
