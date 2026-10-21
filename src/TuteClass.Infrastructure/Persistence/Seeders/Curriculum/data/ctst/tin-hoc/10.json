@@ -1,0 +1,336 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 10,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và xã hội tri thức",
+      "lessons": [
+        {
+          "name": "Bài 1: Thông tin và xử lí thông tin",
+          "knowledge": [
+            {
+              "name": "Bài 1: Thông tin và xử lí thông tin"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Vai trò của thiết bị thông minh và tin học đối với xã hội",
+          "knowledge": [
+            {
+              "name": "Bài 2: Vai trò của thiết bị thông minh và tin học đối với xã hội"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Một số kiểu dữ liệu và dữ liệu văn bản",
+          "knowledge": [
+            {
+              "name": "Bài 3: Một số kiểu dữ liệu và dữ liệu văn bản"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hệ nhị phân và dữ liệu số nguyên",
+          "knowledge": [
+            {
+              "name": "Bài 4: Hệ nhị phân và dữ liệu số nguyên"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Dữ liệu logic",
+          "knowledge": [
+            {
+              "name": "Bài 5: Dữ liệu logic"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Dữ liệu âm thanh và hình ảnh",
+          "knowledge": [
+            {
+              "name": "Bài 6: Dữ liệu âm thanh và hình ảnh"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành sử dụng thiết bị số thông dụng",
+          "knowledge": [
+            {
+              "name": "Bài 7: Thực hành sử dụng thiết bị số thông dụng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Mạng máy tính và Internet",
+      "lessons": [
+        {
+          "name": "Bài 8: Mạng máy tính trong cuộc sống hiện đại",
+          "knowledge": [
+            {
+              "name": "Bài 8: Mạng máy tính trong cuộc sống hiện đại"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: An toàn trên không gian mạng",
+          "knowledge": [
+            {
+              "name": "Bài 9: An toàn trên không gian mạng"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Thực hành khai thác tài nguyên trên Internet",
+          "knowledge": [
+            {
+              "name": "Bài 10: Thực hành khai thác tài nguyên trên Internet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 11: Ứng xử trên môi trường số. Nghĩa vụ tôn trọng bản quyền",
+          "knowledge": [
+            {
+              "name": "Bài 11: Ứng xử trên môi trường số. Nghĩa vụ tôn trọng bản quyền"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 12: Phần mềm thiết kế đồ hoạ",
+          "knowledge": [
+            {
+              "name": "Bài 12: Phần mềm thiết kế đồ hoạ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Bổ sung các đối tượng đồ hoạ",
+          "knowledge": [
+            {
+              "name": "Bài 13: Bổ sung các đối tượng đồ hoạ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Làm việc với đối tượng đường và văn bản",
+          "knowledge": [
+            {
+              "name": "Bài 14: Làm việc với đối tượng đường và văn bản"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Hoàn thiện hình ảnh đồ hoạ",
+          "knowledge": [
+            {
+              "name": "Bài 15: Hoàn thiện hình ảnh đồ hoạ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 16: Ngôn ngữ lập trình bậc cao và Python",
+          "knowledge": [
+            {
+              "name": "Bài 16: Ngôn ngữ lập trình bậc cao và Python"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Biến và lệnh gán",
+          "knowledge": [
+            {
+              "name": "Bài 17: Biến và lệnh gán"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Các lệnh vào ra đơn giản",
+          "knowledge": [
+            {
+              "name": "Bài 18: Các lệnh vào ra đơn giản"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Câu lệnh rẽ nhánh if",
+          "knowledge": [
+            {
+              "name": "Bài 19: Câu lệnh rẽ nhánh if"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Câu lệnh lặp for",
+          "knowledge": [
+            {
+              "name": "Bài 20: Câu lệnh lặp for"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Câu lệnh lặp while",
+          "knowledge": [
+            {
+              "name": "Bài 21: Câu lệnh lặp while"
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Kiểu dữ liệu danh sách",
+          "knowledge": [
+            {
+              "name": "Bài 22: Kiểu dữ liệu danh sách"
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Một số lệnh làm việc với dữ liệu danh sách",
+          "knowledge": [
+            {
+              "name": "Bài 23: Một số lệnh làm việc với dữ liệu danh sách"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Xâu kí tự",
+          "knowledge": [
+            {
+              "name": "Bài 24: Xâu kí tự"
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Một số lệnh làm việc với xâu kí tự",
+          "knowledge": [
+            {
+              "name": "Bài 25: Một số lệnh làm việc với xâu kí tự"
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Hàm trong Python",
+          "knowledge": [
+            {
+              "name": "Bài 26: Hàm trong Python"
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Tham số của hàm",
+          "knowledge": [
+            {
+              "name": "Bài 27: Tham số của hàm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Phạm vi của biến",
+          "knowledge": [
+            {
+              "name": "Bài 28: Phạm vi của biến"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Nhận biết lỗi chương trình",
+          "knowledge": [
+            {
+              "name": "Bài 29: Nhận biết lỗi chương trình"
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Kiểm thử và gỡ lỗi chương trình",
+          "knowledge": [
+            {
+              "name": "Bài 30: Kiểm thử và gỡ lỗi chương trình"
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành viết chương trình đơn giản",
+          "knowledge": [
+            {
+              "name": "Bài 31: Thực hành viết chương trình đơn giản"
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Ôn tập lập trình Python",
+          "knowledge": [
+            {
+              "name": "Bài 32: Ôn tập lập trình Python"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Hướng nghiệp với tin học",
+      "lessons": [
+        {
+          "name": "Bài 33: Nghề thiết kế đồ hoạ máy tính",
+          "knowledge": [
+            {
+              "name": "Bài 33: Nghề thiết kế đồ hoạ máy tính"
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Nghề phát triển phần mềm",
+          "knowledge": [
+            {
+              "name": "Bài 34: Nghề phát triển phần mềm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phụ lục",
+      "lessons": [
+        {
+          "name": "Phụ lục",
+          "knowledge": [
+            {
+              "name": "Phụ lục"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bảng giải thích thuật ngữ",
+      "lessons": [
+        {
+          "name": "Bảng giải thích thuật ngữ",
+          "knowledge": [
+            {
+              "name": "Bảng giải thích thuật ngữ"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "ngu-van",
+  "grade": 6,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Bài 1: Lắng nghe lịch sử nước mình",
+      "lessons": [
+        {
+          "name": "Bài 1: Lắng nghe lịch sử nước mình",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Lắng nghe lịch sử nước mình."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 2: Miền cổ tích",
+      "lessons": [
+        {
+          "name": "Bài 2: Miền cổ tích",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Miền cổ tích."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 3: Vẻ đẹp quê hương",
+      "lessons": [
+        {
+          "name": "Bài 3: Vẻ đẹp quê hương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Vẻ đẹp quê hương."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 4: Những trải nghiệm trong đời",
+      "lessons": [
+        {
+          "name": "Giáo án Bài học đường đời đầu tiên",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Tóm tắt VB một cách ngắn gọn"
+            },
+            {
+              "name": "Nhận biết được một số yếu tố của truyện đồng thoại: cốt truyện, nhâ vật, lời người kể chuyện và lời nhân vật."
+            },
+            {
+              "name": "Nhận biết được người kể chuyện ngôi thứ nhất và lời người kể chuyện ngôi thứ ba."
+            },
+            {
+              "name": "Nêu được bài học về cách nghi và cách ứng xử của cá nhân do văn bản đã đọc gợi ra."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 5: Trò chuyện cùng thiên nhiên",
+      "lessons": [
+        {
+          "name": "Bài 5: Trò chuyện cùng thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Trò chuyện cùng thiên nhiên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 6: Điểm tựa tinh thần",
+      "lessons": [
+        {
+          "name": "Bài 6: Điểm tựa tinh thần",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Điểm tựa tinh thần."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 7: Gia đình yêu thương",
+      "lessons": [
+        {
+          "name": "Bài 7: Gia đình yêu thương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Gia đình yêu thương."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 8: Những góc nhìn cuộc sống",
+      "lessons": [
+        {
+          "name": "Bài 8: Những góc nhìn cuộc sống",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Những góc nhìn cuộc sống."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 9: Nuôi dưỡng tâm hồn",
+      "lessons": [
+        {
+          "name": "Bài 9: Nuôi dưỡng tâm hồn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Nuôi dưỡng tâm hồn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 10: Mẹ thiên nhiên",
+      "lessons": [
+        {
+          "name": "Bài 10: Mẹ thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Mẹ thiên nhiên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 11: Bạn sẽ giải quyết việc này như thế nào?",
+      "lessons": [
+        {
+          "name": "Bài 11: Bạn sẽ giải quyết việc này như thế nào?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Bạn sẽ giải quyết việc này như thế nào?."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "vat-ly",
+  "grade": 7,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chương 3: Tốc độ",
+      "lessons": [
+        {
+          "name": "Bài 8: Tốc độ chuyển động",
+          "knowledge": [
+            {
+              "name": "Nêu được ý nghĩa vật lí của tốc độ, xác định được tốc độ qua quãng đường vật đi được trong khoảng thời gian tương ứng."
+            },
+            {
+              "name": "Tốc độ = Quãng đường đi được : Thời gian đi được quãng đường đó."
+            },
+            {
+              "name": "Liệt kê được một số đơn vị đo tốc độ thường dùng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Đo tốc độ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Đo tốc độ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Đồ thị quãng đường - thời gian",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Đồ thị quãng đường - thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thảo luận về ảnh hưởng của tốc độ trong an toàn giao thông",
+          "knowledge": [
+            {
+              "name": "Dựa vào ảnh (hoặc học liệu điện tử) thảo luận để nêu được ảnh hưởng của tốc độ trong an toàn giao thông."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Âm thanh",
+      "lessons": [
+        {
+          "name": "Bài 12: Sóng âm",
+          "knowledge": [
+            {
+              "name": "Giải thích được sự truyền sóng âm trong không khí."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Độ to và độ cao của âm",
+          "knowledge": [
+            {
+              "name": "Từ hình ảnh hoặc đồ thị xác định được biên độ và tần số sóng âm."
+            },
+            {
+              "name": "Nêu được đơn vị của tần số là Hz."
+            },
+            {
+              "name": "Nêu được sự liên quan độ to của âm và biên độ âm."
+            },
+            {
+              "name": "Sử dụng nhạc cụ (học liệu điện tử, dao động kí) chứng tỏ độ cao của âm liên hệ với tần số âm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Phản xạ âm, chống ô nhiễm tiếng ồn",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nêu được khái niệm tiếng vang, âm phản xạ, vật phản xạ âm tốt, vật phản xạ âm kém."
+            },
+            {
+              "name": "Lấy được ví dụ về vật phản xạ âm tốt, vặt phản xạ âm kém."
+            },
+            {
+              "name": "Giải thích được một số hiện tượng đơn giản thường gặp trong thực tế về sóng âm; đề xuất được phương án đơn giản để hạn chế tiếng ồn ảnh hưởng đến sức khỏe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Ánh sáng",
+      "lessons": [
+        {
+          "name": "Bài 15: Năng lượng ánh sáng. Tia sáng, vùng tối",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm thu được năng lượng ánh sáng, từ đó nêu được ánh sáng cũng là một dạng của năng lượng."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm tạo ra mô hình tia sáng bằng một chùm sáng hẹp song song."
+            },
+            {
+              "name": "Vẽ được hình biểu diễn vùng tối do nguồn sáng rộng và vùng tối do nguồn sáng hẹp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Sự phản xạ ánh sáng",
+          "knowledge": [
+            {
+              "name": "Vẽ được hình biểu diễn và nêu được các khái niệm: Tia tới, tia phản xạ, pháp tuyến, góc tới, góc phản xạ, mặt phẳng tới."
+            },
+            {
+              "name": "Thực hiện được thí nghiệm rút ra định luật và phát biểu được nội dung của định luật phản xạ ánh sáng."
+            },
+            {
+              "name": "Phân biệt được phản xạ và phản xạ khuếch tán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Ảnh của vật qua gương phẳng",
+          "knowledge": [
+            {
+              "name": "Vẽ được hình biểu diễn và nêu được tính chất ảnh của vật qua gương phẳng."
+            },
+            {
+              "name": "Dựng được ảnh của một vật qua gương phẳng."
+            },
+            {
+              "name": "Vận dụng định luật phản xạ ánh sáng trong một số trường hợp đơn giản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Từ",
+      "lessons": [
+        {
+          "name": "Bài 18: Nam châm",
+          "knowledge": [
+            {
+              "name": "Tiến hành TN để nêu được tác dụng của nam châm đến các vật liệu khác nhau; sự định hướng của thanh nam châm (kim nam châm)."
+            },
+            {
+              "name": "Xác định được cực Bắc và cực Nam của một thanh nam châm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Từ trường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Từ trường."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Chế tạo nam châm điện đơn giản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Chế tạo nam châm điện đơn giản."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

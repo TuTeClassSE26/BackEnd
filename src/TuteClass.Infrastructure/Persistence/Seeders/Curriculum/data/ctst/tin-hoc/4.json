@@ -1,0 +1,158 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 4,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và em",
+      "lessons": [
+        {
+          "name": "Bài 1: Phần cứng và phần mềm máy tính",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Gõ bàn phím đúng cách",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và Internet",
+      "lessons": [
+        {
+          "name": "Bài 3: Thông tin trên Internet",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 4: Tìm kiếm thông tin trên internet",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thao tác với thư mục, tệp",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 6: Sử dụng phần mềm khi được phép",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng Tin học",
+      "lessons": [
+        {
+          "name": "Bài 7: Soạn thảo văn bản tiếng việt",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Chèn hình ảnh, sao chép, di chuyển, xóa văn bản",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Bài trình chiếu của em",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Định dạng, tạo hiệu ứng cho trang chiếu",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11A: Xem video về lịch sử, văn hóa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11A: Xem video về lịch sử, văn hóa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11B: Thực hành luyện tập gõ bàn phím",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 12: Làm quen với scratch",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Tạo chương trình máy tính để kể chuyện",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Điều khiển nhân vật chuyển động trên sân khấu",
+          "knowledge": [
+            {
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

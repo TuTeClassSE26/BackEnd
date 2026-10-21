@@ -1,0 +1,507 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "toan",
+  "grade": 12,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+      "lessons": [
+        {
+          "name": "Bài 1: Tính đơn điệu của hàm số",
+          "knowledge": [
+            {
+              "name": "Hiểu định nghĩa của sự đồng biến, nghịch biến của hàm số và mối liên hệ giữa khái niệm này với đạo hàm."
+            },
+            {
+              "name": "Nắm được quy tắc xét tính đơn điệu của hàm số."
+            },
+            {
+              "name": "Biết vận dụng quy tắc để xét tính đơn điệu của một hàm số."
+            },
+            {
+              "name": "Biết vận dụng tính đơn điệu của hàm số vào giải quyết các bài toán thực tế."
+            },
+            {
+              "name": "Hiểu được khái niệm cực đại, cực tiểu. Phân biệt được điểm cực trị của hàm số và của đồ thị hàm số; giá trị và điểm cực trị."
+            },
+            {
+              "name": "Nắm được điều kiện đủ để hàm số có cực trị."
+            },
+            {
+              "name": "Nắm vững quy tắc tìm cực trị của hàm số. Bước đầu vận dụng vào giải các bài toán tìm cực trị đơn giản."
+            },
+            {
+              "name": "Hiểu được đồ thị và bảng biến thiên, từ đó chỉ ra được các điểm cực trị, giá trị cực trị."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+          "knowledge": [
+            {
+              "name": "Biết các khái niệm giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một tập hợp số."
+            },
+            {
+              "name": "Nắm được quy tắc tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số liên tục trên một đoạn."
+            },
+            {
+              "name": "Biết cách tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một đoạn, một khoảng."
+            },
+            {
+              "name": "Phân biệt việc tìm giá trị lớn nhất, giá trị nhỏ nhất với tìm cực trị của hàm số."
+            },
+            {
+              "name": "Dựa vào đồ thị chỉ ra được giá trị lớn nhất, giá trị nhỏ nhất của hàm số."
+            },
+            {
+              "name": "Biết vận dụng giá trị lớn nhất, giá trị nhỏ nhất vào giải các bài toán thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+          "knowledge": [
+            {
+              "name": "Nhận biết hình ảnh hình học của đường tiệm cận ngang, đường tiệm cận đứng, đường tiệm cân xiên của đồ thị hàm số."
+            },
+            {
+              "name": "Xác định được các đường tiệm cận (nếu có) của đồ thị hàm số đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+          "knowledge": [
+            {
+              "name": "Mô tả sơ đồ tổng quát để khảo sát hàm số (tìm tập xác định, xét chiều biến thiên, tìm cực trị, tìm tiệm cận, lập bảng biến thiên, vẽ đồ thị)."
+            },
+            {
+              "name": "Khảo sát tập xác định, chiều biến thiên, cực trị, tiệm cận, bảng biến thiên và vẽ đồ thị của các hàm số: hàm bậc ba, hàm phân thức hữu tỉ đơn giản."
+            },
+            {
+              "name": "Nhận biết tính đối xứng (trục đối xứng, tâm đối xứng) của đồ thị các hàm số trên."
+            },
+            {
+              "name": "Vận dụng đạo hàm và khảo sát hàm số để giải quyết một số vấn đề liên quan đến thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 1",
+          "knowledge": [
+            {
+              "name": "Học sinh sẽ ôn tập, củng cố và hệ thống lại toàn bộ kiến thức trong chương I gồm:"
+            },
+            {
+              "name": "Tính đơn điệu của hàm số."
+            },
+            {
+              "name": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số."
+            },
+            {
+              "name": "Đường tiệm cận của đồ thị hàm số."
+            },
+            {
+              "name": "Khảo sát sự biến thiên và vẽ đồ thị của hàm số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Hoạt động thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hoạt động thực hành và trải nghiệm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 1: Một số vấn đề về thuế",
+      "lessons": [
+        {
+          "name": "Chủ đề 1: Một số vấn đề về thuế",
+          "knowledge": [
+            {
+              "name": "Nhận biết một số khái niệm cơ bản về thuế."
+            },
+            {
+              "name": "Nhận biết một số khái niệm cơ bản về thuế thu nhập cá nhân."
+            },
+            {
+              "name": "Nhận biết một số khái niệm cơ bản về thuế giá trị gia tăng."
+            },
+            {
+              "name": "Hiểu và tính được thuế thu nhập cá nhân, thuế giá trị gia tăng trong trường hợp đơn giản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Toạ độ vectơ trong không gian",
+      "lessons": [
+        {
+          "name": "Bài 1: Vectơ và các phép toán vectơ trong không gian",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm vectơ trong không gian và các khái niêm liên quan đến vectơ như: giá của vectơ, độ dài của vectơ, vectơ cùng phương, vectơ cùng hướng, vectơ – không, hai vectơ bằng nhau, hai vectơ đối nhau,..."
+            },
+            {
+              "name": "Phát biểu và vận dụng được các phép toán tổng và hiệu của hai vectơ trong không gian."
+            },
+            {
+              "name": "Nhận biết tích của một số với một vectơ trong không gian."
+            },
+            {
+              "name": "Nhận biết, tính được tích vô hướng của hai vectơ trong không gian."
+            },
+            {
+              "name": "Vận dụng khái niệm vectơ, các phép toán vectơ trong không gian trong các bài toán thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Toạ độ của vectơ",
+          "knowledge": [
+            {
+              "name": "Nhận biết tọa độ của điểm, của vectơ đối với hệ trục tọa độ."
+            },
+            {
+              "name": "Xác định được tọa độ của một vectơ khi biết tọa độ hai đầu mút của nó."
+            },
+            {
+              "name": "Vận dụng tọa độ của vectơ để giải quyết một số bài toán có liên quan đến thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Biểu thức toạ độ của các phép toán vectơ",
+          "knowledge": [
+            {
+              "name": "Nhận biết biểu thức tọa độ của các phép toán vectơ trong không gian, thể hiện các phép toán vectơ theo tọa độ, xác định độ dài của một vectơ khi biết tọa độ hai đầu mút."
+            },
+            {
+              "name": "Vận dụng biểu thức tọa độ của các phép toán vectơ để giải một số bài toán có liên quan đến thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 2",
+          "knowledge": [
+            {
+              "name": "Học sinh sẽ ôn tập, củng cố và hệ thống lại toàn bộ kiến thức trong chương II gồm:"
+            },
+            {
+              "name": "Vectơ và các phép toán vectơ trong không gian."
+            },
+            {
+              "name": "Tọa độ của vectơ."
+            },
+            {
+              "name": "Biểu thức tọa độ của các phép toán vectơ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Các số đặc trưng đo mức độ phân tán cho mẫu số liệu ghép nhóm",
+      "lessons": [
+        {
+          "name": "Bài 1: Khoảng biến thiên, khoảng tứ phân vị của mẫu số liệu ghép nhóm",
+          "knowledge": [
+            {
+              "name": "Tính khoảng biến thiên, khoảng tứ phân vị của mẫu số liệu ghép nhóm."
+            },
+            {
+              "name": "Giải thích được ý nghĩa, vai trò của khoảng biến thiên, khoảng tứ phân vị trong việc đo mức độ phân tán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm",
+          "knowledge": [
+            {
+              "name": "Tính phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm."
+            },
+            {
+              "name": "Giải thích được ý nghĩa, vai trò của phương sai, độ lệch chuẩn trong việc đo mức độ phân tán."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 3",
+          "knowledge": [
+            {
+              "name": "Học sinh sẽ ôn tập, củng cố và hệ thống lại toàn bộ kiến thức trong chương III gồm:"
+            },
+            {
+              "name": "Khoảng biến thiên, khoảng tứ phân vị của mẫu số liệu ghép nhóm"
+            },
+            {
+              "name": "Phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Nguyên hàm. Tích phân",
+      "lessons": [
+        {
+          "name": "Bài 1: Nguyên hàm",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm nguyên hàm của một hàm số."
+            },
+            {
+              "name": "Giải thích được một số tính chất của nguyên hàm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Nguyên hàm của một số hàm số sơ cấp",
+          "knowledge": [
+            {
+              "name": "Xác định được nguyên hàm của một số hàm số sơ cấp như: y = x α ( α ≠ - 1 ) ; y = 1 x ; y = sin x ; y = cos x ; y = 1 c o s 2 x ; y = 1 sin 2 x ; y = a x ; y = e x ."
+            },
+            {
+              "name": "Tìm nguyên hàm của một hàm số sơ cấp thường gặp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tích phân",
+          "knowledge": [
+            {
+              "name": "Nhận biết định nghĩa và các tính chất của tích phân."
+            },
+            {
+              "name": "Tính tích phân trong những trường hợp đơn giản."
+            },
+            {
+              "name": "Vận dụng tích phân để giải một số bài tập liên quan đến thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Ứng dụng hình học của tích phân",
+          "knowledge": [
+            {
+              "name": "Sử dụng được tính phân để tính diện tích của một số hình phẳng."
+            },
+            {
+              "name": "Sử dụng được tích phân để tính thể tích của một số vật thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 4",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm và tính chất cơ bản của nguyên hàm."
+            },
+            {
+              "name": "Xác định được nguyên hàm của một số hàm số sơ cấp; tính được nguyên hàm trong những trường hợp đơn giản."
+            },
+            {
+              "name": "Nhận biết được khái niệm và các tính chất của tích phân; tính được tích phân trong những trường hợp đơn giản."
+            },
+            {
+              "name": "Sử dụng được tích phân để tính diện tích hình phẳng, thể tích hình khối và giải quyết những bài toán liên quan đến thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Hoạt động thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hoạt động thực hành và trải nghiệm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Thực hành tạo đồng hồ Mặt Trời",
+      "lessons": [
+        {
+          "name": "Chủ đề 2: Thực hành tạo đồng hồ Mặt Trời",
+          "knowledge": [
+            {
+              "name": "Nhận biết được lịch sử, ý nghĩa, cấu tạo, nguyên tắc hoạt động của đồng hồ Mặt Trời."
+            },
+            {
+              "name": "Nhận biết được các bước làm đồng hồ Mặt Trời ngang."
+            },
+            {
+              "name": "Thực hành các bước làm đồng hồ Mặt Trời ngang."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian",
+      "lessons": [
+        {
+          "name": "Bài 1: Phương trình mặt phẳng",
+          "knowledge": [
+            {
+              "name": "Nhận biết được phương trình mặt phẳng."
+            },
+            {
+              "name": "Viết phương trình mặt phẳng trong các trường hợp: Qua một điểm và biết vectơ pháp tuyến, qua một điểm và biết cặp vectơ chỉ phương, qua ba điểm không thẳng hàng."
+            },
+            {
+              "name": "Nhận biết hai mặt phẳng song song, hai mặt phẳng vuông góc."
+            },
+            {
+              "name": "Tính khoảng cách từ một điểm đến một mặt phẳng."
+            },
+            {
+              "name": "Vận dụng kiến thức về phương trình mặt phẳng, công thức tính khoảng cách từ một điểm đến một mặt phẳng vào một số bài toán liên quan đến thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phương trình đường thẳng",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các phương trình tham số, chính tắc của đường thẳng."
+            },
+            {
+              "name": "Viết được phương trình đường thẳng đi qua một điểm và biết vectơ chỉ phương."
+            },
+            {
+              "name": "Viết được phương trình đường thẳng đi qua hai điểm."
+            },
+            {
+              "name": "Nhận biết vị trí tương đối của hai đường thẳng."
+            },
+            {
+              "name": "Vận dụng kiến thức về phương trình đường thẳng, vị trí tương đối về phương trình đường thẳng, vị trí tương đối giữa hai đường thẳng vào một số bài toán liên quan đến thực tiễn."
+            },
+            {
+              "name": "Tính góc giữa hai đường thẳng, góc giữa đường thẳng với mặt phẳng, góc giữa hai mặt phẳng."
+            },
+            {
+              "name": "Vận dụng kiến thức về góc vào một số bài toán liên quan đến thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Phương trình mặt cầu",
+          "knowledge": [
+            {
+              "name": "Nhận biết phương trình mặt cầu."
+            },
+            {
+              "name": "Xác định tâm và bán kính mặt cầu khi biết phương trình."
+            },
+            {
+              "name": "Lập phương trình mặt cầu khi biết tâm và đường kính."
+            },
+            {
+              "name": "Vận dụng kiến thức về phương trình mặt cầu để giải quyết một số bài toán liên quan đến thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 5",
+          "knowledge": [
+            {
+              "name": "Thiết lập được phương trình tổng quát của mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz ."
+            },
+            {
+              "name": "Xác định được điều kiện để hai mặt phẳng song song, vuông góc với nhau; điều kiện để hai đường thẳng chéo nhau, cắt nhau, song song hoặc vuông góc với nhau."
+            },
+            {
+              "name": "Tính được khoảng cách từ một điểm đến một mặt phẳng bằng phương pháp tọa độ."
+            },
+            {
+              "name": "Thiết lập được công thức góc giữa hai đường thẳng, giữa đường thẳng và mặt phẳng, giữa hai mặt phẳng."
+            },
+            {
+              "name": "Vận dụng được kiến thức về các phương trình nói trên để giải một số bài toán thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Một số yếu tố xác suất",
+      "lessons": [
+        {
+          "name": "Bài 1: Xác xuất có điều kiện",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm về xác suất có điều kiện."
+            },
+            {
+              "name": "Giải thích được ý nghĩa của xác suất có điều kiện trong những tình huống thực tiễn quen thuộc."
+            },
+            {
+              "name": "Sử dụng được sơ đồ hình cây để tính xác suất có điều kiện trong một số bào toán thực tiễn liên quan tới thống kê."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Công thức xác suất toàn phần. Công thức Bayes",
+          "knowledge": [
+            {
+              "name": "Mô tả được công thức xác suất toàn phần, công thức Bayes thông qua bảng dữ liệu thống kê 2 x 2 và sơ đồ hình cây."
+            },
+            {
+              "name": "Sử dụng công thức Bayes để tính xác suất có điều kiện và vận dụng vào một số bài toán thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 6",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm về xác suất có điều kiện."
+            },
+            {
+              "name": "Giải thích được ý nghĩa của xác suất có điều kiện trong những tình huống thực tiễn quen thuộc."
+            },
+            {
+              "name": "Mô tả được công thức xác suất toàn phần, công thức Bayes thông qua bảng dữ liệu thống kê 2 x 2 và sơ đồ hình cây."
+            },
+            {
+              "name": "Sử dụng được công thức Bayes để tính xác suất có điều kiện và vận dụng vào một số bài toán thực tiễn."
+            },
+            {
+              "name": "Sử dụng được sơ đồ hình cây để tính xác suất có điều kiện trong một số bàn toán thực tiễn liên quan tới thống kê."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành phần mềm Geogebra",
+          "knowledge": [
+            {
+              "name": "Nhận biết được phần mềm Geogebra 3D; thực tế ảo tăng cường; các tính năng của phần mềm."
+            },
+            {
+              "name": "Nhận biết và thực hành được một số lệnh trong phần mềm Geogebra để: vẽ hình phẳng giới hạn đồ thị và tính tích phân; vẽ mặt tròn xoay; vẽ hình trong không gian với hệ tọa độ Oxyz ; tạo mô hình mặt tròn xoay sử dụng công nghệ thực tế ảo tăng cường; tính…",
+              "requirement": "Nhận biết và thực hành được một số lệnh trong phần mềm Geogebra để: vẽ hình phẳng giới hạn đồ thị và tính tích phân; vẽ mặt tròn xoay; vẽ hình trong không gian với hệ tọa độ Oxyz ; tạo mô hình mặt tròn xoay sử dụng công nghệ thực tế ảo tăng cường; tính phương sai và độ lệch chuẩn cho mẫu số liệu ghép nhóm."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

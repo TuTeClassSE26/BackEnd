@@ -1,0 +1,378 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "sinh-hoc",
+  "grade": 7,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 7: Trao đổi chất và chuyển hóa năng lượng ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 22: Vai trò của trao đổi chất và chuyển hóa năng lượng của sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về vai trò của trao đổi chất và chuyển hoá năng lượng trong cơ thể."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm trao đổi chất, chuyển hoá năng lượng, lấy được ví dụ về trao đổi chất và chuyển hoá năng lượng trong tế bào, trình bày được vai trò của trao đổi chất và chuyển hoá năng lượng trong…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm trao đổi chất, chuyển hoá năng lượng, lấy được ví dụ về trao đổi chất và chuyển hoá năng lượng trong tế bào, trình bày được vai trò của trao đổi chất và chuyển hoá năng lượng trong cơ thể; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn để và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Quang hợp ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tự tìm hiểu về quá trình quang hợp và giải thích được ý nghĩa thực tiễn của việc trồng và bảo vệ thực vật thông qua SGK và các nguồn học liệu khác."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV trong khi thảo luận tìm hiểu về quá trình quang hợp, các yếu tố ảnh hưởng, vai trò và ứng dụng kiến thức về quang hợp trong thực tiễn, đảm bảo các thành viên trong nhóm đều…",
+              "requirement": "Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV trong khi thảo luận tìm hiểu về quá trình quang hợp, các yếu tố ảnh hưởng, vai trò và ứng dụng kiến thức về quang hợp trong thực tiễn, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết các vấn để kịp thời với các thành viên trong nhóm để hoàn thành nhiệm vụ tìm hiểu về quá trình quang hợp và giải thích được ý nghĩa thực tiễn của việc trồng và bảo vệ cây xanh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Thực hành chứng minh quang hợp ở cây xanh",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân khi thực hiện các nhiệm vụ được GV yêu cầu trong giờ thực hành."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Chia sẻ và thực hiện được đúng nhiệm vụ được phân công trong nhóm để tiến hành các thí nghiệm chứng minh quang hợp ở cây xanh."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thông qua các thí nghiệm, rút ra được kết luận về các sản phẩm tạo ra sau quá trình quang hợp."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát, phát hiện các sản phẩm được tạo ra trong quá trình quang hợp."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Trình bày được cách tiến hành thí nghiệm chứng minh hiện tượng quang hợp ở cây xanh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Hô hấp tế bào",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về quá trình hô hấp tế bào, mối quan hệ hai chiều giữa tổng hợp và phân giải chất hữu cơ trong tế bào."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm hô hấp tế bào, trình bày mối quan hệ hai chiều giữa tổng hợp và phân giải chất hữu cơ trong tế bào và nêu được một số yếu tố ảnh hưởng đến hô hấp tế bào; Hoạt động nhóm một cách hiệ…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm hô hấp tế bào, trình bày mối quan hệ hai chiều giữa tổng hợp và phân giải chất hữu cơ trong tế bào và nêu được một số yếu tố ảnh hưởng đến hô hấp tế bào; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên: Mô tả được một cách tổng quát quá trình hô hấp tế bào (ở thực vật và động vật) gồm: nêu được khái niệm, viết được phương trình hô hấp dạng chữ thể hiện hai chiều tổng hợp và phân giải chất hữu cơ ở tế bào; Nêu được một số y…",
+              "requirement": "Nhận thức khoa học tự nhiên: Mô tả được một cách tổng quát quá trình hô hấp tế bào (ở thực vật và động vật) gồm: nêu được khái niệm, viết được phương trình hô hấp dạng chữ thể hiện hai chiều tổng hợp và phân giải chất hữu cơ ở tế bào; Nêu được một số yếu tố chủ yếu ảnh hưởng đến hô hấp tế bào."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát sơ đồ mô tả quá trình hô hấp tế bào cũng như mối quan hệ hai chiều giữa tổng hợp và phân giải chất hữu cơ ở tế bào; Nêu được tác động của một số yếu tố chủ yếu đến hô hấp tế bào."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng hiểu biết về hô hấp tế bào để giải quyết các vấn đề trong thực tiễn (ví dụ: bảo quản hạt cần phơi khô,..)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Thực hành về hô hấp tế bào ở thực vật thông qua sự nảy mầm của hạt",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân khi thực hiện các nhiệm vụ được GV yêu cầu trong giờ thực hành."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Chia sẻ và thực hiện được đúng nhiệm vụ được phân công trong nhóm để tiến hành thí nghiệm chứng minh về hô hấp tế bào ở thực vật thông qua sự nảy mầm của hạt."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thông qua các thí nghiệm rút ra được kết luận về hiện tượng hô hấp tế bào ở thực vật."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát, phát hiện sản phẩm được tạo ra trong quá trình hô hấp."
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Trình bày được cách tiến hành thí nghiệm phát hiện hiện tượng hô hấp ở hạt nảy mầm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Trao đổi khí ở sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tự tìm hiểu về quá trình trao đổi khí ở thực vật và động vật thông qua SGK và các nguồn học liệu khác."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV trong khi thảo luận tìm hiểu về quá trình trao đổi khí, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết các vấn đề kịp thời với các thành viên trong nhóm để hoàn thành nhiệm vụ tìm hiểu về quá trình trao đổi khí, mò tả được cấu tạo của khí khổng, mò tả được sự trao đổi khí qua tế bào khí khổng và các cơ quan hô h…",
+              "requirement": "Giải quyết vấn đề và sáng tạo: Giải quyết các vấn đề kịp thời với các thành viên trong nhóm để hoàn thành nhiệm vụ tìm hiểu về quá trình trao đổi khí, mò tả được cấu tạo của khí khổng, mò tả được sự trao đổi khí qua tế bào khí khổng và các cơ quan hô hấp ở người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Vai trò của nước và các chất dinh dưỡng đối với cơ thể sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học : Chủ động, tự tìm hiểu về vai trò của nước và các chất dinh dưỡng đối với sinh vật; thành phần hoá học, cấu trúc và tính chất của nước."
+            },
+            {
+              "name": "Giao tiếp và hợp tác : Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV trong khi thảo luận về vai trò của nước và các chất dinh dưỡng đối với cơ thể sinh vật, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo : Giải quyết các vấn đề kịp thời với các thành viên trong nhóm để tìm hiểu về vai trò của nước và các chất dinh dưỡng đối với sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Trao đổi nước và các chất dinh dưỡng ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tự tìm hiểu về quá trình trao đổi nước và các chất dinh dưỡng ở thực vật; vận dụng quá trình trao đổi chất và chuyển hoá năng lượng trong đời sống."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV trong khi thảo luận về quá trình trao đổi nước và các chất dinh dưỡng ở thực vật, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết các vấn đề kịp thời với các thành viên trong nhóm để tìm hiểu về các nhân tố ảnh hưởng đến quá trình trao đổi nước và các chất dinh dưỡng ở thực vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Trao đổi nước và các chất dinh dưỡng ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tự tìm hiểu về quá trình trao đổi nước và các chất dinh dưỡng ở động vật; Vận dụng quá trình trao đổi chất và chuyển hoá năng lượng ở động vật trong đời sống."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV trong khi thảo luận về quá trình trao đổi nước và các chất dinh dưỡng ở động vật, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết các vấn đề kịp thời với các thành viên trong nhóm để tìm hiểu về các nhân tố ảnh hưởng đến quá trình trao đổi nước, sự biến đổi và vận chuyển các chất dinh dưỡng trong cơ thể động vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành chứng minh thân vận chuyển nước và lá thoát hơi nước",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân khi thực hiện các nhiệm vụ được yêu cầu trong giờ thực hành."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Thảo luận nhóm, chia sẻ và thực hiện được đúng nhiệm vụ được phân công trong nhóm."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng để giải quyết vấn đề liên quan trong thực tiễn và trong giải quyết các nhiệm vụ học tập."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 8: Cảm ứng ở sinh vật và tập tính ở động vật",
+      "lessons": [
+        {
+          "name": "Bài 32: Cảm ứng ở sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tự xác định được mục tiêu học tập các nội dung về cảm ứng ở sinh vật, chủ động tìm kiếm nguồn tài liệu liên quan đến nội dung cảm ứng ở sinh vật; Chủ động, tích cực tìm hiểu về các hiện tượng cảm ứng của sinh vật trong tự nhiên và tro…",
+              "requirement": "Tự chủ và tự học: Tự xác định được mục tiêu học tập các nội dung về cảm ứng ở sinh vật, chủ động tìm kiếm nguồn tài liệu liên quan đến nội dung cảm ứng ở sinh vật; Chủ động, tích cực tìm hiểu về các hiện tượng cảm ứng của sinh vật trong tự nhiên và trong đời sống."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt dưới dạng viết và nói về các hiện tượng cảm ứng ở sinh vật; Lắng nghe, phản hói và tranh biện về nội dung được giao khi hoạt động nhóm và trong tập thể lớp."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng học được về hiện tượng cảm ứng ở sinh vật để giải thích và vận dụng vào thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Tập tính ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm, vai trò và ứng dụng của tập tính ở động vật trong thực tiễn. Chủ động quan sát video về các tập tính ở động vật trong tự nhiên."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ nói, ngôn ngữ viết một cách khoa học để diễn đạt về khái niệm tập tính, vai trò và ứng dụng của tập tính ở động vật. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ nói, ngôn ngữ viết một cách khoa học để diễn đạt về khái niệm tập tính, vai trò và ứng dụng của tập tính ở động vật. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi thực hiện các nhiệm vụ được giao trong quá trình học tập."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập và thực hành."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 9: Sinh trưởng và phát triển ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 34: Sinh trưởng và phát triển ở sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tự xác định được mục tiêu học tập các nội dung về sinh trưởng và phát triển ở sinh vật, chủ động tìm kiếm nguồn tài liệu liên quan đến nội dung bài học để tự học, tự nghiên cứu; Chủ động, tích cực tìm hiểu về vòng đời của các sinh vật…",
+              "requirement": "Tự chủ và tự học: Tự xác định được mục tiêu học tập các nội dung về sinh trưởng và phát triển ở sinh vật, chủ động tìm kiếm nguồn tài liệu liên quan đến nội dung bài học để tự học, tự nghiên cứu; Chủ động, tích cực tìm hiểu về vòng đời của các sinh vật trong tự nhiên và ứng dụng trong đời sống."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt dưới dạng viết và nói về các nội dung của bài học. Lắng nghe, phản hồi và tranh biện về nội dung được giao trong hoạt động nhóm và trong tập thể lớp."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng đã học về sinh trưởng và phát triển ở sinh vật để giải thích và vận dụng hiểu biết về vòng đời của động vật trong chăn nuôi và bảo vệ mùa màng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Các nhân tố ảnh hưởng đến sinh trưởng và phát triển của sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân và nhóm khi tìm hiểu về các nhân tố chủ yếu ảnh hưởng đến sinh trưởng và phát triển của sinh vật."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Tương tác tích cực với các thành viên trong nhóm để tìm hiểu về một số ứng dụng sinh trưởng và phát triển của sinh vật trong thực tiễn."
+            },
+            {
+              "name": "Giải quyết vấn để và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng học được về sinh trưởng và phát triển của sinh vật để giải thích một số hiện tượng thực tiễn ( tiêu diệt muỗi ở giai đoạn ấu trùng, phòng trừ sâu, bệnh, chăn nuôi)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Thực hành chứng minh sinh trưởng và phá triển ở thực vật, động vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân khi thực hiện các nhiệm vụ được GV yêu cầu trong giờ thực hành."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Xác định được nội dung hợp tác nhóm và chia sẻ trách nhiệm của bản thân với các bạn trong nhóm để quan sát, tìm hiểu được cách làm thí nghiệm chứng minh cây có sự sinh trưởng."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thông qua các thí nghiệm chứng minh cây có sự sinh trưởng, giải thích được một số hiện tượng trong tự nhiên và thực tiễn liên quan đến sự sinh trưởng, phát triển ở một số thực vật và động vật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 10: Sinh sản ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 37: Sinh sản ở sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân khi tìm hiểu sinh sản ở sinh vật."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Tập hợp nhóm theo đúng yêu cầu, nhanh và đảm bảo trật tự. Xác định nội dung hợp tác nhóm: Lấy được các ví dụ về sinh sản đối với sinh vật. Nhận biết đặc điểm sinh sản của 1 số loài sinh vật và hình thức sinh sản tương ứng. Phân bi…",
+              "requirement": "Giao tiếp và hợp tác: Tập hợp nhóm theo đúng yêu cầu, nhanh và đảm bảo trật tự. Xác định nội dung hợp tác nhóm: Lấy được các ví dụ về sinh sản đối với sinh vật. Nhận biết đặc điểm sinh sản của 1 số loài sinh vật và hình thức sinh sản tương ứng. Phân biệt các hình thức sinh sản vô tính và sinh sản hữu tính; Mô tả được quá trình sinh sản vô tính và sinh sản hữu tính ở thực vật, động vật."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng nhận biết những ứng dụng của sinh sản vô tính vào thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Các yếu tố ảnh hưởng đến sinh sản và điều hoà, điều khiển sinh sản ở sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân khi tìm hiểu về các yếu tố ảnh hưởng đến sinh sản và điều hoà, điều khiển sinh sản ở sinh vật."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Tập hợp nhóm theo đúng yêu cầu, nhanh và đảm bảo trật tự. Xác định nội dung hợp tác nhóm: Tìm hiểu các yếu tố điều hoà, điều khiển sinh sản ở sinh vật; Tìm hiểu về các biện pháp điều khiển sinh sản."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng nhận biết những ứng dụng của sinh sản hữu tính trong thực tiễn. Giải thích được vì sao phải bảo vệ các loài côn trùng thụ phấn cho cây."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 11: Cơ thể sinh vật là một thể thống nhất",
+      "lessons": [
+        {
+          "name": "Bài 39: Chứng minh cơ thể sinh vật là một thể thống nhất",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân khi tìm hiểu cơ thể sinh vật là một thể thống nhất."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Tập hợp nhóm theo đúng yêu cầu, nhanh và đảm bảo trật tự; xác định nội dung hợp tác nhóm: Thảo luận sơ đổ mối quan hệ giữa tế bào - cơ thể - môi trường và sơ đồ mối quan hệ giữa các hoạt động sống."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng để chứng minh cơ thể là một thể thống nhất."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

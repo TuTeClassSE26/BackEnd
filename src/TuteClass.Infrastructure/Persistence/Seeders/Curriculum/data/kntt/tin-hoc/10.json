@@ -1,0 +1,436 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tin-hoc",
+  "grade": 10,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và xã hội tri thức",
+      "lessons": [
+        {
+          "name": "Bài 1: Thông tin và xử lí thông tin",
+          "knowledge": [
+            {
+              "name": "Phân biệt được thông tin và dữ liệu"
+            },
+            {
+              "name": "Chuyển đổi giữa các đơn vị lưu trữ dữ liệu"
+            },
+            {
+              "name": "Nêu được sự ưu việt của việc lưu trữ, xử lí và truyền thông tin bằng thiết bị số"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Vai trò của thiết bị thông minh và tin học đối với xã hội",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số thiết bị thông minh thông dụng. Nêu được ví dụ cụ thể."
+            },
+            {
+              "name": "Biết được vai trò của thiết bị thông minh trong xã hội và cuộc cách mạng công nghiệp lần thứ tư."
+            },
+            {
+              "name": "Biết vai trò của tin học đối với xã hội. Nêu được ví dụ."
+            },
+            {
+              "name": "Biết các thành tựu nổi bật của ngành Tin học"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Một số kiểu dữ liệu và dữ liệu văn bản",
+          "knowledge": [
+            {
+              "name": "Nêu được các loại thông tin và các kiểu dữ liệu gặp trong chương trình tin học phổ thông."
+            },
+            {
+              "name": "Biết được các bảng mã thông dụng ASCII và Unicode."
+            },
+            {
+              "name": "Giải thích sơ lược về việc số hóa văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hệ nhị phân và dữ liệu số nguyên",
+          "knowledge": [
+            {
+              "name": "Biết được hệ nhị phân và biểu diễn số nguyên trong máy tính"
+            },
+            {
+              "name": "Giải thích được ứng dụng của hệ nhị phân trong tin học"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Dữ liệu lôgic",
+          "knowledge": [
+            {
+              "name": "Biết được giá trị và các phép toán lôgic AND, OR, NOT."
+            },
+            {
+              "name": "Biết được biểu diễn dữ liệu lôgic"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Dữ liệu âm thanh và hình ảnh",
+          "knowledge": [
+            {
+              "name": "Giải thích được việc số hóa âm thanh"
+            },
+            {
+              "name": "Giải thích được số hóa hình ảnh"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành sử dụng thiết bị số thông dụng",
+          "knowledge": [
+            {
+              "name": "Biết được thiết bị số cá nhân thông dụng thường có những gì."
+            },
+            {
+              "name": "Biết được một số tính năng tiêu biểu của thiết bị số cá nhân thông dụng"
+            },
+            {
+              "name": "Khai thác sử dụng một số ứng dụng và dữ liệu trên các thiết bị di động như máy tính bảng (tablet), điện thoại thông minh (smartphone)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Mạng máy tính và Internet",
+      "lessons": [
+        {
+          "name": "Bài 8: Mạng máy tính trong cuộc sống hiện đại",
+          "knowledge": [
+            {
+              "name": "Hiểu được sự khác biệt giữa mạng LAN và Internet."
+            },
+            {
+              "name": "Biết được những thay đổi về chất lượng cuộc sống, phương thức học tập và làm việc trong xã hội khi mạng máy tính được sử dụng rộng rãi."
+            },
+            {
+              "name": "Biết được một số công nghệ dựa trên Internet như dịch vụ điện toán đám mây hay kết nối vạn vật (IoT)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: An toàn trong không gian mạng",
+          "knowledge": [
+            {
+              "name": "Nêu được những nguy cơ và tác hại khi tham gia các hoạt động trên internet một cách thiếu hiểu biết và bất cẩn. Trình bày được một số cách để phòng những tác hại đó."
+            },
+            {
+              "name": "Nêu được một vài cách phòng vệ khi bị bắt nạt trên mạng. Biết cách bảo vệ dữ liệu cá nhân."
+            },
+            {
+              "name": "Trình bày được sơ lược về các phần mềm xấu (mã độc). Biết sử dụng một số cung cụ để phòng chống phần mềm xấu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Thực hành khai thác tài nguyên trên Internet",
+          "knowledge": [
+            {
+              "name": "Khai thác được một số dịch vụ và tài nguyên trên internet phục vụ học tập gồm: phần mềm dịch, kho học liệu mở."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 11: Ứng dụng trên môi trường số. Nghĩa vụ tôn trọng bản quyền",
+          "knowledge": [
+            {
+              "name": "Nêu được những vấn đề nảy sinh về đạo đức, pháp luật và văn hóa khi giao tiếp qua mạng trở nên phổ biến."
+            },
+            {
+              "name": "Giải thích được một số nội dung pháp lí liên quan tới việc đưa tin lên mạng và tôn trọng bản quyền thông tin, sản phẩm số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 12: Phần mềm thiết kế đồ hoạ",
+          "knowledge": [
+            {
+              "name": "Biết được khái niệm về thiết kế đồ họa, phân biệt được đồ họa vectơ và đồ họa điểm ảnh."
+            },
+            {
+              "name": "Sử dụng được các chức năng cơ bản của phần mềm thiết kế đồ họa Inkscape để vẽ hình đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Bổ sung các đối tượng đồ hoạ",
+          "knowledge": [
+            {
+              "name": "Biết và sử dụng được một số chức năng của các lệnh tạo, điều chỉnh các đối tượng đồ họa đơn giản."
+            },
+            {
+              "name": "Biết và thực hiện được các phép ghép đối tượng đồ họa."
+            },
+            {
+              "name": "Phân biệt được các thành phần và kiểu tô màu cho mỗi đối tượng đồ họa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Làm việc với đối tượng đường và văn bản",
+          "knowledge": [
+            {
+              "name": "Biết các thao tác chỉnh sửa hình"
+            },
+            {
+              "name": "Thực hiện được việc vẽ, chỉnh sửa hình để được đường cong mong muốn."
+            },
+            {
+              "name": "Biết tạo và định dạng được văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Hoàn thiện hình ảnh đồ hoạ",
+          "knowledge": [
+            {
+              "name": "Điều chỉnh nội dung xuất theo định dạng PNG."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 16: Ngôn ngữ lập trình bậc cao và python",
+          "knowledge": [
+            {
+              "name": "Biết khái niệm ngôn ngữ lập trình bậc cao và ngôn ngữ lập trình bậc cao Python."
+            },
+            {
+              "name": "Phân biệt được chế độ gõ lệnh trực tiếp và chế độ soạn thảo chương trình trong môi trường lập trình Python"
+            },
+            {
+              "name": "Biết cách tạo và thực hiện một chương trình Python."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Biến và lệnh gán",
+          "knowledge": [
+            {
+              "name": "Biết cách thiết lập biến. Phân biệt được biến và từ khóa."
+            },
+            {
+              "name": "Biết sử dụng lệnh gán và thực hiện một số phép toán trên kiểu số nguyên, số thực và xâu kí tự."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Các lệnh vào ra đơn giản",
+          "knowledge": [
+            {
+              "name": "Biết và thực hiện được một số lệnh vào ra đơn giản."
+            },
+            {
+              "name": "Thực hiện được một số chuyển đổi dữ liệu giữa các kiểu dữ liệu cơ bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Câu lệnh điều kiện If",
+          "knowledge": [
+            {
+              "name": "Biết và trình bày được các phép toán với kiểu dự liệu lôgic"
+            },
+            {
+              "name": "Biết sử dụng được lệnh rẽ nhánh if trong lập trình"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Câu lệnh lặp For",
+          "knowledge": [
+            {
+              "name": "Biết được ý nghĩa của vùng giá trị tạo bởi lệnh ranger()."
+            },
+            {
+              "name": "Biết được chức năng của lện lặp for và cách dùng trong Python."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Câu lệnh lặp while",
+          "knowledge": [
+            {
+              "name": "Biết và thực hành giải các bài toán sử dụng lệnh lặp while với số lần không biết trước"
+            },
+            {
+              "name": "Biết ba cấu trúc lập trình cơ bản: tuần tự, rẽ nhánh, lặp,…"
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Kiểu dữ liệu danh sách",
+          "knowledge": [
+            {
+              "name": "Biết được kiểu dữ liệu danh sách (list), cách khởi tạo và truy cập từng phần tử của danh sách."
+            },
+            {
+              "name": "Biết và thực hiện được cách duyệt các phần tử của danh sách bằng lệnh for."
+            },
+            {
+              "name": "Thực hành được một số phương thức đơn giản trên dữ liệu danh sách."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Một số lệnh làm việc với dữ liệu danh sách",
+          "knowledge": [
+            {
+              "name": "Biết cách duyệt danh sách bằng toán tử in"
+            },
+            {
+              "name": "Biết và thực hiện được một số phương thức thường dùng với danh sách"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Xâu kí tự",
+          "knowledge": [
+            {
+              "name": "Hiểu được xâu kí tự là kiểu dữ liệu cơ bản của Python"
+            },
+            {
+              "name": "Biết và thực hiện được lệnh for để xử lý xâu kí tự hhsj"
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Một số lệnh làm việc với xâu kí tự",
+          "knowledge": [
+            {
+              "name": "Biết và thực hiện được một số lệnh thường dùng với xâu kí tự."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Hàm trong Python",
+          "knowledge": [
+            {
+              "name": "Biết được chương trình con là hàm"
+            },
+            {
+              "name": "Biết cách tạo hàm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Tham số của hàm",
+          "knowledge": [
+            {
+              "name": "Biết cách thiết lập các tham số của hàm. Hiểu được cách truyền giá trị thông qua đối số hàm."
+            },
+            {
+              "name": "Biết viết chương trình có sử dụng chương trình con."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Phạm vi của biến",
+          "knowledge": [
+            {
+              "name": "Biết và trình bày được ý nghĩa của phạm vi hoạt động của biến trong chương trình và hàm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Nhận biết lỗi chương trình",
+          "knowledge": [
+            {
+              "name": "Biết và phân biệt được một số loại lỗi chương trình"
+            },
+            {
+              "name": "Biết được một vài lỗi ngoại lệ thường gặp"
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Kiểm thử và gỡ lỗi chương trình",
+          "knowledge": [
+            {
+              "name": "Biết được một vài phương pháp đơn giản kiểm thử chương trình."
+            },
+            {
+              "name": "Biết được một vài cách gỡ lỗi đơn giản một chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành viết chương trình đơn giản",
+          "knowledge": [
+            {
+              "name": "Thực hành viết chương trình đơn giản bằng ngôn ngữ Python"
+            },
+            {
+              "name": "Thực hành được các bước gỡ rối chương trình bằng công cụ debug – thiết lập điểm dừng và chạy theo từng lệnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Ôn tập lập trình Python",
+          "knowledge": [
+            {
+              "name": "Thực hành ôn tập lập trình Python"
+            },
+            {
+              "name": "Thực hành lập trình giải bài toán có tính liên môn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Hướng nghiệp với Tin học",
+      "lessons": [
+        {
+          "name": "Bài 33: Nghề thiết kế đồ hoạ máy tính",
+          "knowledge": [
+            {
+              "name": "Biết được khái niệm, kiến thức và kĩ năng cần có của nghề thiết kế đồ họa."
+            },
+            {
+              "name": "Biết các ngành học và nhu cầu nhân lực liên quan đến nghề thiết kế đồ họa."
+            },
+            {
+              "name": "Tự tìm kiếm và khai thác được thông tin hướng nghiệp về lĩnh vực thiết kế đồ họa, giao lưu và chia sẻ với bạn bè qua các kênh truyền thông tin số về thông tin nghề nghiệp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Nghề phát triển phần mềm",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm nghề phát triển phần mềm và một số kiến thức, kĩ năng cần có của người làm nghề phát triển phần mềm."
+            },
+            {
+              "name": "Biết các ngành học ở bậc đại học, cao đẳng liên quan đến phát triển phần mềm và cơ hội nghề nghiệp liên quan đến phát triển phần mềm."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

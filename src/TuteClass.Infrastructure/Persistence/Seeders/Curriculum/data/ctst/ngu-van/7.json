@@ -1,0 +1,1331 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "ngu-van",
+  "grade": 7,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Bài 1: Tiếng nói của vạn vật (Thơ bốn chữ, năm chữ)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 10",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 10."
+            }
+          ]
+        },
+        {
+          "name": "Lời của cây",
+          "knowledge": [
+            {
+              "name": "Nhận biết và nhận xét được một số nét độc đáo của bài thơ bốn chữ, năm chữthể hiện qua từ ngữ, hình ảnh, vần, nhịp, biệp pháp tu từ."
+            },
+            {
+              "name": "Nhận biết được chủ đề, thông điệp mà văn bản muốn gởi đến người đọc; tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản."
+            },
+            {
+              "name": "Nhận biết đặc điểm chức năng của phó từ."
+            },
+            {
+              "name": "Bước đầu biết làm làm một bài thơ bốn chữ hoặc năm chữ, viết đoạn văn ghi lại cảm xúc về một bài thơ bốn chữ hoặc năm chữ."
+            },
+            {
+              "name": "Biết tóm tắt ý chính do người khác trình bày."
+            }
+          ]
+        },
+        {
+          "name": "Sang thu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Sang thu."
+            }
+          ]
+        },
+        {
+          "name": "Ông Một",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "a. Năng lực chung:"
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác và giải quyết vấn đề."
+            },
+            {
+              "name": "b. Năng lực đặc thù :"
+            },
+            {
+              "name": "Nhận biết được thông điệp mà tác giả muốn gửi gắm trong văn bản."
+            },
+            {
+              "name": "Cảm nhận được những tình cảm và vẻ đẹp từ thiên nhiên nhiên , vạn vật."
+            },
+            {
+              "name": "Tóm tắt ngắn gọn văn bản ."
+            },
+            {
+              "name": "Nêu được suy nghĩ, cảm nhận của bản thân sau khi đọc văn bản"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 18",
+          "knowledge": [
+            {
+              "name": "Đặc điểm và tác dụng của phó từ."
+            }
+          ]
+        },
+        {
+          "name": "Con chim chiền chiện",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Con chim chiền chiện."
+            }
+          ]
+        },
+        {
+          "name": "Làm một bài thơ bốn chữ hoặc năm chữ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Làm một bài thơ bốn chữ hoặc năm chữ."
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn ghi lại cảm xúc về một bài thơ bốn chữ hoặc năm chữ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Viết đoạn văn ghi lại cảm xúc về một bài thơ bốn chữ hoặc năm chữ."
+            }
+          ]
+        },
+        {
+          "name": "Tóm tắt ý chính do người khác trình bày",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực chung"
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+            },
+            {
+              "name": "b. Năng lực đặc thù:"
+            },
+            {
+              "name": "Tóm tắt được ý chính do người khác trình bày."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 30",
+          "knowledge": [
+            {
+              "name": "1. Năng lực:"
+            },
+            {
+              "name": "1.1. Năng lực đặc thù"
+            },
+            {
+              "name": "Năng lực thu thập thông tin liên quan đến đề bài."
+            },
+            {
+              "name": "Năng lực hợp tác khi trao đổi, thảo luận."
+            },
+            {
+              "name": "Năng lực viết, tạo lập văn bản."
+            },
+            {
+              "name": "Năng lực sáng tạo."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 2: Bài học cuộc sống (Truyện ngụ ngôn)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 32",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 32."
+            }
+          ]
+        },
+        {
+          "name": "Những cái nhìn hạn hẹp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Những cái nhìn hạn hẹp."
+            }
+          ]
+        },
+        {
+          "name": "Ếch ngồi đáy giếng",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết các yếu tố thể hiện đặc điểm của truyện ngụ ngôn như: đề tài, nhân vật, sự kiện, cốt truyện, tình huống, không gian, thời gian."
+            },
+            {
+              "name": "Nhận biết được sự kết hợp giữa lời của người kể chuyện và lời của nhân vật trong truyện."
+            },
+            {
+              "name": "Rút ra được bài học của truyện và nêu được nhận xét về ý nghĩa, tác dụng của bài học ấy đối với người đọc, người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Thầy bói xem voi",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết các yếu tố thể hiện đặc điểm của truyện ngụ ngôn như: đề tài, nhân vật, sự kiện, cốt truyện, tình huống, không gian, thời gian."
+            },
+            {
+              "name": "Nhận biết được sự kết hợp giữa lời của người kể chuyện và lời của nhân vật trong truyện."
+            },
+            {
+              "name": "Rút ra được bài học của truyện và nêu được nhận xét về ý nghĩa, tác dụng của bài học ấy đối với người đọc, người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Những tình huống hiểm nghèo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Những tình huống hiểm nghèo."
+            }
+          ]
+        },
+        {
+          "name": "Hai người bạn đồng hành và con gấu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hai người bạn đồng hành và con gấu."
+            }
+          ]
+        },
+        {
+          "name": "Chó sói và chiên con",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chó sói và chiên con."
+            }
+          ]
+        },
+        {
+          "name": "Biết người, biết ta",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Biết người, biết ta."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 41",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 41."
+            }
+          ]
+        },
+        {
+          "name": "Chân, tay, tai, mắt, miệng",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: biết chủ động, tích cực thực hiện những công việc của bản thân trong học tập và trong cuộc sống."
+            },
+            {
+              "name": "1.2. Năng lực đặc thù"
+            },
+            {
+              "name": "Nhận biết một số yếu tố của truyện ngụ ngôn như: đề tài, sự kiện, tình huống, cốt truyện, nhân vật không gian, thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể lại sự việc có thật liên quan đến nhân vật hoặc sự kiện lịch sử",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "Biết viết bài văn kể lại sự việc có thật liên quan đến nhân vật hoặc sự kiện lịch sử; bài viết có sử dụng yếu tố miêu tả."
+            }
+          ]
+        },
+        {
+          "name": "Kể lại một truyện ngụ ngôn",
+          "knowledge": [
+            {
+              "name": "Kể lại được truyện ngụ ngôn."
+            },
+            {
+              "name": "Biết vận dụng và thưởng thức những cách nói thú vị trong khi nói và nghe."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 53",
+          "knowledge": [
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học trong bài học để thực hiện các nhiệm vụ ôn tập."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 3: Những góc nhìn văn chương (Nghị luận văn học)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 55",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn học; mục đích và nội dung chính của văn bản, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            }
+          ]
+        },
+        {
+          "name": "Em bé thông minh – Nhân vật kết tinh trí tuệ dân gian",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn học; Mục đích và nội dung chính của văn bản; chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu hơn các ý tưởng hay vấn đề đặt ra trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Hình ảnh hoa sen trong bài ca dao Trong đầm gì đẹp bằng sen",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực chung :"
+            },
+            {
+              "name": "Chủ động tìm kiếm tài liệu học tập"
+            },
+            {
+              "name": "Ghi chép chọn lọc và sáng tạo hệ thống hóa kiến thức bằng sơ đồ tư duy."
+            },
+            {
+              "name": "Nhận ra và điểu chỉnh những sai sót và hạn chế của bản thân"
+            },
+            {
+              "name": "b. Năng lực đặc thù"
+            },
+            {
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn hoc."
+            },
+            {
+              "name": "Nêu được mục đích và nội dung chính của văn bản, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu ra được các vấn đề đặt ra trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bức thư gửi chú lính chì dũng cảm",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "Vận dụng kĩ năng đọc để nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu hơn các ý tưởng hay vấn đề đặt ra trong văn bản."
+            },
+            {
+              "name": "Nêu được bài học về cách nghĩ, cách ứng xử của mình qua việc đọc văn bản."
+            },
+            {
+              "name": "Vận dụng kĩ năng đọc để hiểu nội dung VB."
+            },
+            {
+              "name": "Liên hệ, kết nối với văn bản: Em bé thông minh – nhân vật kết tinh trí tuệ dân gian và Hình ảnh hoa sen trong bài ca dao “Trong đầm gì đẹp bằng sen ” để hiểu hơn về chủ điểm: Những góc nhìn văn chương."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 64",
+          "knowledge": [
+            {
+              "name": "1.Về năng lực:"
+            },
+            {
+              "name": "Xác định được nghĩa của một số yếu tố Hán Việt và nghĩa của những từ có yếu tố đó."
+            },
+            {
+              "name": "Năng lực giao tiếp tiếng Việt."
+            }
+          ]
+        },
+        {
+          "name": "Sức hấp dẫn của truyện ngắn Chiếc lá cuối cùng",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn hoc."
+            },
+            {
+              "name": "Nêu được mục đích và nội dung chính của văn bản, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu ra được các vấn đề đặt ra trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn phân tích đặc điểm nhân vật trong một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "Khái niệm kiểu bài phân tích đặc điểm nhân vật trong một tác phẩm văn học"
+            },
+            {
+              "name": "Các yêu cầu, quy trình, kĩ năng viết bài văn phân tích đặc điểm nhân vật trong một tác phẩm văn học"
+            }
+          ]
+        },
+        {
+          "name": "Thảo luận nhóm về vấn đề gây tranh cãi",
+          "knowledge": [
+            {
+              "name": "Trình bàyý kiến về một vấn đề đời sống."
+            },
+            {
+              "name": "Biết nêuý kiến, dùng lời lẽ, bằng chứng thuyết phục."
+            },
+            {
+              "name": "Biết bảo vệ ý kiến của mình trước sự phản bác của người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 75",
+          "knowledge": [
+            {
+              "name": "Hiểu được các đặc điểm của văn nghị luận phân tích một tác phẩm văn học."
+            },
+            {
+              "name": "Hiểu được các đặc điểm, cách viết/ trình bày bài văn trình bày phân tích một tác phẩm văn học"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 4: Quà tặng của thiên nhiên (tản văn, tùy bút)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 76",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 76."
+            }
+          ]
+        },
+        {
+          "name": "Cốm Vòng",
+          "knowledge": [
+            {
+              "name": "Nhận biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản."
+            },
+            {
+              "name": "Nhận biết được chất trữ tình, cái tôi, ngôn ngữ của tuỳ bút, tản văn."
+            },
+            {
+              "name": "Nhận biết được chủ đề của văn bản"
+            },
+            {
+              "name": "Liên hệ, vận dụng."
+            }
+          ]
+        },
+        {
+          "name": "Mùa thu về Trùng Khánh nghe hạt dẻ hát",
+          "knowledge": [
+            {
+              "name": "Chất trữ tình, cái tôi, ngôn ngữ của tản văn."
+            },
+            {
+              "name": "Chủ đề của văn bản; tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản."
+            },
+            {
+              "name": "Sự mạch lạc của văn bản, nhận biết ngôn ngữ của các vùng miền; hiểu và trân trọng sự khác biệt về ngôn ngữ giữa các vùng miền."
+            }
+          ]
+        },
+        {
+          "name": "Thu sang",
+          "knowledge": [
+            {
+              "name": "Nhận biết và nhận xét được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ."
+            },
+            {
+              "name": "Nhận biết được chủ đề, thông điệp mà VB muốn gửi đến người đọc; tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ VB."
+            },
+            {
+              "name": "Nhận biết được chủ đề của văn bản"
+            },
+            {
+              "name": "Liên hệ, vận dụng."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 86",
+          "knowledge": [
+            {
+              "name": "Nhận biết được sự mạch lạc của văn bản."
+            },
+            {
+              "name": "Nhận biết ngôn ngữ của các vùng miền; hiểu và trân trọng sự khác biệt về ngôn ngữ giữa các vùng miền."
+            }
+          ]
+        },
+        {
+          "name": "Mùa phơi sân trước",
+          "knowledge": [
+            {
+              "name": "HS nhận biết được chất trữ tình, cái tôi, ngôn ngữ của tùy bút, tản văn, nhận biết được chủ đề của văn bản, đồng thời biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn biểu cảm về con người, sự việc",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn biểu cảm về con người, sự việc."
+            }
+          ]
+        },
+        {
+          "name": "Tóm tắt ý chính do người khác trình bày",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tóm tắt ý chính do người khác trình bày."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 95",
+          "knowledge": [
+            {
+              "name": "Tóm tắt ý chính do người khác trình bày."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 5: Từng bước hoàn thiện bản thân (văn bản thông tin)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 97",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 97."
+            }
+          ]
+        },
+        {
+          "name": "Chúng ta có thể đọc nhanh hơn",
+          "knowledge": [
+            {
+              "name": "Đặc điểm văn bản giới thiệu một quy tắc hay luật lệ trong trò chơi hay hoạt động;"
+            },
+            {
+              "name": "Mối quan hệ giữa đặc điểm văn bản với mục đích của nó; vai trò các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+            },
+            {
+              "name": "Cước chú và tác dụng của cước chú, tài liệu tham khảo;"
+            }
+          ]
+        },
+        {
+          "name": "Cách ghi chép để nắm chắc nội dung bài học",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "Năng lực chung"
+            },
+            {
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm."
+            },
+            {
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà."
+            },
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản."
+            },
+            {
+              "name": "Năng lực đặc thù"
+            },
+            {
+              "name": "Nhận biết được đặc điểm của văn bản giới thiệu một quy tắc hay luật lệ trong hoạt động; chỉ ra được đặc điểm văn bản với mục đích của nó; nhận biết được vai trò của các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+            },
+            {
+              "name": "Nhận biết và hiểu được tác dụng của cước chú, tài liệu tham khảo trong văn bản thông tin; nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu hơn các ý tưởng hay vấn đề trong văn bản"
+            }
+          ]
+        },
+        {
+          "name": "Bài học từ cây cau",
+          "knowledge": [
+            {
+              "name": "Giúp HS hiểu thêm về sự cần thiết của việc hoàn thiện bản thân cùng một số quy tắc, cách thức hoàn thiện bản thân trong học tập, sinh hoạt, ứng xử."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 107",
+          "knowledge": [
+            {
+              "name": "Nắm được khái niệm : thuật ngữ là gì."
+            },
+            {
+              "name": "Xác định được một số thuật ngữ và giải thích sơ bộ về thuật ngữ đó."
+            }
+          ]
+        },
+        {
+          "name": "Phòng tránh đuối nước",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được một số yếu tố của văn bản thông tin giới thiệu quy tắc phòng tránh đuối nước thông tin cơ bản, chi tiết."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn thuyết minh về một quy tắc hay luật lệ trong hoạt động",
+          "knowledge": [
+            {
+              "name": "Nắm được khái niệm kiểu văn bản và các yêu cầu đối với bài văn thuyết minh về một quy tắc hay luật lệ trong hoạt động."
+            },
+            {
+              "name": "Bước đầu biết viết văn bản thuyết minh về một quy tắc hay luật lệ trong trò chơi hay hoạt động."
+            }
+          ]
+        },
+        {
+          "name": "Giải thích quy tắc hoặc luật lệ trong một trò chơi hay hoạt động",
+          "knowledge": [
+            {
+              "name": "Nắm được kĩ năng giải thích về một quy tắc hay luật lệ trong trò chơi hay hoạt động."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 120",
+          "knowledge": [
+            {
+              "name": "Hiểu được các đặc điểm của VB thông tin."
+            },
+            {
+              "name": "Hiểu được cách trình bày văn bản thuyết minh về một quy tắc hay luật lệ trong hoạt động."
+            },
+            {
+              "name": "Hiểu được ý nghĩa, thông điệp thông qua các bài đã học trong chủ đề: Từng bước hoàn thiện bản thân."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 6: Hành trình tri thức (nghị luận xã hội)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 5",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 5."
+            }
+          ]
+        },
+        {
+          "name": "Tự học - một thú vui bổ ích",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự học - một thú vui bổ ích."
+            }
+          ]
+        },
+        {
+          "name": "Bàn về đọc sách",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bàn về đọc sách."
+            }
+          ]
+        },
+        {
+          "name": "Tôi đi học",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tôi đi học."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 14",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 14."
+            }
+          ]
+        },
+        {
+          "name": "Đừng từ bỏ cố gắng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Đừng từ bỏ cố gắng."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận về một vấn đề trong đời sống",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Viết bài văn nghị luận về một vấn đề trong đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một vấn đề trong đời sống",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Trình bày ý kiến về một vấn đề trong đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 26",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 26."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 7: Trí tuệ dân gian (tục ngữ)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 27",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực chung: Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác."
+            },
+            {
+              "name": "b. Năng lực riêng biệt:"
+            },
+            {
+              "name": "Đọc - hiểu- Nhận biết được khái niệm của tục ngữ."
+            },
+            {
+              "name": "Nhận biết được đặc điểm và chức năng của tục ngữ;"
+            }
+          ]
+        },
+        {
+          "name": "Những kinh nghiệm dân gian về thời tiết",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực chung: Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác."
+            },
+            {
+              "name": "b. Năng lực riêng biệt:"
+            },
+            {
+              "name": "Đọc - hiểu, phân tích nghĩa của tục ngữ về thời tiết."
+            },
+            {
+              "name": "Vận dụng được ở mức độ nhất định một số câu tục ngữ về thời tiết vào đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Những kinh nghiệm dân gian về lao động sản xuất",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực chung: Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác."
+            },
+            {
+              "name": "b. Năng lực riêng biệt:"
+            },
+            {
+              "name": "Đọc - hiểu, phân tích nghĩa của các câu tục ngữ về lao động sản xuất."
+            },
+            {
+              "name": "Vận dụng được ở mức độ nhất định một số câu tục ngữ về lao động sản xuất vào đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Tục ngữ và sáng tác văn chương",
+          "knowledge": [
+            {
+              "name": "Mở rộng kiến thức về chủ điểm."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 35",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 35."
+            }
+          ]
+        },
+        {
+          "name": "Những kinh nghiệm dân gian về con người và xã hội",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số yếu tố của tục ngữ: số lượng câu, chữ, vần."
+            },
+            {
+              "name": "Nhận biết được chủ đề, thông điệp mà văn bản muốn gửi đến người đọc."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận về một vấn đề trong đời sống",
+          "knowledge": [
+            {
+              "name": "Bài văn nghị luận về một vấn đề (câu tục ngữ, danh ngôn…) trong đời sống."
+            },
+            {
+              "name": "Vấn đề và ý kiến trong bài văn nghị luận về một vấn đề trong đời sống."
+            },
+            {
+              "name": "Lí lẽ và dẫn chứng trong bài văn nghị luận về một vấn đề trong đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực chung"
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+            },
+            {
+              "name": "b. Năng lực riêng biệt:"
+            },
+            {
+              "name": "Biết trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt."
+            },
+            {
+              "name": "Biết bảo vệ ý kiến của mình trước sự phản bác của người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 41",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 41."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 8: Nét đẹp văn hóa Việt (văn bản thông tin)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 43",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 43."
+            }
+          ]
+        },
+        {
+          "name": "Trò chơi cướp cờ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Trò chơi cướp cờ."
+            }
+          ]
+        },
+        {
+          "name": "Cách gọt củ hoa thuỷ tiên",
+          "knowledge": [
+            {
+              "name": "Học sinh đạt được :"
+            },
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "Năng lực đặc thù"
+            },
+            {
+              "name": "Nhận biết được đặc điểm VB giới thiệu một quy tắc hoặc luật lệ trong trò chơi hay hoạt động, chỉ ra được mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Nhận biết được cách triển khai các ý tưởng và thông tin trong VB chẳng hạn ( theo trật tự thời gian, quan hệ nhân quả. mức độ quan trọng, hoặc các đối tượng được phân loại)"
+            },
+            {
+              "name": "Nhận biết được tác dụng biểu đạt của một kiểu phương tiện phi ngỏn ngữ trong một VB in hoặc VB điện tử."
+            },
+            {
+              "name": "Nhận biết đuơc thông tin cơ bản cùa VB."
+            },
+            {
+              "name": "Năng lực chung"
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Kỹ năng giao tiếp và hợp tác nhóm với các thành viên khác."
+            },
+            {
+              "name": "Tự chủ và tự học, biết thu thập thông tin và giải quyết vấn đề được đặt ra."
+            }
+          ]
+        },
+        {
+          "name": "Hương khúc",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "a. Năng lực chung:"
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác và giải quyết vấn đề."
+            },
+            {
+              "name": "b. Năng lực đặc thù :"
+            },
+            {
+              "name": "Vận dụng kĩ năng đọc để nhận biết chủ đề của VB;nhận biết được tình cảm,cảm xúc của người viết thể hiện qua ngôn ngữ VB."
+            },
+            {
+              "name": "Liên hệ với chủ điểm của bài học để hiểu hơn về chủ điểm Nét đẹp văn hoá Việt ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 54",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 54."
+            }
+          ]
+        },
+        {
+          "name": "Kéo Co",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "Năng lực đặc thù"
+            },
+            {
+              "name": "Nhận biết được đặc điểm văn bản giới thiệu một quy tắc hoặc luật lệ trong trò chơi hay hoạt động, chỉ ra được mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Nhận biết được cách triển khai các ý tưởng và thông tin trong văn bản."
+            },
+            {
+              "name": "Nhận biết được tác dụng biểu đạt của một kiểu phương tiện phi ngôn ngữ trong văn bản in hoặc văn bản điện tử."
+            },
+            {
+              "name": "Năng lực chung"
+            },
+            {
+              "name": "Kỹ năng giao tiếp và hợp tác nhóm với các thành viên, thu thập được thông tin của văn bản và giải quyết vấn đề được đặt ra.."
+            },
+            {
+              "name": "Tự chủ và tự học."
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản tường trình",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực chung"
+            },
+            {
+              "name": "Biết đặc điểm của văn bản tường trình."
+            },
+            {
+              "name": "Biết viết văn bản đảm bảo các bước, chuẩn bị trước khi viết, tìm ý và lập ý, viết bài, xem lại và chỉnh sửa- rút kinh nghiệm."
+            },
+            {
+              "name": "Viết được văn bản tường trình đầy đủ, rõ ràng, đúng quy cách."
+            },
+            {
+              "name": "b. Năng lực riêng biệt:"
+            },
+            {
+              "name": "Năng lực phân tích được kiểu văn bản. ."
+            },
+            {
+              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân ."
+            },
+            {
+              "name": "Năng lực hợp tác khi trao đổi, thảo luận."
+            },
+            {
+              "name": "Năng lực viết, tạo lập văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực chung"
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+            },
+            {
+              "name": "b. Năng lực đặc thù:"
+            },
+            {
+              "name": "Trao đổi một cách tôn trọng, tôn trọng các ý kiến khác biệt."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 65",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "a. Năng lực riêng"
+            },
+            {
+              "name": "Hệ thống các kiến thức đã học về văn bản thông tin, đặc điểm chức năng của số từ, văn bản tường trình."
+            },
+            {
+              "name": "b. Năng lực chung"
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+            },
+            {
+              "name": "Năng lực thu thập thông tin liên quan đến đề bài."
+            },
+            {
+              "name": "Năng lực hợp tác khi trao đổi, thảo luận."
+            },
+            {
+              "name": "Năng lực viết, tạo lập văn bản."
+            },
+            {
+              "name": "Năng lực sáng tạo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 9: Trong thế giới viễn tưởng (Truyện khoa học viễn tưởng)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 67",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 67."
+            }
+          ]
+        },
+        {
+          "name": "Dòng “Sông Đen”",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Dòng “Sông Đen”."
+            }
+          ]
+        },
+        {
+          "name": "Xưởng Sô-cô-la",
+          "knowledge": [
+            {
+              "name": "Củng cố kiến thức về truyện khoa học viễn tưởng như: đề tài, sự kiện, tình huống, cốt truyện, nhân vật, không gian, thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Trái tim Đan- kô",
+          "knowledge": [
+            {
+              "name": "Củng cố kiến thức về truyện khoa học viễn tưởng như: đề tài, sự kiện, tình huống, cốt truyện, nhân vật, không gian, thời gian."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 83",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 83."
+            }
+          ]
+        },
+        {
+          "name": "Một ngày của Ích- chi- an",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Một ngày của Ích- chi- an."
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn tóm tắt văn bản",
+          "knowledge": [
+            {
+              "name": "1. Về k iến thức :"
+            },
+            {
+              "name": "HS biết viết đoạn văn tóm tắt văn bản đảm bảo theo đúng các bước: chuẩn bị trước khi viết (xác định đề tài, thu thập tư liệu; tìm ý và lập dàn ý; viết đoạn, xem lại và chỉnh sửa, rút kinh nghiệm."
+            },
+            {
+              "name": "HS biết cách lựa chọn, nắm vững các sự kiện chính, chi tiết chính, luận điểm chính trong một văn bản cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Thảo luận nhóm về một vấn đề gây tranh cãi",
+          "knowledge": [
+            {
+              "name": "1. Về k iến thức :"
+            },
+            {
+              "name": "Xác định được vấn đề chính của một cuộc thảo luận ."
+            },
+            {
+              "name": "Có những nhận định về đúng/sai, hay/dở riêng cho bản thân."
+            },
+            {
+              "name": "Biết cách lập ý, tìm ý để bảo vệ ý kiến."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 95",
+          "knowledge": [
+            {
+              "name": "Hiểu được các đặc điểm của thể loại truyện khoa học viễn tưởng."
+            },
+            {
+              "name": "Biết cách mở rộng thành phần chính và trạng ngữ trong câu bằng cụm từ."
+            },
+            {
+              "name": "HS nắm được những lưu ý khi viết đoạn văn tóm tắt văn bản."
+            },
+            {
+              "name": "HS biết cách trình bày những kinh nghiệm rút ra sau tiết nói và nghe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 10: Lắng nghe trái tim mình (thơ)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 96",
+          "knowledge": [
+            {
+              "name": "Nhận biết và nhận xét được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, vần nhịp, biện pháp tu từ."
+            },
+            {
+              "name": "Nêu được ý nghĩa của bài thơ, hiểu được cảm xúc của tác giả qua bài thơ; thông điệp mà văn bản muốn gửi đến người đọc."
+            },
+            {
+              "name": "Nhận xét được những chi tiết, hình ảnh tiêu biểu trong việc thể hiện nội dung văn bản."
+            },
+            {
+              "name": "Nhận xét được giá trị biểu cảm của bài thơ."
+            },
+            {
+              "name": "Có khả năng lựa chọn những từ ngữ cho phù hợp với việc thể hiện nghĩa của văn bản."
+            },
+            {
+              "name": "Biết cảm nhận, trình bày ý kiến của mình giá trị nội dung, nghệ thuật của bài thơ “Đợi mẹ” vừa tìm hiểu."
+            },
+            {
+              "name": "Có khả năng sáng tác một bài thơ tự do với cách gieo vần linh hoạt thể hiện cảm xúc của chính mình."
+            }
+          ]
+        },
+        {
+          "name": "Đợi mẹ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Đợi mẹ."
+            }
+          ]
+        },
+        {
+          "name": "Một con mèo nằm ngủ trên ngực tôi",
+          "knowledge": [
+            {
+              "name": "Đặc điểm hình thức của thể loại thơ; một số nét độc đáo nghệ thuật khác như từ ngữ, hình ảnh, biện pháp tu từ…; tình cảm cảm xúc của người viết thể hiện qua ngôn ngữ thơ; thông điệp của văn bản."
+            },
+            {
+              "name": "2 . Về năng lực:"
+            },
+            {
+              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của bài thơ về hình ảnh, ngôn từ, biện pháp nghệ thuật."
+            },
+            {
+              "name": "Nhận biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ thơ."
+            },
+            {
+              "name": "Hiểu được thông điệp của văn bản thơ."
+            }
+          ]
+        },
+        {
+          "name": "Lời trái tim",
+          "knowledge": [
+            {
+              "name": "Vận dụng kỹ năng đọc để hiểu nội dung văn bản."
+            },
+            {
+              "name": "Liên hệ kết nối với văn bản Đợi mẹ, Một con mèo nằm ngủ trên ngực tôi để hiểu hơn về chủ điểm Lắng nghe trái tim mình."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 104",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ngữ cảnh."
+            },
+            {
+              "name": "Xác định được nghĩa của từ trong ngữ cảnh."
+            },
+            {
+              "name": "2 . Năng lực chung"
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: thể hiện trong hoạt động làm bài tập nhóm và trình bày bài tập."
+            }
+          ]
+        },
+        {
+          "name": "Mẹ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Mẹ."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn biểu cảm về con người",
+          "knowledge": [
+            {
+              "name": "1. Năng lực"
+            },
+            {
+              "name": "a. Năng lực chung"
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+            },
+            {
+              "name": "b. Năng lực chuyên biệt:"
+            },
+            {
+              "name": "Biết viết VB đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; xem lại và chỉnh sửa, rút kinh nghiệm."
+            },
+            {
+              "name": "Bước đầu biết viết VB biểu cảm về con người"
+            },
+            {
+              "name": "Diễn đạt đoạn văn, bài văn mạch lạc, cấu trúc chặt chẽ."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một vấn đề trong đời sống",
+          "knowledge": [
+            {
+              "name": "1. Về k iến thức :"
+            },
+            {
+              "name": "Ý kiến, lí lẽ, bằng chứng, mối liên hệ giữa chúng."
+            },
+            {
+              "name": "Vấn đề trong đời sống"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 112",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 112."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "lich-su",
+  "grade": 4,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Bài 1: Làm quen với phương tiện học tập môn Lịch sử và Địa lí",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm quen với phương tiện học tập môn Lịch sử và Địa lí",
+          "knowledge": [
+            {
+              "name": "Kể được tên một số phương tiện hỗ trợ học tập môn Lịch sử và Địa lí: bản đồ, lược đồ, biểu đồ, tranh ảnh, hiện vật,…"
+            },
+            {
+              "name": "Sử dụng được một số phương tiện hỗ trợ vào học tập môn Lịch sử, Địa lí."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 12,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: Where we live",
+      "lessons": [
+        {
+          "name": "Unit 1: Where we live",
+          "knowledge": [
+            {
+              "name": "Unit 1: Where we live"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: The mind's eye",
+      "lessons": [
+        {
+          "name": "Unit 2: The mind's eye",
+          "knowledge": [
+            {
+              "name": "Unit 2: The mind's eye"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Changing planet",
+      "lessons": [
+        {
+          "name": "Unit 3: Changing planet",
+          "knowledge": [
+            {
+              "name": "Unit 3: Changing planet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: The good life",
+      "lessons": [
+        {
+          "name": "Unit 4: The good life",
+          "knowledge": [
+            {
+              "name": "Unit 4: The good life"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Survival",
+      "lessons": [
+        {
+          "name": "Unit 5: Survival",
+          "knowledge": [
+            {
+              "name": "Unit 5: Survival"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Art matters",
+      "lessons": [
+        {
+          "name": "Unit 6: Art matters",
+          "knowledge": [
+            {
+              "name": "Unit 6: Art matters"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Getting around",
+      "lessons": [
+        {
+          "name": "Unit 7: Getting around",
+          "knowledge": [
+            {
+              "name": "Unit 7: Getting around"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Competition",
+      "lessons": [
+        {
+          "name": "Unit 8: Competition",
+          "knowledge": [
+            {
+              "name": "Unit 8: Competition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Danger",
+      "lessons": [
+        {
+          "name": "Unit 9: Danger",
+          "knowledge": [
+            {
+              "name": "Unit 9: Danger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Mysteries",
+      "lessons": [
+        {
+          "name": "Unit 10: Mysteries",
+          "knowledge": [
+            {
+              "name": "Unit 10: Mysteries"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: Learning",
+      "lessons": [
+        {
+          "name": "Unit 11: Learning",
+          "knowledge": [
+            {
+              "name": "Unit 11: Learning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: Innovation",
+      "lessons": [
+        {
+          "name": "Unit 12: Innovation",
+          "knowledge": [
+            {
+              "name": "Unit 12: Innovation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

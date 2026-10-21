@@ -3048,6 +3048,115 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("NotificationTemplates", (string)null);
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Curriculum.CurriculumNode", b =>
+                {
+                    b.Property<Guid>("CurriculumNodeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("GradeLevel")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("NodeType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ProgramLabel")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Requirement")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("SubjectId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TextbookSeriesId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("CurriculumNodeId");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_CurriculumNodes_Code")
+                        .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex("ParentId");
+
+                    b.HasIndex("TextbookSeriesId");
+
+                    b.HasIndex("SubjectId", "GradeLevel", "TextbookSeriesId", "ParentId", "SortOrder")
+                        .HasDatabaseName("IX_CurriculumNodes_Tree");
+
+                    b.ToTable("CurriculumNodes", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Curriculum.TextbookSeries", b =>
+                {
+                    b.Property<Guid>("TextbookSeriesId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.HasKey("TextbookSeriesId");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_TextbookSeries_Code");
+
+                    b.ToTable("TextbookSeries", (string)null);
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
                 {
                     b.Property<Guid>("MaterialId")
@@ -5848,6 +5957,26 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("ParentComment");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Curriculum.CurriculumNode", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Curriculum.CurriculumNode", null)
+                        .WithMany()
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("TuteClass.Domain.Entities.Subjects.Subject", null)
+                        .WithMany()
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Curriculum.TextbookSeries", null)
+                        .WithMany()
+                        .HasForeignKey("TextbookSeriesId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>

@@ -1,0 +1,362 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "lich-su",
+  "grade": 9,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Thế giới từ năm 1918 đến năm 1945",
+      "lessons": [
+        {
+          "name": "Bài 1: Nước Nga và Liên Xô từ năm 1918 đến năm 1945",
+          "knowledge": [
+            {
+              "name": "Nêu được những nét chính về nước Nga trước khi Liên Xô được thành lập."
+            },
+            {
+              "name": "Trình bày được những thành tựu và chỉ ra được hạn chế của công cuộc xây dựng chủ nghĩa xã hội ở Liên Xô."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Châu Âu và nước Mỹ từ năm 1918 đến năm 1945",
+          "knowledge": [
+            {
+              "name": "Trình bày được những nét chính về: phong trào cách mạng và sự thành lập Quốc tế Cộng sản; đại suy thoái kinh tế 1929 - 1933; sự hình thành chủ nghĩa phát xít ở châu Âu."
+            },
+            {
+              "name": "Nhận biết được tình hình chính trị và sự phát triển kinh tế của nước Mỹ giữa hai cuộc chiến tranh thế giới."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Châu Á từ năm 1918 đến năm 1945",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Châu Á từ năm 1918 đến năm 1945."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Chiến tranh thế giới thứ hai (1939 – 1945)",
+          "knowledge": [
+            {
+              "name": "Trình bày được nguyên nhân và diễn biến chủ yếu của Chiến tranh thế giới thứ hai."
+            },
+            {
+              "name": "Phân tích được hậu quả của Chiến tranh thế giới thứ hai đối với lịch sử nhân loại."
+            },
+            {
+              "name": "Nêu được nguyên nhân thắng lợi, ý nghĩa lịch sử, vai trò của Liên Xô và các nước Đồng minh trong chiến thắng chủ nghĩa phát xít."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Việt Nam từ năm 1918 đến năm 1945",
+      "lessons": [
+        {
+          "name": "Bài 5: Phong trào dân tộc dân chủ những năm 1918 – 1930",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Phong trào dân tộc dân chủ những năm 1918 – 1930."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam",
+          "knowledge": [
+            {
+              "name": "Nêu được những nét chính về hoạt động của Nguyễn Ái Quốc trong những năm 1918 đến 1930."
+            },
+            {
+              "name": "Nhận biết được quá trình và ý nghĩa của việc thành lập Đảng Cộng sản Việt Nam; đánh giá được vai trò của Nguyễn Ái Quốc trong quá trình thành lập Đảng Cộng sản Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Phong trào cách mạng Việt Nam thời kì 1930 – 1939",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Phong trào cách mạng Việt Nam thời kì 1930 – 1939."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Cách mạng tháng Tám năm 1945",
+          "knowledge": [
+            {
+              "name": "Nêu được tình hình Việt Nam dưới ách thống trị của Pháp – Nhật Bản."
+            },
+            {
+              "name": "Nhận biết được sự chuẩn bị của nhân dân Việt Nam tiến tới khởi nghĩa giành chính quyền: chuyển hướng chiến lược của Đảng Cộng sản Đông Dương; sự ra đời của Mặt trận Việt Minh; cao trào kháng Nhật cứu nước."
+            },
+            {
+              "name": "Trình bày được diễn biến chính của Cách mạng tháng Tám năm 1945 và sự ra đời của nước Việt Nam Dân chủ Cộng hòa."
+            },
+            {
+              "name": "Nêu được nguyên nhân thắng lợi, ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945 và đánh giá được vai trò của Đảng Cộng sản Đông Dương trong Cách mạng tháng Tám năm 1945."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Thế giới từ năm 1945 đến năm 1991",
+      "lessons": [
+        {
+          "name": "Bài 9: Chiến tranh lạnh (1947 – 1989)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được nguyên nhân, những biểu hiện và hậu quả của Chiến tranh lạnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Liên Xô và các nước Đông Âu từ năm 1945 đến năm 1991",
+          "knowledge": [
+            {
+              "name": "Trình bày được tình hình chính trị, kinh tế, xã hội, văn hóa của Liên Xô và Đông Âu từ năm 1945 đến năm 1991."
+            },
+            {
+              "name": "Giải thích được sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Nước Mỹ và các nước Tây Âu từ năm 1945 đến năm 1991",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Nước Mỹ và các nước Tây Âu từ năm 1945 đến năm 1991."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Mỹ La-tinh từ năm 1945 đến năm 1991",
+          "knowledge": [
+            {
+              "name": "Mô tả được đôi nét về các nước Mỹ La-tinh từ năm 1945 đến năm 1991."
+            },
+            {
+              "name": "Trình bày được một cách khái quát về cách mạng Cuba và đánh giá được kết quả công cuộc xây dựng chủ nghĩa xã hội ở Cu-ba."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Một số nước ở châu Á từ năm 1945 đến năm 1991",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được những nét chính về Nhật Bản, Trung Quốc, Ấn Độ từ năm 1945 đến năm 1991."
+            },
+            {
+              "name": "Trình bày được cuộc đấu tranh giành độc lập dân tộc và quá trình phát triển của các nước Đông Nam Á, sự hình thành và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Việt Nam từ năm 1945 đến năm 1991",
+      "lessons": [
+        {
+          "name": "Bài 14: Xây dựng và bảo vệ chính quyền nước Việt Nam Dân chủ Cộng hoà (từ tháng 9 - 1945 đến tháng 12 – 1946)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được những biện pháp chủ yếu để xây dựng và củng cố chính quyền cách mạng, giải quyết những khó khăn về kinh tế, văn hóa, giáo dục, quân sự,… trong năm đầu sau Cách mạng tháng Tám năm 1945."
+            },
+            {
+              "name": "Trình bày được những nét chính về cuộc kháng chiến chống thực dân Pháp xâm lược của nhân dân Nam Bộ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Những năm đầu Việt Nam kháng chiến chống thực dân Pháp xâm lược (1946 – 1950)",
+          "knowledge": [
+            {
+              "name": "Giải thích được nguyên nhân bùng nổ cuộc kháng chiến toàn quốc chống thực dân Pháp xâm lược (1946)."
+            },
+            {
+              "name": "Nhận biết và giải thích được đường lối kháng chiến chống thực dân Pháp xâm lược của Đảng."
+            },
+            {
+              "name": "Mô tả được những thắng lợi tiêu biểu của Việt Nam trên mặt trận quân sự trong những năm đầu của cuộc kháng chiến."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Cuộc kháng chiến chống thực dân Pháp kết thúc thắng lợi (1951 – 1954)",
+          "knowledge": [
+            {
+              "name": "Mô tả được những thắng lợi tiêu biểu của Việt Nam trên các mặt trận quân sự, kinh tế, văn hóa, ngoại giao trong giai đoạn 1951 – 1954."
+            },
+            {
+              "name": "Nêu được ý nghĩa lịch sử, nguyên nhân thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Việt Nam từ năm 1954 đến năm 1965",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được những thành tựu tiêu biểu trong công cuộc xây dựng miền Bắc xã hội chủ nghĩa (hoàn thành cải cách ruộng đất, khôi phục và phát triển kinh tế, chi viện cho cách mạng miền Nam."
+            },
+            {
+              "name": "Mô tả được các thắng lợi tiêu biểu về quân sự của nhân dân miền Nam trong kháng chiến chống Mỹ, cứu nước giai đoạn 1954 – 1965 (phong trào Đồng Khởi; đánh bại chiến lược “Chiến tranh đặc biệt”."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Việt Nam từ năm 1965 đến năm 1975",
+          "knowledge": [
+            {
+              "name": "Mô tả được các thắng lợi tiêu biểu về quân sự của nhân dân miền Nam trong kháng chiến chống Mỹ, cứu nước giai đoạn 1965 – 1975 (đánh bại các chiến lược “Chiến tranh cục bộ”và“Việt Nam hóa chiến tranh” của Mỹ; Tổng tiến công nổi dậy năm 1968, 1972; Chiế…",
+              "requirement": "Mô tả được các thắng lợi tiêu biểu về quân sự của nhân dân miền Nam trong kháng chiến chống Mỹ, cứu nước giai đoạn 1965 – 1975 (đánh bại các chiến lược “Chiến tranh cục bộ”và“Việt Nam hóa chiến tranh” của Mỹ; Tổng tiến công nổi dậy năm 1968, 1972; Chiến dịch Hồ Chí Minh năm 1975,…)."
+            },
+            {
+              "name": "Giới thiệu được những thành tựu tiêu biểu trong công cuộc xây dựng miền Bắc xã hội chủ nghĩa (chi viện cho cách mạng Việt Nam, chống chiến tranh phá hoại của đế quốc Mỹ)."
+            },
+            {
+              "name": "Nêu được nguyên nhân thắng lợi và ý nghĩa lịch sử của cuộc kháng chiến chống Mỹ, cứu nước."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Việt Nam từ năm 1976 đến năm 1991",
+          "knowledge": [
+            {
+              "name": "Trình bày về sự thống nhất đất nước về mặt nhà nước, cuộc đấu tranh bảo vệ Tổ quốc ở vùng biên giới Tây Nam và vùng biên giới phía Bắc trong những năm 1975 – 1979, đấu tranh bảo vệ chủ quyền biển đảo."
+            },
+            {
+              "name": "Nêu được tình hình kinh tế, chính trị, xã hội ở Việt Nam trong những năm 1976 – 1985."
+            },
+            {
+              "name": "Mô tả được đường lối đổi mới của Đảng và Nhà nước ta, giải thích được nguyên nhân, nêu được kết quả và ý nghĩa của công cuộc Đổi mới trong giai đoạn 1986 – 1991."
+            },
+            {
+              "name": "Đánh giá được thành tựu và hạn chế trong việc thực hiện đường lối Đổi mới."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Thế giới từ năm 1991 đến nay",
+      "lessons": [
+        {
+          "name": "Bài 20: Trật tự thế giới mới từ năm 1991 đến nay",
+          "knowledge": [
+            {
+              "name": "Nhận biết được xu hướng và sự hình thành trật tự thế giới mới sau Chiến tranh lạnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Liên bang Nga và nước Mỹ từ năm 1991 đến nay",
+          "knowledge": [
+            {
+              "name": "Nêu được tình hình chính trị kinh tế của Liên bang Nga và nước Mỹ từ năm 1991 đến nay."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Châu Á từ năm 1991 đến nay",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được sự phát triển kinh tế - xã hội của các nước Đông Bắc Á (Trung Quốc, Nhật Bản, Hàn Quốc) từ năm 1991 đến nay."
+            },
+            {
+              "name": "Mô tả được quá trình phát triển của ASEAN từ năm 1991 đến nay và những nét chính của Cộng đồng ASEAN."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Việt Nam từ năm 1991 đến nay",
+      "lessons": [
+        {
+          "name": "Bài 23: Công cuộc Đổi mới từ năm 1991 đến nay",
+          "knowledge": [
+            {
+              "name": "Chỉ ra được những thành tựu tiêu biểu (trên các lĩnh vực kinh tế, chính trị, xã hội, văn hóa, quốc phòng, an ninh,…) của công cuộc Đổi mới đất nước từ năm 1991 đến nay."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung Lịch Sử & Địa Lí 9 Chân trời sáng tạo",
+      "lessons": [
+        {
+          "name": "Chủ đề chung Lịch Sử & Địa Lí 9 Chân trời sáng tạo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 9 Chân trời sáng tạo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 1: Đô thị: Lịch sử và hiện tại",
+      "lessons": [
+        {
+          "name": "Chủ đề 1: Đô thị: Lịch sử và hiện tại",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò của đô thị đối với sự phát triển vùng với tư cách là trung tâm quyền lực và kinh tế của vùng, đất nước, khu vực."
+            },
+            {
+              "name": "Mô tả được quá trình đô thị hoá thời kì xã hội công nghiệp và hậu công nghiệp."
+            },
+            {
+              "name": "Nêu được tác động của đô thị hoá đối với sự phát triển kinh tế – xã hội."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long",
+      "lessons": [
+        {
+          "name": "Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Trình bày được những nét đặc sắc về văn hoá ở châu thổ sông Hồng và sông Cửu Long thông qua việc tìm hiểu về nền văn minh các dòng sông."
+            },
+            {
+              "name": "Phân tích được những biểu hiện của biến đổi khí hậu ở hai vùng châu thổ sông Hồng và sông Cửu Long."
+            },
+            {
+              "name": "Nêu được tác động của biến đổi khí hậu đối với sự phát triển kinh tế – xã hội ở châu thổ sông Hồng và sông Cửu Long."
+            },
+            {
+              "name": "Đề xuất được ở mức độ đơn giản một số biện pháp ứng phó với biến đổi khí hậu liên quan đến vùng châu thổ của hai đồng bằng hiện đại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+      "lessons": [
+        {
+          "name": "Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+          "knowledge": [
+            {
+              "name": "Trình bày được những chứng cứ lịch sử, pháp lí về bảo vệ chủ quyền biển đảo Việt Nam."
+            },
+            {
+              "name": "Nêu được vai trò chiến lược của biển đảo Việt Nam trong việc khẳng định và bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông."
+            },
+            {
+              "name": "Có hành động cụ thể thể hiện trách nhiệm đối với việc bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

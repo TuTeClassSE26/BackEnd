@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using TuteClass.API.Contracts.Assignments;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments;
+using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Enums;
 
@@ -66,26 +67,22 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
         [FromBody] ExamImportAiGenerateRequest request,
         CancellationToken cancellationToken)
     {
-        if (request.DifficultyDistribution is null)
-        {
-            throw new BadRequestException("Phân bố độ khó không được để trống.", "INVALID_DIFFICULTY");
-        }
-
         var input = new StartAssignmentAiGenerateInput(
             request.ExamName,
             request.SubjectId,
             request.GradeId,
             request.SessionId,
-            request.Topics ?? [],
-            request.McqCount,
-            request.EssayCount,
-            request.TotalScore,
-            new AssignmentAiDifficultyDistribution(
-                request.DifficultyDistribution.Easy,
-                request.DifficultyDistribution.Medium,
-                request.DifficultyDistribution.Hard),
-            request.Chapter,
-            request.TrueFalseCount);
+            request.TextbookSeriesId,
+            (request.Matrix ?? []).Select(row => new AssignmentMatrixRow(
+                row.KnowledgeNodeId,
+                row.Recognize,
+                row.Understand,
+                row.Apply,
+                row.Mcq,
+                row.TrueFalse,
+                row.Essay,
+                row.RequirementText)).ToList(),
+            request.TotalScore);
 
         var result = await assignmentService.StartAssignmentAiGenerateAsync(input, cancellationToken);
 

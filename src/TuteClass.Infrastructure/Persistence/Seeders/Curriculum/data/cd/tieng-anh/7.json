@@ -1,0 +1,1111 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 7,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: What do you like to do?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: What does she look like?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: I bought new shoes!",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: What's the coldest place on earth?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Are cats better pets than dogs?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: I really like electronic music!",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Review game 1",
+      "lessons": [
+        {
+          "name": "Review Game",
+          "knowledge": [
+            {
+              "name": "Review Game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: What's for dinner?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: You should see a doctor!",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: I often play games after school",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: How do you get to the mall?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: What were you doing?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: We're going to volunteer!",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        },
+        {
+          "name": "Optional video",
+          "knowledge": [
+            {
+              "name": "Optional video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Review Game 2",
+      "lessons": [
+        {
+          "name": "Review Game",
+          "knowledge": [
+            {
+              "name": "Review Game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Communication activities",
+      "lessons": [
+        {
+          "name": "Communication activities",
+          "knowledge": [
+            {
+              "name": "Communication activities"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Writing worksheets",
+      "lessons": [
+        {
+          "name": "Unit 1: What do you like to do?",
+          "knowledge": [
+            {
+              "name": "Unit 1: What do you like to do?"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2: What does she look like?",
+          "knowledge": [
+            {
+              "name": "Unit 2: What does she look like?"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3: I bought new shoes!",
+          "knowledge": [
+            {
+              "name": "Unit 3: I bought new shoes!"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4: What's the coldest place on earth?",
+          "knowledge": [
+            {
+              "name": "Unit 4: What's the coldest place on earth?"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5: Are cats better pets than dogs?",
+          "knowledge": [
+            {
+              "name": "Unit 5: Are cats better pets than dogs?"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6: Really like electronic music!",
+          "knowledge": [
+            {
+              "name": "Unit 6: Really like electronic music!"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7: What's for dinner?",
+          "knowledge": [
+            {
+              "name": "Unit 7: What's for dinner?"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8: You should see a doctor!",
+          "knowledge": [
+            {
+              "name": "Unit 8: You should see a doctor!"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9: I often play games after school",
+          "knowledge": [
+            {
+              "name": "Unit 9: I often play games after school"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10: How do you get to the mall?",
+          "knowledge": [
+            {
+              "name": "Unit 10: How do you get to the mall?"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11: What were you doing?",
+          "knowledge": [
+            {
+              "name": "Unit 11: What were you doing?"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12: We're going to volunteer!",
+          "knowledge": [
+            {
+              "name": "Unit 12: We're going to volunteer!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Irregular past tense verbs",
+      "lessons": [
+        {
+          "name": "Irregular past tense verbs",
+          "knowledge": [
+            {
+              "name": "Irregular past tense verbs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Language notes",
+      "lessons": [
+        {
+          "name": "Language notes",
+          "knowledge": [
+            {
+              "name": "Language notes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Glossary",
+      "lessons": [
+        {
+          "name": "Glossary",
+          "knowledge": [
+            {
+              "name": "Glossary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

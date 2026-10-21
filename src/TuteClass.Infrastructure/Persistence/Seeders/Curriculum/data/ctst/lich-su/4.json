@@ -1,0 +1,183 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "lich-su",
+  "grade": 4,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Địa phương em (Tỉnh, thành phố trực thuộc Trung ương)",
+      "lessons": [
+        {
+          "name": "Bài 2: Thiên nhiên và con người địa phương",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí của địa phương trên bản đồ Việt Nam."
+            },
+            {
+              "name": "Mô tả được một số nét chính về tự nhiên (ví dụ: địa hình, khí hậu,...) của địa phương có sử dụng lược đồ hoặc bản đồ."
+            },
+            {
+              "name": "Trình bày được một số hoạt động kinh tế ở địa phương."
+            },
+            {
+              "name": "Thể hiện được tình cảm với địa phương và sẵn sàng hành động bảo vệ môi trường xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Lịch sử và văn hoá truyền thống địa phương",
+          "knowledge": [
+            {
+              "name": "Mô tả được một số nét về văn hóa (ví dụ: nhà ở, phong tục, tập quán, lễ hội, trang phục, ẩm thực,...) của địa phương."
+            },
+            {
+              "name": "Lựa chọn và giới thiệu được ở mức độ đơn giản một món ăn, một loại trang phục hoặc một lễ hội tiêu biểu,... ở địa phương."
+            },
+            {
+              "name": "Kể lại được câu chuyện về một trong số các danh nhân ở địa phương."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Tây Nguyên",
+      "lessons": [
+        {
+          "name": "Bài 19: Thiên nhiên vùng Tây Nguyên",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí của vùng Tây Nguyên, các cao nguyên ở Tây Nguyên trên bản đồ hoặc lược đồ"
+            },
+            {
+              "name": "Trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, đất đai, khí hậu, rừng...) của vùng Tây Nguyên."
+            },
+            {
+              "name": "Nêu được nét điển hình của khí hậu thông qua đọc số liệu về lượng mưa, nhiệt độ của một địa điểm ở vùng Tây Nguyên."
+            },
+            {
+              "name": "Nêu được vai trò của rừng đối với tự nhiên, hoạt động sản xuất và đời sống của người dân ở vùng Tây Nguyên."
+            },
+            {
+              "name": "Đưa ra được một số biện pháp bảo vệ rừng ở Tây Nguyên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Dân cư và hoạt động sản xuất ở vùng Tây Nguyên",
+          "knowledge": [
+            {
+              "name": "Kể được tên một số dân tộc ở vùng Tây Nguyên."
+            },
+            {
+              "name": "Sử dụng lược đồ phân bố dân cư hoặc bằng số liệu, so sánh được sự phân bố dân cư ở vùng Tây Nguyên với các vùng khác."
+            },
+            {
+              "name": "Trình bày được một số hoạt động kinh tế chủ yếu ở vùng Tây Nguyên (ví dụ: trồng cây công nghiệp, chăn nuôi gia súc, phát triển thuỷ điện,..)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Một số nét văn hóa và lịch sử của đồng bào Tây Nguyên",
+          "knowledge": [
+            {
+              "name": "Mô tả được một số nét chính về văn hóa các dân tộc ở vùng Tây Nguyên."
+            },
+            {
+              "name": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Tây Nguyên, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử về anh hùng Núp, anh hùng N’Trang Lơng,..."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Lễ hội cồng chiêng Tây Nguyên",
+          "knowledge": [
+            {
+              "name": "Kể được tên một số dân tộc là chủ nhân của Không gian văn hóa cồng chiêng Tây Nguyên"
+            },
+            {
+              "name": "Nêu được vai trò của cồng chiêng trong đời sống tinh thần của đồng bào các dân tộc Tây Nguyên."
+            },
+            {
+              "name": "Mô tả được những nét chính về lễ hội Cồng chiêng Tây Nguyên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Nam bộ",
+      "lessons": [
+        {
+          "name": "Bài 23: Thiên nhiên vùng Nam Bộ",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí của vùng Nam Bộ, một số con sông lớn của vùng trên bản đồ hoặc lược đồ"
+            },
+            {
+              "name": "Quan sát trên bản đồ hoặc lược đồ, trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, khí hậu, đất, sông ngòi,...) ở vùng Nam Bộ."
+            },
+            {
+              "name": "Nêu được ảnh hưởng của môi trường thiên nhiên đến sản xuất và sinh hoạt của người dân vùng Nam Bộ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Dân cư và hoạt động sản xuất ở vùng Nam Bộ",
+          "knowledge": [
+            {
+              "name": "Kể được tên một số dân tộc ở vùng Nam Bộ."
+            },
+            {
+              "name": "Xác định được trên bản đồ hoặc lược đồ vùng Nam Bộ sự phân bố một số ngành công nghiệp, cây trồng, vật nuôi."
+            },
+            {
+              "name": "Trình bày được một số hoạt động sản xuất của người dân ở vùng Nam Bộ (ví dụ: sản xuất lúa, nuôi trồng thủy sản,..)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Một số nét văn hóa và truyền thống cách mạng ở vùng Nam Bộ",
+          "knowledge": [
+            {
+              "name": "Mô tả được sự chung sống hài hoà với thiên nhiên của người dân thông qua một số nét văn hoá tiêu biểu (ví dụ: nhà ở, chợ nổi, vận tải đường sông...)."
+            },
+            {
+              "name": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Nam Bộ, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử về một số nhân vật tiêu biểu của Nam Bộ, như: Trương Định, Nguyễn Trung Trực, Nguyễn Thị Định..."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Thành phố Hồ Chí Minh",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí của Thành phố Hồ Chí Minh trên bản đồ hoặc lược đồ."
+            },
+            {
+              "name": "Kể được một số tên gọi khác của Thành phố Hồ Chí Minh."
+            },
+            {
+              "name": "Trình bày được một số sự kiện lịch sử có liên quan đến Thành phố Hồ Chí Minh, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử."
+            },
+            {
+              "name": "Sử dụng tư liệu lịch sử và địa lí, nêu được Thành phố Hồ Chí Minh là trung tâm kinh tế, văn hoá, giáo dục quan trọng của Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Địa đạo Củ Chi",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí của Địa đạo Củ Chi trên lược đồ."
+            },
+            {
+              "name": "Mô tả được một số công trình tiêu biểu trong Địa đạo Củ Chi, có sử dụng tranh ảnh, tài liệu lịch sử."
+            },
+            {
+              "name": "Sưu tầm và kể lại được một số câu chuyện lịch sử về Địa đạo Củ Chi, chống đế quốc Mỹ ở Địa đạo Củ Chi."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

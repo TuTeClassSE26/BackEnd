@@ -56,6 +56,10 @@ public sealed class UserSeeder(
             AddUserIfMissing(SeedConstants.Student1UserId, RoleNames.StudentRoleId, "Minh Anh", SeedConstants.Student1Email);
             AddUserIfMissing(SeedConstants.Student2UserId, RoleNames.StudentRoleId, "Bảo Khang", SeedConstants.Student2Email);
             AddUserIfMissing(SeedConstants.Student3UserId, RoleNames.StudentRoleId, "Thảo Vy", SeedConstants.Student3Email);
+            foreach (var student in SeedConstants.AdditionalDemoStudents)
+            {
+                AddUserIfMissing(student.UserId, RoleNames.StudentRoleId, student.FullName, student.Email);
+            }
 
             await db.SaveChangesAsync(cancellationToken);
         }
@@ -101,6 +105,10 @@ public sealed class UserSeeder(
         await AddStudentIfMissing(SeedConstants.Student1ProfileId, SeedConstants.Student1UserId, "THCS Demo");
         await AddStudentIfMissing(SeedConstants.Student2ProfileId, SeedConstants.Student2UserId, "THCS Demo");
         await AddStudentIfMissing(SeedConstants.Student3ProfileId, SeedConstants.Student3UserId, "Đại học Demo");
+        foreach (var student in SeedConstants.AdditionalDemoStudents)
+        {
+            await AddStudentIfMissing(student.ProfileId, student.UserId, student.School);
+        }
 
         await db.SaveChangesAsync(cancellationToken);
 

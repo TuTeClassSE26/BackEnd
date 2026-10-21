@@ -1,0 +1,392 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tin-hoc",
+  "grade": 5,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và em",
+      "lessons": [
+        {
+          "name": "Bài 1: Lợi ích của máy tính",
+          "knowledge": [
+            {
+              "name": "Nêu được ví dụ máy tính giúp em giải trí, học tập, tìm, trao đổi thông tin và hợp tác với bạn bè."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành tạo sản phẩm số",
+          "knowledge": [
+            {
+              "name": "Tạo được sản phẩm số theo ý tưởng của bản thân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Lợi ích của việc sử dụng máy tính thành thạo",
+          "knowledge": [
+            {
+              "name": "Thể hiện được mong muốn biết sử dụng máy tính thành thạo để làm được nhiều việc hơn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và Internet",
+      "lessons": [
+        {
+          "name": "Bài 1: Tìm thông tin trên website",
+          "knowledge": [
+            {
+              "name": "Tìm được trên website cho trước những thông tin phù hợp và có ích cho nhiệm vụ đặt ra."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hợp tác, tìm kiếm và chia sẻ thông tin",
+          "knowledge": [
+            {
+              "name": "Hợp tác, tìm kiếm và chia sẻ được thông tin với các bạn trong nhóm để hoàn thành nhiệm vụ học tập được giao với sự trợ giúp của máy tính."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 1: Thu thập và tìm kiếm thông tin trong giải quyết vấn đề",
+          "knowledge": [
+            {
+              "name": "Giải thích được sự cần thiết, tầm quan trọng của việc thu thập và tìm kiếm thông tin trong giải quyết vấn đề."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành tìm kiếm và chọn thông tin trong giải quyết vấn đề",
+          "knowledge": [
+            {
+              "name": "Tìm kiếm và chọn được thông tin phù hợp với vấn đề cần giải quyết."
+            },
+            {
+              "name": "Hợp tác được với người khác để giải quyết vấn đề cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Thực hành tạo cây thư mục",
+          "knowledge": [
+            {
+              "name": "Tổ chức lưu trữ được các tệp, thư mục bằng cấu trúc cây hợp lí."
+            },
+            {
+              "name": "Thực hiện được việc tạo các thư mục từ cấu trúc cây."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tìm kiếm tệp và thư mục",
+          "knowledge": [
+            {
+              "name": "Sử dụng được công cụ tìm kiếm trên máy tính để tìm tệp và thư mục."
+            },
+            {
+              "name": "Lựa chọn được kiểu bố cục hiển thị để xem các tệp và thư mục."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài học: Tôn trọng quyền tác giả khi sử dụng nội dung thông tin",
+          "knowledge": [
+            {
+              "name": "Giải thích được một số khái niệm liên quan đến bản quyền nội dung thông tin."
+            },
+            {
+              "name": "Nhận biết và giải thích được sơ lược một số vấn đề đạo đức và tính hợp lệ của việc truy cập nội dung, việc bảo mật thông tin."
+            },
+            {
+              "name": "Thể hiện được sự tôn trọng tính riêng tư và bản quyền nội dung thông tin."
+            },
+            {
+              "name": "Thể hiện được sự không đồng tình với hiện tượng sai trái, gian dối trong học tập và đời sống."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 1: Thực hành chọn và sao chép khối văn bản",
+          "knowledge": [
+            {
+              "name": "Thực hiện thành thạo các thao tác chọn và sao chép khối văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành xóa và di chuyển khối văn bản",
+          "knowledge": [
+            {
+              "name": "Thực hiện thành thạo các thao tác chọn, xóa và di chuyển khối văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành chèn ảnh vào văn bản",
+          "knowledge": [
+            {
+              "name": "Thực hiện thành thạo các thao tác chèn ảnh vào văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Định dạng kí tự",
+          "knowledge": [
+            {
+              "name": "Thực hiện được thao tác định dạng kí tự để trình bày văn bản đẹp hơn: chọn phông, kiểu, cỡ (kích thước) và màu sắc cho chữ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành tổng hợp soạn thảo văn bản",
+          "knowledge": [
+            {
+              "name": "Thực hành sử dụng định dạng kí tự và chèn ảnh để trình bày văn bản."
+            },
+            {
+              "name": "Thực hành sử dụng các thao tác với khối văn bản để chỉnh sửa văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Làm quen với phần mềm Paint",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu phần mềm Paint ."
+            },
+            {
+              "name": "Sử dụng công cụ vẽ, hình khối và bảng màu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành vẽ tranh trên phần mềm Paint",
+          "knowledge": [
+            {
+              "name": "Thực hành vẽ tranh trên phần mềm Paint."
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Sử dụng website YouTube Kids",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu website youtube kids ."
+            },
+            {
+              "name": "Khám phá một số chức năng điều khiển video trên youtube kids."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tạo sản phẩm thủ công theo video trên YouTube Kids",
+          "knowledge": [
+            {
+              "name": "Thực hành sử dụng YouTube Kids để tìm kiếm, chọn video và làm sản phẩm thủ công theo hướng dẫn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 1: Nhóm lệnh bút vẽ",
+          "knowledge": [
+            {
+              "name": "Thêm nhóm lệnh Bút vẽ vào vùng Thư viện lệnh."
+            },
+            {
+              "name": "Tạo chương trình đơn giản có sử dụng nhóm lệnh Bút vẽ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành tạo chương trình về hình đơn giản",
+          "knowledge": [
+            {
+              "name": "Thực hành tạo chương trình vẽ hình vuông, hàng cây."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Trang phục của nhân vật",
+          "knowledge": [
+            {
+              "name": "Nêu cách thay đổi hình ảnh cho các nhân vật."
+            },
+            {
+              "name": "Tạo chương trình đơn giản thể hiện hoạt hình từ sự thay đổi hình ảnh nhân vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành tạo chương trình hoạt hình cho nhân vật",
+          "knowledge": [
+            {
+              "name": "Thực hành tạo chương trình hoạt hình từ sự thay đổi hình ảnh nhân vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Cấu trúc tuần tự",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+            },
+            {
+              "name": "Ví dụ cụ thể mô tả cấu trúc tuần tự."
+            },
+            {
+              "name": "Chương trình đơn giản sử dụng cấu trúc tuần tự."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Cấu trúc lặp với số lần biết trước",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+            },
+            {
+              "name": "Cấu trúc lặp với số lần biết trước."
+            },
+            {
+              "name": "Lệnh lặp với số lần biết trước."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Cấu trúc lập có điều kiện",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+            },
+            {
+              "name": "Cấu trúc lặp có điều kiện."
+            },
+            {
+              "name": "Các biểu thức điều kiện trong nhóm lệnh cảm biến."
+            },
+            {
+              "name": "Lệnh lặp có điều kiện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Cấu trúc lập liên tục",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+            },
+            {
+              "name": "Cấu trúc lặp liên tục."
+            },
+            {
+              "name": "Lệnh lặp liên tục."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Biến và cách dùng biến",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+            },
+            {
+              "name": "Cách dùng biến có sẵn."
+            },
+            {
+              "name": "Tạo biến của người dùng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Các phép toán số học cơ bản và phép kết hợp",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+            },
+            {
+              "name": "Các phép toán số học cơ bản trong Scratch."
+            },
+            {
+              "name": "Phép kết hợp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Các phép so sánh",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+            },
+            {
+              "name": "Các phép so sánh, phép lấy số ngẫu nhiên trong Scratch."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Cấu trúc rẽ nhánh",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+            },
+            {
+              "name": "Cấu trúc rẽ nhánh."
+            },
+            {
+              "name": "Lệnh rẽ nhánh khuyết và lệnh rẽ nhánh đủ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Chạy thử, phát hiện và sửa lỗi chương trình",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+            },
+            {
+              "name": "Chạy thử và phát hiện lỗi của chương trình."
+            },
+            {
+              "name": "Sửa lỗi của chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thực hành viết kịch bản và tạo chương trình",
+          "knowledge": [
+            {
+              "name": "Thực hành viết kịch bản."
+            },
+            {
+              "name": "Thực hành tạo chương trình theo kịch bản."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+using TuteClass.Application.Services.Assignments.Helpers;
+
 namespace TuteClass.Application.Services.Assignments.Models;
 
 public sealed record StartAssignmentAiGenerateInput(
@@ -5,18 +7,9 @@ public sealed record StartAssignmentAiGenerateInput(
     Guid SubjectId,
     string GradeId,
     Guid SessionId,
-    IReadOnlyList<string> Topics,
-    int McqCount,
-    int EssayCount,
-    decimal TotalScore,
-    AssignmentAiDifficultyDistribution DifficultyDistribution,
-    string? Chapter = null,
-    int TrueFalseCount = 0);
-
-public sealed record AssignmentAiDifficultyDistribution(
-    double Easy,
-    double Medium,
-    double Hard);
+    Guid TextbookSeriesId,
+    IReadOnlyList<AssignmentMatrixRow> Matrix,
+    decimal TotalScore);
 
 public sealed record StartAssignmentAiGenerateResultDto(
     Guid JobId,

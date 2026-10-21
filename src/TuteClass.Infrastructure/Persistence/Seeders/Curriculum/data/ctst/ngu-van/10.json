@@ -1,0 +1,738 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "ngu-van",
+  "grade": 10,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Tập 1 – Bài 1: Tạo lập thế giới",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Thần Trụ trời",
+          "knowledge": [
+            {
+              "name": "Thần Trụ trời"
+            }
+          ]
+        },
+        {
+          "name": "Prô-mê-tê và loài người",
+          "knowledge": [
+            {
+              "name": "Prô-mê-tê và loài người"
+            }
+          ]
+        },
+        {
+          "name": "Đi san mặt đất",
+          "knowledge": [
+            {
+              "name": "Đi san mặt đất"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Cuộc tu bổ lại các giống vật",
+          "knowledge": [
+            {
+              "name": "Cuộc tu bổ lại các giống vật"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một truyện kể",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một truyện kể"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một truyện kể",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một truyện kể"
+            }
+          ]
+        },
+        {
+          "name": "Nghe và nhận xét bài nói giới thiệu một truyện kể",
+          "knowledge": [
+            {
+              "name": "Nghe và nhận xét bài nói giới thiệu một truyện kể"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 2: Sống cùng kí ức của cộng đồng",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Đăm Săn chiến thắng Mtao Mxây",
+          "knowledge": [
+            {
+              "name": "Đăm Săn chiến thắng Mtao Mxây"
+            }
+          ]
+        },
+        {
+          "name": "Gặp Ka-Ríp và Xi-La",
+          "knowledge": [
+            {
+              "name": "Gặp Ka-Ríp và Xi-La"
+            }
+          ]
+        },
+        {
+          "name": "Ngôi nhà truyền thống của người Ê-đê",
+          "knowledge": [
+            {
+              "name": "Ngôi nhà truyền thống của người Ê-đê"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Đăm Săn đi chinh phục nữ thần Mặt Trời",
+          "knowledge": [
+            {
+              "name": "Đăm Săn đi chinh phục nữ thần Mặt Trời"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận về một vấn đề xã hội"
+            }
+          ]
+        },
+        {
+          "name": "Thuyết trình về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Thuyết trình về một vấn đề xã hội"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 3: Giao cảm với thiên nhiên",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Hương Sơn phong cảnh",
+          "knowledge": [
+            {
+              "name": "Hương Sơn phong cảnh"
+            }
+          ]
+        },
+        {
+          "name": "Thơ Duyên",
+          "knowledge": [
+            {
+              "name": "Thơ Duyên"
+            }
+          ]
+        },
+        {
+          "name": "Lời má năm xưa",
+          "knowledge": [
+            {
+              "name": "Lời má năm xưa"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Nắng đã hanh rồi",
+          "knowledge": [
+            {
+              "name": "Nắng đã hanh rồi"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một bài thơ",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một bài thơ"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một bài thơ",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một bài thơ"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 4: Những di sản văn hóa",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Tranh Đông Hồ – nét tinh hoa của văn hóa dân gian Việt Nam",
+          "knowledge": [
+            {
+              "name": "Tranh Đông Hồ – nét tinh hoa của văn hóa dân gian Việt Nam"
+            }
+          ]
+        },
+        {
+          "name": "Nhà hát cải lương Trần Hữu Trang khánh thành phòng truyền thống",
+          "knowledge": [
+            {
+              "name": "Nhà hát cải lương Trần Hữu Trang khánh thành phòng truyền thống"
+            }
+          ]
+        },
+        {
+          "name": "Lí ngựa ô ở hai vùng đất",
+          "knowledge": [
+            {
+              "name": "Lí ngựa ô ở hai vùng đất"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Chợ nổi – nét văn hóa sông nước miền Tây",
+          "knowledge": [
+            {
+              "name": "Chợ nổi – nét văn hóa sông nước miền Tây"
+            }
+          ]
+        },
+        {
+          "name": "Viết báo cáo kết quả nghiên cứu",
+          "knowledge": [
+            {
+              "name": "Viết báo cáo kết quả nghiên cứu"
+            }
+          ]
+        },
+        {
+          "name": "Trình bày báo cáo kết quả nghiên cứu",
+          "knowledge": [
+            {
+              "name": "Trình bày báo cáo kết quả nghiên cứu"
+            }
+          ]
+        },
+        {
+          "name": "Nghe và nắm bắt nội dung báo cáo kết quả nghiên cứu",
+          "knowledge": [
+            {
+              "name": "Nghe và nắm bắt nội dung báo cáo kết quả nghiên cứu"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 5: Nghệ thuật truyền thống",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Thị Mầu lên chùa",
+          "knowledge": [
+            {
+              "name": "Thị Mầu lên chùa"
+            }
+          ]
+        },
+        {
+          "name": "Huyện Trìa xử án",
+          "knowledge": [
+            {
+              "name": "Huyện Trìa xử án"
+            }
+          ]
+        },
+        {
+          "name": "Đàn ghi-ta phím lõm trong dàn nhạc cải lương",
+          "knowledge": [
+            {
+              "name": "Đàn ghi-ta phím lõm trong dàn nhạc cải lương"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Xã trưởng – Mẹ Đốp",
+          "knowledge": [
+            {
+              "name": "Xã trưởng – Mẹ Đốp"
+            }
+          ]
+        },
+        {
+          "name": "Viết một bản nội quy hoặc hướng dẫn ở nơi công cộng",
+          "knowledge": [
+            {
+              "name": "Viết một bản nội quy hoặc hướng dẫn ở nơi công cộng"
+            }
+          ]
+        },
+        {
+          "name": "Thảo luận nhóm về một vấn đề có ý kiến khác nhau",
+          "knowledge": [
+            {
+              "name": "Thảo luận nhóm về một vấn đề có ý kiến khác nhau"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 6: Nâng niu kỉ niệm",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Chiếc lá đầu tiên",
+          "knowledge": [
+            {
+              "name": "Chiếc lá đầu tiên"
+            }
+          ]
+        },
+        {
+          "name": "Tây Tiến",
+          "knowledge": [
+            {
+              "name": "Tây Tiến"
+            }
+          ]
+        },
+        {
+          "name": "Dưới bóng hoàng lan",
+          "knowledge": [
+            {
+              "name": "Dưới bóng hoàng lan"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Nắng mới",
+          "knowledge": [
+            {
+              "name": "Nắng mới"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm trữ tình",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm trữ tình"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một tác phẩm văn học"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 7: Anh hùng và nghệ sĩ",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Bình Ngô đại cáo",
+          "knowledge": [
+            {
+              "name": "Bình Ngô đại cáo"
+            }
+          ]
+        },
+        {
+          "name": "Thư lại dụ Vương Thông",
+          "knowledge": [
+            {
+              "name": "Thư lại dụ Vương Thông"
+            }
+          ]
+        },
+        {
+          "name": "Bảo kính cảnh giới – bài 43",
+          "knowledge": [
+            {
+              "name": "Bảo kính cảnh giới – bài 43"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Dục Thúy sơn",
+          "knowledge": [
+            {
+              "name": "Dục Thúy sơn"
+            }
+          ]
+        },
+        {
+          "name": "Nguyễn Trãi – nhà ngoại giao, nhà hiền triết, nhà thơ",
+          "knowledge": [
+            {
+              "name": "Nguyễn Trãi – nhà ngoại giao, nhà hiền triết, nhà thơ"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
+          "knowledge": [
+            {
+              "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm"
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Trình bày ý kiến về một vấn đề xã hội"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 8: Đất nước và con người",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Đất rừng phương Nam",
+          "knowledge": [
+            {
+              "name": "Đất rừng phương Nam"
+            }
+          ]
+        },
+        {
+          "name": "Giang",
+          "knowledge": [
+            {
+              "name": "Giang"
+            }
+          ]
+        },
+        {
+          "name": "Xuân về",
+          "knowledge": [
+            {
+              "name": "Xuân về"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Buổi học cuối cùng",
+          "knowledge": [
+            {
+              "name": "Buổi học cuối cùng"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm tự sự hoặc kịch",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm tự sự hoặc kịch"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá một tác phẩm tự sự hoặc kịch",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá một tác phẩm tự sự hoặc kịch"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 9: Khát vọng độc lập và tự do",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Hịch tướng sĩ",
+          "knowledge": [
+            {
+              "name": "Hịch tướng sĩ"
+            }
+          ]
+        },
+        {
+          "name": "Nam quốc sơn hà",
+          "knowledge": [
+            {
+              "name": "Nam quốc sơn hà"
+            }
+          ]
+        },
+        {
+          "name": "Đất nước",
+          "knowledge": [
+            {
+              "name": "Đất nước"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Tôi có một giấc mơ",
+          "knowledge": [
+            {
+              "name": "Tôi có một giấc mơ"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài luận về bản thân",
+          "knowledge": [
+            {
+              "name": "Viết bài luận về bản thân"
+            }
+          ]
+        },
+        {
+          "name": "Thuyết trình về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Thuyết trình về một vấn đề xã hội"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Ôn tập cuối học kì II",
+      "lessons": [
+        {
+          "name": "Ôn tập cuối học kì II",
+          "knowledge": [
+            {
+              "name": "Ôn tập cuối học kì II"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

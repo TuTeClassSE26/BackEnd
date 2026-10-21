@@ -1,0 +1,559 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 6,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Bài mở đầu",
+      "lessons": [
+        {
+          "name": "Nội dung sách Ngữ văn 6",
+          "knowledge": [
+            {
+              "name": "Nội dung sách Ngữ văn 6"
+            }
+          ]
+        },
+        {
+          "name": "Cấu trúc của sách Ngữ văn 6",
+          "knowledge": [
+            {
+              "name": "Cấu trúc của sách Ngữ văn 6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 1: Truyện",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Kiến thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Thánh Gióng",
+          "knowledge": [
+            {
+              "name": "Thánh Gióng"
+            }
+          ]
+        },
+        {
+          "name": "Thạch Sanh",
+          "knowledge": [
+            {
+              "name": "Thạch Sanh"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Sự tích Hồ Gươm",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Sự tích Hồ Gươm"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể lại một truyện truyền thuyết hoặc cổ tích",
+          "knowledge": [
+            {
+              "name": "Viết bài văn kể lại một truyện truyền thuyết hoặc cổ tích"
+            }
+          ]
+        },
+        {
+          "name": "Kể lại một truyện truyền thuyết hoặc cổ tích",
+          "knowledge": [
+            {
+              "name": "Kể lại một truyện truyền thuyết hoặc cổ tích"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Em bé thông minh",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá: Em bé thông minh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 2: Thơ",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Kiến thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "À ơi tay mẹ",
+          "knowledge": [
+            {
+              "name": "À ơi tay mẹ"
+            }
+          ]
+        },
+        {
+          "name": "Về thăm mẹ",
+          "knowledge": [
+            {
+              "name": "Về thăm mẹ"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Ca dao Việt Nam",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Ca dao Việt Nam"
+            }
+          ]
+        },
+        {
+          "name": "Tập làm thơ lục bát",
+          "knowledge": [
+            {
+              "name": "Tập làm thơ lục bát"
+            }
+          ]
+        },
+        {
+          "name": "Kể lại một trải nghiệm đáng nhớ",
+          "knowledge": [
+            {
+              "name": "Kể lại một trải nghiệm đáng nhớ"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Những điều bố yêu",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá: Những điều bố yêu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 3: Kí",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Kiến thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Trong lòng mẹ",
+          "knowledge": [
+            {
+              "name": "Trong lòng mẹ"
+            }
+          ]
+        },
+        {
+          "name": "Đồng Tháp Mười mùa nước nổi",
+          "knowledge": [
+            {
+              "name": "Đồng Tháp Mười mùa nước nổi"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Thời thơ ấu của Hon-đa",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Thời thơ ấu của Hon-đa"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể về một kỉ niệm của bản thân",
+          "knowledge": [
+            {
+              "name": "Viết bài văn kể về một kỉ niệm của bản thân"
+            }
+          ]
+        },
+        {
+          "name": "Kể lại một kỉ niệm của bản thân",
+          "knowledge": [
+            {
+              "name": "Kể lại một kỉ niệm của bản thân"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Thẳm sâu Hồng Ngài",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá: Thẳm sâu Hồng Ngài"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 4: Văn bản nghị luận",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Kiến thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Nguyên Hồng – nhà văn của những người cùng khổ",
+          "knowledge": [
+            {
+              "name": "Nguyên Hồng – nhà văn của những người cùng khổ"
+            }
+          ]
+        },
+        {
+          "name": "Vẻ đẹp của một bài ca dao",
+          "knowledge": [
+            {
+              "name": "Vẻ đẹp của một bài ca dao"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Thánh Gióng – tượng đài vĩnh cửu của lòng yêu nước",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Thánh Gióng – tượng đài vĩnh cửu của lòng yêu nước"
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn nêu cảm nghĩ về bài thơ lục bát",
+          "knowledge": [
+            {
+              "name": "Viết đoạn văn nêu cảm nghĩ về bài thơ lục bát"
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một vấn đề",
+          "knowledge": [
+            {
+              "name": "Trình bày ý kiến về một vấn đề"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Con cò trong ca dao",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá: Con cò trong ca dao"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 5: Văn bản thông tin",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Kiến thức ngữ văn"
+            }
+          ]
+        },
+        {
+          "name": "Hồ Chí Minh và Tuyên ngôn Độc lập",
+          "knowledge": [
+            {
+              "name": "Hồ Chí Minh và Tuyên ngôn Độc lập"
+            }
+          ]
+        },
+        {
+          "name": "Diễn biến Chiến dịch Điện Biên Phủ",
+          "knowledge": [
+            {
+              "name": "Diễn biến Chiến dịch Điện Biên Phủ"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Giờ Trái Đất",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Giờ Trái Đất"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn thuyết minh thuật lại một sự kiện",
+          "knowledge": [
+            {
+              "name": "Viết bài văn thuyết minh thuật lại một sự kiện"
+            }
+          ]
+        },
+        {
+          "name": "Trao đổi, thảo luận về ý nghĩa của một sự kiện lịch sử",
+          "knowledge": [
+            {
+              "name": "Trao đổi, thảo luận về ý nghĩa của một sự kiện lịch sử"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối học kì I",
+          "knowledge": [
+            {
+              "name": "Ôn tập cuối học kì I"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 6: Truyện",
+      "lessons": [
+        {
+          "name": "Bài học đường đời đầu tiên",
+          "knowledge": [
+            {
+              "name": "Bài học đường đời đầu tiên"
+            }
+          ]
+        },
+        {
+          "name": "Ông lão đánh cá và con cá vàng",
+          "knowledge": [
+            {
+              "name": "Ông lão đánh cá và con cá vàng"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Cô bé bán diêm",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Cô bé bán diêm"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể lại một trải nghiệm đáng nhớ",
+          "knowledge": [
+            {
+              "name": "Viết bài văn kể lại một trải nghiệm đáng nhớ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 7: Thơ",
+      "lessons": [
+        {
+          "name": "Đêm nay Bác không ngủ",
+          "knowledge": [
+            {
+              "name": "Đêm nay Bác không ngủ"
+            }
+          ]
+        },
+        {
+          "name": "Lượm",
+          "knowledge": [
+            {
+              "name": "Lượm"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Gấu con chân vòng kiềng",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Gấu con chân vòng kiềng"
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn ghi lại cảm nghĩ về bài thơ có yếu tố tự sự, miêu tả",
+          "knowledge": [
+            {
+              "name": "Viết đoạn văn ghi lại cảm nghĩ về bài thơ có yếu tố tự sự, miêu tả"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 8: Văn bản nghị luận",
+      "lessons": [
+        {
+          "name": "Vì sao chúng ta phải đối xử thân thiện với động vật?",
+          "knowledge": [
+            {
+              "name": "Vì sao chúng ta phải đối xử thân thiện với động vật?"
+            }
+          ]
+        },
+        {
+          "name": "Khan hiếm nước ngọt",
+          "knowledge": [
+            {
+              "name": "Khan hiếm nước ngọt"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Tại sao nên có vật nuôi trong nhà?",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Tại sao nên có vật nuôi trong nhà?"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn trình bày ý kiến về một hiện tượng đời sống",
+          "knowledge": [
+            {
+              "name": "Viết bài văn trình bày ý kiến về một hiện tượng đời sống"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 9: Truyện",
+      "lessons": [
+        {
+          "name": "Bức tranh của em gái tôi",
+          "knowledge": [
+            {
+              "name": "Bức tranh của em gái tôi"
+            }
+          ]
+        },
+        {
+          "name": "Điều không tính trước",
+          "knowledge": [
+            {
+              "name": "Điều không tính trước"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Chích bông ơi!",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Chích bông ơi!"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn tả cảnh sinh hoạt",
+          "knowledge": [
+            {
+              "name": "Viết bài văn tả cảnh sinh hoạt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 10: Văn bản thông tin",
+      "lessons": [
+        {
+          "name": "Phạm Tuyên và ca khúc mừng chiến thắng",
+          "knowledge": [
+            {
+              "name": "Phạm Tuyên và ca khúc mừng chiến thắng"
+            }
+          ]
+        },
+        {
+          "name": "Điều gì giúp bóng đá Việt Nam chiến thắng?",
+          "knowledge": [
+            {
+              "name": "Điều gì giúp bóng đá Việt Nam chiến thắng?"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Những phát minh tình cờ và bất ngờ",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Những phát minh tình cờ và bất ngờ"
+            }
+          ]
+        },
+        {
+          "name": "Tóm tắt văn bản thông tin",
+          "knowledge": [
+            {
+              "name": "Tóm tắt văn bản thông tin"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

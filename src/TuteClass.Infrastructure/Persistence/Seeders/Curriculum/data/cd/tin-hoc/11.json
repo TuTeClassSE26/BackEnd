@@ -1,0 +1,565 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tin-hoc",
+  "grade": 11,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và xã hội tri thức (Thế giới thiết bị số. Hệ điều hành và phần mềm ứng dụng)",
+      "lessons": [
+        {
+          "name": "Bài 1: Bên trong máy tính",
+          "knowledge": [
+            {
+              "name": "Nhận biết được sơ đồ của các mạch logic AND, OR, NOT;"
+            },
+            {
+              "name": "Hiểu và g iải thích được vai trò của các mạch logic trong thực hiện các tính toán nhị phân ."
+            },
+            {
+              "name": "Nêu được tên, nhận diện được hình dạng, mô tả được chức năng và giải thích được đơn vị đo hiệu năng của các bộ phận chính bên trong máy tính ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Khám thế thế giới qua thiết bị số thông minh",
+          "knowledge": [
+            {
+              "name": "● Đọc hiểu được một số điểm chính trong tài liệu hướng dẫn về thiết bị số thông dụng và thực hiện được một số chỉ dẫn trong tài liệu đó."
+            },
+            {
+              "name": "● Đọc hiểu và giải thích được một vài thông số cơ bản của các thiết bị số thông dụng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Khái quát về hệ điều hành",
+          "knowledge": [
+            {
+              "name": "Trình bày được một cách khái quát mối quan hệ giữa phần cứng, hệ điều hành và phần mềm ứng dụng ."
+            },
+            {
+              "name": "Nêu được sơ lược lịch sử phát triển, vai trò và chức năng cơ bản của hai hệ điều hành thông dụng ."
+            },
+            {
+              "name": "Trình bày được sơ lược về một số hệ điều hành tiêu biểu ."
+            },
+            {
+              "name": "Sử dụng được một số tiện ích có sẵn của hệ điều hành để nâng cao hiệu suất sử dụng MT."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành với các thiết bị số",
+          "knowledge": [
+            {
+              "name": "● Đọc hiểu được một số điểm chính trong tài liệu hướng dẫn về thiết bị số thông dụng và thực hiện được một số chỉ dẫn trong tài liệu đó."
+            },
+            {
+              "name": "● Đọc hiểu và giải thích được một vài thông số cơ bản của các thiết bị số thông dụng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Phần mềm ứng dụng và dịch vụ phần mềm",
+          "knowledge": [
+            {
+              "name": "Biết vấn đề bản quyền trong sử dụng phần mềm nguồn mở."
+            },
+            {
+              "name": "Biết cách khai thác các mặt mạnh của phần mềm trực tuyến, sử dụng các phần mềm này trong học tập và công việc."
+            },
+            {
+              "name": "Hiểu được vai trò của phần mềm nguồn mở và phần mềm thương mại đối với sự phát triển của ICT."
+            },
+            {
+              "name": "Nêu được tên một số phần mềm soạn thảo văn bản, phần mềm trình chiếu và phần mềm bảng tính nguồn mở trong bộ OpenOffice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức, lưu trữ, tìm kiếm và trao đổi thông tin (Tìm kiếm và trao đổi thông tin trên mạng)",
+      "lessons": [
+        {
+          "name": "Bài 1: Lưu trữ trực tuyến",
+          "knowledge": [
+            {
+              "name": "Biết được ưu, nhược điểm cơ bản của việc lưu trữ trực tuyến;"
+            },
+            {
+              "name": "Sử dụng được một số công cụ trực tuyến như: Google Driver, Dropbox,… để lưu trữ và chia sẻ tập tin."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành một số tính năng hữu ích của máy tìm kiếm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thực hành một số tính năng hữu ích của máy tìm kiếm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành một số tính năng nâng cao của mạng xã hội",
+          "knowledge": [
+            {
+              "name": "Biết cách sử dụng một số chức năng nâng cao của dịch vụ mạng xã hội."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành một số tính năng hữu ích của dịch vụ thư điện tử",
+          "knowledge": [
+            {
+              "name": "Học sinh biết cách phân loại và đánh dấu thư điện tử"
+            },
+            {
+              "name": "HS thực hành phân loại và đánh dấu thư điện tử Gmail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hoá trong môi trường số (Ứng xử văn hoá và an toàn trên mạng)",
+      "lessons": [
+        {
+          "name": "Phòng tránh lừa đảo và ứng xử văn hoá trên mạng",
+          "knowledge": [
+            {
+              "name": "Nêu được một số dạng lừa đảo phổ biến trên mạng và những biện pháp phòng tránh."
+            },
+            {
+              "name": "Giao tiếp được trên mạng qua email, chat, mạng xã hội…và trong môi trường số một cách văn minh, phù hợp với văn hóa ứng xử."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính (Giới thiệu các hệ sơ cở dữ liệu)",
+      "lessons": [
+        {
+          "name": "Bài 1: Bài toán quản lý và cơ sở dữ liệu",
+          "knowledge": [
+            {
+              "name": "Nhận biết được nhu cầu lưu trữ và khai thác thông tin cho bài toán quản lí."
+            },
+            {
+              "name": "Diễn đạt được khái niệm hệ cơ sở dữ liệu, nêu được ví dụ minh họa."
+            },
+            {
+              "name": "Nêu được những khái niệm cơ bản của hệ Cơ sở dữ liệu (CSDL, HQTCSDL, Hệ CSDL). Giải thích được các khái niệm đó qua ví dụ minh hoạ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Bảng và khoá chính trong cơ sở dữ liệu quan hệ",
+          "knowledge": [
+            {
+              "name": "Diễn đạt được khái niệm quan hệ (bảng) và khóa của một quan hệ. Giải thích được các khái niệm đó qua ví dụ minh họa."
+            },
+            {
+              "name": "Giải thích được ràng buộc khóa là gì."
+            },
+            {
+              "name": "Biết được các phần mềm quản trị CSDL có cơ chế kiểm soát các cập nhật dữ liệu để đảm bảo ràng buộc khóa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Quan hệ giữa các bảng và khoá ngoài trong CSDL quan hệ",
+          "knowledge": [
+            {
+              "name": "Diễn đạt được khái niệm khóa ngoài của một bảng và mối liên kết giữa các bảng"
+            },
+            {
+              "name": "Giải thích được ràng buộc khóa ngoài là gì."
+            },
+            {
+              "name": "Biết được các phần mềm quản trị cơ sở dữ liệu có cơ chế kiểm soát các cập nhật dữ dữ liệu đảm bảo ràng buộc khóa ngoài"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Các biểu mẫu cho xem và cập nhập CSDL",
+          "knowledge": [
+            {
+              "name": "Diễn đạt được khái niệm biểu mẫu trong các CSDL và ứng CSDL;"
+            },
+            {
+              "name": "Nhập dữ liệu trong sự kiểm soát của hệ CSDL, nhằm tránh những sai nhầm do người dùng gây ra"
+            },
+            {
+              "name": "Nắm được chức năng của biểu mẫu"
+            },
+            {
+              "name": "Giải thích được những ưu điểm khi người dùng xem và cập nhật dữ liệu cho CSDL thông qua biểu mẫu"
+            },
+            {
+              "name": "Tạo được một biểu mẫu đơn giản trong Access"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Truy vấn trong cơ sở dữ liệu quan hệ",
+          "knowledge": [
+            {
+              "name": "Diễn đạt được khái niệm truy vấn cơ sở dữ liệu;"
+            },
+            {
+              "name": "Giải thích được cấu trúc cơ bản SELECT...FORM...WHERE… của câu lệnh SQL ;"
+            },
+            {
+              "name": "Nêu được một vài ví dụ minh họa việc dùng truy vấn để tổng hợp, tìm kiếm dữ liệu trên một bảng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Truy vấn trong cơ sở dữ liệu quan hệ (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Đưa ra được một vài ví dụ minh họa cho việc dùng truy vấn để tổng hợp, tìm kiếm dữ liệu trên một số bảng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Các loại kiến trúc của hệ CSDL",
+          "knowledge": [
+            {
+              "name": "Phân biệt được cơ sở dữ liệu tập trung và cơ sở dữ liệu phân tán"
+            },
+            {
+              "name": "Biết được một số kiến trúc thường gặp của hai loại hệ CSDL tập trung và hệ CSDL phân tán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Bảo vệ sự an toàn của hệ CSDL và bảo mật thông tin trong CSDL",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Bảo vệ sự an toàn của hệ CSDL và bảo mật thông tin trong CSDL."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề G: Hướng nghiệp với Tin học (Giới thiệu nghề quản trị cơ sở dữ liệu)",
+      "lessons": [
+        {
+          "name": "Nghề quản trị cơ sở dữ liệu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Nghề quản trị cơ sở dữ liệu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F CS : Giải quyết vấn đề với sự trợ giúp của máy tính (Giới thiệu nghề quản trị cơ sở dữ liệu)",
+      "lessons": [
+        {
+          "name": "Bài 1: Kiểu mảng và cấu trúc mảng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Kiểu mảng và cấu trúc mảng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Mảng hai chiều",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Mảng hai chiều."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành về tệp, mảng và danh sách",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Thực hành về tệp, mảng và danh sách."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Làm mịn dần từng bước từ thuật toán đến chương trình máy tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Làm mịn dần từng bước từ thuật toán đến chương trình máy tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Đánh giá thuật toán",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Đánh giá thuật toán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Kiểm thử và sửa lỗi chương trình",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Kiểm thử và sửa lỗi chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Lập trình giải bài toán tìm kiếm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Lập trình giải bài toán tìm kiếm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Lập trình một số thuật toán sắp xếp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Lập trình một số thuật toán sắp xếp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Lập trình sắp xếp nhanh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Lập trình sắp xếp nhanh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Thiết kế chương trình từ trên xuống và phương pháp mô đun hoá",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Thiết kế chương trình từ trên xuống và phương pháp mô đun hoá."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành thiết kế và lập trình theo mo đun",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Thực hành thiết kế và lập trình theo mo đun."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Thực hành thiết kế và lập trình theo mo đun tiếp theo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Thực hành thiết kế và lập trình theo mo đun tiếp theo."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Thực hành thiết kế và lập trình theo mo đun tiếp theo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Thực hành thiết kế và lập trình theo mo đun tiếp theo."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thực hành về thư viện các hàm tự định nghĩa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Thực hành về thư viện các hàm tự định nghĩa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Cấu trúc dữ liệu danh sách liên kết và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Cấu trúc dữ liệu danh sách liên kết và ứng dụng."
+            }
+          ]
+        },
+        {
+          "name": "Giáp án Tin học 11 Tin học ứng dụng",
+          "knowledge": [
+            {
+              "name": "Nhận biết được sơ đồ của các mạch logic AND, OR, NOT;"
+            },
+            {
+              "name": "Hiểu và g iải thích được vai trò của các mạch logic trong thực hiện các tính toán nhị phân ."
+            },
+            {
+              "name": "Nêu được tên, nhận diện được hình dạng, mô tả được chức năng và giải thích được đơn vị đo hiệu năng của các bộ phận chính bên trong máy tính ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E ICT : Ứng dụng tin học (Phần mềm chỉnh sửa ảnh và làm video)",
+      "lessons": [
+        {
+          "name": "Bài 1: Một số thao tác chỉnh sửa ảnh và hỗ trợ chỉnh sửa ảnh trong phần mềm GIMP",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các thao tác: cắt, thu nhỏ, phóng to và di chuyển ảnh."
+            },
+            {
+              "name": "Thực hiện được một số thao tác chỉnh sửa ảnh: cắt ảnh, hiệu chỉnh màu sắc cho ảnh và biến đổi ảnh đơn giản (thay đổi kích thước, xoay, lật, làm nghiêng)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tẩy xoá ảnh trong GIMP",
+          "knowledge": [
+            {
+              "name": "Học sinh biết ý nghĩa của việc tẩy xóa ảnh."
+            },
+            {
+              "name": "Học sinh biết nguyên lí thực hiện chức năng tẩy xóa trong phần mềm GIMP."
+            },
+            {
+              "name": "Thực hiện được cách tẩy xóa ảnh bằng các công cụ Clone và Healing ."
+            },
+            {
+              "name": "Thực hiện được cách sao chép ảnh theo phép phối cảnh bằng công cụ Perspective Clone."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tạo ảnh động trong GIMP",
+          "knowledge": [
+            {
+              "name": "Tạo được ảnh động với hiệu ứng tự thiết kế"
+            },
+            {
+              "name": "Tạo được ảnh động từ các hiệu ứng có sẵn trong phần mềm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Giới thiệu phần mềm làm video Animiz",
+          "knowledge": [
+            {
+              "name": "Sử dụng được một số chức năng chính của phần mềm"
+            },
+            {
+              "name": "Tạo được đoạn phim, nhập ảnh, video có sẵn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Chỉnh sửa video trên Animiz",
+          "knowledge": [
+            {
+              "name": "Sử dụng được một số công cụ cơ bản chỉnh sửa video: chỉnh sửa hình ảnh, âm thanh, tạo phụ đề, tạo các hiệu ứng chuyển cảnh, căn chỉnh thời gian."
+            },
+            {
+              "name": "Biên tập được đoạn video phục vụ học tập, giải trí."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Làm phim hoạt hình trên Animiz",
+          "knowledge": [
+            {
+              "name": "Bước đầu biết cách làm phim hoạt hình đơn giản bằng phần mềm làm video."
+            },
+            {
+              "name": "Tạo được phim hoạt hình từ ảnh, có hội thoại giữa các nhân vật và có phụ đề."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành tổng hợp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Thực hành tổng hợp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F ICT : Giải quyết vấn đề với sự trợ giúp của máy tính (Thực hành tạo và khai thác cơ sở dữ liệu)",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm quen với Microsoft Access",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Làm quen với Microsoft Access."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tạo bảng trong cơ sở dữ liệu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Tạo bảng trong cơ sở dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Liên kết các bảng trong cơ sở dữ liệu",
+          "knowledge": [
+            {
+              "name": "Biết được cách thiết lập đúng đắn mối quan hệ giữa các bảng trong một CSDL để kết nối dữ liệu giữa hai bản ghi từ hai bảng."
+            },
+            {
+              "name": "Tạo được CSDL có nhiều bảng."
+            },
+            {
+              "name": "Thiết lập được quan hệ giữa các bảng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Tạo và sử dụng biểu mẫu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Tạo và sử dụng biểu mẫu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thiết kế truy vấn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Thiết kế truy vấn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Tạo báo cáo đơn giản",
+          "knowledge": [
+            {
+              "name": "Thực hiện được việc kết xuất thông tin từ cơ sở dữ liệu"
+            },
+            {
+              "name": "Tìm hiểu thêm một vài chức năng của hệ quản trị CSDL"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Chỉnh sửa các thành phần giao diện",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Chỉnh sửa các thành phần giao diện."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Hoàn tất ứng dụng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Hoàn tất ứng dụng."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

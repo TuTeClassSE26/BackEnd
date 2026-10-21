@@ -1,0 +1,283 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 7,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và cộng đồng",
+      "lessons": [
+        {
+          "name": "Bài 1: Thiết bị vào và thiết bị ra",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Biết và nhận ra được các thiết bị vào – ra có nhiều loại, hình dạng khác nhau."
+            },
+            {
+              "name": "Biết được chức năng của mỗi loại thiết bị vào – ra trong thu thập, lưu trữ, xử lí và truyền thông tin."
+            },
+            {
+              "name": "Thực hiện đúng các thao tác với các thiết bị thông dụng của máy tính."
+            },
+            {
+              "name": "Nêu được ví dụ về thao tác không đúng cách sẽ gây ra lỗi cho máy tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hệ điều hành và phần mềm ứng dụng",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Giải thích được sơ lược về chức năng điều khiển và quản lí của hệ điều hành, qua đó phân biệt được hệ điều hành với phần mềm ứng dụng."
+            },
+            {
+              "name": "Nêu được tên một số phần mềm ứng dụng đã sử dụng."
+            },
+            {
+              "name": "Biết tệp chương trình cũng là dữ liệu, được lưu trữ trong máy tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành thao tác với tệp và thư mục",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Phân loại tệp và bảo vệ dữ liệu trong máy tính",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Giải thích được phần mở rộng của tên tệp cho biết tệp thuộc loại nào, nêu được ví dụ minh họa."
+            },
+            {
+              "name": "Nêu được ví dụ về biện pháp bảo vệ dữ liệu như sao lưu, phòng chống virus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 5: Mạng xã hội",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Nêu được một số chức năng cơ bản của mạng xã hội. Nhận biết được một số website là mạng xã hội."
+            },
+            {
+              "name": "Nêu được tên của một kênh trao đổi thông tin thông dụng trên Internet và loại thông tin trao đổi trên kênh đó."
+            },
+            {
+              "name": "Sử dụng được một số chức năng cơ bản của mạng xã hội để giao lưu và chia sẻ thông tin."
+            },
+            {
+              "name": "Nêu được ví dụ cụ thể về hậu quả của việc sử dụng thông tin vào mục đích sai trái."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 6: Văn hóa ứng xử qua phương tiện truyền thông số",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Thực hiện được giao tiếp qua mạng một cách lịch sự, có văn hóa."
+            },
+            {
+              "name": "Nêu được cách ứng xử hợp lí khi gặp thông tin xấu, không phù hợp lứa tuổi."
+            },
+            {
+              "name": "Biết tìm đến sự giúp đỡ, tư vấn của người lớn đáng tin cậy khi gặp mâu thuẫn, xung đột, bị bắt nạt trên mạng."
+            },
+            {
+              "name": "Nêu được một số ví dụ về truy cập thông tin không hợp lệ."
+            },
+            {
+              "name": "Biết được tác hại của bệnh nghiện Internet, từ đó có ý thức phòng tránh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 7: Phần mềm bảng tính",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Biết được nhu cầu sử dụng bảng tính trong đời sống và trong học tập."
+            },
+            {
+              "name": "Nhận biết được các thành phần cơ bản của màn hình bảng tính, trang tính."
+            },
+            {
+              "name": "Nhận biết được hàng, cột, ô tính; hiểu được khái niệm địa chỉ ô tính."
+            },
+            {
+              "name": "Thực hiện được việc di chuyển trên trang tính và nhập dữ liệu vào trang tính."
+            },
+            {
+              "name": "Nhận được một số kiểu dữ liệu khác nhau vào ô tính."
+            },
+            {
+              "name": "Trình bày được một số kiểu dữ liệu."
+            },
+            {
+              "name": "Sử dụng được công thức để tính toán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Sử dụng địa chỉ ô tính trong công thức",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Sử dụng được địa chỉ trong công thức."
+            },
+            {
+              "name": "Giải thích được khả năng điều khiển tính toán tự động trên dữ liệu."
+            },
+            {
+              "name": "Hiểu được sự thay đổi của địa chỉ ô tính khi sao chép công thức."
+            },
+            {
+              "name": "Tạo được bảng tính đơn giản có số liệu tính toán bằng công thức."
+            },
+            {
+              "name": "Sử dụng được bảng tính điện tử để giải quyết công việc cụ thể đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Định dạng trang tính, chèn thêm và xóa hàng, cột",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Thực hiện được các thao tác chọn phông chữ, căn chỉnh dữ liệu trong ô tính, thay đổi độ rộng cột, chiều cao hàng."
+            },
+            {
+              "name": "Thực hiện được các thao tác chèn thêm và xóa hàng, cột"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Sử dụng hàm để tính toán",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Sử dụng được một số hàm đơn giản như SUM, AVERAGE, MAX, MIN, COUNT."
+            },
+            {
+              "name": "Sử dụng được bảng tính điện tử để giải quyết công việc cụ thể đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Tạo bài trình chiếu",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Tạo được bài trình chiếu có tiêu đề, cấu trúc phân cấp."
+            },
+            {
+              "name": "Sao chép được dữ liệu từ tệp văn bản sang trang trình chiếu."
+            },
+            {
+              "name": "Biết sử dụng các định dạng văn bản hợp lí cho trang trình chiếu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Sử dụng ảnh minh họa, hiệu ứng động trong bài trình chiếu",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Sử dụng được ảnh minh họa, hiệu ứng động một cách hợp lí cho bài trình chiếu."
+            },
+            {
+              "name": "Nêu được một số chức năng cơ bản của phần mềm trình chiếu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 13: Thuật toán tìm kiếm",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Giải thích được thuật toán tìm kiếm tuần tự, thuật toán tìm kiếm nhị phân."
+            },
+            {
+              "name": "Biểu diễn và mô phỏng được hoạt động của thuật toán tìm kiếm trên bộ dữ liệu vào có kích thước nhỏ."
+            },
+            {
+              "name": "Giải thích được mối liên quan giữa sắp xếp và tìm kiếm, nêu được ví dụ minh họa."
+            },
+            {
+              "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thuật toán sắp xếp",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Giải thích được thuật toán sắp xếp nổi bọt, thuật toán sắp xếp chọn."
+            },
+            {
+              "name": "Biểu diễn và mô phỏng được thuật toán sắp xếp trên bộ dữ liệu vào có kích thước nhỏ."
+            },
+            {
+              "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -32,6 +32,21 @@ public interface IAssignmentRepository
         bool asNoTracking = false,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Draft owned by the teacher when every stored question id belongs to that one draft.
+    /// </summary>
+    Task<Assignment?> FindTeacherDraftOwningQuestionIdsAsync(
+        Guid teacherId,
+        IReadOnlyCollection<Guid> questionIds,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Question ids that already occupy AssignmentQuestions, including soft-deleted rows.
+    /// </summary>
+    Task<IReadOnlySet<Guid>> GetTakenQuestionIdsAsync(
+        IReadOnlyCollection<Guid> questionIds,
+        CancellationToken cancellationToken = default);
+
     Task<TeacherAssignmentListQueryResult> GetTeacherAssignmentsByClassAsync(
         Guid classId,
         CancellationToken cancellationToken = default);

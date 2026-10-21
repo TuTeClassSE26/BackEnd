@@ -1,0 +1,559 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tin-hoc",
+  "grade": 10,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và xã hội tri thức (Tin học và xử lí thông tin)",
+      "lessons": [
+        {
+          "name": "Bài 1: Dữ liệu, thông tin và xử lí thông tin",
+          "knowledge": [
+            {
+              "name": "Biết được thông tin là gì, dữ liệu là gì."
+            },
+            {
+              "name": "Phân biệt được thông tin và dữ liệu, nêu được ví dụ minh họa."
+            },
+            {
+              "name": "Biết được xử lí thông tin là gì."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Sự ưu việt của máy tính và những thành tựu của tin học",
+          "knowledge": [
+            {
+              "name": "Nêu được sự ưu việt của việc lưu trữ, xử lí và truyền thông tin bằng thiết bị số."
+            },
+            {
+              "name": "Chuyển đổi được giữa các đơn vị lưu trữ dữ liệu: B, KB, MB,…"
+            },
+            {
+              "name": "Giới thiệu được các thành tựu nổi bật ở một số mốc thời gian để minh họa sự phát triển của ngành tin học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành sử dụng thiết bị số",
+          "knowledge": [
+            {
+              "name": "Biết các thao tác sử dụng máy tính đúng cách và áp dụng được các thao tác đó."
+            },
+            {
+              "name": "Sử dụng được các chức năng cơ bản của điện thoại thông minh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Tin học trong phát triển kinh tế - xã hội",
+          "knowledge": [
+            {
+              "name": "Trình bày được những đóng góp cơ bản của tin học đối với xã hội, nêu được ví dụ minh họa."
+            },
+            {
+              "name": "Nhận biết được một vài thiết bị số thông dụng khác ngoài máy tính để bàn và máy tính xách tay, giải thích được các thiết bị đó cũng là những hệ thống xử lí thông tin."
+            },
+            {
+              "name": "Nêu được đặc trưng của Cách mạng công nghiệp lần thứ tư."
+            },
+            {
+              "name": "Giải thích được vai trò của những thiết bị thông minh đối với sự phát triển của xã hội và cuộc Cách mạng công nghiệp lần thứ tư."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và Internet",
+      "lessons": [
+        {
+          "name": "Bài 1: Mạng máy tính với cuộc sống",
+          "knowledge": [
+            {
+              "name": "Trình bày được những thay đổi về chất lượng cuộc sống, phương thức học tập và làm việc mà mạng máy tính đem lại."
+            },
+            {
+              "name": "Nêu được những nguy cơ và tác hại mà Internet có thể gây ra. Trình bày được một số cách đề phòng những tác hại đó. Nêu được một vài cách phòng vệ khi bị bắt nạt trên mạng. biết cách tự bảo vệ dữ liệu của cá nhân."
+            },
+            {
+              "name": "Trình bày được sơ lược về phần mềm độc hại. Sử dụng được một số công cụ thông dụng để ngăn ngừa và diệt phần mềm độc hại."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Điện toán đám mây và internet vạn vật",
+          "knowledge": [
+            {
+              "name": "So sánh được mạng LAN và Internet."
+            },
+            {
+              "name": "Nêu được một số dịch vụ cụ thể mà Điện toán đám mây cung cấp cho người dùng."
+            },
+            {
+              "name": "Nêu được khái niệm Internet vạn vật (Internet of Thing – IoT)."
+            },
+            {
+              "name": "Nêu được ví dụ cụ thể về thay đổi trong cuộc sống mà IoT đem lại. Phát biểu được ý kiến cá nhân về lợi ích của IoT."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành một số ứng dụng của mạng máy tính",
+          "knowledge": [
+            {
+              "name": "Hiểu rõ hơn dịch vụ điện toán đám mây thông qua việc sử dụng một dịch vụ đơn giản."
+            },
+            {
+              "name": "Sử dụng một số chức năng xử lí thông tin trên máy tính cá nhân và thiết bị số, dịch tự động văn bản hay tiếng nói."
+            },
+            {
+              "name": "Khai thác được một số nguồn học liệu mở trên Internet."
+            },
+            {
+              "name": "Thực hiện được một số cách để phòng tác hại từ Internet."
+            },
+            {
+              "name": "Thực hiện được một vài cách thông dụng để tự bảo vệ dữ liệu của cá nhân."
+            },
+            {
+              "name": "Sử dụng được một số công cụ thông dụng để ngăn ngừa và diệt phần mềm độc hại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 1: Tuân thủ pháp luật trong môi trường số",
+          "knowledge": [
+            {
+              "name": "Nêu được một số vấn đề này sinh về pháp luật, đạo đức, văn hóa khi việc giao tiếp qua mạng trở nên phổ biến."
+            },
+            {
+              "name": "Nêu được ví dụ minh họa sự vi phạm bản quyền thông tin và sản phẩm số. Qua ví dụ đó giải thích được sự vi phạm đã diễn ra thế nào và có thể dẫn tới hậu quả gì."
+            },
+            {
+              "name": "Trình bày và giải thích được một số nội dung cơ bản của Luật Công nghệ thông tin, Nghị định về quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin. Luật An ninh mạng. Nêu được ví dụ minh họa."
+            },
+            {
+              "name": "Giải thích được một số khía cạnh pháp lí của vấn đề bản quyền, của việc sở hữu, sử dụng và trao đổi thông tin trong môi trường số. Nêu được ví dụ minh họa."
+            },
+            {
+              "name": "Nêu được ví dụ về những tác hại của việc chia sẻ và phổ biến thông tin một cách bất cẩn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành vận dụng một số điều luật về chia sẻ thông tin trong môi trường số",
+          "knowledge": [
+            {
+              "name": "Vận dụng được Luật và Nghị định về quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin, Luật An ninh mạng để xác định được tính hợp pháp của một hành vi nào đó trong lĩnh vực quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công ng…",
+              "requirement": "Vận dụng được Luật và Nghị định về quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin, Luật An ninh mạng để xác định được tính hợp pháp của một hành vi nào đó trong lĩnh vực quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin."
+            },
+            {
+              "name": "Nêu được một vài biện pháp đơn giản và thông dụng để nâng cao tính an toàn và hợp pháp của việc chia sẻ thông tin trong môi trường số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm quen với ngôn ngữ lập trình bậc cao",
+          "knowledge": [
+            {
+              "name": "Biết được vì sao chúng ta cần lập trình và cần có ngôn ngữ lập trình bậc cao."
+            },
+            {
+              "name": "Biết sơ lược về Python – một ngôn ngữ lập trình bậc cao thông dụng."
+            },
+            {
+              "name": "Bắt đầu chạy được một vài chương trình tính toán đơn giản trong môi trường Python."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Biến, phép gán và biểu thức số học",
+          "knowledge": [
+            {
+              "name": "Biết được vai trò của biến và phép gán."
+            },
+            {
+              "name": "Đặt được tên cho biến, sử dụng được phép gán và cách đưa ra giá trị của biến trong Python."
+            },
+            {
+              "name": "Làm quen được với cửa sổ Code trong Python để soạn thảo, lưu và thực hiện chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành làm quen và khám phá Python",
+          "knowledge": [
+            {
+              "name": "Viết và thực hiện được một vài chương trình Python đơn giản có sử dụng biểu thức số học."
+            },
+            {
+              "name": "Bước đầu nhận thấy được cách báo lỗi của Python."
+            },
+            {
+              "name": "Biết được Python dùng màu sắc để hỗ trợ người dùng."
+            },
+            {
+              "name": "Viết được câu lệnh nhập dữ liệu là một dòng chữ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Các kiểu dữ liệu số và câu lệnh vào – ra đơn giản",
+          "knowledge": [
+            {
+              "name": "Biết được hai kiểu dữ liệu số trong lập trình: kiểu số nguyên, kiểu số thực"
+            },
+            {
+              "name": "Biết được cách nhập dữ liệu số trong Python"
+            },
+            {
+              "name": "Biết được cách đưa ra kết quả trong Python"
+            },
+            {
+              "name": "Biết khái niệm hằng trong chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành viết chương trình đơn giản",
+          "knowledge": [
+            {
+              "name": "Viết và thực hiện một vài chương trình Python đơn giản với dữ liệu nhập vào từ bàn phím."
+            },
+            {
+              "name": "Biết được một số hàm toán học do Python cung cấp."
+            },
+            {
+              "name": "Biết được cách viết chú thích trong chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Câu lệnh rẽ nhánh",
+          "knowledge": [
+            {
+              "name": "Biết được các phép so sánh và các phép tính logic tạo thành biểu thức logic thể hiện điều kiện rẽ nhánh trong chương trình."
+            },
+            {
+              "name": "Viết được câu lệnh rẽ nhánh trong Python."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành câu lệnh rẽ nhánh",
+          "knowledge": [
+            {
+              "name": "Viết được chương trình đơn giản có sử dụng cấu trúc rẽ nhánh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Câu lệnh lặp",
+          "knowledge": [
+            {
+              "name": "Biết được có hai loại cấu trúc lặp để mô tả thuật toán: lặp với số lần biết trước và lặp với số lần không biết trước."
+            },
+            {
+              "name": "Viết được câu lệnh lặp dạng for và dạng while trong Python."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Thực hành câu lệnh lặp",
+          "knowledge": [
+            {
+              "name": "Viết được chương trình đơn giản có sử dụng câu lệnh lặp."
+            },
+            {
+              "name": "Viết được chương trình đơn giản có sử dụng câu lệnh rẽ nhánh kết hợp với câu lệnh lặp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Chương trình con và thư viện các chương trình con có sẵn",
+          "knowledge": [
+            {
+              "name": "Xây dựng và sử dụng được chương trình con trong Python."
+            },
+            {
+              "name": "Sử dụng được chương trình con xây dựng sẵn của hệ thống"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành lập trình với hàm và thư viện",
+          "knowledge": [
+            {
+              "name": "Chạy và kiểm thử được chương trình"
+            },
+            {
+              "name": "Rèn luyện được kĩ năng viết chương trình có khai báo và gọi hàm"
+            },
+            {
+              "name": "Tìm hiểu và sử dụng được hàm time có trong thư viện"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Kiểu dữ liệu xâu kí tự - xử lí xâu kí tự",
+          "knowledge": [
+            {
+              "name": "Biết dữ liệu kiểu xâu"
+            },
+            {
+              "name": "Biết cách trích xâu con từ xâu cho trước"
+            },
+            {
+              "name": "Biết các phép xử lí xâu thường dùng"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Thực hành dữ liệu kiểu xâu",
+          "knowledge": [
+            {
+              "name": "Tìm và xóa được kí tự trong xâu"
+            },
+            {
+              "name": "Tách được xâu con, thay thế được xâu con."
+            },
+            {
+              "name": "Đếm được số lần xuất hiện kí tự cho trước trong xâu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Kiểu dữ liệu danh sách - Xử lí danh sách",
+          "knowledge": [
+            {
+              "name": "Nhận biết được sơ lược cấu trúc của kiểu dữ liệu mảng trong các ngôn ngữ lập trình bậc cao."
+            },
+            {
+              "name": "Mô tả được kiểu danh sách trong Python có cấu trúc giống như kiểu mảng."
+            },
+            {
+              "name": "Viết được câu lệnh trong Python để khởi tạo và truy cập tới các phần tử của danh sách."
+            },
+            {
+              "name": "Sử dụng được một số hàm xử lí danh sách thường dùng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Thực hành với dữ liệu kiểu danh sách",
+          "knowledge": [
+            {
+              "name": "Viết được chương trình đơn giản sử dụng kiểu dữ liệu danh sách"
+            },
+            {
+              "name": "Làm quen và khai thác được một số hàm xử lí danh sách"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Kiểm thử và gỡ lỗi chương trình",
+          "knowledge": [
+            {
+              "name": "Biết và khắc phục được một số lỗi thường gặp khi viết chương trình"
+            },
+            {
+              "name": "Biết cách sử dụng công cụ gỡ lỗi trong Python để truy vết tìm lỗi nhằm sửa lỗi trong chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Thực hành lập trình giải bài toán trên máy tính",
+          "knowledge": [
+            {
+              "name": "Mô tả được thuật toán bằng liệt kê các bước hoặc bằng sơ đồ khối"
+            },
+            {
+              "name": "Viết và thực hiện được chương trình máy tính giải bài toán đơn giản"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Lập trình giải quyết bài toán trên máy tính",
+          "knowledge": [
+            {
+              "name": "Trình bày tóm tắt được các bước cần thực hiện khi giải một bài toán bằng lập trình trên máy tính với một ngôn ngữ lập trình bậc cao."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề G: Hướng nghiệp với tin học",
+      "lessons": [
+        {
+          "name": "Bài 1: Nhóm nghề thiết kế và lập trình",
+          "knowledge": [
+            {
+              "name": "Biết được một số thông tin cơ bản về nhóm nghề thiết kế và lập trình:"
+            },
+            {
+              "name": "Sơ lược về các công việc chính."
+            },
+            {
+              "name": "Yêu cầu chính về kiến thức và kĩ năng."
+            },
+            {
+              "name": "Các ngành học có liên quan ở các bậc học tiếp theo."
+            },
+            {
+              "name": "Nhu cầu nhân lực hiện tại và tương lai."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Dự án nhỏ: Tìm hiểu về nghề lập trình web, lập trình trò chơi và lập trình cho thiết bị di động",
+          "knowledge": [
+            {
+              "name": "Tìm kiếm và khai thác thông tin khái quát về nghề thiết kế và lập trình web, thiết kế và lập trình trò chơi, phát triển ứng dụng trên thiết bị di động và các ngành nghề khác."
+            },
+            {
+              "name": "Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi thông tin hướng nghiệp."
+            },
+            {
+              "name": "Trình bày, giới thiệu về một vài nghề trong nhóm nghề thiết kế và lập trình."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề A (CS): Máy tính và xã hội tri thức",
+      "lessons": [
+        {
+          "name": "Bài 1: Hệ nhị phân và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Hiểu và thực hiện được các phép toán cơ bản NOT, AND, OR và XOR theo từng bit và cho các dãy bit."
+            },
+            {
+              "name": "Biết hệ nhị phân (hệ đếm cơ số 2) là gì."
+            },
+            {
+              "name": "Chuyển đổi được số đếm hệ nhị phân sang giá trị thập phân và ngược lại."
+            },
+            {
+              "name": "Biết được các phép toán bit là cơ sở để thực hiện các tính toán số học nhị phân."
+            },
+            {
+              "name": "Giải thích được ứng dụng của hệ nhị phân trong tin học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành về các phép toán bit và hệ nhị phân",
+          "knowledge": [
+            {
+              "name": "Thực hiện các phép toán bit NOT, AND, OR và XOR theo từng bit và cho dãy bit."
+            },
+            {
+              "name": "Thực hiện được các phép toán cộng và nhân hai số nhị phân."
+            },
+            {
+              "name": "Viết được số bù 1, số bù 2 của một số nguyên nhị phân và biết được số bù 2 là số đối của số nguyên nhị phân."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Số hóa văn bản",
+          "knowledge": [
+            {
+              "name": "Biết một số bảng mã kí tự như ASCII, ASCII mở rộng, bảng mã chuẩn quốc tế Unicode là gì và chức năng của chúng."
+            },
+            {
+              "name": "Biết được dữ liệu văn bản chứa thông tin về các kí tự kèm màu sắc, kiểu dáng, định dạng,…"
+            },
+            {
+              "name": "Biết vài khía cạnh lịch sử liên quan đến văn bản tiếng Việt trong máy tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Số hóa hình ảnh và số hóa âm thanh",
+          "knowledge": [
+            {
+              "name": "Giải thích được sơ lược cách số hóa hình ảnh."
+            },
+            {
+              "name": "Giải thích được sơ lược cách số hóa âm thanh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E (ICT): Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 1: Tạo văn bản tô màu và ghép ảnh",
+          "knowledge": [
+            {
+              "name": "Bước đầu quen được với một số thành phần chính trong màn hình làm việc của GIMP."
+            },
+            {
+              "name": "Tạo được tệp ảnh mới, lưu được tệp ảnh với định dạng chuẩn."
+            },
+            {
+              "name": "Bước đầu nhận diện được các lớp ảnh, chọn và đổi được tên lớp ảnh."
+            },
+            {
+              "name": "Bước đầu sử dụng được các công cụ: Tạo văn bản, tô màu, ghép ảnh đơn giản để tạo được các sản phẩm đồ họa như thiệp chúc mừng, thiệp mới, bưu thiếp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Một số kĩ thuật thiết kế sử dụng vùng chọn, đường dẫn và các lớp ảnh",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các thao tác cơ bản đối với lớp, vùng chọn và đường dẫn"
+            },
+            {
+              "name": "Biết và thực hiện được một số kĩ thuật thiết kế dựa trên lớp, vùng chọn và đường dẫn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tách ảnh và thiết kế đồ họa với kênh alpha",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm độ “trong suốt”."
+            },
+            {
+              "name": "Sử dụng được kênh alpha và các kĩ thuật thiết kế dựa trên vùng chọn, đường dẫn để thiết kế được banner hoặc băng rôn ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành tổng hợp",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các lớp ảnh, kênh alpha và ôn luyện các kĩ thuật thiết kế."
+            },
+            {
+              "name": "Làm quen với các lệnh tạo hiệu ứng."
+            },
+            {
+              "name": "Tạo được các sản phẩm đồ hoạ đơn giản như logo, poster."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "sinh-hoc",
+  "grade": 9,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 11: Di truyền",
+      "lessons": [
+        {
+          "name": "Bài 35: Khái quát về di truyền học",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu khái quát về di truyền học."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi thực hiện các nhiệm vụ được giao trong quá trình học tập."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được khái niệm di truyền, biến dị."
+            },
+            {
+              "name": "+ Nêu được gene quy định di truyền và biến dị ở sinh vật, qua đó gene được xem là trung tâm của di truyền học."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Phân tích và đặt được câu hỏi liên quan đến vị trí của gene trong di truyền học. Lấy được ví dụ di truyền/biến dị ở người."
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng được hiểu biết về bài học để nhận ra được các đặc điểm di truyền, biến dị trên cơ thể em. Giải thích được một số câu hỏi thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Các quy luật di truyền của Mendel",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về các quy luật di truyền của Mendel."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Tập hợp nhóm theo đúng yêu cầu, nhanh và đảm bảo trật tự. Xác định nội dung hợp tác nhóm, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được ý tưởng của Mendel là cơ sở cho những nghiên cứu về nhân tố di truyền (gene)."
+            },
+            {
+              "name": "+ Dựa vào thí nghiệm lai một cặp tính trạng, nêu được các thuật ngữ trong nghiên cứu các quy luật di truyền."
+            },
+            {
+              "name": "+ Phân biệt, sử dụng được một số kí hiệu trong nghiên cứu di truyền học."
+            },
+            {
+              "name": "+ Dựa vào công thức lai một cặp tính trạng và kết quả lai trong thí nghiệm của Mendel, phát biểu được quy luật phân li; giải thích được kết quả thí nghiệm theo Mendel."
+            },
+            {
+              "name": "+ Trình bày được thí nghiệm lai phân tích. Nêu được vai trò của phép lai phân tích."
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Nucleic acid và ứng dụng",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về nucleic acid và ứng dụng."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về nucleic acid và ứng dụng."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được khái niệm nucleic acid. Kể tên được các loại nucleic acid: DNA và RNA."
+            },
+            {
+              "name": "+ Nêu được chức năng của DNA trong việc lưu trữ, bảo quản, truyền đạt thông tin di truyền."
+            },
+            {
+              "name": "+ Nêu được khái niệm gene."
+            },
+            {
+              "name": "+ Nêu được sơ lược về tính đặc trưng cá thể của hệ gene và một số ứng dụng của phân tích DNA trong xác định huyết thống, truy tìm tội phạm,…"
+            },
+            {
+              "name": "+ Trình bày được RNA có cấu trúc 1 mạch, chứa 4 loại ribonucleotide."
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Đột biến gene",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân và của nhóm khi tìm hiểu về đột biến gene."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Tương tác tích cực với các thành viên trong nhóm để tìm hiểu về đột biến gene và ý nghĩa, tác hại của đột biến gene."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Chủ động đề ra kế hoạch, cách thức giải quyết vấn đề, cách thức xử lí các vấn đề trong học tập và thực tiễn liên quan đến đột biến gene."
+            }
+          ]
+        },
+        {
+          "name": "Bài 39: Quá trình tái bản, phiên mã và dịch mã",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về các quá trình tái bản DNA, phiên mã và dịch mã; mã di truyền."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm mã di truyền, mô tả các quá trình tái bản DNA, phiên mã và dịch mã; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm mã di truyền, mô tả các quá trình tái bản DNA, phiên mã và dịch mã; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Từ gene đến tính trạng",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về mối quan hệ giữa DNA – RNA – protein – tính trạng thông qua phiên mã, dịch mã và ý nghĩa di truyền của mối quan hệ này."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu mối quan hệ giữa DNA – RNA – protein – tính trạng thông qua phiên mã, dịch mã và ý nghĩa di truyền của mối quan hệ này, nêu được cơ sở của sự đa dạng về tính trạng của các loài; Hoạt động nhó…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu mối quan hệ giữa DNA – RNA – protein – tính trạng thông qua phiên mã, dịch mã và ý nghĩa di truyền của mối quan hệ này, nêu được cơ sở của sự đa dạng về tính trạng của các loài; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 41: Cấu trúc nhiễm sắc thể và đột biến nhiễm sắc thể",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về cấu trúc nhiễm sắc thể và các dạng đột biến nhiễm sắc thể."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm nhiễm sắc thể, bộ nhiễm sắc thể đơn bội và lưỡng bội; mô tả hình dạng, cấu trúc của nhiễm sắc thể và cách sắp xếp của gene trên nhiễm sắc thể; khái niệm đột biến nhiễm sắc thể. Hoạt…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm nhiễm sắc thể, bộ nhiễm sắc thể đơn bội và lưỡng bội; mô tả hình dạng, cấu trúc của nhiễm sắc thể và cách sắp xếp của gene trên nhiễm sắc thể; khái niệm đột biến nhiễm sắc thể. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 42: Thực hành: Quan sát tiêu bản nhiễm sắc thể",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân khi thực hiện các nhiệm vụ được GV yêu cầu trong giờ thực hành."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Chia sẻ và thực hiện đúng nhiệm vụ được phân công trong nhóm về việc quan sát tiêu bản nhiễm sắc thể."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng để giải quyết vấn đề liên quan trong thực tiễn và trong giải quyết các nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 43: Di truyền nhiễm sắc thể",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về quá trình nguyên phân, giảm phân, nhiễm sắc thể giới tính và nhiễm sắc thể thường, cơ chế xác định giới tính, sự phân hoá giới tính và di truyền liên kết."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm nguyên phân, giảm phân, nhiễm sắc thể thường, nhiễm sắc thể giới tính, di truyền liên kết; Trình bày ý nghĩa của nguyên phân, giảm phân và mối quan hệ giữa hai quá trình này, cơ chế…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm nguyên phân, giảm phân, nhiễm sắc thể thường, nhiễm sắc thể giới tính, di truyền liên kết; Trình bày ý nghĩa của nguyên phân, giảm phân và mối quan hệ giữa hai quá trình này, cơ chế biến dị tổ hợp; Nêu được một số ứng dụng của nguyên phân, giảm phân và di truyền liên kết; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 44: Di truyền học với con người",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về tính trạng ở người; Các tác nhân gây bệnh và tật di truyền ở người; Một số bệnh, tật và hội chứng di truyền ở người (tên và một số biểu hiện điển hình); Vai trò của di truyền học với hôn nhân; Tuổi kết h…",
+              "requirement": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về tính trạng ở người; Các tác nhân gây bệnh và tật di truyền ở người; Một số bệnh, tật và hội chứng di truyền ở người (tên và một số biểu hiện điển hình); Vai trò của di truyền học với hôn nhân; Tuổi kết hôn và một số bệnh di truyền ở địa phương."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày về các bệnh và tật di truyền ở người, vai trò của di truyền học với hôn nhân và trình bày được quan điểm về lựa chọn giới tính trong sinh sản ở người; Hoạt động nhóm một cách hiệu quả theo đú…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày về các bệnh và tật di truyền ở người, vai trò của di truyền học với hôn nhân và trình bày được quan điểm về lựa chọn giới tính trong sinh sản ở người; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 45: Ứng dụng công nghệ di truyền vào đời sống",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về ứng dụng công nghệ di truyền trong một số lĩnh vực của đời sống, một số vấn đề về đạo đức sinh học trong nghiên cứu và ứng dụng công nghệ di truyền, sản phẩm ứng dụng công nghệ di truyền tại địa phương."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày về ứng dụng công nghệ di truyền trong một số lĩnh vực của đời sống, một số vấn đề về đạo đức sinh học trong nghiên cứu và ứng dụng công nghệ di truyền, sản phẩm ứng dụng công nghệ di truyền t…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày về ứng dụng công nghệ di truyền trong một số lĩnh vực của đời sống, một số vấn đề về đạo đức sinh học trong nghiên cứu và ứng dụng công nghệ di truyền, sản phẩm ứng dụng công nghệ di truyền tại địa phương; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 11",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực phối hợp với các thành viên trong nhóm và các bạn trong lớp hoàn thành nội dung ôn tập chủ đề Di truyền."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Xác định đúng nội dung hợp tác nhóm, tích cực thực hiện các nhiệm vụ cá nhân trong ôn tập chủ đề; Đánh giá được kết quả của nhóm trong ôn tập chủ đề."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo; Đề xuất, phân tích, thiết kế được sơ đồ tư duy về các nội dung về di truyền học; Vận dụng linh hoạt các kiến thức, kĩ năng đã được học để giải quyết các vấn đề liên quan…",
+              "requirement": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo; Đề xuất, phân tích, thiết kế được sơ đồ tư duy về các nội dung về di truyền học; Vận dụng linh hoạt các kiến thức, kĩ năng đã được học để giải quyết các vấn đề liên quan trong học tập và cuộc sống."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 12: Tiến hóa",
+      "lessons": [
+        {
+          "name": "Bài 46: Khái niệm về tiến hoá và các hình thức chọn lọc",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về tiến hoá, vai trò của chọn lọc nhân tạo và chọn lọc tự nhiên trong quá trình tiến hoá của sinh vật."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu các khái niệm tiến hoá, chọn lọc nhân tạo và chọn lọc tự nhiên; Trình bày quá trình chọn lọc nhân tạo và chọn lọc tự nhiên đưa đến các dạng thích nghi ở sinh vật; Hoạt động nhóm một cách hiệu…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu các khái niệm tiến hoá, chọn lọc nhân tạo và chọn lọc tự nhiên; Trình bày quá trình chọn lọc nhân tạo và chọn lọc tự nhiên đưa đến các dạng thích nghi ở sinh vật; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 47: Cơ chế tiến hoá",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu quan điểm về cơ chế tiến hoá của Lamarck, Darwin và thuyết tiến hoá tổng hợp hiện đại."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để nêu quan điểm của Lamarck và của Darwin về cơ chế tiến hoá, trình bày một số luận điểm về tiến hoá theo quan niệm của thuyết tiến hoá tổng hợp hiện đại; Hoạt động nhóm một cách hiệu quả theo đúng yêu c…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để nêu quan điểm của Lamarck và của Darwin về cơ chế tiến hoá, trình bày một số luận điểm về tiến hoá theo quan niệm của thuyết tiến hoá tổng hợp hiện đại; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 48: Phát sinh và phát triển của sự sống trên Trái Đất",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về sự phát sinh và phát triển của sự sống trên Trái Đất."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày về sự phát triển của thế giới sinh vật trên Trái Đất, nguồn gốc xuất hiện của các nhóm sinh vật và sự phát sinh loài người; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày về sự phát triển của thế giới sinh vật trên Trái Đất, nguồn gốc xuất hiện của các nhóm sinh vật và sự phát sinh loài người; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 12",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực phối hợp với các thành viên trong nhóm và các bạn trong lớp hoàn thành nội dung ôn tập chủ đề Tiến hoá."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Xác định đúng nội dung hợp tác nhóm, tích cực thực hiện các nhiệm vụ cá nhân trong ôn tập chủ đề; Đánh giá được kết quả của nhóm trong ôn tập chủ đề."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo; Đề xuất, phân tích, thiết kế được sơ đồ tư duy về các nội dung tiến hoá; Vận dụng linh hoạt các kiến thức, kĩ năng đã được học để giải quyết các vấn đề liên quan trong họ…",
+              "requirement": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo; Đề xuất, phân tích, thiết kế được sơ đồ tư duy về các nội dung tiến hoá; Vận dụng linh hoạt các kiến thức, kĩ năng đã được học để giải quyết các vấn đề liên quan trong học tập và trong cuộc sống."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

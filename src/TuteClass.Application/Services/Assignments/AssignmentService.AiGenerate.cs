@@ -75,43 +75,16 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Mã buổi học không hợp lệ.", "INVALID_SESSION");
         }
 
-        var topics = (input.Topics ?? [])
-            .SelectMany(topic => (topic ?? string.Empty).Split(
-                [',', ';'],
-                StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
-            .Where(topic => topic.Length > 0)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToList();
-        if (topics.Count == 0)
-        {
-            throw new BadRequestException("Chủ đề không được để trống.", "INVALID_TOPICS");
-        }
+        var activeRows = AssignmentMatrixPlanner.ActiveRows(input.Matrix);
 
-        if (input.McqCount < 0 || input.EssayCount < 0 || input.TrueFalseCount < 0)
+        if (input.TextbookSeriesId == Guid.Empty)
         {
-            throw new BadRequestException("Số câu hỏi không hợp lệ.", "INVALID_QUESTION_COUNTS");
-        }
-
-        var questionCount = input.McqCount + input.EssayCount + input.TrueFalseCount;
-        if (questionCount is < 1 or > 50)
-        {
-            throw new BadRequestException("Tổng số câu phải từ 1 đến 50.", "INVALID_QUESTION_COUNTS");
+            throw new BadRequestException("Bộ sách không hợp lệ.", "INVALID_TEXTBOOK_SERIES");
         }
 
         if (input.TotalScore <= 0)
         {
             throw new BadRequestException("Tổng điểm phải lớn hơn 0.", "INVALID_TOTAL_SCORE");
-        }
-
-        var difficulty = input.DifficultyDistribution
-            ?? throw new BadRequestException("Phân bố độ khó không hợp lệ.", "INVALID_DIFFICULTY");
-        var difficultySum = difficulty.Easy + difficulty.Medium + difficulty.Hard;
-        if (difficulty.Easy < 0 || difficulty.Medium < 0 || difficulty.Hard < 0
-            || Math.Abs(difficultySum - 1.0) > 1e-4)
-        {
-            throw new BadRequestException(
-                "Phân bố độ khó phải không âm và tổng bằng 1.",
-                "INVALID_DIFFICULTY");
         }
 
         var subject = await subjectRepository.GetByIdAsync(input.SubjectId, cancellationToken);
@@ -143,6 +116,22 @@ public sealed partial class AssignmentService
         {
             throw new BadRequestException("Khối lớp không khớp với buổi học đã chọn.", "INVALID_GRADE");
         }
+
+        if (curriculumCatalog is null)
+        {
+            throw new InvalidOperationException("Curriculum catalog is not configured.");
+        }
+
+        var selection = await curriculumCatalog.ResolveKnowledgeAsync(
+            input.SubjectId,
+            inputGradeStorage,
+            input.TextbookSeriesId,
+            activeRows.Select(row => row.KnowledgeNodeId).ToList(),
+            cancellationToken);
+        var plan = AssignmentMatrixPlanner.Build(
+            activeRows,
+            selection.Items.ToDictionary(item => item.NodeId, item => item.Text));
+        var chapter = selection.Chapter;
 
         var bucket = storageOptions.Value.BucketName;
         if (string.IsNullOrWhiteSpace(bucket))
@@ -180,7 +169,6 @@ public sealed partial class AssignmentService
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         var outboxId = Guid.NewGuid();
-        var chapter = string.IsNullOrWhiteSpace(input.Chapter) ? null : input.Chapter.Trim();
         var aiCommand = new AssignmentGenerateAiCommand(
             SchemaVersion: AssignmentGenerateAiContract.SchemaVersion,
             MessageId: outboxId,
@@ -191,18 +179,21 @@ public sealed partial class AssignmentService
             Request: new AssignmentGenerateTeacherRequest(
                 Subject: subject.SubjectName,
                 Grade: (int)gradeLevel,
-                Topics: topics,
-                QuestionCount: questionCount,
+                Topics: plan.QuestionPlan.Select(slot => slot.Topic).Distinct().ToList(),
+                QuestionCount: plan.QuestionCount,
                 QuestionDistribution: new AssignmentGenerateQuestionDistribution(
-                    Mcq: input.McqCount,
-                    TrueFalse: input.TrueFalseCount,
-                    Essay: input.EssayCount),
+                    Mcq: plan.McqCount,
+                    TrueFalse: plan.TrueFalseCount,
+                    Essay: plan.EssayCount),
                 DifficultyDistribution: new AssignmentGenerateDifficultyDistribution(
-                    Easy: difficulty.Easy,
-                    Medium: difficulty.Medium,
-                    Hard: difficulty.Hard),
+                    Easy: plan.Easy,
+                    Medium: plan.Medium,
+                    Hard: plan.Hard),
                 TotalScore: input.TotalScore,
-                Chapter: chapter));
+                Chapter: string.IsNullOrWhiteSpace(chapter) ? null : chapter,
+                QuestionPlan: plan.QuestionPlan
+                    .Select(slot => new AssignmentGenerateQuestionPlanItem(slot.Topic, slot.QuestionType, slot.Difficulty))
+                    .ToList()));
 
         var outboxMessage = new OutboxMessage
         {
@@ -220,8 +211,8 @@ public sealed partial class AssignmentService
             "AI assignment generation job queued: JobId={JobId}, OutboxId={OutboxId}, Mcq={Mcq}, Essay={Essay}",
             job.JobId,
             outboxMessage.Id,
-            input.McqCount,
-            input.EssayCount);
+            plan.McqCount,
+            plan.EssayCount);
 
         return new StartAssignmentAiGenerateResultDto(
             JobId: job.JobId,

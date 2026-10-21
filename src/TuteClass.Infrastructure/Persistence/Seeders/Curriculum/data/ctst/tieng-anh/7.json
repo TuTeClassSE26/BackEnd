@@ -1,0 +1,656 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tieng-anh",
+  "grade": 7,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: My time",
+      "lessons": [
+        {
+          "name": "Unit 1 Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Vocabulary and Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Vocabulary and Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 CLIL",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 CLIL."
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Puzzles and games",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Puzzles and games."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Communication",
+      "lessons": [
+        {
+          "name": "Unit 2 Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Vocabulary and Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Vocabulary and Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Puzzles and games",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Puzzles and games."
+            }
+          ]
+        },
+        {
+          "name": "Progress review 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Progress review 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: The past",
+      "lessons": [
+        {
+          "name": "Unit 3 Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Vocabulary and Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Vocabulary and Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Puzzles and games",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Puzzles and games."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: In the picture",
+      "lessons": [
+        {
+          "name": "Unit 4 Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Vocabulary and Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Vocabulary and Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 CLIL",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 CLIL."
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Puzzles and games",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Puzzles and games."
+            }
+          ]
+        },
+        {
+          "name": "Progress review 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Progress review 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Achieve",
+      "lessons": [
+        {
+          "name": "Unit 5 Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Vocabulary and Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Vocabulary and Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 CLIL",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 CLIL."
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Puzzles and games",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Puzzles and games."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Survival",
+      "lessons": [
+        {
+          "name": "Unit 6 Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Vocabulary and Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Vocabulary and Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 CLIL",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 CLIL."
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Puzzles and games",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Puzzles and games."
+            }
+          ]
+        },
+        {
+          "name": "Progress review 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Progress review 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Music",
+      "lessons": [
+        {
+          "name": "Unit 7 Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Vocabulary and Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Vocabulary and Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Puzzles and games",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Puzzles and games."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: I believe I can fly",
+      "lessons": [
+        {
+          "name": "Unit 8 Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Vocabulary."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Reading."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Vocabulary and Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Vocabulary and Listening."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Language Focus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Language Focus."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Speaking."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Writing."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Culture."
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Puzzles and games",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Puzzles and games."
+            }
+          ]
+        },
+        {
+          "name": "Progress review 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Progress review 4."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

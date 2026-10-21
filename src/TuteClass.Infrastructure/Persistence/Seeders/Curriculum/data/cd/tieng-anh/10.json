@@ -1,0 +1,164 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 10,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: People",
+      "lessons": [
+        {
+          "name": "Unit 1: People",
+          "knowledge": [
+            {
+              "name": "Unit 1: People"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: A Day in the Life",
+      "lessons": [
+        {
+          "name": "Unit 2: A Day in the Life",
+          "knowledge": [
+            {
+              "name": "Unit 2: A Day in the Life"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Going Places",
+      "lessons": [
+        {
+          "name": "Unit 3: Going Places",
+          "knowledge": [
+            {
+              "name": "Unit 3: Going Places"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Food",
+      "lessons": [
+        {
+          "name": "Unit 4: Food",
+          "knowledge": [
+            {
+              "name": "Unit 4: Food"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Sports",
+      "lessons": [
+        {
+          "name": "Unit 5: Sports",
+          "knowledge": [
+            {
+              "name": "Unit 5: Sports"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Destinations",
+      "lessons": [
+        {
+          "name": "Unit 6: Destinations",
+          "knowledge": [
+            {
+              "name": "Unit 6: Destinations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Communication",
+      "lessons": [
+        {
+          "name": "Unit 7: Communication",
+          "knowledge": [
+            {
+              "name": "Unit 7: Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Making Plans",
+      "lessons": [
+        {
+          "name": "Unit 8: Making Plans",
+          "knowledge": [
+            {
+              "name": "Unit 8: Making Plans"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Types of Clothing",
+      "lessons": [
+        {
+          "name": "Unit 9: Types of Clothing",
+          "knowledge": [
+            {
+              "name": "Unit 9: Types of Clothing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Lifestyles",
+      "lessons": [
+        {
+          "name": "Unit 10: Lifestyles",
+          "knowledge": [
+            {
+              "name": "Unit 10: Lifestyles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: Achievements",
+      "lessons": [
+        {
+          "name": "Unit 11: Achievements",
+          "knowledge": [
+            {
+              "name": "Unit 11: Achievements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: Decisions",
+      "lessons": [
+        {
+          "name": "Unit 12: Decisions",
+          "knowledge": [
+            {
+              "name": "Unit 12: Decisions"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1357 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "toan",
+  "grade": 5,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chương 1: Ôn tập và bổ sung về số tự nhiên, phân số. Số thập phân",
+      "lessons": [
+        {
+          "name": "Bài 1: Ôn tập về số tự nhiên",
+          "knowledge": [
+            {
+              "name": "Củng cố các kĩ năng liên quan đến số tự nhiên và dãy số tự nhiên: Đọc, viết, so sánh, thứ tự, cấu tạo số, làm tròn số, …"
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ôn tập về các phép tính với số tự nhiên",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các phép tính cộng, trừ, nhân, chia các số tự nhiên; vận dụng được tính chất của phép tính để tính giá trị của biểu thức bằng cách thuận tiện; tìm được các thành phần chưa biết trong phép tính."
+            },
+            {
+              "name": "Giải quyết được vấn đề gắn với việc giải các bài toán có tới ba bước tính."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Ôn tập về giải toán",
+          "knowledge": [
+            {
+              "name": "Củng cố và hoàn thiện các kĩ năng: Giải quyết được vấn đề gắn với việc giải các bài toán có đến bốn bước tính liên quan đến các phép tính về số tự nhiên; liên quan đến quan hệ phụ thuộc trực tiếp và đơn giản: bài toán liên quan đến tìm số trung bình cộ…",
+              "requirement": "Củng cố và hoàn thiện các kĩ năng: Giải quyết được vấn đề gắn với việc giải các bài toán có đến bốn bước tính liên quan đến các phép tính về số tự nhiên; liên quan đến quan hệ phụ thuộc trực tiếp và đơn giản: bài toán liên quan đến tìm số trung bình cộng của hai số; tìm hai số khi biết tổng và hiệu của hai số đó; bài toán liên quan đến rút về đơn vị."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Ôn tập và bổ sung về phân số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và củng cố về phân số: Khái niệm ban đầu về phân số, tử số, mẫu số; đọc, viết được các phân số; áp dụng tính chất cơ bản của phân số để so sánh hai phân số, tìm hai phân số bằng nhau và rút gọn phân số."
+            },
+            {
+              "name": "Bổ sung: Thực hiện quy đồng hai phân số khác mẫu số bằng cách lấy mẫu số chung là tích của hai mẫu số."
+            },
+            {
+              "name": "Vận dụng để giải quyết vấn đề đơn giản liên quan đến các kiến thức, kĩ năng đã học về phân số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và bổ sung và các phép tính với phân số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và củng cố các kĩ năng tính toán với phân số: Thực hiện được phép cộng, phép trừ các phân số trong trường hợp có một mẫu số chia hết cho các mẫu số còn lại và phép nhân, phép chia phân số."
+            },
+            {
+              "name": "Bổ sung: Thực hiện được phép cộng, phép trừ hai phân số khác mẫu số bằng cách lấy mẫu số chung là tích của hai mẫu số."
+            },
+            {
+              "name": "Vận dụng tính chất phép tính để tính toán thuận tiện."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Giới thiệu về tỉ số",
+          "knowledge": [
+            {
+              "name": "Biết viết, đọc tỉ số của hai số tự nhiên."
+            },
+            {
+              "name": "Phát triển các năng lực toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Tìm hai số khi biết tổng và tỉ số của hai số đó",
+          "knowledge": [
+            {
+              "name": "Giải được bài toán “Tìm hai số khi biết tổng và tỉ số của hai số đó” và vận dụng giải quyết một số vấn đề thực tiễn đơn giản."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Tìm hai số khi biết hiệu và tỉ số của hai số đó",
+          "knowledge": [
+            {
+              "name": "Giải được bài toán “Tìm hai số khi biết hiệu và tỉ số của hai số đó” và vận dụng giải quyết một số vấn đề thực tiễn đơn giản."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Bài toán liên quan đến quan hệ phụ thuộc",
+          "knowledge": [
+            {
+              "name": "Củng cố các kĩ năng liên quan đến số tự nhiên và dãy số tự nhiên: Đọc, viết, so sánh, thứ tự, cấu tạo số, làm tròn số, …"
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Luyện tập",
+          "knowledge": [
+            {
+              "name": "Luyện tập, củng cố các kĩ năng giải bài toán liên quan đến quan hệ phụ thuộc."
+            },
+            {
+              "name": "Vận dụng giải quyết một số vấn đề thực tiễn đơn giản."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Hỗn số",
+          "knowledge": [
+            {
+              "name": "Nhận biết về hỗn số, biết đọc, viết hỗn số; vận dụng đọc, viết hỗn số trong thực tiễn."
+            },
+            {
+              "name": "Thực hiện được chuyển các hỗn số thành phân số."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Phân số thập phân",
+          "knowledge": [
+            {
+              "name": "Nhận biết về phân số thập phân, biết đọc, viết phân số thập phân."
+            },
+            {
+              "name": "Thực hiện viết được một phân số thành phân số thập phân."
+            },
+            {
+              "name": "Vận dụng được việc nhận biết phân số thập phân, viết một số phân số thành phân số thập phân để giải quyết một số tình huống."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Số thập phân",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm ban đầu về số thập phân; lập số, đọc viết số thập phân có hai chữ số, nhận biết hàng phần mười."
+            },
+            {
+              "name": "Viết được các phân số thập phân có mẫu số bằng 10 thành số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Số thập phân (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm ban đầu về số thập phân; lập số, đọc viết số thập phân có ba chữ số, nhận biết hàng phần mười, hàng phần trăm."
+            },
+            {
+              "name": "Viết được các phân số thập phân có mẫu số bằng 100 thành số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Số thập phân (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm ban đầu về số thập phân; lập số, đọc viết số thập phân có bốn chữ số, nhận biết hàng phần nghìn."
+            },
+            {
+              "name": "Viết được các phân số thập phân có mẫu số bằng 1 000 thành số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Số thập phân (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Củng cố các kĩ năng liên quan đến số tự nhiên và dãy số tự nhiên: Đọc, viết, so sánh, thứ tự, cấu tạo số, làm tròn số, …"
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Số thập phân bằng nhau",
+          "knowledge": [
+            {
+              "name": "Nhận biết các số thập phân bằng nhau; thực hiện được việc tìm các số thập phân bằng nhau."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: So sánh các số thập phân",
+          "knowledge": [
+            {
+              "name": "Nhận biết cách so sánh hai số thập phân; thực hiện được việc so sánh hai số thập phân; xác định số thập phân lớn nhất và số thập phân bé nhất; sắp xếp được thứ tự các số thập phân theo thứ tự từ bé đến lớn và ngược lại."
+            },
+            {
+              "name": "Vận dụng giải quyết các vấn đề đơn giản liên quan đến việc so sánh số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Làm tròn số thập phân",
+          "knowledge": [
+            {
+              "name": "Làm tròn được một số thập phân đến hàng đơn vị; hàng phần mười; hàng phần trăm."
+            },
+            {
+              "name": "Vận dụng giải quyết các vấn đề đơn giản liên quan đến làm tròn số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Ôn tập về các đơn vị đo diện tích đã học",
+          "knowledge": [
+            {
+              "name": "Thực hiện được việc chuyển đổi giữa các đơn vị đo diện tích đã học."
+            },
+            {
+              "name": "Vận dụng được việc chuyển đổi giữa các đơn vị đo diện tích đã học để giải quyết một số tình huống thực tế."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Héc-ta",
+          "knowledge": [
+            {
+              "name": "Nhận biết đơn vị đo diện tích héc-ta: biểu tượng, tên gọi, kí hiệu, quan hệ giữa héc-ta với mét vuông."
+            },
+            {
+              "name": "Đọc, viết các số đo theo đơn vị héc-ta."
+            },
+            {
+              "name": "Thực hiện được việc chuyển đổi, tính toán với các số đo theo đơn vị héc-ta."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến đơn vị đo diện tích."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Ki-lô-mét vuông",
+          "knowledge": [
+            {
+              "name": "Nhận biết đơn vị đo diện tích ki-lô-mét vuông: biểu tượng, tên gọi, kí hiệu, quan hệ giữa ki-lô-mét vuông với héc-ta, mét vuông."
+            },
+            {
+              "name": "Đọc, viết các số đo theo đơn vị ki-lô-mét vuông."
+            },
+            {
+              "name": "Thực hiện được việc chuyển đổi, tính toán với các số đo theo đơn vị ki-lô-mét vuông."
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến đơn vị đo diện tích."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Em ôn lại những gì đã học",
+          "knowledge": [
+            {
+              "name": "Ôn tập phân số, thực hiện quy đồng mẫu, so sánh phân số, thực hiện được các phép tính với phân số."
+            },
+            {
+              "name": "Ôn tập phân số thập phân, hỗn số."
+            },
+            {
+              "name": "Ôn tập cấu tạo số thập phân, viết, đọc số thập phân, viết số đo đại lượng thành số thập phân, so sánh, làm tròn số thập phân."
+            },
+            {
+              "name": "Ôn tập các bài toán: tổng – tỉ, hiệu - tỉ, bài toán liên quan đến quan hệ phụ thuộc."
+            },
+            {
+              "name": "Vận dụng giải quyết một số vấn đề liên quan đến thực tế."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Em vui học toán",
+          "knowledge": [
+            {
+              "name": "Nhận biết ý nghĩa của các chữ số trên mã bưu chính, biển số xe, mã vạch, số căn cước công dân."
+            },
+            {
+              "name": "Thực hành làm công cụ học số thập phân."
+            },
+            {
+              "name": "Vận dụng giải quyết một số vấn đề về số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Các phép tính với số thập phân",
+      "lessons": [
+        {
+          "name": "Bài 25: Cộng các số thập phân",
+          "knowledge": [
+            {
+              "name": "Thực hiện được việc đặt tính rồi tính phép cộng các số thập phân."
+            },
+            {
+              "name": "Vận dụng giải quyết một số bài toán thực tế liên quan đến phép cộng các số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Trừ các số thập phân",
+          "knowledge": [
+            {
+              "name": "Thực hiện được việc đặt tính rồi tính phép trừ các số thập phân."
+            },
+            {
+              "name": "Vận dụng giải quyết một số bài toán thực tế liên quan đến phép trừ các số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Luyện tập",
+          "knowledge": [
+            {
+              "name": "Thực hiện được thành thạo phép cộng, phép trừ các số thập phân; tính giá trị biểu thức với các số thập phân."
+            },
+            {
+              "name": "Vận dụng giải quyết một số bài toán thực tế liên quan đến phép cộng, phép trừ các số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Nhân một số thập phân với 10, 100, 1000, …",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép nhân nhẩm một số thập phân với 10, 100, 1 000, …"
+            },
+            {
+              "name": "Vận dụng vào giải quyết một số tình huống gắn với thực tế."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Nhân một số thập phân với một số tự nhiên",
+          "knowledge": [
+            {
+              "name": "Nhận biết cách đặt tính và thực hiện phép tính nhân một số thập phân với một số tự nhiên."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài toán thực tế liên quan đến phép nhân một số thập phân với một số tự nhiên."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Nhân một số thập phân với một số thập phân",
+          "knowledge": [
+            {
+              "name": "Nhận biết cách đặt tính và thực hiện phép tính nhân một số thập phân với một số thập phân."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài toán thực tế liên quan đến phép nhân một số thập phân với một số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Luyện tập",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép nhân hai số thập phân, nhân nhẩm một số thập phân với 10, 100, 1 000,....nhân nhẩm một số thập phân với 0,1; 0,01; 0,001,.."
+            },
+            {
+              "name": "Vận dụng giải quyết một số bài toán thực tế liên quan đến phép nhân hai số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Chia một số thập phân cho 10, 100, 1000, …",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép chia nhẩm một số thập phân cho 10, 100, 1000…"
+            },
+            {
+              "name": "Vận dụng vào giải quyết một số tình huống gắn với thực tế."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Chia một số thập phân cho một số tự nhiên",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép chia một số thập phân cho một số tự nhiên."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học để giải quyết một số vấn đề đơn giản liên quan đến phép chia một số thập phân cho một số tự nhiên."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Luyện tập",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng thực hành tính chia một số thập phân cho một số tự nhiên, trong đó có kĩ năng chia một số tự nhiên cho một số tự nhiên."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài toán thực tế liên quan đến phép chia một số thập phân cho một số tự nhiên."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Chia một số thập phân cho một số thập phân",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép chia một số thập phân cho một số thập phân."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học để giải quyết một số vấn đề đơn giản liên quan đến phép chia hai số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Luyện tập",
+          "knowledge": [
+            {
+              "name": "Củng cố một số kĩ năng liên quan đến phép chia số thập phân đã học, tính nhẩm, tính giá trị của biểu thức."
+            },
+            {
+              "name": "Thực hiện được phép chia một số thập phân cho 0,1; 0,01; 0,001; ...; phép chia một số tự nhiên cho một số thập phân."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học để giải quyết một số vấn đề đơn giản liên quan đến phép chia số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các phép tính với các số thập phân. Vận dụng được tính chất của các phép tính với số thập phân và quan hệ giữa các phép tính đó trong thực hành tính toán."
+            },
+            {
+              "name": "Vận dụng giải quyết vấn đề gắn với việc giải các bài toán (có một hoặc một vài bước tính) liên quan đến các phép tính với các số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Viết các số đo đại lượng dưới dạng số thập phân",
+          "knowledge": [
+            {
+              "name": "Nhận biết cách viết số đo đại lượng dưới dạng số thập phân."
+            },
+            {
+              "name": "Thực hiện được việc chuyển đổi đơn vị đo đại lượng bằng cách vận dụng mối quan hệ giữa các đơn vị đo đại lượng."
+            },
+            {
+              "name": "Vận dụng giải quyết vấn đề thực tiễn có liên quan đến các kiến thức trọng tâm nói trên."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 39: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép chia số thập phân."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài toán thực tế liên quan đến phép chia các số thập phân."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Tỉ số phần trăm",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ý nghĩa của tỉ số phần trăm."
+            },
+            {
+              "name": "Biểu diễn được tỉ số phần trăm dưới dạng phân số và biểu diễn phân số dưới dạng tỉ số phần trăm (trong một số trường hợp đơn giản)."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học để giải quyết một số vấn đề đơn giản liên quan đến tỉ số phần trăm."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 41: Tìm tỉ số phần trăm của hai số",
+          "knowledge": [
+            {
+              "name": "Tính được tỉ số phần trăm của hai số."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học để giải quyết một số vấn đề đơn giản liên quan đến tỉ số phần trăm của hai số."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 42: Tìm giá trị phần trăm của một số cho trước",
+          "knowledge": [
+            {
+              "name": "Tính được giá trị phần trăm của một số cho trước."
+            },
+            {
+              "name": "Nhận biết bài toán về tìm giá trị phần trăm của một số cho trước và giải được bài toán."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học về tìm giá trị phần trăm của một số cho trước để giải quyết một số tình huống đơn giản."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 43: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố các kiến thức và kĩ năng liên quan đến:"
+            },
+            {
+              "name": "+ Tỉ số phần trăm: Đọc, viết tỉ số phần trăm; viết số thập phân dưới dạng tỉ số phần trăm."
+            },
+            {
+              "name": "+ Tìm tỉ số phần trăm của hai số; giải được bài toán về tìm tỉ số phần trăm của hai số."
+            },
+            {
+              "name": "+ Tìm giá trị phần trăm của một số cho trước; giải được bài toán về tìm tỉ số phần trăm của một số cho trước."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 44: Sử dụng máy tính cầm tay",
+          "knowledge": [
+            {
+              "name": "Làm quen với việc sử dụng máy tính cầm tay để thực hiện các phép tính cộng, trừ, nhân, chia các số tự nhiên; tính tỉ số phần trăm của hai số; tính giá trị phần trăm của một số cho trước."
+            },
+            {
+              "name": "Vận dụng giải quyết vấn đề thực tiễn có sự hỗ trợ của máy tính cầm tay để tính toán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 45: Tỉ lệ bȧn đồ",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ý nghĩa của tỉ lệ bản đồ; đọc được tỉ lệ bản đồ; nhận biết được một số ứng dụng của tỉ lệ bản đồ trong thực tế."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học để giải quyết một số vấn đề đơn giản liên quan đến tỉ lệ bản đồ."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 46: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố các kiến thức, kĩ năng liên quan đến:"
+            },
+            {
+              "name": "+ Tỉ số phần trăm: Viết các số phân số thập phân, số thập phân dưới dạng tỉ số phần trăm; tìm tỉ số phần trăm của hai số; tìm giá trị phần trăm của một số cho trước."
+            },
+            {
+              "name": "+ Tỉ lệ bản đồ: Tìm chiều dài thật, chiều dài trên bản đồ, tỉ lệ bản đồ."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học để giải quyết một số vấn đề đơn giản liên quan đến giải bài toán liên quan đến tỉ số phần trăm; tỉ lệ bản đồ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 47: Em ôn lại những gì đã học",
+          "knowledge": [
+            {
+              "name": "Củng cố các kiến thức, kĩ năng liên quan đến:"
+            },
+            {
+              "name": "+ Phép tính với số thập phân: cộng, trừ, nhân, chia các số thập phân; tính nhẩm, tính nhanh các biểu thức."
+            },
+            {
+              "name": "+ Tỉ số phần trăm: viết các số phân số thập phân, số thập phân dưới dạng tỉ số phần trăm; tìm tỉ số phần trăm của hai số; tìm giá trị phần trăm của một số cho trước."
+            },
+            {
+              "name": "+ Sử dụng máy tính cầm tay."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học để giải quyết một số vấn đề đơn giản liên quan đến bài toán về tỉ số phần trăm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 48: Em vui học toán",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng đo đạc, tính toán chu vi, diện tích các hình đã học."
+            },
+            {
+              "name": "Vận dụng tỉ lệ bản đồ trong giải quyết tình huống thực tiễn liên quan đến vẽ sơ đồ một mặt bằng đơn giản."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 49: Ôn tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố các kĩ năng đọc, viết, so sánh, làm tròn được các số thập phân; viết các phân số thập phân dưới dạng số tự nhiên."
+            },
+            {
+              "name": "Củng cố các kĩ năng thực hiện các phép tính với số thập phân."
+            },
+            {
+              "name": "Vận dụng các kiến thức, kĩ năng đã học về phép tính với số thập phân; tỉ số phần trăm để giải quyết một số vấn đề đơn giản."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Hình học và đo lường",
+      "lessons": [
+        {
+          "name": "Bài 50: Hình tam giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết, mô tả đặc điểm, tên gọi của các hình tam giác (tam giác nhọn, tam giác vuông, tam giác tù, tam giác đều)."
+            },
+            {
+              "name": "Vẽ và xác định được đường cao của tam giác."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 51: Diện tích hình tam giác",
+          "knowledge": [
+            {
+              "name": "Biết cách tính diện tích hình tam giác và vận dụng được công thức tính diện tích hình tam giác trong một số trường hợp cụ thể có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 52: Hình thang",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hình thang và một số yếu tố (đặc điểm) của hình thang."
+            },
+            {
+              "name": "Thực hành vẽ hình thang trong một số trường hợp đơn giản."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 53: Diện tích hình thang",
+          "knowledge": [
+            {
+              "name": "Nhận biết cách tính diện tích hình thang và vận dụng được công thức tính diện tích hình thang trong một số tình huống cụ thể có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 54: Hình tròn. Đường tròn",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đường tròn, hình tròn và các yếu tố như tâm, bán kính, đường kính."
+            },
+            {
+              "name": "Sử dụng được compa để vẽ đường tròn."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 55: Chu vi hình tròn",
+          "knowledge": [
+            {
+              "name": "Nhận biết cách tính chu vi hình tròn và vận dụng được để tính chu vi hình tròn trong một số tình huống cụ thể có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 56: Diện tích hình tròn",
+          "knowledge": [
+            {
+              "name": "Nhận biết cách tính diện tích hình tròn và vận dụng được trong một số tình huống cụ thể có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 57: Luyện tập về tính diện tích",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng tính diện tích các hình đã học như hình chữ nhật, hình vuông, hình tam giác, hình thang, hình tròn."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài toán thực tế có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 58: Hình hộp chữ nhật. Hình lập phương. Hình trụ",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số yếu tố cơ bản như đỉnh, cạnh, mặt, mặt đáy, mặt bên, mặt đối diện của hình hộp chữ nhật, hình lập phương."
+            },
+            {
+              "name": "Nhận biết được mặt đáy của hình trụ."
+            },
+            {
+              "name": "Nhận biết được nét khuất, nét thấy trong hình biểu diễn của hình hộp chữ nhật, hình lập phương."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 59: Hình khai triển của hình hộp chữ nhật, hình lập phương, hình trụ",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hình khai triển của hình hộp chữ nhật, hình lập phương và hình trụ."
+            },
+            {
+              "name": "Thực hành, vận dụng trong một số tình huống cụ thể."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 60: Diện tích xung quanh, diện tích toàn phần của hình hộp chữ nhật và hình lập phương",
+          "knowledge": [
+            {
+              "name": "Xác định được diện tích xung quanh, diện tích toàn phần của hình hộp chữ nhật và hình lập phương."
+            },
+            {
+              "name": "Nhận biết và tính được diện tích xung quanh, diện tích toàn phần của hình hộp chữ nhật và hình lập phương."
+            },
+            {
+              "name": "Thực hành, vận dụng trong một số tình huống cụ thể có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 61: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng tính diện tích xung quanh, diện tích toàn phần của hình hộp chữ nhật và hình lập phương."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài tập có yêu cầu tổng hợp và một số bài toán thực tế có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 62: Thể tích của một hình",
+          "knowledge": [
+            {
+              "name": "Nhận biết về thể tích của một hình khối (có thể hình dung như là “sự chiếm chỗ trong không gian” của hình đó)."
+            },
+            {
+              "name": "Nhận biết về số đo thể tích của một hình."
+            },
+            {
+              "name": "Thực hành đo thể tích của một số hình khối với việc sử dụng đơn vị đo quy ước."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 63: Xăng-ti-mét khối. Đề-xi-mét khối",
+          "knowledge": [
+            {
+              "name": "Nhận biết biểu tượng của xăng-ti-mét khối, đề-xi-mét khối."
+            },
+            {
+              "name": "Đọc, viết đúng tên, kí hiệu, các số đo với các đơn vị đo là xăng-ti-mét khối, đề-xi-mét khối."
+            },
+            {
+              "name": "Nhận biết mối quan hệ giữa xăng-ti-mét khối và đề-xi-mét khối."
+            },
+            {
+              "name": "Giải quyết được một số tình huống thực tế có liên quan đến xăng-ti-mét khối và đề -xi-mét khối."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 64: Mét khối",
+          "knowledge": [
+            {
+              "name": "Nhận biết biểu tượng của mét khối."
+            },
+            {
+              "name": "Đọc, viết đúng tên, kí hiệu, các số đo với đơn vị đo là mét khối."
+            },
+            {
+              "name": "Nhận biết mối quan hệ giữa mét khối, đề-xi-mét khối và xăng-ti-mét khối."
+            },
+            {
+              "name": "Giải quyết được một số tình huống thực tế có liên quan đến mét khối, đề-xi-mét khối và xăng-ti-mét khối."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 65: Thể tích hình hộp chữ nhật, hình lập phương",
+          "knowledge": [
+            {
+              "name": "Nhận biết được thể tích của hình hộp chữ nhật và hình lập phương."
+            },
+            {
+              "name": "Nhận biết và tính được thể tích của hình hộp chữ nhật và hình lập phương."
+            },
+            {
+              "name": "Thực hành, vận dụng trong một số tình huống cụ thể có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 66: Luyện tập",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng tính thể tích hình hộp chữ nhật và hình lập phương."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài toán thực tế có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 67: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng tính diện tích hình tam giác, hình thang, hình tròn; diện tích và thể tích của hình hộp chữ nhật, hình lập phương."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài toán thực tế có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 68: Ôn tập về các đơn vị đo thời gian",
+          "knowledge": [
+            {
+              "name": "Ôn lại một số đơn vị đo thời gian thông dụng đã học và mối quan hệ giữa các đơn vị đó, chẳng hạn như: thế kỉ và năm; năm và tháng; năm và ngày; số ngày trong các tháng; ngày và giờ; giờ và phút; phút và giây."
+            },
+            {
+              "name": "Chuyển đổi được các đơn vị đo thời gian bằng cách vận dụng mối quan hệ giữa các số đo đại lượng."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 69: Cộng số đo thời gian. Trừ số đo thời gian",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép tính cộng, trừ số đo thời gian."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài toán thực tế liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 70: Nhân số đo thời gian với một số. Chia số đo thời gian cho một số",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép tính nhân (chia) số đo thời gian với (cho) một số."
+            },
+            {
+              "name": "Vận dụng giải quyết được một số bài toán thực tế liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 71: Luyện tập",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng chuyển đổi, tính toán với các số đo thời gian và các phép tính về số đo thời gian đã học."
+            },
+            {
+              "name": "Vận dụng giải quyết vấn đề đo lường, tính toán, ước lượng trong một số tình huống thực tế đơn giản có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 72: Vận tốc",
+          "knowledge": [
+            {
+              "name": "Nhận biết được vận tốc của một chuyển động đều (vận tốc trung bình); tên gọi, kí hiệu của một số đơn vị đo vận tốc: km/h, m/s, m/phút."
+            },
+            {
+              "name": "Tính được vận tốc của một chuyển động."
+            },
+            {
+              "name": "Giải quyết được một số tình huống thực tế có liên quan đến vận tốc."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 73: Luyện tập",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng tính vận tốc của một chuyển động đều. Thực hành tính vận tốc theo các đơn vị đo khác nhau."
+            },
+            {
+              "name": "Vận dụng giải quyết vấn đề trong một số tình huống thực tế đơn giản có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 74: Quãng đường, thời gian trong chuyển động đều",
+          "knowledge": [
+            {
+              "name": "Tính được quãng đường, thời gian trong một chuyển động đều."
+            },
+            {
+              "name": "Giải quyết được một số tình huống thực tế có liên quan đến vận tốc, quãng đường, thời gian trong một chuyển động đều."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 75: Luyện tập",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng tính quãng đường, thời gian trong một chuyển động đều."
+            },
+            {
+              "name": "Vận dụng giải quyết vấn đề trong một số tình huống thực tế đơn giản có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 76: Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Rèn kĩ năng tính vận tốc, quãng đường, thời gian trong một chuyển động đều."
+            },
+            {
+              "name": "Vận dụng giải quyết vấn đề trong một số tình huống thực tế đơn giản có liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 77: Em ôn lại những gì đã học",
+          "knowledge": [
+            {
+              "name": "Nhận dạng được hình thang, hình tròn, một số loại hình tam giác như tam giác nhọn, tam giác vuông, tam giác tù, tam giác đều, hình khai triển của hình hộp chữ nhật, hình lập phương, hình trụ; diện tích xung quanh và diện tích toàn phần, thể tích của hì…",
+              "requirement": "Nhận dạng được hình thang, hình tròn, một số loại hình tam giác như tam giác nhọn, tam giác vuông, tam giác tù, tam giác đều, hình khai triển của hình hộp chữ nhật, hình lập phương, hình trụ; diện tích xung quanh và diện tích toàn phần, thể tích của hình hộp chữ nhật, hình lập phương. Vẽ được đường tròn có tâm và độ dài bán kính hoặc đường kính cho trước."
+            },
+            {
+              "name": "Nhận biết, chuyển đổi, tính toán với các đơn vị đo diện tích, thể tích, khối lượng, thời gian, vận tốc."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng về hình học và đo lường để tính toán, ước lượng giải quyết vấn đề trong cuộc sống."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 78: Em vui học Toán",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng nhận dạng các hình đã học như: hình vuông, hình tròn, hình tam giác, hình chữ nhật, hình bình hành, hình thoi, hình thang."
+            },
+            {
+              "name": "Thực hành lắp ghép hình gắn với các hoạt động ghép hình bằng bộ xếp hình Tangram."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Thống kê và xác suất. Ôn tập cuối năm",
+      "lessons": [
+        {
+          "name": "Bài 79: Biểu đồ hình quạt tròn",
+          "knowledge": [
+            {
+              "name": "Nhận biết về biểu đồ quạt."
+            },
+            {
+              "name": "Đọc và mô tả được các số liệu ở dạng biểu đồ quạt tròn. Bước đầu biết phân tích số liệu cho trên biểu đồ quạt tròn."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 80: Một số cách biểu diễn số liệu thống kê",
+          "knowledge": [
+            {
+              "name": "Củng cố nhận biết về các công cụ biểu diễn số liệu thống kê đã được học."
+            },
+            {
+              "name": "Bước đầu biết sử dụng hợp lí các công cụ nói trên để biểu diễn số liệu thống kê."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 81: Mô tả số lần lặp lại của một kết quả có thể xảy ra trong một số trò chơi đơn giản",
+          "knowledge": [
+            {
+              "name": "Thực hành kiểm đếm số lần lặp lại của một số kết quả có thể xảy ra trong một số trò chơi đơn giản và viết tỉ số so sánh số lần xuất hiện của kết qảu xảy ra và tổng số lần thực hiện trò chơi đó."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 82: Ôn tập về số tự nhiên và các phép tính với số tự nhiên",
+          "knowledge": [
+            {
+              "name": "Củng cố và hoàn thiện các kĩ năng liên quan đến đọc số, viết số, cấu tạo số, so sánh số, dãy số tự nhiên, ước lượng, làm tròn số"
+            },
+            {
+              "name": "Vận dụng để giải quyết được một số vấn đề thực tiến liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 83: Ôn tập về phân số và các phép tính với phân số",
+          "knowledge": [
+            {
+              "name": "Củng cố và hoàn thiện các kĩ năng liên quan đến lập số, đọc, viết số thập phân, cấu tạo số thập phân; viết các số đo độ dài, khối lượng, dung tích, thời gian dưới dạng số thập phân và phân số thập phân; viết số thập phân thành tỉ số phầ trăm và ngược l…",
+              "requirement": "Củng cố và hoàn thiện các kĩ năng liên quan đến lập số, đọc, viết số thập phân, cấu tạo số thập phân; viết các số đo độ dài, khối lượng, dung tích, thời gian dưới dạng số thập phân và phân số thập phân; viết số thập phân thành tỉ số phầ trăm và ngược lại; so sánh, sắp thứ tự các số thập phân; làm tròn số thập phân."
+            },
+            {
+              "name": "Vận dụng để giải quyết được một số vấn đề thực tiến liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 84: Ôn tập về số thập phân và các phép tính với số thập phân",
+          "knowledge": [
+            {
+              "name": "Củng cố và hoàn thiện các kĩ năng liên quan đến lập số, đọc, viết số thập phân, cấu tạo số thập phân; viết các số đo độ dài, khối lượng, dung tích, thời gian dưới dạng số thập phân và phân số thập phân; viết số thập phân thành tỉ số phần trăm và ngược…",
+              "requirement": "Củng cố và hoàn thiện các kĩ năng liên quan đến lập số, đọc, viết số thập phân, cấu tạo số thập phân; viết các số đo độ dài, khối lượng, dung tích, thời gian dưới dạng số thập phân và phân số thập phân; viết số thập phân thành tỉ số phần trăm và ngược lại; so sánh, sắp thứ tự các số thập phân; làm tròn số thập phân."
+            },
+            {
+              "name": "Vận dụng để giải quyết được một số vấn đề thực tiến liên quan."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 85: Ôn tập về tỉ số, tỉ số phần trăm",
+          "knowledge": [
+            {
+              "name": "Xác lập được tỉ số, tỉ số phần trăm của hai đại lượng cùng loại."
+            },
+            {
+              "name": "Giải quyết được một số vấn đề gắn với việc giải các bài toán liên quan đến: tìm hai số khi biết tổng (hoặc hiệu) và tỉ số của hai số só; tìm tỉ số phần trăm của hai số; tìm giá trị phần trăm của một số cho trước."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 86: Ôn tập về hình học",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng, nhận dạng và gọi tên một số hình đã học, nhận biết hình thang, hình tròn, một số loại hình tam giác như tam giác nhọn, tam giác vuông, tam giác tù, tam giác đều."
+            },
+            {
+              "name": "Nhận biết được hình khai triển của hình lập phương, hình hộp chữ nhật và hình trụ."
+            },
+            {
+              "name": "Vẽ được đường tròn có tâm và độ dài bán kính hoặc đường kính cho trước."
+            },
+            {
+              "name": "Giải quyết được một số vấn đề về đo, vẽ, lắp ghép, tạo hình với một số hình phẳng và hình khối đã học, liên quan đến ứng dụng của hình học trong thực tiễn."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 87: Ôn tập về đo lường",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng chuyển dổi, tính toán các đơn vị đo diện tích, thể tích, khối lượng, thời gian."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng về đo lường để tính toán, ước lượng, giải quyết vấn đề trong cuộc sống."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 88: Ôn tập về một số yếu tố thống kê và xác suất",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng đọc và nhận xét thông tin trên một số công cụ biểu diễn số liệu thống kê đã được học (biểu đồ cột, biểu đồ hình quạt tròn, bảng thống kê số liệu)"
+            },
+            {
+              "name": "Củng cố kĩ năng kiểm đếm kết quả xuất hiện của hiện tượng ngẫu nhiên đó với tổng số lần thực hiện."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 89: Em ôn lại những gì đã học",
+          "knowledge": [
+            {
+              "name": "Đọc và mô tả được các số liệu ở dạng bảng thống kê số liệu, biểu đồ hình cột, biểu đồ hình quạt."
+            },
+            {
+              "name": "Sắp xếp được số liệu vào biểu đồ hình quạt tròn."
+            },
+            {
+              "name": "Sử dụng được tỉ số để mô tả số lần lặp lại của một khả năng xảy ra (nhiều lần) của một sự kiện trong một thí nghiệm so với tổng số lần thực hiện thí nghiệm những trường hợp đơn giản."
+            },
+            {
+              "name": "Vận dụng các kiến thức đã học để giải quyết vấn đề thực tế."
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 90: Em vui học Toán",
+          "knowledge": [
+            {
+              "name": "Thực hiện thu thập, phân tích, biểu diễn các số liệu thống kê (thông qua một số tình huống đơn giản gắn với những vấn đề phát triển kinh tế xã hội)"
+            },
+            {
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 91: Ôn tập chung",
+          "knowledge": [
+            {
+              "name": "Củng cố kiến thức toàn bộ chương."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

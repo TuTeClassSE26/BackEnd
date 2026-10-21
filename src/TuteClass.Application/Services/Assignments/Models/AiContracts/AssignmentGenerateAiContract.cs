@@ -38,7 +38,13 @@ public sealed record AssignmentGenerateTeacherRequest(
     [property: JsonPropertyName("questionDistribution")] AssignmentGenerateQuestionDistribution QuestionDistribution,
     [property: JsonPropertyName("difficultyDistribution")] AssignmentGenerateDifficultyDistribution DifficultyDistribution,
     [property: JsonPropertyName("totalScore")] decimal TotalScore,
-    [property: JsonPropertyName("chapter")] string? Chapter = null);
+    [property: JsonPropertyName("chapter")] string? Chapter = null,
+    [property: JsonPropertyName("questionPlan")] IReadOnlyList<AssignmentGenerateQuestionPlanItem>? QuestionPlan = null);
+
+public sealed record AssignmentGenerateQuestionPlanItem(
+    [property: JsonPropertyName("topic")] string Topic,
+    [property: JsonPropertyName("questionType")] string QuestionType,
+    [property: JsonPropertyName("difficulty")] string Difficulty);
 
 public sealed record AssignmentGenerateQuestionDistribution(
     [property: JsonPropertyName("mcq")] int Mcq,

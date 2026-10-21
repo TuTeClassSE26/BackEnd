@@ -1,0 +1,224 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "lich-su",
+  "grade": 10,
+  "programLabel": "Lịch sử",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Lịch Sử và sử học",
+      "lessons": [
+        {
+          "name": "Bài 1: Hiện thực lịch sử và nhận thức lịch sử",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm lịch sử; phân biệt được hiện thực lịch sử và nhận thức lịch sử thông qua ví dụ cụ thể."
+            },
+            {
+              "name": "Giải thích được khái niệm Sử học."
+            },
+            {
+              "name": "Nêu được chức năng nhiệm vụ và một số nguyên tắc cơ bản của Sử học"
+            },
+            {
+              "name": "Nêu được một số phương pháp cơ bản của Sử học thông qua các bài tập cụ thể (ở mức độ đơn giản)"
+            },
+            {
+              "name": "Phân biệt được các nguồn sử liệu, biết cách sưu tầm, thu thập, xử lí thông tin, sử liệu để học tập, khám phá lịch sử."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tri thức lịch sử và cuộc sống",
+          "knowledge": [
+            {
+              "name": "Nêu được vai trò và ý nghĩa của tri thức lịch sử đối với đời sống của cá nhân và xã hội hiện đại thông qua ví dụ cụ thể"
+            },
+            {
+              "name": "Gi ải thích được sự cần thiết phải học tập lịch sử suốt đời."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Vai trò của sử học",
+      "lessons": [
+        {
+          "name": "Bài 3: Sử học với các lĩnh vực khoa học khác",
+          "knowledge": [
+            {
+              "name": "Giải thích được Sử học là một môn khoa học có tính liên ngành."
+            },
+            {
+              "name": "Phân tích được mối liên hệ giữa Sử học với các ngành khoa học xã hội và nhân văn khác."
+            },
+            {
+              "name": "Nêu được vai trò của các môn khoa học tự nhiên và công nghệ đối với nghiên cứu lịch sử"
+            },
+            {
+              "name": "Giải thích được sự hỗ trợ của Sử học đối với các ngành khoa học tự nhiên và công nhiên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Sử học với một số lĩnh vực, ngành hiện đại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Sử học với một số lĩnh vực, ngành hiện đại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Một số nền văn minh thế giới thời kì cổ - trung đại",
+      "lessons": [
+        {
+          "name": "Bài 5: Khái niệm văn minh",
+          "knowledge": [
+            {
+              "name": "Giải thích và phân biệt được khái niệm văn hóa và văn minh"
+            },
+            {
+              "name": "Trình bày được sự phát triển của các nền văn minh thế giới trên trục thời gian"
+            },
+            {
+              "name": "Giải thích, phân tích được cơ sở hình thành của các nền văn minh phương Đông"
+            },
+            {
+              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Ai Cập cổ đại, văn minh Trung Hoa và văn minh Ấn Độ thời kì cổ - trung đại."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Một số nền văn minh Phương Đông",
+          "knowledge": [
+            {
+              "name": "Giải thích được cơ sở hình thành văn minh Ai Cập cổ đại"
+            },
+            {
+              "name": "Nêu được ý nghĩa của những thành tựu chính của văn minh Ai Cập cổ đại."
+            },
+            {
+              "name": "Đánh giá được vai trò vị trí và cống hiến của văn minh Ai Cập cổ đại trong lịch sử văn minh thế giới"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Một số nền văn minh Phương Tây",
+          "knowledge": [
+            {
+              "name": "Trình bày được sự phát triển của các nền văn minh phương Tây thời kì cổ - trung đại"
+            },
+            {
+              "name": "Giải thích, phân tích được cơ sở hình thành của các nền văn minh phương Tây thời kì cổ - trung đại"
+            },
+            {
+              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Hy Lạp – La mã cổ đại và văn minh Tây Âu thời Phục hưng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Các cuộc cách mạng công nghiệp trong lịch sử thế giới",
+      "lessons": [
+        {
+          "name": "Bài 8: Cách mạng công nghiệp thời kì cận đại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Cách mạng công nghiệp thời kì cận đại."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Cách mạng công nghiệp thời kì hiện đại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Cách mạng công nghiệp thời kì hiện đại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Văn minh Đông Nam Á",
+      "lessons": [
+        {
+          "name": "Bài 10: Cơ sở hình thành văn minh Đông Nam Á thời kì cổ - trung đại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Cơ sở hình thành văn minh Đông Nam Á thời kì cổ - trung đại."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Hành trình phát triển và thành tựu của văn minh Đông Nam Á thời kì cổ - trung đại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Hành trình phát triển và thành tựu của văn minh Đông Nam Á thời kì cổ - trung đại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Một số nền văn minh trên đất nước Việt Nam (Trước năm 1858)",
+      "lessons": [
+        {
+          "name": "Bài 12: Văn minh Văn Lang - Âu Lạc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Văn minh Văn Lang - Âu Lạc."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Văn minh Chăm-pa, Văn minh Phù Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Văn minh Chăm-pa, Văn minh Phù Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Cơ sở hình thành và quá trình phát triển của văn minh Đại Việt",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Cơ sở hình thành và quá trình phát triển của văn minh Đại Việt."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Một số thành tựu của văn minh Đại Việt",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Một số thành tựu của văn minh Đại Việt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Cộng đồng các dân tộc Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 16: Các dân tộc trên đất nước Việt Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Các dân tộc trên đất nước Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Khối đại đoàn kết dân tộc trong lịch sử Việt Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Khối đại đoàn kết dân tộc trong lịch sử Việt Nam."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "sinh-hoc",
+  "grade": 8,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 7: Cơ thể người",
+      "lessons": [
+        {
+          "name": "Bài 27: Khái quát về cơ thể người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu khái quát về cơ thể người."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Thảo luận nhóm một cách có hiệu quả theo đúng yêu cầu của GV trong khi tìm hiểu khái quát về cơ thể người, vai trò chính của các cơ quan, hệ cơ quan trong cơ thể người, hợp tác đảm bảo các thành viên trong nhóm đều được tham gia v…",
+              "requirement": "Giao tiếp và hợp tác: Thảo luận nhóm một cách có hiệu quả theo đúng yêu cầu của GV trong khi tìm hiểu khái quát về cơ thể người, vai trò chính của các cơ quan, hệ cơ quan trong cơ thể người, hợp tác đảm bảo các thành viên trong nhóm đều được tham gia và trình bày."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên: Nêu được tên và vai trò chính của các cơ quan, hệ cơ quan trong cơ thể người."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát hình ảnh, liên hệ với cơ thể mình để nêu được các phần của cơ thể."
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức bài học vào thực tế để lập kế hoạch học tập, làm việc hợp lí và khoa học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Hệ vận động ở người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu về hệ vận động ở người."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Thảo luận nhóm một cách có hiệu quả theo đúng yêu cầu của GV trong khi tìm hiểu về sự phù hợp giữa cấu tạo và chức năng của hệ vận động; bảo vệ hệ vận động, hợp tác đảm bảo các thành viên trong nhóm đều được tham gia và trình bày."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập và thực hành."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được chức năng của hệ vận động ở người: Mô tả được cấu tạo sơ lược các cơ quan của hệ vận động. Phân tích được sự phù hợp giữa cấu tạo với chức năng của hệ vận động."
+            },
+            {
+              "name": "+ Liên hệ được kiến thức đòn bẩy vào hệ vận động."
+            },
+            {
+              "name": "+ Nêu được một số biện pháp bảo vệ các cơ quan của hệ vận động và cách phòng chống bệnh, tật liên quan đến hệ vận động, tác hại của bệnh loãng xương."
+            },
+            {
+              "name": "+ Nêu được ý nghĩa của tập thể dục, thể thao và lựa chọn được phương pháp luyện tập thể thao phù hợp."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Tìm hiểu được tình hình mắc các bệnh về hệ vận động trong trường học và khu dân cư. Thực hiện được các bước sơ cứu khi người khác bị gãy xương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Dinh dưỡng và tiêu hóa ở người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu về dinh dưỡng và tiêu hóa ở người."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Tương tác tích cực với các thành viên trong nhóm, sử dụng ngôn ngữ một cách khoa học để diễn đạt. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi th…",
+              "requirement": "Giao tiếp và hợp tác: Tương tác tích cực với các thành viên trong nhóm, sử dụng ngôn ngữ một cách khoa học để diễn đạt. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi thực hiện các nhiệm vụ được giao trong quá trình học tập."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập và thực hành."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được khái niệm dinh dưỡng, chất dinh dưỡng, mối quan hệ giữa dinh dưỡng và tiêu hóa."
+            },
+            {
+              "name": "+ Đọc và hiểu được ý nghĩa của các thông tin ghi trên nhãn hiệu bao bì thực phẩm và biết cách sử dụng thực phẩm đó một cách phù hợp."
+            },
+            {
+              "name": "+ Phân tích được các nguyên tắc lập khẩu phần ăn. Xây dựng được chế độ dinh dưỡng cho bản thân và những người trong gia đình."
+            },
+            {
+              "name": "+ Kể tên và nêu được chức năng của từng cơ quan trong hệ tiêu hóa. Phân tích được sự phối hợp các cơ quan thể hiện chức năng của cả hệ tiêu hóa."
+            },
+            {
+              "name": "+ Nêu được một số bệnh về đường tiêu hóa và biện pháp để phòng, chống các bệnh về tiêu hóa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Máu và hệ tuần hoàn ở người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu về máu và hệ tuần hoàn của cơ thể người."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Thảo luận nhóm một cách có hiệu quả theo đúng yêu cầu của GV trong khi tìm hiểu về miễn dịch, nhóm máu và truyền máu, đảm bảo các thành viên trong nhóm đều tham gia thảo luận và trình bày."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập và thực hành."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được chức năng của máu, các thành phần của máu và chức năng của mỗi thành phần."
+            },
+            {
+              "name": "+ Nêu được khái niệm miễn dịch, kháng nguyên, kháng thể. Trình bày được cơ chế miễn dịch trong cơ thể người. Giải thích được cơ chế phòng bệnh và cơ sở của tiêm vaccine phòng bệnh."
+            },
+            {
+              "name": "+ Nêu được khái niệm nhóm máu. Phân tích được vai trò của việc hiểu biết về nhóm máu trong thực tiễn."
+            },
+            {
+              "name": "+ Nêu được chức năng của hệ tuần hoàn. Kể được tên và chức năng của các cơ quan trong hệ tuần hoàn và sự phối hợp các cơ quan thể hiện chức năng của hệ tuần hoàn."
+            },
+            {
+              "name": "+ Nêu được một số bệnh về máu và hệ tuần hoàn để bảo vệ bản thân và gia đình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành về máu về hệ tuần hoàn",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân khi thực hiện các nhiệm vụ được GV yêu cầu trong giờ thực hành."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Chia sẻ và thực hiện được đúng nhiệm vụ được phân công trong nhóm để tiến hành các thí nghiệm."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Thực hiện được tình huống giả định cấp cứu người bị chảy máu, băng bó vết thương khi bị chảy nhiều máu."
+            },
+            {
+              "name": "+ Thực hiện được tình huống giả định cấp cứu người bị tai biến, đột quỵ."
+            },
+            {
+              "name": "+ Thực hiện được các bước đo huyết áp."
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Giải thích được một số câu hỏi thực tế liên quan đến bài học. Vận dụng được kiến thức bài thực hành để sơ cứu nếu gặp tình huống người gặp nạn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Hệ hô hấp ở người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về cấu tạo và chức năng của hệ hô hấp, các biện pháp bảo vệ hệ hô hấp. Tự lập và thực hiện được kế hoạch học tập, lựa chọn được các nguồn tài liệu học tập phù hợp."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để nêu cấu tạo và chức năng của hệ hô hấp; các biện pháp bảo vệ hệ hô hấp. Biết lắng nghe và có phản hồi tích cực trong giao tiếp, chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được chức năng của hệ hô hấp. Kể tên, nêu được chức năng và sự phối hợp các cơ quan của hệ hô hấp."
+            },
+            {
+              "name": "+ Nêu được một số bệnh về hô hấp và cách phòng chống. Trình bày được vai trò của việc chống ô nhiễm không khí liên quan đến các bệnh về hô hấp."
+            },
+            {
+              "name": "+ Tranh luận trong nhóm và đưa ra quan điểm nên hay không nên hút thuốc lá và kinh doanh thuốc lá. Thiết kế được áp phích tuyên tuyền không hút thuốc lá."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Điều tra được một số bệnh về đường hô hấp trong trường học hoặc tại địa phương, nêu được nguyên nhân và cách phòng tránh. Thực hiện được tình huống giả định hô hấp nhân tạo, cấp cứu người đuối nước."
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức bài học để bảo vệ sức khỏe bản thân và người thân trong gia đình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Môi trường trong cơ thể và hệ bài tiết ở người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tích cực thực hiện những công việc của bản thân trong học tập, tự đặt được mục tiêu học tập, chủ động tìm kiếm thông tin và sự hỗ trợ của người khác khi gặp khó khăn trong học tập."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Biết lắng nghe và có phản hồi tích cực trong giao tiếp, hiểu rõ nhiệm vụ của nhóm, đánh giá được khả năng của mình và tự nhận công việc phù hợp với bản thân khi thực hiện tìm hiểu về hệ bài tiết ở người."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đặt được các câu hỏi khác nhau về các vấn đề, đề xuất được các giải pháp giải quyết vấn đề liên quan đến bài học."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được khái niệm môi trường trong cơ thể, cân bằng môi trường trong và vai trò của sự duy trì ổn định môi trường trong cơ thể."
+            },
+            {
+              "name": "+ Nêu được chức năng của hệ bài tiết."
+            },
+            {
+              "name": "+ Trình bày được một số bệnh về hệ bài tiết và cách phòng chóng các bệnh đó."
+            },
+            {
+              "name": "+ Đọc và hiểu thông tin một ví dụ cụ thể về kết quả xét nghiệm nồng độ đường và uric acid trong máu."
+            },
+            {
+              "name": "+ Tìm hiểu được một số thành tựu ghép thận, chạy thận nhân tạo."
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Hệ thần kinh và các giác quan ở người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tự tìm hiểu về hệ thần kinh và các giác quan ở người. Lựa chọn được các nguồn tài liệu học tập phù hợp, tự nhận ra và điều chỉnh những hạn chế của bản thân trong quá trình học tập."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Tích cực trao đổi, tham gia hoạt động nhóm và sử dụng ngôn ngữ khoa học để diễn đạt các nội dung về hệ thần kinh và các giác quan ở người. Nhận xét được ưu điểm, thiếu sót của bản thân và các thành viên trong nhóm."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Hệ nội tiết ở người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân và nhóm khi tìm hiểu về các tuyến nội tiết trong cơ thể người; một số bệnh liên quan đến hệ nội tiết trong cơ thể."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Chủ động và gương mẫu hoàn thành phần việc được giao, góp ý điều chỉnh thúc đẩy hoạt động chung; biết lắng nghe và phản hồi tích cực trong khi tìm hiểu về chức năng của các tuyến nội tiết trong cơ thể người; một số bệnh liên quan…",
+              "requirement": "Giao tiếp và hợp tác: Chủ động và gương mẫu hoàn thành phần việc được giao, góp ý điều chỉnh thúc đẩy hoạt động chung; biết lắng nghe và phản hồi tích cực trong khi tìm hiểu về chức năng của các tuyến nội tiết trong cơ thể người; một số bệnh liên quan đến hệ nội tiết."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức học được về hệ nội tiết ở người để giải thích một số vấn đề xong thực tiễn; đề xuất được các biện pháp phòng tránh các bệnh về hệ nội tiết."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được tên và chức năng của các tuyến nội tiết."
+            },
+            {
+              "name": "+ Nêu được một số bệnh liên quan đến hệ nội tiết và cách phòng chống các bệnh đó."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Lập được kế hoạch và tiến hành điều tra một số bệnh vệ hệ nội tiết thường gặp ở địa phương, đề xuất các biện pháp phòng chống bệnh hệ nội tiết dựa theo gợi ý phiếu điều tra."
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụngđược hiểu biết về các tuyến nội tiết để đề xuất các biện pháp bảo vệ sức khỏe bản thân và người thân trong gia đình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Da và điều hòa thân nhiệt ở người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Lựa chọn được các nguồn tài liệu học tập phù hợp, chủ động, tích cực thực hiện những công việc của bản thân trong học tập để tìm hiểu về da và điều hoà thân nhiệt ở người."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Hiểu rõ nhiệm vụ của nhóm, tự nhận công việc phù hợp với bản thân, chủ động đề xuất mục đích hợp tác khi thực hiện nhiệm vụ; biết xác định những công việc có thể hoàn thành tốt nhất bằng hợp tác nhóm."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được cấu tạo sơ lược và chức năng của da; vai trò của da và hệ thần kinh trong điều hòa thân nhiệt."
+            },
+            {
+              "name": "+ Nêu được khái niệm thân nhiệt."
+            },
+            {
+              "name": "+ Nêu được vai trò và cơ chế duy trì thân nhiệt ổn định ở người."
+            },
+            {
+              "name": "+ Trình bày được một số phương pháp chống nóng, lạnh cho cơ thể. Nêu được một số biện pháp chống cảm nóng, cảm lạnh."
+            },
+            {
+              "name": "+ Trình bày được một số bệnh về da và vận dụng được hiểu biết về da để chăm sóc, bảo vệ, làm đẹp da an toàn."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Thực hành được cách đo thân nhiệt và nêu được ý nghĩa của việc đo thân nhiệt. Thực hiện được tình huống giả định cấp cứu khi bị cảm nóng hoặc cảm lạnh. Tìm hiểu được các bệnh về da trong trường học, khu dân cư hoặc một số thành tựu g…",
+              "requirement": "Tìm hiểu tự nhiên: Thực hành được cách đo thân nhiệt và nêu được ý nghĩa của việc đo thân nhiệt. Thực hiện được tình huống giả định cấp cứu khi bị cảm nóng hoặc cảm lạnh. Tìm hiểu được các bệnh về da trong trường học, khu dân cư hoặc một số thành tựu ghép da trong y học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Sinh sản ở người",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu về cấu tạo, chức năng của cơ quan sinh dục nam và nữ; hiện tượng thụ tinh thụ thai, hiện tượng kinh nguyệt và các biện pháp tránh thai; M…",
+              "requirement": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu về cấu tạo, chức năng của cơ quan sinh dục nam và nữ; hiện tượng thụ tinh thụ thai, hiện tượng kinh nguyệt và các biện pháp tránh thai; Một số bệnh lây qua đường sinh dục và biện pháp bảo vệ sức khỏe vị thành niên."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ một cách khoa học để diễn đạt, tương tác tích cực với các thành viên trong nhóm. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi th…",
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ một cách khoa học để diễn đạt, tương tác tích cực với các thành viên trong nhóm. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi thực hiện các nhiệm vụ được giao trong quá trình học tập."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 8: Sinh thái",
+      "lessons": [
+        {
+          "name": "Bài 38: Môi trường và các nhân tố sinh thái",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tự xác định mục tiêu học tập các nội dung về môi trường và các nhân tố sinh thái, chủ động tìm kiếm nguồn tài liệu liên quan đến nội dung bài học để tự học."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt dưới dạng viết và nói về các nội dung của bài học; Lắng nghe, phản hồi và tranh biện về nội dung được giao trong hoạt động nhóm và trong tập thể lớp."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng đã học về môi trường và các nhân tố sinh thái để ứng dụng vào trồng trọt và thực tiễn."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được khái niệm môi trường sống của sinh vật."
+            },
+            {
+              "name": "+ Phân biệt được bốn môi trường sống chủ yếu: môi trường trên cạn, môi trường dưới nước, môi trường trong đất và môi trường sinh vật."
+            },
+            {
+              "name": "+ Nêu được khái niệm nhân tố sinh thái. Phân biệt được nhân tố sinh thái hữu sinh và nhân tố sinh thái vô sinh."
+            },
+            {
+              "name": "+ Trình bày sơ lược được khái niệm về giới hạn sinh thái, lấy được ví dụ minh họa."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Lấy được ví dụ minh họa các môi trường sống của sinh vật. Lấy được ví dụ minh họa các nhân tố sinh thái và ảnh hưởng của nhân tố sinh thái lên đời sống sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 39: Quần thể sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tự đặt được mục tiêu học tập; chủ động tích cực thực hiện những công việc của bản thân để tìm hiểu về quần thể sinh vật. Lựa chọn được các nguồn tài liệu học tập phù hợp, ghi chú bài giảng của GV theo các ý chính."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Hiểu rõ nhiệm vụ của nhóm, hoàn thành đúng nhiệm vụ được giao trong các hoạt động chung, biết lắng nghe và có phản hồi tích cực trong giao tiếp khi tìm hiểu về các đặc trưng cơ bản của quần thể."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Biết phối hợp với bạn vè làm việc nhóm, tư duy logic, sáng tạo khi giải quyết vấn đề."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Phát biểu được khái niệm quần thể sinh vật."
+            },
+            {
+              "name": "+ Nêu được các đặc trưng cơ bản của quần thể sinh vật và lấy được ví dụ minh họa"
+            },
+            {
+              "name": "+ Nêu được một số biện pháp bảo vệ quần thể."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Tìm hiểu được được một số biện pháp bảo vệ quần thể."
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về quần thể và các đặc trưng cơ bản của quần thể để giải thích một số vấn đề thực tiễn, đề xuất các biện pháp bảo vệ các quần thể trong tự nhiên và quần thể có nguy cơ bị tuyệt chủng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Quần xã sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Xác định được mục tiêu học tập các nội dung về quần xã sinh vật sinh vật, chủ động tìm kiếm nguổn tài liệu liên quan đến nội dung bài học để tự học, tự nghiên cứu; Chủ động, tích cực tìm hiểu về khái niệm quần xã sinh vật, cho ví dụ m…",
+              "requirement": "Tự chủ và tự học: Xác định được mục tiêu học tập các nội dung về quần xã sinh vật sinh vật, chủ động tìm kiếm nguổn tài liệu liên quan đến nội dung bài học để tự học, tự nghiên cứu; Chủ động, tích cực tìm hiểu về khái niệm quần xã sinh vật, cho ví dụ minh họa, các đặc trưng cơ bản của quần xã sinh vật."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt dưới dạng viết và nói vể các nội dung của bài học; Lắng nghe, phản hổi và tranh biện vể nội dung được giao trong hoạt động nhóm và trong tập thể lớp."
+            },
+            {
+              "name": "Giải quyết vấn để và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng đã học về quần xã sinh vật để giải thích và vận dụng hiểu biết để nêu một số biện pháp bảo vệ đa dạng sinh học trong quần xã."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Phát biểu được khái niệm quần xã sinh vật."
+            },
+            {
+              "name": "+ Nêu được một số đặc điểm cơ bản của quần xã (đặc điểm về độ đa dạng: số lượng loài và số cá thể của mỗi loài; đặc điểm về thành phần loài: loài ưu thế, loài đặc trưng). Lấy ví dụ minh họa."
+            },
+            {
+              "name": "+ Nêu được một số biện pháp bảo vệ đa dạng sinh học trong quần xã."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát hình lấy ví dụ minh họa về một quần xã sinh vật, phân tích các đặc trưng cơ bản về độ đa dạng và thành phần loài của quần xã"
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Đề xuất các biện pháp bảo vệ đa dạng sinh học trong quần xã."
+            }
+          ]
+        },
+        {
+          "name": "Bài 41: Hệ sinh thái",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện những công việc của bản thân trong học tập để tìm hiểu về hệ sinh thái. Tự lập và thực hiện được kế hoạch học tập, nhận ra và điều chỉnh được những hạn chế của bản thân khi được GV và bạn bè góp ý."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng được ngôn ngữ khoa học, hình ảnh để trình bày thông tin, ý tưởng và thảo luận những vấn đề trong bài học. Hiểu rõ nhiệm vụ của nhóm, chủ động hoàn thành phần việc được giao, khiên tốn học hỏi các thành viên trong nhóm."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Phát biểu được khái niệm hệ sinh thái. Lấy được ví dụ về các kiểu hệ sinh thái (hệ sinh thái trên cạn, hệ sinh thái nước mặn, hệ sinh thái nước ngọt)."
+            },
+            {
+              "name": "+ Nêu được khái niệm chuỗi, lưới thức ăn; sinh vật sản xuất, sinh vật tiêu thụ, sinh vật phân giải, tháp sinh thái. Lấy được ví dụ chuỗi thức ăn, lưới thức ăn trong quần xã."
+            },
+            {
+              "name": "+ Nêu được tầm quan trọng của việc bảo vệ một số hệ sinh thái điển hình của Việt Nam: các hệ sinh thái rừng, hệ sinh thái biển và ven biển, các hệ sinh thái nông nghiệp."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát sơ đồ vòng tuần hoàn của các chất trong hệ sinh thái, trình bày được khái quát quá trình trao đổi chất và chuyển hóa năng lượng trong hệ sinh thái. Thực hành: điều tra được thành phần quần xã sinh vật trong một hệ sinh thái"
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng các kiến thức đã học về hệ sinh thái để tuyên truyền cho mọi người các hành động nhằm bảo vệ hệ sinh thái."
+            }
+          ]
+        },
+        {
+          "name": "Bài 42: Cân bằng tự nhiên và bảo vệ môi trường",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tự học, lập và thực hiện được kế hoạch học tập, lựa chọn được các nguồn tài liệu học tập phù hợp. Chủ động, tích cực thực hiện những công việc của bản thân trong học tập khi tìm hiểu về cân bằng tự nhiên và bảo vệ môi trường."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Tổ chức hoạt động nhóm hiệu quả; sử dụng ngôn ngữ khoa học để diễn đạt về khái niệm cân bằng tự nhiên và phân tích được một số biện pháp bảo vệ, duy trì cân bằng tự nhiên, bảo vệ môi trường."
+            },
+            {
+              "name": "Giải quyết vấn để và sáng tạo: Giải quyết các vấn đề xảy ra trong quá trình thảo luận các nội dung về cân bằng tự nhiên, bảo vệ môi trường."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên:"
+            },
+            {
+              "name": "+ Nêu được khái niệm cân bằng tự nhiên. Trình bày được các nguyên nhân gây mất cân bằng tự nhiên và phân tích được một số biện pháp bảo vệ, duy trì cân bằng tự nhiên."
+            },
+            {
+              "name": "+ Trình bày được sự cần thiết phải bảo vệ động vật hoang dã, nhất là những loài có nguy cơ bị tuyệt chủng cần được bảo vệ theo Công ước quốc tế về buôn bán các loài động, thực vật hoang dã nguy cấp (CITES)."
+            },
+            {
+              "name": "+ Trình bày được tác động của con người đối với môi trường qua các thời kì phát triển xã hội; tác động của con người làm suy thoái môi trường tự nhiên; vai trò của con người trong bảo vệ và cải tạo môi trường tự nhiên."
+            },
+            {
+              "name": "+ Nêu được khái niệm ô nhiễm môi trường. Trình bày được sơ lược về một số nguyên nhân gây ô nhiễm môi trường và biện pháp hạn chế ô nhiễm môi trường."
+            },
+            {
+              "name": "+ Nêu được khái niệm khái quát về biến đổi khí hậu và một số biện pháp chủ yếu nhằm thích ứng với biến đổi khí hậu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 9: Sinh quyển",
+      "lessons": [
+        {
+          "name": "Bài 43: Khái quát về sinh quyển và các khu sinh học",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu về khái niệm sinh quyển và các khu sinh học chủ yếu."
+            },
+            {
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phát biểu khái niệm sinh quyển. Thảo luận nhóm một cách có hiệu quả theo đúng yêu cầu của GV trong khi tìm hiểu về các khu sinh học chủ yếu."
+            },
+            {
+              "name": "Giải quyết vấn để và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng đã được học để giải quyết các vấn để liên quan trong học tập và trong thực tiễn."
+            },
+            {
+              "name": "1.2. Năng lực khoa học tự nhiên"
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên: Nêu được khái niệm Sinh quyển.Nêu được đặc điểm chính của các khu sinh học."
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Tìm hiểu được các khu sinh học trên Trái Đất."
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng hiểu biết về sinh quyển, các khu sinh học chủ yếu trên Trái Đất để đề xuất các biện pháp bảo vệ sinh quyển."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

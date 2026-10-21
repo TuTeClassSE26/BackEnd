@@ -1,0 +1,675 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 12,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và xã hội tri thức",
+      "lessons": [
+        {
+          "name": "Bài A1: Giới thiệu Trí tuệ nhân tạo",
+          "knowledge": [
+            {
+              "name": "Giải thích được sơ lược về khái niệm Trí tuệ nhân tạo (AI – Artificial Intelligence)."
+            },
+            {
+              "name": "Nêu được ví dụ minh họa cho một ứng dụng điển hình của Trí tuệ nhân tạo như điều khiển tự động; chẩn đoán bệnh; nhận dạng chữ viết tay, nhân dạng giọng nói và khuôn mặt; trợ lí ảo;…."
+            }
+          ]
+        },
+        {
+          "name": "Bài A2: Trí tuệ nhân tạo và cuộc sống",
+          "knowledge": [
+            {
+              "name": "Chỉ ra được một số lĩnh vực của khoa học công nghệ và đời sống đã và đang phát triển mạnh mẽ dựa trên những thành tựu to lớn của AI."
+            },
+            {
+              "name": "Nêu được ví dụ một hệ thống AI có tri thức, có khả năng suy luận và khả năng học,…"
+            },
+            {
+              "name": "Nêu được một số cảnh báo về sự phát triển của AI trong tương lai."
+            }
+          ]
+        },
+        {
+          "name": "Bài A3: Thực hành kết nối thiết bị số với máy tính",
+          "knowledge": [
+            {
+              "name": "Kết nối máy tính với các thiết bị số thông dụng như điện thoại thông minh, ti vi có khả năng kết nối Internet."
+            }
+          ]
+        },
+        {
+          "name": "Bài A4: Thực hành kết nối thiết bị số với máy tính (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Kết nối máy tính với các thiết bị số thông dụng như vòng đeo tay thông minh, thiết bị thực tế ảo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và internet",
+      "lessons": [
+        {
+          "name": "Bài B1: Thiết bị và giao thức mạng",
+          "knowledge": [
+            {
+              "name": "Nêu được chức năng chính của một số thiết bị mạng thông dụng. Kết nối được các thiết bị đó với các máy tính (PC, Laptop,…)."
+            },
+            {
+              "name": "Mô tả sơ lược được vai trò và chức năng của giao thức mạng nói chung và giao thức TCP/IP nói riêng."
+            }
+          ]
+        },
+        {
+          "name": "Bài B2: Các chức năng mạng của hệ điều hành",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các chức năng mạng của hệ điều hành để chia sẻ các thiết bị dùng chung trong mạng, thư mục và tệp."
+            }
+          ]
+        },
+        {
+          "name": "Bài B3: Thực hành kết nối và sử dụng mạng trên thiết bị thông minh",
+          "knowledge": [
+            {
+              "name": "Kết nối được thiết bị thông minh vào mạng máy tính trong điều kiện phần cứng và phần mềm đã được chuẩn bị đầy đủ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài D1: Giao tiếp trong không gian mạng",
+          "knowledge": [
+            {
+              "name": "Phân tích được ưu và nhược điểm về giao tiếp trong không gian mạng qua các ví dụ cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài D2: Gìn giữ tính nhân văn trong không gian mạng",
+          "knowledge": [
+            {
+              "name": "Phân tích được tính nhân văn trong ứng xử ở một số tình huống tham gia không gian mạng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài E1: Tạo trang web, thiết lập giao diện và xem trước trang web",
+          "knowledge": [
+            {
+              "name": "Làm quen được với một số thành phần chính trong màn hình làm việc của phần mềm Google Sites."
+            },
+            {
+              "name": "Sử dụng được phần mềm Google Sites để tạo một trang web."
+            },
+            {
+              "name": "Tạo được trang web mới và có thể xem trang web trước khi xuất bản."
+            },
+            {
+              "name": "Sử dụng được công cụ Themes để tạo giao diện cho trang web."
+            },
+            {
+              "name": "Thực hiện được một số thao tác cơ bản như tạo trang web mới và xem trước trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài E2: Tạo, hiệu chỉnh trang web và thiết kế thanh điều hướng",
+          "knowledge": [
+            {
+              "name": "Tạo thêm trang web và thiết kế được thanh điều hướng."
+            },
+            {
+              "name": "Thực hiện được các thao tác trên trang web như: nhân bản trang web, đổi tên trang web, tạo các trang web con, ẩn trang web, xoá trang web, thay đổi vị trí trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài E3: Tạo văn bản, chèn hình ảnh và tạo chân trang",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các công cụ Text box, Images, Social links."
+            },
+            {
+              "name": "Biết chèn hộp văn bản, hình ảnh, các liên kết mạng xã hội vào trang web."
+            },
+            {
+              "name": "Thực hiện được một số thao tác hiệu chỉnh Section như chọn màu, nhân bản, xoá."
+            },
+            {
+              "name": "Tạo được chân trang cho trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài E4: Sử dụng Content Blocks, Button, Divider",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các công cụ Content Blocks, Button, Divider."
+            },
+            {
+              "name": "Thực hiện được các thao tác tạo đường phân chia cho trang, sử dụng được các mẫu thiết kế giao diện có sẵn để tạo nhanh các nội dung cho trang."
+            },
+            {
+              "name": "Tạo được nút bấm liên kết đến trang khác."
+            }
+          ]
+        },
+        {
+          "name": "Bài E5: Nhúng mã và tạo băng chuyền hình ảnh",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các công cụ Image carousel, Embed."
+            },
+            {
+              "name": "Thực hiện được các thao tác tạo chuyển động cho hình ảnh, nhúng trang, nhúng mã vào trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài E6: Chèn YouTube, Calendar, Drive và Collapsible group",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các công cụ YouTube, Calendar, Drive và Collapsible group."
+            },
+            {
+              "name": "Tạo được trang web nhúng Google Calendar, YouTube, Google Drive."
+            },
+            {
+              "name": "Tạo được trang web hiển thị dạng nội dung thu gọn."
+            }
+          ]
+        },
+        {
+          "name": "Bài E7: Sử dụng Map, Forms và các thiết lập trang web",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các công cụ Map, Forms."
+            },
+            {
+              "name": "Tạo được trang web hiển thị được bản đồ và biểu mẫu."
+            },
+            {
+              "name": "Biết cách chia sẻ, cộng tác, xem lịch sử thay đổi và tạo bản sao cho trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài E8: Hoàn thiện và xuất bản trang web",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các thao tác kiểm tra trước khi xuất bản trang web."
+            },
+            {
+              "name": "Thực hiện được các thao tác xuất bản và thiết lập xem trang web."
+            },
+            {
+              "name": "Thực hiện được các thao tác chỉnh sửa, thay đổi và xuất bản lại trang web."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài F1: HTML và trang web",
+          "knowledge": [
+            {
+              "name": "Hiểu và giải thích được cấu trúc của một trang web dưới dạng HTML."
+            }
+          ]
+        },
+        {
+          "name": "Bài F2: Tạo và định dạng trang web với các thẻ HTML",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các thẻ HTML để trình bày trang web."
+            },
+            {
+              "name": "Định dạng văn bản, phông chữ, tạo liên kết, danh sách."
+            }
+          ]
+        },
+        {
+          "name": "Bài F3: Tạo bảng và khung trong trang web với HTML",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các thẻ HTML để tạo bảng và khung."
+            }
+          ]
+        },
+        {
+          "name": "Bài F4: Thêm dữ liệu đa phương tiện vào trang web",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các thẻ HTML để thêm ảnh, video và âm thanh vào trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài F5: Tạo biểu mẫu trong trang web",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các thẻ HTML để tạo biểu mẫu trong trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài F6: Dự án tạo trang web",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các thẻ HTML để trình bày trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài F7: Giới thiệu CSS",
+          "knowledge": [
+            {
+              "name": "Biết được ngôn ngữ CSS."
+            },
+            {
+              "name": "Biết được các cách bổ sung mã lệnh CSS trong một trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài F8: Một số thuộc tính cơ bản của CSS",
+          "knowledge": [
+            {
+              "name": "Sử dụng được một số thuộc tính cơ bản của CSS như màu sắc, phông chữ, nền, đường viền, kích cỡ,…"
+            }
+          ]
+        },
+        {
+          "name": "Bài F9: Một số kĩ thuật định kiểu bằng vùng chọn trong CSS",
+          "knowledge": [
+            {
+              "name": "Sử dụng được các yếu tố của vùng chọn (selector) như class, id, tag,…"
+            }
+          ]
+        },
+        {
+          "name": "Bài F10: Định kiểu CSS cho siêu liên kết và danh sách",
+          "knowledge": [
+            {
+              "name": "Thực hiện được việc định kiểu CSS cho siêu liên kết và danh sách."
+            }
+          ]
+        },
+        {
+          "name": "Bài F11: Định kiểu CSS cho bảng và phần tử <div>",
+          "knowledge": [
+            {
+              "name": "Thực hiện được việc định kiểu CSS cho bảng và phần tử <div>."
+            }
+          ]
+        },
+        {
+          "name": "Bài F12: Định kiểu CSS cho biểu mẫu",
+          "knowledge": [
+            {
+              "name": "Thực hiện được việc định kiểu CSS cho biểu mẫu."
+            }
+          ]
+        },
+        {
+          "name": "Bài F13: Dự án tạo trang web (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Sử dụng được CSS để làm trang web đẹp, đa dạng và sinh động hơn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề G: Hướng nghiệp với tin học",
+      "lessons": [
+        {
+          "name": "Bài G1: Nhóm nghề dịch vụ thuộc ngành Công nghệ thông tin",
+          "knowledge": [
+            {
+              "name": "Trình bày được thông tin hướng nghiệp cho nhóm nghề dịch vụ thuộc ngành Công nghệ thông tin."
+            },
+            {
+              "name": "Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi ý kiến về những thông tin trên."
+            }
+          ]
+        },
+        {
+          "name": "Bài G2: Nhóm nghề quản trị thuộc ngành Công nghệ thông tin",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+            },
+            {
+              "name": "Thông tin hướng nghiệp nhóm nghề quản trị thuộc ngành Công nghệ thông tin."
+            },
+            {
+              "name": "Các kênh giao lưu, học tập và nhu cầu nhân lực của nhóm nghề quản trị."
+            }
+          ]
+        },
+        {
+          "name": "Bài G3: Một số nghề ứng dụng tin học và một số ngành thuộc lĩnh vực Công nghệ thông tin",
+          "knowledge": [
+            {
+              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+            },
+            {
+              "name": "Một số ngành nghề và lĩnh vực có sử dụng nhân lực công nghệ thông tin, vai trò và công việc của chuyên viên công nghệ thông tin trong một số ngành nghề."
+            },
+            {
+              "name": "Thông tin ngành đào tạo của một số cơ sở đào tạo Tin học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề A: Máy tính và xã hội tri thức",
+      "lessons": [
+        {
+          "name": "Bài A1: Giới thiệu Trí tuệ nhân tạo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài A1: Giới thiệu Trí tuệ nhân tạo."
+            }
+          ]
+        },
+        {
+          "name": "Bài A2: Trí tuệ nhân tạo và cuộc sống",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài A2: Trí tuệ nhân tạo và cuộc sống."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và internet",
+      "lessons": [
+        {
+          "name": "Bài B1: Thiết bị và giao thức mạng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài B1: Thiết bị và giao thức mạng."
+            }
+          ]
+        },
+        {
+          "name": "Bài B2: Các chức năng mạng của hệ điều hành",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài B2: Các chức năng mạng của hệ điều hành."
+            }
+          ]
+        },
+        {
+          "name": "Bài B3: Thực hành kết nối và sử dụng mạng trên thiết bị thông minh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài B3: Thực hành kết nối và sử dụng mạng trên thiết bị thông minh."
+            }
+          ]
+        },
+        {
+          "name": "Bài B4: Vai trò của các thiết bị mạng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài B4: Vai trò của các thiết bị mạng."
+            }
+          ]
+        },
+        {
+          "name": "Bài B5: Đường truyền hữu tuyến và vô tuyến",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài B5: Đường truyền hữu tuyến và vô tuyến."
+            }
+          ]
+        },
+        {
+          "name": "Bài B6: Thiết kế mạng nội bộ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài B6: Thiết kế mạng nội bộ."
+            }
+          ]
+        },
+        {
+          "name": "Bài B7: Thực hành thiết kế mạng nội bộ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài B7: Thực hành thiết kế mạng nội bộ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài D1: Giao tiếp trong không gian mạng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài D1: Giao tiếp trong không gian mạng."
+            }
+          ]
+        },
+        {
+          "name": "Bài D2: Gìn giữ tính nhân văn trong không gian mạng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài D2: Gìn giữ tính nhân văn trong không gian mạng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài F1: HTML và trang web",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F1: HTML và trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài F2: Tạo và định dạng trang web với các thẻ HTML",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F2: Tạo và định dạng trang web với các thẻ HTML."
+            }
+          ]
+        },
+        {
+          "name": "Bài F3: Tạo bảng và khung trong trang web với HTML",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F3: Tạo bảng và khung trong trang web với HTML."
+            }
+          ]
+        },
+        {
+          "name": "Bài F4: Thêm dữ liệu đa phương tiện vào trang web",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F4: Thêm dữ liệu đa phương tiện vào trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài F5: Tạo biểu mẫu trong trang web",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F5: Tạo biểu mẫu trong trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài F6: Dự án tạo trang web",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F6: Dự án tạo trang web."
+            }
+          ]
+        },
+        {
+          "name": "Bài F7: Giới thiệu CSS",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F7: Giới thiệu CSS."
+            }
+          ]
+        },
+        {
+          "name": "Bài F8: Một số thuộc tính cơ bản của CSS",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F8: Một số thuộc tính cơ bản của CSS."
+            }
+          ]
+        },
+        {
+          "name": "Bài F9: Một số kĩ thuật định kiểu bằng vùng chọn trong CSS",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F9: Một số kĩ thuật định kiểu bằng vùng chọn trong CSS."
+            }
+          ]
+        },
+        {
+          "name": "Bài F10: Định kiểu CSS cho siêu liên kết và danh sách",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F10: Định kiểu CSS cho siêu liên kết và danh sách."
+            }
+          ]
+        },
+        {
+          "name": "Bài F11: Định kiểu CSS cho bảng và phần tử <div>",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F11: Định kiểu CSS cho bảng và phần tử <div>."
+            }
+          ]
+        },
+        {
+          "name": "Bài F12: Định kiểu CSS cho biểu mẫu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F12: Định kiểu CSS cho biểu mẫu."
+            }
+          ]
+        },
+        {
+          "name": "Bài F13: Dự án tạo trang web (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F13: Dự án tạo trang web (tiếp theo)."
+            }
+          ]
+        },
+        {
+          "name": "Bài F14: Học máy",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F14: Học máy."
+            }
+          ]
+        },
+        {
+          "name": "Bài F15: Khoa học dữ liệu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F15: Khoa học dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài F16: Máy tính, thuật toán và Khoa học dữ liệu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F16: Máy tính, thuật toán và Khoa học dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài F17: Hoạt động trải nghiệm về Khoa học dữ liệu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F17: Hoạt động trải nghiệm về Khoa học dữ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài F18: Kĩ thuật mô phỏng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F18: Kĩ thuật mô phỏng."
+            }
+          ]
+        },
+        {
+          "name": "Bài F19. Sử dụng phần mềm mô phỏng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài F19. Sử dụng phần mềm mô phỏng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề G: Hướng nghiệp với tin học",
+      "lessons": [
+        {
+          "name": "Bài G1: Nhóm nghề dịch vụ thuộc ngành Công nghệ thông tin",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài G1: Nhóm nghề dịch vụ thuộc ngành Công nghệ thông tin."
+            }
+          ]
+        },
+        {
+          "name": "Bài G2: Nhóm nghề quản trị thuộc ngành Công nghệ thông tin",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài G2: Nhóm nghề quản trị thuộc ngành Công nghệ thông tin."
+            }
+          ]
+        },
+        {
+          "name": "Bài G3: Một số nghề ứng dụng tin học và một số ngành thuộc lĩnh vực Công nghệ thông tin",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài G3: Một số nghề ứng dụng tin học và một số ngành thuộc lĩnh vực Công nghệ thông tin."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 6,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và cộng đồng",
+      "lessons": [
+        {
+          "name": "Bài 1: Thông tin và dữ liệu",
+          "knowledge": [
+            {
+              "name": "Bài 1: Thông tin và dữ liệu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Xử lí thông tin",
+          "knowledge": [
+            {
+              "name": "Bài 2: Xử lí thông tin"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Lưu trữ thông tin trong máy tính",
+          "knowledge": [
+            {
+              "name": "Bài 3: Lưu trữ thông tin trong máy tính"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Mạng máy tính và Internet",
+      "lessons": [
+        {
+          "name": "Bài 4: Mạng máy tính",
+          "knowledge": [
+            {
+              "name": "Bài 4: Mạng máy tính"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Internet",
+          "knowledge": [
+            {
+              "name": "Bài 5: Internet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 6: Mạng thông tin toàn cầu",
+          "knowledge": [
+            {
+              "name": "Bài 6: Mạng thông tin toàn cầu"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Máy tìm kiếm thông tin",
+          "knowledge": [
+            {
+              "name": "Bài 7: Máy tìm kiếm thông tin"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Thư điện tử",
+          "knowledge": [
+            {
+              "name": "Bài 8: Thư điện tử"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 9: Sử dụng Internet an toàn",
+          "knowledge": [
+            {
+              "name": "Bài 9: Sử dụng Internet an toàn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 10: Định dạng và in văn bản",
+          "knowledge": [
+            {
+              "name": "Bài 10: Định dạng và in văn bản"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Trình bày thông tin ở dạng bảng và công cụ tìm kiếm, thay thế",
+          "knowledge": [
+            {
+              "name": "Bài 11: Trình bày thông tin ở dạng bảng và công cụ tìm kiếm, thay thế"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Thực hành tổng hợp",
+          "knowledge": [
+            {
+              "name": "Bài 12: Thực hành tổng hợp"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Sơ đồ tư duy",
+          "knowledge": [
+            {
+              "name": "Bài 13: Sơ đồ tư duy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 14: Bài toán và thuật toán",
+          "knowledge": [
+            {
+              "name": "Bài 14: Bài toán và thuật toán"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Cấu trúc rẽ nhánh",
+          "knowledge": [
+            {
+              "name": "Bài 15: Cấu trúc rẽ nhánh"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Cấu trúc lặp",
+          "knowledge": [
+            {
+              "name": "Bài 16: Cấu trúc lặp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bảng giải thích thuật ngữ",
+      "lessons": [
+        {
+          "name": "Bảng giải thích thuật ngữ",
+          "knowledge": [
+            {
+              "name": "Bảng giải thích thuật ngữ"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

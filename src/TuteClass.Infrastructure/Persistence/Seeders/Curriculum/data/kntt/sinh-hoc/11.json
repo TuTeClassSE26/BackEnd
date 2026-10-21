@@ -1,0 +1,1047 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "sinh-hoc",
+  "grade": 11,
+  "programLabel": "Sinh học",
+  "chapters": [
+    {
+      "name": "Chương 1: Trao đổi chất và chuyển hóa năng lượng ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 1: Khái quát về trao đổi chất và chuyển hóa năng lượng",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phân tích được vai trò của trao đổi chất và chuyển hóa năng lượng đối với sinh vật."
+            },
+            {
+              "name": "Nêu được các dấu hiệu đặc trưng của trao đổi chất và chuyển hóa năng lượng."
+            },
+            {
+              "name": "Dựa vào sơ đồ chuyển hóa năng lượng trong sinh giới, mô tả được tóm tắt ba giai đoạn chuyển hóa năng lượng (tổng hợp, phân giải và huy động năng lượng)."
+            },
+            {
+              "name": "Trình bày được mối quan hệ giữa trao đổi chất và chuyển hóa năng lượng ở cấp tế bào và cơ thể."
+            },
+            {
+              "name": "Nêu được các phương thức trao đổi chất và chuyển hóa năng lượng (tự dưỡng và dị dưỡng). Lấy được ví dụ minh họa."
+            },
+            {
+              "name": "Nêu được khái niệm tự dưỡng và dị dưỡng."
+            },
+            {
+              "name": "Phân tích được vai trò của sinh vật tự dưỡng trong sinh giới."
+            },
+            {
+              "name": "Vận dụng sự hiểu biết về trao đổi chất và chuyển hóa năng lượng để giải thích một số câu hỏi thực tế, tìm các cách để quá trình trao đổi chất giữa cơ thể và môi trường diễn ra thuận lợi. Nêu được ý nghĩa của việc trồng và bảo vệ cây xanh."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu khái quát về trao đổi chất và chuyển hóa năng lượng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Trao đổi nước và khoáng ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Trình bày được vai trò của nước đối với thực vật và mô tả được ba giai đoạn của quá trình trao đổi nước trong cây gồm: hấp thụ nước ở rễ, vận chuyển nước ở thân và thoát hơi nước ở lá."
+            },
+            {
+              "name": "Trình bày được cơ chế hấp thụ nước và khoáng ở tế bào lông hút của rễ."
+            },
+            {
+              "name": "Nêu được sự vận chuyển các chất trong cây theo hai dòng: dòng mạch gỗ và dòng mạch rây. Nêu được vai trò của sự vận chuyển các chất hữu cơ trong mạch rây."
+            },
+            {
+              "name": "Trình bày được vai trò của quá trình thoát hơi nước và nêu được cơ chế đóng mở của khí khổng."
+            },
+            {
+              "name": "Nêu được khái niệm dinh dưỡng ở thực vật và vai trò sinh lí của một số nguyên tố khoáng đa lượng và vi lượng đối với thực vật. Quan sát và nhận biết được một số biểu hiện của cây do thiếu khoáng."
+            },
+            {
+              "name": "Nêu được nguồn cung cấp nitrogen cho cây. Trình bày được quá trình hấp thụ và biến đổi nitrate và ammonium ở thực vật."
+            },
+            {
+              "name": "Phân tích được một số nhân tố ảnh hưởng đến trao đổi nước và quá trình dinh dưỡng khoáng ở thực vật."
+            },
+            {
+              "name": "Giải thích được sự cân bằng nước và tưới tiêu hợp lí, phân tích được vai trò của phân bón đối với năng suất cây trồng."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu để tìm hiểu về trao đổi nước và khoáng ở thực vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành: Trao đổi nước và khoáng ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hiện được các thí nghiệm chứng minh sự hút nước ở rễ, vận chuyển nước ở thân và thoát hơi nước ở lá. Thực hành tưới nước chăm sóc cây."
+            },
+            {
+              "name": "Thực hiện được các bước trồng cây thủy canh, khí canh."
+            },
+            {
+              "name": "Thực hành quan sát được cấu tạo khí khổng ở lá."
+            },
+            {
+              "name": "Thu thập dữ liệu từ kết quả quan sát các nghiệm thức khác nhau; so sánh được kết quả với giả thuyết, giải thích và rút ra kết luận."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành làm các thí nghiệm chứng minh sự hút nước ở rễ, vận chuyển nước ở thân và thoát hơi nước ở lá. Thực hành tưới nước chăm sóc cây. Tự nhận ra và điều chỉnh được những sai sót và hạn…",
+              "requirement": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành làm các thí nghiệm chứng minh sự hút nước ở rễ, vận chuyển nước ở thân và thoát hơi nước ở lá. Thực hành tưới nước chăm sóc cây. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của bản thân trong quá trình thực hành."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Biết sử dụng ngôn ngữ khoa học để trình bày các thông tin của các thí nghiệm chứng minh sự hút nước ở rễ, vận chuyển nước ở thân và thoát hơi nước ở lá. Thực hành tưới nước chăm sóc cây."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Quang hợp ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phát biểu được khái niệm quang hợp ở thực vật. Viết được phương trình quang hợp. Nêu được vai trò của quang hợp ở thực vật."
+            },
+            {
+              "name": "Trình bày được vai trò của sắc tố trong việc hấp thụ năng lượng ánh sáng."
+            },
+            {
+              "name": "Nêu được các sản phẩm của quá trình biến đổi năng lượng ánh sáng thành năng lượng hóa học (ATP và NADPH)."
+            },
+            {
+              "name": "Nêu được các con đường đồng hóa carbon trong quang hợp. Chứng minh được sự thích nghi của thực vật C 4 và CAM trong điều kiện môi trường bất lợi."
+            },
+            {
+              "name": "Trình bày được vai trò của sản phẩm quang hợp trong tổng hợp chất hữu cơ (chủ yếu là tinh bột) đối với cây và đối với sinh giới."
+            },
+            {
+              "name": "Phân tích được ảnh hưởng của các điều kiện bên ngoài đến quang hợp."
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa quang hợp và năng suất cây trồng."
+            },
+            {
+              "name": "Vận dụng hiểu biết về quang hợp để giải thích được một số biện pháp kĩ thuật và công nghệ nâng cao năng suất cây trồng."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động, tích cực tự tìm hiểu về quang hợp ở thực vật. Lựa chọn được các nguồn tài liệu học tập phù hợp, tự nhận ra và điều chỉnh những hạn chế của bản thân trong quá trình học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành: Quang hợp ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Củng cố được kiến thức về quang hợp ở thực vật."
+            },
+            {
+              "name": "Quan sát được lục lạp trong tế bào thực vật; nhận biết, tách chiết các sắc tố (diệp lục a, b; carotene và xanthophyll) trong lá cây."
+            },
+            {
+              "name": "Thiết kế và thực hiện được các thí nghiệm về sự hình thành tinh bột, thải khí oxygen trong quá trình quang hợp."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành làm các thí nghiệm quan sát lục lạp trong tế bào thực vật, tách chiết các sắc tố trong lá cây, sự tạo thành tinh bột trong quang hợp, sự thải oxygen trong quang hợp. Tự nhận ra và…",
+              "requirement": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành làm các thí nghiệm quan sát lục lạp trong tế bào thực vật, tách chiết các sắc tố trong lá cây, sự tạo thành tinh bột trong quang hợp, sự thải oxygen trong quang hợp. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của bản thân trong quá trình thực hành."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Hiểu rõ nhiệm vụ khi hợp tác nhóm, thực hiện đúng nhiệm vụ được phân công trong thực hành; biết xác định được những công việc có thể hoàn thành tốt nhất bằng hợp tác nhóm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Hô hấp ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm hô hấp ở thực vật."
+            },
+            {
+              "name": "Phân tích được vai trò của hô hấp ở thực vật."
+            },
+            {
+              "name": "Trình bày được sơ đồ các giai đoạn của hô hấp ở thực vật."
+            },
+            {
+              "name": "Phân tích được ảnh hưởng của các điều kiện môi trường đến hô hấp ở thực vật. Vận dụng được những hiểu biết về hô hấp giải thích các vấn đề thực tiễn."
+            },
+            {
+              "name": "Phân tích đưọc mối quan hệ giữa quang hợp và hô hấp."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Lập và thực hiện được kế hoạch học tập; lựa chọn các nguồn tài liệu học tập phù hợp. Chủ động, tích cực khi tìm hiểu về hô hấp ở thực vật. Nhận ra những hạn chế của bản thân khi được GV, bạn bè góp ý; chủ động tìm kiếm sự hỗ…",
+              "requirement": "Năng lực tự chủ và tự học : Lập và thực hiện được kế hoạch học tập; lựa chọn các nguồn tài liệu học tập phù hợp. Chủ động, tích cực khi tìm hiểu về hô hấp ở thực vật. Nhận ra những hạn chế của bản thân khi được GV, bạn bè góp ý; chủ động tìm kiếm sự hỗ trợ của người khác khi gặp khó khăn trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Sử dụng ngôn ngữ khoa học kết hợp với kí hiệu, số liệu, hình ảnh để trình bày thông tin. Biết lắng nghe và có phản hồi tích cực trong hoạt động nhóm, hiểu rõ nhiệm vụ của nhóm, khiêm tốn học hỏi các thành viên trong nhóm."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đặt được các câu hỏi khác nhau về các vấn đề tím hiểu trong bài học; biết đánh giá các tình huống dưới những góc nhìn khác nhau."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành: Hô hấp ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Củng cố được kiến thức về hô hấp ở thực vật."
+            },
+            {
+              "name": "Thực hành được thí nghiệm hô hấp ở thực vật."
+            },
+            {
+              "name": "Quan sát các hiện tượng trong thí nghiệm, từ đó nhận biết được quá trình hô hấp trong thực tế."
+            },
+            {
+              "name": "Liên hệ và giải thích những hiện tượng gắn với quá trình hô hấp mà HS quan sát được trong bài thực hành và trong thực tiễn."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Thông qua việc tự nghiên cứu SGK, tài liệu học tập và tiến hành thí nghiệm hô hấp ở thực vật."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Thông qua hoạt động thảo luận nhóm, phân chia nhiệm vụ để tiến hành các thí nghiệm, giải thích kết quả thí nghiệm và hoàn thiện nội dung bản báo cáo thực hành."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Từ kết quả thí nghiệm, HS phát hiện ra những vấn đề phát sinh, kết quả thí nghiệm sai khác so với lý thuyết, sai khác so với các nhóm; tìm ra những nguyên nhân khiến cho kết quả khác biệt để rút kinh nghiệm hoặc các phát…",
+              "requirement": "Giải quyết vấn đề và sáng tạo: Từ kết quả thí nghiệm, HS phát hiện ra những vấn đề phát sinh, kết quả thí nghiệm sai khác so với lý thuyết, sai khác so với các nhóm; tìm ra những nguyên nhân khiến cho kết quả khác biệt để rút kinh nghiệm hoặc các phát hiện mới cần giải quyết."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Dinh dưỡng và tiêu hóa ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được quá trình dinh dưỡng bao gồm: lấy thức ăn, tiêu hoá, hấp thụ và đồng hoá chất dinh dưỡng."
+            },
+            {
+              "name": "Nêu được khái niệm tiêu hoá."
+            },
+            {
+              "name": "Phân biệt được tiêu hoá ngoại bào và nội bào."
+            },
+            {
+              "name": "Dựa vào sơ đồ (hoặc hình ảnh),trình bày được các hình thức tiêu hóa ở động vật."
+            },
+            {
+              "name": "Nêu được chiều hướng tiến hoá của hệ tiêu hoá từ động vật đơn bào đến đa bào bậc thấp, đến đa bào bậc cao."
+            },
+            {
+              "name": "Vận dụng được các hiểu biết về dinh dưỡng trong xây dựng chế độ ăn uống và các biện pháp dinh dưỡng phù hợp ở mỗi lứa tuổi và trạng thái cơ thể."
+            },
+            {
+              "name": "Giải thích được vai trò của việc sử dụng thực phẩm sạch trong đời sống con người."
+            },
+            {
+              "name": "Vận dụng hiểu biết về hệ tiêu hóa để phòng tránh các bệnh về tiêu hóa."
+            },
+            {
+              "name": "Thực hiện tìm hiểu được các bệnh về tiêu hóa ở người và các bệnh học đường liên quan đến dinh dưỡng và vận dụng hiểu biết về tiêu hóa để phòng bệnh về tiêu hóa."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Hô hấp ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phân tích được vai trò của hô hấp ở động vật."
+            },
+            {
+              "name": "Trình bày được các hình thức trao đổi khí và giải thích được một số hiện tượng trong thực tiễn."
+            },
+            {
+              "name": "Tìm hiểu được các bệnh về đường hô hấp và vận dụng hiểu biết về hô hấp để phòng các bệnh về đường hô hấp."
+            },
+            {
+              "name": "Giải thích được tác hại của thuốc lá đối với sức khỏe và ô nhiễm không khí đối với hô hấp."
+            },
+            {
+              "name": "Trình bày ý nghĩa của việc xử phạt người hút thuốc lá nơi công cộng và cấm trẻ em dưới 16 tuổi hút thuốc lá."
+            },
+            {
+              "name": "Giải thích được vai trò của thể dục, thể thao đối với hô hấp."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu khái quát về vai trò của hô hấp, các hình thức trao đổi khí, bệnh về hô hấp và lợi ích của việc rèn luyện thể dục, thể thao đối với hô hấp."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về các hình thức trao đổi khí, tìm hiểu các bệnh về hô hấp."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đặt được các câu hỏi khác nhau về các vấn đề tím hiểu trong bài học; biết đánh giá các tình huống dưới những góc nhìn khác nhau."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Tuần hoàn ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Trình bày được khái quát, hệ vận chuyển trong cơ thể động vật và nêu được một số dạng hệ vận chuyển ở các nhóm động vật khác nhau."
+            },
+            {
+              "name": "Dựa vào hình ảnh, sơ đồ, phân biệt được các dạng hệ tuần hoàn ở động vật, mô tả được cấu tạo và hoạt động của hệ mạch và quá trình vận chuyển máu trong hệ mạch (huyết áp, vận tốc máu và sự trao đổi chất giữa máu với các tế bào)."
+            },
+            {
+              "name": "Trình bày được cấu tạo, hoạt động của tim và sự phù hợp giữa cấu tạo và chức năng của tim. Giải thích được khả năng tự phát nhịp gây nên tính tự động của tim."
+            },
+            {
+              "name": "Nêu được hoạt động tim mạch được điều hòa bằng cơ chế thần kinh và thể dịch."
+            },
+            {
+              "name": "Phân tích được tác hại của việc lạm dụng rượu, bia đối với sức khỏe của con người, đặc biệt là hệ tim mạch. Trình bày được vai trò của thể dục, thể thao đối với tuần hoàn."
+            },
+            {
+              "name": "Kể tên được các bệnh thường gặp về hệ tuần hoàn. Trình bày được một số biện pháp phòng chống các bệnh tim mạch."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tích cực thực hiện những công việc của bản thân trong học tập. Lưu trữ thông tin chọn lọc bằng ghi chú tóm tắt, các từ khóa; lựa chọn được nguồn tài liệu học tập phù hợp khi tìm hiểu về tuần hoàn ở động vật."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Biết lắng nghe và có phản hồi tích cực trong giao tiếp, chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ. Sử dụng ngôn ngữ khoa học kết hợp với hình ảnh để trình bày thông tin, ý tưởng khi thảo luận về các dạng h…",
+              "requirement": "Năng lực giao tiếp và hợp tác : Biết lắng nghe và có phản hồi tích cực trong giao tiếp, chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ. Sử dụng ngôn ngữ khoa học kết hợp với hình ảnh để trình bày thông tin, ý tưởng khi thảo luận về các dạng hệ tuần hoàn, cấu tạo và hoạt động của tim, cấu tạo và hoạt động của hệ mạch."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng những kiến thức về tuần hoàn để đưa ra các biện pháp phòng tránh các bệnh tuần hoàn và nâng cao hiệu quả hoạt động của hệ tuần hoàn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành: Một số thí nghiệm về tuần hoàn",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hành đo được huyết áp ở người và nhận biết được trạng thái sức khỏe từ kết quả đo; đếm được nhịp tim của người ở các trạng thái hoạt động khác nhau và giải thích kết quả."
+            },
+            {
+              "name": "Mổ được tim ếch và tìm hiểu tính tự động của tim; tìm hiểu được vai trò của dây thần kinh giao cảm, đối giao cảm; tìm hiểu được tác động của adrenalin đến hoạt động của tim."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Tìm tòi thông qua nghiên cứu sách giáo khoa, video hướng dẫn thực hành, chủ động hoàn thành công việc khi được phân công."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Hợp tác nhóm, trả lời câu hỏi trong nội dung báo cáo thức hành, phân chia công việc trong việc chuẩn bị mẫu vật, dụng cụ thực hành."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thực hiện được các nhiệm vụ trong quá trình thực hành một cách linh hoạt, sáng tạo."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Miễn dịch ở người và động vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được các nguyên nhân bên trong và bên ngoài gây ra các bệnh ở động vật và người."
+            },
+            {
+              "name": "Giải thích được vì sao nguy cơ mắc bệnh ở người rất lớn nhưng xác suất bị bệnh rất nhỏ."
+            },
+            {
+              "name": "Phát biểu được khái niệm miễn dịch và mô tả được khái quát hệ miễn dịch ở người."
+            },
+            {
+              "name": "Phân biệt được miễn dịch không đặc hiệu và miễn dịch đặc hiệu."
+            },
+            {
+              "name": "Trình bày được cơ chế mắc bệnh và cơ chế chống bệnh ở động vật."
+            },
+            {
+              "name": "Phân tích được vai trò của việc chủ động tiêm phòng vaccine."
+            },
+            {
+              "name": "Giải thích được cơ sở của hiện tượng dị ứng với chất kích thích, thức ăn; cơ sở khoa học của thử phản ứng khi tiêm kháng sinh."
+            },
+            {
+              "name": "Trình bày được quá trình phá vỡ chức năng của hệ miễn dịch trong cơ thể người bệnh (bệnh tự miễn, ung thư và hội chứng suy giảm miễn dịch mắc phải)."
+            },
+            {
+              "name": "Điều tra được tiêm phòng bệnh, dịch bệnh trong trường học hoặc tại địa phương."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Bài tiết và cân bằng nội môi",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phát biểu được khái niệm bài tiết và trình bày vai trò của bài tiết."
+            },
+            {
+              "name": "Trình bày được vai trò của thận trong bài tiết và cân bằng nội môi."
+            },
+            {
+              "name": "Nêu được khái niệm: nội môi, cân bằng nội môi và giải thích được cơ chế chung điều hòa nội môi."
+            },
+            {
+              "name": "Kể tên được một số cơ quan tham gia điều hòa cân bằng nội môi và một số hằng số nội môi cơ thể."
+            },
+            {
+              "name": "Trình bày được các biện pháp bảo vệ thận và các biện pháp phòng tránh một số bệnh liên quan đến thận và bài tiết như suy thận, sỏi thận,…"
+            },
+            {
+              "name": "Nêu được tầm quan trọng của việc xét nghiệm định kì các chỉ số sinh hóa liên quan đến cân bằng nội môi và giải thích được kết quả thí nghiệm."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động, tích cực tự tìm hiểu về bài tiết và cân bằng nội môi. Lựa chọn được các nguồn tài liệu học tập phù hợp, tự nhận ra và điều chỉnh những hạn chế của bản thân trong quá trình học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Tích cực trao đổi, tham gia hoạt động nhóm và sử dụng ngôn ngữ khoa học để diễn đạt các nội dung về thận và chức năng tạo nước tiểu, cân bằng nội môi. Nhận xét được ưu điểm, thiếu sót của bản thân và các thành viên trong…",
+              "requirement": "Năng lực giao tiếp và hợp tác : Tích cực trao đổi, tham gia hoạt động nhóm và sử dụng ngôn ngữ khoa học để diễn đạt các nội dung về thận và chức năng tạo nước tiểu, cân bằng nội môi. Nhận xét được ưu điểm, thiếu sót của bản thân và các thành viên trong nhóm."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đặt được câu hỏi khác nhau về các vấn đề tìm hiểu trong bài học. Vận dụng kiến thức về bài tiết và cân bằng nội môi để giải thích các câu hỏi thực tiễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Cảm ứng ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 14: Khái quát về cảm ứng ở sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phát biểu được khái niệm cảm ứng ở sinh vật."
+            },
+            {
+              "name": "Trình bày được vai trò và cơ chế cảm ứng ở sinh vật."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động, tích cực tự tìm hiểu về khái niệm và vai trò của cảm ứng; cơ chế cảm ứng ở sinh vật."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Tích cực trao đổi, tham gia hoạt động nhóm và sử dụng ngôn ngữ khoa học để diễn đạt các nội dung về khái niệm và vai trò của cảm ứng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Cảm ứng ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm cảm ứng ở thực vật và phân tích được vai trò cảm ứng đối với thực vật."
+            },
+            {
+              "name": "Trình bày được đặc điểm và cơ chế cảm ứng ở thực vật."
+            },
+            {
+              "name": "Nêu được một số hình thức biểu hiện của cảm ứng ở thực vật: vận động hướng động và vận động cảm ứng."
+            },
+            {
+              "name": "Vận dụng được hiểu biết về cảm ứng ở thực vật để giải thích một số hiện tượng trong thực tiễn."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động, tích cực tự tìm hiểu về cảm ứng ở thực vật. Lựa chọn được các nguồn tài liệu học tập phù hợp, tự nhận ra và điều chỉnh những hạn chế của bản thân trong quá trình học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Tích cực trao đổi, tham gia hoạt động nhóm và sử dụng ngôn ngữ khoa học để diễn đạt các nội dung về các hình thức cảm ứng và cơ chế cảm ứng ở thực vật; ứng dụng cảm ứng ở thực vật."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng được hiểu biết về cảm ứng ở thực vật để giải thích một số hiện tượng trong thực tiễn. Đề xuất được một số giải pháp tăng năng suất cây trồng dựa trên hiểu biết về cảm ứng ở thực vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Thực hành: Cảm ứng ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hiện được một số thí nghiệm về cảm ứng ở một số loài cây."
+            },
+            {
+              "name": "Quan sát được hiện tượng cảm ứng ở một số loài cây."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành làm các thí nghiệm chứng minh tính hướng động ở thực vật, quan sát một số hình thức cảm ứng của thực vật trong tự nhiên. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của…",
+              "requirement": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành làm các thí nghiệm chứng minh tính hướng động ở thực vật, quan sát một số hình thức cảm ứng của thực vật trong tự nhiên. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của bản thân trong quá trình thực hành."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Hiểu rõ nhiệm vụ khi hợp tác nhóm, thực hiện đúng nhiệm vụ được phân công trong thực hành; biết xác định được những công việc có thể hoàn thành tốt nhất bằng hợp tác nhóm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Cảm ứng ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Trình bày được các hình thức cảm ứng ở các nhóm động vật khác nhau."
+            },
+            {
+              "name": "Phân biệt được hệ thần kinh ống với các dạng hệ thần kinh mạng lưới và chuỗi hạch."
+            },
+            {
+              "name": "Nêu được cấu tạo và chức năng của tế bào thần kinh."
+            },
+            {
+              "name": "Mô tả được cấu tạo của synapse và quá trình truyền tin qua synapse."
+            },
+            {
+              "name": "Nêu được khái niệm phản xạ, phân tích được một cung phản xạ, phân tích được đáp ứng của cơ xương trong cung phản xạ."
+            },
+            {
+              "name": "Nêu được các dạng thụ thể cảm giác và vai trò của chúng."
+            },
+            {
+              "name": "Nêu được vai trò của các cảm giác vị giác, xúc giác và khứu giác."
+            },
+            {
+              "name": "Phân tích được cơ chế thu nhận và phản ứng kích thích của cơ quan cảm giác (tai, mắt)."
+            },
+            {
+              "name": "Phân biệt được phản xạ không điều kiện và phản xạ có điều kiện."
+            },
+            {
+              "name": "Nêu được đặc điểm và phân loại được phản xạ không điều kiện. Lấy được các ví dụ minh họa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Tập tính ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được tập tính và phân tích được vai trò của tập tính ở động vật. Lấy được một số ví dụ minh họa các dạng tập tính ở động vật."
+            },
+            {
+              "name": "Phân biệt được tập tính bẩm sinh và tập tính học được. Lấy ví dụ minh họa."
+            },
+            {
+              "name": "Nêu được các dạng tập tính phổ biến ở động vật. Lấy được ví dụ minh họa cho mỗi dạng tập tính."
+            },
+            {
+              "name": "Lấy được ví dụ chứng minh pheromone là chất được sử dụng như những tín hiệu hóa học của các cá thể cùng loài."
+            },
+            {
+              "name": "Nêu được một số hình thức học tập ở động vật. Lấy được ví dụ minh họa. Giải thích được cơ chế học tập ở người."
+            },
+            {
+              "name": "Trình bày được một số ứng dụng: dạy động vật làm xiếc; dạy trẻ em học tập; ứng dụng trong chăn nuôi; bảo vệ mùa màng; ứng dụng pheromone trong thực tiễn."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu để tìm hiểu về tập tính ở động vật."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về tập tính bẩm sinh và tập tính học được; một số dạng tập tính phổ biế…",
+              "requirement": "Năng lực giao tiếp và hợp tác : Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về tập tính bẩm sinh và tập tính học được; một số dạng tập tính phổ biến ở động vật; một số hình thức học tập ở động vật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Sinh trưởng và phát triển ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 19: Khái quát về sinh trưởng và phát triển ở sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm và trình bày được các dấu hiệu đặc trưng của sinh trưởng và phát triển ở sinh vật."
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa sinh trưởng và phát triển."
+            },
+            {
+              "name": "Nêu được khái niệm vòng đời và tuổi thọ của sinh vật."
+            },
+            {
+              "name": "Trình bày được một số ứng dụng hiểu biết về vòng đời của sinh vật trong thực tiễn và một số yếu tố ảnh hưởng đến tuổi thọ của con người."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Thông qua các hoạt động tự đọc sách, tóm tắt được nội dung về sinh trưởng và phát triển ở sinh vật, tự trả lời các câu hỏi ở mục Dừng lại và suy ngẫm."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Thông qua trao đổi ý kiến, phân công công việc trong thảo luận nhóm về các nội dung sinh trưởng và phát triển. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về nội dung…",
+              "requirement": "Năng lực giao tiếp và hợp tác : Thông qua trao đổi ý kiến, phân công công việc trong thảo luận nhóm về các nội dung sinh trưởng và phát triển. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về nội dung bài học."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Sinh trưởng và phát triển ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được đặc điểm sinh trưởng và phát triển ở thực vật. Phân tích được ảnh hưởng của nước, ánh sáng, nhiệt độ, chất khoáng đến sinh trưởng và phát triển ở thực vật."
+            },
+            {
+              "name": "Trình bày được khái niệm, vai trò của mô phân sinh. Phân biệt được các loại mô phân sinh."
+            },
+            {
+              "name": "Trình bày được quá trình sinh trưởng sơ cấp và sinh trưởng thứ cấp ở thực vật."
+            },
+            {
+              "name": "Nêu được khái niệm, vai trò, mối tương quan và ứng dụng của hormone; phân biệt được nhóm hormone kích thích sinh trưởng với ức chế sinh trưởng."
+            },
+            {
+              "name": "Trình bày được quá trình phát triển ở thực vật có hoa và phân tích được ảnh hưởng của các nhân tố bên trong, bên ngoài chi phối quá trình này."
+            },
+            {
+              "name": "Vận dụng hiểu biết về sinh trưởng, phát triển ở thực vật để giải thích cơ sở của một số ứng dụng trong thực tiễn."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Xác định được nhiệm vụ học tập, tìm kiếm, đánh giá, lựa chọn và xử lý nguồn tài liệu về sinh trưởng và phát triển ở thực vật để hoàn thành các nhiệm vụ học tập được giao."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Phát triển thông qua các hoạt động trong học tập thông qua làm việc theo nhóm, trong đó mỗi thành viên thực hiện các phần khác nhau của cùng một nhiệm vụ, người học được trao đổi, trình bày, chia sẻ ý tưởng, nội dung học…",
+              "requirement": "Năng lực giao tiếp và hợp tác: Phát triển thông qua các hoạt động trong học tập thông qua làm việc theo nhóm, trong đó mỗi thành viên thực hiện các phần khác nhau của cùng một nhiệm vụ, người học được trao đổi, trình bày, chia sẻ ý tưởng, nội dung học tập,…"
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Giải quyết các tình huống; phân tích được tình huống trong học tập, phát hiện và nêu được tình huống có vấn đề, hình thành và kết nối các ý tưởng trong qua trình thực hiện các dự án, giải pháp xử lí tình huống tr…",
+              "requirement": "Năng lực giải quyết vấn đề và sáng tạo: Giải quyết các tình huống; phân tích được tình huống trong học tập, phát hiện và nêu được tình huống có vấn đề, hình thành và kết nối các ý tưởng trong qua trình thực hiện các dự án, giải pháp xử lí tình huống trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Thực hành: Bấm ngọn, tỉa cành, xử lí kích thích tố và tính tuổi cây",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hành, quan sát được tác dụng của bấm ngọn, tỉa cành, phun kích thích tố lên cây, tính tuổi cây."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành bấm ngọn, tỉa cành; đánh giá ảnh hưởng của hormone đến sinh trưởng, phát triển của thực vật; tính tuổi cây. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của bản thân tro…",
+              "requirement": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành bấm ngọn, tỉa cành; đánh giá ảnh hưởng của hormone đến sinh trưởng, phát triển của thực vật; tính tuổi cây. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của bản thân trong quá trình thực hành."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Hiểu rõ nhiệm vụ khi hợp tác nhóm, thực hiện đúng nhiệm vụ được phân công trong thực hành; biết xác định được những công việc có thể hoàn thành tốt nhất bằng hợp tác nhóm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Sinh trưởng và phát triển ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được đặc điểm sinh trưởng và phát triển ở động vật."
+            },
+            {
+              "name": "Trình bày được các giai đoạn chính trong quá trình sinh trưởng và phát triển ở động vật."
+            },
+            {
+              "name": "Phân biệt được phát triển không qua biến thái và phát triển qua biến thái."
+            },
+            {
+              "name": "Phân tích được ý nghĩa của phát triển qua biến thái hoàn toàn ở động vật đối với đời sống của chúng."
+            },
+            {
+              "name": "Trình bày được các giai đoạn phát triển của con người từ hợp tử đến cơ thể trưởng thành."
+            },
+            {
+              "name": "Vận dụng được hiểu biết về các giai đoạn phát triển để áp dụng chế độ ăn uống hợp lí."
+            },
+            {
+              "name": "Nêu được ảnh hưởng của các yếu tố bên trong và bên ngoài đến sinh trưởng và phát triển của động vật."
+            },
+            {
+              "name": "Nêu được vai trò của một số hormone đối với hoạt động sống của động vật."
+            },
+            {
+              "name": "Vận dụng hiểu biết về hormone để giải thích một số hiện tượng trong thực tiễn."
+            },
+            {
+              "name": "Phân tích được khả năng điều khiển sinh trưởng và phát triển ở động vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Thực hành: Quan sát biến thái ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Quan sát mô tả được hình dạng bên ngoài của sâu, nhộng, bướm tằm trưởng thành."
+            },
+            {
+              "name": "Quan sát mô tả được hình dạng bên ngoài của nòng nọc, ếch trưởng thành."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành quan sát quá trình biến thái ở bướm và ếch. Tự lực, chủ động hoàn thành các nhiệm vụ học tập cá nhân qua hoạt động tìm hiểu về một số điểm lưu ý trước khi xem video về quá trình b…",
+              "requirement": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành quan sát quá trình biến thái ở bướm và ếch. Tự lực, chủ động hoàn thành các nhiệm vụ học tập cá nhân qua hoạt động tìm hiểu về một số điểm lưu ý trước khi xem video về quá trình biến thái."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Tích cực trao đổi, thảo luận nhóm thống nhất câu trả lời thông qua hoạt động xem video về quá trình biến thái ở động vật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Sinh sản ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 24: Khái quát về sinh sản ở sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phát biểu được khái niệm sinh sản, sinh sản vô tính, sinh sản hữu tính và nêu được các dấu hiệu đặc trưng của sinh sản ở sinh vật."
+            },
+            {
+              "name": "Trình bày được vai trò của sinh sản đối với sinh vật và phân biệt được các hình thức sinh sản ở sinh vật."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu khái quát về sinh sản ở sinh vật."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Tích cực trao đổi, tham gia hoạt động nhóm và sử dụng ngôn ngữ khoa học để diễn đạt các nội dung về khái niệm sinh sản và dấu hiệu đặc trưng của sinh sản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Sinh sản ở thực vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Trình bày được hình thức sinh sản sinh dưỡng ở thực vật và nhận biết được sinh sản bằng bào tử ở một số thực vật."
+            },
+            {
+              "name": "Trình bày được các phương pháp nhân giống vô tính ở thực vật."
+            },
+            {
+              "name": "Trình bày được ứng dụng của sinh sản vô tính ở thực vật trong thực tiễn."
+            },
+            {
+              "name": "So sánh được sinh sản hữu tính và sinh sản vô tính ở thực vật."
+            },
+            {
+              "name": "Trình bày được quá trình sinh sản hữu tính ở thực vật có hoa: cấu tạo chung của hoa, quá trình hình thành hạt phấn, túi phôi, thụ phấn, thụ tinh, hình thành hạt, quả."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động, tích cực tự tìm hiểu về sinh sản ở thực vật. Lựa chọn được các nguồn tài liệu học tập phù hợp, tự nhận ra và điều chỉnh những hạn chế của bản thân trong quá trình học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Tích cực trao đổi, tham gia hoạt động nhóm và sử dụng ngôn ngữ khoa học để diễn đạt các nội dung về các phương pháp nhân giống vô tính và ứng dụng trong thực tiễn; quá trình sinh sản hữu tính ở thực vật."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng được hiểu biết về sinh sản ở thực vật để giải thích một số hiện tượng trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Thực hành: Nhân giống vô tính và thụ phấn cho cây",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hành được nhân giống cây bằng sinh sản sinh dưỡng; thụ phấn cho cây (thụ phấn hoặc quan sát thụ phấn ở ngô)."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành nhân giống vô tính cây trồng. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của bản thân trong quá trình thực hành."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Hiểu rõ nhiệm vụ khi hợp tác nhóm, thực hiện đúng nhiệm vụ được phân công trong thực hành; biết xác định được những công việc có thể hoàn thành tốt nhất bằng hợp tác nhóm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Sinh sản ở động vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phân biệt được các hình thức sinh sản vô tính ở động vật."
+            },
+            {
+              "name": "Phân biệt được các hình thức sinh sản hữu tính ở động vật."
+            },
+            {
+              "name": "Trình bày được quá trình sinh sản hữu tính ở động vật."
+            },
+            {
+              "name": "Phân tích được cơ chế điều hòa sinh sản ở động vật."
+            },
+            {
+              "name": "Trình bày được một số ứng dụng về điều khiển sinh sản ở động vật và sinh đẻ có kế hoạch ở người."
+            },
+            {
+              "name": "Nêu được một số thành tựu thụ tinh trong ống nghiệm."
+            },
+            {
+              "name": "Trình bày được các biện pháp tránh thai."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Lập và thực hiện được kế hoạch học tập; lựa chọn các nguồn tài liệu học tập phù hợp. Chủ động, tích cực khi tìm hiểu về sinh sản ở động vật. Nhận ra những hạn chế của bản thân khi được GV, bạn bè góp ý; chủ động tìm kiếm sự…",
+              "requirement": "Năng lực tự chủ và tự học : Lập và thực hiện được kế hoạch học tập; lựa chọn các nguồn tài liệu học tập phù hợp. Chủ động, tích cực khi tìm hiểu về sinh sản ở động vật. Nhận ra những hạn chế của bản thân khi được GV, bạn bè góp ý; chủ động tìm kiếm sự hỗ trợ của người khác khi gặp khó khăn trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Sử dụng ngôn ngữ khoa học kết hợp với kí hiệu, số liệu, hình ảnh để trình bày thông tin. Biết lắng nghe và có phản hồi tích cực trong hoạt động nhóm, hiểu rõ nhiệm vụ của nhóm, khiêm tốn học hỏi các thành viên trong nhóm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Mối quan hệ giữa các quá trình sinh lí trong cơ thể sinh vật và một số ngành nghề liên quan đến sinh học cơ thể",
+      "lessons": [
+        {
+          "name": "Bài 28: Mối quan hệ giữa các quá trình sinh lí trong cơ thể sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Trình bày được mối quan hệ giữa quá trình sinh lí trong cơ thể, từ đó chứng minh cơ thể là một hệ thống mở, tự điều chỉnh."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tích cực thực hiện những công việc của bản thân trong học tập khi tìm hiểu về mối quan hệ giữa các quá trình sinh lí trong cơ thể sinh vật."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Tập hợp nhóm theo đúng yêu cầu, nhanh và đảm bảo trật tự; xác định nội dung hợp tác nhóm. Thảo luận sơ đồ mối quan hệ giữa các quá trình sinh lí trong cơ thể thực vật và động vật."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt những kiến thức, kĩ năng để chứng minh được cơ thể là một hệ thống mở, tự điều chỉnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Một số ngành nghề liên quan đến sinh học cơ thể",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được một số ngành nghề liên quan đến sinh học cơ thể và triển vọng của các ngành nghề đó trong tương lai."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Lập và thực hiện được kế hoạch học tập; lựa chọn các nguồn tài liệu học tập phù hợp. Chủ động, tích cực khi tìm hiểu về một số ngành nghề liên quan đến sinh học cơ thể."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác : Sử dụng ngôn ngữ khoa học kết hợp với kí hiệu, số liệu, hình ảnh để trình bày thông tin. Biết lắng nghe và có phản hồi tích cực trong hoạt động nhóm, hiểu rõ nhiệm vụ của nhóm, khiêm tốn học hỏi các thành viên trong nhóm."
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đặt được các câu hỏi khác nhau về các vấn đề tím hiểu trong bài học; biết đánh giá các tình huống dưới những góc nhìn khác nhau."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

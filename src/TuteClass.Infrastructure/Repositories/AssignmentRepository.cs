@@ -152,6 +152,71 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
         return await query.FirstOrDefaultAsync(a => a.AssignmentId == assignmentId, cancellationToken);
     }
 
+    public async Task<Assignment?> FindTeacherDraftOwningQuestionIdsAsync(
+        Guid teacherId,
+        IReadOnlyCollection<Guid> questionIds,
+        CancellationToken cancellationToken = default)
+    {
+        var ids = questionIds.Where(id => id != Guid.Empty).Distinct().ToArray();
+        if (ids.Length == 0)
+        {
+            return null;
+        }
+
+        var owners = await context.AssignmentQuestions
+            .AsNoTracking()
+            .Where(question => ids.Contains(question.QuestionId))
+            .Select(question => new
+            {
+                question.AssignmentId,
+                question.Assignment.Status,
+                question.Assignment.CreatedByTeacherId
+            })
+            .ToListAsync(cancellationToken);
+
+        if (owners.Count == 0)
+        {
+            return null;
+        }
+
+        var assignmentIds = owners.Select(owner => owner.AssignmentId).Distinct().ToArray();
+        if (assignmentIds.Length != 1)
+        {
+            return null;
+        }
+
+        var owner = owners[0];
+        if (owner.CreatedByTeacherId != teacherId || owner.Status != AssignmentStatuses.Draft)
+        {
+            return null;
+        }
+
+        return await GetAssignmentByIdAsync(
+            owner.AssignmentId,
+            includeQuestions: true,
+            asNoTracking: false,
+            cancellationToken);
+    }
+
+    public async Task<IReadOnlySet<Guid>> GetTakenQuestionIdsAsync(
+        IReadOnlyCollection<Guid> questionIds,
+        CancellationToken cancellationToken = default)
+    {
+        var ids = questionIds.Where(id => id != Guid.Empty).Distinct().ToArray();
+        if (ids.Length == 0)
+        {
+            return new HashSet<Guid>();
+        }
+
+        var taken = await context.AssignmentQuestions
+            .IgnoreQueryFilters()
+            .Where(question => ids.Contains(question.QuestionId))
+            .Select(question => question.QuestionId)
+            .ToListAsync(cancellationToken);
+
+        return taken.ToHashSet();
+    }
+
     public async Task<SessionAssignmentProgressQueryResult> GetPublishedAssignmentProgressBySessionAsync(
         Guid classId,
         Guid sessionId,

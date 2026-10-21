@@ -1,0 +1,804 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "toan",
+  "grade": 11,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "lessons": [
+        {
+          "name": "Bài 1: Góc lượng giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các khái niệm cơ bản về góc lượng giác."
+            },
+            {
+              "name": "Nắm được khái niệm đường tròn lượng giác."
+            },
+            {
+              "name": "Nắm được khái niệm đơn vị rađian, biết cách đổi từ độ sang rađian và ngược lại."
+            },
+            {
+              "name": "Nắm được số đo của góc lượng giác trên đường tròn lượng giác."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Giá trị lượng giác của một góc lượng giác",
+          "knowledge": [
+            {
+              "name": "Nắm vững định nghĩa giá trị lượng giác của một góc lượng giác."
+            },
+            {
+              "name": "Mô tả bảng giá trị lượng giác của một số góc lượng giác thường gặp; hệ thức cơ bản giữa các giá trị lượng giác của một góc lượng giác; quan hệ giữa các giá trị lượng giác của các góc lượng giác có liên quan đặc biệt: bù nhau, phụ nhau, đối nhau, hơn ké…",
+              "requirement": "Mô tả bảng giá trị lượng giác của một số góc lượng giác thường gặp; hệ thức cơ bản giữa các giá trị lượng giác của một góc lượng giác; quan hệ giữa các giá trị lượng giác của các góc lượng giác có liên quan đặc biệt: bù nhau, phụ nhau, đối nhau, hơn kém nhau π."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Các công thức lượng giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết, mô tả được các phép biến đổi lượng giác cơ bản: công thức cộng; công thức góc nhân đôi; công thức biến đổi tích thành tổng và công thức biến đổi tổng thành tích."
+            },
+            {
+              "name": "Vận dụng được công thức cộng, công thức góc nhân đôi để giải các bài toán như tính giá trị lượng giác của một góc, rút gọn những biểu thức lượng giác đơn giản và chứng minh một số bất đẳng thức."
+            },
+            {
+              "name": "Vận dụng được công thức biến đổi tích thành tổng, công thức biến đổi tổng thành tích vào một số bài toán biến đổi, rút gọn biểu thức."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hàm số lượng giác và đồ thị",
+          "knowledge": [
+            {
+              "name": "Nhận biết các khái niệm về hàm số chẵn, hàm số lẻ, hàm số tuần hoàn."
+            },
+            {
+              "name": "Nhận biết các đặc trưng hình học của đồ thị hàm số chẵn, hàm số lẻ, hàm số tuần hoàn."
+            },
+            {
+              "name": "Nhận biết các hàm số lượng giác y = sin x, y = cos x, y = tan x, y = cot x thông qua đường tròn lượng giác. Mô tả bảng giá trị của bốn hàm số lượng giác đó trên một chu kì."
+            },
+            {
+              "name": "Xác định được đồ thị các hàm số y = sin x, y = cos x, y = tan x, y = cot x."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Phương trình lượng giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết công thức nghiệm của phương trình lượng giác cơ bản bằng cách vận dụng đồ thị hàm số lượng giác tương ứng."
+            },
+            {
+              "name": "Xác định được nghiệm gần đúng của phương trình lượng giác cơ bản bằng máy tính cầm tay."
+            },
+            {
+              "name": "Giải phương trình lượng giác ở dạng vận dụng trực tiếp phương trình lượng giác cơ bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 1",
+          "knowledge": [
+            {
+              "name": "Góc lượng giác, số đo của góc lượng giác, hệ thức Chales cho các góc lượng giác, đường tròn lượng giác, giá trị lượng giác của góc lượng giác, hệ thức lượng giác cơ bản, mối quan hệ giữa các giá trị lượng giác: đối nhau, bù nhau, phụ nhau, hơn kém nhau π."
+            },
+            {
+              "name": "Các phép biến đổi lượng giác cơ bản: công thức cộng; công thức góc nhân đôi; công thức biến đổi tích thành tổng và công thức biến đổi tổng thành tích."
+            },
+            {
+              "name": "Hàm số lượng giác và đồ thị."
+            },
+            {
+              "name": "Phương trình lượng giác cơ bản và cách giải."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Dãy số. Cấp số cộng. Cấp số nhân",
+      "lessons": [
+        {
+          "name": "Bài 1: Dãy số",
+          "knowledge": [
+            {
+              "name": "Nhận biết dãy số hữu hạn, dãy số vô hạn."
+            },
+            {
+              "name": "Thể hiện cách cho dãy số bằng liệt kê các số hạng; bằng công thức tổng quát; bằng hệ thức truy hồi; bằng cách mô tả."
+            },
+            {
+              "name": "Nhận biết tính chất tăng, giảm, bị chặn của dãy số trong những trường hợp đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Cấp số cộng",
+          "knowledge": [
+            {
+              "name": "Nhận biết một dãy số là cấp số cộng."
+            },
+            {
+              "name": "Giải thích được công thức xác định số hạng tổng quát của cấp số cộng."
+            },
+            {
+              "name": "Tính tổng của n số hạng đầu của cấp số cộng."
+            },
+            {
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với cấp số cộng để giải một số bài toán liên quan đến thực tiễn (ví dụ: vấn đề trong Sinh học, trong Giáo dục dân số,..)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Cấp số nhân",
+          "knowledge": [
+            {
+              "name": "Nhận biết một dãy số là cấp số nhân."
+            },
+            {
+              "name": "Giải thích được công thức xác định số hạng tổng quát của cấp số nhân."
+            },
+            {
+              "name": "Tính tổng của n số hạng đầu của cấp số nhân."
+            },
+            {
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với cấp số nhân để giải một số bài toán liên quan đến thực tiễn (ví dụ: vấn đề trong Sinh học, trong Giáo dục dân số,..)."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 2",
+          "knowledge": [
+            {
+              "name": "Cấp số cộng."
+            },
+            {
+              "name": "Cấp số nhân."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Giới hạn. Hàm số liên tục",
+      "lessons": [
+        {
+          "name": "Bài 1: Giới hạn của dãy số",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm giới hạn của dãy số."
+            },
+            {
+              "name": "Giải thích được một số giới hạn cơ bản như: l i m 1 n k = 0 ( k ∈ N * ) , l i m q n = 0 ( q < 1 và l i m c = c với c là hằng số."
+            },
+            {
+              "name": "Vận dụng được các giới hạn cơ bản và các phép toán giới hạn dãy số để tìm giới hạn của một số dãy số đơn giản."
+            },
+            {
+              "name": "Tính được tổng của một cấp số nhân lùi vô hạn và vận dụng được kết quả đó để giải quyết một số tình huống thực tiễn giả định hoặc liên quan đến thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Giới hạn của hàm số",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm giới hạn hữu hạn của hàm số, giới hạn hữu hạn một phía của hàm số tại một điểm."
+            },
+            {
+              "name": "Nhận biết khái niệm giới hạn hữu hạn của hàm số tại vô cực và mô tả được một số giới hạn cơ bản như: l i m x → + ∞ c x k = 0 , l i m x → - ∞ c x k = 0 với c là hằng số và k là số nguyên dương."
+            },
+            {
+              "name": "Nhận biết khái niệm giới hạn vô cực của hàm số tại một điểm và hiểu được một số giới hạn cơ bản như: l i m x → a + c x - a = 0 , l i m x → a - c x - a = - ∞"
+            },
+            {
+              "name": "Tính một số dạng giới hạn của hàm số bằng cách vận dụng các phép toán trên giới hạn hàm số."
+            },
+            {
+              "name": "Giải quyết một số vấn đề thực tiến gắn với giới hạn của hàm số."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hàm số liên tục",
+          "knowledge": [
+            {
+              "name": "Nhận biết hàm số liên tục tại một điểm, trên một khoảng, trên một đoạn."
+            },
+            {
+              "name": "Nhận biết tính liên tục của tổng, hiệu, tích, thương của hai hàm số liên tục."
+            },
+            {
+              "name": "Nhận biết tính liên tục của một hàm sơ cấp cơ bản (như hàm đa thức, hàm phân thức, hàm căn thức, hàm lượng giác) trên tập xác định của chúng."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 3",
+          "knowledge": [
+            {
+              "name": "Giới hạn dãy số"
+            },
+            {
+              "name": "Giới hạn hàm số"
+            },
+            {
+              "name": "Hàm số liên tục."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Đường thẳng và mặt phẳng. Quan hệ song song trong không gian",
+      "lessons": [
+        {
+          "name": "Bài 1: Điểm, đường thẳng và mặt phẳng trong không gian",
+          "knowledge": [
+            {
+              "name": "Nhận biết các quan hệ liên thuộc cơ bản giữa điểm, đường thẳng, mặt phẳng trong không gian."
+            },
+            {
+              "name": "Mô tả được ba cách xác định mặt phẳng (qua ba điểm không thẳng hàng; qua một đường thẳng và một điểm không thuộc đường thẳng đó; qua hai đường thẳng cắt nhau."
+            },
+            {
+              "name": "Xác định giao tuyến của hai mặt phẳng, giao điểm của đường thẳng và mặt phẳng."
+            },
+            {
+              "name": "Vận dụng được các tính chất về giao tuyến của hai mặt phẳng; giao điểm của đường thẳng và mặt phẳng vào giải bài tập."
+            },
+            {
+              "name": "Nhận biết hình chóp và hình tứ diện."
+            },
+            {
+              "name": "Vận dụng được kiến thức về đường thẳng, mặt phẳng trong không gian để mô tả một số hình ảnh trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hai đường thẳng song song",
+          "knowledge": [
+            {
+              "name": "Nhận biết vị trí tương đối của hai đường thẳng trong không gian: hai đường thẳng trùng nhau, song song, cắt nhau, chéo nhau."
+            },
+            {
+              "name": "Giải thích tích chất cơ bản của hai đường thẳng song song trong không gian."
+            },
+            {
+              "name": "Vận dụng kiến thức về hai đường thẳng song song để mô tả một số hình ảnh trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Đường thẳng và mặt phẳng song song",
+          "knowledge": [
+            {
+              "name": "Nhận biết đường thẳng song song với mặt phẳng."
+            },
+            {
+              "name": "Giải thích được điều kiện để đường thẳng song song với mặt phẳng."
+            },
+            {
+              "name": "Giải thích được tính chất cơ bản về đường thẳng song song với mặt phẳng."
+            },
+            {
+              "name": "Vận dụng điều kiện để chứng minh đường thẳng song song với mặt phẳng, vận dụng tính chất cơ bản của đường thẳng song song với mặt phẳng vào các bài toán chứng minh, tính toán, bài toán thực tế…."
+            },
+            {
+              "name": "Mô tả một số hình ảnh trong thực tiễn có liên quan đến đường thẳng song song với mặt phẳng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hai mặt phẳng song song",
+          "knowledge": [
+            {
+              "name": "Nhận biết hai mặt phẳng song song trong không gian."
+            },
+            {
+              "name": "Giải thích được điều kiện để hai mặt phẳng song song."
+            },
+            {
+              "name": "Giải thích được tính chất cơ bản về hai mặt phẳng song song."
+            },
+            {
+              "name": "Giải thích được tính chất cơ bản của lăng trụ và hình hộp."
+            },
+            {
+              "name": "Vận dụng điều kiện để hai mặt phẳng song song, tính chất cơ bản về hai mặt phẳng song song, định lí Thalès trong không gian, tính chất cơ bản của hình lăng trụ và hình hộp."
+            },
+            {
+              "name": "Mô tả một số hình ảnh trong thực tiễn có liên quan đến hai mặt phẳng song song trong không gian."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Phép chiếu song song",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm và tính chất cơ bản về phép chiếu song song."
+            },
+            {
+              "name": "Xác định ảnh của một điểm, một đoạn thẳng, một tam giác, một đường tròn qua phép chiếu song song."
+            },
+            {
+              "name": "Vẽ hình biểu diễn của một số hình khối đơn giản."
+            },
+            {
+              "name": "Sử dụng được kiến thức về phép chiếu song song để mô tả hình ảnh trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 4",
+          "knowledge": [
+            {
+              "name": "Điểm, đường thẳng và mặt phẳng trong không gian."
+            },
+            {
+              "name": "Hai đường thẳng song song."
+            },
+            {
+              "name": "Đường thẳng và mặt phẳng song song."
+            },
+            {
+              "name": "Hai mặt phẳng song song."
+            },
+            {
+              "name": "Phép chiếu song song."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Các số đặc trưng đo xu thế trung tâm cho mẫu số liệu ghép nhóm",
+      "lessons": [
+        {
+          "name": "Bài 1: Số trung bình và mốt của mẫu số liệu ghép nhóm",
+          "knowledge": [
+            {
+              "name": "Tính được các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm: số trung bình cộng và mốt."
+            },
+            {
+              "name": "Hiểu ý nghĩa và vai trò của các số đặc trưng trên của mẫu số liệu trong bài toán thực tế."
+            },
+            {
+              "name": "Rút ra được kết luận nhờ ý nghĩa của các số đặc trưng nói trên của mẫu số liệu trong trường hợp đơn giản."
+            },
+            {
+              "name": "Nhận biết được mối liên hệ giữa thống kê với những kiến thức của các môn học khác trong chương trình lớp 11 và trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Trung vị và tứ phân vị của mẫu số liệu ghép nhóm",
+          "knowledge": [
+            {
+              "name": "Tính được các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm: số trung vị và tứ phân vị."
+            },
+            {
+              "name": "Hiểu ý nghĩa và vai trò của các số đặc trưng trên của mẫu số liệu trong bài toán thực tiễn."
+            },
+            {
+              "name": "Rút ra được kết luận nhờ ý nghĩa của các số đặc trưng nói trên của mẫu số liệu trong trường hợp đơn giản."
+            },
+            {
+              "name": "Nhận biết được mối liên hệ giữa thống kê với những kiến thức của các môn học khác trong chương trình lớp 11 và trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 5",
+          "knowledge": [
+            {
+              "name": "Mẫu số liệu ghép nhóm."
+            },
+            {
+              "name": "Số trung bình và mốt của mẫu số liệu ghép nhóm."
+            },
+            {
+              "name": "Trung vị và tứ phân vị của mẫu số liệu ghép nhóm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Bài 1: Tìm hiểu hàm số lượng giác bằng phần mềm GeoGebra",
+          "knowledge": [
+            {
+              "name": "Thực hành sử dụng phần mềm GeoGebra để vẽ đồ thị của các hàm số lượng giác."
+            },
+            {
+              "name": "Dùng đồ thị để giải thích tập xác định; tập giá trị; tính chất chẵn, lẻ; tính tuần hoàn; chu kì; khoảng đồng biến, nghịch biến của các hàm số lượng giác."
+            },
+            {
+              "name": "Ôn tập và minh hoạ các tính chất đã học về hàm số lượng giác."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Dùng công thức cấp số nhân để dự báo dân số",
+          "knowledge": [
+            {
+              "name": "Vận dụng công thức tìm số hạng tổng quát của cấp số nhân để dự báo dân số."
+            },
+            {
+              "name": "Tìm kiếm và sử dụng thông tin từ các nguồn có sã̃n để làm dự báo."
+            },
+            {
+              "name": "Vận dụng các kĩ năng thống kê để tổ chức, xử lí và biểu diễn dữ liệu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "lessons": [
+        {
+          "name": "Bài 1: Phép tính lũy thừa",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm lũy thừa với số mũ nguyên của một số thực khác 0; lũy thừa với số mũ hữu tỉ và lũy thừa với số mũ thực của một số thực dương."
+            },
+            {
+              "name": "Giải thích được các tính chất của phép tính lũy thừa với số mũ nguyên, lũy thừa với số mũ hữu tỉ và lũy thừa với số mũ thực."
+            },
+            {
+              "name": "Sử dụng được tính chất của phép tính lũy thừa trong tính toán các biểu thức số và rút gọn các biểu thức chứa biến (tính viết và tính nhẩm, tính nhanh một cách hợp lí)."
+            },
+            {
+              "name": "Tính được giá trị biểu thức số có chứa phép tính lũy thừa bằn máy tính cầm tay."
+            },
+            {
+              "name": "Giải quyết một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với phép tính lũy thừa (ví dụ: bài toán về lãi suất, sự tăng trưởng,...)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phép tính lôgarit",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm lôgarit cơ số a ( a > 0 , a ≠ 1 ) của một số thực dương."
+            },
+            {
+              "name": "Giải thích được các tính chất của phép tính loogarit nhờ sử dụng định nghĩa hoặc các tính chất đã biết trước đó."
+            },
+            {
+              "name": "Sử dụng được tính chất của phép tính lôgarit trong tính toán các biểu thức số và rút gọn các biểu thức chứa biến (tính viết và tính nhẩm, tính nhanh một cách hợp lí)."
+            },
+            {
+              "name": "Tính được giá trị (đúng hoặc gần đúng) của lôgarit bằng cách sử dụng máy tính cầm tay."
+            },
+            {
+              "name": "Giải quyết một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với phép tính loogarit (ví dụ: bài toán liên quan đến độ pH trong Hóa học,...)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hàm số mũ. Hàm số lôgarit",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hàm số mũ và hàm số lôgarit. Nêu được một số ví dụ thực tế về hàm số mũ, hàm số lôgarit."
+            },
+            {
+              "name": "Nhận dạng được đồ thị của các hàm số mũ, hàm số lôgarit."
+            },
+            {
+              "name": "Giải thích được các tính chất của hàm số mũ, hàm số lôgarit thông qua đồ thị của chúng."
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với hàm số mũ và hàm số lôgarit (ví dụ: lãi suất, sự tăng trưởng, ...)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Phương trình, bất phương trình mũ và lôgarit",
+          "knowledge": [
+            {
+              "name": "Giải được phương trình, bất phương trình mũ, lôgarit ở dạng đơn giản (ví dụ"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với phương trình, bất phương trình mũ và lôgarit (ví dụ: bài toán liên quan đến độ p H , độ rung chấn, ...)."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 6",
+          "knowledge": [
+            {
+              "name": "Phép tính lũy thừa."
+            },
+            {
+              "name": "Phép tình lôgarit."
+            },
+            {
+              "name": "Hàm số mũ. Hàm số lôgarit."
+            },
+            {
+              "name": "Phương trình, bất phương trình mũ và lôgarit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Đạo hàm",
+      "lessons": [
+        {
+          "name": "Bài 1: Đạo hàm",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số bài toán dẫn đến khái niệm đạo hàm như: Xác định vận tốc tức thời của một vật chuyển động không đều, xác định tốc độ thay đổi của nhiệt đô."
+            },
+            {
+              "name": "Nhận biết được định nghĩa đạo hàm. Tính được đạo hàm của một số hàm đơn giản bằng định nghĩa."
+            },
+            {
+              "name": "Nhận biết được ý nghĩa hình học của đạo hàm."
+            },
+            {
+              "name": "Thiết lập được phương trình tiếp tuyến của đồ thị tại một điểm thuộc đồ thị."
+            },
+            {
+              "name": "Nhận biết được số e thông qua bài toán mô hình hóa lãi suất ngân hàng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các quy tắc tính đạo hàm",
+          "knowledge": [
+            {
+              "name": "Tính được đạo hàm của một số hàm số sơ cấp cơ bản (như hàm đa thức, hàm căn thức đơn giản, hàm số lượng giác, hàm số mũ, hàm số loogarit)."
+            },
+            {
+              "name": "Sử dụng được các công thức tính đạo hàm của tổng, hiệu, tích, thương của các hàm số và đạo hàm của hàm hợp."
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với đạo hàm."
+            },
+            {
+              "name": "Nhận biết được đạo hàm cấp hai của một số hàm số đơn giản."
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với đạo hàm cấp hai (ví dụ: xác định vận tốc tức thời của một vật chuyển động không đều, ...)"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 7",
+          "knowledge": [
+            {
+              "name": "Định nghĩa và ý nghĩa hình học của đạo hàm."
+            },
+            {
+              "name": "Số e thông qua mô hình hóa lãi suất ngân hàng."
+            },
+            {
+              "name": "Các quy tắc đạo hàm."
+            },
+            {
+              "name": "Đạo hàm cấp hai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Quan hệ vuông góc trong không gian",
+      "lessons": [
+        {
+          "name": "Bài 1: Hai đường thẳng vuông góc",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm góc giữa hai đường thẳng trong không gian."
+            },
+            {
+              "name": "Nhận biết được hai đường thẳng vuông góc trong không gian."
+            },
+            {
+              "name": "Chứng minh được hai đường thẳng vuông góc trong không gian trong một số trường hợp đơn giản."
+            },
+            {
+              "name": "Sử dụng được kiến thức về hai đường thẳng vuông góc để mô tả một số hình ảnh trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đường thẳng vuông góc với mặt phẳng",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đường thẳng vuông góc với mặt phẳng."
+            },
+            {
+              "name": "Xác định được điều kiện để đường thẳng vuông góc với mặt phẳng."
+            },
+            {
+              "name": "Giải thích được định lí ba đường vuông góc."
+            },
+            {
+              "name": "Giải thích được mối liên hệ giữa tính song song và tính vuông góc của đường thẳng và mặt phẳng."
+            },
+            {
+              "name": "Nhận biết được khái niệm phép chiếu vuông góc."
+            },
+            {
+              "name": "Xác định được hình chiếu vuông góc của một điểm, một đường thẳng, một tam giác."
+            },
+            {
+              "name": "Vận dụng được kiến thức về đường thẳng vuông góc với mặt phẳng để mô tả một số hình ảnh trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hai mặt phẳng vuông góc",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hai mặt phẳng vuông góc trong không gian."
+            },
+            {
+              "name": "Xác định được điều kiện để hai mặt phẳng vuông góc."
+            },
+            {
+              "name": "Giải thích được tính chất cơ bản về hai mặt phẳng vuông góc."
+            },
+            {
+              "name": "Giải thích được tính chất cơ bản của hình lăng trụ đứng, lăng trụ đều, hình hộp đứng, hình hộp chữ nhật, hình lập phương, hình chóp đều."
+            },
+            {
+              "name": "Vận dụng được kiến thức về hai mặt phẳng vuông góc để mô tả một số hình ảnh trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Khoảng cách trong không gian",
+          "knowledge": [
+            {
+              "name": "Xác định được khoảng cách từ một điểm đến một đường thẳng; khoảng cách từ một điểm đến một mặt phẳng; khoảng cách giữa hai đường thẳng song song; khoảng cách giữa đường thẳng và mặt phẳng song song; khoảng cách giữa hai mặt phẳng song song trong những…",
+              "requirement": "Xác định được khoảng cách từ một điểm đến một đường thẳng; khoảng cách từ một điểm đến một mặt phẳng; khoảng cách giữa hai đường thẳng song song; khoảng cách giữa đường thẳng và mặt phẳng song song; khoảng cách giữa hai mặt phẳng song song trong những trường hợp đơn giản."
+            },
+            {
+              "name": "Nhận biết được đường vuông góc chung của hai đường thẳng chéo nhau; tính được khoảng cách giữa hai đường thẳng chéo nhau trong những trường hợp đơn giản (Ví dụ: có một đường thẳng vuông góc với mặt phẳng chứa đường thẳng còn lại)."
+            },
+            {
+              "name": "Tính được thể tích của một số hình khối đơn giản."
+            },
+            {
+              "name": "Sử dụng được kiến thức về khoảng cách trong không gian để mô tả một số hình ảnh trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Góc giữa đường thẳng và mặt phẳng. Góc nhị diện",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm góc giữa đường thẳng và mặt phẳng."
+            },
+            {
+              "name": "Xác định và tính được góc giữa đường thẳng và mặt phẳng trong những trường hợp đơn giản (ví dụ: đã biết hình chiếu vuông góc của đường thẳng lên mặt phẳng)."
+            },
+            {
+              "name": "Nhận biết được khái niệm góc nhị diện, góc phẳng nhị diện."
+            },
+            {
+              "name": "Xác định và tính được số đo góc nhị diện, góc phẳng nhị diện trong những trường hợp đơn giản (ví dụ: nhận biết được mặt phẳng vuông góc với cạnh nhị diện)."
+            },
+            {
+              "name": "Sử dụng được kiến thức về góc giữa đường thẳng và mặt phẳng, góc nhị diện để mô tả một số hình ảnh trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 8",
+          "knowledge": [
+            {
+              "name": "Định nghĩa và tính chất của hai đường thẳng vuông góc."
+            },
+            {
+              "name": "Định nghĩa và tính chất của đường thẳng vuông góc với mặt phẳng."
+            },
+            {
+              "name": "Định nghĩa và tính chất của hai mặt phẳng vuông góc."
+            },
+            {
+              "name": "Khoảng cách."
+            },
+            {
+              "name": "Thể tích."
+            },
+            {
+              "name": "Góc giữa đường thẳng và mặt phẳng. Góc nhị diện, góc phẳng nhị diện."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 9: Xác suất",
+      "lessons": [
+        {
+          "name": "Bài 1: Biến cố giao và quy tắc nhân xác suất",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số khái niệm về xác suất cổ điển: Giao các biến cố; biến cố xung khắc; biến cố độc lập."
+            },
+            {
+              "name": "Tính được xác suất của biến cố giao bằng cách sử dụng công thức nhân (cho trường hợp biến cố độc lập)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Biến cố hợp và quy tắc cộng xác suất",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm biến cố hợp."
+            },
+            {
+              "name": "Tính được xác suất của biến cố hợp bằng cách sử dụng công thức cộng."
+            },
+            {
+              "name": "Tính được xác suất của biến cố trong một số bài toán đơn giản bằng phương pháp tổ hợp."
+            },
+            {
+              "name": "Tính được xác suất trong một số bài toán đơn giản bằng cách sử dụng sơ đồ cây."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 9",
+          "knowledge": [
+            {
+              "name": "Biến cố giao và quy tắc nhân xác suất."
+            },
+            {
+              "name": "Biến cố hợp và quy tắc cộng xác suất."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Bài 1: Vẽ hình khối bằng phần mềm GeoGebra. Làm kính 3D để quan sát ảnh nổi",
+          "knowledge": [
+            {
+              "name": "Thực hành vẽ các hình khối đã học bằng phần mềm Geogebra."
+            },
+            {
+              "name": "Vận dụng kiến thức liên môn Toán – Vật lí – Sinh học để làm kinh 3D quan sát ảnh nổi ba chiều của các hình khối vẽ được trên màn hình bằng phần mềm GeoGebra."
+            },
+            {
+              "name": "Phát huy trí tưởng tượng không gian và năng lực sử dụng các công cụ toán."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ứng dụng lôgarit vào đo lường độ pH của dung dịch",
+          "knowledge": [
+            {
+              "name": "Vận dụng kiến thức lôgarit vào các hoạt động thực tiễn liên môn Toán – Hóa học – Sinh học."
+            },
+            {
+              "name": "Phát huy năng lực giao tiếp toán học và năng lực sử dụng các công cụ toán."
+            },
+            {
+              "name": "Tạo cơ hội trải nghiệm, thực hành, ôn tập và củng cố các tính chất và phép toán lôgarit."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

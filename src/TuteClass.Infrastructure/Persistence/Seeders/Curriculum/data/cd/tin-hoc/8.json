@@ -1,0 +1,406 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tin-hoc",
+  "grade": 8,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và cộng đồng",
+      "lessons": [
+        {
+          "name": "Bài 1: Vài nét lịch sử phát triển máy tính",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Trình bày được sơ lược lịch sử phát triển máy tính."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Vài nét lịch sử phát triển máy tính (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Nêu được một số thành tựu phát triển của giao tiếp người – máy tính."
+            },
+            {
+              "name": "Nêu được ví dụ về sự phát triển máy tính đã đem đến những thay đổi lớn lao cho xã hội loài người."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 1: Dữ liệu số trong thời đại thông tin",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Nêu được các đặc điểm của thông tin số"
+            },
+            {
+              "name": "Nêu được ví dụ minh họa việc sử dụng công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Khai thác thông tin số trong các hoạt động kinh tế xã hội",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Trình bày được tầm quan trọng của việc biết khai thác các nguồn thông tin đáng tin cậy."
+            },
+            {
+              "name": "Nêu được ví dụ minh họa cho việc khai thác các nguồn thông tin đáng tin cậy"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Bài tập nhóm thông tin với giải quyết vấn đề",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Biết chủ động thực hiện được tìm kiếm thông tin để hoàn thành một nhiệm vụ"
+            },
+            {
+              "name": "Đánh giá được lợi ích của thông tin trong giải quyết vấn đề và nêu được ví dụ minh họa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài học: Sử dụng công nghệ kĩ thuật số có đạo đức và văn hóa",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Nhận biết và giải thích được một số biểu hiện vi phạm đạo đức và pháp luật, biểu hiện thiếu văn hóa khi sử dụng công nghệ kĩ thuật số"
+            },
+            {
+              "name": "Bảo đảm được các sản phẩm số do em tạo ra thể hiện được đạo đức, tính văn hóa và không vi phạm pháp luật"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E1: Xử lí và trực quan hóa dữ liệu bằng bảng tính điện tử",
+      "lessons": [
+        {
+          "name": "Bài 1: Lọc dữ liệu",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Nêu được cách thiết lập tính năng lọc và sắp xếp dữ liệu cho một bảng dữ liệu"
+            },
+            {
+              "name": "Biết cách thực hiện lọc được dữ liệu trong bảng theo giá trị hoặc theo điều kiện"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Sắp xếp dữ liệu",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Nêu được cách thực hiện sắp xếp dữ liệu trong một bảng dữ liệu"
+            },
+            {
+              "name": "Trình bày được cách sử dụng hộp thoại sắp xếp để sắp xếp trên nhiều cột của bảng"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Biểu đồ trong phần mềm bảng tính",
+          "knowledge": [
+            {
+              "name": "1. Mục tiêu"
+            },
+            {
+              "name": "Biết được ý nghĩa của việc biểu diễn dữ liệu bằng biểu đồ"
+            },
+            {
+              "name": "Nêu được một số dạng biểu đồ thông dụng"
+            },
+            {
+              "name": "Nêu được các thành phần chủ yếu trong biểu đồ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành tạo biểu đồ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thực hành tạo biểu đồ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Các kiểu địa chỉ trong excel",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Các kiểu địa chỉ trong excel."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thực hành tổng hợp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Thực hành tổng hợp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E2: Soạn thảo văn bản và phần mềm trình chiếu nâng cao",
+      "lessons": [
+        {
+          "name": "Bài 1: Xử lí đồ hoạ trong văn bản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Xử lí đồ hoạ trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành xử lí đồ họa trong văn bản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thực hành xử lí đồ họa trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Danh sách liệt kê và tiêu đề trang",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Danh sách liệt kê và tiêu đề trang."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành tạo danh sách liệt kê và tiêu đề trang",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thực hành tạo danh sách liệt kê và tiêu đề trang."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành tổng hợp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Thực hành tổng hợp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Sử dụng các bản mẫu trong tạo bài trình chiếu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Sử dụng các bản mẫu trong tạo bài trình chiếu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành sử dụng bản mẫu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Thực hành sử dụng bản mẫu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Kết nối đa phương tiện và hoàn thiện trang chiếu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Kết nối đa phương tiện và hoàn thiện trang chiếu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Thực hành tổng hợp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Thực hành tổng hợp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E3: Làm quen với phần mềm chỉnh sửa ảnh",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm quen với phần mềm GIMP",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Làm quen với phần mềm GIMP."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Vùng chọn và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Vùng chọn và ứng dụng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành với vùng chọn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Thực hành với vùng chọn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Lớp ảnh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Lớp ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành làm việc với lớp ảnh và vùng chọn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Thực hành làm việc với lớp ảnh và vùng chọn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thêm chữ vào ảnh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Thêm chữ vào ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành tổng hợp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Thực hành tổng hợp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Tạo sản phẩm theo nhóm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Tạo sản phẩm theo nhóm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 1: Thể hiện cấu trúc tuần tự trong chương trình",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Thể hiện cấu trúc tuần tự trong chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Sử dụng biến trong chương trình",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Sử dụng biến trong chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Sử dụng biểu thức trong chương trình",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Sử dụng biểu thức trong chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thể hiện cấu trúc rẽ nhánh trong chương trình",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thể hiện cấu trúc rẽ nhánh trong chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thể hiện cấu trúc lặp trong chương trình",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Thể hiện cấu trúc lặp trong chương trình."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thực hành tìm và sửa lỗi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Thực hành tìm và sửa lỗi."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành tổng hợp trang 102",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Thực hành tổng hợp trang 102."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề G: Hướng nghiệp với tin học",
+      "lessons": [
+        {
+          "name": "Bài 1: Tin học và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Tin học và ứng dụng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tin học và các ngành nghề",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Tin học và các ngành nghề."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

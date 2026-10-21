@@ -1,0 +1,590 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "dia-ly",
+  "grade": 10,
+  "programLabel": "Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Sử dụng bản đồ",
+      "lessons": [
+        {
+          "name": "Bài 1: Một số phương pháp biểu hiện các đối tượng địa lí trên bản đồ",
+          "knowledge": [
+            {
+              "name": "Phân biệt được một số phương pháp biểu hiện các đối tượng địa lí trên bản đồ: kí hiệu, đường chuyển động, chấm điểm, khoanh vùng, bản đồ-biểu đồ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phương pháp sử dụng bản đồ trong học tập địa lí và trong đời sống",
+          "knowledge": [
+            {
+              "name": "Sử dụng được bản đồ trong học tập địa lí và đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Một số ứng dụng của GPS và bản đồ trong đời sống",
+          "knowledge": [
+            {
+              "name": "Xác định và sử dụng được một số ứng dụng GPS và bản đồ số trong đời sống."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Trái đất",
+      "lessons": [
+        {
+          "name": "Bài 4: Trái đất, thuyết kiến tạo mảng",
+          "knowledge": [
+            {
+              "name": "Trình bày được nguồn gốc hình thành Trái Đất, đặc điểm của vỏ Trái Đất, các vật liệu cấu tạo vỏ Trái Đất."
+            },
+            {
+              "name": "Trình bày được khái quát thuyết kiến tạo mảng; vận dụng để giải thích được nguyên nhân hình thành các vùng núi trẻ, các vành đai động đất, núi lửa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Hệ quả địa lí các chuyển động của Trái Đất",
+          "knowledge": [
+            {
+              "name": "Phân tích được hệ quả địa lí các chuyển động chính của Trái Đất: chuyển động tự quay (sự luân phiên ngày đêm, giờ trên Trái Đất); chuyển động quanh Mặt Trời (các mùa trong năm, ngày đêm dài ngắn theo vĩ độ)."
+            },
+            {
+              "name": "Liên hệ được thực tế địa phương về các mùa trong năm và chênh lệch thời gian ngày đêm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Thạch quyển",
+      "lessons": [
+        {
+          "name": "Bài 6: Thạch quyển, nội lực",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm thạch quyển, phân biệt được thạch quyển với vỏ Trái Đất."
+            },
+            {
+              "name": "Trình bày khái niệm, nguyên nhân của nội lực và tác động của nội lực đến sự hình thành địa hình bề mặt Trái Đất."
+            },
+            {
+              "name": "Phân tích được sơ đồ, lược đồ, tranh ảnh về tác động của nội lực đến địa hình bề mặt Trái Đất."
+            },
+            {
+              "name": "Nhận xét và giải thích được sự phân bố các vành đai động đất, các vành đai núi lửa trên Trái Đất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Ngoại lực",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm, nguyên nhân sinh ra ngoại lực, tác động của ngoại lực đến sự hình thành địa hình bề mặt Trái Đất."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Khí quyển",
+      "lessons": [
+        {
+          "name": "Bài 8: Khí quyển, sự phân bố nhiệt độ không khí trên Trái Đất",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm khí quyển."
+            },
+            {
+              "name": "Trình bày được sự phân bố nhiệt độ không khí trên Trái Đất theo vĩ độ địa lí; lục địa, đại dương; địa hình."
+            },
+            {
+              "name": "Phân tích được bảng số liệu, hình vẽ, bản đồ, lược đồ về nhiệt độ của khí quyển."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Khí áp và gió",
+          "knowledge": [
+            {
+              "name": "Trình bày được sự hình thành các đai khí áp trên Trái Đất, nguyên nhân của sự thay đổi khí áp."
+            },
+            {
+              "name": "Trình bày được một số loại gió chính trên Trái Đất; một số loại gió địa phương."
+            },
+            {
+              "name": "Phân tích được hình vẽ, lược đồ về một số yếu tố của khí quyển (khí áp, gió)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Mưa",
+          "knowledge": [
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng đến lượng mưa và trình bày được sự phân bố mưa trên thế giới."
+            },
+            {
+              "name": "Phân tích được hình vẽ, bản đồ về mưa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành đọc bản đồ các đới và kiểu khí hậu trên trái đất, phân tích biểu đồ một số kiểu khí hậu",
+          "knowledge": [
+            {
+              "name": "Đọc được bản đồ các đới khí hậu trên Trái Đất; phân tích được biểu đồ một số kiểu khí hậu."
+            },
+            {
+              "name": "Giải thích được một số hiện tượng thời tiết trong thực tế."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Thủy quyển",
+      "lessons": [
+        {
+          "name": "Bài 12: Thủy quyển, nước trên lục địa",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm thủy quyển."
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng tới chế độ nước sông."
+            },
+            {
+              "name": "Trình bày được chế độ nước của một con sông cụ thể."
+            },
+            {
+              "name": "Phân biệt được các loại hồ theo nguồn gốc hình thành."
+            },
+            {
+              "name": "Trình bày được đặc điểm chủ yếu của nước băng tuyết và nước ngầm."
+            },
+            {
+              "name": "Vẽ được sơ đồ, phân tích hình vẽ về thủy quyển."
+            },
+            {
+              "name": "Nêu được các giải pháp bảo vệ nguồn nước ngọt."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Nước biển và đại dương",
+          "knowledge": [
+            {
+              "name": "Trình bày được tính chất của nước biển và đại dương."
+            },
+            {
+              "name": "Giải thích được hiện tượng sóng biển và thủy triều."
+            },
+            {
+              "name": "Trình bày được chuyển động của các dòng biển trong đại dương."
+            },
+            {
+              "name": "Nêu được vai trò của biển và đại dương đối với phát triển kinh tế-xã hội."
+            },
+            {
+              "name": "Phân tích được bản đồ và hình vẽ về thủy quyển."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Sinh quyển",
+      "lessons": [
+        {
+          "name": "Bài 14: Đất",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm về đất; phân biệt được lớp vỏ phong hóa và đất; trình bày được các nhân tố hình thành đất."
+            },
+            {
+              "name": "Trình bày được các nhân tố hình thành đất; liên hệ thực tế địa phương."
+            },
+            {
+              "name": "Phân tích hình ảnh, sơ đồ về các nhóm đất."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Sinh quyển, các nhân tố ảnh hưởng đến sự phát triển và phân bố của sinh vật",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm sinh quyển."
+            },
+            {
+              "name": "Phân tích được đặc điểm và giới hạn của sinh quyển."
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển, phân bố của sinh vật."
+            },
+            {
+              "name": "Liên hệ được thực tế ở địa phương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Thực hành phân tích sự phân bố của đất và sinh vật trên Trái Đất",
+          "knowledge": [
+            {
+              "name": "Phân tích được sơ đồ, hình vẽ, bản đồ phân bố các nhóm đất và sinh vật trên thế giới."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Một số quy luật của vỏ địa lí",
+      "lessons": [
+        {
+          "name": "Bài 17: Vỏ địa lí, quy luật thống nhất và hoàn chỉnh của vỏ địa lí",
+          "knowledge": [
+            {
+              "name": "Trình bày khái niệm vỏ địa lí; phân biệt được vỏ địa lí và vỏ Trái Đất."
+            },
+            {
+              "name": "Trình bày được khái niệm, biểu hiện và ý nghĩa thực tiễn của quy luật thống nhất và hoàn chỉnh của vỏ địa lí; liên hệ được thực tế ở địa phương."
+            },
+            {
+              "name": "Giải thích được một số hiện tượng phổ biến trong môi trường tự nhiên bằng quy luật thống nhất và hoàn chỉnh của vỏ địa lí."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Quy luật địa đới và quy luật phi địa đới",
+          "knowledge": [
+            {
+              "name": "Trình bày khái niệm, biểu hiện và ý nghĩa thực tiễn của quy luật địa đới và quy luật phi địa đới; liên hệ được thực tế ở địa phương."
+            },
+            {
+              "name": "Giải thích được một số hiện tượng phổ biến trong môi trường tự nhiên bằng quy luật địa đới và quy luật phi địa đới."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Địa Lí dân cư",
+      "lessons": [
+        {
+          "name": "Bài 19: Dân số và sự phát triển dân số thế giới",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm và tình hình phát triển dân số trên thế giới."
+            },
+            {
+              "name": "Phân biệt được gia tăng dân số tự nhiên (tỉ suất sinh, tỉ suất tử) và cơ học (xuất cư, nhập cư);"
+            },
+            {
+              "name": "Trình bày được khái niệm về gia tăng dân số thực tế; phân tích được các nhân tố tác động đến gia tăng dân số."
+            },
+            {
+              "name": "Phân tích được biểu đồ, số liệu thống kê về dân số; xử lí số liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Cơ cấu dân số",
+          "knowledge": [
+            {
+              "name": "Trình bày được các loại cơ cấu dân số: cơ cấu sinh học (tuổi và giới tính), cơ cấu xã hội (lao động, trình độ văn hóa)."
+            },
+            {
+              "name": "Giải thích được một số hiện tượng về dân số trong thực tiễn."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Phân bố dân cư và đô thị hóa",
+          "knowledge": [
+            {
+              "name": "Phân tích được tác động của các nhân tố tự nhiên, kinh tế-xã hội đến phân bố dân cư."
+            },
+            {
+              "name": "Nhận xét và giải thích được sự phân bố dân cư thế giới thông quan bản đồ, tài liệu, số liệu,..."
+            },
+            {
+              "name": "Trình bày được khái niệm đô thị hóa."
+            },
+            {
+              "name": "Phân tích được các nhân tố tác động đến đô thị hóa và ảnh hưởng của đô thị hóa đến sự phát triển kinh tế - xã hội và môi trường."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Thực hành phân tích tháp dân số, vẽ biểu đồ cơ cấu dân số theo nhóm tuổi",
+          "knowledge": [
+            {
+              "name": "So sánh được các loại tháp dân số tiêu biểu."
+            },
+            {
+              "name": "Vẽ được biểu đồ về cơ cấu dân số."
+            },
+            {
+              "name": "Phân tích được biểu đồ, số liệu thống kê về dân số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 9: Nguồn lực phát triển kinh , một số tiêu chí",
+      "lessons": [
+        {
+          "name": "Bài 23: Nguồn lực phát triển kinh tế",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm và phân loại các nguồn lực, phân tích được vai trò của mỗi loại nguồn lực đối với phát triển kinh tế."
+            },
+            {
+              "name": "Phân tích được sơ đồ nguồn lực."
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Cơ cấu nền kinh tế, một số tiêu chí đánh giá sự phát triển kinh tế",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm cơ cấu kinh tế; phân biệt được các loại cơ cấu kinh tế theo ngành, theo thành phần kinh tế, theo lãnh thổ."
+            },
+            {
+              "name": "So sánh được một số tiêu chí đánh giá sự phát triển kinh tế: tổng sản phẩm trong nước (GDP), tổng thu nhập quốc gia (GNI), GDP và GNI bình quân đầu người."
+            },
+            {
+              "name": "Phân tích được sơ đồ cơ cấu nền kinh tế."
+            },
+            {
+              "name": "Vẽ được biểu đồ cơ cấu nền kinh tế và nhận xét, giải thích."
+            },
+            {
+              "name": "Liên hệ được một số tiêu chí đánh giá sự phát triển kinh tế ở địa phương."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 10: Địa Lí các ngành kinh tế",
+      "lessons": [
+        {
+          "name": "Bài 25: Vai trò, đặc điểm, các nhân tố ảnh hưởng tới sự phát triển và phân bố nông nghiệp, lâm nghiệp, thủy sản",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò, đặc điểm của nông nghiệp, lâm nghiệp, thủy sản."
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển và phân bố nông nghiệp, lâm nghiệp, thủy sản."
+            },
+            {
+              "name": "Vận dụng được các kiến thức đã học vào việc giải thích thực tế sản xuất nông nghiệp, lâm nghiệp, thủy sản ở địa phương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Địa Lí các ngành nông nghiệp, lâm nghiệp, thủy sản",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò, đặc điểm của các ngành trong nông nghiệp, lâm nghiệp, thủy sản."
+            },
+            {
+              "name": "Trình bày và giải thích được sự phân bố một số cây trồng, vật nuôi chính trên thế giới."
+            },
+            {
+              "name": "Vận dụng được các kiến thức đã học vào việc giải thích thực tế sản xuất nông nghiệp, lâm nghiệp, thủy sản ở địa phương."
+            },
+            {
+              "name": "Đọc được bản đồ; xử lí, phân tích được số liệu thống kê và vẽ được biểu đồ về nông nghiệp, lâm nghiệp, thủy sản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Tổ chức lãnh thổ nông nghiệp, vấn đề và định hướng phát triển nông nghiệp",
+          "knowledge": [
+            {
+              "name": "Trình bày được quan niệm, vai trò của tổ chức lãnh thổ nông nghiệp; phân biệt được vai trò, đặc điểm của một số hình thức tổ chức lãnh thổ nông nghiệp."
+            },
+            {
+              "name": "Nêu được một số vấn đề phát triển nền nông nghiệp hiện đại trên thế giới; những định hướng phát triển nông nghiệp trong tương lai."
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Thực hành tìm hiểu sự phát triển và phân bố ngành nông nghiệp, lâm nghiệp, thủy sản",
+          "knowledge": [
+            {
+              "name": "Đọc được bản đồ; xử lí, phân tích được số liệu thống kê và vẽ được biểu đồ về nông nghiệp, lâm nghiệp, thủy sản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Cơ cấu, vai trò và đặc điểm công nghiệp, các nhân tố ảnh hưởng tới phát triển và phân bố công nghiệp",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò, đặc điểm, cơ cấu ngành công nghiệp."
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng tới sự phát triển và phân bố ngành công nghiệp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Địa Lí các ngành nông nghiệp",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò, đặc điểm và giải thích được sự phân bố của một số ngành công nghiệp: khai thác than, dầu khí, quặng kim loại; điện lực; điện tử-tin học; sản xuất hàng tiêu dùng; thực phẩm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Tổ chức lãnh thổ công nghiệp, tác động của công nghiệp tới môi trường và định hướng phát triển công nghiệp",
+          "knowledge": [
+            {
+              "name": "Trình bày được quan niệm và vai trò của tổ chức lãnh thổ công nghiệp."
+            },
+            {
+              "name": "Phân biệt được vai trò và đặc điểm của các hình thức tổ chức lãnh thổ công nghiệp."
+            },
+            {
+              "name": "Phân tích được tác động của công nghiệp đối với môi trường, sự cần thiết phải phát triển mạnh các nguồn năng lượng tái tạo."
+            },
+            {
+              "name": "Nêu được những định hướng phát triển công nghiệp trong tương lai."
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Thực hành tìm hiểu sự phát triển và phân bố ngành công nghiệp trên thế giới",
+          "knowledge": [
+            {
+              "name": "Vẽ và phân tích được biểu đồ về công nghiệp."
+            },
+            {
+              "name": "Thu thập tài liệu, trình bày và báo cáo được một vấn đề của ngành công nghiệp."
+            },
+            {
+              "name": "Đọc được bản đồ công nghiệp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Cơ cấu, vai trò, đặc điểm và các nhân tố ảnh hưởng đên sự phát triển, phân bố dịch vụ",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò, đặc điểm, cơ cấu của dịch vụ."
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển và phân bố dịch vụ."
+            },
+            {
+              "name": "Liên hệ được các hoạt động dịch vụ tại địa phương."
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Địa Lí ngành giao thông vận tải",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò, đặc điểm của ngành giao thông vận tải."
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển, phân bố của giao thông vận tải."
+            },
+            {
+              "name": "Trình bày được tình hình phát triển, phân bố và ngành giao thông vận tải."
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Địa Lí ngành bưu chính viễn thông",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò, đặc điểm của ngành bưu chính viễn thông."
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển, phân bố của bưu chính viễn thông."
+            },
+            {
+              "name": "Trình bày được tình hình phát triển, phân bố và ngành bưu chính viễn thông."
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Địa Lí ngành thương mại",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò, đặc điểm của ngành bưu chính viễn thông."
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển, phân bố của bưu chính viễn thông."
+            },
+            {
+              "name": "Trình bày được tình hình phát triển, phân bố và ngành bưu chính viễn thông."
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Địa Lí ngành du lịch và tài chính-ngân hàng",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò và đặc điểm của ngành du lịch, tài chính ngân hàng."
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển và phân bố của ngành du lịch, tài chính ngân hàng."
+            },
+            {
+              "name": "Trình bày được tình hình phát triển và phân bố của ngành du lịch, tài chính ngân hàng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Thực hành tìm hiểu vấn đề phát triển ngành du lịch",
+          "knowledge": [
+            {
+              "name": "Vẽ được biểu đồ, đọc và phân tích được số liệu thống kê ngành du lịch."
+            },
+            {
+              "name": "Viết được báo cáo tìm hiểu về tình hình phát triển ngành du lịch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 11: Phát triển bền vững và tăng trưởng xanh",
+      "lessons": [
+        {
+          "name": "Bài 39: Môi trường và tài nguyên thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Phân biệt được khái niệm, đặc điểm của môi trường và tài nguyên thiên nhiên."
+            },
+            {
+              "name": "Phân tích được vai trò của môi trường, tài nguyên thiên nhiên đối với sự phát triển của xã hội loài người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Phát triển bền vững, tăng trưởng xanh",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm và sự cần thiết phải phát triển bền vững."
+            },
+            {
+              "name": "Trình bày được khái niệm và biểu hiện của tăng trưởng xanh."
+            },
+            {
+              "name": "Liên hệ được một số vấn đề về tăng trưởng xanh tại địa phương."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

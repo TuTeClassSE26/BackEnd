@@ -1,0 +1,261 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tin-hoc",
+  "grade": 6,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và cộng đồng",
+      "lessons": [
+        {
+          "name": "Bài 1: Thông tin và dữ liệu",
+          "knowledge": [
+            {
+              "name": "Thông tin"
+            },
+            {
+              "name": "Vật mang tin"
+            },
+            {
+              "name": "Mối quan hệ giữa thông tin và dữ liệu"
+            },
+            {
+              "name": "Tầm quan trọng của thông tin."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Xử lý thông tin",
+          "knowledge": [
+            {
+              "name": "Nắm được các bước cơ bản trong quy trình xử lý thông tin 1"
+            },
+            {
+              "name": "Giải thích được máy tính là công cụ xử lý thông tin hiệu quả"
+            },
+            {
+              "name": "Biết được các thành phần cấu tạo của máy tính và vai trò của từng thành phần đối với quá trình xử lý thông tin"
+            },
+            {
+              "name": "Củng cố khái niệm vật mang tin đã được giới thiệu ở Bài 1"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thông tin trong máy tính",
+          "knowledge": [
+            {
+              "name": "Giải thích được việc có thể biểu diễn thông tin với chỉ hai ký hiệu 0 và 1."
+            },
+            {
+              "name": "Biết được bit là đơn vị lưu trữ thông tin nhỏ nhất; các bội số của nó là Byte, KB, MB, …"
+            },
+            {
+              "name": "Biết được khả năng lưu trữ của các thiết bị nhớ thông dụng như: đĩa quang, đĩa từ, thẻ nhớ, …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Mạng máy tính và internet",
+      "lessons": [
+        {
+          "name": "Bài 4: Mạng máy tính",
+          "knowledge": [
+            {
+              "name": "Mạng máy tính"
+            },
+            {
+              "name": "Lợi ích từ mạng máy tính"
+            },
+            {
+              "name": "Các thành phần chính của mạng máy tính"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Internet",
+          "knowledge": [
+            {
+              "name": "Biết internet là gì"
+            },
+            {
+              "name": "Biết một số đặc điểm và lợi ích chính của internet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 6: Mạng thông tin toàn cầu",
+          "knowledge": [
+            {
+              "name": "Trình bày được các khái niệm World Wide Web, website, địa chỉ của website, trình duyệt."
+            },
+            {
+              "name": "Biết cách sử dụng trình duyệt để vào trang web cho trước xem và nêu được các thông tin chính trên trang web đó"
+            },
+            {
+              "name": "Khai thác được các thông tin trên một số trang web thông dụng: tra từ điển, xem tin thời tiết, thời sự…"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Tìm kiếm thông tin trên Internet",
+          "knowledge": [
+            {
+              "name": "Máy tìm kiếm và công dụng của máy tìm kiếm."
+            },
+            {
+              "name": "Xác định từ khóa ứng với mục đích tìm kiếm ."
+            },
+            {
+              "name": "Thực hiện tìm kiếm, khai thác thông tin trên internet."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Thư điện tử",
+          "knowledge": [
+            {
+              "name": "Thư điện tử, ưu điểm và nhược điểm cơ bản của dịch vụ thư điện tử"
+            },
+            {
+              "name": "Tài khoản thư điện tử"
+            },
+            {
+              "name": "Hộp thư điện tử, thành phần của địa chỉ thư điện tử"
+            },
+            {
+              "name": "Đăng ký tài khoản thư điện tử"
+            },
+            {
+              "name": "Đăng nhập, soạn, gửi, đăng xuất hộp thư điện tử"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 9: An toàn thông tin trên Internet",
+          "knowledge": [
+            {
+              "name": "Tác hại và nguy cơ bị hại khi sử dụng internet."
+            },
+            {
+              "name": "Bảo vệ được thông tin và tài khoản cá nhân."
+            },
+            {
+              "name": "Biết cách chia sẻ thông tin an toàn."
+            },
+            {
+              "name": "Nhận diện được thông điệp mang nội dung xấu, lừa đảo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 10: Sơ đồ tư duy",
+          "knowledge": [
+            {
+              "name": "Sắp xếp được một cách logic và trình bày được dưới dạng sơ đồ tư duy các ý tưởng, khái niệm."
+            },
+            {
+              "name": "Giải thích được lợi ích của sơ đồ tư duy, nêu được nhu cầu sử dụng phần mềm sơ đồ tư duy trong học tập và trao đổi thông tin."
+            },
+            {
+              "name": "Tạo được sơ đồ tư duy đơn giản bằng phần mềm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Định dạng văn bản",
+          "knowledge": [
+            {
+              "name": "Nêu được các chức năng đặc trưng của những phần mềm soạn thảo văn bản."
+            },
+            {
+              "name": "Biết các thao tác định dạng đoạn văn bản, trang văn bản và in."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Trình bày thông tin ở dạng bảng",
+          "knowledge": [
+            {
+              "name": "Biết được ưu điểm của việc trình bày thông tin ở dạng bảng."
+            },
+            {
+              "name": "Trình bày được thông tin ở dạng bảng bằng phần mềm soạn thảo văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Thực hành: Tìm kiếm và thay thế",
+          "knowledge": [
+            {
+              "name": "Trình bày được tác dụng của công cụ tìm kiếm, thay thế trong phần mềm soạn thảo văn bản."
+            },
+            {
+              "name": "Sử dụng được công cụ tìm kiếm, thay thế của phần mềm soạn thảo văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thực hành tổng hợp: Hoàn thiện Sổ lưu niệm",
+          "knowledge": [
+            {
+              "name": "Biết cách tổng hợp, sắp xếp các nội dung đã có thành một sản phẩm hoàn chỉnh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 15: Thuật toán",
+          "knowledge": [
+            {
+              "name": "Diễn tả được sơ lược khái niệm thuật toán, nêu được một vài ví dụ minh hoạ."
+            },
+            {
+              "name": "Biết thuật toán được mô tả dưới dạng liệt kê hoặc sơ đồ khối"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Cấu trúc điều khiển",
+          "knowledge": [
+            {
+              "name": "Biết ba cấu trúc điều khiển thuật toán: tuần tự, rẽ nhánh và lặp."
+            },
+            {
+              "name": "Mô tả được thuật toán đơn giản có các cấu trúc tuần tự, rẽ nhánh và lặp dưới dạng liệt kê hoặc sơ đồ khối."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Chương trình máy tính",
+          "knowledge": [
+            {
+              "name": "Biết được chương trình là mô tả một thuật toán để máy tính \"hiểu\" và thực hiện được."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

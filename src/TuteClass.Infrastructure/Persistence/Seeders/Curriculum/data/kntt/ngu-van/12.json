@@ -1,0 +1,1299 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "ngu-van",
+  "grade": 12,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Bài 1: Khả năng lớn lao của tiểu thuyết",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 9",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố tất yếu của tiểu thuyết hiện đại như: Ngôn ngữ, diễn biến tâm lí, hành động của nhân vật,…"
+            },
+            {
+              "name": "Phân tích được đề tài, câu chuyện, sự kiện, nhân vật, các chi tiết tiêu biểu và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm tiểu thuyết; phân tích và đánh giá được sự phù hợp của người kể chuyện, điểm nhìn trong việc thể hiện chủ đề của văn…",
+              "requirement": "Phân tích được đề tài, câu chuyện, sự kiện, nhân vật, các chi tiết tiêu biểu và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm tiểu thuyết; phân tích và đánh giá được sự phù hợp của người kể chuyện, điểm nhìn trong việc thể hiện chủ đề của văn bản."
+            },
+            {
+              "name": "Nhận biết được những đặc diểm cơ bản của phong cách hiện thực trong tiểu thuyết và trong sáng tác văn chương."
+            },
+            {
+              "name": "Nhận biết và phân tích được đặc điểm, tác dụng của biện pháp tu từ nói mỉa, nghịch ngữ."
+            },
+            {
+              "name": "Viết được bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện."
+            },
+            {
+              "name": "Biết trình bày (dưới hình thức nói) kết quả so sánh, đánh giá hai tác phẩm truyện."
+            }
+          ]
+        },
+        {
+          "name": "Xuân Tóc Đỏ cứu quốc",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/yêu cầu cần đạt"
+            },
+            {
+              "name": "HS hiểu được quan điểm của tác giả thông qua nhân vật Xuân Tóc Đỏ."
+            },
+            {
+              "name": "HS nhận thấy được xã hội đương thời đầy rẫy những biểu hiện tha hóa, suy đồi, dường như vô phương cứu chữa."
+            },
+            {
+              "name": "HS nhận biết được nghệ thuật xây dựng tình huống li kì, kịch tích của tiểu thuyết hiện đại."
+            }
+          ]
+        },
+        {
+          "name": "Mùa lá rụng trong vườn",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nêu được những nét cơ bản về tác giả Ma Văn Kháng và vị trí đoạn trích Mùa lá rụng trong vườn."
+            },
+            {
+              "name": "Hiểu được tình huống truyện: cuộc trở về của chị Hoài trong chiều ba mươi Tết tại gia đình ông Bằng."
+            },
+            {
+              "name": "Phân tích được vẻ đẹp nhân cách của chị Hoài: đằm thắm, nghĩa tình, thủy chung với những giá trị gia đình."
+            },
+            {
+              "name": "Phân tích được tâm trạng của ông Bằng và không khí gia đình trong ngày Tết."
+            },
+            {
+              "name": "Nhận ra thông điệp nhân văn của đoạn trích: trân trọng nếp nhà, tình thân, đạo lí gia đình trong bối cảnh xã hội đổi thay."
+            },
+            {
+              "name": "Nhận xét được một số đặc sắc nghệ thuật: miêu tả tâm lí tinh tế, xây dựng tình huống đời thường, ngôn ngữ giàu chất sinh hoạt, giọng văn trầm lắng, giàu cảm xúc."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 26",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận biết được các biện pháp tu từ nói mỉa, nghịch ngữ."
+            },
+            {
+              "name": "Phân tích được đặc điểm và tác dụng của biện pháp tu từ nói mỉa, nghịch ngữ."
+            },
+            {
+              "name": "Biết được bối cảnh giao tiếp để từ đó biết cách sử dụng biện pháp tu từ hợp lí."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nêu được mục đích và cơ sở của việc so sánh, đánh giá hai tác phẩm truyện."
+            },
+            {
+              "name": "Trình bày được các thông tin khái quát về hai tác phẩm truyện."
+            },
+            {
+              "name": "Làm rõ được những điểm tương đồng và khác biệt giữa hai tác phẩm truyện xét trên một số phương diện nội dung và hình thức cụ thể theo mục đích và phạm vi đã xác định."
+            },
+            {
+              "name": "Rút ra được những nhận xét, đánh giá cần thiết, phù hợp về hai tác phẩm truyện căn cứ vào kết quả so sánh."
+            },
+            {
+              "name": "Nêu được ý nghĩa của việc đánh giá hai tác phẩm truyện thông qua việc so sánh."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày kết quả so sánh, đánh giá hai tác phẩm truyện",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS biết cách so sánh, đánh giá hai tác phẩm truyện."
+            },
+            {
+              "name": "Nắm được nội dung chính mà nhóm trao đổi, trình bày lại được các nội dung đó để hiểu sâu hơn về vấn đề và nâng cao khả năng nói."
+            },
+            {
+              "name": "Biết cách nói và nghe phù hợp: Người nói và người nghe trao đổi, đánh giá để cùng rút kinh nghiệm."
+            }
+          ]
+        },
+        {
+          "name": "Củng cố, mở rộng trang 36",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/yêu cầu cần đạt"
+            },
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 1: Khả năng lớn lao của tiểu thuyết"
+            },
+            {
+              "name": "HS vận dụng kiến thức để thực hành đọc văn bản: Trên xuồng cứu nạn."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc: Trên xuồng cứu nạn",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/yêu cầu cần đạt"
+            },
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 1: Khả năng lớn lao của tiểu thuyết"
+            },
+            {
+              "name": "HS vận dụng kiến thức để thực hành đọc văn bản: Trên xuồng cứu nạn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 2: Những thế giới thơ",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 40",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận biết được một số đặc điểm cơ bản của phong cách cổ điển và lãng mạn qua các bài thơ tiêu biểu đã học"
+            },
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của thơ trữ tình hiện đại như: ngôn ngữ, hình tượng, biểu tượng, yếu tố tượng trưng, siêu thực trong thơ,…"
+            },
+            {
+              "name": "Vận dụng được kinh nghiệm đọc, trải nghiệm về cuộc sống và kiến thức văn học để đánh giá, phê bình văn bản văn học, thể hiện được suy nghĩ, cảm xúc của cá nhân về văn bản văn học."
+            },
+            {
+              "name": "Vận dụng được kiến thức về một số biện pháp tu từ đã học để phân tích, đánh giá tác dụng của việc sử dụng các biện pháp tu từ đo trong một bài thơ."
+            },
+            {
+              "name": "Viết được bài văn nghị luận so sánh, đánh giá hai tác phẩm thơ."
+            },
+            {
+              "name": "Biết trình bày kết quả so sánh, đánh giá hai tác phẩm thơ."
+            }
+          ]
+        },
+        {
+          "name": "Cảm hoài",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Hiểu được tâm trạng bi tráng của người anh hùng được thể hiện trong bài thơ."
+            },
+            {
+              "name": "Cảm nhận được những hình ảnh có sức diễn tả mạnh mẽ, tình cảm khát vọng của tác giả."
+            }
+          ]
+        },
+        {
+          "name": "Tây Tiến",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Cảm nhận được vẻ đẹp của thiên nhiên miền Tây của Tổ quốc và hình tượng"
+            },
+            {
+              "name": "Nắm được những nét đặc sắc về nghệ thuật của bài thơ: bút pháp lãng mạn, những sáng tạo về ngôn ngữ, hình ảnh và giọng điệu."
+            }
+          ]
+        },
+        {
+          "name": "Đàn ghi ta của Lor-ca",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Hình tượng đẹp đẽ, cao cả của nhà thơ – chiến sĩ Lorca."
+            },
+            {
+              "name": "Hình thức biểu đạt mang phong cách hiện đại của Thanh Thảo."
+            },
+            {
+              "name": "Nắm được những nét đặc sắc trong kiểu tư duy hơ mới mẻ, hiện đại của tác giả."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 51",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận biết được một số biện pháp tu từ trong thơ."
+            },
+            {
+              "name": "Phân tích được đặc điểm và tác dụng của một số biện pháp tu từ trong thơ."
+            },
+            {
+              "name": "Biết được bối cảnh giao tiếp để từ đó biết cách sử dụng biện pháp tu từ hợp lí."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận so sánh, đánh giá hai tác phẩm thơ",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nêu được mục đích và cơ sở của việc so sánh, đánh giá hai tác phẩm thơ."
+            },
+            {
+              "name": "Trình bày được các thông tin khái quát về hai tác phẩm thơ."
+            },
+            {
+              "name": "Làm rõ được những điểm tương đồng và khác biệt giữa hai tác phẩm thơ xét trên một số phương diện nội dung và hình thức cụ thể theo mục đích và phạm vi đã xác định."
+            },
+            {
+              "name": "Rút ra được những nhận xét, đánh giá cần thiết, phù hợp về hai tác phẩm thơ căn cứ vào kết quả so sánh."
+            },
+            {
+              "name": "Nêu được ý nghĩa của việc đánh giá hai tác phẩm thơ thông qua việc so sánh."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày kết quả so sánh, đánh giá hai tác phẩm thơ",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS biết cách so sánh, đánh giá hai tác phẩm thơ."
+            },
+            {
+              "name": "Nắm được nội dung chính mà nhóm trao đổi, trình bày lại được các nội dung đó để hiểu sâu hơn về vấn đề và nâng cao khả năng nói."
+            },
+            {
+              "name": "Biết cách nói và nghe phù hợp: người nói và người nghe trao đổi, đánh giá để cùng rút kinh nghiệm."
+            }
+          ]
+        },
+        {
+          "name": "Củng cố, mở rộng trang 59",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 2: Những thế giới tuổi thơ"
+            },
+            {
+              "name": "HS vận dụng kiến thức để thực hành đọc văn bản: Bài thơ số 28."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc: Bài thơ số 28",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành đọc: Bài thơ số 28."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 3: Lập luận trong văn bản nghị luận",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 62",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận biết, phân tích được nội dung của luận đề, luận điểm, lí lẽ và bằng chứng tiêu biểu, độc đáo trong văn bản; chỉ ra mối liên hệ của chúng; đánh giá được mức độ phù hợp giữa nội dung nghị luận với nhan đề của văn bản."
+            },
+            {
+              "name": "Nhận biết được mục đích của người viết; biết tiếp nhận, đánh giá, phê bình nội dung văn bản với tư duy phê phán, dựa trên trải nghiệm và quan điểm của người đọc."
+            },
+            {
+              "name": "Phân tích và đánh giá được việc sử dụng một số thao tác như chứng minh, bình luận, bác bỏ, giải thích, phân tích, so sánh trong văn bản nghị luận."
+            },
+            {
+              "name": "Nhận biết được lỗi logic và lỗi câu mơ hồ, biết cách sửa lỗi và rút kinh nghiệm."
+            },
+            {
+              "name": "Viết được bào băn nghị luận về một vấn đề liên quan đến tuổi trẻ (quan niệm sống, định hướng tương lai, cách ứng xử trong các mối quan hệ,…)."
+            },
+            {
+              "name": "Biết thuyết trình về một vấn đề liên quan đến tuổi trẻ."
+            }
+          ]
+        },
+        {
+          "name": "Nhìn về vốn văn hóa dân tộc",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Hiểu và cảm nhận được những giá trị văn hóa truyền thống của dân tộc."
+            },
+            {
+              "name": "Thấy được cảm xúc, thái độ của tác giả khi đọc hiểu văn bản."
+            },
+            {
+              "name": "Liên hệ bản thân với vấn đề nhìn về vốn văn hóa dân tộc."
+            }
+          ]
+        },
+        {
+          "name": "Năng lực sáng tạo",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "HS hiểu được bản chất của hoạt động sáng tạo; tầm quan trọng của hoạt động sáng tạo đối với cuộc sống cá nhân và của đất nước trong bối cảnh kinh tế tri thức; tư tưởng của tác giả khi bàn về hoạt động sáng tạo."
+            },
+            {
+              "name": "HS nhận biết được mục đích của người viết, đánh giá được nội dung của văn bản; phân tích hiệu quả của việc phối hợp các thao tác nghị luận trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Mấy ý nghĩ về thơ",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "HS cần vận dụng những kiến thức về thơ, khả năng cảm thụ thơ để hiểu được quan điểm của tác giả thể hiện qua bài viết cũng như cách trình bày quan điểm trong một văn bản nghị luận văn học."
+            },
+            {
+              "name": "HS nhận biết luận đề, các luận điểm của văn bản; cách sử dụng lí lẽ, bằng chứng; cách phối hợp các thao tác nghị luận để văn bản có sức thuyết phục."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 78",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận biết được lỗi câu logic, câu mơ hồ và cách sửa."
+            },
+            {
+              "name": "Phân tích được các đặc điểm cơ bản của lỗi logic, câu mơ hồ và vận dụng được vào quá trình giao tiếp."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ (những hoài bão, ước mơ)",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nắm được yêu cầu của bài nghị luận xã hội, cụ thể ở đây là bài nghị luận có định hướng về nội dung: viết về vấn đề liên qian đến tuổi trẻ."
+            },
+            {
+              "name": "HS biết tiến hành theo các bước để viết một bài văn nghị luận đáp ứng các yêu cầu đã nêu."
+            }
+          ]
+        },
+        {
+          "name": "Thuyết trình về một vấn đề liên quan đến tuổi trẻ",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nắm vững và chủ động thực hiện việc chuẩn bị để tiến hành một bài thuyết trình về một chủ đề cụ thể, trước đối tượng người nghe xác định."
+            },
+            {
+              "name": "HS phải trình bày được bài thuyết trình đúng chủ đề, thời gian quy định (trong tư cách người nói) và nắm bắt, phản hồi được nội dung thuyết trình (trong tư cách người nghe)."
+            }
+          ]
+        },
+        {
+          "name": "Củng cố, mở rộng trang 88",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 3: Lập luận trong văn bản nghị luận"
+            },
+            {
+              "name": "HS vận dụng kiến thức để thực hành đọc văn bản: Cảm hứng sáng tạo."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc: Cảm hứng và sáng tạo",
+          "knowledge": [
+            {
+              "name": "1. Về mức độ/ yêu cầu cần đạt"
+            },
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 3: Lập luận trong văn bản nghị luận"
+            },
+            {
+              "name": "HS vận dụng kiến thức để thực hành đọc văn bản: Cảm hứng sáng tạo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 4: Yếu tố kì ảo trong truyện kể",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 92",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của truyện truyền kì như: đề tài, nhân vật, ngôn ngữ, thủ pháp nghệ thuật,…; đánh giá vai trò của yếu tố kì ảo trong truyện truyền kì, liên hệ với vai trò của yếu tố này trong các thể loại truyện khác."
+            },
+            {
+              "name": "Vận dụng được kinh nghiệm đọc, trai nghiệm về cuộc sống và kiến thức văn học để đánh giá, phê bình, thể hiện cảm xúc, suy nghĩ cá nhân về văn bản văn học."
+            },
+            {
+              "name": "Vận dụng được kến thức đã học để phân tích, đánh giá nghệ thuật sử dụng điển cố trong tác phẩm văn học."
+            },
+            {
+              "name": "Viết được bài văn nghị luận về việc tiếp nhận ảnh hưởng và sáng tạo trong một (hoặc một nhóm) tác phẩm văn học."
+            },
+            {
+              "name": "Biết trình bày bài nói so sánh, đánh giá các tác phẩm văn học, qua đó làm nổi bật những yếu tố vay mượn, cải biến, sáng tạo của một tác phẩm so với tác phẩm mà nó chịu ảnh hưởng."
+            },
+            {
+              "name": "Có ý thức và thái độ trân trọng, yêu quý, bảo vệ thiên nhiên; có lối sống hòa hợp với thế giới tự nhiên."
+            }
+          ]
+        },
+        {
+          "name": "Hải khẩu linh từ",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Muối của rừng",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 114",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận về việc vay mượn - cải biến - sáng tạo trong một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày về việc vay mượn - cải biến - sáng tạo trong một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Củng cố, mở rộng trang 123",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc: Bến trần gian",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 5: Tiếng cười của hài kịch",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 130",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của hài kịch như: ngôn ngữ, xung đột, hành động, nhân vật, kết cấu, tình huống, thủ pháp trào phúng,…"
+            },
+            {
+              "name": "Phân tích và đánh giá được khả năng tác động của hài kịch đối với người đọc, người xem và tiến bộ xã hội."
+            },
+            {
+              "name": "Viết được báo cáo kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội; có sử dụng sơ đồ, bảng biểu, có thuyết minh các hình ảnh minh họa, có sử dụng trích dẫn, cước chú và biết trình bày phần tài liệu tham khảo."
+            },
+            {
+              "name": "Biết trình bày báo cáo kết quả nghiên cứu (dưới hình thức thuyết trình) về một vấn đề tự nhiên hoặc xã hội."
+            },
+            {
+              "name": "Viết được báo cáo kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội; có sử dụng sơ đồ, bảng biểu, thuyết minh các hình ảnh minh họa, có sử dụng trích dẫn, cước chú và biết trình bày tài liệu tham khảo."
+            },
+            {
+              "name": "Biết ứng xử phù hợp với tình thế xã hội; biết sống có khát vọng, vui tươi, chân thực, tự nhiên."
+            }
+          ]
+        },
+        {
+          "name": "Nhân vật quan trọng",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Giấu của",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Viết báo cáo nghiên cứu về một vấn đề tự nhiên, xã hội",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày báo cáo kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Củng cố, mở rộng trang 153",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc: Cẩn thận hão",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "II. Luyện tập và vận dụng",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 6: Hồ Chí Minh \"văn hóa phải soi đường cho quốc dân đi\"",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 4",
+          "knowledge": [
+            {
+              "name": "Vận dụng được những hiểu biết về tác gia Hồ Chí Minh để đọc hiểu một số tác phẩm của Người; nhận biết và phân tích được quan điểm của tác giả về lịch sử, văn hóa được thể hiện trong văn bản."
+            },
+            {
+              "name": "Nhận biết và phân tích được vai trò của cách lập luận và ngôn ngữ biểu cảm trong văn bản nghị luận."
+            },
+            {
+              "name": "Vận dụng được kiến thức về lịch sử văn học và kĩ năng tra cứu để sắp xếp một số tác giả, tác phẩm lớn theo tiến trình lịch sử văn học; biết đặt tác phẩm trong bối cảnh sáng tác và bối cảnh hiện tại để có đánh giá phù hợp."
+            },
+            {
+              "name": "Phân tích và đánh giá được hiệu quả của việc dùng các biện pháp tu từ và cách diễn đạt thể hiện tính khẳng định, phủ định trong văn bản nghị luận."
+            },
+            {
+              "name": "Viết được báo cáo kết quả của bài tập dự án; có sử dụng sơ đồ, bảng biểu, có thuyết minh các hình ảnh minh họa, có sử dụng trích dẫn, cước chú và biết trình bày phần tài liệu tham khảo."
+            },
+            {
+              "name": "Biết trình bày kết quả của bài tập dự án, sử dụng các phương tiện hỗ trợ phù hợp."
+            },
+            {
+              "name": "Biết thể hiện lòng tôn kính đối với vị lãnh tụ vĩ đại của đất nước và ý thức học tập, phấn đấu noi theo tấm gương sống vì dân, vì nước của Người."
+            }
+          ]
+        },
+        {
+          "name": "Tác gia Hồ Chí Minh",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Tuyên ngôn độc lập",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Mộ, Nguyên tiêu",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Những trò lố hay là Va-ren và Phan Bội Châu",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 27",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Viết báo cáo kết quả của bài tập dự án",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày kết quả của bài tập sự án",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Củng cố, mở rộng trang 36",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc: Vọng nguyệt, Cảnh khuya",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 7: Sự thật trong tác phẩm kí",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 38",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của phóng sự và hồi kí như: tính phi hư cấu, một số thủ pháp nghệ thuật (miêu tả, trần thuật); sự kết hợp các chi tiết, sự kiện hiện thực với trải nghiệm, thái độ và đánh giá của người viết;…"
+            },
+            {
+              "name": "Phân tích, đánh giá được khả năng tác động của tác phẩm kí đối với người đọc và tiến bộ xã hội."
+            },
+            {
+              "name": "Hiểu được đặc điểm cơ bản của ngôn ngữ trang trọng và ngôn ngữ thân mật để vận dụng một cách hiệu quả trong giao tiếp."
+            },
+            {
+              "name": "Viết được bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ."
+            },
+            {
+              "name": "Biết trình bày ý kiến về một vấn đề liên quan đến tuổi trẻ."
+            },
+            {
+              "name": "Có cái nhìn tỉnh táo về hiện thực; biết trân trọng những quyết định, hành động, hướng về lí tưởng cao đẹp."
+            }
+          ]
+        },
+        {
+          "name": "Nghệ thuật băm thịt gà",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Bước vào đời",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 50",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận bàn về một vấn đề liên quan đến tuổi trẻ (Cách ứng xử trong các mối quan hệ gia đình, xã hội)",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày quan điểm về một vấn đề liên quan đến tuổi trẻ (Cách ứng xử trong các mối quan hệ gia đình, xã hội)",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Củng cố, mở rộng trang 58",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc: Vĩ tuyến 17",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 8: Dữ liệu trong văn bản thông tin",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 63",
+          "knowledge": [
+            {
+              "name": "Phân tích và đánh giá được đề tài, thông tin cơ bản của văn bản; đánh giá được thái độ, quan điểm của người viết và nội dung của văn bản dựa trên trải nghiệm, quan điểm của người đọc."
+            },
+            {
+              "name": "Nhận biết được bố cục, mạch lạc của văn bản; đánh giá được sự phù hợp giữa nội dung và nhan đề; đề xuất được các nhan đề khác."
+            },
+            {
+              "name": "Biết suy luận và phân tích mối liên hệ giữa các chi tiết, dữ liệu và vai trò của chúng trong việc thể hiện thông tin; đánh giá được cách chọn lọc, sắp xếp thông tin; phân biệt được dữ liệu sơ cấp và thứ cấp; nhận biết và đánh giá được tình mới mẻ, độ t…",
+              "requirement": "Biết suy luận và phân tích mối liên hệ giữa các chi tiết, dữ liệu và vai trò của chúng trong việc thể hiện thông tin; đánh giá được cách chọn lọc, sắp xếp thông tin; phân biệt được dữ liệu sơ cấp và thứ cấp; nhận biết và đánh giá được tình mới mẻ, độ tin cậy của dữ liệu trong văn bản."
+            },
+            {
+              "name": "So sánh được hiệu quả biểu đạt của văn bản thông tin chỉ dùng ngôn ngữ và văn bản thông tin có kết hợp với các yếu tố phi ngôn ngữ."
+            },
+            {
+              "name": "Hiểu được các quy định liên quan đến việc sử dụng ý tưởng, thông tin hay câu chữ của người khác trong bài viết của mình để tránh vi phạm quyền sở hữu trí tuệ."
+            },
+            {
+              "name": "Viết được thư trao đổi về công việc hoặc một vấn đề đáng quan tâm."
+            },
+            {
+              "name": "Biết tranh biện về một vấn đề đời sống (có những ý kiến trái ngược nhau); thể hiện được thái độ cầu thị khi tranh biện."
+            },
+            {
+              "name": "Có cái nhìn cởi mở, thái độ tôn trọng đối với những gì khác biệt."
+            }
+          ]
+        },
+        {
+          "name": "Pa-ra-na",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Giáo dục khai phóng ở Việt Nam nhìn từ Đông Kinh Nghĩa Thục",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Đời muối",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 78",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Viết thư trao đổi về công việc hoặc một vấn đề đáng quan tâm",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Tranh biện về một vấn đề đời sống",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Củng cố, mở rộng trang 87",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc: Sách thay đổi lịch sử loài người",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 9: Văn học và cuộc đời",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 91",
+          "knowledge": [
+            {
+              "name": "Phân tích và đánh giá được chủ đề tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích sự phù hợp giữa chủ đề, tư tưởng và cảm hứng chủ đạo của văn bản."
+            },
+            {
+              "name": "Phân tích và đánh giá được giá trị nhận thức, giáo dục và thẩm mĩ của tác phẩm; phát hiện được giá trị văn hóa, triết lí nhân sinh từ văn bản."
+            },
+            {
+              "name": "Có nhận thức đúng về việc giữ gìn và phát triển của tiếng Việt để sử dụng phù hợp với chuẩn ngôn ngữ, góp phần làm cho tiếng nói của dân tộc đáp ứng ngày càng tốt hơn nhu cầu giao tiếp."
+            },
+            {
+              "name": "Viết được bài phát biểu trong lễ phát động một phong trào hoặc một hoạt động xã hội."
+            },
+            {
+              "name": "Biết thuyết trình về một vấn đề liên quan đến cơ hội và thách thức đối với đất nước; nắm bắt được nội dung và quan điểm của bài thuyết trình."
+            },
+            {
+              "name": "Biết sống chủ động, lạc quan và vượt lên mọi nghịch cảnh để khẳng định niềm tin vào cuộc đời."
+            }
+          ]
+        },
+        {
+          "name": "Vội vàng",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Trở về",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Hồn Trương Ba, da hàng thịt",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 114",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài phát biểu trong lễ phát động một phong trào hoặc một hoạt động xã hội",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giaon nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thuyết trình về một vấn đề liên quan đến cơ hội và thách thức đối với đất nước",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Củng cố, mở rộng trang 123",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc: Khúc đồng quê",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ."
+            }
+          ]
+        },
+        {
+          "name": "II. Luyện tập và vận dụng",
+          "knowledge": [
+            {
+              "name": "1. Năng lực chung"
+            },
+            {
+              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

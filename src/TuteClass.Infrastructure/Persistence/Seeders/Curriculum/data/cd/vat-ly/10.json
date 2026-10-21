@@ -1,0 +1,369 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "vat-ly",
+  "grade": 10,
+  "programLabel": "Vật lí",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Mô tả chuyển động",
+      "lessons": [
+        {
+          "name": "Bài 1: Tốc độ, độ dịch chuyển và vận tốc",
+          "knowledge": [
+            {
+              "name": "Lập luận để rút ra được công thức tính tốc độ trung bình, định nghĩa được tốc độ theo một phương."
+            },
+            {
+              "name": "Từ hình ảnh hoặc ví dụ thực tiễn, định nghĩa được độ dịch chuyển."
+            },
+            {
+              "name": "So sánh được quãng đường đi và độ dịch chuyển."
+            },
+            {
+              "name": "Dựa vào định nghĩa tốc độ theo một phương và độ dịch chuyển, rút ra được công thức tính và định nghĩa được vận tốc."
+            },
+            {
+              "name": "Vận dụng được công thức tính tốc độ, vận tốc."
+            },
+            {
+              "name": "Mô tả được một vài phương pháp hoặc lựa chọn phương án và thực hiện phương án, đo được tốc độ bằng dụng cụ thực hành."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đồ thị độ dịch chuyển theo thời gian. Độ dịch chuyển tổng hợp và vận tốc tổng hợp",
+          "knowledge": [
+            {
+              "name": "Mô tả được chuyển động từ đồ thị của chuyển động."
+            },
+            {
+              "name": "Vẽ được đồ thị của chuyển động từ các số liệu đặc trưng cho chuyển động."
+            },
+            {
+              "name": "Tính được tốc độ từ độ dốc của đồ thị độ dịch chuyển – thời gian."
+            },
+            {
+              "name": "Xác định được độ dịch chuyển tổng hợp, vận tốc tổng hợp."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Gia tốc và đồ thị vận tốc – thời gian",
+          "knowledge": [
+            {
+              "name": "Phát biểu được định nghĩa gia tốc, viết được công thức tính gia tốc, đơn vị đo gia tốc."
+            },
+            {
+              "name": "Dựa vào số liệu cho trước vẽ được đồ thị vận tốc - thời gian trong chuyển động thẳng."
+            },
+            {
+              "name": "Vận dụng đồ thị vận tốc - thời gian để tính được độ dịch chuyển và gia tốc trong một số trường hợp đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Chuyển động biến đổi",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm chuyển động thẳng biến đổi đều, nhanh dần đều, chậm dần đều."
+            },
+            {
+              "name": "Nêu được đặc điểm của gia tốc trong chuyển động thẳng biến đổi đều."
+            },
+            {
+              "name": "Viết được các công thức chuyển động thẳng biến đổi đều."
+            },
+            {
+              "name": "Nêu được khái niệm rơi tự do. Biết nguyên lý hoạt động của các dụng cụ đo gia tốc rơi tự do và biết cách sử dụng các dụng cụ thí nghiệm."
+            },
+            {
+              "name": "Nhận biết được các loại chuyển động ném ngang, ném xiên."
+            },
+            {
+              "name": "Biết cách dùng phương pháp tọa độ để thiết lập phương trình quỹ đạo của vật bị ném ngang, cũng như phương pháp phân tích chuyển động cong nói chung."
+            },
+            {
+              "name": "Tìm được biểu thức tính tầm xa của vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập chủ đề 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài tập chủ đề 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Lực và chuyển động",
+      "lessons": [
+        {
+          "name": "Bài 1: Lực và gia tốc",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm, hoặc sử dụng số liệu cho trước để rút ra được a : F , a : 1 m từ đó rút ra được biểu thức a = F m hoặc F = ma."
+            },
+            {
+              "name": "Vận dụng được mối liên hệ đơn vị dẫn xuất với 7 đơn vị cơ bản của hệ SI."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Một số lực thường gặp",
+          "knowledge": [
+            {
+              "name": "Mô tả được bằng ví dụ thực tế về lực cân bằng, không cân bằng."
+            },
+            {
+              "name": "Mô tả được bằng ví dụ thực tiễn và biểu diễn được bằng hình vẽ một số lực thường gặp như: Trọng lực, Lực ma sát, Lực cản khi một vật chuyển động trong nước (hoặc trong không khí), Lực nâng (đẩy lên trên) của nước, Lực căng dây."
+            },
+            {
+              "name": "Nêu được trọng lực tác dụng lên một vật là lực hấp dẫn giữa Trái Đất và vật đó, độ lớn của trọng lực tác dụng lên vật được gọi là trọng lượng của vật; trọng tâm của vật là điểm đặt của trọng lực."
+            },
+            {
+              "name": "Tính được trọng lượng của vật bằng tích khối lượng của vật với gia tốc rơi tự do."
+            },
+            {
+              "name": "Giải thích được lực nâng tác dụng lên một vật ở trong nước (hoặc trong không khí)."
+            },
+            {
+              "name": "Mô tả được một cách định tính chuyển động rơi trong trường hợp trọng lực đều khi có sức cản của không khí."
+            },
+            {
+              "name": "Thực hiện được dự án hay đề tài nghiên cứu ứng dựng sự tăng hay giảm sức cản không khí theo hình dạng của vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Ba định luật Newton về chuyển động",
+          "knowledge": [
+            {
+              "name": "Phát biểu định luật Newton và minh hoạ được bằng ví dụ cụ thể."
+            },
+            {
+              "name": "Từ kết quả đã có (lấy từ thí nghiệm hay sử dụng số liệu cho trước), hoặc lập luận dựa vào a = F m , nêu được khối lượng là đại lượng đặc trưng cho mức quán tính của vật."
+            },
+            {
+              "name": "Phát biểu định luật II Newton."
+            },
+            {
+              "name": "Phát biểu được định luật III Newton, minh họa được bằng ví dụ cụ thể vận dụng được định luật trong một số trường hợp đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Khối lượng riêng. Áp suất chất lỏng",
+          "knowledge": [
+            {
+              "name": "Nêu được khối lượng riêng của một chất là khối lượng của một đơn vị thể tích của chất đó."
+            },
+            {
+              "name": "Thành lập và vận dụng được phương trình ∆ p = ρ g ∆ h trong một số trường hợp đơn giản; đề xuất thiết kế được mô hình minh hoạ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Tổng hợp và phân tích lực",
+          "knowledge": [
+            {
+              "name": "Dùng hình vẽ, tổng hợp được các lực trên một mặt phẳng."
+            },
+            {
+              "name": "Dùng hình vẽ, phân tích được một lực thành các lực thành phần vuông góc."
+            },
+            {
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, tổng hợp được hai lực đồng quy bằng dụng cụ thực hành."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Mômen lực. Điều kiện cân bằng của vật",
+          "knowledge": [
+            {
+              "name": "Thảo luận để thiết kế hoặc lựa chọn và thực hiện phương án tổng hợp được hai lực song song bằng dụng cụ thực hành."
+            },
+            {
+              "name": "Nêu được khái niệm mômen lực, mômen ngẫu lực; nêu được tác dụng của ngẫu lực lên một vật chỉ làm quay vật."
+            },
+            {
+              "name": "Phát biểu và vận dụng quy tắc mômen cho một số trường hợp đơn giản trong thực tế."
+            },
+            {
+              "name": "Thảo luận để rút ra được điều kiện để vật cân bằng: lực tổng hợp tác dụng lên vật bằng không và tổng mômen lực tác dụng lên vật (đối với một điểm bất kì) bằng không."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập chủ đề 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chủ đề"
+            },
+            {
+              "name": "Luyện tập các kĩ năng biểu diễn lực, tính toán, ,…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Năng lượng",
+      "lessons": [
+        {
+          "name": "Bài 1: Năng lượng và công",
+          "knowledge": [
+            {
+              "name": "Nêu được biểu thức tính công bằng tích của lực tác dụng và độ dịch chuyển theo phương của lực, nêu được đơn vị đo công là đơn vị đo năng lượng (với 1J=1Nm)."
+            },
+            {
+              "name": "Tính được công trong một số trường hợp đơn giản."
+            },
+            {
+              "name": "Trình bày được ví dụ đơn giản có thể truyền năng lượng từ vật này sang vật khác bằng cách thực hiện công."
+            },
+            {
+              "name": "Từ một số tình huống thực tế, thảo luận để nêu được ý nghĩa vật lí và định nghĩa công suất."
+            },
+            {
+              "name": "Vận dụng được mối liên hệ công suất (hay tốc độ thực hiện công) với tích của lực và vận tốc trong một số tình huống thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Bảo toàn và chuyển hóa năng lượng",
+          "knowledge": [
+            {
+              "name": "Nêu được công thức tính thế năng trong trường trọng lực đều, vận dụng được công thức tính thế năng trong một số trường hợp đơn giản."
+            },
+            {
+              "name": "Từ phương trình chuyển động thẳng biến đổi đều với vận tốc ban đầu bằng 0, rút ra được động năng của vật có giá trị bằng công của lực tác dụng lên vật."
+            },
+            {
+              "name": "Phân tích được sự chuyển hóa động năng và thế năng của vật trong một số trường hợp đơn giản."
+            },
+            {
+              "name": "Nêu được khái niệm cơ năng; phát biểu được định luật bảo toàn cơ năng và vận dụng được định luật bảo toản cơ năng trong một số trường hợp đơn giản."
+            },
+            {
+              "name": "Từ tình huống thực tế, thảo luận để nêu được định nghĩa hiệu suất; vận dụng được hiệu suất trong một số tình huống thực tế."
+            },
+            {
+              "name": "Chế tạo được mô hình đơn giản minh họa được định luật bảo toàn năng lượng, liên quan đến một số dạng năng lượng khác nhau."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập chủ đề 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chủ đề “Năng lượng”."
+            },
+            {
+              "name": "Luyện tập các kĩ năng tính toán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Động lượng",
+      "lessons": [
+        {
+          "name": "Bài 1: Động lượng và định luật bảo toàn động lượng",
+          "knowledge": [
+            {
+              "name": "Từ tình huống thực tế, thảo luận để nêu được ý nghĩa vật lí và định nghĩa động lượng."
+            },
+            {
+              "name": "Rút ra được mối liên hệ giữa lực tổng hợp tác dụng lên vật và tốc độ thay đổi của động lượng (lực tổng hợp tác dụng lên vật là tốc độ thay đổi động lượng của vật)."
+            },
+            {
+              "name": "Thực hiện thí nghiệm và thảo luận, phát biểu được định luật bảo toàn động lượng trong hệ kín."
+            },
+            {
+              "name": "Vận dụng được định luật bảo toàn động lượng trong một số trường hợp đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Động lượng và năng lượng trong va chạm",
+          "knowledge": [
+            {
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án, thực hiện phương án, xác định được tốc độ và đánh giá được động lượng của vật trước và sau va chạm bằng dụng cụ thực hành."
+            },
+            {
+              "name": "Thực hiện thí nghiệm và thảo luận được sự thay đổi năng lượng trong một số trường hợp va chạm đơn giản."
+            },
+            {
+              "name": "Thảo luận để giải thích được một số hiện tượng đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập chủ đề 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chủ đề “Động lượng”."
+            },
+            {
+              "name": "Luyện tập các kĩ năng tính toán, phân tích đuọc các hiện tượng thực tiễn dựa vào cơ sở khoa học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Chuyển động tròn và biến dạng",
+      "lessons": [
+        {
+          "name": "Bài 1: Chuyển động tròn",
+          "knowledge": [
+            {
+              "name": "Nêu được định nghĩa rađian và biểu diễn được độ dịch chuyển góc theo rađian."
+            },
+            {
+              "name": "Vận dụng được khái niệm tốc độ góc."
+            },
+            {
+              "name": "Vận dụng được biểu thức gia tốc hướng tâm và biểu thức của lực hướng tâm."
+            },
+            {
+              "name": "Thảo luận và đề xuất giải pháp an toàn cho một số tình huống chuyển động tròn trong thực tế."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Sự biến dạng",
+          "knowledge": [
+            {
+              "name": "Nêu được sự biến dạng kéo, biến dạng nén."
+            },
+            {
+              "name": "Mô tả được đặc tính của lò xo: giới hạn đàn hồi, độ giãn, độ cứng."
+            },
+            {
+              "name": "Tìm được mối liên hệ giữa lực đàn hồi và độ biến dạng của lò xo. Từ đó phát biểu được định luật Hooke."
+            },
+            {
+              "name": "Vận dụng được định luật Hooke trong một số trường hợp đơn giản."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập chủ đề 5",
+          "knowledge": [
+            {
+              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chủ đề “Chuyển động tròn và biến dạng”."
+            },
+            {
+              "name": "Luyện tập các kĩ năng tính toán."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

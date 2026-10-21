@@ -1,0 +1,299 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "dia-ly",
+  "grade": 7,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Châu Âu",
+      "lessons": [
+        {
+          "name": "Bài 1: Vị trí địa lí, đặc điểm tự nhiên Châu Âu",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điẽm vị tri địa lí, hình dạng và kích thước châu Âu."
+            },
+            {
+              "name": "Phân tích được đặc điểm các khu vực địa hình chính của châu Âu; đặc điểm phân hoá khí hậu; xác định được trên bản đổ các sông lớn (Rai-nơ, Đa-nuýp, Vôn-ga); các đới thiên nhiên ở châu Âu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đặc điểm dân cư, xã hội Châu Âu",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm của cơ cấu dân cư, di cư và đô thị hoá ở châu Âu."
+            },
+            {
+              "name": "Phân tích được bảng số liệu về dân cư."
+            },
+            {
+              "name": "Đọc được bản đồ tỉ lệ dân đô thị và một số đô thị ở châu Âu, năm 2020."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Khai thác, sử dụng và bảo vệ thiên nhiên ở Châu Âu",
+          "knowledge": [
+            {
+              "name": "Trình bày được một vấn đề bảo vệ môi trường ở châu Âu."
+            },
+            {
+              "name": "Biết cách khai thác thông tin qua hình ảnh."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Liên minh Châu Âu",
+          "knowledge": [
+            {
+              "name": "Nêu được dẫn chứng về Liên minh châu Âu (EU) như một trong bốn trung tâm kinh tế lớn trên thế giới."
+            },
+            {
+              "name": "Đọc được bản đồ các nước thành viên của Liên minh châu Âu."
+            },
+            {
+              "name": "Phân tích bảng số liệu về các trung tầm kinh tế lớn trên thế giới."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Châu Á",
+      "lessons": [
+        {
+          "name": "Bài 5: Vị trí địa lí, đặc điểm tự nhiên Châu Á",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm vị trí địa lí, hình dạng và kích thước châu Á."
+            },
+            {
+              "name": "Trình bày được một trong những đặc điểm thiên nhiên châu Á, ý nghĩa của đặc điểm này đối với việc sử dụng và bảo vệ tự nhiên."
+            },
+            {
+              "name": "Xác đinh được vị trí châu Á trên bản đồ."
+            },
+            {
+              "name": "Xác định được trên bản đồ các khu vực địa hình và các khoáng sản chính ở châu Á."
+            },
+            {
+              "name": "Xác định được trên bản đồ các đới và kiểu khí hậu ở châu Á."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Đặc điểm dân cư, xã hội Châu Á",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm dân cư, tôn giáo; sự phân bố dân cư và các đô thị lớn ở châu Á."
+            },
+            {
+              "name": "Rèn luyện kĩ năng phân tích, khai thác số liệu."
+            },
+            {
+              "name": "Biết cách sử dụng bản đồ đổ xác định sự phân bố dân cư, các đô thị lớn ở châu Á."
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Bản đồ chính trị châu Á, các khu vực của châu Á",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ chính trị các khu vực của châu Á."
+            },
+            {
+              "name": "Trình bày được đặc điểm tự nhiên của các khu vực của châu Á."
+            },
+            {
+              "name": "Biết cách sử dụng bản đồ để phân tích các đặc điểm tự nhiên của từng khu vực."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Thực hành: Tìm hiểu về các nền kinh tế lớn và kinh tế mới nổi của châu Á",
+          "knowledge": [
+            {
+              "name": "Biết cách sưu tầm tư liệu và trình bày về một trong các nền kinh tế lớn và nến kinh tế mới nổi của châu Á: Trung Quốc, Nhật Bản, Hàn Quốc, Xin-ga-po."
+            },
+            {
+              "name": "Biết thu thập, xử lí thông tin, số liệu thống kê, biểu đồ, bản đồ của một quốc gia."
+            },
+            {
+              "name": "Rèn luyện kĩ năng viết, trình bày báo cáo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Châu Phi",
+      "lessons": [
+        {
+          "name": "Bài 9: Vị trí địa lí, đặc điểm tự nhiên châu Phi",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm vị trí địa lí, hình dạng và kích thước châu Phi."
+            },
+            {
+              "name": "Phân tích được một trong những đặc điểm lự nhiên của châu Phi, một trong những vấn đề môi trường trong sử dụng thiên nhiên (ví dụ vấn đề săn bắn và buôn bán động vật hoang dã, lấy ngà voi, sừng tê giác,.. .)"
+            },
+            {
+              "name": "Biết phân tích một số vấn đề môi trường trong sử dụng thiên nhiên châu Phi."
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Đặc điểm dân cư, xã hội châu Phi",
+          "knowledge": [
+            {
+              "name": "Trình bày được một trong những vấn đề nổi cộm về dân cư, xã hội và di sản lịch sử châu Phi."
+            },
+            {
+              "name": "Rèn luyện kĩ năng phân tích, khai thác sổ liệu."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên ở châu Phi",
+          "knowledge": [
+            {
+              "name": "Trình bày được cách thức người dân châu Phi khai thác thiên nhiên ở các môi trường khác nhau."
+            },
+            {
+              "name": "Rèn luyện kĩ năng so sánh cách thức khai thác thiên nhiên ở các môi trường với nhau."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Thực hành: Tìm hiểu khái quát Cộng hòa Nam Phi",
+          "knowledge": [
+            {
+              "name": "Biết cách sưu tầm tư liệu, tài liệu về Cộng hoà Nam Phi."
+            },
+            {
+              "name": "Trình bày được một số sự kiện lịch sử về Cộng hoà Nam Phi trong mấy thập niên gần đây."
+            },
+            {
+              "name": "Biết phân tích, khai thác dữ liệu, tư liệu."
+            },
+            {
+              "name": "Rèn luyện kĩ năng viết, trình bày báo cáo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Châu Mỹ",
+      "lessons": [
+        {
+          "name": "Bài 13: Vị trí địa lí, phạm vi châu Mỹ. Sự phát kiến ra châu Mỹ",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái quát về vị trí địa lí, phạm vi châu Mỹ."
+            },
+            {
+              "name": "Phân tích được các hệ quả địa lí - lịch sử cua việc Cri-xtô phơ Cô-lôm-bô phát kiến ra châu Mỹ (1492 - 1502)."
+            },
+            {
+              "name": "Xác định được vị trí và phạm vi châu Mỹ trên bản đổ tự nhiên châu Mỹ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Đặc điểm tự nhiên Bắc Mỹ",
+          "knowledge": [
+            {
+              "name": "Trình bày được một trong những đặc điểm của tự nhiên: sự phân hoá của địa hình. khí hậu; sông, hồ; các đới thiên nhiên ở Bắc Mỹ."
+            },
+            {
+              "name": "Xác định được các đối tượng trên bản đồ tự nhiên, bản đồ các đới khí hậu, bản đồ các đới thiên nhiên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Đặc điểm dân cư, xã hội, phương thức khai thác tự nhiên bền vững ở Bắc Mỹ",
+          "knowledge": [
+            {
+              "name": "Phân tích được một trong những vấn để về dân cư, xã hội: vấn đề nhập cư và chủng tộc, vấn đề đô thị hoá ở Bắc Mỹ."
+            },
+            {
+              "name": "Phân tích được phương thức con nguừi khai thác tự nhiên bền vững ở Bắc Mỹ."
+            },
+            {
+              "name": "Xác định được các luồng nhập cư vào Bắc Mỹ trên lược đồ."
+            },
+            {
+              "name": "Xác định được trên bản đồ mội số trung tầm kinh tế quan trọng ở Bắc Mỹ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Đặc điểm tự nhiên Trung và Nam Mỹ",
+          "knowledge": [
+            {
+              "name": "Trình bày được sự phân hoá tự nhiên theo chiều đông - tây, theo chiều bắc – nam, theo chiều cao (trên dãy núi An-đét)."
+            },
+            {
+              "name": "Biết sử dụng các bản đồ để xác định phạm vi, các khu vực địa hình, các đới và kiểu khí hậu,..."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Đặc điểm dân cư, xã hội Trung và Nam Mỹ, khai thác, sử dụng và bảo vệ rừng A ma dôn",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm nguồn gốc dân cư Trung và Nam Mỹ, vấn đề đô thị hoá, văn hoá Mỹ La-tinh."
+            },
+            {
+              "name": "Trình bày đặc điểm của rừng nhiệt đới A-ma-dôn. Phân tích được vấn đề khai thác, sử dụng và bảo vệ thiên nhiên thông qua trường hợp rừng A-ma-dôn."
+            },
+            {
+              "name": "Biết sử dụng bản đổ để xác định các đô thị lớn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Châu Đại Dương và châu Nam Cực",
+      "lessons": [
+        {
+          "name": "Bài 18: Châu Đại Dương",
+          "knowledge": [
+            {
+              "name": "Xác định được các bộ phận của châu Đại Dương; vị trí địa lí, hình dạng và kích thước lục địa Australia."
+            },
+            {
+              "name": "Xác định được trên bản đồ các khu vực địa hình và khoáng sản. Phân tích được đặc điểm khí hậu Australia, những nét đặc sắc của tài nguyên sinh vật ở Australia."
+            },
+            {
+              "name": "Trình bày được đặc điểm dân cư, một số vấn đề về lịch sử và văn hoá độc đáo của Australia."
+            },
+            {
+              "name": "Phân tích được phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên ở Australia."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Châu Nam Cực",
+          "knowledge": [
+            {
+              "name": "Trình bày được lịch sử khám phá và nghiên cứu châu Nam Cực."
+            },
+            {
+              "name": "Trình bày được những đặc điểm về vị trí địa lí và thiên nhiên nổi bật của châu Nam Cực."
+            },
+            {
+              "name": "Mô tả được kịch bản về sự thay đổi của thiên nhiên châu Nam Cực khi có biến đổi khí hậu toàn cầu."
+            },
+            {
+              "name": "Phân tích được bản đồ và các hình ảnh vệ tinh châu Nam Cực."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "toan",
+  "grade": 10,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Tập 1 – Chương I: Mệnh đề toán học. Tập hợp",
+      "lessons": [
+        {
+          "name": "Bài 1: Mệnh đề toán học",
+          "knowledge": [
+            {
+              "name": "Bài 1: Mệnh đề toán học"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tập hợp. Các phép toán trên tập hợp",
+          "knowledge": [
+            {
+              "name": "Bài 2: Tập hợp. Các phép toán trên tập hợp"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương I",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương I"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Chương II: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "lessons": [
+        {
+          "name": "Bài 1: Bất phương trình bậc nhất hai ẩn",
+          "knowledge": [
+            {
+              "name": "Bài 1: Bất phương trình bậc nhất hai ẩn"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hệ bất phương trình bậc nhất hai ẩn",
+          "knowledge": [
+            {
+              "name": "Bài 2: Hệ bất phương trình bậc nhất hai ẩn"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương II",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương II"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Chương III: Hàm số và đồ thị",
+      "lessons": [
+        {
+          "name": "Bài 1: Hàm số và đồ thị",
+          "knowledge": [
+            {
+              "name": "Bài 1: Hàm số và đồ thị"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hàm số bậc hai. Đồ thị hàm số bậc hai và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Bài 2: Hàm số bậc hai. Đồ thị hàm số bậc hai và ứng dụng"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Dấu của tam thức bậc hai",
+          "knowledge": [
+            {
+              "name": "Bài 3: Dấu của tam thức bậc hai"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Bất phương trình bậc hai một ẩn",
+          "knowledge": [
+            {
+              "name": "Bài 4: Bất phương trình bậc hai một ẩn"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Hai dạng phương trình quy về phương trình bậc hai",
+          "knowledge": [
+            {
+              "name": "Bài 5: Hai dạng phương trình quy về phương trình bậc hai"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương III",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương III"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Chương IV: Hệ thức lượng trong tam giác. Vectơ",
+      "lessons": [
+        {
+          "name": "Bài 1: Giá trị lượng giác của một góc từ 0° đến 180°. Định lí côsin và định lí sin trong tam giác",
+          "knowledge": [
+            {
+              "name": "Bài 1: Giá trị lượng giác của một góc từ 0° đến 180°. Định lí côsin và định lí sin trong tam giác"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Giải tam giác",
+          "knowledge": [
+            {
+              "name": "Bài 2: Giải tam giác"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Khái niệm vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 3: Khái niệm vectơ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Tổng và hiệu của hai vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 4: Tổng và hiệu của hai vectơ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Tích của một số với một vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 5: Tích của một số với một vectơ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Tích vô hướng của hai vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 6: Tích vô hướng của hai vectơ"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương IV",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương IV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Chủ đề 1: Đo góc",
+          "knowledge": [
+            {
+              "name": "Chủ đề 1: Đo góc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Chương V: Đại số tổ hợp",
+      "lessons": [
+        {
+          "name": "Bài 1: Quy tắc cộng. Quy tắc nhân. Sơ đồ hình cây",
+          "knowledge": [
+            {
+              "name": "Bài 1: Quy tắc cộng. Quy tắc nhân. Sơ đồ hình cây"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hoán vị. Chỉnh hợp",
+          "knowledge": [
+            {
+              "name": "Bài 2: Hoán vị. Chỉnh hợp"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tổ hợp",
+          "knowledge": [
+            {
+              "name": "Bài 3: Tổ hợp"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Nhị thức Newton",
+          "knowledge": [
+            {
+              "name": "Bài 4: Nhị thức Newton"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương V",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Chương VI: Một số yếu tố thống kê và xác suất",
+      "lessons": [
+        {
+          "name": "Bài 1: Số gần đúng. Sai số",
+          "knowledge": [
+            {
+              "name": "Bài 1: Số gần đúng. Sai số"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm",
+          "knowledge": [
+            {
+              "name": "Bài 2: Các số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Các số đặc trưng đo mức độ phân tán cho mẫu số liệu không ghép nhóm",
+          "knowledge": [
+            {
+              "name": "Bài 3: Các số đặc trưng đo mức độ phân tán cho mẫu số liệu không ghép nhóm"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Xác suất của biến cố trong một số trò chơi đơn giản",
+          "knowledge": [
+            {
+              "name": "Bài 4: Xác suất của biến cố trong một số trò chơi đơn giản"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Xác suất của biến cố",
+          "knowledge": [
+            {
+              "name": "Bài 5: Xác suất của biến cố"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương VI",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương VI"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Chủ đề 2: Xây dựng mô hình hàm số bậc nhất, bậc hai biểu diễn số liệu dạng bảng",
+          "knowledge": [
+            {
+              "name": "Chủ đề 2: Xây dựng mô hình hàm số bậc nhất, bậc hai biểu diễn số liệu dạng bảng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Chương VII: Phương pháp toạ độ trong mặt phẳng",
+      "lessons": [
+        {
+          "name": "Bài 1: Toạ độ của vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 1: Toạ độ của vectơ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Biểu thức toạ độ của các phép toán vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 2: Biểu thức toạ độ của các phép toán vectơ"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Phương trình đường thẳng",
+          "knowledge": [
+            {
+              "name": "Bài 3: Phương trình đường thẳng"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Vị trí tương đối và góc giữa hai đường thẳng. Khoảng cách từ một điểm đến một đường thẳng",
+          "knowledge": [
+            {
+              "name": "Bài 4: Vị trí tương đối và góc giữa hai đường thẳng. Khoảng cách từ một điểm đến một đường thẳng"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Phương trình đường tròn",
+          "knowledge": [
+            {
+              "name": "Bài 5: Phương trình đường tròn"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Ba đường conic",
+          "knowledge": [
+            {
+              "name": "Bài 6: Ba đường conic"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương VII",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương VII"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Thực hành phần mềm GeoGebra",
+      "lessons": [
+        {
+          "name": "Thực hành phần mềm GeoGebra",
+          "knowledge": [
+            {
+              "name": "Thực hành phần mềm GeoGebra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bảng tra cứu từ ngữ",
+      "lessons": [
+        {
+          "name": "Bảng tra cứu từ ngữ",
+          "knowledge": [
+            {
+              "name": "Bảng tra cứu từ ngữ"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

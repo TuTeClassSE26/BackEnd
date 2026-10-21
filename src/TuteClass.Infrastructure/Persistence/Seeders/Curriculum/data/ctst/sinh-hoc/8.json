@@ -1,0 +1,202 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "sinh-hoc",
+  "grade": 8,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 6: Sinh học cơ thể người",
+      "lessons": [
+        {
+          "name": "Bài 29: Khái quát về cơ thể người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Khái quát về cơ thể người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Hệ vận động ở người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Hệ vận động ở người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành: Sơ cứu và băng bó gãy xương. Điều tra tình hình mắc bệnh về hệ vận động trong trường học và khu dân cư",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 31: Thực hành: Sơ cứu và băng bó gãy xương. Điều tra tình hình mắc bệnh về hệ vận động trong trường học và khu dân cư."
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Hệ tiêu hoá ở người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 32: Hệ tiêu hoá ở người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Dinh dưỡng và an toàn vệ sinh thực phẩm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 33: Dinh dưỡng và an toàn vệ sinh thực phẩm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Máu và hệ tuần hoàn của cơ thể người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 34: Máu và hệ tuần hoàn của cơ thể người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Miễn dịch",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 35: Miễn dịch."
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Thực hành: Cấp cứu, băng bó vết thương, đo huyết áp ở người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 36: Thực hành: Cấp cứu, băng bó vết thương, đo huyết áp ở người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Hệ hô hấp ở người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 37: Hệ hô hấp ở người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Thực hành: Hô hấp nhân tạo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 38: Thực hành: Hô hấp nhân tạo."
+            }
+          ]
+        },
+        {
+          "name": "Bài 39: Hệ bài tiết ở người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 39: Hệ bài tiết ở người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Điều hoà môi trường trong cơ thể",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 40: Điều hoà môi trường trong cơ thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài 41: Hệ thần kinh và các giác quan ở người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 41: Hệ thần kinh và các giác quan ở người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 42: Hệ nội tiết ở người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 42: Hệ nội tiết ở người."
+            }
+          ]
+        },
+        {
+          "name": "Bài 43: Da và điều hoà thân nhiệt",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 43: Da và điều hoà thân nhiệt."
+            }
+          ]
+        },
+        {
+          "name": "Bài 44: Hệ sinh dục ở người và bảo vệ sức khoẻ sinh sản vị thành niên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 44: Hệ sinh dục ở người và bảo vệ sức khoẻ sinh sản vị thành niên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Môi trường và hệ sinh thái",
+      "lessons": [
+        {
+          "name": "Bài 45: Môi trường và các nhân tố sinh thái",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 45: Môi trường và các nhân tố sinh thái."
+            }
+          ]
+        },
+        {
+          "name": "Bài 46: Quần thể sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 46: Quần thể sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 47: Quần xã sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 47: Quần xã sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 48: Hệ sinh thái và sinh quyển",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 48: Hệ sinh thái và sinh quyển."
+            }
+          ]
+        },
+        {
+          "name": "Bài 49: Thực hành: Điều tra thành phần quần xã trong một hệ sinh thái",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 49: Thực hành: Điều tra thành phần quần xã trong một hệ sinh thái."
+            }
+          ]
+        },
+        {
+          "name": "Bài 50: Cân bằng tự nhiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 50: Cân bằng tự nhiên."
+            }
+          ]
+        },
+        {
+          "name": "Bài 51: Bảo vệ môi trường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 51: Bảo vệ môi trường."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

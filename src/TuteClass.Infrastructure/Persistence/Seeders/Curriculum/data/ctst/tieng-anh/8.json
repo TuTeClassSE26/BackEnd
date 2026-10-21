@@ -1,0 +1,317 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tieng-anh",
+  "grade": 8,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: Free time",
+      "lessons": [
+        {
+          "name": "Unit 1 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 1 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 1 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 1 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Review",
+          "knowledge": [
+            {
+              "name": "Unit 1 Review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Life in the country",
+      "lessons": [
+        {
+          "name": "Unit 2 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 2 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 2 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 2 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Review",
+          "knowledge": [
+            {
+              "name": "Unit 2 Review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Protecting the environment",
+      "lessons": [
+        {
+          "name": "Unit 3 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 3 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 3 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 3 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Review",
+          "knowledge": [
+            {
+              "name": "Unit 3 Review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Disasters",
+      "lessons": [
+        {
+          "name": "Unit 4 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 4 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 4 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 4 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Review",
+          "knowledge": [
+            {
+              "name": "Unit 4 Review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Science and technology",
+      "lessons": [
+        {
+          "name": "Unit 5 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 5 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 5 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 5 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Review",
+          "knowledge": [
+            {
+              "name": "Unit 5 Review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Life on other planets",
+      "lessons": [
+        {
+          "name": "Unit 6 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 6 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 6 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 6 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Review",
+          "knowledge": [
+            {
+              "name": "Unit 6 Review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Teens",
+      "lessons": [
+        {
+          "name": "Unit 7 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 7 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 7 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 7 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Review",
+          "knowledge": [
+            {
+              "name": "Unit 7 Review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Traditions of ethnic groups in Vietnam",
+      "lessons": [
+        {
+          "name": "Unit 8 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Unit 8 Lesson 1"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Unit 8 Lesson 2"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Unit 8 Lesson 3"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Review",
+          "knowledge": [
+            {
+              "name": "Unit 8 Review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Semester 2 Project",
+      "lessons": [
+        {
+          "name": "Semester 2 Project",
+          "knowledge": [
+            {
+              "name": "Semester 2 Project"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

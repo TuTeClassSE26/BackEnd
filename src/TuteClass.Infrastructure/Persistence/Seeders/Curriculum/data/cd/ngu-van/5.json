@@ -1,0 +1,2737 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 5,
+  "programLabel": "Tiếng Việt",
+  "chapters": [
+    {
+      "name": "Bài 1: Trẻ em như búp trên cành",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Thư gửi các học sinh",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ HS dễ viết sai. Ngắt nghỉ hơi đúng ngữ pháp, ngữ nghĩa. Tốc độ đọc 75 – 80 tiếng/phút. Đọc thầm nhanh hơn lớp 4."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn thư. Hiểu được ý nghĩa của bức thư mà Bác gửi tới các em học sinh nhỏ nhân ngày tựu trường."
+            },
+            {
+              "name": "Thể hiện được giọng đọc vui tươi, tha thiết phù hợp với nội dung, ý nghĩa của bài đọc."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về trẻ em, quyền của trẻ em",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về trẻ em, quyền của trẻ em."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn giới thiệu một nhân vật văn học",
+          "knowledge": [
+            {
+              "name": "Hiểu về cấu tạo của đoạn văn giới thiệu một nhân vật văn học."
+            },
+            {
+              "name": "Vận dụng quy tắc Bàn tay đã học để xác định những việc cần làm khi viết đoạn giới thiệu một nhân vật văn học."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Quyền của trẻ em",
+          "knowledge": [
+            {
+              "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Quyền của trẻ em."
+            },
+            {
+              "name": "Nghe, ghi chép và có ý kiến phản hồi phù hợp về bài nói của các bạn."
+            },
+            {
+              "name": "Biết cách trình bày và điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chuyện một người thầy",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ HS dễ viết sai. Ngắt nghỉ hơi đúng ngữ pháp, ngữ nghĩa. Tốc độ đọc 75 – 80 tiếng/phút. Đọc thầm nhanh hơn lớp 4."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Hiểu đặc điểm của nhân vật và ý nghĩa của câu chuyện."
+            },
+            {
+              "name": "Thể hiện giọng đọc diễn cảm phù hợp với người dẫn chuyện và các nhân vật trong câu chuyện."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Từ đồng nghĩa",
+          "knowledge": [
+            {
+              "name": "Hiểu khái niệm từ đồng nghĩa."
+            },
+            {
+              "name": "Nhận biết và phân biệt được các từ đồng nghĩa."
+            },
+            {
+              "name": "Sử dụng từ đồng nghĩa trong nói và viết."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn giới thiệu một nhân vật văn học (Tìm ý, sắp xếp ý)",
+          "knowledge": [
+            {
+              "name": "Tìm ý và sắp xếp ý cho đoạn văn viết giới thiệu một nhân vật văn học."
+            },
+            {
+              "name": "Có kĩ năng sửa chữa và hoàn thiện dàn ý đoạn văn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Khi bé Hoa ra đời",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ HS dễ viết sai. Ngắt nghỉ hơi đúng ngữ pháp, ngữ nghĩa. Tốc độ đọc 75 – 80 tiếng/phút. Đọc thầm nhanh hơn lớp 4."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn và nội dung, ý nghĩa của câu chuyện."
+            },
+            {
+              "name": "Thể hiện được giọng đọc phù hợp với nhân vật và tình cảm của nhân vật trong từng thời điểm."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo",
+          "knowledge": [
+            {
+              "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Em đọc sách báo ."
+            },
+            {
+              "name": "Nghe, ghi chép và có ý kiến phản hồi phù hợp về bài nói của các bạn."
+            },
+            {
+              "name": "Biết cách trình bày và điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tôi học chữ",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng từ chứa âm vần HS dễ viết sai. Ngắt nghỉ hơi đúng ngữ pháp và ngữ nghĩa. Tốc độ đọc 75 – 80 tiếng/phút. Đọc thầm nhanh hơn lớp 4."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài."
+            },
+            {
+              "name": "Thể hiện giọng đọc diễn cảm phù hợp với nội dung, ý nghĩa của bài."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về từ đồng nghĩa",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đặc điểm của từ đồng nghĩa trong câu, đoạn văn."
+            },
+            {
+              "name": "Sử dụng được từ đồng nghĩa khi viết câu."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Nội quy lớp học",
+          "knowledge": [
+            {
+              "name": "Cùng các bạn thảo luận, xây dựng Nội quy lớp học."
+            },
+            {
+              "name": "Nói rõ ràng, dõng dạc khi trình bày về nội dung nội quy."
+            },
+            {
+              "name": "Biết chọn lọc những nội dung cần thiết, đạt được yêu cầu mà một bản nội quy cần có."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Rất nhiều Mặt Trăng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Rất nhiều Mặt Trăng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 2: Bạn nam, bạn nữ",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Lớp trưởng lớp tôi",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiếng/ phút. Đọc thầm nhanh hơn học…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của từ được chú giải và của các từ ngữ khác trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Khen ngợi một nữ lớp trưởng vừa học giỏi vừa chu đáo, xốc vác, có trách nhiệm với công việc chung và dù là nam hay nữ nếu giỏi và tốt thì đều đáng q…",
+              "requirement": "Hiểu nghĩa của từ được chú giải và của các từ ngữ khác trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Khen ngợi một nữ lớp trưởng vừa học giỏi vừa chu đáo, xốc vác, có trách nhiệm với công việc chung và dù là nam hay nữ nếu giỏi và tốt thì đều đáng quý, đang trọng ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về bình đẳng giới",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về bình đẳng giới."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tả người (Cấu tạo của bài văn)",
+          "knowledge": [
+            {
+              "name": "Hiểu được cấu tạo của bài văn tả người, qua bài văn hình dung được một vài nét chính miêu tả người."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Bạn nam, bạn nữ",
+          "knowledge": [
+            {
+              "name": "Nghe và kể lại chuyện Lớp trưởng lớp tôi ."
+            },
+            {
+              "name": "Lắng nghe bạn kể, biết nhận xét, đánh giá lời kể của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về nội dung câu chuyện: hiểu ý nghĩa của câu chuyện: khen ngợi nhân vật lớp trưởng Vân đã làm tròn trách nhiệm của mình khiến các bạn trong lớp tin tưởng và nể phục."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Muôn sắc hoa tươi",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiến…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Mỗi bạn học sinh, dù là nam hay là nữ, đều rất đáng quý, đáng nên quý mến, tôn trọng bạn, dù đó l…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Mỗi bạn học sinh, dù là nam hay là nữ, đều rất đáng quý, đáng nên quý mến, tôn trọng bạn, dù đó là bạn nam hay bạn nữ ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Dấu gạch ngang",
+          "knowledge": [
+            {
+              "name": "Hiểu tác dụng của dấu gạch ngang (dùng để đánh dấu bộ phận chú thích, giải thích)."
+            },
+            {
+              "name": "Nhận biết được vị trí của dấu gạch ngang."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả người (Quan sát)",
+          "knowledge": [
+            {
+              "name": "Nắm được các ý để tóm tắt một bài văn tả người."
+            },
+            {
+              "name": "Biết quan sát một người và ghi lại kết quả quan sát để chuẩn bị tìm ý và lập dàn ý cho bài văn tả người."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Dây thun xanh, dây thun đỏ",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiếng/ phút."
+            },
+            {
+              "name": "Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của các từ ngữ khó trong bài (dây thun, biết ý,...). Hiểu nội dung và ý nghĩa của bài đọc: Bài đọc khen ngợi cậu bé tình cảm, biết quan tâm tới em gái của mình; đề cao tình cảm yêu thương nhau giữa những n…",
+              "requirement": "Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của các từ ngữ khó trong bài (dây thun, biết ý,...). Hiểu nội dung và ý nghĩa của bài đọc: Bài đọc khen ngợi cậu bé tình cảm, biết quan tâm tới em gái của mình; đề cao tình cảm yêu thương nhau giữa những người trong gia đình ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết đoạn văn giới thiệu một nhân vật văn học",
+          "knowledge": [
+            {
+              "name": "Biết chỉnh sửa lỗi và phát hiện lỗi để hoàn thành bài viết."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, giới thiệu được câu chuyện (bài thơ, bài văn, bài báo) đã đọc ở nhà phù hợp với chủ điểm sự bình đẳng giữa nam và nữ hoặc về một bạn thiếu nhi được nhiều người quý mến."
+            },
+            {
+              "name": "Lắng nghe bạn kể (đọc), biết ghi chép, nhận xét, đánh giá lời kể và ý kiến trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về câu chuyện (bài thơ, bài văn, bài báo)."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cuộc họp bí mật",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo dòng thơ, nhịp thơ và theo nghĩa. Tốc độ đọc khoảng 90 – 100 tiếng / phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các câu hỏi về nội dung bài. Hiểu ý nghĩa của bài: Dù là nam hay nữ, mỗi HS cần học cách ứng xử phù hợp với bạn bè để mình thực sự là một người…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các câu hỏi về nội dung bài. Hiểu ý nghĩa của bài: Dù là nam hay nữ, mỗi HS cần học cách ứng xử phù hợp với bạn bè để mình thực sự là một người bạn đáng yêu, đáng tin cậy."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về dấu gạch ngang",
+          "knowledge": [
+            {
+              "name": "Nắm được kiến thức cơ bản về dấu gạch ngang đánh dấu bộ phận chú thích, giải thích."
+            },
+            {
+              "name": "Vận dụng kiến thức cơ bản về dấu gạch ngang để hoàn thiện các câu hỏi, bài tập có liên quan."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Chúng mình thật đáng yêu",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn theo 1 trong 2 đề: (a) Viết đoạn văn nêu một phẩm chất cần có của thiếu nhi và những việc em sẽ thực hiện để có phẩm chất đó. Trang trí hoặc vẽ minh họa cho bài viết; b) Viết đoạn văn giới thiệu một bạn trong lớp mà em quý mến (giấu…",
+              "requirement": "Viết được đoạn văn theo 1 trong 2 đề: (a) Viết đoạn văn nêu một phẩm chất cần có của thiếu nhi và những việc em sẽ thực hiện để có phẩm chất đó. Trang trí hoặc vẽ minh họa cho bài viết; b) Viết đoạn văn giới thiệu một bạn trong lớp mà em quý mến (giấu tên), sao cho bạn khác đọc (hoặc nghe) đoạn văn có thể biết em viết về ai. Trang trí hoặc vẽ minh họa cho bài viết."
+            },
+            {
+              "name": "Biết cách trình bày, giới thiệu bài của mình với cô giáo (thầy giáo) và các bạn; biết nhận xét, bình chọn bài viết có nội dung hay, trình bày đẹp."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Vì bức tranh tương lai có trẻ em gái",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Vì bức tranh tương lai có trẻ em gái."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 3: Có học mới hay",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Trái cam",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vẫn, thanh HS dễ viết sai. Ngắt nghỉ hơi đúng, thể hiện lời nhân vật bằng giọng đọc phù hợp. Tốc độ đọc khoảng 90 – 100 tiếng/ phút."
+            },
+            {
+              "name": "Biết tra sổ tay từ ngữ (từ điển) để tìm hiểu nghĩa của các từ ngữ trong bài đọc. Trả lời được các câu hỏi về nội dung bài đọc. Hiểu nội dung, ý nghĩa bài đọc: Miêu tả hình dáng, lợi ích của cây cau, thông qua đó ngụ ý ca ngợi những phẩm chất tốt đẹp củ…",
+              "requirement": "Biết tra sổ tay từ ngữ (từ điển) để tìm hiểu nghĩa của các từ ngữ trong bài đọc. Trả lời được các câu hỏi về nội dung bài đọc. Hiểu nội dung, ý nghĩa bài đọc: Miêu tả hình dáng, lợi ích của cây cau, thông qua đó ngụ ý ca ngợi những phẩm chất tốt đẹp của con người ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về học và hành",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về học và hành."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả người (Tìm ý, lập dàn ý)",
+          "knowledge": [
+            {
+              "name": "Tìm ý và lập dàn ý cho bài văn tả người (tả một ngươi bạn mà em quý mến), các ý được trình bày rõ ràng, mạch lạc."
+            },
+            {
+              "name": "Phát hiện được những chi tiết, hình ảnh sáng tạo và hay trong bài văn tả người."
+            },
+            {
+              "name": "Biết cảm nhận những chi tiết, hình ảnh đẹp trong bài văn."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Học và hành",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung câu chuyện đã nghe, dựa vào gợi ý kể lại được câu chuyện."
+            },
+            {
+              "name": "Biết ghi chép, nhận xét, đóng góp ý kiến cho lời kể và ý kiến của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Làm thủ công",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 90 – 100 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó đã được giải nghĩa trong bài và những từ ngữ khác. Hiểu nội dung, ý nghĩa của bài đọc: Đề cao tinh thần quyết tâm, ý thức chăm chỉ, trách nhiệm, sự trung thực trong học tập."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ: Học hành",
+          "knowledge": [
+            {
+              "name": "Làm giàu vốn từ, tích cự hóa vốn từ về chủ điểm Có học mới hay : hiểu ý nghĩa của các từ Hán Việt trong bài và các tiếng học, hành ."
+            },
+            {
+              "name": "Viết được đoạn văn ngắn nêu cảm nghĩ của một nhân vật trong câu chuyện đã học, trong đoạn văn có từ ngữ nói về việc học hành."
+            },
+            {
+              "name": "Biết lựa chọn chi tiết và từ ngữ phù hợp để nêu cảm nghĩ của bản thân; cảm nhận được chi tiết và từ ngữ hay trong bài viết của bản thân."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả người (Viết mở bài)",
+          "knowledge": [
+            {
+              "name": "Biết hai cách mở bài trực tiếp và giáp tiếp."
+            },
+            {
+              "name": "Viết được đoạn mở bài cho bài văn tả người có ý nghĩa khái quát và có cảm xúc. Đoạn văn mắc ít lỗi chính tả, ngữ pháp.."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Hạt nảy mầm",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 90 – 100 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài; biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của các từ khác, nếu chưa hiểu."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài đọc: Kể về một số hoạt động học tập có tính trải nghiệm, qua đó cho thấy sự thú vị và ý nghĩa thiết thực của phương pháp học tập “học đi đôi với hành” ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả người (Viết kết bài)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hai kiểu kết bài mở rộng và không mở rộng."
+            },
+            {
+              "name": "Viết được kết bài cho bài văn tả người. Đoạn văn ít mắc lỗi chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, kể hoặc đọc lại được câu chuyện (bài thơ, bài văn, bài báo) đã đọc ở nhà về đề tài học và hành."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn những điều đã biết và cảm nhận của bản thân về câu chuyện (bài thơ, bài văn, bài báo); biết ghi chép, nhận xét, đánh giá lời giới thiệu, kể (đọc) của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bầu trời mùa thu",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng, thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa các từ ngữ khác, nếu chưa hiểu. Hiểu ý nghĩa của bài: Xung quanh ta có rất nhiều điều thú vị, hãy chịu khó quan sát thực tế và nói về những điều đó theo c…",
+              "requirement": "Hiểu nghĩa của các từ ngữ được chú giải trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa các từ ngữ khác, nếu chưa hiểu. Hiểu ý nghĩa của bài: Xung quanh ta có rất nhiều điều thú vị, hãy chịu khó quan sát thực tế và nói về những điều đó theo cách riêng của mình ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Quy tắc viết tên riêng nước ngoài",
+          "knowledge": [
+            {
+              "name": "Hiểu quy tắc viết tên riêng nước ngoài."
+            },
+            {
+              "name": "Biết viết tên người, tên địa lí nước ngoài đúng quy tắc."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Những bài học hay",
+          "knowledge": [
+            {
+              "name": "HS viết được đoạn văn nêu cảm nghĩ về một bạn học sinh trong một tác phẩm đã học ở Bài 3 chăm chỉ thực hành (hoặc kể về một lần vận dụng bài học vào thực tiễn). Giới thiệu được bài viết với các bạn."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Buổi sớm ở Mường Động",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Buổi sớm ở Mường Động."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 4: Có chí thì nên",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Sự tích dưa hấu",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc 90 – 100 tiếng / phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Thông qua sự tích dưa hấu, bài đọc đề cao tinh thần tự lực, quyết tâm vượt qua mọi khó khăn để thành công."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về ý chí, nghị lực",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về ý chí, nghị lực."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả người (Tả ngoại hình)",
+          "knowledge": [
+            {
+              "name": "Biết viết đoạn văn tả ngoại hình của người."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Gian nan thử sức",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, dựa vào gợi ý kể lại được câu chuyện đã nghe ở lớp."
+            },
+            {
+              "name": "Biết ghi chép, nhận xét, đóng góp ý kiến cho lời kể vầ ý kiến trao đổi của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: “Vua tàu thuỷ” Bạch Thái Bưởi",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ trong bài có âm, vần, thanh HS địa phương dễ viết sai; ngắt nghỉ hơi đúng; thể hiện lời nói và cảm xúc của nhân vật bằng giọng đọc phù hợp. Tốc độ đọc khoảng 90 – 100 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của các từ khó. Hiểu nội dung, ý nghĩa của bài đọc: Ca ngợi Bạch Thái Bưởi, từ một cậu bé mồ côi cha, nhờ giàu nghị lực và ý chí vươn lên đã trở thành một nhà kinh doanh tê…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của các từ khó. Hiểu nội dung, ý nghĩa của bài đọc: Ca ngợi Bạch Thái Bưởi, từ một cậu bé mồ côi cha, nhờ giàu nghị lực và ý chí vươn lên đã trở thành một nhà kinh doanh tên tuổi lừng lẫy."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Từ đa nghĩa",
+          "knowledge": [
+            {
+              "name": "Hiểu khái niệm, nhận biết được từ đa nghĩa."
+            },
+            {
+              "name": "Phân biệt được trong từ đa nghĩa: nghĩa gốc và nghĩa chuyển."
+            },
+            {
+              "name": "Đặt được câu theo yêu cầu, trong câu có từ đa nghĩa."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả người (Tả hoạt động, tính cách)",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn tả tính tình, hoạt động của người, thể hiện được tình cảm của mình đối với người được tả. Đoạn văn mắc ít lỗi chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tục ngữ về ý chí, nghị lực",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiếng / phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Tìm từ trong từ điển nhanh hơn trước. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Bài đọc khuyên chung ta phải có ý chí, nghị lực để đạt được thành công ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả người (Viết bài văn)",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn tả người có cấu tạo hợp lí, thể hiện được sự quan sát và cảm nhận riêng, bước đầu sử dụng được từ ngữ gợi tả, biện pháp so sánh,... làm cho bài văn thêm sinh động."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, giới thiệu được tác phẩm (câu chuyện, bài thơ, bài văn, bài báo, vở kịch) đã đọc phù hợp với chủ điểm ý chí và nghị lực."
+            },
+            {
+              "name": "Lắng nghe bạn, biết ghi chép thắc mắc, nhận xét về lời giới thiệu và ý kiến trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về tác phẩm được giới thiệu và cảm nhận của bản thân về câu chuyện; biết ghi chép, nhận xét, đánh giá ý kiến của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tiết mục đọc thơ",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 90 – 100 tiếng/ phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Hiểu ý nghĩa của bài: Bài đọc đề cao sức mạnh của lòng quyết tâm: Bằng nỗ lực của bản thân, với sự giúp đỡ tận tình của cô giáo, Pát-ty đã thành công ngoài mong đợi của bản thân, khiến mọi người vô cùng bất ngờ…",
+              "requirement": "Hiểu nghĩa của các từ ngữ khó trong bài. Hiểu ý nghĩa của bài: Bài đọc đề cao sức mạnh của lòng quyết tâm: Bằng nỗ lực của bản thân, với sự giúp đỡ tận tình của cô giáo, Pát-ty đã thành công ngoài mong đợi của bản thân, khiến mọi người vô cùng bất ngờ và tán thưởng."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về từ đa nghĩa",
+          "knowledge": [
+            {
+              "name": "Xác định được nghĩa của từ đa nghĩa; nhận biết được nghĩa gốc, nghĩa chuyển của từ đa nghĩa."
+            },
+            {
+              "name": "Biết tra từ điển tiếng Việt để tìm nghĩa của từ đa nghĩa; đặt được câu để phân biệt nghĩa gốc, nghĩa chuyển của từ đa nghĩa."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Có công mài sắt, có ngày nên kim",
+          "knowledge": [
+            {
+              "name": "Biết viết đoạn văn giới thiệu một tác phẩm đã đọc (hoặc nghe, xem) về người có ý chí, nghị lực (hoặc đoạn văn nêu cảm nghĩ về một câu tục ngữ đã học trong Bài 4). Giới thiệu được bài viết với các bạn."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Cậu bé Kơ Sung",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Cậu bé Kơ Sung."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 1 Tiết 1",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc diễn cảm trôi chảy, đạt tốc độ 90 – 100 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa cuối học kì I."
+            },
+            {
+              "name": "Đánh giá kĩ năng đọc hiểu qua bài đọc Tình bạn . Trả lời được các CH đọc hiểu và hiểu ý nghĩa của bài đọc: Vì cùng có chung những ý tưởng sáng tạo mà hai bạn nhỏ đã quen biết nhau. Tình bạn đẹp của họ càng trở nên đẹp hơn khi cả hai đều yêu quê hương,…",
+              "requirement": "Đánh giá kĩ năng đọc hiểu qua bài đọc Tình bạn . Trả lời được các CH đọc hiểu và hiểu ý nghĩa của bài đọc: Vì cùng có chung những ý tưởng sáng tạo mà hai bạn nhỏ đã quen biết nhau. Tình bạn đẹp của họ càng trở nên đẹp hơn khi cả hai đều yêu quê hương, mong muốn lớn lên góp sức vào việc xây dựng, bảo vệ quê hương của mình."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 1 Tiết 2",
+          "knowledge": [
+            {
+              "name": "Tiếp tục đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc cảm, trôi chảy, đạt tốc độ 90 – 100 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ học thuộc lòng trong nửa đầu học kì I."
+            },
+            {
+              "name": "Dựa vào nhận xét và hướng dẫn của GV, HS nhận biết được ưu điểm và nhược điểm trong đoạn văn đã viết của bản thân, tự sửa được các lỗi về bố cục bài chính tả, từ ngữ, ngữ pháp."
+            },
+            {
+              "name": "Biết thể hiện lại một số ý trong bài văn để có một số câu văn sinh động, gợi cảm hơn."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 1 Tiết 3",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc cảm, trôi chảy, đạt tốc độ 90 – 100 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ học thuộc lòng trong nửa đầu học kì II."
+            },
+            {
+              "name": "Ôn luyện về từ đồng nghĩa, từ đa nghĩa. HS nhận biết các từ đồng nghĩa, từ đa nghĩa trong đoạn văn, đoạn thơ. Hiểu được tác dụng của việc sử dụng từ đồng nghĩa; tìm thêm được các từ đa nghĩa; xác định và đặt câu được với nghĩa gốc, nghĩa chuyển của từ…",
+              "requirement": "Ôn luyện về từ đồng nghĩa, từ đa nghĩa. HS nhận biết các từ đồng nghĩa, từ đa nghĩa trong đoạn văn, đoạn thơ. Hiểu được tác dụng của việc sử dụng từ đồng nghĩa; tìm thêm được các từ đa nghĩa; xác định và đặt câu được với nghĩa gốc, nghĩa chuyển của từ đa nghĩa."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 1 Tiết 4",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc trôi chảy, đạt tốc độ 90 - 100 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa đầu học kì I."
+            },
+            {
+              "name": "Ôn tập cách viết đoạn văn giới thiệu một nhân vật văn học."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 1 Tiết 5",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc trôi chảy, đạt tốc độ 90 – 100 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa đầu học kì I."
+            },
+            {
+              "name": "Nhận biết dấu gạch ngang và tác dụng của dấu gạch ngang; bổ sung được dấu gạch ngang vào chỗ thích hợp."
+            },
+            {
+              "name": "Nắm được quy tắc viết tên riêng nước ngoài."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 1 Tiết 6",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc hiểu, kiến thức Tiếng Việt. HS hiểu bài đọc, trả lời được các câu hỏi."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 1 Tiết 7",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng viết. HS viết được bài văn tả một người mà em yêu quý hoặc bài văn giới thiệu nhân vật yêu thích trong một câu chuyện đã học; bài viết ít mắc lỗi chính tả, ngữ pháp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 6: Nghề nào cũng quý",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Câu chuyện chiếc đồng hồ",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Bài đọc khuyên mọi người yên tâm thực hiện nhiệm vụ của mình vì nhiệm vụ nào cũng có ích cho xã hội."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về nghề nghiệp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về nghề nghiệp."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn thể hiện tình cảm, cảm xúc (Cấu tạo của đoạn văn)",
+          "knowledge": [
+            {
+              "name": "HS nắm được cấu tạo của đoạn văn thể hiện tình cảm, cảm xúc trước một sự việc (câu chuyện, bài thơ). Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Câu chuyện nghề nghiệp",
+          "knowledge": [
+            {
+              "name": "Dựa vào những thông tin trong SGK về nghề nghiệp, hãy giới thiệu được một nghề các em biết hoặc các em thích."
+            },
+            {
+              "name": "Lắng nghe bạn kể, biết ghi chép thắc mắc, nhận xét, phát biểu đánh giá sự trao đổi của bạn."
+            },
+            {
+              "name": "Biết điều chỉnh bài nói phù hợp với thái độ, phản hồi của người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tiếng chổi tre",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài, trả lời được các câu hỏi đọc hiểu trong bài. Hiểu ý nghĩa của văn bản: Bài thơ Tiếng chổi tre viết về sự cần cù, chăm chỉ của những người lao công. Họ không quản những ngày hè oi bức hay những đêm đông giá lạnh, giúp ch…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài, trả lời được các câu hỏi đọc hiểu trong bài. Hiểu ý nghĩa của văn bản: Bài thơ Tiếng chổi tre viết về sự cần cù, chăm chỉ của những người lao công. Họ không quản những ngày hè oi bức hay những đêm đông giá lạnh, giúp cho đường phố luôn sạch đẹp; khuyên mọi người giữ đường phố sạch sẽ, giữ gìn thành quả lao động của cô lao công."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập tra từ điển",
+          "knowledge": [
+            {
+              "name": "Biết thêm một số loại từ điển và tác dụng của chúng."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn thể hiện tình cảm, cảm xúc (Tìm ý, sắp xếp ý)",
+          "knowledge": [
+            {
+              "name": "Dựa vào cấu tạo của đoạn văn đã học ở tiết trước HS có thể tìm ý, sắp xếp ý cho đoạn văn thể hiện tình cảm, cảm xúc. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Hoàng tử học nghề",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Câu chuyện kể về một chàng hoàng tử muốn lấy một cô gái chăn cừu nhưng cô đề nghị chàng phải làm một nghề nào đó thì cô mới lấy chàng. Chàng hoàng tử quyết tâm học nghề dệt thảm rơm trở nên thà…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Câu chuyện kể về một chàng hoàng tử muốn lấy một cô gái chăn cừu nhưng cô đề nghị chàng phải làm một nghề nào đó thì cô mới lấy chàng. Chàng hoàng tử quyết tâm học nghề dệt thảm rơm trở nên thành thạo và cưới được cô gái chăn cừu. Khi bị cướp bắt và nhốt, hoàng tử đã sử dụng trí thông minh và kỹ năng dệt thảm rơm của mình để gửi tín hiệu cầu cứu tới vợ và cha. Cuối cùng nhờ vợ nhận ra bức thư dệt trong tấm thảm nên hoàng tử đã được giải cứu kịp thời. Bài đọc đề cao giá trị của lao động, của nghề nghiệp; ca ngợi tình yêu lao động, trí thông minh của con gái người chăn cừu và chàng hoàng tử."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn thể hiện tình cảm, cảm xúc (Thực hành viết)",
+          "knowledge": [
+            {
+              "name": "Dựa vào dàn ý, các ý đã tìm và sắp xếp được ở tiết trước HS có thể viết được đoạn văn thể hiện tình cảm, cảm xúc. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo",
+          "knowledge": [
+            {
+              "name": "Trình bày được một tác phẩm (câu chuyện, bài thơ, bài văn, bài báo, vở kịch) đã đọc phù hợp với chủ điểm nghề nghiệp."
+            },
+            {
+              "name": "Biết lắng nghe, ghi chép thắc mắc và nhận xét về lời giới thiệu và ý kiến trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về tác phẩm được giới thiệu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tìm việc",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu nội dung của văn bản: Câu chuyện kể về một người đàn ông đứng tuổi đi xin việc ở một công ti nhưng bị từ chối vì không sử dụng máy vi tính và thư điện từ. Nhưng khi ông lang thang trong thành phố đã tình cờ tìm đượ…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Hiểu nội dung của văn bản: Câu chuyện kể về một người đàn ông đứng tuổi đi xin việc ở một công ti nhưng bị từ chối vì không sử dụng máy vi tính và thư điện từ. Nhưng khi ông lang thang trong thành phố đã tình cờ tìm được một cơ hội kinh doanh cho chính mình. Vì giá cà chua ở thành phố đắt gấp đôi ở ngoại thành nên ông đã bắt đầu kinh doanh cà chua, công việc kinh doanh ngày càng thành công. Gia đình ông đều cùng ông thực hiện công việc này. Sau nhiều năm, ông đã có một công ti nhỏ và tạo được việc làm cho hàng chục người."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập tra từ điển (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Biết cách sử dụng từ điển (sách và tài liệu trên mạng in-tơ-nét)."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Bức tranh nghề nghiệp",
+          "knowledge": [
+            {
+              "name": "HS biết giới thiệu nghề nghiệp theo gợi ý bằng ngôn ngữ và hình ảnh."
+            },
+            {
+              "name": "Bức tranh nghề nghiệp được tổ chức trưng bày rõ ràng, tranh ảnh rõ ràng."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Cô giáo em",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Cô giáo em."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 7: Chung sức, chung lòng",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Hội nghị Diên Hồng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Câu chuyện kể về công cuộc chống quân Nguyên - Mông của triều đình ta, Vua Trần Thánh Tông đã triệu các bô lão từ khắp nơi về để hỏi ý kiến nên đánh hay nên hoà. Qua bài đọc có thể thấy rõ ý ch…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Câu chuyện kể về công cuộc chống quân Nguyên - Mông của triều đình ta, Vua Trần Thánh Tông đã triệu các bô lão từ khắp nơi về để hỏi ý kiến nên đánh hay nên hoà. Qua bài đọc có thể thấy rõ ý chí quyết tâm, tinh thần đoàn kết chống quân xâm lược của cha ông ta ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về tình đoàn kết",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về tình đoàn kết."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu ý kiến về một hiện tượng xã hội (Cấu tạo của đoạn văn)",
+          "knowledge": [
+            {
+              "name": "HS nắm được cấu tạo của đoạn văn nêu ý kiến về một hiện tượng xã hội. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Cùng nhau đoàn kết",
+          "knowledge": [
+            {
+              "name": "Nêu được cảm nghĩ của bản thân về một câu chuyện giáo dục tinh thần đoàn kết đã được đọc hoặc về một câu chuyện có thật trong cuộc sống thể hiện tình đoàn kết."
+            },
+            {
+              "name": "Lắng nghe bạn kể, biết ghi chép thắc mắc, nhận xét, phát biểu đánh giá sự trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi với bạn bè hoặc người lớn về nguyện vọng của bản thân."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thư gửi Đại hội các dân tộc thiểu số miền Nam",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiến…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiếng/phút."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Bức thư là lời hỏi thăm, động viên, cũng như lời khẳng định của Bác Hồ về lòng đoàn kết toàn dân…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Bức thư là lời hỏi thăm, động viên, cũng như lời khẳng định của Bác Hồ về lòng đoàn kết toàn dân tộc gửi đến đồng bào miền Nam."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Đại từ",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm thế nào là từ đại từ, cách sử dụng đại từ sao cho phù hợp với ngữ cảnh giao tiếp."
+            },
+            {
+              "name": "Nhận ra được tác dụng của đại từ trong câu, đặt được câu có đại từ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu ý kiến về một hiện tượng - xã hội (Tìm ý, sắp xếp ý)",
+          "knowledge": [
+            {
+              "name": "Dựa vào cấu tạo đoạn văn đã học ở tiết trước HS có thể tìm ý, sắp xếp ý cho đoạn văn nêu ý kiến về một hiện tượng xã hội. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cây phượng xóm Đông",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 – 100 tiếng/phút."
+            },
+            {
+              "name": "Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của các từ ngữ khó trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Câu chuyện kể về cây phượng già cổ thụ ở đầu làng xóm Đông nơi mà bọn trẻ con thường tụ tập vui chơi, nhưng lại có nguy cơ bị chặt để mở…",
+              "requirement": "Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của các từ ngữ khó trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Câu chuyện kể về cây phượng già cổ thụ ở đầu làng xóm Đông nơi mà bọn trẻ con thường tụ tập vui chơi, nhưng lại có nguy cơ bị chặt để mở rộng đường làng, và sự hy sinh cao cả của cụ Tạo để giữ lại cây phượng già cho xóm ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết đoạn văn thể hiện tình cảm, cảm xúc",
+          "knowledge": [
+            {
+              "name": "Biết chỉnh sửa lỗi và phát hiện lỗi để hoàn thành bài viết."
+            },
+            {
+              "name": "Bước đầu biết vận dụng những điều đã học để thể hiện tình cảm, cảm xúc với sự việc xung quanh."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được một tác phẩm đã đọc nói về tình đoàn kết."
+            },
+            {
+              "name": "Lắng nghe bạn kể, biết ghi chép thắc mắc, nhận xét, phát biểu đánh giá sự trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi với bạn bè hoặc người lớn về nguyện vọng của bản thân."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tiếng ru",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với câu thơ. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Bài thơ là những lời ru của mẹ ru giấc ngủ cho bé, trong những lời ru ấy có lồng ghép những sự vật, hiện tượng sinh động. Quan trọng hơn cả, lời ru ấy cũng là lời nhắn nhủ, gửi gắm vào người co…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Bài thơ là những lời ru của mẹ ru giấc ngủ cho bé, trong những lời ru ấy có lồng ghép những sự vật, hiện tượng sinh động. Quan trọng hơn cả, lời ru ấy cũng là lời nhắn nhủ, gửi gắm vào người con phải biết yêu thương trân trọng quê hương đất nước."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về đại từ",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm thế nào là từ đại từ, cách sử dụng từ đại từ sao cho phù hợp với ngữ cảnh giao tiếp."
+            },
+            {
+              "name": "Biết phân biệt các loại đại từ, vận dụng để làm các bài tập."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Điều em muốn nói",
+          "knowledge": [
+            {
+              "name": "Nêu được ý kiến về một hiện tượng xã hội, đưa ra được lí do phù hợp, có sức thuyết phục."
+            },
+            {
+              "name": "Lựa chọn được từ ngữ phù hợp để bày tỏ ý kiến."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Bài ca loài kiến",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Bài ca loài kiến."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 8: Có lí có tình",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Mồ Côi xử kiện",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Bài đọc kể về một chàng Mồ côi rất nhanh nhẹn công tâm và có tài xử án rất thông minh. Anh đã xử trí rất hợp tình hợp lý câu chuyện của bác nông dân và bác chủ quán ăn ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về phán xử, hoà giải",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về phán xử, hoà giải."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn nêu ý kiến về một hiện tượng xã hội (Viết mở đoạn, kết đoạn)",
+          "knowledge": [
+            {
+              "name": "HS nắm nắm được cách viết mở đoạn và kết đoạn cho đoạn văn nêu ý kiến về một hiện tượng xã hội. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Ý kiến của em",
+          "knowledge": [
+            {
+              "name": "Trình bày được ý kiến của bản thân về một nhân vật hoặc một vấn đề có tranh luận trong cuộc sống."
+            },
+            {
+              "name": "Lắng nghe bạn kể, biết ghi chép thắc mắc, nhận xét, phát biểu đánh giá sự trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi với bạn bè hoặc người lớn về nguyện vọng của bản thân."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Người chăn đê và hàng xóm",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Câu chuyện kể về 2 người hàng xóm sống gần nhau. Một người nuôi rất nhiều dê và một nguồi lại nuôi chó săn, những con chó săn luôn làm hại đến đàn dê nên người chăn dê đã kiện ra toà. Ở toà ngư…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Câu chuyện kể về 2 người hàng xóm sống gần nhau. Một người nuôi rất nhiều dê và một nguồi lại nuôi chó săn, những con chó săn luôn làm hại đến đàn dê nên người chăn dê đã kiện ra toà. Ở toà người chăn dê đã nghe được lời khuyên của thẩm phán và có cách xử lí rất thông minh ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về đại từ (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm thế nào là đại từ, cách phân biệt các loại đại từ, biết sử dụng đại từ sao cho phù hợp với ngữ cảnh giao tiếp."
+            },
+            {
+              "name": "Biết dùng đại từ để tránh lặp lại từ ngữ trong câu . Nhận biết từ ngữ được thay thế bởi đại từ (hoặc danh từ dùng để xưng hô)."
+            },
+            {
+              "name": "Biết chọn từ ngữ phù hợp để viết đoạn văn."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn nêu ý kiến về một hiện tượng xã hội (Viết thân đoạn)",
+          "knowledge": [
+            {
+              "name": "HS viết được thân đoạn cho đoạn văn nêu ý kiến về một hiện tượng xã hội. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chuyện nhỏ trong lớp học",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Câu chuyện kể về việc bạn San – đrô đã trêu khóc bạn I-li-cô vì bạn I-li-cô mới cắt tóc và cách xử lý thông minh khéo léo của thầy giáo để giải hoà cho hai bạn ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn nêu ý kiến về một hiện tượng xã hội (Thực hành viết)",
+          "knowledge": [
+            {
+              "name": "Dựa vào cách cách viết mở đoạn, thân đoạn và kết đoạn đã được luyện tập ở các tiết học trước, HS có thể viết hoàn chỉnh đoạn văn nêu ý kiến về một hiện tượng xã hội. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được một tác phẩm đã đọc về việc phân xử, giải quyết tình huống bất đồng trong cuộc sống."
+            },
+            {
+              "name": "Lắng nghe bạn kể, biết ghi chép thắc mắc, nhận xét, phát biểu đánh giá sự trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi với bạn bè về tác phẩm được giới thiệu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tấm bìa các tông",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Câu chuyện kể về sự hiểu lầm giữa hai lớp 5A và 5B khi các lớp này không cho lớp kia cùng xem hoa. Và cách xử lí khéo léo vô cùng thông minh của Thảo Vy để hai lớp vẫn giữ được tình đoàn kết ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Kết từ",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm thế nào là từ kết từ, cách sử dụng kết từ sao cho phù hợp với ngữ cảnh giao tiếp."
+            },
+            {
+              "name": "Hiểu tác dụng của kết từ, biết sử dụng kết từ để viết câu và đoạn văn."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Diễn kịch: Có lí có tình",
+          "knowledge": [
+            {
+              "name": "Hiểu nội dung màn kịch, thuộc lời thoại của vai diễn được phân công."
+            },
+            {
+              "name": "Bước đầu biết thể hiện giọng nói, cử chỉ điệu bộ phù hợp với vai diễn."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Ai có lỗi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Ai có lỗi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 9: Vì cuộc sống yên bình",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: 32 phút giành sự sống",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Câu chuyện kể về một lần làm nhiệm vụ của các chú lính cứu hoả khi phải nhanh chóng, khẩn trương tranh giành sự sống để cứu được cháu bé mắc kẹt trong khe tường ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về trật tự, an ninh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về trật tự, an ninh."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn thể hiện tình cảm, cảm xúc (Ôn tập)",
+          "knowledge": [
+            {
+              "name": "Nhớ được cấu tạo và cách viết đoạn văn thể hiện tình cảm, cảm xúc trước một sự việc (câu chuyện)."
+            },
+            {
+              "name": "HS nắm được cách viết đoạn văn thể hiện tình cảm, cảm xúc. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Vì cuộc sống yên bình",
+          "knowledge": [
+            {
+              "name": "Biết trình bày một câu chuyện đã đọc hoặc được nghe về các cô chú công an."
+            },
+            {
+              "name": "Lắng nghe bạn kể, biết ghi chép thắc mắc, nhận xét, phát biểu đánh giá sự trao đổi của bạn."
+            },
+            {
+              "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Vì cuộc sống yên bình ."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chú công an",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Bài thơ kể về lực lượng công an nhân dân, những công việc hàng ngày mà các chú vẫn đang làm để bảo vệ an ninh trật tự xã hội ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Kết từ (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Hiểu và nhận biết được các cặp kết từ, các từ ngữ được chúng nối với nhau."
+            },
+            {
+              "name": "Viết được đoạn văn có sử dụng cặp kết từ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu ý kiến về một hiện tượng xã hội (Ôn tập)",
+          "knowledge": [
+            {
+              "name": "Dựa vào kiến thức đã học, HS viết được đoạn văn nêu ý kiến về một hiện tượng xã hội. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: 10 quy tắc an toàn khi ở nhà một mình",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Bài đọc nêu ra 10 quy tắc để các em được an toàn khi ở nhà một mình ."
+            },
+            {
+              "name": "Biết tra từ điển (sách in hoặc tài liệu trên mạng in-tơ-nét) để tìm hiểu thông tin về phòng tránh tai nạn thương tích."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết đoạn văn nêu ý kiến về một hiện tượng xã hội",
+          "knowledge": [
+            {
+              "name": "HS nhận biết được các lỗi thường gặp khi viết đoạn văn nêu ý kiến về một hiện tượng xã hội."
+            },
+            {
+              "name": "Biết cách tự sửa bài cho hay hơn."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, giới thiệu được tác phẩm (câu chuyện, bài thơ, bài văn, bài báo, vở kịch) đã đọc phù hợp với chủ điểm bảo vệ trật tự an ninh, an toàn trong cuộc sống."
+            },
+            {
+              "name": "Lắng nghe bạn, biết ghi chép thắc mắc, nhận xét về lời giới thiệu và ý kiến trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về tác phẩm được giới thiệu và cảm nhận của bản thân về tác phẩm; biết ghi chép, nhận xét, đánh giá ý kiến của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cao Bằng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 85 – 90 tiếng/phút. Đọc thầm nhanh."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Bài đọc miêu tả thiên nhiên và con người Cao Bằng. Qua bài đọc Cao Bằng hiện lên với hình ảnh thiên nhiên hùng vĩ, nơi con người thân thiện hiền lành và mến khách; người dân có một tình yêu dất…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của văn bản: Bài đọc miêu tả thiên nhiên và con người Cao Bằng. Qua bài đọc Cao Bằng hiện lên với hình ảnh thiên nhiên hùng vĩ, nơi con người thân thiện hiền lành và mến khách; người dân có một tình yêu dất nước sâu sắc ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ: An ninh, an toàn",
+          "knowledge": [
+            {
+              "name": "HS mở rộng vống từ về an ninh và an toàn. Biết cách sử dụng các từ ngữ phù hợp với hoàn cảnh giao tiếp."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Chung tay vì cuộc sống yên bình",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn kể về việc đã làm (của mình/ của bạn hoặc của cô chú công an) để góp phần bảo vệ cuộc sống yên bình."
+            },
+            {
+              "name": "Biết minh họa nội dung bài viết bằng tranh tự vẽ hoặc tranh ảnh sưu tầm."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Sang đường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Sang đường."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối học kì 1 Tiết 1",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc diễn cảm trôi chảy, đạt tốc độ 90 – 100 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa cuối học kì I."
+            },
+            {
+              "name": "Đánh giá kĩ năng đọc hiểu qua bài đọc Em tôi. Trả lời được các CH đọc hiểu và hiểu ý nghĩa của bài đọc: Bồi dưỡng tình anh em và ý thức bảo vệ an toàn, tránh tai nạn."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối học kì 1 Tiết 2",
+          "knowledge": [
+            {
+              "name": "Tiếp tục đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc cảm, trôi chảy, đạt tốc độ 90 – 100 tiếng / phút, thuộc lòng các khổ thơ, dòng thơ học thuộc lòng trong cuối học kì I."
+            },
+            {
+              "name": "Dựa vào nhận xét và hướng dẫn của GV, HS nhận biết được ưu điểm và nhược điểm trong đoạn văn đã viết của bản thân, tự sửa được các lỗi về bố cục bài chính tả, từ ngữ, ngữ pháp."
+            },
+            {
+              "name": "Ôn tập kĩ năng viết đoạn văn giới thiệu một nhân vật văn học."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối học kì 1 Tiết 3",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc cảm, trôi chảy, đạt tốc độ 90 – 100 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ học thuộc lòng trong cuối học kì I."
+            },
+            {
+              "name": "Ôn luyện về đại từ."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối học kì 1 Tiết 4",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc trôi chảy, đạt tốc độ 90 - 100 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa cuối học kì I."
+            },
+            {
+              "name": "Ôn tập cách viết bài văn tả người."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối học kì 1 Tiết 5",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc trôi chảy, đạt tốc độ 90 – 100 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa cuối học kì I."
+            },
+            {
+              "name": "Nhận biết kết từ và tác dụng của kết từ; vận dụng được kiến thức về kết từ."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối học kì 1 Tiết 6",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc hiểu, kiến thức Tiếng Việt. HS hiểu bài đọc, trả lời được các câu hỏi."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối học kì 1 Tiết 7",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng viết bài văn, đoạn văn. HS viết được bài văn thuộc một kiểu đã học (tả người) hoặc đoạn văn nêu ý kiến của em về một hiện tượng xã hội; bài viết ít mắc lỗi chính tả, ngữ pháp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 11: Cuộc sống muôn màu",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Quang cảnh làng mạc ngày mùa",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầ…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn văn, toàn bài văn. Hiểu ý nghĩa của văn bản: Miêu tả cảnh đẹp sinh động và trù phú của làng quê giữa ngày mùa, qua đó thể hiện tình yêu tha thiết của tác g…",
+              "requirement": "Hiểu nghĩa các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn văn, toàn bài văn. Hiểu ý nghĩa của văn bản: Miêu tả cảnh đẹp sinh động và trù phú của làng quê giữa ngày mùa, qua đó thể hiện tình yêu tha thiết của tác giả với quê hương ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về vẻ đẹp của thiên nhiên, con người và cuộc sống quanh em",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về vẻ đẹp của thiên nhiên, con người và cuộc sống quanh em."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tả phong cảnh (Cấu tạo của bài văn)",
+          "knowledge": [
+            {
+              "name": "HS xác định được các đoạn của bài văn, hiểu cấu tạo thường gặp của bài văn tả phong cảnh, hiểu cách tả một phong cảnh cụ thể theo trình tự nhất định."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Vẻ đẹp cuộc sống",
+          "knowledge": [
+            {
+              "name": "Trình bày được ý kiến về vẻ đẹp của một mùa mà em thích hoặc phát biểu được cảm nghĩ về một bài ca dao (hoặc bài thơ) về cảnh đẹp quê hương đất nước."
+            },
+            {
+              "name": "Lắng nghe bạn kể, biết ghi chép thắc mắc, nhận xét, phát biểu đánh giá sự trao đổi của bạn."
+            },
+            {
+              "name": "Biết điều chỉnh bài nói phù hợp với thái độ, phản hồi của người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Sắc màu em yêu",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầ…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện sự suy tư, nhấn giọng phù hợp với lời kể chuyện. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn thơ, toàn bài thơ. Hiểu được nội dung chính của văn bản: Bài thơ nói lên những cảm nhận của bạn nhỏ về sắc màu của các sự vật, cảnh vật tươi đẹp và có ý ng…",
+              "requirement": "Hiểu nghĩa các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn thơ, toàn bài thơ. Hiểu được nội dung chính của văn bản: Bài thơ nói lên những cảm nhận của bạn nhỏ về sắc màu của các sự vật, cảnh vật tươi đẹp và có ý nghĩa trong cuộc sống. Qua đó, thể hiện tình yêu của bạn nhỏ đối với quê hương, đất nước."
+            },
+            {
+              "name": "Thể hiện được giọng đọc nhẹ nhàng, tha thiết với tốc độ đọc vừa phải, tạo nên một âm điệu tình cảm, phù hợp với nội dung, ý nghĩa của bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Câu đơn và câu ghép",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm thế nào là câu đơn và câu ghép, nhận biết câu đơn, câu ghép trong đoạn văn."
+            },
+            {
+              "name": "Bước đầu biết đặt câu ghép; xác định được các vế trong câu ghép."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả phong cảnh (Cách quan sát)",
+          "knowledge": [
+            {
+              "name": "Hiểu cách quan sát phong cảnh: Phối hợp các giác quan để quan sát; quan sát từng bộ phận hoặc quan sát cảnh vật theo trình tự thời gian, không gian; chú ý tới những chi tiết tiêu biểu, nổi bật của đối tượng quan sát."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Mưa Sài Gòn",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài, biết tra từ điển để tìm được nghĩa của các từ mùa mưa, mùa khô . Trả lời được các câu hỏi về nội dung của các đoạn văn, toàn bài văn. Hiểu ý nghĩa của văn bản: Miêu tả những cơn mưa chợt đến chợt đi, h…",
+              "requirement": "Hiểu nghĩa của các từ ngữ được chú giải trong bài, biết tra từ điển để tìm được nghĩa của các từ mùa mưa, mùa khô . Trả lời được các câu hỏi về nội dung của các đoạn văn, toàn bài văn. Hiểu ý nghĩa của văn bản: Miêu tả những cơn mưa chợt đến chợt đi, hối hả, vội vả như nhịp sống của Sài Gòn. Qua đó, thể hiện tình cảm thân thương, gắn bó của tác giả với mảnh đất này."
+            },
+            {
+              "name": "Thể hiện được giọng đọc nhẹ nhàng, tâm tình, phù hợp với nội dung, ý nghĩa của bài văn."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả phong cảnh (Thực hành quan sát)",
+          "knowledge": [
+            {
+              "name": "Biết vận dụng cách quan sát đã học để quan sát phong cảnh."
+            },
+            {
+              "name": "Biết ghi lại kết quả quan sát phong cảnh (cánh đồng/ công viên/ cảnh bình minh)."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo trang 15",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, giới thiệu được tác phẩm (câu chuyện, bài thơ, bài văn, bài báo, vở kịch) đã đọc về vẻ đẹp của thiên nhiên, của con người và cuộc sống quanh em."
+            },
+            {
+              "name": "Biết lắng nghe, ghi chép thắc mắc, nhận xét về lời giới thiệu và ý kiến trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về tác phẩm được giới thiệu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Hội xuân vùng cao",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng; thể hiện bài thơ giọng đọc phù hợp. Tốc độ đọc 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Trả lời được các câu hỏi về nội dung của các đoạn thơ, toàn bài thơ. Hiểu nội dung chính của bài: Bài thơ nói về lễ hội xuống đồng – lễ hội truyền thống của đồng bào một số dân tộc miền núi phía Bắc nước ta. Qua đó, thể…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Trả lời được các câu hỏi về nội dung của các đoạn thơ, toàn bài thơ. Hiểu nội dung chính của bài: Bài thơ nói về lễ hội xuống đồng – lễ hội truyền thống của đồng bào một số dân tộc miền núi phía Bắc nước ta. Qua đó, thể hiện tình cảm yêu mến, trân trọng bản sắc và truyền thống văn hóa của các dân tộc trên đất nước Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về câu đơn và câu ghép",
+          "knowledge": [
+            {
+              "name": "Nhận biết được câu đơn và câu ghép, xác định được các vế trong câu ghép, viết được câu ghép theo nội dung của một bức tranh."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Muôn màu cuộc sống",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn về vẻ đẹp của một mùa yêu thích hoặc đoạn văn giới thiệu về một vùng đất theo tưởng tượng của em."
+            },
+            {
+              "name": "Bài viết rõ ràng, mắc ít lỗi chính tả, ngữ pháp. Có thể dán hình, vẽ, tô màu, trang trí cho bài viết."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Mầm non",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Mầm non."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 12: Người công dân",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Người công dân số Một",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của từ được chú giải và của các từ ngữ khác trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Ca ngợi lòng yêu nước, quyết tâm đi tìm con đường cứu nước của người thanh niên Nguyễn Tất Thành – Bác Hồ thời trẻ ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về lòng yêu nước và những công dân gương mẫu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về lòng yêu nước và những công dân gương mẫu."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả phong cảnh (Tìm ý, lập dàn ý)",
+          "knowledge": [
+            {
+              "name": "Tìm ý và lập được dàn ý cho bài văn tả phong cảnh; các ý được trình bày rõ ràng, mạch lạc."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Bác Hồ của em",
+          "knowledge": [
+            {
+              "name": "Nghe và kể lại được một câu chuyện (hoặc đọc một bài thơ, hát một bài hát) về Bác Hồ."
+            },
+            {
+              "name": "Người nói biết điều chỉnh bài nói phù hợp với thái độ, phản hồi của người nghe."
+            },
+            {
+              "name": "Người nghe biết cách nghe, ghi chép vắn tắt nhận xét về bài nói và ý kiến của bạn trong lúc trao đổi để đặt câu hỏi hoặc phát biểu ý kiến ."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Người công dân số Một (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Giọng đọc thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Giọng đọc thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Ca ngợi lòng yêu nước, quyết tâm đi tìm con đường cứu nước của người thanh niên Nguyễn Tất Thành…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Ca ngợi lòng yêu nước, quyết tâm đi tìm con đường cứu nước của người thanh niên Nguyễn Tất Thành – Bác Hồ thời trẻ ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Cách nối các vế câu ghép",
+          "knowledge": [
+            {
+              "name": "Biết hai cách nối các vế câu trong câu ghép: Nối bằng kết từ, cặp kết từ hoặc những cặp từ khác có tác dụng nối và nối trực tiếp (không dùng từ nối)."
+            },
+            {
+              "name": "Phân tích được cách nối các vế câu trong câu ghép."
+            },
+            {
+              "name": "Biết nối các vế câu để tạo được câu ghép."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả phong cảnh (Viết mở bài)",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn mở bài cho bài văn tả phong cảnh theo hai cách: Mở bài trực tiếp, mở bài gián tiếp. Bài văn mắc ít lỗi chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thái sư Trần Thủ Độ",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của các từ ngữ khó trong bài (dây thun, biết ý,...). Hiểu nội dung và ý nghĩa của bài đọc: Bài đọc ca ngợi Trần Thủ Độ luôn đề cao kỉ cương, phép nước, trong công việc, không thiên vị người thân, nghiêm kh…",
+              "requirement": "Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của các từ ngữ khó trong bài (dây thun, biết ý,...). Hiểu nội dung và ý nghĩa của bài đọc: Bài đọc ca ngợi Trần Thủ Độ luôn đề cao kỉ cương, phép nước, trong công việc, không thiên vị người thân, nghiêm khắc với bản thân mình ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả phong cảnh (Viết kết bài)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hai kiểu kết bài mở rộng và không mở rộng."
+            },
+            {
+              "name": "Viết được kết bài cho bài văn tả người. Đoạn văn ít mắc lỗi chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo trang 30",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, giới thiệu được tác phẩm (câu chuyện hoặc bài thơ, bài văn, bài báo, vở kịch) đã đọc về lòng yêu nước và những công dân gương mẫu."
+            },
+            {
+              "name": "Lắng nghe bạn kể (đọc), biết ghi chép thắc mắc, nhận xét về lời giới thiệu và ý kiến trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về tác phẩm được giới thiệu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bay trên mái nhà của mẹ",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo dòng thơ, nhịp thơ và theo nghĩa. Tốc độ đọc khoảng 95 – 100 tiếng / phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các câu hỏi về nội dung bài. Hiểu ý nghĩa của bài: Ca ngợi những công dân trẻ đang ngày đêm lao động, góp phần xây dựng quê hương, đất nước."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về cách nối các vế câu ghép",
+          "knowledge": [
+            {
+              "name": "Nhận biết được cách nối các vế câu ghép và nối được các vế câu ghép."
+            },
+            {
+              "name": "Vận dụng kiến thức cơ bản về cách nối các vế câu ghép để hoàn thiện các câu hỏi, bài tập có liên quan."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Viết quảng cáo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Góc sáng tạo: Viết quảng cáo."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Những chấm nhỏ mà không nhỏ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Những chấm nhỏ mà không nhỏ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 13: Chủ nhân tương lai",
+      "lessons": [
+        {
+          "name": "Chia sẽ và đọc: Cậu bé và con heo đất",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vẫn, thanh HS dễ viết sai. Ngắt nghỉ hơi đúng ngữ pháp – ngữ nghĩa, thể hiện lời nhân vật bằng giọng đọc phù hợp. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Biết tra sổ tay từ ngữ (từ điển) để tìm hiểu nghĩa của các từ ngữ trong bài đọc. Trả lời được các câu hỏi về nội dung bài đọc. Hiểu nội dung, ý nghĩa bài đọc: Câu chuyện kể về bạn Hải có nhiều đức tính quý: cẩn thận, trung thực, trách nhiệm, giàu lòng…",
+              "requirement": "Biết tra sổ tay từ ngữ (từ điển) để tìm hiểu nghĩa của các từ ngữ trong bài đọc. Trả lời được các câu hỏi về nội dung bài đọc. Hiểu nội dung, ý nghĩa bài đọc: Câu chuyện kể về bạn Hải có nhiều đức tính quý: cẩn thận, trung thực, trách nhiệm, giàu lòng nhân ái ."
+            },
+            {
+              "name": "Biết thể hiện giọng đọc rõ ràng, truyền cảm, phù hợp với nội dung, ý nghĩa của câu chuyện."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về các bạn thiếu niên tích cực đóng góp cho trường lớp và cộng đồng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về các bạn thiếu niên tích cực đóng góp cho trường lớp và cộng đồng."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả phong cảnh (Viết thân bài)",
+          "knowledge": [
+            {
+              "name": "Hiểu cách viết các đoạn thân bài tả phong cảnh."
+            },
+            {
+              "name": "Viết được các đoạn thân bài tả phong cảnh theo trình tự không gian hoặc trình tự thời gian với đề bài cụ thể."
+            },
+            {
+              "name": "Biết cảm nhận những chi tiết, hình ảnh đẹp trong bài văn."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em là chủ nhân tương lai",
+          "knowledge": [
+            {
+              "name": "Nói rõ ràng theo yêu cầu của đề bài, bước đầu biết gây chú ý cho người nghe, biết chọn và sử dụng các phương tiện hỗ trợ để trình bày bài nói, biết trả lời câu hỏi của các bạn."
+            },
+            {
+              "name": "Biết nghe và ghi lại được những nội dung cơ bản trong bài nói của bạn, biết đặt câu hỏi và nêu nhận xét về bài nói của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Hè vui",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng dòng thơ, nhịp thơ và theo nghĩa, thể hiện được cảm xúc của các bạn nhỏ trong bài thơ. Tốc độ đọc khoảng 95 – 100 tiếng/ phút…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng dòng thơ, nhịp thơ và theo nghĩa, thể hiện được cảm xúc của các bạn nhỏ trong bài thơ. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó đã được giải nghĩa trong bài và những từ ngữ khác. Hiểu nội dung, ý nghĩa của bài đọc: Bài thơ thể hiện niềm vui của các bạn nhỏ khi được nghỉ hè, được góp sức lao động cho gia đình, cho làng quê của mình."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Viết hoa để thể hiện sự tôn trọng đặc biệt",
+          "knowledge": [
+            {
+              "name": "Hiểu cách viết hoa để thể hiện sự tôn trọng đặc biệt (viết hoa tu từ) ."
+            },
+            {
+              "name": "Nhận biết được các trường hợp viết hoa để thể hiện sự tôn trọng đặc biệt trong câu."
+            },
+            {
+              "name": "Biết viết hoa để thể hiện sự tôn trọng đặc biệt khi viết văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập tả phong cảnh (Viết bài văn)",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn tả phong cảnh có cấu tạo hợp lí, thể hiện được sự quan sát và cảm nhận riêng, sử dụng được biện pháp so sánh hoặc nhân hóa làm cho bài văn thêm sinh động. Bài văn mắc ít lỗi chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Hoa trạng nguyên",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài; biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của các từ khác, nếu chưa hiểu."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài đọc: Khen ngợi những thiếu nhi nhỏ tuổi có ý thức về cội nguồn, tích cực tham gia lao động làm đẹp di tích lịch sử của quê hương ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Kể chuyện sáng tạo (Thay đổi vai kề và lời kể)",
+          "knowledge": [
+            {
+              "name": "Hiểu và vận dụng được khái niệm kể sáng tạo khi viết bài văn kể chuyện."
+            },
+            {
+              "name": "Biết cách thay đổi vai kể, thay đổi một số từ ngữ khi viết đoạn văn kể chuyện."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo trang 44",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, kể hoặc đọc lại được câu chuyện (bài thơ, bài văn, bài báo) đã đọc ở nhà về đề tài những thiếu nhi chăm học, chăm làm, tích cực đóng góp cho trường lớp và cộng đồng."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn những điều đã biết và cảm nhận của bản thân về câu chuyện (bài thơ, bài văn, bài báo); biết ghi chép, nhận xét, đánh giá lời giới thiệu, kể (đọc) của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ngôi nhà thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng, thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng, thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa các từ ngữ khác, nếu chưa hiểu. Hiểu ý nghĩa của bài: Bài thơ kể về hoạt động trải nghiệm hòa mình với thiên nhiên của bạn nhỏ cùng với các bạn trong lớp…",
+              "requirement": "Hiểu nghĩa của các từ ngữ được chú giải trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa các từ ngữ khác, nếu chưa hiểu. Hiểu ý nghĩa của bài: Bài thơ kể về hoạt động trải nghiệm hòa mình với thiên nhiên của bạn nhỏ cùng với các bạn trong lớp của mình ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ: Thiếu nhi",
+          "knowledge": [
+            {
+              "name": "Làm giàu vốn từ, tích cực hóa vốn từ về chủ điểm Chủ nhân tương lai : Hiểu ý nghĩa của các từ Hán Việt trong bài ."
+            },
+            {
+              "name": "Viết được đoạn văn ngắn nêu ý kiến của em về một trong ba nội dung sau: Trẻ em là hạnh phúc của mỗi gia đình. / Thiếu nhi là tương lai của đất nước. / Trẻ em hôm nay, thế giới ngày mai."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Những chủ nhân của đất nước",
+          "knowledge": [
+            {
+              "name": "HS viết được đoạn văn kể về một “việc làm nhỏ, ý nghĩa lớn” của em."
+            },
+            {
+              "name": "HS viết được đoạn văn kể lại một đoạn trong bài đọc Hoa trạng nguyên (trang 42 – 43) bằng lời của một nhân vật khác trong câu chuyện."
+            },
+            {
+              "name": "Biết trang trí bài viết bằng tranh em vẽ hoặc tranh ảnh sưu tầm."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Các phong trào thi đua của Đội",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Các phong trào thi đua của Đội."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 14: Gương kiến quốc",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Vua Lý Thái Tông",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Bài đọc kể về cuộc đời và cách vua Lý Thái Tông vận hành cai quản đất nước với các luật lệ chính sách ông đưa ra ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về những tấm gương trong sự nghiệp xây dựng và bảo vệ đất nước",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về những tấm gương trong sự nghiệp xây dựng và bảo vệ đất nước."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Kể chuyện sáng tạo (Phát triển câu chuyện)",
+          "knowledge": [
+            {
+              "name": "Hiểu và vận dụng được khái niệm kể sáng tạo khi viết bài văn kể chuyện."
+            },
+            {
+              "name": "Biết cách phát triển câu chuyện, xây dựng được cốt truyện khi viết đoạn văn kể chuyện."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Theo dòng lịch sử",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, dựa vào gợi ý kể lại được sự việc, di tích lịch sử đã nghe ở lớp."
+            },
+            {
+              "name": "Biết ghi chép, nhận xét, đóng góp ý kiến cho lời kể vầ ý kiến trao đổi của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Tuần lễ Vàng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ trong bài có âm, vần, thanh HS địa phương dễ viết sai; ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của các từ khó. Hiểu nội dung, ý nghĩa của bài đọc: Bài đọc nói về những khó khăn của nước ta sau khi Bác Hồ đọc Tuyên Ngôn độc lập, và lời kêu gọi của chính phủ thực hiện…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của các từ khó. Hiểu nội dung, ý nghĩa của bài đọc: Bài đọc nói về những khó khăn của nước ta sau khi Bác Hồ đọc Tuyên Ngôn độc lập, và lời kêu gọi của chính phủ thực hiện sự kiện tuần lễ Vàng kêu gọi và nhận được sự ủng hộ đồng lòng của nhân dân trên cả nước đóng góp vào ngân khố của nhà Nước."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Điệp từ, điệp ngữ",
+          "knowledge": [
+            {
+              "name": "Hiểu khái niệm, nhận biết được điệp từ, điệp ngữ."
+            },
+            {
+              "name": "Nắm được cách sử dụng của điệp từ, điệp ngữ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn tả phong cảnh",
+          "knowledge": [
+            {
+              "name": "Biết chỉnh sửa lỗi và phát hiện lỗi để hoàn thành bài viết."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thăm nhà Bác",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng / phút. Đọc thầm nhanh hơn họ…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng / phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Tìm từ trong từ điển nhanh hơn trước. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Bài thơ miêu tả về quang cảnh đơn sơ mộc mạc và thiên nhiên xung quanh nhà của Bác Hồ, và tình yêu thương của bác…",
+              "requirement": "Hiểu nghĩa của các từ ngữ khó trong bài. Tìm từ trong từ điển nhanh hơn trước. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Bài thơ miêu tả về quang cảnh đơn sơ mộc mạc và thiên nhiên xung quanh nhà của Bác Hồ, và tình yêu thương của bác đối với thiếu nhi ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Kể chuyện sáng tạo (Thay đổi cách mở đầu và kết thúc câu chuyện)",
+          "knowledge": [
+            {
+              "name": "Hiểu và vận dụng được khái niệm kể sáng tạo khi viết bài văn kể chuyện."
+            },
+            {
+              "name": "Biết cách thay đổi cách mở đầu và kết thúc câu chuyện, thay đổi một số từ ngữ khi viết đoạn văn kể chuyện."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo trang 59, 60",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, giới thiệu được tác phẩm (câu chuyện, bài thơ, bài văn, bài báo, vở kịch) đã đọc phù hợp với chủ điểm xây dựng và bảo vệ đất nước."
+            },
+            {
+              "name": "Lắng nghe bạn, biết ghi chép thắc mắc, nhận xét về lời giới thiệu và ý kiến trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về tác phẩm được giới thiệu và cảm nhận của bản thân về câu chuyện; biết ghi chép, nhận xét, đánh giá ý kiến của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Vượt qua thách thức",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn học kì I."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Hiểu ý nghĩa của bài: Bài đọc kể về một thảm hoạ thiên tai diễn ra tại Nhật Bản và những cách ứng xử đẹp của người Nhật Bản trong việc không để xảy ra những tình trạng xấu và luôn xếp hàng một cách trật tự nhận…",
+              "requirement": "Hiểu nghĩa của các từ ngữ khó trong bài. Hiểu ý nghĩa của bài: Bài đọc kể về một thảm hoạ thiên tai diễn ra tại Nhật Bản và những cách ứng xử đẹp của người Nhật Bản trong việc không để xảy ra những tình trạng xấu và luôn xếp hàng một cách trật tự nhận hỗ trợ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về điệp từ, điệp ngữ",
+          "knowledge": [
+            {
+              "name": "Nắm được tác dụng của điệp từ, điệp ngữ."
+            },
+            {
+              "name": "Biết viết đoạn văn ngắn thể hiện tình cảm, cảm xúc của em về một khổ thơ trong bài thơ Thăm nhà Bác có sử dụng điệp từ, điệp ngữ."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Em yêu Tổ quốc",
+          "knowledge": [
+            {
+              "name": "Biết viết đoạn văn trình bày cảm nghĩ của em về một sự việc hoặc một nhân vật trong các bài đọc thuộc chủ điểm Gương kiến quốc ."
+            },
+            {
+              "name": "Biết viết đoạn văn tưởng tượng về cuộc sống ở quê hương em trong tương lai."
+            },
+            {
+              "name": "Biết trang trí hoặc vẽ minh họa bài viết."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Hạ thuỷ con tàu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Hạ thuỷ con tàu."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 2 Tiết 1",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc diễn cảm trôi chảy, đạt tốc độ 90 – 100 tiếng/ phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa đầu học kì II."
+            },
+            {
+              "name": "Đánh giá kĩ năng đọc hiểu qua bài đọc Tình bạn. Trả lời được các CH đọc hiểu và hiểu ý nghĩa của bài đọc: Bài đọc kể về một buổi sáng mùa thu khi Bác Hồ đến thăm Đền Hùng và gặp các chiến sĩ Đại đoàn Quân tiên phong. Trong câu chuyện, Bác Hồ hỏi thăm s…",
+              "requirement": "Đánh giá kĩ năng đọc hiểu qua bài đọc Tình bạn. Trả lời được các CH đọc hiểu và hiểu ý nghĩa của bài đọc: Bài đọc kể về một buổi sáng mùa thu khi Bác Hồ đến thăm Đền Hùng và gặp các chiến sĩ Đại đoàn Quân tiên phong. Trong câu chuyện, Bác Hồ hỏi thăm sức khỏe các chiến sĩ và trò chuyện với họ về lịch sử của đền Hùng, nơi thờ các vua Hùng – những người có công dựng đất nước. Bác nhắc nhở các chiến sĩ về trách nhiệm giữ gìn đất nước, thể hiện tình cảm yêu thương và sự quan tâm sâu sắc của Bác đối với họ."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 2 Tiết 2",
+          "knowledge": [
+            {
+              "name": "Tiếp tục đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc cảm, trôi chảy, đạt tốc độ 95 – 100 tiếng / phút, thuộc lòng các khổ thơ, dòng thơ học thuộc lòng trong nửa đầu học kì II."
+            },
+            {
+              "name": "Dựa vào nhận xét và hướng dẫn của GV, HS nhận biết được ưu điểm và nhược điểm trong đoạn văn đã viết của bản thân, tự sửa được các lỗi về bố cục bài chính tả, từ ngữ, ngữ pháp."
+            },
+            {
+              "name": "Biết thể hiện lại một số ý trong bài văn để có một số câu văn sinh động, gợi cảm hơn."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 2 Tiết 3",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc diễn cảm, trôi chảy, đạt tốc độ 95 – 100 tiếng/ phút, thuộc lòng các khổ thơ, dòng thơ học thuộc lòng trong nửa đầu học kì II."
+            },
+            {
+              "name": "Ôn luyện về câu ghép."
+            },
+            {
+              "name": "Viết được đoạn văn ngắn nói về một di tích lịch sử mà em biết, trong đó có ít nhất một câu ghép."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 2 Tiết 4",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc trôi chảy, đạt tốc độ 95 - 100 tiếng/ phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa đầu học kì II."
+            },
+            {
+              "name": "Ôn tập cách viết bài văn tả phong cảnh."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 2 Tiết 5",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc trôi chảy, đạt tốc độ 95 – 100 tiếng/ phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa đầu học kì II."
+            },
+            {
+              "name": "Nhận biết điệp từ, điệp ngữ và tác dụng của chúng."
+            },
+            {
+              "name": "Viết được đoạn văn có sử dụng điệp từ, điệp ngữ."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 2 Tiết 6",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc hiểu, kiến thức Tiếng Việt. HS hiểu bài đọc, trả lời được các câu hỏi."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập giữa học kì 2 Tiết 7",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng viết. HS viết được bài văn tả một cảnh đẹp quê hương em hoặc kể sáng tạo câu chuyện trong một bài đọc mà em đã học ở lớp Năm bằng cách thay đổi vai kể và phát triển câu chuyện; bài viết ít mắc lỗi chính tả, ngữ pháp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 16: Cánh chim hoà bình",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Biểu tượng của hoà bình",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn văn, toàn bài văn. Hiểu ý nghĩa của văn bản: Bài đọc thể hiện khát vọng của loài người về hòa bình, tình thân ái, hữu nghị, tinh thần đoàn kết ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về hoà bình và tinh hữu nghị giữa các dân tộc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về hoà bình và tinh hữu nghị giữa các dân tộc."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập kể chuyện sáng tạo (Thực hành viết)",
+          "knowledge": [
+            {
+              "name": "Viết được hoàn chỉnh bài văn kể sáng tạo một câu chuyện đã học hoặc đã đọc ở nhà."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Vì hạnh phúc trẻ thơ",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được cuộc thi vẽ tranh về Hà Nội năm 2023 hoặc lễ hội Trung thu ở Việt Nam theo thông tin mà SGK cung cấp."
+            },
+            {
+              "name": "Người nói biết điều chỉnh bài nói phù hợp với thái độ, phản hồi của người nghe."
+            },
+            {
+              "name": "Người nghe biết cách nghe, ghi chép vắn tắt nhận xét về bài nói và về ý kiến của bạn trong trao đổi để đặt câu hỏi hoặc phát biểu ý kiến."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bài ca Trái Đất",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện giọng đọc phù hợp với cảm xúc vui, tự hào. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhan…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng, giọng đọc trầm ấm, thể hiện giọng đọc phù hợp với cảm xúc vui, tự hào. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn thơ, toàn bài thơ. Hiểu được nội dung chính của văn bản: Bài thơ ca ngợi hòa bình, hữu nghị, kêu gọi mọi người đoàn kết chống chiến tranh, bảo vệ cuộc sống…",
+              "requirement": "Hiểu nghĩa các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn thơ, toàn bài thơ. Hiểu được nội dung chính của văn bản: Bài thơ ca ngợi hòa bình, hữu nghị, kêu gọi mọi người đoàn kết chống chiến tranh, bảo vệ cuộc sống bình yên trên Trái Đất."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Liên kết câu bằng cách lập từ ngữ",
+          "knowledge": [
+            {
+              "name": "Nhận biết biện pháp lặp trong đoạn văn, văn bản."
+            },
+            {
+              "name": "Viết được đoạn văn có sử dụng biện pháp lặp."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết báo cáo công việc",
+          "knowledge": [
+            {
+              "name": "Hiểu cấu tạo của một báo cáo công việc."
+            },
+            {
+              "name": "Nêu được một số trường hợp cần viết báo cáo công việc và xác định được người hoặc cơ quan, tổ chức nhận báo cáo."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Những con hạc giấy",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài, biết tra từ điển để tìm được nghĩa của các từ hạc, phóng xạ nguyên tử,… Trả lời được các câu hỏi về nội dung của các đoạn văn, toàn bài văn. Hiểu ý nghĩa của văn bản: Bài đọc tố cáo tội ác chiến tranh…",
+              "requirement": "Hiểu nghĩa của các từ ngữ được chú giải trong bài, biết tra từ điển để tìm được nghĩa của các từ hạc, phóng xạ nguyên tử,… Trả lời được các câu hỏi về nội dung của các đoạn văn, toàn bài văn. Hiểu ý nghĩa của văn bản: Bài đọc tố cáo tội ác chiến tranh hạt nhân, nói lên khát vọng sống, khát vọng hòa bình của trẻ em toàn thế giới."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết báo cáo công việc (Thực hành viết)",
+          "knowledge": [
+            {
+              "name": "Hiểu cấu tạo của một báo cáo công việc."
+            },
+            {
+              "name": "Nêu được một số trường hợp cần viết báo cáo công việc và xác định được người hoặc cơ quan, tổ chức nhận báo cáo."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo trang 80",
+          "knowledge": [
+            {
+              "name": "Nhớ nội dung, giới thiệu được các tác phẩm (câu chuyện, bài thơ, bài văn, bài báo, vở kịch) mà em đã đọc về đề tài bảo vệ hòa bình."
+            },
+            {
+              "name": "Biết lắng nghe, ghi chép thắc mắc, nhận xét về lời giới thiệu và ý kiến trao đổi của bạn."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về tác phẩm được giới thiệu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Việt Nam ở trong trái tim tôi",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh mà HS địa phương dễ viết sai, tên người, tên địa lí nước ngoài. Ngắt nghỉ hơi đúng; thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc 95 – 100 tiếng/ p…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh mà HS địa phương dễ viết sai, tên người, tên địa lí nước ngoài. Ngắt nghỉ hơi đúng; thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Trả lời được các câu hỏi về nội dung của các đoạn. Hiểu nội dung chính của bài: Bài đọc nói về hành động phản đối chiến tranh Việt Nam của những người yêu chuộng hòa bình trên thế giới và tình cảm hữu nghị, đoàn kết của…",
+              "requirement": "Hiểu nghĩa các từ ngữ trong bài. Trả lời được các câu hỏi về nội dung của các đoạn. Hiểu nội dung chính của bài: Bài đọc nói về hành động phản đối chiến tranh Việt Nam của những người yêu chuộng hòa bình trên thế giới và tình cảm hữu nghị, đoàn kết của bạn bè trên thế giới đối với nhân dân Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập liên kết câu bằng cách lập từ ngữ",
+          "knowledge": [
+            {
+              "name": "Nhận biết được biện pháp lặp, viết được một đoạn văn ngắn có sử dụng biện pháp lặp để liên kết câu."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Trò chơi mở rộng vốn từ: Hoà bình",
+          "knowledge": [
+            {
+              "name": "Tìm được các từ có tiếng hòa hoặc tiếng bình có nghĩa giống như trong từ hòa bình."
+            },
+            {
+              "name": "Tham gia các hoạt động vận dụng sáng tạo: Tìm từ, hát, đọc thơ, vẽ biểu tượng,… về hòa bình."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Ngọn lửa Ô-lim-pích",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Ngọn lửa Ô-lim-pích."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 17: Vươn tới trời cao",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Trăng ơi... từ đầu đến?",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II. Học thuộc lòng bài thơ."
+            },
+            {
+              "name": "Hiểu nghĩa của từ được chú giải và của các từ ngữ khác trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Bạn nhỏ trong bài thơ muốn biết nhiều điều về vầng trăng, rất yêu trăng, yêu thiên nhiên, yêu đất nước ."
+            },
+            {
+              "name": "Đọc thuộc lòng bài thơ, thể hiện được giọng đọc vui tươi, tha thiết, nhấn giọng gây ấn tượng ở những từ ngữ gợi tả, gợi cảm phù hợp với nội dung, ý nghĩa của bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về bầu trời và việc khám phá, chinh phục bầu trời",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về bầu trời và việc khám phá, chinh phục bầu trời."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết kể chuyện sáng tạo",
+          "knowledge": [
+            {
+              "name": "Nghe hiểu, đọc hiểu lời nhận xét của cô giáo (thầy giáo) về bài viết của mình và các bạn."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Chinh phục bầu trời",
+          "knowledge": [
+            {
+              "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Chinh phục bầu trời ."
+            },
+            {
+              "name": "Nghe, ghi được vắn tắt bài thuyết trình và ý kiến thảo luận của các bạn ."
+            },
+            {
+              "name": "Có ý kiến phản hồi phù hợp về bài thuyết trình và ý kiến thảo luận của các bạn."
+            },
+            {
+              "name": "Biết điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Vinh danh nước Việt",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Giọng đọc thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Giọng đọc thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Ca ngợi tài năng và lòng yêu nước của Giáo sư Nguyễn Quang Riệu – một người Việt Nam định cư ở nư…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các CH về nội dung bài. Hiểu ý nghĩa của bài: Ca ngợi tài năng và lòng yêu nước của Giáo sư Nguyễn Quang Riệu – một người Việt Nam định cư ở nước ngoài ."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Liên kết câu bằng cách thay thế từ ngữ",
+          "knowledge": [
+            {
+              "name": "Biết liên kết các câu trong đoạn văn, bài văn bằng biện pháp thế."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết chương trình hoạt động (Cách viết)",
+          "knowledge": [
+            {
+              "name": "Nắm được cách viết chương trình hoạt động."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chiếc khí cầu",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Biết tra số tay từ ngữ (từ điển) để hiểu nghĩa của các từ ngữ khó trong bài ( khí cầu, hộ tống ,...). Hiểu nội dung và ý nghĩa của bài đọc: Bài đọc là một câu chuyện viễn tưởng, thể hiện khát vọng chinh phục bầu trời của con người ."
+            },
+            {
+              "name": "Thể hiện được giọng đọc phù hợp với nội dung bài đọc (lúc vui tươi, lúc hồi hộp)."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết chương trình hoạt động (Thực Thành viết)",
+          "knowledge": [
+            {
+              "name": "Viết được chương trình hoạt động theo 1 trong 2 đề."
+            },
+            {
+              "name": "Bài viết không mắc lỗi về cấu tạo; ít lỗi về nội dung, từ ngữ chính tả, ngữ pháp."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Em đọc sách báo trang 96",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được một tác phẩm mà các em đã đọc về việc con người chinh phục bầu trời."
+            },
+            {
+              "name": "Người nói biết điều chỉnh bài nói phù hợp với thái độ, phản hồi của người nghe."
+            },
+            {
+              "name": "Người nghe biết cách nghe, ghi chép vắn tắt nhận xét về bài nói và về ý kiến của bạn trong trao đổi để đặt câu hỏi hoặc phát biểu ý kiến."
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về tác phẩm được giới thiệu."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bạn muốn lên Mặt Trăng?",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Tốc độ đọc khoảng 95 – 100 tiếng / phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các câu hỏi về nội dung bài. Hiểu ý nghĩa của bài: Cung cấp những thông thông tin thú vị về phương tiện bay lên Mặt Trăng và khuyên chúng ta rè…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của từ khó. Trả lời được các câu hỏi về nội dung bài. Hiểu ý nghĩa của bài: Cung cấp những thông thông tin thú vị về phương tiện bay lên Mặt Trăng và khuyên chúng ta rèn luyện sức khỏe để thực hiện ước mơ bay lên Mặt Trăng."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập liên kết câu bằng cách thay thế từ ngữ",
+          "knowledge": [
+            {
+              "name": "Nhận biết được việc áp dụng biện pháp thế bằng từ ngữ đồng nghĩa và từ xưng hô; viết được một đoạn văn ngắn có sử dụng biện pháp thế để liên kết câu."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Bầu trời của em",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn theo yêu cầu đề bài."
+            },
+            {
+              "name": "Bài viết có nội dung tốt, mắc ít lỗi về dùng từ, chính tả và đặt câu."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Vì sao có cầu vồng?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Vì sao có cầu vồng?."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 18: Sánh vai bè bạn",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Nghìn năm văn hiến",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vẫn, thanh HS dễ viết sai. Biết cách đọc bảng thống kê. Ngắt nghỉ hơi đúng. Giọng đọc thể hiện được tình cảm, cảm xúc, phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc th…",
+              "requirement": "Đọc trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vẫn, thanh HS dễ viết sai. Biết cách đọc bảng thống kê. Ngắt nghỉ hơi đúng. Giọng đọc thể hiện được tình cảm, cảm xúc, phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa của tên nhân vật ( Khổng Tử ). Biết tra sổ tay từ ngữ (từ điển) để tìm hiểu nghĩa của các từ ngữ trong bài đọc. Trả lời được các câu hỏi về nội dung bài đọc. Hiểu nội dung, ý nghĩa bài đọc: Ca ngợi truyền thống văn hiến lâu đời của nước ta –…",
+              "requirement": "Hiểu nghĩa của tên nhân vật ( Khổng Tử ). Biết tra sổ tay từ ngữ (từ điển) để tìm hiểu nghĩa của các từ ngữ trong bài đọc. Trả lời được các câu hỏi về nội dung bài đọc. Hiểu nội dung, ý nghĩa bài đọc: Ca ngợi truyền thống văn hiến lâu đời của nước ta – cơ sở để Việt Nam vươn lên, sánh vai với bè bạn năm châu ."
+            },
+            {
+              "name": "Biết thể hiện giọng đọc rõ ràng, truyền cảm, phù hợp với nội dung, ý nghĩa của văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo về gương học tập, rèn luyện hoặc các hoạt động quốc tế của tuổi trẻ Việt Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đọc sách báo: Đọc sách báo về gương học tập, rèn luyện hoặc các hoạt động quốc tế của tuổi trẻ Việt Nam."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết báo cáo công việc",
+          "knowledge": [
+            {
+              "name": "Nghe hiểu, đọc hiểu lời nhận xét của cô giáo (thầy giáo) về bài viết của mình và các bạn."
+            },
+            {
+              "name": "Biết phát hiện và sửa lỗi về cấu tạo, nội dung, cách dùng từ, đặt câu, chính tả để hoàn thiện bài viết."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Ngày hội Thiếu nhi",
+          "knowledge": [
+            {
+              "name": "Nói rõ ràng theo yêu cầu của đề bài, bước đầu biết gây chú ý cho người nghe, biết chọn và sử dụng các phương tiện hỗ trợ để trình bày bài nói, biết trả lời câu hỏi của các bạn."
+            },
+            {
+              "name": "Biết nghe và ghi lại được những nội dung cơ bản trong bài nói của bạn, biết đặt câu hỏi và nêu nhận xét về bài nói của bạn."
+            },
+            {
+              "name": "Biết điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ngày hội",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng dòng thơ, nhịp thơ và theo nghĩa, thể hiện được cảm xúc của các bạn nhỏ trong bài thơ. Tốc độ đọc khoảng 95 – 100 tiếng/ phút…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng dòng thơ, nhịp thơ và theo nghĩa, thể hiện được cảm xúc của các bạn nhỏ trong bài thơ. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó đã được giải nghĩa trong bài và những từ ngữ khác. Hiểu nội dung, ý nghĩa của bài đọc: Bài thơ ca ngợi tình hữu nghị giữa thiếu nhi các nước."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Liên kết câu bằng từ ngữ nối",
+          "knowledge": [
+            {
+              "name": "Tìm được biện pháp nối trong các đoạn văn, biết liên kết các câu trong đoạn văn, bài văn bằng biện pháp nối."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Kể chuyện sáng tạo (Ôn tập)",
+          "knowledge": [
+            {
+              "name": "Hệ thống hóa được kiến thức về kể chuyện sáng tạo bằng sơ đồ tư duy; viết lại được đoạn kết của câu chuyện đã đọc theo tưởng tượng hoặc mong ước của bản thân."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Người được phong ba danh hiệu Anh hùng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài; biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của các từ khác, nếu chưa hiểu."
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài đọc: Bài đọc ca ngợi anh hùng Phạm Tuân – người góp phần làm rạng danh đất nước Việt Nam ."
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài viết chương trình hoạt động",
+          "knowledge": [
+            {
+              "name": "Nghe hiểu, đọc hiểu lời nhận xét của cô giáo (thầy giáo) về bài viết của mình và các bạn."
+            },
+            {
+              "name": "Biết phát hiện và sửa lỗi về cấu tạo, nội dung, cách dùng từ, đặt câu, chính tả để hoàn thiện bài viết."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi: Chúng mình ra biển lớn",
+          "knowledge": [
+            {
+              "name": "Nói mạch lạc, truyền cảm, thuyết phục về nội dung Chúng mình ra biển lớn ."
+            },
+            {
+              "name": "Nghe, ghi được vắn tắt bài thuyết trình và ý kiến thảo luận của các bạn."
+            },
+            {
+              "name": "Có ý kiến phản hồi phù hợp về bài thuyết trình và ý kiến thảo luận của các bạn."
+            },
+            {
+              "name": "Biết điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe."
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cô gái mũ nồi xanh",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dòng thơ, nhịp thơ và theo nghĩa nhằm thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vần, thanh HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng theo các dòng thơ, nhịp thơ và theo nghĩa nhằm thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 95 – 100 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II."
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa các từ ngữ khác, nếu chưa hiểu. Hiểu ý nghĩa của bài: Bài đọc ca ngợi đóng góp của các chiến sĩ (quân đội, công an) Việt Nam trong hoạt động gìn giữ hòa b…",
+              "requirement": "Hiểu nghĩa của các từ ngữ được chú giải trong bài. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa các từ ngữ khác, nếu chưa hiểu. Hiểu ý nghĩa của bài: Bài đọc ca ngợi đóng góp của các chiến sĩ (quân đội, công an) Việt Nam trong hoạt động gìn giữ hòa bình trên thế giới."
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập liên kết câu bằng từ ngữ nối",
+          "knowledge": [
+            {
+              "name": "Nhận biết được việc sử dụng biện pháp nối để liên kết câu; viết được một đoạn văn ngắn có sử dụng biện pháp nối để liên kết câu."
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Trò chơi: Trại hè quốc tế",
+          "knowledge": [
+            {
+              "name": "Dựa vào hướng dẫn SGK, biết thực hiện các lời đối thoại, giới thiệu theo đúng nội dung câu chuyện; biết kết hợp lời nói và cử chỉ, điệu bộ, nét mặt,… trong khi giao lưu."
+            },
+            {
+              "name": "Hiểu được ý nghĩa của hoạt động giao lưu: Thể hiện tình hữu nghị, đoàn kết và quan hệ tốt đẹp giữa HS các nước."
+            },
+            {
+              "name": "Lắng nghe quan sát bạn thực hành giao lưu, biết nhận xét, đánh giá kết quả thực hành (về nội dung, cử chỉ, hành động) của bạn."
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Đua tài sáng tạo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Đua tài sáng tạo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 19: Ôn tập cuối năm học",
+      "lessons": [
+        {
+          "name": "Ôn tập cuối năm học Tiết 1",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc diễn cảm trôi chảy, đạt tốc độ 90 – 100 tiếng/ phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa cuối học kì II."
+            },
+            {
+              "name": "Đánh giá kĩ năng đọc hiểu qua bài đọc Chuỗi ngọc lam . Trả lời được các CH đọc hiểu và hiểu ý nghĩa của bài đọc: Bài đọc ca ngợi những tấm lòng nhân hậu, đặc biệt là cái nhìn và sự nâng đỡ, chăm sóc của người lớn đối với trẻ em."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối năm học Tiết 2",
+          "knowledge": [
+            {
+              "name": "Tiếp tục đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc cảm, trôi chảy, đạt tốc độ 95 – 100 tiếng / phút, thuộc lòng các khổ thơ, dòng thơ học thuộc lòng trong nửa cuối học kì II."
+            },
+            {
+              "name": "Dựa vào nhận xét và hướng dẫn của GV, HS nhận biết được ưu điểm và nhược điểm trong đoạn văn đã viết của bản thân, tự sửa được các lỗi về bố cục bài chính tả, từ ngữ, ngữ pháp."
+            },
+            {
+              "name": "Biết thể hiện lại một số ý trong đoạn văn để có một số câu văn sinh động, gợi cảm hơn."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối năm học Tiết 3",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc diễn cảm, trôi chảy, đạt tốc độ 95 – 100 tiếng/ phút, thuộc lòng các khổ thơ, dòng thơ học thuộc lòng trong nửa cuối học kì II."
+            },
+            {
+              "name": "Ôn luyện về từ đa nghĩa."
+            },
+            {
+              "name": "Viết được câu có từ đa nghĩa."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối năm học Tiết 4",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc trôi chảy, đạt tốc độ 95 - 100 tiếng/ phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa cuối học kì II."
+            },
+            {
+              "name": "Ôn tập về từ loại."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối năm học Tiết 5",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng của HS. HS đọc trôi chảy, đạt tốc độ 95 – 100 tiếng/ phút, thuộc lòng các khổ thơ, dòng thơ đã học thuộc lòng trong nửa cuối học kì II."
+            },
+            {
+              "name": "Hệ thống lại kiến thức bài văn miêu tả và củng cố lại kĩ năng viết bài văn tả phong cảnh."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối năm học Tiết 6",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc hiểu, kiến thức Tiếng Việt. HS hiểu bài đọc, trả lời được các câu hỏi."
+            },
+            {
+              "name": "Ôn tập về câu đơn, câu ghép và các thành phần câu."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối năm học Tiết 7",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc hiểu, kiến thức Tiếng Việt. HS hiểu bài đọc, trả lời được các câu hỏi."
+            },
+            {
+              "name": "Ôn tập về câu đơn, câu ghép và các thành phần câu."
+            },
+            {
+              "name": "Viết được đoạn văn có câu đơn và câu ghép."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

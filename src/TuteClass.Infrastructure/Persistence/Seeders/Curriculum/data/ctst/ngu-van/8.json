@@ -1,0 +1,1762 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "ngu-van",
+  "grade": 8,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Bài 1: Những gương mặt thân yêu (Thơ sáu chữ, bảy chữ)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 11",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận biết được thể thơ sáu chữ và bảy chữ."
+            },
+            {
+              "name": "Nhận biết được cách gieo vần của thể thơ sáu chữ và bảy chữ."
+            },
+            {
+              "name": "Nhận biết và phân tích được bố cục của bài thơ có thể thơ sáu chữ và bảy chữ."
+            },
+            {
+              "name": "Xác định và phân tích được mạch cảm xúc và cảm hứng chủ đạo của bài thơ."
+            },
+            {
+              "name": "Xác định được vai trò của tưởng tượng trong tiếp nhận văn học."
+            },
+            {
+              "name": "Nhận diện và phân tích được đặc điểm, tác dụng của từ tượng hình và tượng thanh; sử dụng được những đơn vị từ vựng này trong giao tiếp."
+            },
+            {
+              "name": "Viết được một bài thơ sáu chữ hoặc bảy chữ thể hiện cảm xúc của em về một sự vật hoặc hiện tượng trong cuộc sống."
+            },
+            {
+              "name": "Thuyết trình được một tác phẩm văn học."
+            }
+          ]
+        },
+        {
+          "name": "Trong lời mẹ hát",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể thơ và cách gieo vần trong bài thơ."
+            },
+            {
+              "name": "Xác định được bố cục và chỉ ra các nét độc đáo về mạch cảm xúc, cảm hứng chủ đạo trong bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được nhan đề và vai trò của nhan đề trong việc thể hiện chủ đề của bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Nhớ đồng",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể thơ và cách gieo vần trong bài thơ."
+            },
+            {
+              "name": "Xác định được bố cục và chỉ ra các nét độc đáo về mạch cảm xúc, cảm hứng chủ đạo trong bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được nhan đề và vai trò của nhan đề trong việc thể hiện chủ đề của bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Những chiếc lá thơm tho",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận diện được thể loại truyện ngắn."
+            },
+            {
+              "name": "Xác định được bố cục của tác phẩm Những chiếc lá thơm tho."
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong tác phẩm."
+            },
+            {
+              "name": "Xác định và phân tích được những kỉ niệm, tình yêu thương với bà thời thơ ấu của tác giả."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 20",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được khái niệm của từ tượng hình, tượng thanh."
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm của từ tượng hình, tượng thanh."
+            }
+          ]
+        },
+        {
+          "name": "Chái bếp",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể thơ và cách gieo vần trong bài thơ."
+            },
+            {
+              "name": "Xác định được bố cục và chỉ ra các nét độc đáo về mạch cảm xúc, cảm hứng chủ đạo trong bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Làm một bài thơ sáu chữ hoặc bảy chữ",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;"
+            },
+            {
+              "name": "HS viết được bài thơ sáu chữ hoặc bảy chữ"
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn ghi lại cảm nghĩ về một bài thơ tự do",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;"
+            },
+            {
+              "name": "Xác định được các yêu cầu đối với đoạn văn ghi lại cảm nghĩ về một bài thơ tự do."
+            },
+            {
+              "name": "HS viết được bài thơ tự do"
+            }
+          ]
+        },
+        {
+          "name": "Nghe và tóm tắt nội dung thuyết trình của người khác",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS tóm tắt được nội dung thuyết trình của người khác."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 29",
+          "knowledge": [
+            {
+              "name": "Kiến thức về thể loại thơ sáu chữ, bảy chữ."
+            },
+            {
+              "name": "Kiến thức về tiếng Việt: từ tượng hình và từ tượng thanh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 2: Những bí ẩn của thế giới tự nhiên (Văn bản thông tin)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 31",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận biết được văn bản thông tin giải thích một hiện tượng tự nhiên."
+            },
+            {
+              "name": "Xác định và phân tích được cấu trúc của văn bản giải thích một hiện tượng tự nhiên."
+            },
+            {
+              "name": "Xác định được cách trình bày thông tin theo cấu trúc so sánh và đối chiếu."
+            },
+            {
+              "name": "Nhận diện và phân tích được đặc điểm và chức năng đoạn văn diễn dịch, quy nạp, song song, phối hợp."
+            },
+            {
+              "name": "Nhận diện và viết được văn bản thuyết minh giải thích một hiện tượng tự nhiên."
+            },
+            {
+              "name": "Thuyết trình được một tác phẩm văn học."
+            }
+          ]
+        },
+        {
+          "name": "Bạn đã biết gì về sóng thần?",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định được cấu trúc của văn bản Bạn đã biết gì về sóng thần?"
+            },
+            {
+              "name": "Nhận diện và xác định được cách trình bày thông tin theo cấu trúc: so sánh, đối chiếu."
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm và chức năng của đoạn văn diễn dịch, quy nạp, song song, phối hợp."
+            }
+          ]
+        },
+        {
+          "name": "Sao băng là gì và những điều bạn cần biết về sao băng?",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định được cấu trúc của văn bản Sao băng là gì và những điều bạn cần biết về sao băng?"
+            },
+            {
+              "name": "Nhận diện và xác định được cách trình bày thông tin theo cấu trúc: so sánh, đối chiếu."
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm và chức năng của đoạn văn diễn dịch, quy nạp, song song, phối hợp."
+            }
+          ]
+        },
+        {
+          "name": "Mưa xuân II",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định được cấu trúc của văn bản Mưa xuân II."
+            },
+            {
+              "name": "Xác định và phân tích được đặc sắc nghệ thuật được tác giả sử dụng trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 41",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết và xác định được cách trình bày thông tin theo cấu trúc so sánh và đối chiếu."
+            },
+            {
+              "name": "Nhận diện và phân tích được các đoạn văn diễn dịch, quy nạp, song song, phối hợp."
+            },
+            {
+              "name": "Viết được văn bản bằng cách trình bày thông tin theo cấu trúc so sánh và đối chiếu."
+            },
+            {
+              "name": "Viết được bài/ đoạn văn diễn dịch, quy nạp, song song, phối hợp."
+            }
+          ]
+        },
+        {
+          "name": "Những điều bí ẩn trong tập tính di cư của các loài chim",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại của văn bản"
+            },
+            {
+              "name": "Xác định được bố cục của văn bản."
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản thuyết minh giải thích một hiện tượng tự nhiên",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;"
+            },
+            {
+              "name": "HS viết được bài văn thuyết minh giải thích một hiện tượng tự nhiên"
+            }
+          ]
+        },
+        {
+          "name": "Nghe và nắm bắt nội dung chính trong thảo luận nhóm, trình bày lại nội dung đó",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS tóm tắt được nội dung chính trong thảo luận nhóm"
+            },
+            {
+              "name": "HS trình bày được nội dung trong cuộc thảo luận."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 54",
+          "knowledge": [
+            {
+              "name": "Kiến thức về cách trình bày thông tin theo cấu trúc: so sánh, đối chiếu."
+            },
+            {
+              "name": "Kiến thức về cấu trúc đoạn văn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 3: Sự sống thiêng liêng (Văn bản nghị luận)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 56",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận diện và xác định được luận đề và luận điểm trong văn nghị luận"
+            },
+            {
+              "name": "Nhận biết và xác định được những bằng chứng khách quan và ý kiến, đánh giá chủ quan của người viết trong văn nghị luận."
+            },
+            {
+              "name": "Xác định được bố cục của văn bản."
+            },
+            {
+              "name": "Nhận diện và phân tích được những nét đặc sắc về nội dung và nghệ thuật được tác giả sử dụng trong văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được nghĩa của một số yếu tố Hán Việt thông dụng và nghĩa của những từ có yếu tố Hán Việt."
+            },
+            {
+              "name": "Viết được một bài văn nghị luận về một vấn đề của đời sống."
+            },
+            {
+              "name": "Trình bày được ý kiến của bản thân về một vấn đề xã hội."
+            }
+          ]
+        },
+        {
+          "name": "Bức thư của thủ lĩnh da đỏ",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại của văn bản."
+            },
+            {
+              "name": "Nhận diện và xác định được bố cục của văn bản."
+            },
+            {
+              "name": "Nhận diện và phân tích được Bức thư của thủ lĩnh da đỏ xuất phát từ tinh yêu thiên nhiên, đất nước, con người đã nêu lên một vấn đề bức xúc có ý nghĩa to lớn đối với cuộc sống hiện nay: bảo vệ và gìn giữ sự trong sạch của thiên nhiên, môi trường."
+            },
+            {
+              "name": "Nhận diện và phân tích được tác dụng của một số biện pháp tu từ, nhân hoá, điệp ngữ, đối lập."
+            }
+          ]
+        },
+        {
+          "name": "Thiên nhiên và hồn người lúc sang thu",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được luận đề và luận cứ của văn bản."
+            },
+            {
+              "name": "Nhận diện và phân tích được bằng chứng khách quan và ý kiến đánh giá trong văn bản."
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Bài ca Côn Sơn",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận diện được thể loại của văn bản."
+            },
+            {
+              "name": "Xác định được bố cục của văn bản."
+            },
+            {
+              "name": "Nhận biết và phân tích được sự hoà nhập nên thơ, thanh cao của Nguyễn Trãi với cảnh trí Côn Sơn ở đoạn thơ trong “Bài ca Côn Sơn” và hồn thơ thắm thiết tình quê của Trần Nhân Tông trong bài “Thiên Trường vãn vọng”."
+            },
+            {
+              "name": "Xác định và phân tích được những nét đặc sắc về nội dung và nghệ thuật của văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 66",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được từ Hán Việt thông dụng và từ không có yếu tố Hán Việt."
+            },
+            {
+              "name": "Xác định và phân tích được nghĩa của một số yếu tố Hán Việt thông dụng và nghĩa của những từ có yếu tố Hán Việt."
+            }
+          ]
+        },
+        {
+          "name": "Lối sống đơn giản – xu thế của thế kỉ XXI",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được luận đề và luận cứ của văn bản."
+            },
+            {
+              "name": "Nhận diện và phân tích được bằng chứng khách quan và ý kiến đánh giá trong văn bản."
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận về một vấn đề của đời sống",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS xác định được khái niệm luận đề và luận điểm của một văn bản nghị luận."
+            },
+            {
+              "name": "Viết được một bài văn nghị luận về một vấn đề của đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS tóm tắt được nội dung và đưa được ý kiến về một vấn đề xã hội."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 76",
+          "knowledge": [
+            {
+              "name": "Kiến thức về văn nghị luận."
+            },
+            {
+              "name": "Kiến thức tiếng Việt: nghĩa của các từ có yếu tố Hán Việt thông dụng và từ không có yếu tố Hán Việt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 4: Sắc thái của tiếng cười",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 78",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được cốt truyện."
+            },
+            {
+              "name": "Xác định được bối cảnh của văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được ngôn ngữ được tác giả sử dụng trong văn bản."
+            },
+            {
+              "name": "Nhận diện và xác định được nhân vật trong văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được nghĩa tường minh và nghĩa hàm ẩn của câu."
+            },
+            {
+              "name": "Xác định và phân tích được chức năng và giá trị của từ ngữ toàn dân và từ ngữ địa phương."
+            },
+            {
+              "name": "Viết được một bài văn kể lại một hoạt động xã hội."
+            },
+            {
+              "name": "Trình bày được ý kiến về một vấn đề của đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Vắt cổ chày ra nước, May không đi giày",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được cốt truyện."
+            },
+            {
+              "name": "Xác định được bối cảnh của văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được ngôn ngữ được tác giả sử dụng trong văn bản."
+            },
+            {
+              "name": "Nhận diện và xác định được nhân vật trong văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được nghĩa tường minh và nghĩa hàm ẩn của câu."
+            },
+            {
+              "name": "Xác định và phân tích được chức năng và giá trị của từ ngữ toàn dân và từ ngữ địa phương."
+            }
+          ]
+        },
+        {
+          "name": "Khoe của, Con rắn vuông",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được cốt truyện."
+            },
+            {
+              "name": "Xác định được bối cảnh của văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được ngôn ngữ được tác giả sử dụng trong văn bản."
+            },
+            {
+              "name": "Nhận diện và xác định được nhân vật trong văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được nghĩa tường minh và nghĩa hàm ẩn của câu."
+            },
+            {
+              "name": "Xác định và phân tích được chức năng và giá trị của từ ngữ toàn dân và từ ngữ địa phương."
+            }
+          ]
+        },
+        {
+          "name": "Tiếng cười có lợi ích gì",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được nội dung của văn bản."
+            },
+            {
+              "name": "Xác định được bối cục của văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được ngôn ngữ được tác giả sử dụng trong văn bản."
+            },
+            {
+              "name": "Nhận diện và xác định được nhân vật trong văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được nghĩa tường minh và nghĩa hàm ẩn của câu."
+            },
+            {
+              "name": "Xác định và phân tích được chức năng và giá trị của từ ngữ toàn dân và từ ngữ địa phương."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 86",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định và phân tích được nghĩa tường minh và nghĩa hàm ẩn của câu."
+            },
+            {
+              "name": "Xác định và phân tích được chức năng và giá trị của từ ngữ toàn dân và từ ngữ địa phương."
+            },
+            {
+              "name": "Nhận diện và phân tích được các bài tập về nghĩa tường minh và nghĩa hàm ẩn của câu."
+            }
+          ]
+        },
+        {
+          "name": "Văn hay",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được cốt truyện."
+            },
+            {
+              "name": "Xác định được bối cảnh của văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được ngôn ngữ được tác giả sử dụng trong văn bản."
+            },
+            {
+              "name": "Nhận diện và xác định được nhân vật trong văn bản."
+            },
+            {
+              "name": "Xác định và phân tích được nghĩa tường minh và nghĩa hàm ẩn của câu."
+            },
+            {
+              "name": "Xác định và phân tích được chức năng và giá trị của từ ngữ toàn dân và từ ngữ địa phương."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể lại một hoạt động xã hội",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS xác định được kiểu bài văn kể lại một hoạt động xã hội."
+            },
+            {
+              "name": "Viết được một bài văn kể lại một hoạt động xã hội."
+            }
+          ]
+        },
+        {
+          "name": "Thảo luận ý kiến về một vấn đề của đời sống",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS tóm tắt được nội dung và đưa được ý kiến về một vấn đề của đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 95",
+          "knowledge": [
+            {
+              "name": "Kiến thức về văn nghị luận."
+            },
+            {
+              "name": "Kiến thức tiếng Việt: nghĩa tường minh và nghĩa hàm ẩn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 5: Những tình huống khôi hài",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 97",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Xác định được một số yếu tố của hài kịch: xung đột, hành động, nhân vật, lời thoại, thủ pháp trào phúng…"
+            },
+            {
+              "name": "Xác định được chủ đề, thông điệp văn bản, một số căn cứ để xác định chủ đề."
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm và chức năng của trợ từ, thán từ."
+            },
+            {
+              "name": "Liên hệ, kết nối với các văn bản có cùng chủ đề."
+            },
+            {
+              "name": "Viết được văn bản kiến nghị về một vấn đề của đời sống."
+            },
+            {
+              "name": "Trình bày ý kiến về một vấn đề xã hội, nêu rõ ý kiến và các luận điểm sử dụng lý lẽ và bằng chứng thuyết phục."
+            }
+          ]
+        },
+        {
+          "name": "Ông Giuốc – Đanh mặc lễ phục",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được một số yếu tố của hài kịch: X ung đột, hành động, nhân vật, lời thoại, thủ pháp trào phúng…"
+            },
+            {
+              "name": "Xác định và phân tích được chủ đề, thông điệp văn bản, một số căn cứ để xác định chủ đề."
+            }
+          ]
+        },
+        {
+          "name": "Cái chúc thư",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận diện và phân tích được một số yếu tố của hài kịch như: X ung đột, hành động, nhân vật, lời thoại, thủ pháp trào phúng…"
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề."
+            }
+          ]
+        },
+        {
+          "name": "Loại vi trùng quý hiếm",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận diệnđược một số thông tin chính của văn bản: Nhân vật, tình huống…"
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề."
+            },
+            {
+              "name": "Liên hệ, kết nối với văn bản: Ông Giuốc-đanh mặc lễ phục, Cái chúc thư để hiểu hơn về chủ điểm Những tình huống khôi hài ."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 115",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được khái niệm của trợ từ và thán từ."
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm và chức năng của trợ từ và hán từ."
+            }
+          ]
+        },
+        {
+          "name": "Thuyền trưởng tàu viễn dương",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận diệnđược một số yếu tố của hài kịch: X ung đột, hành động, nhân vật, lời thoại, thủ pháp trào phúng…"
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề."
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản kiến nghị về một vấn đề của đời sống",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nhận diện và viết được văn bản kiến nghị về một vấn đề của đời sống đảm bảo các bước: Chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;"
+            },
+            {
+              "name": "Xác định được các yêu cầu đối với văn bản kiến nghị về một vấn đề của đời sống."
+            },
+            {
+              "name": "HS viết được văn bản kiến nghị về một vấn đề của đời sống."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS tóm tắt được nội dung thuyết trình của người khác."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 130",
+          "knowledge": [
+            {
+              "name": "Kiến thức về thể loại hài kịch (nhân vật, hành động, xung đột, lời thoại…)"
+            },
+            {
+              "name": "Kiến thức về tiếng Việt: đặc điểm và chức năng của trợ từ và thán từ."
+            }
+          ]
+        },
+        {
+          "name": "I. Đọc (trang 131)",
+          "knowledge": [
+            {
+              "name": "Hệ thống lại các nội dung cơ bản đã học trong học kì I, gồm các kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn bản."
+            },
+            {
+              "name": "Đặc điểm hình thức và nội dung của thơ sáu chữ, bảy chữ, văn bản thuyết minh giải thích một hiện tượng tự nhiên, văn bản nghị luận, truyện cười, hài kịch."
+            }
+          ]
+        },
+        {
+          "name": "II. Tiếng Việt (trang 132)",
+          "knowledge": [
+            {
+              "name": "Hệ thống lại các nội dung cơ bản đã học trong học kì I, gồm các kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn bản."
+            },
+            {
+              "name": "Đặc điểm hình thức và nội dung của thơ sáu chữ, bảy chữ, văn bản thuyết minh giải thích một hiện tượng tự nhiên, văn bản nghị luận, truyện cười, hài kịch."
+            }
+          ]
+        },
+        {
+          "name": "III. Viết (trang 133)",
+          "knowledge": [
+            {
+              "name": "Hệ thống lại các nội dung cơ bản đã học trong học kì I, gồm các kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn bản."
+            },
+            {
+              "name": "Đặc điểm hình thức và nội dung của thơ sáu chữ, bảy chữ, văn bản thuyết minh giải thích một hiện tượng tự nhiên, văn bản nghị luận, truyện cười, hài kịch."
+            }
+          ]
+        },
+        {
+          "name": "IV. Nói và nghe (trang 134)",
+          "knowledge": [
+            {
+              "name": "Hệ thống lại các nội dung cơ bản đã học trong học kì I, gồm các kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn bản."
+            },
+            {
+              "name": "Đặc điểm hình thức và nội dung của thơ sáu chữ, bảy chữ, văn bản thuyết minh giải thích một hiện tượng tự nhiên, văn bản nghị luận, truyện cười, hài kịch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 6: Tình yêu Tổ Quốc (Thơ thất ngôn bát cú và tứ tuyệt luật Đường)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 5",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Xác định được một số yếu tố của thơ luật Đường: Thơ thất ngôn bát cú, thơ tứ tuyệt luật Đường, bố cục, luật, niêm, vần, nhịp, đối…"
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm và tác dụng của đảo ngữ và câu hỏi tu từ."
+            },
+            {
+              "name": "Liên hệ, kết nối với các văn bản có cùng chủ đề."
+            },
+            {
+              "name": "Viết được bài văn kể lại một hoạt động xã hội."
+            },
+            {
+              "name": "Trình bày ý kiến và tóm tắt được nội dung thuyết trình của người khác."
+            }
+          ]
+        },
+        {
+          "name": "Nam quốc sơn hà",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định được một số yếu tố của thơ luật Đường: Thơ thất ngôn bát cú, thơ tứ tuyệt luật Đường, bố cục, luật, niêm, vần, nhịp, đối…"
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, bố cục, mạch cảm xúc."
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc của, cảm hứng chủ đạo của người viết thể hiện qua văn bản"
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm và tác dụng của đảo ngữ và câu hỏi tu từ được sử dụng trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Qua đèo ngang",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể loại văn bản."
+            },
+            {
+              "name": "Xác định được một số yếu tố của thơ luật Đường: Thơ thất ngôn bát cú, thơ tứ tuyệt luật Đường, bố cục, luật, niêm, vần, nhịp, đối…"
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, bố cục, mạch cảm xúc."
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc của, cảm hứng chủ đạo của người viết thể hiện qua văn bản"
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm và tác dụng của đảo ngữ và câu hỏi tu từ được sử dụng trong văn bản."
+            }
+          ]
+        },
+        {
+          "name": "Lòng yêu nước của nhân dân ta",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản."
+            },
+            {
+              "name": "Trình bày được những thay đổi trong suy nghĩ, tình cảm hoặc cách sống của bản thân sau khi đọc tác phẩm văn học."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 12",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được đặc điểm, tác dụng của biện pháp tu từ đảo ngữ và câu hỏi tu từ."
+            },
+            {
+              "name": "Viết được đoạn văn hoặc bài văn có sử dụng biện pháp tu từ đảo ngữ và câu hỏi tu từ."
+            }
+          ]
+        },
+        {
+          "name": "Chạy giặc",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định đặc trưng thể loại thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, bố cục, mạch cảm xúc."
+            },
+            {
+              "name": "Xác định tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua bài thơ."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể lại một hoạt động xã hội",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nhận diện và viết được bài văn kể lại một hoạt động xã hội đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm."
+            },
+            {
+              "name": "Xác định được các yêu cầu đối với bài văn kể lại một hoạt động xã hội."
+            },
+            {
+              "name": "HS viết được bài văn kể lại một hoạt động xã hội."
+            }
+          ]
+        },
+        {
+          "name": "Nghe và tóm tắt nội dung thuyết trình của người khác",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS trình bày được nội dung thuyết trình của người khác."
+            },
+            {
+              "name": "HS tóm tắt được nội dung thuyết trình của người khác"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 16",
+          "knowledge": [
+            {
+              "name": "Kiến thức về thể loại thơ luật Đường."
+            },
+            {
+              "name": "Kiến thức về tiếng Việt: Đặc điểm và chức năng của đảo ngữ và câu hỏi tu từ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 7: Yêu thương và hi vọng (Truyện)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 18",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Xác định được một số đặc điểm của văn bản truyện: Nhân vật chính, chi tiết tiêu biểu…"
+            },
+            {
+              "name": "Xác định được tư tưởng của một tác phẩm văn học."
+            },
+            {
+              "name": "Viết được bài văn phân tích một tác phẩm văn học."
+            },
+            {
+              "name": "Nghe và tóm tắt được nội dung thuyết trình của người khác."
+            }
+          ]
+        },
+        {
+          "name": "Bồng chanh đỏ",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được đề tài và người kể chuyện ngôi thứ nhất."
+            },
+            {
+              "name": "Nhận diện được các chi tiết miêu tả hai nhân vật: Hiền và Hoài (cử chỉ, hành động, lời nói, cảm xúc và suy nghĩ)."
+            },
+            {
+              "name": "Xác định và phân tích được chi tiết tiêu biểu để khái quát tính cách nhân vật và cảm nhận về chủ đề của truyện."
+            },
+            {
+              "name": "Kết nối được văn bản với trải nghiệm cá nhân."
+            }
+          ]
+        },
+        {
+          "name": "Bố của Xi-mông (Simon)",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận diện được các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm."
+            },
+            {
+              "name": "Nhận diện và phân tích đượcchủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật; phân tích được một số căn cứ để xác định chủ đề."
+            },
+            {
+              "name": "Nhận diện và phân tích được nội dung phản ánh và cách nhìn cuộc sống, con người của tác giả trong văn bản văn học."
+            },
+            {
+              "name": "Kết nối được văn bản với trải nghiệm cá nhân."
+            }
+          ]
+        },
+        {
+          "name": "Đảo Sơn Ca",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận diện và phân tích được nội dung bao quát của bài thơ; các chi tiết tiêu biểu trong bài thơ."
+            },
+            {
+              "name": "Xác định và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật."
+            },
+            {
+              "name": "Nhận diện và phân tích được tình cảm, cảm xúc của tác giả thông qua hình ảnh thơ."
+            },
+            {
+              "name": "Liên hệ, kết nối với văn bản Bồng chanh đỏ, Bố của Xi-mông để hiểu hơn về chủ điểm Yêu thương và hi vọng."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 32",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được chức năng và giá trị của biệt ngữ xã hội."
+            },
+            {
+              "name": "Viết được đoạn văn hoặc bài văn có sử dụng biệt ngữ xã hội."
+            }
+          ]
+        },
+        {
+          "name": "Cây sồi mùa đông",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định và phân tích được nội dung bao quát của văn bản."
+            },
+            {
+              "name": "Nhận diện và phân tích được các chi tiết tiêu biểu, đề tài, nhân vật trong tính chỉnh thể của tác phẩm."
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn phân tích một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nhận diện và viết được bài văn phân tích một tác phẩm văn học đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm."
+            },
+            {
+              "name": "Xác định được các yêu cầu đối với bài văn phân tích một tác phẩm văn học."
+            },
+            {
+              "name": "HS viết được bài văn phân tích một tác phẩm văn học."
+            }
+          ]
+        },
+        {
+          "name": "Nghe và tóm tắt nội dung thuyết trình của người khác",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS trình bày được nội dung thuyết trình của người khác."
+            },
+            {
+              "name": "HS tóm tắt được nội dung thuyết trình của người khác"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 43",
+          "knowledge": [
+            {
+              "name": "Nhận diện và phân tích được một số nội dung chính qua các văn bản truyện đã học."
+            },
+            {
+              "name": "Nhận diện và phân tích được chức năng và giá trị của biệt ngữ xã hội."
+            },
+            {
+              "name": "Xác định được đặc điểm của kiểu bài phân tích một tác phẩm văn học."
+            },
+            {
+              "name": "Yêu cầu khi nghe và tóm tắt nội dung thuyết trình của người khác."
+            },
+            {
+              "name": "Giá trị của yêu thương và hi vọng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 8: Cánh cửa mở ra thế giới (Văn bản thông tin)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 45",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận diện và phân tích được đặc điểm của văn bản thông tin giới thiệu một cuốn sách hoặc bộ phim đã xem; mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Xác định và phân tích được thông tin cơ bản, vai trò của các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+            },
+            {
+              "name": "Liên hệ được thông tin trong văn bản với những vấn để của xã hội đương đại; đánh giá được hiệu quả biểu đạt của một kiểu phương tiện phi ngôn ngữ trong một văn bản cụ thể."
+            },
+            {
+              "name": "Nhận diện và phân tích được đặc điểm và chức năng của thành phần biệt lập trong câu."
+            }
+          ]
+        },
+        {
+          "name": "Chuyến du hành về tuổi thơ",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận diện và phân tích được đặc điểm của văn bản thông tin giới thiệu một cuốn sách hoặc bộ phim đã xem; mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Xác định và phân tích được thông tin cơ bản, vai trò của các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+            },
+            {
+              "name": "Kết nối được văn bản với trải nghiệm cá nhân."
+            }
+          ]
+        },
+        {
+          "name": "Mẹ vắng nhà - Bộ phim tuyệt đẹp về những đứa trẻ thời chiến tranh",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết và phân tích được đặc điểm của văn bản thông tin giới thiệu một cuốn sách hoặc bộ phim đã xem; chỉ ra được mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Phân tích được thông tin cơ bản, vai trò của các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+            },
+            {
+              "name": "Liên hệ được thông tin trong văn bản với những vấn đề của xã hội đương đại; đánh giá được hiệu quả biểu đạt của một kiểu phương tiện phi ngôn ngữ trong một văn bản cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Tình yêu sách",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Vận dụng kĩ năng đọc để hiểu nội dung văn bản."
+            },
+            {
+              "name": "Liên hệ, kết nối với văn bản 1 và 2 để hiểu hơn về chủ điểm Cánh cửa mở ra thế giới."
+            },
+            {
+              "name": "Có tinh thần yêu sách và đam mê đọc sách."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 53",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được đặc điểm và chức năng của các thành phần biệt lập trong câu."
+            },
+            {
+              "name": "Viết được đoạn văn hoặc bài văn có sử dụng các thành phần biệt lập trong câu."
+            }
+          ]
+        },
+        {
+          "name": "Tốt-tô-chan (totto-chan) bên cửa sổ: Khi trẻ con lớn lên trong tình thương",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết và phân tích được đặc điểm của văn bản thông tin giới thiệu một cuốn sách hoặc bộ phim đã xem; chỉ ra được mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Phân tích được thông tin cơ bản, vai trò của các chi tiết trong việc thể hiện thông tin cơ bản của văn bản"
+            },
+            {
+              "name": "Liên hệ được thông tin trong văn bản với những vấn đề của xã hội đương đại; đánh giá được hiệu quả biểu đạt của một kiểu phương tiện phi ngôn ngữ trong một VB cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn giới thiệu một cuốn sách yêu thích",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nhận diện và viết được bài văn giới thiệu một cuốn sách yêu thích đảm bảo các bước: Chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm."
+            },
+            {
+              "name": "Xác định được các yêu cầu đối với bài văn giới thiệu một cuốn sách yêu thích."
+            },
+            {
+              "name": "HS viết được bài văn giới thiệu một cuốn sách yêu thích."
+            }
+          ]
+        },
+        {
+          "name": "Trình bày, giới thiệu về một cuốn sách",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS trình bày giới thiệu được một cuốn sách."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 65",
+          "knowledge": [
+            {
+              "name": "Nhận diện và phân tích được một số nội dung chính qua các văn bản truyện đã học."
+            },
+            {
+              "name": "Nhận diện và phân tích được đặc điểm và chức năng của thành phần biệt lập trong câu."
+            },
+            {
+              "name": "Xác định được đặc điểm của kiểu bài giới thiệu một cuốn sách yêu thích."
+            },
+            {
+              "name": "Yêu cầu khi trình bày và giới thiệu được một cuốn sách yêu thích."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 9: Âm vang của lịch sử (Truyện lịch sử)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 67",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận diện và phân tích được đặc điểm của văn bản thông tin giới thiệu một cuốn sách hoặc bộ phim đã xem; mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+            },
+            {
+              "name": "Xác định và phân tích được thông tin cơ bản, vai trò của các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+            },
+            {
+              "name": "Liên hệ được thông tin trong văn bản với những vấn để của xã hội đương đại; đánh giá được hiệu quả biểu đạt của một kiểu phương tiện phi ngôn ngữ trong một văn bản cụ thể."
+            },
+            {
+              "name": "Nhận diện và phân tích được đặc điểm và chức năng của thành phần biệt lập trong câu."
+            }
+          ]
+        },
+        {
+          "name": "Hoàng Lê nhất thống chí",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được một số yếu tố của truyện lịch sử như: Cốt truyện, bối cảnh, nhân vật, ngôn ngữ."
+            },
+            {
+              "name": "Nhận biết và phân tích được cốt truyện đơn tuyến và cốt truyện đa tuyến."
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; nhận biết được các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm; nhận xét được nội dung phản ánh và cách nhìn cuộc sống, con người của tác giả trong văn bản văn học."
+            }
+          ]
+        },
+        {
+          "name": "Viên tướng trẻ và con ngựa trắng",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được một số yếu tố của truyện lịch sử như: Cốt truyện, bối cảnh, nhân vật, ngôn ngữ."
+            },
+            {
+              "name": "Nhận biết và phân tích được cốt truyện đơn tuyến và cốt truyện đa tuyến."
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; nhận biết được các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm; nhận xét được nội dung phản ánh và cách nhìn cuộc sống, con người của tác giả trong văn bản văn học."
+            }
+          ]
+        },
+        {
+          "name": "Đại Nam quốc sử diễn ca",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Những hiểu biết sơ lược về tác giả Lê Ngô Cát, Phạm Đình Toái và tác phẩm Đại Nam quốc sử diễn ca."
+            },
+            {
+              "name": "Nội dung bao quát của văn bản, các chi tiết tiêu biểu, đề tài, nhân vật trong tính chỉnh thể của văn bản."
+            },
+            {
+              "name": "Liên hệ kết nối với văn bản Hoàng Lê nhất thống chí; Viên tướng trẻ và con ngựa trắng để hiểu hơn về chủ điểm Âm vang của lịch sử."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 87",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được đặc điểm và chức năng của câu kể, câu hỏi, câu khiến, câu cảm; câu khẳng đinh và câu phủ định."
+            },
+            {
+              "name": "Viết được đoạn văn hoặc bài văn có sử dụng câu kể, câu hỏi, câu khiến, câu cảm; câu khẳng đinh và câu phủ định."
+            }
+          ]
+        },
+        {
+          "name": "Bến Nhà Rồng năm ấy…",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Những hiểu biết sơ lược về tác giả Sơn Tùng và tiểu thuyết lịch sử Búp sen xanh."
+            },
+            {
+              "name": "Nội dung bao quát của văn bản, các chi tiết tiêu biểu, đề tài, bối cảnh, nhân vật trong tính chỉnh thể của văn bản."
+            },
+            {
+              "name": "Liên hệ kết nối với văn bản Hoàng Lê nhất thống chí; Viên tướng trẻ và con ngựa trắng để nắm rõ đặc điểm thể loại truyện lịch sử."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể lại một chuyến đi",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nhận diện và viết được bài văn kể lại một chuyến đi đảm bảo các bước: Chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm."
+            },
+            {
+              "name": "Xác định được các yêu cầu đối với bài văn kể lại một chuyến đi."
+            },
+            {
+              "name": "HS viết được bài văn kể lại một chuyến đi."
+            }
+          ]
+        },
+        {
+          "name": "Nghe và nắm bắt nội dung chính đã trao đổi, thảo luận và trình bày lại nội dung đó",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận diện được quy trình các bước nghe và nắm bắt nội dung chính đã trao đổi, thảo luận và trình bày lại nội dung đó."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 98",
+          "knowledge": [
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học trong bài để thực hiện các nhiệm vụ ôn tập."
+            },
+            {
+              "name": "Hệ thống các kiến thức đã học về một số yếu tố của truyện lịch sử."
+            },
+            {
+              "name": "HS nêu được nội dung bao quát của văn bản, nhận biết được các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 10: Cười mình, cười người (Thơ trào phúng)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 100",
+          "knowledge": [
+            {
+              "name": "1. Mức độ yêu cầu cần đạt"
+            },
+            {
+              "name": "Nhận biết được các văn bản thơ trào phúng để thấy được đặc điểm của thể loại này như: Cách gieo vần, ngắt nhịp, giọng điệu; các sắc thái nghĩa của từ ngữ và việc lựa chọn từ ngữ…"
+            },
+            {
+              "name": "Nhận biết và phân tích được tác dụng của một số thủ pháp nghệ thuật chính trong thơ trào phúng như: phóng đai, ẩn dụ, giễu nhại, lối nói nghịch lý…"
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật; phân tích được một số căn cứ để xác định chủ đề."
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản; hiểu mỗi người đọc có thể có cách tiếp cận riêng đối với một văn bản văn học."
+            },
+            {
+              "name": "Nhận biết được sắc thái nghĩa của từ ngữ và vận dụng vào việc lựa chọn từ ngữ."
+            },
+            {
+              "name": "Viết được bài phân tích một tác phẩm văn học: nêu được chủ đề; dẫn ra và phân tích được tác dụng của một vài nét đặc sắc về hình thức nghệ thuật."
+            },
+            {
+              "name": "Biết thảo luận ý kiến về một vấn đề trong đời sống phù hợp với lứa tuổi."
+            }
+          ]
+        },
+        {
+          "name": "Bạn đến chơi nhà",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể thơ và cách gieo vần trong bài thơ."
+            },
+            {
+              "name": "Xác định được bố cục và chỉ ra các nét độc đáo về mạch cảm xúc, cảm hứng chủ đạo trong bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được nhan đề và vai trò của nhan đề trong việc thể hiện chủ đề của bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong bài thơ Nôm Đường luật."
+            },
+            {
+              "name": "Hiểu được tình cảm đậm đà thắm thiết của tác giả Nguyễn Khuyến với bạn qua thể thơ Nôm Đường luật thất ngôn bát cú."
+            }
+          ]
+        },
+        {
+          "name": "Đề đền Sầm Nghi Đống",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể thơ và cách gieo vần trong bài thơ."
+            },
+            {
+              "name": "Xác định được bố cục và chỉ ra các nét độc đáo về mạch cảm xúc, cảm hứng chủ đạo trong bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được nhan đề và vai trò của nhan đề trong việc thể hiện chủ đề của bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong bài thơ Nôm Đường luật."
+            },
+            {
+              "name": "Hiểu được thái độ chế giễu, khinh bỉ của Bà Chúa Thơ Nôm Hồ Xuân Hương với tên Thái Tú Sầm Nghi Đống."
+            }
+          ]
+        },
+        {
+          "name": "Hiểu rõ bản thân",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Những hiểu biết sơ lược về tác giả và tác phẩm."
+            },
+            {
+              "name": "Nội dung bao quát của văn bản, các chi tiết tiêu biểu, đề tài, nhân vật trong tính chỉnh thể của văn bản."
+            },
+            {
+              "name": "Liên hệ kết nối với văn bản “Bạn đến chơi nhà”, “Đề đền Sầm Nghi Đống” để hiểu hơn về chủ điểm “Cười người, cười mình”."
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 105",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Nhận biết được khái niệm của sắc thái nghĩa của từ ngữ và việc lựa chọn từ ngữ."
+            },
+            {
+              "name": "Viết được đoạn văn hoặc bài văn có sử dụng sắc thái nghĩa của từ ngữ và việc lựa chọn từ ngữ."
+            }
+          ]
+        },
+        {
+          "name": "Tự trào",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được thể thơ và cách gieo vần trong bài thơ."
+            },
+            {
+              "name": "Nhận biết và phân tích được tác dụng của một số thủ pháp nghệ thuật trào phúng trong bài."
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, thông điệp mà văn bản gửi đến người được"
+            },
+            {
+              "name": "Nhận biết và phân tích được các nét đặc sắc về nghệ thuật được tác giả sử dụng trong bài thơ Nôm Đường luật."
+            },
+            {
+              "name": "Hiểu được thái độ tự giễu, sự bất lực trước hoàn cảnh của tác giả trong bài thơ. Qua đó hiểu được tâm sự và thông điệp mà tác giả gửi đến."
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn phân tích một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "HS nhận diện và viết được bài văn phân tích một tác phẩm văn học đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm."
+            },
+            {
+              "name": "Xác định được các yêu cầu đối với bài văn kể lại một chuyến đi."
+            },
+            {
+              "name": "HS viết được bài văn kể lại một chuyến đi."
+            }
+          ]
+        },
+        {
+          "name": "Thảo luận ý kiến về một vấn đề của đời sống",
+          "knowledge": [
+            {
+              "name": "1. Mức độ/ yêu cầu cần đạt:"
+            },
+            {
+              "name": "Xác định được vấn đề chính của một cuộc thảo luận ."
+            },
+            {
+              "name": "Có những nhận định về đúng/sai, hay/dở riêng cho bản thân."
+            },
+            {
+              "name": "Biết cách lập ý, tìm ý để bảo vệ ý kiến."
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 113",
+          "knowledge": [
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học trong bài để thực hiện các nhiệm vụ ôn tập."
+            },
+            {
+              "name": "Hệ thống các kiến thức đã học về một số yếu tố của truyện lịch sử."
+            },
+            {
+              "name": "HS nêu được nội dung bao quát của văn bản, nhận biết được các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật."
+            }
+          ]
+        },
+        {
+          "name": "Đọc trang 114",
+          "knowledge": [
+            {
+              "name": "Hệ thống lại các nội dung cơ bản đã học trong học kì I, gồm các kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn bản."
+            },
+            {
+              "name": "Đặc điểm hình thức và nội dung của thơ sáu chữ, bảy chữ, văn bản thuyết minh giải thích một hiện tượng tự nhiên, văn bản nghị luận, truyện cười, hài kịch."
+            }
+          ]
+        },
+        {
+          "name": "Tiếng Việt trang 115",
+          "knowledge": [
+            {
+              "name": "Hệ thống lại các nội dung cơ bản đã học trong học kì I, gồm các kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn bản."
+            },
+            {
+              "name": "Đặc điểm hình thức và nội dung của thơ sáu chữ, bảy chữ, văn bản thuyết minh giải thích một hiện tượng tự nhiên, văn bản nghị luận, truyện cười, hài kịch."
+            }
+          ]
+        },
+        {
+          "name": "Viết trang 116",
+          "knowledge": [
+            {
+              "name": "Hệ thống lại các nội dung cơ bản đã học trong học kì I, gồm các kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn bản."
+            },
+            {
+              "name": "Đặc điểm hình thức và nội dung của thơ sáu chữ, bảy chữ, văn bản thuyết minh giải thích một hiện tượng tự nhiên, văn bản nghị luận, truyện cười, hài kịch."
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe trang 117",
+          "knowledge": [
+            {
+              "name": "Hệ thống lại các nội dung cơ bản đã học trong học kì I, gồm các kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn bản."
+            },
+            {
+              "name": "Đặc điểm hình thức và nội dung của thơ sáu chữ, bảy chữ, văn bản thuyết minh giải thích một hiện tượng tự nhiên, văn bản nghị luận, truyện cười, hài kịch."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

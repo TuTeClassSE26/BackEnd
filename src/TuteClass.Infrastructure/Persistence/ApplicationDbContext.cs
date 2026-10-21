@@ -91,6 +91,8 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<QuestionBankQuestion> QuestionBankQuestions => Set<QuestionBankQuestion>();
     public DbSet<QuestionBankQuestionOption> QuestionBankQuestionOptions => Set<QuestionBankQuestionOption>();
     public DbSet<Topic> Topics => Set<Topic>();
+    public DbSet<TextbookSeries> TextbookSeries => Set<TextbookSeries>();
+    public DbSet<CurriculumNode> CurriculumNodes => Set<CurriculumNode>();
     public DbSet<QuestionTopic> QuestionTopics => Set<QuestionTopic>();
     public DbSet<StudentTopicPerformance> StudentTopicPerformances => Set<StudentTopicPerformance>();
     public DbSet<StudentRiskAlert> StudentRiskAlerts => Set<StudentRiskAlert>();

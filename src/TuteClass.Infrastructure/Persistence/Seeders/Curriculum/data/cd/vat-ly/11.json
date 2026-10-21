@@ -1,0 +1,284 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "vat-ly",
+  "grade": 11,
+  "programLabel": "Vật lí",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Dao động",
+      "lessons": [
+        {
+          "name": "Bài 1: Dao động điều hoà",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm đơn giản tạo ra được dao động và mô tả được một số ví dụ đơn giản về dao động tự do."
+            },
+            {
+              "name": "Dùng đồ thị li độ - thời gian có dạng hình sin (tạo ra bằng thí nghiệm hoặc hình vẽ cho trước), nêu được định nghĩa: biên độ, chu kì, tần số, tần số góc, độ lệch pha."
+            },
+            {
+              "name": "Vận dụng được các khái niệm: biên độ, chu kì, tần số, tần số góc, độ lệch pha để mô tả dao động điều hoà."
+            },
+            {
+              "name": "Sử dụng đồ thị, phân tích và thực hiện phép tính cần thiết để xác định được: độ dịch chuyển, vận tốc và gia tốc trong dao động điều hoà."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Một số dao động điều hoà thường gặp",
+          "knowledge": [
+            {
+              "name": "Vận dụng được các phương trình về li độ, vận tốc và gia tốc của dao động điều hòa."
+            },
+            {
+              "name": "Vận dụng được phương trình a = - ω 2 x của dao động điều hòa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Năng lượng trong dao động điều hoà",
+          "knowledge": [
+            {
+              "name": "Sử dụng đồ thị, phân tích và thực hiện phép tính cần thiết để mô tả được sự chuyển hóa động năng và thế năng trong dao động điều hòa."
+            },
+            {
+              "name": "Mô tả được sự trao đổi giữa thế năng và động năng của hệ bằng công thức và đồ thị."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Dao động tắt dần - Dao động cưỡng bức và hiện tượng cộng hưởng",
+          "knowledge": [
+            {
+              "name": "Nêu được ví dụ thực tế về dao động tắt dần, dao động cưỡng bức và hiện tượng cộng hưởng."
+            },
+            {
+              "name": "Thảo luận, đánh giá được sự có lợi hay có hại của cộng hưởng trong một số trường hợp cụ thể."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập chủ đề 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài tập chủ đề 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Sóng",
+      "lessons": [
+        {
+          "name": "Bài 1: Mô tả sóng",
+          "knowledge": [
+            {
+              "name": "Từ đồ thị độ dịch chuyển – khoảng cách (tạo ra bằng thí nghiệm, hoặc hình vẽ cho trước), mô tả được sóng qua các khái niệm bước sóng, biên độ, tần số, tốc độ và cường độ sóng."
+            },
+            {
+              "name": "Từ định nghĩa của vận tốc, tần số và bước sóng, rút ra được biểu thức v = λ f và vận dụng được biểu thức."
+            },
+            {
+              "name": "Thực hiện thí nghiệm (hoặc sử dụng tài liệu đa phương tiện), thảo luận để nêu được mối liên hệ các đại lượng đặc trưng của sóng với các đại lượng đặc trưng cho dao động của phần tử môi trường."
+            },
+            {
+              "name": "Sử dụng mô hình sóng giải thích được một số tính chất đơn giản của âm thanh và ánh sáng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Sóng dọc và sóng ngang",
+          "knowledge": [
+            {
+              "name": "Quan sát hình ảnh (hoặc tài liệu đa phương tiện) về chuyển động của phần tử môi trường, thảo luận để so sánh được sóng ngang và sóng dọc."
+            },
+            {
+              "name": "Nêu được trong chân không, tất cả sóng điện từ đều truyền với cùng tốc độ."
+            },
+            {
+              "name": "Liệt kệ được bậc, độ lớn bước sóng của các bức xạ chủ yếu trong thang sóng điện từ."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Giao thoa sóng",
+          "knowledge": [
+            {
+              "name": "Thực hiện (hoặc mô tả) được thí nghiệm chứng minh sự giao thoa hai sóng kết hợp bằng dụng cụ thực hành sử dụng sóng nước (hoặc sóng ánh sáng)."
+            },
+            {
+              "name": "Phân tích, đánh giá kết quả thu được từ thí nghiệm, nêu được các điều kiện cần thiết để quan sát được hệ vân giao thoa."
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Sóng dừng",
+          "knowledge": [
+            {
+              "name": "Tiến hành thí nghiệm tạo sóng dừng và giải thích được sự hình thành sóng dừng."
+            },
+            {
+              "name": "Sử dụng hình ảnh (tạo ra bằng thí nghiệm hoặc hình vẽ cho trước), xác định được nút và bụng của sóng dừng."
+            },
+            {
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, đo được tốc độ truyền âm bằng dụng cụ thực hành."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập chủ đề 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài tập chủ đề 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Điện trường",
+      "lessons": [
+        {
+          "name": "Bài 1: Lực tương tác giữa các điện tích",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm hoặc bằng ví dụ thực tế, mô tả được sự hút (hoặc đẩy) của một điện tích vào một điện tích khác."
+            },
+            {
+              "name": "Phát biểu được định luật Coulomb và nêu được đơn vị đo điện tích."
+            },
+            {
+              "name": "Sử dụng biểu thức F = q 1 q 2 4 πε 0 r 2 , tính và mô tả được lực tương tác giữa hai điện tích điểm đặt trong chân không (hoặc trong không khí)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Điện trường",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm điện trường là trường lực được tạo ra bởi điện tích, là dạng vật chất tồn tại quanh điện tích và truyền tương tác giữa các điện tích."
+            },
+            {
+              "name": "Sử dụng biểu thức E = Q 4 πε 0 r 2 , tính và mô tả được cường độ điện trường do một điện tích điểm Q đặt trong chân không hoặc trong không khí gây ra tại một điểm cách nó một khoảng r."
+            },
+            {
+              "name": "Nêu được ý nghĩa của cường độ điện trường và định nghĩa được cường độ điện trường tại một điểm được đo bằng tỉ số giữa lực tác dụng lên một điện tích dương đặt tại điểm đó và độ lớn của điện tích đó."
+            },
+            {
+              "name": "Dùng dụng cụ tạo ra (hoặc vẽ) được điện phổ trong một số trường hợp đơn giản."
+            },
+            {
+              "name": "Vận dụng được biểu thức E = Q 4 πε 0 r 2"
+            },
+            {
+              "name": "Sử dụng biểu thức E = U d , tính được cường độ của điện trường đều giữa hai bản phẳng nhiễm điện đặt song song, xác định được lực tác dụng lên điện tích đặt trong điện trường đều."
+            },
+            {
+              "name": "Thảo luận để mô tả được tác dụng của điện trường đều lên chuyển động của điện tích bay vào điện trường đều theo phương vuông góc với đường sức và nêu được ví dụ về ứng dụng của hiện tượng này."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Điện thế, hiệu điện thế, tụ điện",
+          "knowledge": [
+            {
+              "name": "Thảo luận qua quan sát hình ảnh (hoặc tài liệu đa phương tiện) nêu được điện thế tại một điểm trong điện trường đặc trưng cho điện trường tại điểm đó về thế năng, được xác định bằng công dịch chuyển một đơn vị điện tích dương từ vô cực về điểm đó; thế…",
+              "requirement": "Thảo luận qua quan sát hình ảnh (hoặc tài liệu đa phương tiện) nêu được điện thế tại một điểm trong điện trường đặc trưng cho điện trường tại điểm đó về thế năng, được xác định bằng công dịch chuyển một đơn vị điện tích dương từ vô cực về điểm đó; thế năng của một điện tích trong điện trường đặc trưng cho khả năng sinh công của điện trường khi đặt điện tích tại điểm đang xét."
+            },
+            {
+              "name": "Vận dụng được mối liên hệ thế năng điện với điện thế, V = A q ; mối liên hệ cường độ điện trường với điện thế."
+            },
+            {
+              "name": "Định nghĩa được điện dung và đơn vị đo điện dung (fara)."
+            },
+            {
+              "name": "Vận dụng được (không yêu cầu thiết lập) công thức điện dung của bộ tụ điện ghép nối tiếp, ghép song song."
+            },
+            {
+              "name": "Thảo luận để xây dựng được biểu thức tính năng lượng tụ điện."
+            },
+            {
+              "name": "Lựa chọn và sử dụng thông tin để xây dựng được báo cáo tìm hiểu một số ứng dụng của tụ điện trong cuộc sống."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập chủ đề 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài tập chủ đề 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Dòng điện, mạch điện",
+      "lessons": [
+        {
+          "name": "Bài 1: Cường độ dòng điện",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm (hoặc dựa vào tài liệu đa phương tiện), nêu được cường độ dòng điện đặc trưng cho tác dụng mạnh yếu của dòng điện và được xác định bằng điện lượng chuyển qua tiết diện thẳng của vật dẫn trong một đơn vị thời gian."
+            },
+            {
+              "name": "Định nghĩa được đơn vị đi điện lượng Coulomb là lượng điện tích chuyển qua tiết diện thẳng của dây dẫn trong 1s khi có cường độ dòng điện 1 A chạy qua dây dẫn."
+            },
+            {
+              "name": "Vận dụng được biểu thức I = Snve cho dây dẫn có dòng điện, với n là mật độ hạt mang điện, S là tiết diện thẳng của dây, v là tốc độ dịch chuyển của hạt mang điện tích e."
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Điện trở",
+          "knowledge": [
+            {
+              "name": "Định nghĩa được điện trở, đơn vị đo điện trở và nêu được nguyên nhân chính gây ra điện trở."
+            },
+            {
+              "name": "Phát biểu được định luật Ohm cho vật dẫn kim loại."
+            },
+            {
+              "name": "Vẽ phác và thảo luận được về đường đặc trưng I – U của vật dẫn kim loại ở nhiệt độ xác định."
+            },
+            {
+              "name": "Mô tả được sơ lược ảnh hưởng của nhiệt độ lên điện trở của đèn sợi đốt, điện trở nhiệt (thermistor)."
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Nguồn điện, năng lượng điện và công suất điện",
+          "knowledge": [
+            {
+              "name": "Định nghĩa được suất điện động qua năng lượng dịch chuyển một diện tích đơn vị theo vòng kín."
+            },
+            {
+              "name": "So sánh được suất điện động và hiệu điện thế."
+            },
+            {
+              "name": "Mô tả được ảnh hưởng của điện trở trong của nguồn điện lên hiệu điện thế giữa hai cực của nguồn."
+            },
+            {
+              "name": "Nêu được năng lượng điện tiêu thụ của đoạn mạch được đo bằng công của lực điện thực hiện khi dịch chuyển các điện tích; công suất tiêu thụ năng lượng điện của một đoạn mạch là năng lượng điện mà đoạn mạch tiêu thụ trong một đơn vị thời gian."
+            },
+            {
+              "name": "Tính được năng lượng điện và công suất tiêu thụ năng lượng điện của đoạn mạch."
+            },
+            {
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án, đo được suất điện động và điện trở trong của pin hoặc acquy (battery hoặc accumulator) bằng dụng cụ thực hành."
+            }
+          ]
+        },
+        {
+          "name": "Bài tập chủ đề 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài tập chủ đề 4."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

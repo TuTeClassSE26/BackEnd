@@ -1,0 +1,1111 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 9,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: I love making jewelry!",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: How long have you been playing cricket?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: You could ask for advice.",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: The Koala was taken to a shelter.",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: How was it formed?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Look at that Narwhal!",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Review game 1",
+      "lessons": [
+        {
+          "name": "Review Game",
+          "knowledge": [
+            {
+              "name": "Review Game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: It may be the first temple ever built.",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: It's almost as tall as the Shanghai Tower!",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: He's a great director, isn't he?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: I wish I could be an athlete!",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: What would you do?",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: You should eat more fruit!",
+      "lessons": [
+        {
+          "name": "Preview",
+          "knowledge": [
+            {
+              "name": "Preview"
+            }
+          ]
+        },
+        {
+          "name": "Language Focus",
+          "knowledge": [
+            {
+              "name": "Language Focus"
+            }
+          ]
+        },
+        {
+          "name": "The real world",
+          "knowledge": [
+            {
+              "name": "The real world"
+            }
+          ]
+        },
+        {
+          "name": "Pronunciation",
+          "knowledge": [
+            {
+              "name": "Pronunciation"
+            }
+          ]
+        },
+        {
+          "name": "Communication",
+          "knowledge": [
+            {
+              "name": "Communication"
+            }
+          ]
+        },
+        {
+          "name": "Reading",
+          "knowledge": [
+            {
+              "name": "Reading"
+            }
+          ]
+        },
+        {
+          "name": "Comprehension",
+          "knowledge": [
+            {
+              "name": "Comprehension"
+            }
+          ]
+        },
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project"
+            }
+          ]
+        },
+        {
+          "name": "Writing",
+          "knowledge": [
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Review game 2",
+      "lessons": [
+        {
+          "name": "Review Game",
+          "knowledge": [
+            {
+              "name": "Review Game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Communication activities",
+      "lessons": [
+        {
+          "name": "Communication activities",
+          "knowledge": [
+            {
+              "name": "Communication activities"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Video (optional)",
+      "lessons": [
+        {
+          "name": "Robot Games",
+          "knowledge": [
+            {
+              "name": "Robot Games"
+            }
+          ]
+        },
+        {
+          "name": "Life rolls on",
+          "knowledge": [
+            {
+              "name": "Life rolls on"
+            }
+          ]
+        },
+        {
+          "name": "Eco-fuel Africa",
+          "knowledge": [
+            {
+              "name": "Eco-fuel Africa"
+            }
+          ]
+        },
+        {
+          "name": "Animal portraits",
+          "knowledge": [
+            {
+              "name": "Animal portraits"
+            }
+          ]
+        },
+        {
+          "name": "Mountain river cave",
+          "knowledge": [
+            {
+              "name": "Mountain river cave"
+            }
+          ]
+        },
+        {
+          "name": "Saving our reefs",
+          "knowledge": [
+            {
+              "name": "Saving our reefs"
+            }
+          ]
+        },
+        {
+          "name": "Tutankhamun",
+          "knowledge": [
+            {
+              "name": "Tutankhamun"
+            }
+          ]
+        },
+        {
+          "name": "Green museum",
+          "knowledge": [
+            {
+              "name": "Green museum"
+            }
+          ]
+        },
+        {
+          "name": "Walk of Fame",
+          "knowledge": [
+            {
+              "name": "Walk of Fame"
+            }
+          ]
+        },
+        {
+          "name": "RoboBees",
+          "knowledge": [
+            {
+              "name": "RoboBees"
+            }
+          ]
+        },
+        {
+          "name": "Test of Characters",
+          "knowledge": [
+            {
+              "name": "Test of Characters"
+            }
+          ]
+        },
+        {
+          "name": "Space Food",
+          "knowledge": [
+            {
+              "name": "Space Food"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Irregular past tense verbs",
+      "lessons": [
+        {
+          "name": "Irregular past tense verbs",
+          "knowledge": [
+            {
+              "name": "Irregular past tense verbs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Language notes",
+      "lessons": [
+        {
+          "name": "Language notes",
+          "knowledge": [
+            {
+              "name": "Language notes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Glossary",
+      "lessons": [
+        {
+          "name": "Glossary",
+          "knowledge": [
+            {
+              "name": "Glossary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,838 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "sinh-hoc",
+  "grade": 10,
+  "programLabel": "Sinh học",
+  "chapters": [
+    {
+      "name": "Chương 1: Thành phần hóa học của tế bào",
+      "lessons": [
+        {
+          "name": "Bài 4: Các nguyên tố hóa học và nước",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái quát học thuyết tế bào. Giải thích được tế bào là đơn vị cấu trúc và chức năng của cơ thể sống."
+            },
+            {
+              "name": "Liệt kê được một số nguyên tố hoá học chính có trong tế bào (C, H, O, N, S, P)."
+            },
+            {
+              "name": "Nêu được vai trò của các nguyên tố vi lượng, đa lượng trong tế bào."
+            },
+            {
+              "name": "Nêu được vai trò quan trọng của nguyên tố carbon trong tế bào (cấu trúc nguyên tử C có thể liên kết với chính nó và nhiều nhóm chức khác nhau)."
+            },
+            {
+              "name": "Trình bày được đặc điểm cấu tạo phân tử nước quy định tính chất vật lí, hoá học và sinh học của nước, từ đó quy định vai trò sinh học của nước trong tế bào."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Tích cực chủ động đọc sách, tự trả lời câu hỏi và đặt ra các câu hỏi tìm hiểu kiến thức về các nguyên tố hóa học và nước."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Theo nhóm đôi, chủ động phân công nhiệm vụ, trao đổi, thống nhất để tìm hiểu các nguyên tố hóa học của tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Các phân tử sinh học",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm phân tử sinh học."
+            },
+            {
+              "name": "Trình bày được thành phần cấu tạo (các nguyên tố hóa học, đơn phân) và vai trò của các phân tử sinh học trong tế bào: carbohydrate, lipid, protein, acid nucleic."
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa cấu tạo và vai trò của các phân tử sinh học."
+            },
+            {
+              "name": "Vận dụng được kiến thức về thành phần hoá học của tế bào vào giải thích các hiện tượng và ứng dụng trong thực tiễn (ví dụ: ăn uống hợp lí; giải thích vì sao thịt lợn, thịt bò cùng là protein nhưng có nhiều đặc điểm khác nhau; giải thích vai trò của DNA…",
+              "requirement": "Vận dụng được kiến thức về thành phần hoá học của tế bào vào giải thích các hiện tượng và ứng dụng trong thực tiễn (ví dụ: ăn uống hợp lí; giải thích vì sao thịt lợn, thịt bò cùng là protein nhưng có nhiều đặc điểm khác nhau; giải thích vai trò của DNA trong xác định huyết thống, truy tìm tội phạm,...)."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu về phân tử sinh học, cấu tạo và chức năng của các phân tử sinh học."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để hoàn thành các phiếu học tập, biết cách phân công nhiệm vụ để hoàn thành công việc của nhóm."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất các biện pháp ăn uống khoa học để đề phòng một số bệnh tật do thiếu dinh dưỡng hoặc thừa dinh dưỡng."
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thực hành nhận biết một số phân tử sinh học",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Củng cố kiến thức về các phân tử hữu cơ quan trọng trong tế bào và cơ thể sống: đường glucose, tinh bột, lipid, protein."
+            },
+            {
+              "name": "Tìm hiểu thế giới sống thông qua thực hành thí nghiệm nhận biết các thành phần hóa học có trong tế bào như đường đơn, tinh bột, protein và lipid."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Thông qua việc tự nghiên cứu SGK và tiến hành thí nghiệm nhận biết các thành phần hóa học có trong tế bào như đường glucose, protein và lipid."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thông qua hoạt động thảo luận nhóm, phân chia nhiệm vụ để tiến hành các thí nghiệm, giải thích kết quả thí nghiệm và hoàn thiện nội dung bản báo cáo thu hoạch."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Từ kết quả thí nghiệm, HS phát hiện ra những vấn đề phát sinh, kết quả thí nghiệm sai khác so với lý thuyết, sai khác so với các nhóm ... tìm ra những nguyên nhân khiến cho kết quả khác biệt để rút kinh nghiệm ho…",
+              "requirement": "Năng lực giải quyết vấn đề và sáng tạo: Từ kết quả thí nghiệm, HS phát hiện ra những vấn đề phát sinh, kết quả thí nghiệm sai khác so với lý thuyết, sai khác so với các nhóm ... tìm ra những nguyên nhân khiến cho kết quả khác biệt để rút kinh nghiệm hoặc các phát hiện mới cần giải quyết."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Cấu trúc tế bào",
+      "lessons": [
+        {
+          "name": "Bài 7: Tế bào nhân sơ",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Mô tả được kích thước, cấu tạo và chức năng các thành phần chủ yếu của tế bào nhân sơ."
+            },
+            {
+              "name": "Giải thích được tại sao gọi tên là tế bào nhân sơ."
+            },
+            {
+              "name": "Vận dụng kiến thích bài học để giải thích được tại sao trong y tế khi dùng kháng sinh diệt vi khuẩn phải biết đó là vi khuẩn gram dương hay âm."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu về tế bào nhân sơ."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Phân công và thực hiện các nhiệm vụ cá nhân, nhóm."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Tìm hiểu một số loài vi khuẩn có lợi, có hại con người đã tìm ra."
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Tế bào nhân thực",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phân tích được mối quan hệ phù hợp giữa cấu tạo và chức năng của các thành phần trong tế bào nhân thực: thành tế bào, các bào quan,..."
+            },
+            {
+              "name": "Nêu được cấu tạo và chức năng của tế bào chất."
+            },
+            {
+              "name": "Lập được bảng so sánh giữa tế bào nhân thực và tế bào nhân sơ."
+            },
+            {
+              "name": "Quan sát hình vẽ, lập được bảng so sánh giữa tế bào động vật và tế bào thực vật. Giải thích được ý nghĩa của sự giống và khác nhau giữa hai loại tế bào đó."
+            },
+            {
+              "name": "Trình bày được cấu trúc của nhân tế bào và chức năng quan trọng của nhân."
+            },
+            {
+              "name": "Vận dụng kiến thức giải thích hiện tượng thực tế và ứng dụng thực tiễn trong việc đưa ra các biện pháp bảo vệ bào quan trong tế bào."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu về tế bào nhân thực."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Phân công và thực hiện các nhiệm vụ cá nhân, nhóm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Thực hành quan sát tế bào",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hành làm được tiêu bản tạm thời và quan sát tế bào nhân sơ (vi khuẩn)."
+            },
+            {
+              "name": "Làm được tiêu bản tạm thời tế bào nhân thực và quan sát hình dạng nhân và một số bào quan trên tiêu bản đó."
+            },
+            {
+              "name": "Sử dụng được kính hiển vi thành thạo để quan sát tế bàovà vẽ được tế bào nhân sơ và tế bào nhân thực."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Phát triển kĩ năng tự đọc, kĩ năng làm tiêu bản quan sát tế bào và sử dụng kính hiển vi."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thông qua hoạt động thảo luận nhóm, phân chia nhiệm vụ để tiến hành các thí nghiệm, giải thích kết quả thí nghiệm và hoàn thiện nội dung bản báo cáo thu hoạch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Trao đổi chất qua màng và truyền tin tế bào",
+      "lessons": [
+        {
+          "name": "Bài 10: Trao đổi chất qua màng tế bào",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm trao đổi chất qua màng tế bào."
+            },
+            {
+              "name": "Phân biệt được các hình thức vận chuyển thụ động và chủ động. Nêu được ý nghĩa của các hình thức đó. Lấy được ví dụ minh họa."
+            },
+            {
+              "name": "Trình bày được hiện tượng nhập bào và xuất bào thông qua biến dạng của màng tế bào. Lấy được ví dụ minh họa."
+            },
+            {
+              "name": "Giải thích được tại sao dùng nước muối sinh lý để súc miệng, rửa vết thương,…"
+            },
+            {
+              "name": "Vận dụng những hiểu biết về sự vận chuyển các chất qua màng sinh chất để làm siro tại nhà."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học : Tìm kiếm thông tin, đọc SGK, quan sát tranh ảnh để tìm hiểu về khái niệm trao đổi chất qua màng, hoàn thành phiếu học tập."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Theo nhóm đôi, chủ động phân công nhiệm vụ, trao đổi, thống nhất để tìm hiểu trao đổi chất qua màng tế bào."
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành thí nghiệm co và phản co nguyên sinh",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Làm được thí nghiệm và quan sát hiện tượng co và phản co nguyên sinh (tế bào hành, tế bào máu,...)."
+            },
+            {
+              "name": "Vẽ được hình ảnh tế bào co và phản co nguyên sinh."
+            },
+            {
+              "name": "Biết cách điều khiển sự đóng, mở của tế bào khí khổng thông qua điều khiển mức độ thẩm thấu ra vào tế bào."
+            },
+            {
+              "name": "Vận dụng kiến thức sinh học để giải quyết các hiện tượng thực tiễn."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tự nghiên cứu SGK và cách tiến hành thí nghiệm co và phản co nguyên sinh."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thông qua hoạt động thảo luận nhóm, phân chia nhiệm vụ để tiến hành các thí nghiệm, giải thích kết quả thí nghiệm và hoàn thiện nội dung bản báo cáo thu hoạch."
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Truyền tin tế bào",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm về truyền tin giữa các tế bào."
+            },
+            {
+              "name": "Trình bày được các quá trình:"
+            },
+            {
+              "name": "+ Tiếp nhận: Một phân tử truyền tin liên kết vào một protein thụ thể làm thụ thể thay đổi hình dạng."
+            },
+            {
+              "name": "+ Truyền tin: Các chuỗi tương tác phân tử chuyển tiếp tín hiệu từ các thụ thể tới phân tử đích trong tế bào."
+            },
+            {
+              "name": "+ Đáp ứng: tế bào phát tín hiệu điều khiển phiên mã, dịch mã hoặc điều hòa hoạt động."
+            },
+            {
+              "name": "Vận dụng kiến thức bài học và giải thích được tại sao cùng một tín hiệu nhưng các tế bào khác nhau của cùng một cơ thể lại có thể tạo ra các đáp ứng khác nhau."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu về truyền tin tế bào."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để rèn luyện kĩ năng lắng nghe, chia sẻ, hợp tác trong thực hiện hoạt động."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Chuyển hóa năng lượng trong tế bào",
+      "lessons": [
+        {
+          "name": "Bài 13: Khái quát về chuyển hóa vật chất và năng lượng",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phát biểu được khái niệm chuyển hóa năng lượng trong tế bào. Phân biệt được các dạng năng lượng trong chuyển hoá năng lượng ở tế bào."
+            },
+            {
+              "name": "Giải thích được năng lượng được tích luỹ và sử dụng cho các hoạt động sống của tế bào là dạng hoá năng."
+            },
+            {
+              "name": "Phân tích được cấu tạo và chức năng của ATP về giá trị năng lượng sinh học."
+            },
+            {
+              "name": "Nêu được khái niệm chuyển hoá vật chất, chuyển hóa năng lượng trong tế bào."
+            },
+            {
+              "name": "Trình bày được quá trình tổng hợp và phân giải ATP gắn liền với quá trình tích luỹ, giải phóng năng lượng."
+            },
+            {
+              "name": "Trình bày được vai trò của enzyme trong quá trình trao đổi chất và chuyển hoá năng lượng. Nêu được khái niệm, cấu trúc và cơ chế tác động của enzyme."
+            },
+            {
+              "name": "Phân tích được các yếu tố ảnh hưởng đến hoạt động xúc tác của enzyme."
+            },
+            {
+              "name": "Vận dụng sự hiểu biết về enzyme để giải thích một số vấn đề thực tiễn như hiện tượng không dung nạp được lactose, giải thích ứng dụng quá trình chuyển hóa vật chất trong chăn nuôi."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Tự chủ và tự học: Thông qua các hoạt động tự đọc sách, tóm tắt nội dung, tự trả lời câu hỏi để tìm hiểu kiến thức của bài."
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Phân giải và tổng hợp các chất trong tế bào",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phát biểu được khái niệm phân giải các chất trong tế bào."
+            },
+            {
+              "name": "Trình bày được các giai đoạn phân giải hiếu khí (hô hấp tế bào) và các giai đoạn phân giải kị khí (lên men)."
+            },
+            {
+              "name": "Trình bày được quá trình phân giải song song với giải phóng năng lượng."
+            },
+            {
+              "name": "Nêu được khái niệm tổng hợp các chất trong tế bào. Lấy được ví dụ minh họa (tổng hợp protein, lipit, cacbonhydrat,....)."
+            },
+            {
+              "name": "Trình bày được quá trình tổng hợp song song với tích lũy năng lượng."
+            },
+            {
+              "name": "Nêu được vai trò của quang hợp trong việc tổng hợp các chất và tích lũy năng lượng trong tế bào thực vật."
+            },
+            {
+              "name": "Nêu được vai trò của hóa tổng hợp và quang khử ở vi khuẩn."
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa tổng hợp và phân giải các chất trong tế bào."
+            },
+            {
+              "name": "Vận dụng kiến thức bài học để chứng minh được quá trình chuyển hóa vật chất luôn đi kèm với quá trình chuyển hóa năng lượng thông qua hai quá trình quang hợp và hô hấp."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Thực hành thí nghiệm phân tích ảnh hưởng của một số yếu tố đến hoạt tính của enzyme và kiểm tra hoạt tính của enzyme amylase",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hiện được các bước thí nghiệm phân tích ảnh hưởng của một số yếu tố đến hoạt tính của enzyme; thí nghiệm kiểm tra tính thủy phân tinh bột của enzyme amylase."
+            },
+            {
+              "name": "Quan sát và nhận xét được hiệu quả tác dụng của enzyme, ảnh hưởng của pH và nhiệt độ đối với enzyme phân hủy protein và phân hủy tinh bột."
+            },
+            {
+              "name": "Giải thích được một số câu hỏi thực tế về các yếu tố ảnh hưởng đến hoạt tính của enzyme thông qua phần trả lời câu hỏi báo cáo thực hành."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, ghi nhớ các bước tiến hành thí nghiệm và giải thích được kế quả thí nghiệm."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để thống nhất phân chia nhiệm vụ, hợp tác trong quá trình thực hành thí nghiệm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Chu kì tế bào và phân bào",
+      "lessons": [
+        {
+          "name": "Bài 16: Chu kì tế bào và nguyên phân",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm chu kì tế bào. Dựa vào sơ đồ, trình bày được các giai đoạn và mối quan hệ giữa các giai đoạn trong chu kì tế bào."
+            },
+            {
+              "name": "Trình bày được diễn biến, ý nghĩa các kì của nguyên phân."
+            },
+            {
+              "name": "Dựa vào cơ chế nhân đôi và phân li của nhiễm sắc thể để giải thích được quá trình nguyên phân là cơ chế sinh sản của tế bào."
+            },
+            {
+              "name": "Giải thích được sự phân chia tế bào một cách không bình thường có thể dẫn đến ung thư."
+            },
+            {
+              "name": "Trình bày được một số thông tin về bệnh ung thư ở Việt Nam, thế giới. Nêu được một số biện pháp phòng tránh ung thư."
+            },
+            {
+              "name": "Vận dụng kiến thức về bệnh ung thư để giải thích được nếu ngửi khói thuốc lá có nguy cơ bị bệnh ung thư hay không và nếu có thì khả năng mắc bệnh ung thư gì."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin trên internet, thông tin trong sách giáo khoa, quan sát tranh ảnh để tìm hiểu về chu kì tế bào, quá trình nguyên phân và một số bệnh ung thư liên quan đến phân bào."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm hoàn thành phiếu học tập về chu kì tế bào và nguyên phân, tìm hiểu về bệnh ung thư."
+            },
+            {
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Giải quyết vấn đề trong thảo luận nhóm tìm hiểu về bệnh ung thư."
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Giảm phân",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Trình bày được diễn biến giảm phân và một số nhân tố ảnh hưởng đến quá trình giảm phân."
+            },
+            {
+              "name": "Nêu được ý nghĩa của quá trình giảm phân."
+            },
+            {
+              "name": "Lập được bảng so sánh giữa quá trình giảm phân và nguyên phân."
+            },
+            {
+              "name": "Dựa vào cơ chế nhân đôi và phân li của NST để giải thích được quá trình giảm phân, thụ tinh cùng với nguyên phân là cơ sở của sinh sản hữu tính ở vi sinh vật."
+            },
+            {
+              "name": "Vận dụng kiến thức về giảm phân vào giải thích một số vấn đề trong thực tiễn trong nông nghiệp."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tự phân công nhiệm vụ cho các thành viên trong nhóm khi hợp tác, tự quyết định cách thức thực hiện nhiệm vụ, tự đánh giá quá trình và kết quả thực hiện nhiệm vụ."
+            },
+            {
+              "name": "Năng lực giao tiếp, hợp tác: Tăng cường khả năng trình bày và diễn đạt ý tưởng, sự tương tác tích cực giữa các thành viên trong nhóm khi thực hiện nhiệm vụ hợp tác."
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thực hành làm và quan sát tiêu bản quá trình nguyên phân và giảm phân",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hiện được các bước làm tiêu bản NST để quan sát quá trình nguyên phân và giảm phân."
+            },
+            {
+              "name": "Quan sát và vẽ được các tế bào đang ở các giai đoạn khác nhau của quá trình nguyên phân và giảm phân."
+            },
+            {
+              "name": "Rèn luyện kĩ năng sử dụng kính hiển vi và làm tiêu bản hiển vi."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Phát triển kĩ năng tự đọc, kĩ năng làm tiêu bản quan sát và sử dụng kính hiển vi."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thông qua hoạt động thảo luận nhóm, phân chia nhiệm vụ để tiến hành các thí nghiệm, giải thích kết quả thí nghiệm và hoàn thiện nội dung bản báo cáo thu hoạch."
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Công nghệ tế bào",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm, nguyên lí công nghệ và một số thành tựu của công nghệ tế bào động vật."
+            },
+            {
+              "name": "Nêu được khái niệm, nguyên lí công nghệ và một số thành tựu của công nghệ tế bào thực vật."
+            },
+            {
+              "name": "Vận dụng kiến thức để giải thích một số vấn đề thực tiễn trong trồng trọt."
+            },
+            {
+              "name": "Tìm hiểu được công nghệ tế bào động vật đặc biệt là nhân bản vô tính áp dụng trong y học hiện nay."
+            },
+            {
+              "name": "Vận dụng kiến thức về công nghệ tế bào để tìm hiểu về công nghệ tế bào gốc."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin trên internet, thông tin trong sách giáo khoa, quan sát tranh ảnh để tìm hiểu về công nghệ tế bào thực vật và công nghệ tế bào thực vật."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm hoàn thành nhiệm vụ, biết cách phân công công việc của nhóm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Sinh học vi sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 20: Sự đa dạng và phương pháp nghiên cứu vi sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm vi sinh vật. Kể tên được các nhóm vi sinh vật."
+            },
+            {
+              "name": "Phân biệt được các kiểu dinh dưỡng ở vi sinh vật."
+            },
+            {
+              "name": "Trình bày được một số phương pháp nghiên cứu vi sinh vật."
+            },
+            {
+              "name": "Giải thích được vì sao vi sinh vật trao đổi chất, sinh trưởng, sinh sản nhanh hơn thực vật, động vật; phân bố rộng hơn nhiều so với những nhóm sinh vật khác."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu về vi sinh vật, tự tóm tắt nội dung, tự trả lời câu hỏi và đặt ra các câu hỏi tìm hiểu kiến thức của bài."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: thảo luận nhóm, thuyết trình, báo cáo và hợp tác, chia sẻ, điều hành nhóm trong thực hiện các hoạt động học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Trao đổi chất, sinh trưởng và sinh sản ở vi sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được một số ví dụ về quá trình tổng hợp và phân giải các chất ở vi sinh vật."
+            },
+            {
+              "name": "Nêu được khái niệm sinh trưởng ở vi sinh vật. Trình bày được đặc điểm các pha sinh trưởng của quần thể vi khuẩn."
+            },
+            {
+              "name": "Trình bày được các yếu tố ảnh hưởng đến sinh trưởng của vi sinh vật."
+            },
+            {
+              "name": "Phân biệt được các hình thức sinh sản ở vi sinh vật."
+            },
+            {
+              "name": "Trình bày được ý nghĩa của việc sử dụng kháng sinh để ức chế hoặc tiêu diệt vi sinh vật gây bệnh và tác hại của việc lạm dụng thuốc kháng sinh trong chữa bệnh cho con người và động vật. Vận dụng kiến thức về kháng sinh để giải quyết tình huống thực tế."
+            },
+            {
+              "name": "Vận dụng kiến thức về sự phân giải các chất của vi sinh vật để đề xuất một số biện pháp bảo vệ thực phẩm."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu về trao đổi chất, sinh trưởng và sinh sản ở vi sinh vật."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để tìm hiểu quá trình tổng hợp và phân giải các chất, các pha sinh trưởng của vi sinh vật, các yếu tố ảnh hưởng đến sinh trưởng của vi sinh vật."
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Vai trò và ứng dụng của vi sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Phân tích được vai trò của vi sinh vật trong đời sống của con người và trong tự nhiên."
+            },
+            {
+              "name": "Trình bày được cơ sở khoa học của việc ứng dụng vi sinh vật trong thực tiễn."
+            },
+            {
+              "name": "Trình bày được một số ứng dụng của vi sinh vật trong thực tiễn (sản xuất và bảo quản thực phẩm, sản xuất thuốc, xử lí môi trường…..)."
+            },
+            {
+              "name": "Kể tên được một số thành tựu hiện đại của công nghệ vi sinh vật."
+            },
+            {
+              "name": "Phân tích triển vọng công nghệ vi sinh vật trong tương lai."
+            },
+            {
+              "name": "Kể tên một số ngành nghề liên quan đến công nghệ vi sinh vật và phát triển của ngành nghề đó."
+            },
+            {
+              "name": "Vận dụng kiến thức bài học để giải thích được vì sao việc chuyển sang trồng đậu nành trên mảnh đất đã trồng khoai trước đó lại có tác dụng duy trì nitrogen trong đất."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Thông qua các hoạt động tự đọc sách, tóm tắt nội dung, tự trả lời câu hỏi và đặt ra các câu hỏi tìm hiểu kiến thức của bài."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thông qua thảo luận nhóm, rèn kĩ năng lắng nghe, chia sẻ, điều hành nhóm."
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Thực hành một số phương pháp nghiên cứu vi sinh vật thông dụng, tìm hiểu về các sản phẩm công nghệ vi sinh vật và làm một số sản phẩm lên men từ vi sinh vật",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hiện được một số phương pháp nghiên cứu vi sinh vật thông dụng."
+            },
+            {
+              "name": "Thực hiện được các bước làm dự án hoặc đề tài tìm hiểu về các sản phẩm của công nghệ vi sinh vật."
+            },
+            {
+              "name": "Làm được tập san các bài viết, tranh ảnh về công nghệ vi sinh vật."
+            },
+            {
+              "name": "Thực hiện đúng các bước trong quy trình làm sữa chua, dưa chua, lên men rượu ethylic và tạo ra sản phẩm đảm bảo chất lượng."
+            },
+            {
+              "name": "Giải thích được các hiện tượng của sản phẩm sữa chua, dưa chua thông qua phần trả lời câu hỏi trong báo cáo thực hành."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu về các sản phẩm công nghệ từ vi sinh vật, các bước thực hành."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Năng lực tổ chức, sắp xếp, thảo luận nhóm thực hiện đúng các bước trong quy trình làm sữa chua, dưa chua, lên men rượu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Virus",
+      "lessons": [
+        {
+          "name": "Bài 24: Khái quát về virus",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được khái niệm và các đặc điểm của virus."
+            },
+            {
+              "name": "Trình bày được cấu tạo của virus."
+            },
+            {
+              "name": "Trình bày được các giai đoạn nhân lên của virus trong tế bào chủ, từ đó giải thích được cơ chế gây bệnh do virus."
+            },
+            {
+              "name": "Vận dụng kiến thức bài học để giải thích được vì sao có thể dùng chế phẩm thực khuẩn thể phun lên rau, quả có thể bảo quản rau, quả được lâu dài hơn."
+            },
+            {
+              "name": "Vận dụng kiến thức bài học để đề xuất được cách ngăn cản virus xâm nhập vào tế bào, bảo vệ cơ thể."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu về virus, tự tóm tắt nội dung, tự trả lời câu hỏi và đặt ra các câu hỏi tìm hiểu kiến thức của bài."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm, thuyết trình, báo cáo và hợp tác, chia sẻ, điều hành nhóm trong thực hiện các hoạt động học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Một số bệnh do virus và các thành tựu nghiên cứu ứng dụng virus",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Nêu được cơ chế gây bệnh chung của virus."
+            },
+            {
+              "name": "Giải thích được các bệnh do virus thường lây lan nhanh, rộng và có nhiều biến thể."
+            },
+            {
+              "name": "Trình bày được phương thức lây truyền một số bệnh do virus ở người, thực vật và động vật (HIV, cúm, sởi,…) và cách phòng chống."
+            },
+            {
+              "name": "Vận dụng được kiến thức bài học để giải quyết một số vấn đề thực tiễn."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Chủ động tìm kiếm và lựa chọn thông tin về virus gây bệnh. Ghi chép thông tin bằng hình thức phù hợp."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm, thuyết trình, báo cáo và hợp tác, chia sẻ, điều hành nhóm trong thực hiện các hoạt động học tập."
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Thực hành điều tra một số bệnh do virus và tuyên truyền phòng chống bệnh",
+          "knowledge": [
+            {
+              "name": "1. Về năng lực"
+            },
+            {
+              "name": "1.1. Năng lực Sinh học"
+            },
+            {
+              "name": "Thực hiện được dự án hoặc đề tài điều tra một số bệnh do virus (ở người, vật nuôi và cây trồng) gây ra."
+            },
+            {
+              "name": "Tuyên truyền được cách phòng chống một số loại bệnh do virus."
+            },
+            {
+              "name": "1.2. Năng lực chung"
+            },
+            {
+              "name": "Năng lực tự chủ và tự học: Phát triển kĩ năng tự đọc, tự sưu tầm tài liệu, tranh ảnh về các loại virus gây bệnh, động vật trung gian truyền bệnh, con dường lây bệnh, triệu chứng và cách phòng tránh."
+            },
+            {
+              "name": "Năng lực giao tiếp và hợp tác: Thông qua hoạt động thảo luận nhóm, phân chia nhiệm vụ để tiến hành các dự án."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
