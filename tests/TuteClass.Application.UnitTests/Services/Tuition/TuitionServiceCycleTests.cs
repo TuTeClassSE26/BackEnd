@@ -154,6 +154,8 @@ public sealed class TuitionServiceCycleTests
         periods[0].Units.Should().Be(4);
         periods[0].Amount.Should().Be(400000);
         TuitionService.SynchronizeMonthlyCycles(c, periods, new DateTime(2026, 10, 31, 0, 0, 0, DateTimeKind.Utc));
+        periods[0].Status.Should().Be("Draft");
+        TuitionService.SynchronizeMonthlyCycles(c, periods, new DateTime(2026, 10, 31, 17, 0, 0, DateTimeKind.Utc));
         periods[0].Status.Should().Be("Unpaid");
         c.FeeAmount = 250000;
         TuitionService.SynchronizeMonthlyCycles(c, periods, new DateTime(2026, 11, 2, 0, 0, 0, DateTimeKind.Utc));

@@ -2178,11 +2178,13 @@ public sealed class ClassService(
         classEntity.ClassSettings.SessionDurationMinutes = input.Settings.SessionDurationMinutes;
         classEntity.ClassSettings.TuitionCycleMonths = input.Settings.TuitionCycleMonths;
         classEntity.ClassSettings.TuitionStartMonth = input.Settings.TuitionStartMonth;
-        classEntity.ClassSettings.TuitionStartDate = input.FeeType == "Monthly" ? input.Settings.TuitionStartDate : null;
+        var perSessionPricing = input.FeeType == "PerSession";
+        classEntity.ClassSettings.TuitionStartDate = input.FeeType is "Monthly" or "PerSession" ? input.Settings.TuitionStartDate : null;
         classEntity.ClassSettings.TuitionEndDate = input.FeeType == "Monthly" ? input.Settings.TuitionEndDate : null;
         classEntity.ClassSettings.TuitionCycleSessions = input.Settings.TuitionCycleSessions;
-        var perSessionPricing = input.FeeType == "PerSession";
-        if (perSessionPricing && !classEntity.ClassSettings.TuitionPerSessionPricing)
+        if (perSessionPricing && input.Settings.TuitionStartDate is DateOnly periodStart)
+            classEntity.ClassSettings.TuitionEffectiveFrom = DateTime.SpecifyKind(periodStart.ToDateTime(TimeOnly.MinValue).AddHours(-7), DateTimeKind.Utc);
+        else if (perSessionPricing && !classEntity.ClassSettings.TuitionPerSessionPricing)
             classEntity.ClassSettings.TuitionEffectiveFrom = DateTime.SpecifyKind(dateTime.UtcNow.AddHours(7).Date.AddHours(-7), DateTimeKind.Utc);
         classEntity.ClassSettings.TuitionPerSessionPricing = perSessionPricing;
 

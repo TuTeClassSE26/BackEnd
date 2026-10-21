@@ -39,4 +39,6 @@ public sealed class TuitionController(ITuitionService service) : ControllerBase
     public async Task<IActionResult> NotReceived(Guid invoiceId, CancellationToken ct) { await service.ReviewAsync(invoiceId, false, ct); return NoContent(); }
     [HttpPost("{invoiceId:guid}/cash")]
     public async Task<IActionResult> Cash(Guid invoiceId, CancellationToken ct) { await service.ReceiveCashAsync(invoiceId, ct); return NoContent(); }
+    [HttpPut("{invoiceId:guid}/due-date")]
+    public async Task<IActionResult> DueDate(Guid invoiceId, TuitionDueDateRequest input, CancellationToken ct) { await service.ChangeDueDateAsync(invoiceId, input.DueDate, ct); return NoContent(); }
 }

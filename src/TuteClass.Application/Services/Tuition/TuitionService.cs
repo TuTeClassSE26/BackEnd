@@ -253,7 +253,7 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 invoice.UnitAmount = classroom.FeeAmount; invoice.Units = sessions.Count;
                 invoice.Amount = decimal.Round(classroom.FeeAmount * sessions.Count, 0, MidpointRounding.AwayFromZero);
                 if (invoice.Amount > 9999999999m) throw new BadRequestException("Số tiền học phí vượt giới hạn.");
-                if (!final && periodEnd > LocalDate(now).AddDays(1))
+                if (!final && periodEnd > LocalDate(now))
                 {
                     invoice.Status = TuitionInvoiceStatus.Draft;
                     invoice.ReviewDeadline = null;
@@ -332,6 +332,21 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
             invoice.TuitionPayments.Add(payment);
             await repository.AddPaymentAsync(payment, token);
             invoice.Status = "Paid";
+            await unitOfWork.SaveChangesAsync(token);
+        }, ct);
+        var updated = await repository.GetInvoiceAsync(invoiceId, false, ct);
+        if (updated is not null) await NotifyAsync(updated.ClassId, [updated.Student.UserId, updated.Class.Teacher.UserId]);
+    }
+
+    public async Task ChangeDueDateAsync(Guid invoiceId, DateOnly dueDate, CancellationToken ct)
+    {
+        await unitOfWork.ExecuteInTransactionAsync(async token =>
+        {
+            var invoice = await TeacherInvoiceAsync(invoiceId, token);
+            if (invoice.Status != "Unpaid")
+                throw new ConflictException("Chỉ sửa hạn nộp khi khoản đã phát hành và học sinh chưa nộp.");
+            var endOfDay = dueDate.ToDateTime(TimeOnly.MinValue).AddDays(1).AddTicks(-1);
+            invoice.DueDate = DateTime.SpecifyKind(endOfDay.AddHours(-7), DateTimeKind.Utc);
             await unitOfWork.SaveChangesAsync(token);
         }, ct);
         var updated = await repository.GetInvoiceAsync(invoiceId, false, ct);

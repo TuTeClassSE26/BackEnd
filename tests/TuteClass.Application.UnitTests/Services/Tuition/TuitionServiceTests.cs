@@ -219,6 +219,16 @@ public sealed class TuitionServiceTests
     }
 
     [Fact]
+    public async Task UnpaidInvoice_TeacherCanMoveTheDueDate()
+    {
+        var due = new DateOnly(2026, 11, 2);
+        await service.ChangeDueDateAsync(invoice.InvoiceId, due, default);
+        invoice.DueDate.AddHours(7).Date.Should().Be(new DateTime(2026, 11, 2));
+        invoice.Status = "Draft";
+        await FluentActions.Awaiting(() => service.ChangeDueDateAsync(invoice.InvoiceId, due, default)).Should().ThrowAsync<ConflictException>();
+    }
+
+    [Fact]
     public async Task PendingTransfer_CannotBeRecordedAsCash()
     {
         Pending();
