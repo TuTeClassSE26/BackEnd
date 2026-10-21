@@ -14,19 +14,17 @@ using TuteClass.Domain.Entities.Users;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Repositories;
 
+using TuteClass.Application.UnitTests.Services.Assignments;
+
 namespace TuteClass.Application.UnitTests.Services.Tuition;
 
-public sealed class TuitionPostgresTests
+[Collection("anticheat_test")]
+public sealed class TuitionPostgresTests(AntiCheatPostgresFixture fixture)
 {
-    [TuteClass.Application.UnitTests.Services.Subscriptions.PostgresFact]
+    [PostgresFact]
     public async Task ConcurrentAutomaticBillingReportingAndCashCollection_ProduceOnlyOneInvoiceAndActivePayment()
     {
-        var connection = LocalIntegrationSettings.ApplicationConnection;
-        var host = new NpgsqlConnectionStringBuilder(connection).Host;
-        // This integration test must never mutate a remote database.
-        host.Should().BeOneOf("localhost", "127.0.0.1", "::1");
-        var options = new DbContextOptionsBuilder<ApplicationDbContext>().UseNpgsql(connection, o => o.UseVector()).Options;
-        await using var db = new ApplicationDbContext(options);
+        await using var db = fixture.Context();
         (await db.Database.CanConnectAsync()).Should().BeTrue("a connection failure must not be reported as a passing test");
         var suffix = Guid.NewGuid().ToString("N");
         var teacher = new TeacherProfile { BankName = "970436", BankAccountNumber = "0012345678", BankAccountHolderName = "TEST TEACHER",
@@ -34,7 +32,14 @@ public sealed class TuitionPostgresTests
                 RoleId = await db.Roles.Where(r => r.RoleName == "Teacher").Select(r => r.RoleId).SingleAsync() } };
         var student = new StudentProfile { User = new User { Email = $"tuition-student-{suffix}@test.invalid", FullName = "Nguyễn Minh Anh", Provider = "local", Status = "Active",
             RoleId = await db.Roles.Where(r => r.RoleName == "Student").Select(r => r.RoleId).SingleAsync() } };
-        var classroom = new ClassEntity { Teacher = teacher, SubjectId = await db.Subjects.Select(s => s.SubjectId).FirstAsync(),
+        var subject = await db.Subjects.FirstOrDefaultAsync();
+        if (subject is null)
+        {
+            subject = new TuteClass.Domain.Entities.Subjects.Subject { SubjectName = "Test", NormalizedName = $"test-{suffix}", Status = "Active" };
+            db.Subjects.Add(subject);
+            await db.SaveChangesAsync();
+        }
+        var classroom = new ClassEntity { Teacher = teacher, SubjectId = subject.SubjectId,
             ClassName = $"Tuition verification {suffix}", NormalizedClassName = $"TUITION VERIFICATION {suffix}",
             GradeLevel = "University", Status = "Active", FeeType = "Monthly", FeeAmount = 500000,
             ClassSettings = new ClassSettings { TuitionCycleMonths = 1, TuitionStartMonth = 10,
@@ -50,7 +55,7 @@ public sealed class TuitionPostgresTests
             var testTime = new DateTime(2026, 10, 6, 0, 0, 0, DateTimeKind.Utc);
             async Task<bool> Execute(Guid userId, Func<TuitionService, Task> operation)
             {
-                await using var context = new ApplicationDbContext(options);
+                await using var context = fixture.Context();
                 var current = new Mock<ICurrentUser>();
                 current.SetupGet(x => x.IsAuthenticated).Returns(true);
                 current.SetupGet(x => x.UserId).Returns(userId);
