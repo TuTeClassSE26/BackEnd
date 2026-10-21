@@ -463,7 +463,7 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 var sessions = classroom.ClassSessions.Where(s => IsCompletedSession(s, clock.UtcNow)
                     && (s.StartDateTime >= invoice.PeriodStart || invoice == firstInvoice)
                     && s.StartDateTime < invoice.PeriodEnd.AddTicks(invoice.FeeType == "Monthly" ? 0 : 1)
-                    && (!classroom.ClassSettings.TuitionEffectiveFrom.HasValue || s.StartDateTime >= classroom.ClassSettings.TuitionEffectiveFrom.Value)
+                    && (classroom.ClassSettings?.TuitionEffectiveFrom is not DateTime effectiveFrom || s.StartDateTime >= effectiveFrom)
                     && DateOnly.FromDateTime(LocalDate(s.StartDateTime)) >= input.StartDate
                     && (!input.EndDate.HasValue || DateOnly.FromDateTime(LocalDate(s.StartDateTime)) <= input.EndDate))
                     .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
