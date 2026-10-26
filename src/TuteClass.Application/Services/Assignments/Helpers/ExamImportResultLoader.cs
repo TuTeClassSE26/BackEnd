@@ -602,7 +602,9 @@ public static class ExamImportResultLoader
                 OrderIndex = question.OrderIndex,
                 ChoicesJson = JsonSerializer.Serialize(question.Choices, JsonOptions),
                 Explanation = question.Explanation,
-                Rubric = question.Rubric,
+                Rubric = string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase)
+                    ? EssayRubricScoreNormalizer.AlignToQuestionScore(question.Rubric, normalizedScores[i])
+                    : question.Rubric,
                 CreatedAt = now,
                 CreatedByUserId = createdByUserId
             });
