@@ -243,6 +243,44 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task CompletionAcceptsNativeOnlyWithoutSourceRenderRef()
+    {
+        var op = await Generate();
+        var output = Artifact(op, "output.svg", "image/svg+xml", Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"/>"));
+        var revision = await db.Set<ReviewQuestionRevision>().SingleAsync(x => x.QuestionId == op.QuestionId && x.QuestionVersion == op.QuestionVersion);
+        var data = Artifact(op, "data.json", "application/json", Encoding.UTF8.GetBytes("{}"));
+        var verificationReports = new[] { "G7", "G8", "G9" }.Select(g => new
+        {
+            gateId = g, passed = true, verifierVersion = "test-1", op.OperationId, op.QuestionId, op.QuestionVersion,
+            questionSnapshotHash = op.SnapshotHash, op.VisualId, op.VisualVersion, ruleCodes = new[] { "verified" }
+        }).ToArray();
+        var reportRef = Artifact(op, "reports.json", "application/json", JsonSerializer.SerializeToUtf8Bytes(verificationReports, json));
+        var auditRef = Artifact(op, "audit.json", "application/json", JsonSerializer.SerializeToUtf8Bytes(new
+        { op.OperationId, questionSnapshotHash = op.SnapshotHash, rendererVersion = "1", configVersion = "1", sourceRenderHash = (string?)null }, json));
+        var manifest = JsonSerializer.SerializeToElement(new
+        {
+            op.OperationId, op.AssignmentJobId, op.SourceSequence, op.QuestionId, op.QuestionVersion, op.VisualId, op.VisualVersion,
+            questionSnapshotHash = op.SnapshotHash, snapshotHashProfile = op.HashProfile,
+            necessity = "optional", status = "REVIEW_REQUIRED",
+            templateId = "test-template", templateVersion = "1", schemaVersion = 2, rendererVersion = "1", configVersion = "1",
+            problemHash = data.ChecksumSha256, requirementHash = data.ChecksumSha256, specHash = data.ChecksumSha256,
+            inputHash = op.RequestHash, outputHash = output.ChecksumSha256,
+            snapshotRef = JsonSerializer.Deserialize<VisualArtifactRef>(revision.SnapshotRefJson, json),
+            problemRef = data, requirementRef = data, specRef = data, reportRef, auditRef, sourceRenderRef = (VisualArtifactRef?)null, outputRef = output,
+            verificationReports
+        }, json);
+        var manifestRef = Artifact(op, "manifest.json", "application/json", Encoding.UTF8.GetBytes(manifest.GetRawText()));
+        var evt = CopyBinding<VisualCompletedEvent>(Binding(op)) with { Necessity = "optional", Manifest = manifest, ManifestRef = manifestRef };
+
+        await Send("completed", evt);
+        await db.SaveChangesAsync();
+
+        var candidate = await db.Set<VisualCandidate>().SingleOrDefaultAsync(x => x.OperationId == op.OperationId);
+        candidate.Should().NotBeNull();
+        candidate!.Status.Should().Be(StemVisualStatus.Approved);
+    }
+
+    [Fact]
     public async Task CompletionAutoSavesApprovedOutputForStudent()
     {
         var op = await Generate(); var evt = await Completed(op);

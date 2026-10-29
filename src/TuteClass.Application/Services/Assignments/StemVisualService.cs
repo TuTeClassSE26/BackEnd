@@ -403,15 +403,19 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         }
         if (m.TryGetProperty("previewRef", out var preview) && preview.ValueKind != JsonValueKind.Null)
             await ReadCheckedAsync(Parse<VisualArtifactRef>(preview.GetRawText()), "image/svg+xml", o, ct);
-        if (!m.TryGetProperty("sourceRenderRef", out var source) || source.ValueKind != JsonValueKind.Object)
-            throw new ExamImportEventContractException("TikZ source audit artifact required.");
-        var sourceRef = Parse<VisualArtifactRef>(source.GetRawText());
-        await ReadCheckedAsync(sourceRef, "application/x-tex", o, ct);
+        VisualArtifactRef? sourceRef = null;
+        if (m.TryGetProperty("sourceRenderRef", out var source) && source.ValueKind == JsonValueKind.Object)
+        {
+            sourceRef = Parse<VisualArtifactRef>(source.GetRawText());
+            await ReadCheckedAsync(sourceRef, "application/x-tex", o, ct);
+        }
         var auditRef = Parse<VisualArtifactRef>(m.GetProperty("auditRef").GetRawText());
         using var audit = JsonDocument.Parse(await ReadCheckedAsync(auditRef, "application/json", o, ct));
+        var expectedSourceHash = sourceRef?.ChecksumSha256;
+        var actualSourceHash = StemSnapshotProfile.String(audit.RootElement, "sourceRenderHash");
         if (StemSnapshotProfile.String(audit.RootElement, "operationId") != o.OperationId.ToString()
             || StemSnapshotProfile.String(audit.RootElement, "questionSnapshotHash") != o.SnapshotHash
-            || StemSnapshotProfile.String(audit.RootElement, "sourceRenderHash") != sourceRef.ChecksumSha256
+            || actualSourceHash != expectedSourceHash
             || StemSnapshotProfile.String(audit.RootElement, "rendererVersion") != configuration.RootElement.GetProperty("rendererVersion").GetString()
             || StemSnapshotProfile.String(audit.RootElement, "configVersion") != configuration.RootElement.GetProperty("configVersion").GetString())
             throw new ExamImportEventContractException("Source/audit/config binding mismatch.");

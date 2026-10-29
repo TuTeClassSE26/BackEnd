@@ -213,8 +213,7 @@ public static class AssignmentGenerationResultMapper
                 explanation = sampleFromBarem;
             }
 
-            var rubricFinalAnswer = !string.IsNullOrWhiteSpace(explanation) ? explanation! : finalAnswer;
-            rubric = BuildRubricJson(stem, rubricFinalAnswer, methodElement, pitfalls, strategySteps);
+            rubric = BuildRubricJson(stem, finalAnswer, methodElement, pitfalls, strategySteps);
             if (string.IsNullOrWhiteSpace(explanation)
                 && methodElement.ValueKind == JsonValueKind.Object)
             {

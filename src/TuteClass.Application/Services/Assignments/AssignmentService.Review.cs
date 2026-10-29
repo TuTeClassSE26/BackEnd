@@ -383,6 +383,8 @@ public sealed partial class AssignmentService
             if (correctionByQuestionId.TryGetValue(question.QuestionId, out var existing))
             {
                 existing.Score = newScore;
+                if (string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+                    existing.Rubric = EssayRubricScoreNormalizer.AlignToQuestionScore(existing.Rubric, newScore);
 
                 examImportJobRepository.UpdateCorrection(existing);
                 continue;

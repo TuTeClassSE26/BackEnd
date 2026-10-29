@@ -100,7 +100,7 @@ public sealed class AssignmentGenerationResultMapperTests
         Assert.DoesNotContain("\\n\\n", result.Questions[2].Explanation);
         using var rubricDoc = JsonDocument.Parse(result.Questions[2].Rubric!);
         Assert.Equal(
-            result.Questions[2].Explanation,
+            "a) x=1\n\nb) Sai key ngắn",
             rubricDoc.RootElement.GetProperty("finalAnswer").GetString());
         Assert.Empty(result.Questions[0].ReviewIssues!);
         Assert.Empty(result.Questions[2].ReviewIssues!);
