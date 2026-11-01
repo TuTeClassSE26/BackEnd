@@ -134,7 +134,8 @@ public sealed class ExamImportServiceTests
             "Đề thi giữa kỳ Toán 10",
             subjectId,
             gradeLevel,
-            sessionId);
+            sessionId,
+            Guid.NewGuid());
 
         // Act
         var result = await _service.UploadExamImportAsync(input);
@@ -241,7 +242,8 @@ public sealed class ExamImportServiceTests
             "Đề thi giữa kỳ Toán 10",
             subjectId,
             gradeLevel,
-            sessionId);
+            sessionId,
+            Guid.NewGuid());
 
         // Act
         var result = await _service.UploadExamImportAsync(input);
@@ -309,7 +311,8 @@ public sealed class ExamImportServiceTests
             "Đề thi",
             subjectId,
             gradeLevel,
-            sessionId);
+            sessionId,
+            Guid.NewGuid());
 
         // Act
         var act = () => _service.UploadExamImportAsync(input);
@@ -781,7 +784,8 @@ public sealed class ExamImportServiceTests
             "Math Exam",
             subjectId,
             ClassGradeLevels.Grade10,
-            sessionId);
+            sessionId,
+            Guid.NewGuid());
 
         var result = await _service.UploadExamImportAsync(input);
 
@@ -921,7 +925,8 @@ public sealed class ExamImportServiceTests
             "Đề thi giữa kỳ Toán 10",
             subjectId,
             gradeLevel,
-            sessionId);
+            sessionId,
+            Guid.NewGuid());
 
         var act = () => _service.UploadExamImportAsync(input);
 
@@ -987,7 +992,8 @@ public sealed class ExamImportServiceTests
             "Math Exam",
             subjectId,
             ClassGradeLevels.Grade10,
-            sessionId);
+            sessionId,
+            Guid.NewGuid());
 
         var result = await _service.UploadExamImportAsync(input);
 
@@ -1323,6 +1329,7 @@ public sealed class ExamImportServiceTests
             "Exam Name",
             Guid.NewGuid(),
             "Grade10",
+            Guid.NewGuid(),
             Guid.NewGuid());
     }
 }

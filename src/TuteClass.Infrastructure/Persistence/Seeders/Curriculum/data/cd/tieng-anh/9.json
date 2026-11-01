@@ -11,7 +11,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -35,7 +38,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -43,7 +47,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -51,7 +56,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -59,7 +65,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -67,7 +74,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -75,7 +83,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -88,7 +97,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -96,7 +106,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -104,7 +115,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -112,7 +124,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -120,7 +133,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -128,7 +142,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -136,7 +151,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -144,7 +160,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -152,7 +169,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -165,7 +183,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -173,7 +192,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -181,7 +201,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -189,7 +210,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -197,7 +219,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -205,7 +228,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -213,7 +237,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -221,7 +246,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -229,7 +255,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -242,7 +269,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -250,7 +278,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -258,7 +287,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -266,7 +296,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -274,7 +305,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -282,7 +314,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -290,7 +323,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -298,7 +332,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -306,7 +341,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -319,7 +355,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -327,7 +364,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -335,7 +373,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -343,7 +382,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -351,7 +391,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -359,7 +400,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -367,7 +409,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -375,7 +418,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -383,7 +427,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -396,7 +441,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -404,7 +450,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -412,7 +459,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -420,7 +468,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -428,7 +477,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -436,7 +486,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -444,7 +495,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -452,7 +504,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -460,7 +513,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -473,7 +527,8 @@
           "name": "Review Game",
           "knowledge": [
             {
-              "name": "Review Game"
+              "name": "Review Game",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -486,7 +541,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -494,7 +550,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -502,7 +559,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -510,7 +568,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -518,7 +577,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -526,7 +586,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -534,7 +595,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -542,7 +604,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -550,7 +613,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -563,7 +627,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -571,7 +636,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -579,7 +645,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -587,7 +654,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -595,7 +663,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -603,7 +672,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -611,7 +681,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -619,7 +690,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -627,7 +699,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -640,7 +713,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -648,7 +722,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -656,7 +731,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -664,7 +740,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -672,7 +749,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -680,7 +758,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -688,7 +767,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -696,7 +776,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -704,7 +785,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -717,7 +799,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -725,7 +808,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -733,7 +817,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -741,7 +826,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -749,7 +835,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -757,7 +844,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -765,7 +853,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -773,7 +862,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -781,7 +871,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -794,7 +885,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -802,7 +894,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -810,7 +903,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -818,7 +912,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -826,7 +921,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -834,7 +930,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -842,7 +939,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -850,7 +948,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -858,7 +957,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -871,7 +971,8 @@
           "name": "Preview",
           "knowledge": [
             {
-              "name": "Preview"
+              "name": "Preview",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -879,7 +980,8 @@
           "name": "Language Focus",
           "knowledge": [
             {
-              "name": "Language Focus"
+              "name": "Language Focus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -887,7 +989,8 @@
           "name": "The real world",
           "knowledge": [
             {
-              "name": "The real world"
+              "name": "The real world",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -895,7 +998,8 @@
           "name": "Pronunciation",
           "knowledge": [
             {
-              "name": "Pronunciation"
+              "name": "Pronunciation",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -903,7 +1007,8 @@
           "name": "Communication",
           "knowledge": [
             {
-              "name": "Communication"
+              "name": "Communication",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -911,7 +1016,8 @@
           "name": "Reading",
           "knowledge": [
             {
-              "name": "Reading"
+              "name": "Reading",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -919,7 +1025,8 @@
           "name": "Comprehension",
           "knowledge": [
             {
-              "name": "Comprehension"
+              "name": "Comprehension",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -927,7 +1034,8 @@
           "name": "Project",
           "knowledge": [
             {
-              "name": "Project"
+              "name": "Project",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -935,7 +1043,8 @@
           "name": "Writing",
           "knowledge": [
             {
-              "name": "Writing"
+              "name": "Writing",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -948,7 +1057,8 @@
           "name": "Review Game",
           "knowledge": [
             {
-              "name": "Review Game"
+              "name": "Review Game",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -961,7 +1071,8 @@
           "name": "Communication activities",
           "knowledge": [
             {
-              "name": "Communication activities"
+              "name": "Communication activities",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -974,7 +1085,8 @@
           "name": "Robot Games",
           "knowledge": [
             {
-              "name": "Robot Games"
+              "name": "Robot Games",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -982,7 +1094,8 @@
           "name": "Life rolls on",
           "knowledge": [
             {
-              "name": "Life rolls on"
+              "name": "Life rolls on",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -990,7 +1103,8 @@
           "name": "Eco-fuel Africa",
           "knowledge": [
             {
-              "name": "Eco-fuel Africa"
+              "name": "Eco-fuel Africa",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -998,7 +1112,8 @@
           "name": "Animal portraits",
           "knowledge": [
             {
-              "name": "Animal portraits"
+              "name": "Animal portraits",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1006,7 +1121,8 @@
           "name": "Mountain river cave",
           "knowledge": [
             {
-              "name": "Mountain river cave"
+              "name": "Mountain river cave",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1014,7 +1130,8 @@
           "name": "Saving our reefs",
           "knowledge": [
             {
-              "name": "Saving our reefs"
+              "name": "Saving our reefs",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1022,7 +1139,8 @@
           "name": "Tutankhamun",
           "knowledge": [
             {
-              "name": "Tutankhamun"
+              "name": "Tutankhamun",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1030,7 +1148,8 @@
           "name": "Green museum",
           "knowledge": [
             {
-              "name": "Green museum"
+              "name": "Green museum",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1038,7 +1157,8 @@
           "name": "Walk of Fame",
           "knowledge": [
             {
-              "name": "Walk of Fame"
+              "name": "Walk of Fame",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1046,7 +1166,8 @@
           "name": "RoboBees",
           "knowledge": [
             {
-              "name": "RoboBees"
+              "name": "RoboBees",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1054,7 +1175,8 @@
           "name": "Test of Characters",
           "knowledge": [
             {
-              "name": "Test of Characters"
+              "name": "Test of Characters",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1062,7 +1184,8 @@
           "name": "Space Food",
           "knowledge": [
             {
-              "name": "Space Food"
+              "name": "Space Food",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1075,7 +1198,8 @@
           "name": "Irregular past tense verbs",
           "knowledge": [
             {
-              "name": "Irregular past tense verbs"
+              "name": "Irregular past tense verbs",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1088,7 +1212,8 @@
           "name": "Language notes",
           "knowledge": [
             {
-              "name": "Language notes"
+              "name": "Language notes",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1101,7 +1226,8 @@
           "name": "Glossary",
           "knowledge": [
             {
-              "name": "Glossary"
+              "name": "Glossary",
+              "cognitiveLevel": null
             }
           ]
         }

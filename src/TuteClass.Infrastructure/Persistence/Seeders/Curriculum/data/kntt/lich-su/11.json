@@ -11,13 +11,16 @@
           "name": "Bài 1: Một số vấn đề chung về cách mạng tư sản",
           "knowledge": [
             {
-              "name": "Trình bày được tiền đề của các cuộc cách mạng tư sản về kinh tế, chính trị xã hội tư tưởng."
+              "name": "Trình bày được tiền đề của các cuộc cách mạng tư sản về kinh tế, chính trị xã hội tư tưởng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được mục tiêu, nhiệm vụ, giai cấp lãnh đạo động lực của các cuộc cách mạng tư sản."
+              "name": "Phân tích được mục tiêu, nhiệm vụ, giai cấp lãnh đạo động lực của các cuộc cách mạng tư sản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được kết quả, ý nghĩa của các cuộc cách mạng tư sản."
+              "name": "Trình bày được kết quả, ý nghĩa của các cuộc cách mạng tư sản.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -25,16 +28,20 @@
           "name": "Bài 2: Sự xác lập và phát triển của chủ nghĩa tư bản",
           "knowledge": [
             {
-              "name": "Trình bày được sự xác lập của chủ nghĩa tư bản ở Châu Âu và Bắc Mỹ."
+              "name": "Trình bày được sự xác lập của chủ nghĩa tư bản ở Châu Âu và Bắc Mỹ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được quá trình mở rộng xâm lược thuộc địa và phát triển của chủ nghĩa tư bản"
+              "name": "Trình bày được quá trình mở rộng xâm lược thuộc địa và phát triển của chủ nghĩa tư bản",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được sự phát triển của chủ nghĩa tư bản từ tự do cạnh tranh sang độc quyền - - Nêu được khái niệm, tiềm năng và thách thức của chủ nghĩa tư bản hiện đại"
+              "name": "Trình bày được sự phát triển của chủ nghĩa tư bản từ tự do cạnh tranh sang độc quyền - - Nêu được khái niệm, tiềm năng và thách thức của chủ nghĩa tư bản hiện đại",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Có nhận thức đúng đắn về tiềm năng và những hạn chế của chủ nghĩa tư bản. Vận dụng được những hiểu biết với lịch sử chủ nghĩa tư bản để giải thích những vấn đề thời sự của xã hội tư bản hiện nay."
+              "name": "Có nhận thức đúng đắn về tiềm năng và những hạn chế của chủ nghĩa tư bản. Vận dụng được những hiểu biết với lịch sử chủ nghĩa tư bản để giải thích những vấn đề thời sự của xã hội tư bản hiện nay.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -47,10 +54,12 @@
           "name": "Bài 3: Sự hình thành Liên bang Cộng hòa xã hội chủ nghĩa Xô Viết",
           "knowledge": [
             {
-              "name": "Trình bày được quá trình hình thành Liên bang Cộng hòa xã hội chủ nghĩa Xô viết"
+              "name": "Trình bày được quá trình hình thành Liên bang Cộng hòa xã hội chủ nghĩa Xô viết",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được ý nghĩa sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết"
+              "name": "Phân tích được ý nghĩa sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -58,13 +67,16 @@
           "name": "Bài 4: Sự phát triển của chủ nghĩa xã hội từ sau chiến tranh thế giới thứ hai đến nay",
           "knowledge": [
             {
-              "name": "Nêu được nét chính về chủ nghĩa xã hội từ năm 1991 đến nay."
+              "name": "Nêu được nét chính về chủ nghĩa xã hội từ năm 1991 đến nay.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được những thành tựu chính và ý nghĩa của công cuộc cải cách mở của của Trung Quốc."
+              "name": "Nêu được những thành tựu chính và ý nghĩa của công cuộc cải cách mở của của Trung Quốc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Có ý thức trân trọng những thành tựu giá trị của chủ nghĩa xã hội sẵn sàng tham gia đóng góp vào công cuộc xây dựng chủ nghĩa xã hội ở Việt Nam"
+              "name": "Có ý thức trân trọng những thành tựu giá trị của chủ nghĩa xã hội sẵn sàng tham gia đóng góp vào công cuộc xây dựng chủ nghĩa xã hội ở Việt Nam",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -77,13 +89,16 @@
           "name": "Bài 5: Quá trình xâm lược và cai trị của chủ nghĩa thực dân ở Đông Nam Á",
           "knowledge": [
             {
-              "name": "Trình bày được quá trình các nước thực dân phương Tây xâm lược và thiết lập nền thống trị ở Đông Nam Á (Đông Nam Á hải đảo và Đông Nam Á lục địa)."
+              "name": "Trình bày được quá trình các nước thực dân phương Tây xâm lược và thiết lập nền thống trị ở Đông Nam Á (Đông Nam Á hải đảo và Đông Nam Á lục địa).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được công cuộc cải cách ở Xiêm."
+              "name": "Trình bày được công cuộc cải cách ở Xiêm.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được vì sao Xiêm là nước duy nhất ở Đông Nam Á không trở thành thuộc địa của thực dân phương Tây."
+              "name": "Giải thích được vì sao Xiêm là nước duy nhất ở Đông Nam Á không trở thành thuộc địa của thực dân phương Tây.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -91,19 +106,24 @@
           "name": "Bài 6: Hành trình đi đến độc lập dân tộc ở Đông Nam Á",
           "knowledge": [
             {
-              "name": "Tóm tắt được nét chính về cuộc đấu tranh chống thực dân xâm lược ở một số nước Đông Nam Á hải đảo (In-đô-nê-xi-a, Phi-lip-pin) và Đông Nam Á lục địa (Mi-an-ma, ba nước Đông Dương)."
+              "name": "Tóm tắt được nét chính về cuộc đấu tranh chống thực dân xâm lược ở một số nước Đông Nam Á hải đảo (In-đô-nê-xi-a, Phi-lip-pin) và Đông Nam Á lục địa (Mi-an-ma, ba nước Đông Dương).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được các giai đoạn phát triển của cuộc đấu tranh giành độc lập dân tộc ở Đông Nam Á."
+              "name": "Nêu được các giai đoạn phát triển của cuộc đấu tranh giành độc lập dân tộc ở Đông Nam Á.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được những ảnh hưởng của chế độ thực dân đối với các thuộc da. Liên hệ với thực tế ở Việt Nam."
+              "name": "Nêu được những ảnh hưởng của chế độ thực dân đối với các thuộc da. Liên hệ với thực tế ở Việt Nam.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tóm tắt được nét chính về qua trình tái thiết và phát triển ở Đông Nam Á."
+              "name": "Tóm tắt được nét chính về qua trình tái thiết và phát triển ở Đông Nam Á.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Có ý thức trân trọng những thành quả đấu tranh giành độc lập và phát triển của các dân tộc ở Đông Nam Á hiện nay."
+              "name": "Có ý thức trân trọng những thành quả đấu tranh giành độc lập và phát triển của các dân tộc ở Đông Nam Á hiện nay.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -116,23 +136,29 @@
           "name": "Bài 7: Khái quát về chiến tranh bảo vệ tổ quốc trong lịch sử Việt Nam",
           "knowledge": [
             {
-              "name": "Nêu được vị trí địa lí chiến lược của Việt Nam."
+              "name": "Nêu được vị trí địa lí chiến lược của Việt Nam.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được vai trò, ý nghĩa của chiến tranh bảo sẽ Tổ quốc trong lịch sử Việt Nam."
+              "name": "Phân tích được vai trò, ý nghĩa của chiến tranh bảo sẽ Tổ quốc trong lịch sử Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết cách sưu tầm và sử dụng tư liệu lịch sử để tìm hiểu về các cuộc kháng chiến thắng lợi tiêu biểu của Việt Nam. Trình bày được nội dung chính của các cuộc kháng chiến thắng lợi tiêu biểu và những cuộc kháng chiến không thành công của Việt Nam về thờ…",
-              "requirement": "Biết cách sưu tầm và sử dụng tư liệu lịch sử để tìm hiểu về các cuộc kháng chiến thắng lợi tiêu biểu của Việt Nam. Trình bày được nội dung chính của các cuộc kháng chiến thắng lợi tiêu biểu và những cuộc kháng chiến không thành công của Việt Nam về thời gian, địa điểm, đối tượng xâm lược, những trận đánh lớn, kết quả."
+              "requirement": "Biết cách sưu tầm và sử dụng tư liệu lịch sử để tìm hiểu về các cuộc kháng chiến thắng lợi tiêu biểu của Việt Nam. Trình bày được nội dung chính của các cuộc kháng chiến thắng lợi tiêu biểu và những cuộc kháng chiến không thành công của Việt Nam về thời gian, địa điểm, đối tượng xâm lược, những trận đánh lớn, kết quả.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được nguyên nhân chính dẫn đến thắng lợi của các cuộc kháng chiến chống xâm lược và nguyên nhân không thành công của một số cuộc kháng chiến trong lịch sử."
+              "name": "Giải thích được nguyên nhân chính dẫn đến thắng lợi của các cuộc kháng chiến chống xâm lược và nguyên nhân không thành công của một số cuộc kháng chiến trong lịch sử.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng kiến thức đã học rút ra được những bài học lịch sử cơ bản từ lịch sử chống ngoại xâm cứu dân tộc Việt Nam, nhận thức được giá trị của các bài học lịch sử đối với sự nghiệp xây dựng và bảo vệ Tổ quốc hiện nay."
+              "name": "Vận dụng kiến thức đã học rút ra được những bài học lịch sử cơ bản từ lịch sử chống ngoại xâm cứu dân tộc Việt Nam, nhận thức được giá trị của các bài học lịch sử đối với sự nghiệp xây dựng và bảo vệ Tổ quốc hiện nay.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Có ý thức trân trọng, tự hào về truyền thống đấu tranh bảo vệ xây dựng đất nước của dân tộc Việt Nam sẵn sàng tham gia công tác đền ơn đáp nghĩa ở địa phương và đóng góp xây dựng bảo vệ Tổ quốc."
+              "name": "Có ý thức trân trọng, tự hào về truyền thống đấu tranh bảo vệ xây dựng đất nước của dân tộc Việt Nam sẵn sàng tham gia công tác đền ơn đáp nghĩa ở địa phương và đóng góp xây dựng bảo vệ Tổ quốc.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -140,22 +166,28 @@
           "name": "Bài 8: Một số cuộc khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam",
           "knowledge": [
             {
-              "name": "Trình bày được nội dung chính và ý nghĩa của các cuộc khởi nghĩa tiêu biểu trong thời kỳ Bắc thuộc."
+              "name": "Trình bày được nội dung chính và ý nghĩa của các cuộc khởi nghĩa tiêu biểu trong thời kỳ Bắc thuộc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được bối cảnh lịch sử diễn biến chính và ý nghĩa của khởi nghĩa Lam Sơn."
+              "name": "Nêu được bối cảnh lịch sử diễn biến chính và ý nghĩa của khởi nghĩa Lam Sơn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách sưu tầm và sử dụng tư liệu lịch sử, trình bày được bối cảnh lịch sử, những diễn biến chính và ý nghĩa của phong trào Tây Sơn."
+              "name": "Biết cách sưu tầm và sử dụng tư liệu lịch sử, trình bày được bối cảnh lịch sử, những diễn biến chính và ý nghĩa của phong trào Tây Sơn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Rút ra được những bài học lịch sử chính của các cuộc khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam về quá trình vận động tập hợp quần chúng nhân dân tham gia, vai trò của khối đại đoàn kết dân tộc, nghệ thuật quân sự."
+              "name": "Rút ra được những bài học lịch sử chính của các cuộc khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam về quá trình vận động tập hợp quần chúng nhân dân tham gia, vai trò của khối đại đoàn kết dân tộc, nghệ thuật quân sự.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được các bài học lịch sử đối với sự nghiệp xây dựng và bảo vệ Tổ quốc hiện nay."
+              "name": "Nêu được các bài học lịch sử đối với sự nghiệp xây dựng và bảo vệ Tổ quốc hiện nay.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tự hào về truyền thống đấu tranh bất khuất của dân tộc Việt Nam trong lịch sử sẵn sàng tham gia đóng góp vào sự nghiệp xây dựng và bảo vệ Tổ quốc."
+              "name": "Tự hào về truyền thống đấu tranh bất khuất của dân tộc Việt Nam trong lịch sử sẵn sàng tham gia đóng góp vào sự nghiệp xây dựng và bảo vệ Tổ quốc.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -168,10 +200,12 @@
           "name": "Bài 9: Cuộc cách mạng của Hồ Quý Ly và Triều Hồ (đầu thế kỉ XV)",
           "knowledge": [
             {
-              "name": "Trình bày được bối cảnh lịch sử, nội dung, kết quả và ý nghĩa cuộc cải cách của Hồ Qúy Ly và triều Hồ"
+              "name": "Trình bày được bối cảnh lịch sử, nội dung, kết quả và ý nghĩa cuộc cải cách của Hồ Qúy Ly và triều Hồ",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Có ý thức trân trọng giá trị cuộc cải cách của Hồ Quý Ly và Triều Hồ"
+              "name": "Có ý thức trân trọng giá trị cuộc cải cách của Hồ Quý Ly và Triều Hồ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -179,10 +213,12 @@
           "name": "Bài 10: Cuộc cải cách của Lê Thánh Tông (thế kỉ XV)",
           "knowledge": [
             {
-              "name": "Trình bày được bối cảnh lịch sử, nội dung, kết quả, ý nghĩa cuộc cải cách của Lê Thành Tông"
+              "name": "Trình bày được bối cảnh lịch sử, nội dung, kết quả, ý nghĩa cuộc cải cách của Lê Thành Tông",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Có ý thức trân trọng giá trị cuộc cải cách của Lê Thánh Tông"
+              "name": "Có ý thức trân trọng giá trị cuộc cải cách của Lê Thánh Tông",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -190,7 +226,8 @@
           "name": "Bài 11: Cuộc cải cách của Minh Mạng (nửa đầu thế kỉ XIX)",
           "knowledge": [
             {
-              "name": "Trình bày được bối cảnh lịch sử, nội dung kết quả ý nghĩa cuộc cải cách Minh Mạng"
+              "name": "Trình bày được bối cảnh lịch sử, nội dung kết quả ý nghĩa cuộc cải cách Minh Mạng",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -203,16 +240,20 @@
           "name": "Bài 12: Vị trí và tầm quan trọng của Biển Đông",
           "knowledge": [
             {
-              "name": "Xác định được vị trí của Biên Đông trên bản đồ"
+              "name": "Xác định được vị trí của Biên Đông trên bản đồ",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được tầm quan trọng chiến lược của Biển Đông và giao thông biển, vị trí chiến lược, nguồn tài nguyên thiên thiên biển."
+              "name": "Giải thích được tầm quan trọng chiến lược của Biển Đông và giao thông biển, vị trí chiến lược, nguồn tài nguyên thiên thiên biển.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định được vị trí các đảo và quần đảo Biển Đông trên bản đồ"
+              "name": "Xác định được vị trí các đảo và quần đảo Biển Đông trên bản đồ",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được tầm quan trọng chiến lược của các đảo và quần đảo ở Biển Đông"
+              "name": "Giải thích được tầm quan trọng chiến lược của các đảo và quần đảo ở Biển Đông",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -220,19 +261,24 @@
           "name": "Bài 13: Việt Nam và Biển Đông",
           "knowledge": [
             {
-              "name": "Nêu được tầm quan trọng chiến lược của Biển Đông đối với Việt Nam về quốc phòng an ninh, về phát triển các ngành kinh tế trọng điểm."
+              "name": "Nêu được tầm quan trọng chiến lược của Biển Đông đối với Việt Nam về quốc phòng an ninh, về phát triển các ngành kinh tế trọng điểm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được Việt Nam là Nhà nước đầu tiên xác lập chủ quyền và quản lí liên tục đối với quần đảo Hoàng Sa và quần đảo Trường Sa trong lịch sử"
+              "name": "Nêu được Việt Nam là Nhà nước đầu tiên xác lập chủ quyền và quản lí liên tục đối với quần đảo Hoàng Sa và quần đảo Trường Sa trong lịch sử",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được nét chính về cuộc đấu tranh bảo vệ và thực thi chủ quyền các quyền và tính hợp pháp của Việt Nam ở Biển đông"
+              "name": "Trình bày được nét chính về cuộc đấu tranh bảo vệ và thực thi chủ quyền các quyền và tính hợp pháp của Việt Nam ở Biển đông",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được chủ trương của Việt Nam giải quyết các tranh chấp ở Biển Đông bằng biện pháp hòa bình"
+              "name": "Nêu được chủ trương của Việt Nam giải quyết các tranh chấp ở Biển Đông bằng biện pháp hòa bình",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trân trọng những thành quả đấu tranh bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông trong lịch sử sẵn sàng tham gia đóng góp vào cuộc đấu tranh bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Nhà nước Việt Nam"
+              "name": "Trân trọng những thành quả đấu tranh bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông trong lịch sử sẵn sàng tham gia đóng góp vào cuộc đấu tranh bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Nhà nước Việt Nam",
+              "cognitiveLevel": null
             }
           ]
         }

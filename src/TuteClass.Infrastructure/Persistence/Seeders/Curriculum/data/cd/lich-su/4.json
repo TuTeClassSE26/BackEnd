@@ -11,10 +11,12 @@
           "name": "Bài 1: Làm quen với phương tiện học tập môn Lịch sử và Địa lí",
           "knowledge": [
             {
-              "name": "Kể được tên một số phương tiện hỗ trợ học tập môn Lịch sử và Địa lí: bản đồ, lược đồ, biểu đồ, tranh ảnh, hiện vật,…"
+              "name": "Kể được tên một số phương tiện hỗ trợ học tập môn Lịch sử và Địa lí: bản đồ, lược đồ, biểu đồ, tranh ảnh, hiện vật,…",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng được một số phương tiện hỗ trợ vào học tập môn Lịch sử, Địa lí."
+              "name": "Sử dụng được một số phương tiện hỗ trợ vào học tập môn Lịch sử, Địa lí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

@@ -11,10 +11,12 @@
           "name": "Bài 1: Nguyên tử",
           "knowledge": [
             {
-              "name": "Trình bày được mô hình nguyên tử Rutherford - Bohr"
+              "name": "Trình bày được mô hình nguyên tử Rutherford - Bohr",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được khối lượng của nguyên tử theo đơn vị quốc tế amu (đơn vị khối lượng nguyên tử)"
+              "name": "Nêu được khối lượng của nguyên tử theo đơn vị quốc tế amu (đơn vị khối lượng nguyên tử)",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -22,10 +24,12 @@
           "name": "Bài 2: Nguyên tố hóa học",
           "knowledge": [
             {
-              "name": "Phát biểu được khái niệm về nguyên tố hóa học và kí hiệu nguyên tố hóa học."
+              "name": "Phát biểu được khái niệm về nguyên tố hóa học và kí hiệu nguyên tố hóa học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được kí hiệu hóa học và đọc được tên của 20 nguyên tố hóa học đầu tiên."
+              "name": "Viết được kí hiệu hóa học và đọc được tên của 20 nguyên tố hóa học đầu tiên.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -38,13 +42,16 @@
           "name": "Bài 3: Sơ lược về bảng tuần hoàn các nguyên tố hóa học",
           "knowledge": [
             {
-              "name": "Nêu được nguyên tắc xây dựng bảng tuần hoàn các nguyên tố hoá học."
+              "name": "Nêu được nguyên tắc xây dựng bảng tuần hoàn các nguyên tố hoá học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được cấu tạo bảng tuần hoàn gồm: ô nguyên tố, nhóm, chu kì."
+              "name": "Mô tả được cấu tạo bảng tuần hoàn gồm: ô nguyên tố, nhóm, chu kì.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng bảng tuần hoàn để chỉ ra các nhóm nguyên tố/ nguyên tố kim loại, các nhóm nguyên tố/ nguyên tố phi kim, nhóm nguyên tố khí hiếm trong bảng tuần hoàn."
+              "name": "Sử dụng bảng tuần hoàn để chỉ ra các nhóm nguyên tố/ nguyên tố kim loại, các nhóm nguyên tố/ nguyên tố phi kim, nhóm nguyên tố khí hiếm trong bảng tuần hoàn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -52,7 +59,8 @@
           "name": "Bài tập Chủ đề 1, 2",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập Chủ đề 1, 2."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập Chủ đề 1, 2.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -65,13 +73,16 @@
           "name": "Bài 4: Phân tử, đơn chất, hợp chất",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm phân tử, đơn chất, hợp chất."
+              "name": "Nêu được khái niệm phân tử, đơn chất, hợp chất.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đưa ra được một số ví dụ về đơn chất, hợp chất."
+              "name": "Đưa ra được một số ví dụ về đơn chất, hợp chất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính được khối lượng phân tử theo đơn vị amu."
+              "name": "Tính được khối lượng phân tử theo đơn vị amu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -79,16 +90,20 @@
           "name": "Bài 5: Giới thiệu về liên kết hóa học",
           "knowledge": [
             {
-              "name": "Nêu được mô hình sắp xếp electron trong vỏ nguyên tử của một số nguyên tố khí hiếm."
+              "name": "Nêu được mô hình sắp xếp electron trong vỏ nguyên tử của một số nguyên tố khí hiếm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được sự hình thành liên kết ion theo nguyên tắc cho và nhận electron để tạo ra ion có lớp electron ngoài cùng của nguyên tử nguyên tố khí hiếm (áp dụng cho các phân tử đơn giản như sodium chloride, magnesium oxide…)."
+              "name": "Nêu được sự hình thành liên kết ion theo nguyên tắc cho và nhận electron để tạo ra ion có lớp electron ngoài cùng của nguyên tử nguyên tố khí hiếm (áp dụng cho các phân tử đơn giản như sodium chloride, magnesium oxide…).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được sự hình thành liên kết cộng hóa trị theo nguyên tắc dùng chung electron để tạo ra lớp electron ngoài cùng của nguyên tử nguyên tố khí hiếm (ammonia, nước, carbon dioxide, nitrogen …)."
+              "name": "Nêu được sự hình thành liên kết cộng hóa trị theo nguyên tắc dùng chung electron để tạo ra lớp electron ngoài cùng của nguyên tử nguyên tố khí hiếm (ammonia, nước, carbon dioxide, nitrogen …).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chỉ ra được sự khác nhau về một số tính chất của chất ion và chất cộng hóa trị."
+              "name": "Chỉ ra được sự khác nhau về một số tính chất của chất ion và chất cộng hóa trị.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -96,19 +111,24 @@
           "name": "Bài 6: Hóa trị, công thức hóa học",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm về hoá trị (cho chất cộng hoá trị), cách viết công thức hoá học."
+              "name": "Trình bày được khái niệm về hoá trị (cho chất cộng hoá trị), cách viết công thức hoá học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết được công thức hoá học của một số chất và hợp chất đơn giản thông dụng."
+              "name": "Viết được công thức hoá học của một số chất và hợp chất đơn giản thông dụng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được mối liên hệ giữa hoá trị của nguyên tố với công thức hoá học."
+              "name": "Nêu được mối liên hệ giữa hoá trị của nguyên tố với công thức hoá học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được phần trăm (%) nguyên tố trong hợp chất khi biết công thức hoá học của hợp chất."
+              "name": "Tính được phần trăm (%) nguyên tố trong hợp chất khi biết công thức hoá học của hợp chất.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được công thức hoá học của hợp chất dựa vào phần trăm (%) nguyên tố và khối lượng phân tử."
+              "name": "Xác định được công thức hoá học của hợp chất dựa vào phần trăm (%) nguyên tố và khối lượng phân tử.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -116,7 +136,8 @@
           "name": "Bài tập Chủ đề 3",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập Chủ đề 3."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập Chủ đề 3.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

@@ -11,37 +11,48 @@
           "name": "Bài 1: Vị trí địa lí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học Lịch sử và Địa lí:"
+              "name": "Nhận thức khoa học Lịch sử và Địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Trình bày được đặc điểm vị trí địa lí, phạm vi lãnh thổ của Việt Nam."
+              "name": "+ Trình bày được đặc điểm vị trí địa lí, phạm vi lãnh thổ của Việt Nam.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Kể được tên một số đơn vị hành chính ở Việt Nam."
+              "name": "+ Kể được tên một số đơn vị hành chính ở Việt Nam.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nêu được ý nghĩa của Quốc kì, Quốc huy, Quốc ca của Việt Nam."
+              "name": "+ Nêu được ý nghĩa của Quốc kì, Quốc huy, Quốc ca của Việt Nam.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tìm hiểu lịch sử và địa lí:"
+              "name": "Tìm hiểu lịch sử và địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tìm, tra cứu hoặc sưu tầm thông tin cơ bản về ý nghĩa Quốc kì, Quốc huy, Quốc ca của Việt Nam."
+              "name": "+ Tìm, tra cứu hoặc sưu tầm thông tin cơ bản về ý nghĩa Quốc kì, Quốc huy, Quốc ca của Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Khai thác bản đồ để kể tên các quốc gia tiếp giáp, một số đơn vị hành chính ở Việt Nam."
+              "name": "+ Khai thác bản đồ để kể tên các quốc gia tiếp giáp, một số đơn vị hành chính ở Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học:"
+              "name": "Vận dụng kiến thức, kĩ năng đã học:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Xác định trên bản đồ hệ toạ độ địa lí Việt Nam."
+              "name": "+ Xác định trên bản đồ hệ toạ độ địa lí Việt Nam.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Xác định trên bản đồ các quốc gia, biển,… tiếp giáp với Việt Nam."
+              "name": "+ Xác định trên bản đồ các quốc gia, biển,… tiếp giáp với Việt Nam.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Trình bày được ảnh hưởng của vị trí địa lí đối với tự nhiên và hoạt động sản xuất."
+              "name": "+ Trình bày được ảnh hưởng của vị trí địa lí đối với tự nhiên và hoạt động sản xuất.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -49,22 +60,28 @@
           "name": "Bài 2: Thiên nhiên Việt Nam",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học Lịch sử và Địa lí:"
+              "name": "Nhận thức khoa học Lịch sử và Địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Trình bày được một số đặc điểm của một trong những thành phần của thiên nhiên Việt Nam (ví dụ: địa hình, khí hậu, sông ngòi, đất, rừng,...)."
+              "name": "+ Trình bày được một số đặc điểm của một trong những thành phần của thiên nhiên Việt Nam (ví dụ: địa hình, khí hậu, sông ngòi, đất, rừng,...).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tìm hiểu lịch sử và địa lí:"
+              "name": "Tìm hiểu lịch sử và địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Kể được tên và xác định được trên lược đồ hoặc bản đồ một số khoáng sản chính."
+              "name": "+ Kể được tên và xác định được trên lược đồ hoặc bản đồ một số khoáng sản chính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học:"
+              "name": "Vận dụng kiến thức, kĩ năng đã học:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Sưu tầm tranh, ảnh về một loại tài nguyên thiên nhiên của Việt Nam, sau đó giới thiệu về vai trò của loại tài nguyên đó với các bạn cùng lớp."
+              "name": "+ Sưu tầm tranh, ảnh về một loại tài nguyên thiên nhiên của Việt Nam, sau đó giới thiệu về vai trò của loại tài nguyên đó với các bạn cùng lớp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -73,13 +90,16 @@
           "knowledge": [
             {
               "name": "Nhận thức khoa học Lịch sử và Địa lí: trình bày được công cuộc bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông trong lịch sử, có sử dụng một số tư liệu, tranh ảnh, câu chuyện liên quan (đội Hoàng Sa, lễ Khao lề thế lính Hoàng S…",
-              "requirement": "Nhận thức khoa học Lịch sử và Địa lí: trình bày được công cuộc bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông trong lịch sử, có sử dụng một số tư liệu, tranh ảnh, câu chuyện liên quan (đội Hoàng Sa, lễ Khao lề thế lính Hoàng Sa,...)."
+              "requirement": "Nhận thức khoa học Lịch sử và Địa lí: trình bày được công cuộc bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông trong lịch sử, có sử dụng một số tư liệu, tranh ảnh, câu chuyện liên quan (đội Hoàng Sa, lễ Khao lề thế lính Hoàng Sa,...).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tìm hiểu lịch sử và địa lí: xác định được vị trí địa lí của vùng biển, một số đảo, quần đảo lớn của Việt Nam trên bản đồ hoặc lược đồ."
+              "name": "Tìm hiểu lịch sử và địa lí: xác định được vị trí địa lí của vùng biển, một số đảo, quần đảo lớn của Việt Nam trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học: sưu tầm, đọc và kể lại được một số câu chuyện, bài thơ về biển, đảo Việt Nam."
+              "name": "Vận dụng kiến thức, kĩ năng đã học: sưu tầm, đọc và kể lại được một số câu chuyện, bài thơ về biển, đảo Việt Nam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -87,25 +107,32 @@
           "name": "Bài 4: Dân cư và dân tộc ở Việt Nam",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học Lịch sử và Địa lí:"
+              "name": "Nhận thức khoa học Lịch sử và Địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Trình bày được đặc điểm dân cư (số dân, gia tăng dân số, phân bố dân cư,…) của Việt Nam."
+              "name": "+ Trình bày được đặc điểm dân cư (số dân, gia tăng dân số, phân bố dân cư,…) của Việt Nam.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Kể được tên các dân tộc ở Việt Nam và kể lại được một số câu chuyện về tình đoàn kết của cộng đồng các dân tộc Việt Nam."
+              "name": "+ Kể được tên các dân tộc ở Việt Nam và kể lại được một số câu chuyện về tình đoàn kết của cộng đồng các dân tộc Việt Nam.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tìm hiểu lịch sử và địa lí:"
+              "name": "Tìm hiểu lịch sử và địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tìm, tra cứu hoặc sưu tầm thông tin cơ bản về văn hoá một số dân tộc ở Việt Nam."
+              "name": "+ Tìm, tra cứu hoặc sưu tầm thông tin cơ bản về văn hoá một số dân tộc ở Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Khai thác bảng số liệu để so sánh được quy mô dân số Việt Nam với một số nước trong khu vực Đông Nam Á."
+              "name": "+ Khai thác bảng số liệu để so sánh được quy mô dân số Việt Nam với một số nước trong khu vực Đông Nam Á.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học: nhận xét một số hậu quả do gia tăng dân số nhanh và phân bố dân cư chưa hợp lí ở Việt Nam."
+              "name": "Vận dụng kiến thức, kĩ năng đã học: nhận xét một số hậu quả do gia tăng dân số nhanh và phân bố dân cư chưa hợp lí ở Việt Nam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

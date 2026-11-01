@@ -44,7 +44,12 @@ public sealed record ExamImportParsedQuestion(
     [property: JsonPropertyName("sourceBlockIds")] IReadOnlyList<Guid>? SourceBlockIds = null,
     [property: JsonPropertyName("metadata")] IReadOnlyDictionary<string, JsonElement>? Metadata = null,
     [property: JsonPropertyName("rubric")] string? Rubric = null,
-    [property: JsonPropertyName("statements")] IReadOnlyList<ExamImportParsedStatement>? Statements = null)
+    [property: JsonPropertyName("statements")] IReadOnlyList<ExamImportParsedStatement>? Statements = null,
+    [property: JsonPropertyName("curriculumNodeId")] Guid? CurriculumNodeId = null,
+    [property: JsonPropertyName("cognitiveLevel")] string? CognitiveLevel = null,
+    [property: JsonPropertyName("tagSource")] string? TagSource = null,
+    [property: JsonPropertyName("tagConfidence")] decimal? TagConfidence = null,
+    [property: JsonPropertyName("tagConfirmed")] bool TagConfirmed = false)
 {
     /// <summary>
     /// Document position in the exam. AI <c>result.json</c> does not send

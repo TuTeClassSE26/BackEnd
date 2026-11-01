@@ -11,7 +11,8 @@
           "name": "Bài 1: Giới thiệu về Khoa học tự nhiên",
           "knowledge": [
             {
-              "name": "Bài 1: Giới thiệu về Khoa học tự nhiên"
+              "name": "Bài 1: Giới thiệu về Khoa học tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: An toàn trong phòng thực hành",
           "knowledge": [
             {
-              "name": "Bài 2: An toàn trong phòng thực hành"
+              "name": "Bài 2: An toàn trong phòng thực hành",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -32,7 +34,8 @@
           "name": "Bài 9: Sự đa dạng của chất",
           "knowledge": [
             {
-              "name": "Bài 9: Sự đa dạng của chất"
+              "name": "Bài 9: Sự đa dạng của chất",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -40,7 +43,8 @@
           "name": "Bài 10: Các thể của chất và sự chuyển thể",
           "knowledge": [
             {
-              "name": "Bài 10: Các thể của chất và sự chuyển thể"
+              "name": "Bài 10: Các thể của chất và sự chuyển thể",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -48,7 +52,8 @@
           "name": "Bài 11: Oxygen. Không khí",
           "knowledge": [
             {
-              "name": "Bài 11: Oxygen. Không khí"
+              "name": "Bài 11: Oxygen. Không khí",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -61,7 +66,8 @@
           "name": "Bài 12: Một số vật liệu",
           "knowledge": [
             {
-              "name": "Bài 12: Một số vật liệu"
+              "name": "Bài 12: Một số vật liệu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -69,7 +75,8 @@
           "name": "Bài 13: Một số nguyên liệu",
           "knowledge": [
             {
-              "name": "Bài 13: Một số nguyên liệu"
+              "name": "Bài 13: Một số nguyên liệu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -77,7 +84,8 @@
           "name": "Bài 14: Một số nhiên liệu",
           "knowledge": [
             {
-              "name": "Bài 14: Một số nhiên liệu"
+              "name": "Bài 14: Một số nhiên liệu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -85,7 +93,8 @@
           "name": "Bài 15: Một số lương thực, thực phẩm",
           "knowledge": [
             {
-              "name": "Bài 15: Một số lương thực, thực phẩm"
+              "name": "Bài 15: Một số lương thực, thực phẩm",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -98,7 +107,8 @@
           "name": "Bài 16: Hỗn hợp các chất",
           "knowledge": [
             {
-              "name": "Bài 16: Hỗn hợp các chất"
+              "name": "Bài 16: Hỗn hợp các chất",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -106,7 +116,8 @@
           "name": "Bài 17: Tách chất khỏi hỗn hợp",
           "knowledge": [
             {
-              "name": "Bài 17: Tách chất khỏi hỗn hợp"
+              "name": "Bài 17: Tách chất khỏi hỗn hợp",
+              "cognitiveLevel": null
             }
           ]
         }

@@ -11,25 +11,32 @@
           "name": "Ôn tập các số đến 100",
           "knowledge": [
             {
-              "name": "Ôn tập các số đến 100"
+              "name": "Ôn tập các số đến 100",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Đọc, viết số"
+              "name": "+ Đọc, viết số",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ So sánh các số, thứ tự số"
+              "name": "+ So sánh các số, thứ tự số",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Đếm thêm 1, 2, 5, 10"
+              "name": "+ Đếm thêm 1, 2, 5, 10",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Cấu tạo thập phân của số"
+              "name": "+ Cấu tạo thập phân của số",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Vị trí, số thứ tự"
+              "name": "+ Vị trí, số thứ tự",
+              "cognitiveLevel": null
             },
             {
-              "name": "Làm quen với thuật ngữ chữ số"
+              "name": "Làm quen với thuật ngữ chữ số",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -37,7 +44,8 @@
           "name": "Ước lượng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ước lượng."
+              "name": "Ôn tập và vận dụng nội dung: Ước lượng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -45,7 +53,8 @@
           "name": "Số hạng – Tổng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Số hạng – Tổng."
+              "name": "Ôn tập và vận dụng nội dung: Số hạng – Tổng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -58,7 +67,8 @@
           "name": "Số bị trừ - Số trừ - Hiệu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Số bị trừ - Số trừ - Hiệu."
+              "name": "Ôn tập và vận dụng nội dung: Số bị trừ - Số trừ - Hiệu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -66,7 +76,8 @@
           "name": "Nhiều hơn hay ít hơn bao nhiêu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Nhiều hơn hay ít hơn bao nhiêu."
+              "name": "Ôn tập và vận dụng nội dung: Nhiều hơn hay ít hơn bao nhiêu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -74,7 +85,8 @@
           "name": "Em làm được những gì? trang 21",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Em làm được những gì? trang 21."
+              "name": "Ôn tập và vận dụng nội dung: Em làm được những gì? trang 21.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -87,7 +99,8 @@
           "name": "Điểm - Đoạn thẳng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Điểm - Đoạn thẳng."
+              "name": "Ôn tập và vận dụng nội dung: Điểm - Đoạn thẳng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -95,7 +108,8 @@
           "name": "Tia số - số liền trước, số liền sau",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tia số - số liền trước, số liền sau."
+              "name": "Ôn tập và vận dụng nội dung: Tia số - số liền trước, số liền sau.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -108,31 +122,40 @@
           "name": "Đề-xi-mét",
           "knowledge": [
             {
-              "name": "Nhận biết được đơn vị đo độ đài đề-xi-mét: tên gọi, kí hiệu, cách đọc, cách viết; độ lớn."
+              "name": "Nhận biết được đơn vị đo độ đài đề-xi-mét: tên gọi, kí hiệu, cách đọc, cách viết; độ lớn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được việc ước lượng và đo độ dài bằng thước thẳng với đơn vị đo là đề-xi-mét trên một số đó vật quen thuộc như sách giáo khoa, bàn học, đồ dùng học tập (phạm vi 100 cm)."
+              "name": "Thực hiện được việc ước lượng và đo độ dài bằng thước thẳng với đơn vị đo là đề-xi-mét trên một số đó vật quen thuộc như sách giáo khoa, bàn học, đồ dùng học tập (phạm vi 100 cm).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "So sánh độ dải của gang tay với l dm, 2 dm."
+              "name": "So sánh độ dải của gang tay với l dm, 2 dm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Làm quen với việc giải quyết vấn đề với các số đo theo đơn vị đề-xi-mét, xăng-ti-mét (trong phạm vị 100)."
+              "name": "Làm quen với việc giải quyết vấn đề với các số đo theo đơn vị đề-xi-mét, xăng-ti-mét (trong phạm vị 100).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng mối quan hệ giữa hai đơn vị đề-xi-mét và xăng-ti-mét để chuyển đổi đơn vị đo."
+              "name": "Sử dụng mối quan hệ giữa hai đơn vị đề-xi-mét và xăng-ti-mét để chuyển đổi đơn vị đo.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện các phép tính cộng, trừ với các đơn vị đo độ dài đã học."
+              "name": "Thực hiện các phép tính cộng, trừ với các đơn vị đo độ dài đã học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­Phẩm chất:"
+              "name": "­Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -140,31 +163,40 @@
           "name": "Em làm được những gì? trang 34",
           "knowledge": [
             {
-              "name": "+ Thực hiện các phép tính cộng, trừ trong phạm vi 100."
+              "name": "+ Thực hiện các phép tính cộng, trừ trong phạm vi 100.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Thực hành tính trong trường hợp có hai dấu phép tính cộng, trừ."
+              "name": "+ Thực hành tính trong trường hợp có hai dấu phép tính cộng, trừ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Nhận biết các hình tam giác, hình chữ nhật, hình dạng khối lập phương, khối hình hộp chữ nhật."
+              "name": "+ Nhận biết các hình tam giác, hình chữ nhật, hình dạng khối lập phương, khối hình hộp chữ nhật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Xác định thứ tự các số trên tia số; số liền trước; số liền sau; số có hai chữ số."
+              "name": "+ Xác định thứ tự các số trên tia số; số liền trước; số liền sau; số có hai chữ số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành đo độ dài với đơn vị đo xăng-ti-mét, đề-xi-mét."
+              "name": "Thực hành đo độ dài với đơn vị đo xăng-ti-mét, đề-xi-mét.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết giải quyết vấn đề trong bài toán thực tế."
+              "name": "Biết giải quyết vấn đề trong bài toán thực tế.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -172,19 +204,24 @@
           "name": "Thực hành và trải nghiệm: Tìm hiểu về chiều cao của cây ở trường em",
           "knowledge": [
             {
-              "name": "Ôn tập: Biết được cách so sánh chiều cao của vật."
+              "name": "Ôn tập: Biết được cách so sánh chiều cao của vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Có hiểu biết về đặc điểm một số loại cây có trong trường."
+              "name": "Có hiểu biết về đặc điểm một số loại cây có trong trường.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Có trách nhiệm (bảo vệ, chăm sóc cây làm sân trường xanh, sạch, đẹp), yêu nước."
+              "name": "Có trách nhiệm (bảo vệ, chăm sóc cây làm sân trường xanh, sạch, đẹp), yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống; Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống; Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -197,22 +234,28 @@
           "name": "Phép cộng có tổng bằng 10",
           "knowledge": [
             {
-              "name": "Tái hiện bảng cộng có tổng bằng 10, thực hiện các phép cộng trong bảng."
+              "name": "Tái hiện bảng cộng có tổng bằng 10, thực hiện các phép cộng trong bảng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện các phép cộng không qua l0 trong phạm vi 20."
+              "name": "Thực hiện các phép cộng không qua l0 trong phạm vi 20.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng đồ dùng học tập, thể hiện số trong phạm vi 20 (theo cấu tạo thập phân)."
+              "name": "Sử dụng đồ dùng học tập, thể hiện số trong phạm vi 20 (theo cấu tạo thập phân).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Tiếng Việt."
+              "name": "Tích hợp: Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -220,28 +263,36 @@
           "name": "9 cộng với một số",
           "knowledge": [
             {
-              "name": "Thực hiện được phép tính 9 + 5."
+              "name": "Thực hiện được phép tính 9 + 5.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khái quát hóa được cách tính 9 cộng với một số."
+              "name": "Khái quát hóa được cách tính 9 cộng với một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng:"
+              "name": "Vận dụng:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thực hiện tính nhẩm 9 cộng với một số (cộng qua 10 trong phạm vi 20)."
+              "name": "+ Thực hiện tính nhẩm 9 cộng với một số (cộng qua 10 trong phạm vi 20).",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính cộng để kiểm chứng cách tính 9 cộng với một số."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính cộng để kiểm chứng cách tính 9 cộng với một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -249,28 +300,36 @@
           "name": "8 cộng với một số",
           "knowledge": [
             {
-              "name": "Thực hiện được phép tính 8 + 5."
+              "name": "Thực hiện được phép tính 8 + 5.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khái quát hóa được cách tính 8 cộng với một số."
+              "name": "Khái quát hóa được cách tính 8 cộng với một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng:"
+              "name": "Vận dụng:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thực hiện tính nhẩm 8 cộng với một số, 9 cộng với một số (cộng qua 10 trong phạm vi 20)."
+              "name": "+ Thực hiện tính nhẩm 8 cộng với một số, 9 cộng với một số (cộng qua 10 trong phạm vi 20).",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính cộng để kiểm chứng cách tính 8 cộng với một số."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính cộng để kiểm chứng cách tính 8 cộng với một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -278,34 +337,44 @@
           "name": "7 cộng với một số, 6 cộng với một số",
           "knowledge": [
             {
-              "name": "Thực hiện được phép tính 7 + 5, 6 + 5."
+              "name": "Thực hiện được phép tính 7 + 5, 6 + 5.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khái quát hóa được cách tính 7 cộng với một số, 6 cộng với một số."
+              "name": "Khái quát hóa được cách tính 7 cộng với một số, 6 cộng với một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng:"
+              "name": "Vận dụng:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thực hiện tính nhẩm 7 cộng với một số, 6 cộng với một số (cộng qua 10 trong phạm vi 20)."
+              "name": "+ Thực hiện tính nhẩm 7 cộng với một số, 6 cộng với một số (cộng qua 10 trong phạm vi 20).",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính cộng để kiểm chứng cách tính 7 cộng với một số, 6 cộng với một số."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính cộng để kiểm chứng cách tính 7 cộng với một số, 6 cộng với một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân biệt cách tính 9, 8, 7, 6 cộng với một số."
+              "name": "Phân biệt cách tính 9, 8, 7, 6 cộng với một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết tính chất giao hoán của phép cộng qua 10 trong phạm vi 20 qua các trường hợp cụ thể, vận dụng so sánh kết quả các phép cộng."
+              "name": "Nhận biết tính chất giao hoán của phép cộng qua 10 trong phạm vi 20 qua các trường hợp cụ thể, vận dụng so sánh kết quả các phép cộng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -318,34 +387,44 @@
           "name": "Bảng cộng",
           "knowledge": [
             {
-              "name": "Hệ thống hóa các phép cộng qua 10 trong phạm vi 20."
+              "name": "Hệ thống hóa các phép cộng qua 10 trong phạm vi 20.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng bảng cộng:"
+              "name": "Vận dụng bảng cộng:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Tính nhẩm."
+              "name": "+ Tính nhẩm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ So sánh kết quả của tổng."
+              "name": "+ So sánh kết quả của tổng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính cộng, làm quen với tính chất giao hoán và kết hợp của phép cộng qua các trường hợp cụ thể."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính cộng, làm quen với tính chất giao hoán và kết hợp của phép cộng qua các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Tính độ dài đường gấp khúc."
+              "name": "+ Tính độ dài đường gấp khúc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Giải toán."
+              "name": "+ Giải toán.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -353,19 +432,24 @@
           "name": "Đường thẳng, đường cong",
           "knowledge": [
             {
-              "name": "Nhận biết hình ảnh đường thẳng, đường cong."
+              "name": "Nhận biết hình ảnh đường thẳng, đường cong.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng: nhận ra hình ảnh đường thẳng, đường cong ở các đối tượng cụ thể trong cuộc sống."
+              "name": "Vận dụng: nhận ra hình ảnh đường thẳng, đường cong ở các đối tượng cụ thể trong cuộc sống.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Yêu nước."
+              "name": "Yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -373,25 +457,32 @@
           "name": "Đường gấp khúc",
           "knowledge": [
             {
-              "name": "Nhận biết hình ảnh đường gấp khúc."
+              "name": "Nhận biết hình ảnh đường gấp khúc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được độ dài đường gấp khúc."
+              "name": "Tính được độ dài đường gấp khúc.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết được vấn đề liên quan đến đo độ dài đoạn thẳng, tính toán độ dài đường gấp khúc."
+              "name": "Giải quyết được vấn đề liên quan đến đo độ dài đoạn thẳng, tính toán độ dài đường gấp khúc.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng: nhận ra hình ảnh đường thẳng, đường cong, đường gấp khúc ở các đối tượng cụ thể trong cuộc sống."
+              "name": "Vận dụng: nhận ra hình ảnh đường thẳng, đường cong, đường gấp khúc ở các đối tượng cụ thể trong cuộc sống.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Yêu nước."
+              "name": "Yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -404,22 +495,28 @@
           "name": "Ba điểm thẳng hàng",
           "knowledge": [
             {
-              "name": "Nhận biết ba điểm thẳng hàng."
+              "name": "Nhận biết ba điểm thẳng hàng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng thước thẳng, kiểm tra ba đối tượng thẳng hàng."
+              "name": "Sử dụng thước thẳng, kiểm tra ba đối tượng thẳng hàng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận biết hình ảnh thẳng hàng trong cuộc sống."
+              "name": "Nhận biết hình ảnh thẳng hàng trong cuộc sống.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Yêu nước."
+              "name": "Yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -427,28 +524,36 @@
           "name": "Em làm được những gì? trang 56",
           "knowledge": [
             {
-              "name": "Thực hiện việc tính nhẩm qua 10 trong phạm vi 20."
+              "name": "Thực hiện việc tính nhẩm qua 10 trong phạm vi 20.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính toán trong trường hợp có hai dấu phép tính cộng."
+              "name": "Tính toán trong trường hợp có hai dấu phép tính cộng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính toán với các số đo độ dài đã học."
+              "name": "Tính toán với các số đo độ dài đã học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề đơn giản có liên quan tới độ dài và thời gian."
+              "name": "Giải quyết vấn đề đơn giản có liên quan tới độ dài và thời gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng 3 điểm thẳng hàng, giải quyết vấn đề đơn giản."
+              "name": "Vận dụng 3 điểm thẳng hàng, giải quyết vấn đề đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhân ái."
+              "name": "Nhân ái.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -456,19 +561,24 @@
           "name": "Phép trừ có hiệu bằng 10",
           "knowledge": [
             {
-              "name": "Hệ thống các phép trừ trong phạm vi 20, có hiệu là 10."
+              "name": "Hệ thống các phép trừ trong phạm vi 20, có hiệu là 10.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng để tính toán và giải toán."
+              "name": "Vận dụng để tính toán và giải toán.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Tiếng Việt, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Tiếng Việt, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -476,31 +586,40 @@
           "name": "11 trừ đi một số",
           "knowledge": [
             {
-              "name": "Thực hiện được phép tính 11 – 5."
+              "name": "Thực hiện được phép tính 11 – 5.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khái quát hóa được cách tính 11 trừ đi một số."
+              "name": "Khái quát hóa được cách tính 11 trừ đi một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng:"
+              "name": "Vận dụng:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thực hiện tính nhẩm 11 trừ đi một số (trừ qua 10 trong phạm vi 20)."
+              "name": "+ Thực hiện tính nhẩm 11 trừ đi một số (trừ qua 10 trong phạm vi 20).",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính trừ để kiểm chứng cách tính 11 trừ đi một số."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính trừ để kiểm chứng cách tính 11 trừ đi một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản liên quan đến tính toán và nhận biết hình."
+              "name": "+ Giải quyết vấn đề đơn giản liên quan đến tính toán và nhận biết hình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -513,31 +632,40 @@
           "name": "12 trừ đi một số",
           "knowledge": [
             {
-              "name": "Thực hiện được phép tính 12 – 5."
+              "name": "Thực hiện được phép tính 12 – 5.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khái quát hóa được cách tính 12 trừ đi một số."
+              "name": "Khái quát hóa được cách tính 12 trừ đi một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng:"
+              "name": "Vận dụng:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thực hiện tính nhẩm 12 trừ đi một số (trừ qua 10 trong phạm vi 20)."
+              "name": "+ Thực hiện tính nhẩm 12 trừ đi một số (trừ qua 10 trong phạm vi 20).",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính trừ để kiểm chứng cách tính 12 trừ đi một số."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính trừ để kiểm chứng cách tính 12 trừ đi một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản liên quan đến tính toán."
+              "name": "+ Giải quyết vấn đề đơn giản liên quan đến tính toán.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -545,28 +673,36 @@
           "name": "13 trừ đi một số",
           "knowledge": [
             {
-              "name": "Thực hiện được phép tính 13 – 5."
+              "name": "Thực hiện được phép tính 13 – 5.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khái quát hóa được cách tính 13 trừ đi một số."
+              "name": "Khái quát hóa được cách tính 13 trừ đi một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng:"
+              "name": "Vận dụng:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thực hiện tính nhẩm 13 trừ đi một số (trừ qua 10 trong phạm vi 20)."
+              "name": "+ Thực hiện tính nhẩm 13 trừ đi một số (trừ qua 10 trong phạm vi 20).",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính trừ để kiểm chứng cách tính 13 trừ đi một số."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính trừ để kiểm chứng cách tính 13 trừ đi một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất :"
+              "name": "­ Phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -574,31 +710,40 @@
           "name": "14, 15, 16,17, 18 trừ đi một số",
           "knowledge": [
             {
-              "name": "Thực hiện được phép tính 16 – 9."
+              "name": "Thực hiện được phép tính 16 – 9.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khái quát hóa được cách tính 14, 15, 16, 17, 18 trừ đi một số."
+              "name": "Khái quát hóa được cách tính 14, 15, 16, 17, 18 trừ đi một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng:"
+              "name": "Vận dụng:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thực hiện trừ nhẩm qua 10 trong phạm vi 20 và phân biệt đối với các trường hợp cụ thể."
+              "name": "+ Thực hiện trừ nhẩm qua 10 trong phạm vi 20 và phân biệt đối với các trường hợp cụ thể.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính trừ để kiểm chứng cách trừ qua 10 trong phạm vi 20."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính trừ để kiểm chứng cách trừ qua 10 trong phạm vi 20.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề đơn giản liên quan đến việc tính toán."
+              "name": "Giải quyết vấn đề đơn giản liên quan đến việc tính toán.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -606,31 +751,40 @@
           "name": "Bảng trừ",
           "knowledge": [
             {
-              "name": "Hệ thống hóa các phép trừ qua 10 trong phạm vi 20."
+              "name": "Hệ thống hóa các phép trừ qua 10 trong phạm vi 20.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng bảng trừ:"
+              "name": "Vận dụng bảng trừ:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Tính nhẩm."
+              "name": "+ Tính nhẩm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ So sánh kết quả của tổng, hiệu."
+              "name": "+ So sánh kết quả của tổng, hiệu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Làm quen với quan hệ giữa phép cộng và phép trừ qua các trường hợp cụ thể."
+              "name": "+ Làm quen với quan hệ giữa phép cộng và phép trừ qua các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải quyết vấn đề đơn giản liên quan đến số và phép tính."
+              "name": "Giải quyết vấn đề đơn giản liên quan đến số và phép tính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -643,31 +797,40 @@
           "name": "Em giải bài toán",
           "knowledge": [
             {
-              "name": "Hệ thống hóa các phép trừ qua 10 trong phạm vi 20."
+              "name": "Hệ thống hóa các phép trừ qua 10 trong phạm vi 20.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng bảng trừ:"
+              "name": "Vận dụng bảng trừ:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Tính nhẩm."
+              "name": "+ Tính nhẩm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ So sánh kết quả của tổng, hiệu."
+              "name": "+ So sánh kết quả của tổng, hiệu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Làm quen với quan hệ giữa phép cộng và phép trừ qua các trường hợp cụ thể."
+              "name": "+ Làm quen với quan hệ giữa phép cộng và phép trừ qua các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải quyết vấn đề đơn giản liên quan đến số và phép tính."
+              "name": "Giải quyết vấn đề đơn giản liên quan đến số và phép tính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -675,19 +838,24 @@
           "name": "Bài toán nhiều hơn",
           "knowledge": [
             {
-              "name": "Nhận biết ý nghĩa bài toán nhiều hơn: Nếu thêm phần nhiều hơn vào số bé sẽ được số lớn."
+              "name": "Nhận biết ý nghĩa bài toán nhiều hơn: Nếu thêm phần nhiều hơn vào số bé sẽ được số lớn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng giải quyết vấn đề liên quan: Giải bài toán nhiều hơn."
+              "name": "Vận dụng giải quyết vấn đề liên quan: Giải bài toán nhiều hơn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -700,19 +868,24 @@
           "name": "Bài toán ít hơn",
           "knowledge": [
             {
-              "name": "Nhận biết ý nghĩa bài toán ít hơn: Nếu bớt phần ít hơn ở số lớn sẽ được số bé."
+              "name": "Nhận biết ý nghĩa bài toán ít hơn: Nếu bớt phần ít hơn ở số lớn sẽ được số bé.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng giải quyết vấn đề liên quan: Giải bài toán ít hơn."
+              "name": "Vận dụng giải quyết vấn đề liên quan: Giải bài toán ít hơn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tiếng Việt, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -720,19 +893,24 @@
           "name": "Đựng nhiều nước, đựng ít nước",
           "knowledge": [
             {
-              "name": "Bước đầu hình thành biểu tượng về dung tích qua việc so sánh để nhận biết đựng nhiều hơn, ít hơn hay bằng nhau giữa hai đồ chứa chất lỏng."
+              "name": "Bước đầu hình thành biểu tượng về dung tích qua việc so sánh để nhận biết đựng nhiều hơn, ít hơn hay bằng nhau giữa hai đồ chứa chất lỏng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách so sánh dung tích các vật chứa."
+              "name": "Biết cách so sánh dung tích các vật chứa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -740,28 +918,36 @@
           "name": "Lít",
           "knowledge": [
             {
-              "name": "Nhận biết đơn vị đo dung tích: lít; tên gọi, kí hiệu."
+              "name": "Nhận biết đơn vị đo dung tích: lít; tên gọi, kí hiệu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được độ lớn của 1𝒍."
+              "name": "Nhận biết được độ lớn của 1𝒍.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng vật chứa 1để xác định sức chứa của các vật khác."
+              "name": "Sử dụng vật chứa 1để xác định sức chứa của các vật khác.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định sức chứa của vật so với 1 𝒍 ."
+              "name": "Xác định sức chứa của vật so với 1 𝒍 .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề đơn giản liên quan đến sức chứa của vật."
+              "name": "Giải quyết vấn đề đơn giản liên quan đến sức chứa của vật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: trung thực, trách nhiệm."
+              "name": "Phẩm chất: trung thực, trách nhiệm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -769,40 +955,52 @@
           "name": "Em làm được những gì? trang 77",
           "knowledge": [
             {
-              "name": "Củng cố các kiến thức, kĩ năng về số và phép tính ."
+              "name": "Củng cố các kiến thức, kĩ năng về số và phép tính .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Thứ tự các số; sử dụng các thuật ngữ số liền trước, số liền sau để diễn tả số."
+              "name": "+ Thứ tự các số; sử dụng các thuật ngữ số liền trước, số liền sau để diễn tả số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản liên quan đến quan hệ thứ tự của số."
+              "name": "+ Giải quyết vấn đề đơn giản liên quan đến quan hệ thứ tự của số.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Cấu tạo số trong phạm vi 100 và các phép tính có liên quan."
+              "name": "+ Cấu tạo số trong phạm vi 100 và các phép tính có liên quan.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính nhẩm, tính viết trong phạm vi 100."
+              "name": "+ Tính nhẩm, tính viết trong phạm vi 100.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Cộng trừ qua 10 trong phạm vi 20."
+              "name": "+ Cộng trừ qua 10 trong phạm vi 20.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Củng cố các kiến thức, kĩ năng về hình học và đo lường."
+              "name": "Củng cố các kiến thức, kĩ năng về hình học và đo lường.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Thực hành xếp hình."
+              "name": "+ Thực hành xếp hình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản liên quan đến đường thẳng, đường cong, đường gấp khúc."
+              "name": "+ Giải quyết vấn đề đơn giản liên quan đến đường thẳng, đường cong, đường gấp khúc.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản liên quan đến độ dài."
+              "name": "+ Giải quyết vấn đề đơn giản liên quan đến độ dài.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­Phẩm chất:"
+              "name": "­Phẩm chất:",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -815,16 +1013,20 @@
           "name": "Thực hành và trải nghiệm: Chơi cắm cờ",
           "knowledge": [
             {
-              "name": "Giải quyết một số vấn đề thực tiễn liên quan đến các phép cộng, trừ qua 10 trong phạm vi 20."
+              "name": "Giải quyết một số vấn đề thực tiễn liên quan đến các phép cộng, trừ qua 10 trong phạm vi 20.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Có trách nhiệm tham gia tốt các hoạt động học tập, hoàn thành nhiệm vụ được giao, làm bài tập đầy đủ ."
+              "name": "Có trách nhiệm tham gia tốt các hoạt động học tập, hoàn thành nhiệm vụ được giao, làm bài tập đầy đủ .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống; Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống; Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -832,40 +1034,52 @@
           "name": "Kiểm tra chủ đề 2",
           "knowledge": [
             {
-              "name": "Củng cố các kiến thức, kĩ năng về số và phép tính."
+              "name": "Củng cố các kiến thức, kĩ năng về số và phép tính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Thứ tự các số; sử dụng các thuật ngữ số liền trước, số liền sau để diễn tả số."
+              "name": "+ Thứ tự các số; sử dụng các thuật ngữ số liền trước, số liền sau để diễn tả số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản liên quan đến quan hệ thứ tự của số."
+              "name": "+ Giải quyết vấn đề đơn giản liên quan đến quan hệ thứ tự của số.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Cấu tạo số trong phạm vi 100 và các phép tính có liên quan."
+              "name": "+ Cấu tạo số trong phạm vi 100 và các phép tính có liên quan.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính nhẫm, tính viết trong phạm vi 100."
+              "name": "+ Tính nhẫm, tính viết trong phạm vi 100.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Cộng trừ qua 10 trong phạm vi 20."
+              "name": "+ Cộng trừ qua 10 trong phạm vi 20.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán trong trường hợp có hai dấu phép tính."
+              "name": "+ Tính toán trong trường hợp có hai dấu phép tính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Củng cố các kiến thức, kĩ năng về hình học và đo lường."
+              "name": "Củng cố các kiến thức, kĩ năng về hình học và đo lường.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Thực hành xếp hình."
+              "name": "+ Thực hành xếp hình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản liên quan đến đường thẳng, đường cong, đường gấp khúc."
+              "name": "+ Giải quyết vấn đề đơn giản liên quan đến đường thẳng, đường cong, đường gấp khúc.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản liên quan đến độ dài."
+              "name": "+ Giải quyết vấn đề đơn giản liên quan đến độ dài.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -873,25 +1087,32 @@
           "name": "Phép cộng có tổng là số tròn chục",
           "knowledge": [
             {
-              "name": "Thực hiện được phép cộng có tổng là số tròn chục."
+              "name": "Thực hiện được phép cộng có tổng là số tròn chục.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Củng cố ý nghĩa của phép cộng, vận dụng giải quyết vấn đề đơn giản liên quan đến phép cộng ."
+              "name": "Củng cố ý nghĩa của phép cộng, vận dụng giải quyết vấn đề đơn giản liên quan đến phép cộng .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính toán trong trường hợp có hai dấu phép tính (+)."
+              "name": "Tính toán trong trường hợp có hai dấu phép tính (+).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề đơn giản liên quan tới độ dài và đơn vị xăng-ti-mét."
+              "name": "Giải quyết vấn đề đơn giản liên quan tới độ dài và đơn vị xăng-ti-mét.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bồi dưỡng phẩm chất yêu nước."
+              "name": "Bồi dưỡng phẩm chất yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -904,31 +1125,40 @@
           "name": "Phép cộng có nhớ trong phạm vi 100",
           "knowledge": [
             {
-              "name": "Thực hiện phép cộng có nhớ trong phạm vi 100."
+              "name": "Thực hiện phép cộng có nhớ trong phạm vi 100.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Củng cố ý nghĩa của phép công, vận dụng vào giải quyết vấn đề dẫn đến phép cộng."
+              "name": "Củng cố ý nghĩa của phép công, vận dụng vào giải quyết vấn đề dẫn đến phép cộng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính toán trong trường hợp có hai dấu phép tính (+)."
+              "name": "Tính toán trong trường hợp có hai dấu phép tính (+).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu làm quen cách tính nhanh."
+              "name": "Bước đầu làm quen cách tính nhanh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cộng các số đo dung tích với đơn vị đo lít."
+              "name": "Cộng các số đo dung tích với đơn vị đo lít.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn tập tính nhẩm trong phạm vi 20."
+              "name": "Ôn tập tính nhẩm trong phạm vi 20.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bồi dưỡng phẩm chất yêu nước."
+              "name": "Bồi dưỡng phẩm chất yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -936,25 +1166,32 @@
           "name": "Em làm được những gì? trang 86",
           "knowledge": [
             {
-              "name": "Củng cố ý nghĩa của phép cộng: Dựa vào hình ảnh, nói được tình huống dẫn đến phép cộng ."
+              "name": "Củng cố ý nghĩa của phép cộng: Dựa vào hình ảnh, nói được tình huống dẫn đến phép cộng .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính toán trong trường hợp có hai dấu phép tính (+)."
+              "name": "Tính toán trong trường hợp có hai dấu phép tính (+).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cộng các số đo chiều dài với đơn vị đo xăng-ti-mét."
+              "name": "Cộng các số đo chiều dài với đơn vị đo xăng-ti-mét.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cộng các số đo dung tích với đơn vị đo lít."
+              "name": "Cộng các số đo dung tích với đơn vị đo lít.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Trách nhiệm, chăm chỉ, yêu nước."
+              "name": "Phẩm chất: Trách nhiệm, chăm chỉ, yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -967,25 +1204,32 @@
           "name": "Phép trừ có số bị trừ là số tròn chục",
           "knowledge": [
             {
-              "name": "Thực hiện được phép tính trừ có số bị trừ là số tròn chục ."
+              "name": "Thực hiện được phép tính trừ có số bị trừ là số tròn chục .",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Củng cố ý nghĩa của phép trừ, vận dụng vào giải quyết vấn đề đơn giản dẫn đến phép trừ ."
+              "name": "Củng cố ý nghĩa của phép trừ, vận dụng vào giải quyết vấn đề đơn giản dẫn đến phép trừ .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính toán trong trường hợp có hai dấu phép tính (-)."
+              "name": "Tính toán trong trường hợp có hai dấu phép tính (-).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu làm quen cách tính nhanh."
+              "name": "Bước đầu làm quen cách tính nhanh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bồi dưỡng phẩm chất yêu nước."
+              "name": "Bồi dưỡng phẩm chất yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -993,34 +1237,44 @@
           "name": "Phép trừ có nhớ trong phạm vi 100",
           "knowledge": [
             {
-              "name": "Thực hiện phép trừ có nhớ trong phạm vi 100."
+              "name": "Thực hiện phép trừ có nhớ trong phạm vi 100.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết mối quan hệ giữa phép cộng và phép trừ qua các trường hợp cụ thể."
+              "name": "Nhận biết mối quan hệ giữa phép cộng và phép trừ qua các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng sơ đồ tách - gộp số để tìm kết quả, thành phần trong phép cộng, phép trừ."
+              "name": "Vận dụng sơ đồ tách - gộp số để tìm kết quả, thành phần trong phép cộng, phép trừ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng giải quyết vấn đề đơn giản dẫn đến phép trừ."
+              "name": "Vận dụng giải quyết vấn đề đơn giản dẫn đến phép trừ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính toán trong trường hợp có hai dấu phép tính (-)."
+              "name": "Tính toán trong trường hợp có hai dấu phép tính (-).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu làm quen cách tính nhanh."
+              "name": "Bước đầu làm quen cách tính nhanh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn tập nhận dạng hình tam giác."
+              "name": "Ôn tập nhận dạng hình tam giác.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bồi dưỡng phẩm chất yêu nước."
+              "name": "Bồi dưỡng phẩm chất yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1033,28 +1287,36 @@
           "name": "Em làm được những gì trang 96 học kì 1",
           "knowledge": [
             {
-              "name": "Tính nhẩm: cộng, trừ nhẩm các số trong phạm vi 20 và các số tròn chục ."
+              "name": "Tính nhẩm: cộng, trừ nhẩm các số trong phạm vi 20 và các số tròn chục .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện các phép cộng, trừ (không nhớ, có nhớ trong phạm vi 100)."
+              "name": "Thực hiện các phép cộng, trừ (không nhớ, có nhớ trong phạm vi 100).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính toán trong trường hợp có hai dấu phép tính (+, -)."
+              "name": "Tính toán trong trường hợp có hai dấu phép tính (+, -).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng sơ đồ tách - gộp số để tìm kết quả và tìm thành phần trong phép cộng, phép trừ."
+              "name": "Vận dụng sơ đồ tách - gộp số để tìm kết quả và tìm thành phần trong phép cộng, phép trừ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết các vấn đề đơn giản liên quan đến độ dài và thời gian (đo độ dài, cộng trừ các số đo độ dài với đơn vị đo xăng-ti-mét; xem lịch, xem đồng hồ)."
+              "name": "Giải quyết các vấn đề đơn giản liên quan đến độ dài và thời gian (đo độ dài, cộng trừ các số đo độ dài với đơn vị đo xăng-ti-mét; xem lịch, xem đồng hồ).",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Trách nhiệm, chăm chỉ, yêu nước."
+              "name": "Phẩm chất: Trách nhiệm, chăm chỉ, yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1062,16 +1324,20 @@
           "name": "Thu thập, phân loại, kiểm đếm",
           "knowledge": [
             {
-              "name": "Thu thập được dữ liệu, phân loại và kiểm đếm các đối tượng thống kê trong một số tình huống quen thuộc ."
+              "name": "Thu thập được dữ liệu, phân loại và kiểm đếm các đối tượng thống kê trong một số tình huống quen thuộc .",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Yêu nước."
+              "name": "Phẩm chất: Yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1079,28 +1345,36 @@
           "name": "Biểu đồ tranh",
           "knowledge": [
             {
-              "name": "Thu thập được dữ liệu, phân loại và kiểm đếm các đối tượng thống kê trong một số tình huống quen thuộc."
+              "name": "Thu thập được dữ liệu, phân loại và kiểm đếm các đối tượng thống kê trong một số tình huống quen thuộc.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc và mô tả được các số liệu ở dạng biểu đồ tranh."
+              "name": "Đọc và mô tả được các số liệu ở dạng biểu đồ tranh.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được một số nhận xét đơn giản từ biểu đồ tranh."
+              "name": "Nêu được một số nhận xét đơn giản từ biểu đồ tranh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thể hiện kết quả kiểm đếm trên một biểu đồ tranh cụ thể."
+              "name": "Thể hiện kết quả kiểm đếm trên một biểu đồ tranh cụ thể.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn tập: các ngày trong tuần."
+              "name": "Ôn tập: các ngày trong tuần.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bồi dưỡng phẩm chất yêu nước."
+              "name": "Bồi dưỡng phẩm chất yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1113,19 +1387,24 @@
           "name": "Có thể, chắc chắn, không thể",
           "knowledge": [
             {
-              "name": "Làm quen với các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện."
+              "name": "Làm quen với các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Làm quen với việc mô tả những hiện tượng liên quan đến các thuật ngữ: có thể, chắc chắn, không thể thông qua vài thí nghiệm, trò chơi hoặc xuất phát từ thực tiễn."
+              "name": "Làm quen với việc mô tả những hiện tượng liên quan đến các thuật ngữ: có thể, chắc chắn, không thể thông qua vài thí nghiệm, trò chơi hoặc xuất phát từ thực tiễn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Yêu nước."
+              "name": "Phẩm chất: Yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1133,31 +1412,40 @@
           "name": "Ngày, giờ",
           "knowledge": [
             {
-              "name": "Nhận biết được 1 ngày có 24 giờ ."
+              "name": "Nhận biết được 1 ngày có 24 giờ .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Cảm nhận được khoảng thời gian 1 giờ và 1 ngày."
+              "name": "+ Cảm nhận được khoảng thời gian 1 giờ và 1 ngày.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Làm quen với khoảng thời gian, bước đầu phân biệt thời điểm và khoảng thời gian."
+              "name": "+ Làm quen với khoảng thời gian, bước đầu phân biệt thời điểm và khoảng thời gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một ngày có các buổi: sáng, trưa, chiều, tối, đêm và hai cách đọc giờ vào buổi chiều, tối, đêm."
+              "name": "Nhận biết một ngày có các buổi: sáng, trưa, chiều, tối, đêm và hai cách đọc giờ vào buổi chiều, tối, đêm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết xem giờ trên đồng hồ điện tử."
+              "name": "Biết xem giờ trên đồng hồ điện tử.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải quyết được một số vấn đề thực tiễn liên quan đến thời gian."
+              "name": "Giải quyết được một số vấn đề thực tiễn liên quan đến thời gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Chăm chỉ (quý trọng thời gian), trách nhiệm."
+              "name": "Phẩm chất: Chăm chỉ (quý trọng thời gian), trách nhiệm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1165,25 +1453,32 @@
           "name": "Ngày, tháng",
           "knowledge": [
             {
-              "name": "Nhận biết được số ngày trong tháng ."
+              "name": "Nhận biết được số ngày trong tháng .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết xem lịch tháng."
+              "name": "Biết xem lịch tháng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải quyết được một số vấn đề thực tiễn liên quan đến thời gian."
+              "name": "Giải quyết được một số vấn đề thực tiễn liên quan đến thời gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận biết được một số ngày lễ quan trọng gần gũi với HS."
+              "name": "Nhận biết được một số ngày lễ quan trọng gần gũi với HS.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Chăm chỉ (quý trọng thời gian), trách nhiệm."
+              "name": "Phẩm chất: Chăm chỉ (quý trọng thời gian), trách nhiệm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1196,25 +1491,32 @@
           "name": "Em làm được những gì? trang 112",
           "knowledge": [
             {
-              "name": "Ôn tập cộng, trừ trong phạm vi 100."
+              "name": "Ôn tập cộng, trừ trong phạm vi 100.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Ôn tập biểu đồ tranh."
+              "name": "Ôn tập biểu đồ tranh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Ôn tập về ngày, giờ, xem lịch."
+              "name": "Ôn tập về ngày, giờ, xem lịch.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng giải quyết vấn đề đơn giản."
+              "name": "Vận dụng giải quyết vấn đề đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Trách nhiệm, chăm chỉ, yêu nước."
+              "name": "Phẩm chất: Trách nhiệm, chăm chỉ, yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Thủ công."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Thủ công.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1227,7 +1529,8 @@
           "name": "Tuần 17",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tuần 17."
+              "name": "Ôn tập và vận dụng nội dung: Tuần 17.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1240,7 +1543,8 @@
           "name": "Kiểm tra cuối kì 1",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiểm tra cuối kì 1."
+              "name": "Ôn tập và vận dụng nội dung: Kiểm tra cuối kì 1.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1248,22 +1552,28 @@
           "name": "Thực hành và trải nghiệm kì 1",
           "knowledge": [
             {
-              "name": "Ôn tập: Xem giờ, đặt giờ."
+              "name": "Ôn tập: Xem giờ, đặt giờ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Ôn tập: Biểu đồ tranh."
+              "name": "Ôn tập: Biểu đồ tranh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Ôn tập: Giải quyết vấn đề."
+              "name": "Ôn tập: Giải quyết vấn đề.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống; Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống; Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1276,22 +1586,28 @@
           "name": "Tổng các số hạng bằng nhau",
           "knowledge": [
             {
-              "name": "Dựa vào hình ảnh, tính tổng của nhiều số (theo thứ tự từ trái sang phải)."
+              "name": "Dựa vào hình ảnh, tính tổng của nhiều số (theo thứ tự từ trái sang phải).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Làm quen với tổng các số hạng bằng nhau."
+              "name": "Làm quen với tổng các số hạng bằng nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Dựa vào tổng các số hạng bằng nhau hoặc dựa vảo hình ảnh, làm quen với cách nói: cái gì đuợc lấy lần mấy."
+              "name": "Dựa vào tổng các số hạng bằng nhau hoặc dựa vảo hình ảnh, làm quen với cách nói: cái gì đuợc lấy lần mấy.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Yêu nước."
+              "name": "Phẩm chất: Yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Âm nhạc, Giáo dục thể chất."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Âm nhạc, Giáo dục thể chất.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1299,37 +1615,48 @@
           "name": "Phép nhân",
           "knowledge": [
             {
-              "name": "Nhận biết:"
+              "name": "Nhận biết:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Ý nghĩa của phép nhân: sự lặp lại, phép nhân là cách viết khác của tổng các số hạng bằng nhau."
+              "name": "+ Ý nghĩa của phép nhân: sự lặp lại, phép nhân là cách viết khác của tổng các số hạng bằng nhau.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Dấu nhân."
+              "name": "+ Dấu nhân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Thuật ngữ thể hiện phép nhân: cái gì được lấy mấy lần?"
+              "name": "+ Thuật ngữ thể hiện phép nhân: cái gì được lấy mấy lần?",
+              "cognitiveLevel": null
             },
             {
-              "name": "Quan sát hình ảnh, nói được tình huống xuất hiện phép nhân, viết được phép nhân thích hợp."
+              "name": "Quan sát hình ảnh, nói được tình huống xuất hiện phép nhân, viết được phép nhân thích hợp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết tổng các số hạng bằng nhau thành phép nhân."
+              "name": "Viết tổng các số hạng bằng nhau thành phép nhân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính được kết quả phép nhân dựa vào việc tính tồng các số hạng bằng nhau."
+              "name": "Tính được kết quả phép nhân dựa vào việc tính tồng các số hạng bằng nhau.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Làm quen bài toán về ý nghĩa của phép nhân, bước đầu phân biệt với bài toán về ý nghĩa của phép cộng."
+              "name": "Làm quen bài toán về ý nghĩa của phép nhân, bước đầu phân biệt với bài toán về ý nghĩa của phép cộng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Có trách nhiệm tham gia tốt các hoạt động học tập, hoàn thành nhiệm vụ được giao, làm bài tập đầy đủ ."
+              "name": "Phẩm chất: Có trách nhiệm tham gia tốt các hoạt động học tập, hoàn thành nhiệm vụ được giao, làm bài tập đầy đủ .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1337,19 +1664,24 @@
           "name": "Thừa số, tích",
           "knowledge": [
             {
-              "name": "Nhận biết tên gọi các thành phần của phép nhân."
+              "name": "Nhận biết tên gọi các thành phần của phép nhân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân biệt tên gọi các thành phần phép cộng, phép trừ, phép nhân ."
+              "name": "Phân biệt tên gọi các thành phần phép cộng, phép trừ, phép nhân .",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: trách nhiệm, ham đọc sách."
+              "name": "Phẩm chất: trách nhiệm, ham đọc sách.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Tự nhiên và Xã hội."
+              "name": "Tích hợp: Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1362,22 +1694,28 @@
           "name": "Bảng nhân 2",
           "knowledge": [
             {
-              "name": "Thành lập bảng nhân 2."
+              "name": "Thành lập bảng nhân 2.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu ghi nhớ bảng nhân 2 ."
+              "name": "Bước đầu ghi nhớ bảng nhân 2 .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng bảng nhân 2, tính nhẩm ."
+              "name": "Vận dụng bảng nhân 2, tính nhẩm .",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Chăm chỉ, trung thực, có trách nhiệm với toán học và cẩn thận khi làm bài, y êu thích môn học ."
+              "name": "Phẩm chất: Chăm chỉ, trung thực, có trách nhiệm với toán học và cẩn thận khi làm bài, y êu thích môn học .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1385,22 +1723,28 @@
           "name": "Bảng nhân 5",
           "knowledge": [
             {
-              "name": "Thành lập bảng nhân 5."
+              "name": "Thành lập bảng nhân 5.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu ghi nhớ bảng nhân 5 ."
+              "name": "Bước đầu ghi nhớ bảng nhân 5 .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng bảng nhân 5, tính nhẩm ."
+              "name": "Vận dụng bảng nhân 5, tính nhẩm .",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Chăm học, tích cực tham gia hoạt động giáo dục."
+              "name": "Phẩm chất: Chăm học, tích cực tham gia hoạt động giáo dục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1408,34 +1752,44 @@
           "name": "Phép chia",
           "knowledge": [
             {
-              "name": "Nhận biết:"
+              "name": "Nhận biết:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Ý nghĩa của phép chia: tương ứng với thao tác chia đều trong cuộc sống."
+              "name": "+ Ý nghĩa của phép chia: tương ứng với thao tác chia đều trong cuộc sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Dấu chia."
+              "name": "+ Dấu chia.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Thuật ngữ thể hiện phép chia: chia đều."
+              "name": "+ Thuật ngữ thể hiện phép chia: chia đều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thao tác trên đồ dùng học tập: chia thành các phần bằng nhau, chia theo nhóm (HS làm quen với thuật ngữ, chưa cần phân biệt hai thuật ngữ này)."
+              "name": "Thao tác trên đồ dùng học tập: chia thành các phần bằng nhau, chia theo nhóm (HS làm quen với thuật ngữ, chưa cần phân biệt hai thuật ngữ này).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết quan hệ giữa phép nhân và phép chia trên các trường hợp cụ thể. Tính được kết quả phép chia dựa vào phép nhân tương ứng."
+              "name": "Nhận biết quan hệ giữa phép nhân và phép chia trên các trường hợp cụ thể. Tính được kết quả phép chia dựa vào phép nhân tương ứng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Làm quen bài toán về ý nghĩa của phép chia, bước đầu phân biệt với bài toán về ý nghĩa của phép nhân."
+              "name": "Làm quen bài toán về ý nghĩa của phép chia, bước đầu phân biệt với bài toán về ý nghĩa của phép nhân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Nhân ái, trung thực (chia đều, công bằng)."
+              "name": "Phẩm chất: Nhân ái, trung thực (chia đều, công bằng).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1448,19 +1802,24 @@
           "name": "Số bị chia - Số chia -Thương",
           "knowledge": [
             {
-              "name": "Nhận biết tên gọi các thành phần của phép chia."
+              "name": "Nhận biết tên gọi các thành phần của phép chia.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân biệt tên gọi các thành phần phép cộng, phép trừ, phép nhân, phép chia ."
+              "name": "Phân biệt tên gọi các thành phần phép cộng, phép trừ, phép nhân, phép chia .",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Chăm học, tự tin, mạnh dạn trình bày ý kiến cá nhân."
+              "name": "Phẩm chất: Chăm học, tự tin, mạnh dạn trình bày ý kiến cá nhân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1468,22 +1827,28 @@
           "name": "Bảng chia 2",
           "knowledge": [
             {
-              "name": "Thành lập bảng chia 2."
+              "name": "Thành lập bảng chia 2.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Khuyến khích thuộc bảng chia 2 ."
+              "name": "Khuyến khích thuộc bảng chia 2 .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng bảng chia 2, tính nhẩm."
+              "name": "Vận dụng bảng chia 2, tính nhẩm.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Phẩm chất: ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1496,22 +1861,28 @@
           "name": "Bảng chia 5",
           "knowledge": [
             {
-              "name": "Thành lập bảng chia 5."
+              "name": "Thành lập bảng chia 5.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Khuyến khích thuộc bảng chia 5 ."
+              "name": "Khuyến khích thuộc bảng chia 5 .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng bảng chia 5, tính nhẩm."
+              "name": "Vận dụng bảng chia 5, tính nhẩm.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Phẩm chất: ham học (thích đọc sách), có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1519,25 +1890,32 @@
           "name": "Giờ, phút, xem đồng hồ",
           "knowledge": [
             {
-              "name": "Nhận biết được 1 giờ có 60 phút."
+              "name": "Nhận biết được 1 giờ có 60 phút.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc được giờ trên đồng hồ khi kim phút chỉ số 3, số 6."
+              "name": "Đọc được giờ trên đồng hồ khi kim phút chỉ số 3, số 6.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc được giờ trên đồng hồ điện tử với số phút là : 00, : 15, : 30"
+              "name": "Đọc được giờ trên đồng hồ điện tử với số phút là : 00, : 15, : 30",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải quyết được một số vấn đề thực tiễn liên quan đến thời gian."
+              "name": "Giải quyết được một số vấn đề thực tiễn liên quan đến thời gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: chăm chỉ (quý trọng thời gian), trách nhiệm."
+              "name": "Phẩm chất: chăm chỉ (quý trọng thời gian), trách nhiệm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1550,40 +1928,52 @@
           "name": "Em làm được những gì? trang 31",
           "knowledge": [
             {
-              "name": "Củng cố ý nghĩa của phép nhân: sự lặp lại, phép nhân là cách viết khác của tổng các số hạng bằng nhau. Dựa vào hình ảnh, nói được tình huống dẫn đến phép nhân."
+              "name": "Củng cố ý nghĩa của phép nhân: sự lặp lại, phép nhân là cách viết khác của tổng các số hạng bằng nhau. Dựa vào hình ảnh, nói được tình huống dẫn đến phép nhân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng các bảng nhân 2, nhân 5 để tính toán."
+              "name": "Vận dụng các bảng nhân 2, nhân 5 để tính toán.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Củng cố ý nghĩa của phép chia: chia đều. Dựa vào hình ảnh, nói được tình huống dẫn đến phép chia."
+              "name": "Củng cố ý nghĩa của phép chia: chia đều. Dựa vào hình ảnh, nói được tình huống dẫn đến phép chia.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng các bảng chia 2, chia 5 để tính toán."
+              "name": "Vận dụng các bảng chia 2, chia 5 để tính toán.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng mối quan hệ giữa phép nhân và phép chia để tìm kết quả của phép chia."
+              "name": "Sử dụng mối quan hệ giữa phép nhân và phép chia để tìm kết quả của phép chia.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận biết tính chất giao hoán của phép nhân qua các trường hợp cụ thể."
+              "name": "Nhận biết tính chất giao hoán của phép nhân qua các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính toán trong trường hợp có hai dấu phép tính (+, -), tính tổng của nhiều số hạng bằng nhau."
+              "name": "Tính toán trong trường hợp có hai dấu phép tính (+, -), tính tổng của nhiều số hạng bằng nhau.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cảm nhận được sự tăng giảm của kết quả so với các thành phần tham dự phép tính (+, -, x, :)"
+              "name": "Cảm nhận được sự tăng giảm của kết quả so với các thành phần tham dự phép tính (+, -, x, :)",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc giờ (kim phút chỉ số 12, 3, 6)."
+              "name": "Đọc giờ (kim phút chỉ số 12, 3, 6).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng từ ngữ diễn đạt thời điểm, khoảng thời gian."
+              "name": "Sử dụng từ ngữ diễn đạt thời điểm, khoảng thời gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: Trách nhiệm, chăm chỉ."
+              "name": "Phẩm chất: Trách nhiệm, chăm chỉ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1591,22 +1981,28 @@
           "name": "Thực hành và trải nghiệm Bạn đến nơi nào",
           "knowledge": [
             {
-              "name": "Thực hành đọc giờ có gắn với buổi trong ngày, theo cách thể hiện cùa đồng hồ điện tử ."
+              "name": "Thực hành đọc giờ có gắn với buổi trong ngày, theo cách thể hiện cùa đồng hồ điện tử .",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành đặt giờ trên mô hình đồng hồ (bộ ĐDHT) ."
+              "name": "Thực hành đặt giờ trên mô hình đồng hồ (bộ ĐDHT) .",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết một số vấn đề thực tiễn liên quan đến thời gian ."
+              "name": "Giải quyết một số vấn đề thực tiễn liên quan đến thời gian .",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước, trách nhiệm."
+              "name": "Phẩm chất: yêu nước, trách nhiệm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống; Tự nhiên và Xã hội, Tiếng Việt."
+              "name": "Tích hợp: Toán học và cuộc sống; Tự nhiên và Xã hội, Tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1614,22 +2010,28 @@
           "name": "Đơn vị, chục, trăm, nghìn",
           "knowledge": [
             {
-              "name": "Nhận biết tên gọi nghìn; quan hệ giữa nghìn và trăm, chục, đơn vị."
+              "name": "Nhận biết tên gọi nghìn; quan hệ giữa nghìn và trăm, chục, đơn vị.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đếm, lập số, đọc, viết số, cấu tạo thập phân của các số tròn chục (từ 110 đến 200) và các số tròn trăm trong phạm vi 1000."
+              "name": "Đếm, lập số, đọc, viết số, cấu tạo thập phân của các số tròn chục (từ 110 đến 200) và các số tròn trăm trong phạm vi 1000.",
+              "cognitiveLevel": null
             },
             {
-              "name": "So sánh, xếp thứ tự các số tròn chục (từ 110 đến 200) và các số tròn trăm trong phạm vi 1000."
+              "name": "So sánh, xếp thứ tự các số tròn chục (từ 110 đến 200) và các số tròn trăm trong phạm vi 1000.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1642,22 +2044,28 @@
           "name": "Các số từ 101 đến 110",
           "knowledge": [
             {
-              "name": "Đếm, lập số, đọc, viết, cấu tạo thập phân của các số từ 101 đến 110."
+              "name": "Đếm, lập số, đọc, viết, cấu tạo thập phân của các số từ 101 đến 110.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thứ tự các số từ 101 đến 110, nhận biết vị trí các số trên tia số ."
+              "name": "Thứ tự các số từ 101 đến 110, nhận biết vị trí các số trên tia số .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Làm quen khoảng thời gian ."
+              "name": "Làm quen khoảng thời gian .",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1665,22 +2073,28 @@
           "name": "Các số từ 111 đến 200",
           "knowledge": [
             {
-              "name": "Nhận biết được các sổ từ 111 đến 200."
+              "name": "Nhận biết được các sổ từ 111 đến 200.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đếm, lập số, đọc, viết, cấu tạo thập phân của các số từ 111 đến 200."
+              "name": "Đếm, lập số, đọc, viết, cấu tạo thập phân của các số từ 111 đến 200.",
+              "cognitiveLevel": null
             },
             {
-              "name": "So sánh, xếp thứ tự các số, xác định vị trí các số (từ 111 đến 200) trên tia số ."
+              "name": "So sánh, xếp thứ tự các số, xác định vị trí các số (từ 111 đến 200) trên tia số .",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1693,25 +2107,32 @@
           "name": "Các số có ba chữ số",
           "knowledge": [
             {
-              "name": "Nhận biết được các số có ba chữ số gồm số trăm, số chục, số đơn vị; số tròn chục, số tròn trăm."
+              "name": "Nhận biết được các số có ba chữ số gồm số trăm, số chục, số đơn vị; số tròn chục, số tròn trăm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đếm, lập số, đọc, viết, cấu tạo thập phân của các số có ba chữ số ."
+              "name": "Đếm, lập số, đọc, viết, cấu tạo thập phân của các số có ba chữ số .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số liền trước, số liền sau, xác định vị trí các số trên tia số ."
+              "name": "Số liền trước, số liền sau, xác định vị trí các số trên tia số .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn tập xếp hình."
+              "name": "Ôn tập xếp hình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1719,19 +2140,24 @@
           "name": "Viết số thành tổng các trăm, chục, đơn vị",
           "knowledge": [
             {
-              "name": "Nhận biết giá trị của các chữ số theo vị trí của nó trong số có ba chữ số."
+              "name": "Nhận biết giá trị của các chữ số theo vị trí của nó trong số có ba chữ số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được một số dưới dạng tổng các trăm, chục, đơn vị và ngược lại, có tổng các trăm, chục, đơn vị thì viết được số."
+              "name": "Viết được một số dưới dạng tổng các trăm, chục, đơn vị và ngược lại, có tổng các trăm, chục, đơn vị thì viết được số.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: ham học (thích đọc sách); có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất)."
+              "name": "Phẩm chất: ham học (thích đọc sách); có trách nhiệm (có ý thức giữ gìn sách, không làm hỏng, làm mất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1744,22 +2170,28 @@
           "name": "So sánh các số có ba chữ số",
           "knowledge": [
             {
-              "name": "Hệ thống cách so sánh số."
+              "name": "Hệ thống cách so sánh số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết cách so sánh hai số: so sánh số trăm, số chục, số đơn vị."
+              "name": "Nhận biết cách so sánh hai số: so sánh số trăm, số chục, số đơn vị.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xếp thứ tự các số, số bé nhất, số lớn nhất."
+              "name": "Xếp thứ tự các số, số bé nhất, số lớn nhất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1767,31 +2199,40 @@
           "name": "Em làm được những gì? trang 55",
           "knowledge": [
             {
-              "name": "Ôn tập các số có ba chữ số."
+              "name": "Ôn tập các số có ba chữ số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Mối quan hệ giữa trăm, chục, đơn vị."
+              "name": "+ Mối quan hệ giữa trăm, chục, đơn vị.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Khái quát hoá cách đếm, lập số, đọc, viết số, cấu tạo thập phân của số."
+              "name": "+ Khái quát hoá cách đếm, lập số, đọc, viết số, cấu tạo thập phân của số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Quan hệ thứ tự giữa các số: khái quát cách so sánh số, xếp thứ tự các số, nhận biết vị trí số trên tia số."
+              "name": "+ Quan hệ thứ tự giữa các số: khái quát cách so sánh số, xếp thứ tự các số, nhận biết vị trí số trên tia số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản về nhiều hơn."
+              "name": "+ Giải quyết vấn đề đơn giản về nhiều hơn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Ôn tập tính độ dài đường gấp khúc, tính thời gian."
+              "name": "Ôn tập tính độ dài đường gấp khúc, tính thời gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1804,25 +2245,32 @@
           "name": "Mét",
           "knowledge": [
             {
-              "name": "Nhận biết được đơn vị đo độ dài mét: tên gọi, kí hiệu, cách đọc, cách viết, độ lớn."
+              "name": "Nhận biết được đơn vị đo độ dài mét: tên gọi, kí hiệu, cách đọc, cách viết, độ lớn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được việc ước lượng và đo độ dài bằng thước mét."
+              "name": "Thực hiện được việc ước lượng và đo độ dài bằng thước mét.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "So sánh độ dài của gang tay với 1 m."
+              "name": "So sánh độ dài của gang tay với 1 m.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Làm quen với việc giải quyết vấn đề đơn giản liên quan đến các đơn vị đo độ dài. Sử dụng mối quan hệ giữa hai đơn vị mét và đề-xi-mét; mét và xăng-ti-mét để chuyển đổi đơn vị đo."
+              "name": "Làm quen với việc giải quyết vấn đề đơn giản liên quan đến các đơn vị đo độ dài. Sử dụng mối quan hệ giữa hai đơn vị mét và đề-xi-mét; mét và xăng-ti-mét để chuyển đổi đơn vị đo.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1830,25 +2278,32 @@
           "name": "Ki-lô-mét",
           "knowledge": [
             {
-              "name": "Nhận biết được đơn vị đo độ dài ki-lô-mét: tên gọi, kí hiệu, cách đọc, cách viết, độ lớn."
+              "name": "Nhận biết được đơn vị đo độ dài ki-lô-mét: tên gọi, kí hiệu, cách đọc, cách viết, độ lớn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được việc ước lượng bằng quãng đường khoảng 1 km."
+              "name": "Thực hiện được việc ước lượng bằng quãng đường khoảng 1 km.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Làm quen với việc giải quyết vấn đề đơn giản với các số đo theo đơn vị ki-lô-mét."
+              "name": "Làm quen với việc giải quyết vấn đề đơn giản với các số đo theo đơn vị ki-lô-mét.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng mối quan hệ giữa hai đơn vị ki-lô-mét và mét để chuyển đổi đơn vị đo."
+              "name": "Sử dụng mối quan hệ giữa hai đơn vị ki-lô-mét và mét để chuyển đổi đơn vị đo.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1856,25 +2311,32 @@
           "name": "Khối trụ - Khối cầu",
           "knowledge": [
             {
-              "name": "Nhận dạng khối trụ, khối cầu thông qua việc sử dụng đồ dùng học tập hoặc vật thật có trong cuộc sống."
+              "name": "Nhận dạng khối trụ, khối cầu thông qua việc sử dụng đồ dùng học tập hoặc vật thật có trong cuộc sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng bộ đồ dùng học tập môn Toán để nhận dạng hình khối trụ, khối cầu thông qua việc ghép đôi mô hình với vật thật. (Lưu ý: chỉ nhận dạng khối trụ, khối cầu thông qua đồ vật hay hình ảnh, không dạy đặc điểm về cạnh, mặt.)"
+              "name": "Sử dụng bộ đồ dùng học tập môn Toán để nhận dạng hình khối trụ, khối cầu thông qua việc ghép đôi mô hình với vật thật. (Lưu ý: chỉ nhận dạng khối trụ, khối cầu thông qua đồ vật hay hình ảnh, không dạy đặc điểm về cạnh, mặt.)",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xếp dãy hình theo quy luật."
+              "name": "Xếp dãy hình theo quy luật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề đơn giản liên quan đến nhận dạng hình."
+              "name": "Giải quyết vấn đề đơn giản liên quan đến nhận dạng hình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1887,19 +2349,24 @@
           "name": "Hình tứ giác",
           "knowledge": [
             {
-              "name": "Nhận dạng, gọi đúng tên hình tứ giác thông qua việc sử dụng đồ dùng học tập hoặc vật thật có trong cuộc sống. (Lưu ý: chỉ nhận dạng hình tứ giác thông qua đồ vật hay hình ảnh, không dạy đặc điểm về cạnh, góc ,...)."
+              "name": "Nhận dạng, gọi đúng tên hình tứ giác thông qua việc sử dụng đồ dùng học tập hoặc vật thật có trong cuộc sống. (Lưu ý: chỉ nhận dạng hình tứ giác thông qua đồ vật hay hình ảnh, không dạy đặc điểm về cạnh, góc ,...).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng bộ đồ dùng học tập môn Toán để nhận dạng hình tứ giác thông qua việc ghép hình."
+              "name": "Sử dụng bộ đồ dùng học tập môn Toán để nhận dạng hình tứ giác thông qua việc ghép hình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1907,22 +2374,28 @@
           "name": "Xếp hình, gấp hình",
           "knowledge": [
             {
-              "name": "Ôn tập: Gọi tên các hình phẳng và hình khối đã học."
+              "name": "Ôn tập: Gọi tên các hình phẳng và hình khối đã học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xếp hình: Dùng các hình trong bộ xếp hình để lắp ghép các hình mới."
+              "name": "Xếp hình: Dùng các hình trong bộ xếp hình để lắp ghép các hình mới.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Gấp hình tứ giác từ tờ giấy vuông."
+              "name": "Gấp hình tứ giác từ tờ giấy vuông.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1930,34 +2403,44 @@
           "name": "Em làm được những gì trang 71",
           "knowledge": [
             {
-              "name": "Ôn tập về số:"
+              "name": "Ôn tập về số:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Đọc viết số, cấu tạo số, viết số thành tổng các trăm, chục, đơn vị."
+              "name": "+ Đọc viết số, cấu tạo số, viết số thành tổng các trăm, chục, đơn vị.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tia số."
+              "name": "+ Tia số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Số liền trước, số liền sau."
+              "name": "+ Số liền trước, số liền sau.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ So sánh các số."
+              "name": "+ So sánh các số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề đơn giản liên quan đến phép tính nhân."
+              "name": "Giải quyết vấn đề đơn giản liên quan đến phép tính nhân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Ôn tập về đọc biểu đồ tranh."
+              "name": "Ôn tập về đọc biểu đồ tranh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1970,16 +2453,20 @@
           "name": "Thực hành và trải nghiệm Đo bằng gang tay để biết vật dài bao nhiêu mét",
           "knowledge": [
             {
-              "name": "Ôn tập đo lường: Ước lượng và đo chiều dài một số đồ vật quen thuộc theo đơn vị mét; dùng gang tay để ước lượng."
+              "name": "Ôn tập đo lường: Ước lượng và đo chiều dài một số đồ vật quen thuộc theo đơn vị mét; dùng gang tay để ước lượng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1987,34 +2474,44 @@
           "name": "Kiểm tra chủ đề 5",
           "knowledge": [
             {
-              "name": "Ôn tập về số:"
+              "name": "Ôn tập về số:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Đọc viết số, cấu tạo số, viết số thành tổng các trăm, chục, đơn vị."
+              "name": "+ Đọc viết số, cấu tạo số, viết số thành tổng các trăm, chục, đơn vị.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tia số."
+              "name": "+ Tia số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Số liền trước, số liền sau."
+              "name": "+ Số liền trước, số liền sau.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ So sánh các số."
+              "name": "+ So sánh các số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề đơn giản liên quan đến phép tính nhân."
+              "name": "Giải quyết vấn đề đơn giản liên quan đến phép tính nhân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Ôn tập về đọc biểu đồ tranh."
+              "name": "Ôn tập về đọc biểu đồ tranh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2022,22 +2519,28 @@
           "name": "Phép cộng không nhớ trong phạm vi 1000",
           "knowledge": [
             {
-              "name": "Thực hiện được phép cộng không nhớ trong phạm vi 1000 bằng cách đặt tính."
+              "name": "Thực hiện được phép cộng không nhớ trong phạm vi 1000 bằng cách đặt tính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện cộng nhẩm các số tròn trăm."
+              "name": "Thực hiện cộng nhẩm các số tròn trăm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng giải bài toán có lời văn."
+              "name": "Vận dụng giải bài toán có lời văn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -2050,25 +2553,32 @@
           "name": "Phép trừ không nhớ trong phạm vi 1000",
           "knowledge": [
             {
-              "name": "Thực hiện được phép trừ không nhớ trong phạm vi 1000 bằng cách đặt tính."
+              "name": "Thực hiện được phép trừ không nhớ trong phạm vi 1000 bằng cách đặt tính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện trừ nhẩm các số tròn chục, tròn trăm."
+              "name": "Thực hiện trừ nhẩm các số tròn chục, tròn trăm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Củng cố quan hệ giữa phép cộng và phép trừ."
+              "name": "Củng cố quan hệ giữa phép cộng và phép trừ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng giải bài toán có lời văn."
+              "name": "Vận dụng giải bài toán có lời văn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2076,22 +2586,28 @@
           "name": "Nặng hơn, nhẹ hơn",
           "knowledge": [
             {
-              "name": "Bước đầu hình thành biểu tượng về khối lượng qua việc so sánh để nhận biết nặng hơn, nhẹ hơn hay nặng bằng nhau giữa hai vật thông thường."
+              "name": "Bước đầu hình thành biểu tượng về khối lượng qua việc so sánh để nhận biết nặng hơn, nhẹ hơn hay nặng bằng nhau giữa hai vật thông thường.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cảm nhận được độ nặng hơn, nhẹ hơn hay nặng bằng nhau giữa hai vật bằng các giác quan."
+              "name": "Cảm nhận được độ nặng hơn, nhẹ hơn hay nặng bằng nhau giữa hai vật bằng các giác quan.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết cách so sánh các vật nặng hơn, nhẹ hơn hay nặng bằng nhau từ hình ảnh bập bênh."
+              "name": "Biết cách so sánh các vật nặng hơn, nhẹ hơn hay nặng bằng nhau từ hình ảnh bập bênh.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: trung thực."
+              "name": "Phẩm chất: trung thực.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2099,31 +2615,40 @@
           "name": "Ki-lô-gam",
           "knowledge": [
             {
-              "name": "Nhận biết đơn vị đo khối lượng: ki-lô-gam; tên gọi, kí hiệu."
+              "name": "Nhận biết đơn vị đo khối lượng: ki-lô-gam; tên gọi, kí hiệu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Làm quen với một số loại cân, quả cân và cách cân."
+              "name": "Làm quen với một số loại cân, quả cân và cách cân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cảm nhận được độ lớn của 1 kg (mức độ nặng, nhẹ)."
+              "name": "Cảm nhận được độ lớn của 1 kg (mức độ nặng, nhẹ).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định vật nặng hơn, nhẹ hơn so với 1 kg."
+              "name": "Xác định vật nặng hơn, nhẹ hơn so với 1 kg.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện các phép tính cộng, trừ với đơn vị đo khối lượng ki-lô-gam."
+              "name": "Thực hiện các phép tính cộng, trừ với đơn vị đo khối lượng ki-lô-gam.",
+              "cognitiveLevel": null
             },
             {
-              "name": "GQVĐ đơn giản liên quan đến đo khối lượng."
+              "name": "GQVĐ đơn giản liên quan đến đo khối lượng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: trung thực."
+              "name": "Phẩm chất: trung thực.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống."
+              "name": "Tích hợp: Toán học và cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -2136,25 +2661,32 @@
           "name": "Phép cộng có nhớ trong phạm vi 1000",
           "knowledge": [
             {
-              "name": "Thực hiện phép tính cộng có nhớ trong phạm vi 1000."
+              "name": "Thực hiện phép tính cộng có nhớ trong phạm vi 1000.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Củng cố ý nghĩa của phép cộng, tên gọi các thành phần trong phép cộng, vận dụng vào giải quyết vấn đề dẫn đến phép cộng."
+              "name": "Củng cố ý nghĩa của phép cộng, tên gọi các thành phần trong phép cộng, vận dụng vào giải quyết vấn đề dẫn đến phép cộng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính toán trong trường hợp có hai dấu phép tính (+)."
+              "name": "Tính toán trong trường hợp có hai dấu phép tính (+).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu làm quen cách tính nhanh."
+              "name": "Bước đầu làm quen cách tính nhanh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­Phẩm chất:"
+              "name": "­Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2162,22 +2694,28 @@
           "name": "Phép trừ có nhớ trong phạm vi 1000",
           "knowledge": [
             {
-              "name": "Thực hiện phép tính trừ có nhớ trong phạm vi 1000."
+              "name": "Thực hiện phép tính trừ có nhớ trong phạm vi 1000.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Củng cố ý nghĩa của phép trừ, tên gọi các thành phần trong phép trừ, vận dụng vào giải quyết vấn đề dẫn đến phép trừ."
+              "name": "Củng cố ý nghĩa của phép trừ, tên gọi các thành phần trong phép trừ, vận dụng vào giải quyết vấn đề dẫn đến phép trừ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết nhận xét (kiểm tra) các bài toán và sửa lại (nếu bài toán sai)."
+              "name": "Bước đầu biết nhận xét (kiểm tra) các bài toán và sửa lại (nếu bài toán sai).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -2190,25 +2728,32 @@
           "name": "Tiền Việt Nam",
           "knowledge": [
             {
-              "name": "Nhận biết được đơn vị tiền tệ của Việt Nam là đồng."
+              "name": "Nhận biết được đơn vị tiền tệ của Việt Nam là đồng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số tờ giấy bạc trong phạm vi 1 000 đồng (100 đồng; 200 đồng; 500 đồng; 1000 đồng)."
+              "name": "Nhận biết được một số tờ giấy bạc trong phạm vi 1 000 đồng (100 đồng; 200 đồng; 500 đồng; 1000 đồng).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được mối quan hệ trao đổi giữa giá trị (mệnh giá) của các loại giấy bạc đó."
+              "name": "Nắm được mối quan hệ trao đổi giữa giá trị (mệnh giá) của các loại giấy bạc đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết làm các phép tính cộng, trừ trên các số với đơn vị là đồng."
+              "name": "Biết làm các phép tính cộng, trừ trên các số với đơn vị là đồng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: có trách nhiệm với gia đình (ý thức tiết kiệm tiền bạc), trung thực (thật thà, ngay thẳng trong học tập, lao động và sinh hoạt hằng ngày, mạnh dạn nói lên ý kiến của mình) ."
+              "name": "Phẩm chất: có trách nhiệm với gia đình (ý thức tiết kiệm tiền bạc), trung thực (thật thà, ngay thẳng trong học tập, lao động và sinh hoạt hằng ngày, mạnh dạn nói lên ý kiến của mình) .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2216,40 +2761,52 @@
           "name": "Em làm được những gì? trang 96 học kì 2",
           "knowledge": [
             {
-              "name": "Ôn tập về số và phép tính:"
+              "name": "Ôn tập về số và phép tính:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Viết số theo cấu tạo thập phân của số: viết số thành tổng các trăm, chục, đơn vị."
+              "name": "+ Viết số theo cấu tạo thập phân của số: viết số thành tổng các trăm, chục, đơn vị.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ So sánh, sắp thứ tự các số."
+              "name": "+ So sánh, sắp thứ tự các số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Thực hiện các phép tính cộng, trừ."
+              "name": "+ Thực hiện các phép tính cộng, trừ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Vận dụng sơ đồ tách - gộp số để tìm thành phần trong phép cộng."
+              "name": "+ Vận dụng sơ đồ tách - gộp số để tìm thành phần trong phép cộng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Giải quyết vấn đề đơn giản."
+              "name": "+ Giải quyết vấn đề đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Ôn tập về đo lường:"
+              "name": "Ôn tập về đo lường:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Khối lượng: ki-lô-gam."
+              "name": "+ Khối lượng: ki-lô-gam.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Độ dài: mét."
+              "name": "+ Độ dài: mét.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng các thuật ngữ: có thể, chắc chắn, không thể để diễn đạt tình huống."
+              "name": "Sử dụng các thuật ngữ: có thể, chắc chắn, không thể để diễn đạt tình huống.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -2262,22 +2819,28 @@
           "name": "Ôn tập các số trong phạm vi 1000",
           "knowledge": [
             {
-              "name": "Viết số theo cấu tạo thập của số, viết số thành tổng các trăm, chục, đơn vị."
+              "name": "Viết số theo cấu tạo thập của số, viết số thành tổng các trăm, chục, đơn vị.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Khái quát cách đọc viết số trong phạm vi 1000."
+              "name": "Khái quát cách đọc viết số trong phạm vi 1000.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ước lượng theo nhóm chục."
+              "name": "Ước lượng theo nhóm chục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2285,22 +2848,28 @@
           "name": "Ôn tập phép cộng và phép trừ",
           "knowledge": [
             {
-              "name": "Tính nhầm."
+              "name": "Tính nhầm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện các phép tính cộng, trừ trong phạm vi 1000."
+              "name": "Thực hiện các phép tính cộng, trừ trong phạm vi 1000.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng mối liên hệ cộng, trừ để tìm thành phần trong phép cộng, phép trừ."
+              "name": "Vận dụng mối liên hệ cộng, trừ để tìm thành phần trong phép cộng, phép trừ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -2313,34 +2882,44 @@
           "name": "Ôn tập hình học và đo lường",
           "knowledge": [
             {
-              "name": "Ôn tập về hình học và đo lường:"
+              "name": "Ôn tập về hình học và đo lường:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nhận dạng, gọi tên: điểm, đoạn thẳng, đường gấp khúc, đường thẳng, đường cong, hình tam giác, hình tứ giác, hình vuông, hình chữ nhật, khối lập phương, khối hộp chữ nhật, khối trụ, khối cầu."
+              "name": "+ Nhận dạng, gọi tên: điểm, đoạn thẳng, đường gấp khúc, đường thẳng, đường cong, hình tam giác, hình tứ giác, hình vuông, hình chữ nhật, khối lập phương, khối hộp chữ nhật, khối trụ, khối cầu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+Xếp hình."
+              "name": "+Xếp hình.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính độ dài đường gấp khúc."
+              "name": "+ Tính độ dài đường gấp khúc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tính toán với các đơn vị đo độ dài, đo khối lượng."
+              "name": "+ Tính toán với các đơn vị đo độ dài, đo khối lượng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Chuyển đổi đơn vị đo độ dài."
+              "name": "+ Chuyển đổi đơn vị đo độ dài.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Xem giờ, thời điểm, khoảng thời gian."
+              "name": "+ Xem giờ, thời điểm, khoảng thời gian.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2348,19 +2927,24 @@
           "name": "Ôn tập phép nhân và phép chia",
           "knowledge": [
             {
-              "name": "Củng cố khái niệm phép nhân, phép chia. Thực hiện các phép nhân, phép chia (trong bảng)."
+              "name": "Củng cố khái niệm phép nhân, phép chia. Thực hiện các phép nhân, phép chia (trong bảng).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải quyết vấn đề đơn giản."
+              "name": "Giải quyết vấn đề đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -2373,22 +2957,28 @@
           "name": "Ôn tập biểu đồ tranh",
           "knowledge": [
             {
-              "name": "Một số yếu tố thống kê và xác suất:"
+              "name": "Một số yếu tố thống kê và xác suất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Thu thập, phân loại, kiểm đếm, đọc, nhận xét đơn giản biểu đồ tranh."
+              "name": "+ Thu thập, phân loại, kiểm đếm, đọc, nhận xét đơn giản biểu đồ tranh.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Mô tả khả năng xảy ra với các từ: có thể, chắc chắn, không thể."
+              "name": "+ Mô tả khả năng xảy ra với các từ: có thể, chắc chắn, không thể.",
+              "cognitiveLevel": null
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2396,16 +2986,20 @@
           "name": "Thực hành và trải nghiệm kì 2",
           "knowledge": [
             {
-              "name": "Ôn tập về hình học: Tri giác các hình khối bằng xúc giác ."
+              "name": "Ôn tập về hình học: Tri giác các hình khối bằng xúc giác .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "­ Phẩm chất:"
+              "name": "­ Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phẩm chất: yêu nước."
+              "name": "Phẩm chất: yêu nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội."
+              "name": "Tích hợp: Toán học và cuộc sống, Tự nhiên và Xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2413,7 +3007,8 @@
           "name": "Kiểm tra cuối kì 2",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiểm tra cuối kì 2."
+              "name": "Ôn tập và vận dụng nội dung: Kiểm tra cuối kì 2.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

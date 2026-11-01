@@ -11,16 +11,20 @@
           "name": "Bài 2: Thiên nhiên và con người địa phương em",
           "knowledge": [
             {
-              "name": "Xác định được vị trí địa lí của địa phương trên bản đồ Việt Nam."
+              "name": "Xác định được vị trí địa lí của địa phương trên bản đồ Việt Nam.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được một số nét chính về tự nhiên (ví dụ: địa hình, khí hậu,...) của địa phương có sử dụng lược đồ hoặc bản đồ."
+              "name": "Mô tả được một số nét chính về tự nhiên (ví dụ: địa hình, khí hậu,...) của địa phương có sử dụng lược đồ hoặc bản đồ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được một số hoạt động kinh tế ở địa phương."
+              "name": "Trình bày được một số hoạt động kinh tế ở địa phương.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thể hiện được tình cảm với địa phương và sẵn sàng hành động bảo vệ môi trường xung quanh."
+              "name": "Thể hiện được tình cảm với địa phương và sẵn sàng hành động bảo vệ môi trường xung quanh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -28,13 +32,16 @@
           "name": "Bài 3: Lịch sử và văn hoá truyền thống địa phương em",
           "knowledge": [
             {
-              "name": "Mô tả được một số nét văn hóa của địa phương."
+              "name": "Mô tả được một số nét văn hóa của địa phương.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Lựa chọn và giới thiệu được ở mức độ đơn giản một món ăn, một kiểu trang phục hoặc một lễ hội tiêu biểu,... ở địa phương."
+              "name": "Lựa chọn và giới thiệu được ở mức độ đơn giản một món ăn, một kiểu trang phục hoặc một lễ hội tiêu biểu,... ở địa phương.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể được câu chuyện về một trong số các danh nhân ở địa phương."
+              "name": "Kể được câu chuyện về một trong số các danh nhân ở địa phương.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -47,19 +54,24 @@
           "name": "Bài 20: Thiên nhiên vùng Tây Nguyên",
           "knowledge": [
             {
-              "name": "Xác định được vị trí địa lí của vùng Tây Nguyên, các cao nguyên ở Tây Nguyên trên bản đồ hoặc lược đồ."
+              "name": "Xác định được vị trí địa lí của vùng Tây Nguyên, các cao nguyên ở Tây Nguyên trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, đất đai, khí hậu, rừng...) của vùng Tây Nguyên."
+              "name": "Trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, đất đai, khí hậu, rừng...) của vùng Tây Nguyên.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được nét điển hình của khí hậu thông qua đọc số liệu về lượng mưa, nhiệt độ của một địa điểm ở vùng Tây Nguyên."
+              "name": "Nêu được nét điển hình của khí hậu thông qua đọc số liệu về lượng mưa, nhiệt độ của một địa điểm ở vùng Tây Nguyên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nếu được vai trò của rừng đối với tự nhiên, hoạt động sản xuất và đời sống của người dân ở vùng Tây Nguyên"
+              "name": "Nếu được vai trò của rừng đối với tự nhiên, hoạt động sản xuất và đời sống của người dân ở vùng Tây Nguyên",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đưa ra được một số biện pháp bảo vệ rừng ở Tây Nguyên."
+              "name": "Đưa ra được một số biện pháp bảo vệ rừng ở Tây Nguyên.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -67,13 +79,16 @@
           "name": "Bài 21: Dân cư và hoạt động sản xuất ở vùng Tây Nguyên",
           "knowledge": [
             {
-              "name": "Kể được tên một số dân tộc ở vùng Tây Nguyên."
+              "name": "Kể được tên một số dân tộc ở vùng Tây Nguyên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng lược đồ phân bố dân cư hoặc bảng số liệu, so sánh được sự phân bố dân cư ở vùng Tây Nguyên với các vùng khác."
+              "name": "Sử dụng lược đồ phân bố dân cư hoặc bảng số liệu, so sánh được sự phân bố dân cư ở vùng Tây Nguyên với các vùng khác.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được một số hoạt động kinh tế chủ yếu ở vùng Tây Nguyên (ví dụ: trồng cây công nghiệp, chăn nuôi gia súc, phát triển thuỷ điện,...)."
+              "name": "Trình bày được một số hoạt động kinh tế chủ yếu ở vùng Tây Nguyên (ví dụ: trồng cây công nghiệp, chăn nuôi gia súc, phát triển thuỷ điện,...).",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -81,10 +96,12 @@
           "name": "Bài 22: Một số nét văn hoá và truyền thống yêu nước, cách mạng của đồng bào Tây Nguyên",
           "knowledge": [
             {
-              "name": "Mô tả được một số nét chính về văn hoá các dân tộc ở Tây Nguyên."
+              "name": "Mô tả được một số nét chính về văn hoá các dân tộc ở Tây Nguyên.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Tây Nguyên."
+              "name": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Tây Nguyên.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -92,13 +109,16 @@
           "name": "Bài 23: Lễ hội Cồng chiêng Tây Nguyên",
           "knowledge": [
             {
-              "name": "Kể được tên một số dân tộc là chủ nhân của Không gian văn hóa Cồng chiêng Tây Nguyên."
+              "name": "Kể được tên một số dân tộc là chủ nhân của Không gian văn hóa Cồng chiêng Tây Nguyên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được vai trò của cồng chiêng trong đời sống tinh thần của đồng bào Tây Nguyên."
+              "name": "Nêu được vai trò của cồng chiêng trong đời sống tinh thần của đồng bào Tây Nguyên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được những nét chính về lễ hội Cồng chiêng Tây Nguyên."
+              "name": "Mô tả được những nét chính về lễ hội Cồng chiêng Tây Nguyên.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -111,13 +131,16 @@
           "name": "Bài 24: Thiên nhiên vùng Nam Bộ",
           "knowledge": [
             {
-              "name": "Xác định được vị trí địa lí của vùng Nam Bộ, một số con sông lớn của vùng Nam Bộ trên bản đồ hoặc lược đồ."
+              "name": "Xác định được vị trí địa lí của vùng Nam Bộ, một số con sông lớn của vùng Nam Bộ trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Quan sát lược đồ hoặc bản đồ, trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, khí hậu, đất và sông ngòi....) ở vùng Nam Bộ."
+              "name": "Quan sát lược đồ hoặc bản đồ, trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, khí hậu, đất và sông ngòi....) ở vùng Nam Bộ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ảnh hưởng của môi trường thiên nhiên đến sản xuất và sinh hoạt của người dân ở vùng Nam Bộ."
+              "name": "Nêu được ảnh hưởng của môi trường thiên nhiên đến sản xuất và sinh hoạt của người dân ở vùng Nam Bộ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -125,13 +148,16 @@
           "name": "Bài 25: Dân cư và hoạt động sản xuất ở vùng Nam Bộ",
           "knowledge": [
             {
-              "name": "Kể tên một số dân tộc ở vùng Nam Bộ."
+              "name": "Kể tên một số dân tộc ở vùng Nam Bộ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được trên bản đồ hoặc lược đồ vùng Nam Bộ sự phân bố một số ngành công nghiệp, cây trồng, vật nuôi."
+              "name": "Xác định được trên bản đồ hoặc lược đồ vùng Nam Bộ sự phân bố một số ngành công nghiệp, cây trồng, vật nuôi.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được một số hoạt động sản xuất của người dân ở vùng Nam Bộ (ví dụ: sản xuất lúa, nuôi trồng thuỷ sản,...)."
+              "name": "Trình bày được một số hoạt động sản xuất của người dân ở vùng Nam Bộ (ví dụ: sản xuất lúa, nuôi trồng thuỷ sản,...).",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -139,10 +165,12 @@
           "name": "Bài 26: Một số nét văn hoá và truyền thống yêu nước, cách mạng của đồng bào Nam Bộ",
           "knowledge": [
             {
-              "name": "Mô tả được sự chung sống hài hoà với thiên nhiên của người dân Nam Bộ thông qua một số nét văn hoá tiêu biểu."
+              "name": "Mô tả được sự chung sống hài hoà với thiên nhiên của người dân Nam Bộ thông qua một số nét văn hoá tiêu biểu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Nam Bộ."
+              "name": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Nam Bộ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -150,13 +178,16 @@
           "name": "Bài 27: Thành phố Hồ Chí Minh",
           "knowledge": [
             {
-              "name": "Xác định được vị trí địa lí của Thành phố Hồ Chí Minh trên bản đồ hoặc lược đồ; kể được một số tên gọi khác của Thành phố Hồ Chí Minh."
+              "name": "Xác định được vị trí địa lí của Thành phố Hồ Chí Minh trên bản đồ hoặc lược đồ; kể được một số tên gọi khác của Thành phố Hồ Chí Minh.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được một số sự kiện lịch sử có liên quan đến Thành phố Hồ Chí Minh."
+              "name": "Trình bày được một số sự kiện lịch sử có liên quan đến Thành phố Hồ Chí Minh.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được Thành phố Hồ Chí Minh là trung tâm kinh tế, văn hoá, giáo dục."
+              "name": "Nêu được Thành phố Hồ Chí Minh là trung tâm kinh tế, văn hoá, giáo dục.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -164,13 +195,16 @@
           "name": "Bài 28: Địa đạo Củ Chi",
           "knowledge": [
             {
-              "name": "Xác định được vị trí của Địa đạo Củ Chi trên lược đồ."
+              "name": "Xác định được vị trí của Địa đạo Củ Chi trên lược đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được một số công trình tiêu biểu trong Địa đạo Củ Chi."
+              "name": "Mô tả được một số công trình tiêu biểu trong Địa đạo Củ Chi.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sưu tầm và kể lại được một số câu chuyện lịch sử về Địa đạo Củ Chi."
+              "name": "Sưu tầm và kể lại được một số câu chuyện lịch sử về Địa đạo Củ Chi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -178,7 +212,8 @@
           "name": "Bài 29: Ôn tập",
           "knowledge": [
             {
-              "name": "Củng cố kiến thức về đặc điểm thiên nhiên, dân cư và hoạt động sản xuất, lịch sử và văn hoá truyền thống ở vùng Duyên hải miền Trung, vùng Tây Nguyên, vùng Nam Bộ."
+              "name": "Củng cố kiến thức về đặc điểm thiên nhiên, dân cư và hoạt động sản xuất, lịch sử và văn hoá truyền thống ở vùng Duyên hải miền Trung, vùng Tây Nguyên, vùng Nam Bộ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

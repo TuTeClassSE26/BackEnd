@@ -11,10 +11,12 @@
           "name": "Bài 6: Hiệu hai bình phương. Bình phương của một tổng hay một hiệu",
           "knowledge": [
             {
-              "name": "Nhận biết hẳng đẳng thức."
+              "name": "Nhận biết hẳng đẳng thức.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả hằng đăng thức hiệu hai bình phương. Bình phương của một tổng hay một hiệu."
+              "name": "Mô tả hằng đăng thức hiệu hai bình phương. Bình phương của một tổng hay một hiệu.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -22,7 +24,8 @@
           "name": "Bài 7: Lập phương của một tổng. Lập phương của một hiệu",
           "knowledge": [
             {
-              "name": "Mô tả các hằng đẳng thức: Lập phương của một tổng, lập phương của một hiệu."
+              "name": "Mô tả các hằng đẳng thức: Lập phương của một tổng, lập phương của một hiệu.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -30,7 +33,8 @@
           "name": "Bài 8: Tổng và hiệu hai lập phương",
           "knowledge": [
             {
-              "name": "Mô tả hai hằng đẳng thức: tổng, hiệu hai lập phương."
+              "name": "Mô tả hai hằng đẳng thức: tổng, hiệu hai lập phương.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -38,10 +42,12 @@
           "name": "Luyện tập chung (trang 40)",
           "knowledge": [
             {
-              "name": "Củng cố phép biến đổi về các hằng đẳng thức."
+              "name": "Củng cố phép biến đổi về các hằng đẳng thức.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận dạng được các biểu thức liên quan đến hằng đẳng thức, từ đó sử dụng linh hoạt, hợp lí các hằng đẳng thức trong từng trường hợp, bài toán cụ thể."
+              "name": "Nhận dạng được các biểu thức liên quan đến hằng đẳng thức, từ đó sử dụng linh hoạt, hợp lí các hằng đẳng thức trong từng trường hợp, bài toán cụ thể.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -49,7 +55,8 @@
           "name": "Bài 9: Phân tích đa thức thành nhân tử",
           "knowledge": [
             {
-              "name": "Nhận biết phân tích đa thức thành nhân tử và biết ba phương pháp phân tích đa thức thành nhân tử: Đặt nhân tử chung; sử dụng hằng đẳng thức; nhóm các hạng tử."
+              "name": "Nhận biết phân tích đa thức thành nhân tử và biết ba phương pháp phân tích đa thức thành nhân tử: Đặt nhân tử chung; sử dụng hằng đẳng thức; nhóm các hạng tử.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -57,10 +64,12 @@
           "name": "Luyện tập chung (trang 45)",
           "knowledge": [
             {
-              "name": "Tính toán với các đa thức."
+              "name": "Tính toán với các đa thức.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng các hằng đẳng thức để phân tích đa thức thành nhân tử."
+              "name": "Vận dụng các hằng đẳng thức để phân tích đa thức thành nhân tử.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -68,10 +77,12 @@
           "name": "Bài tập cuối chương 2",
           "knowledge": [
             {
-              "name": "Ôn tập và củng cố lại về những hằng đẳng thức đánh nhớ và các phương pháp phân tích đa thức thành nhân tử."
+              "name": "Ôn tập và củng cố lại về những hằng đẳng thức đánh nhớ và các phương pháp phân tích đa thức thành nhân tử.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng linh hoạt, chắc chắn kiến thức vào những bài toán cơ bản đến nâng cao."
+              "name": "Vận dụng linh hoạt, chắc chắn kiến thức vào những bài toán cơ bản đến nâng cao.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -84,13 +95,16 @@
           "name": "Bài 10: Tứ giác",
           "knowledge": [
             {
-              "name": "Biết được, mô tả được thế nào là một tứ giác, một tứ giác lồi."
+              "name": "Biết được, mô tả được thế nào là một tứ giác, một tứ giác lồi.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được, mô tả được đỉnh, hai đỉnh kề nhau, hai đỉnh đối nhau, cạnh, hai cạnh kề nhau, hai cạnh đối nhau, hai đường chéo và các góc của tứ giác lồi. Biết được kí hiệu một tứ giác."
+              "name": "Biết được, mô tả được đỉnh, hai đỉnh kề nhau, hai đỉnh đối nhau, cạnh, hai cạnh kề nhau, hai cạnh đối nhau, hai đường chéo và các góc của tứ giác lồi. Biết được kí hiệu một tứ giác.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết định lí tổng bốn góc của tứ giác lồi bằng 360 ∘ ; giải thích được tính chất đó. Chú ý quy ước dùng chữ “tứ giác” thay cho chữ “tứ giác lồi”."
+              "name": "Biết định lí tổng bốn góc của tứ giác lồi bằng 360 ∘ ; giải thích được tính chất đó. Chú ý quy ước dùng chữ “tứ giác” thay cho chữ “tứ giác lồi”.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -98,16 +112,20 @@
           "name": "Bài 11: Hình thang cân",
           "knowledge": [
             {
-              "name": "Nhận biết được cạnh bên, đường chéo, góc kề một đáy của hình thang cân."
+              "name": "Nhận biết được cạnh bên, đường chéo, góc kề một đáy của hình thang cân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được hình thang cân là hình thang có hai góc kề một đáy bằng nhau."
+              "name": "Biết được hình thang cân là hình thang có hai góc kề một đáy bằng nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết hình thang cân có hai cạnh bên bằng nhau và hai đường chéo bằng nhau."
+              "name": "Biết hình thang cân có hai cạnh bên bằng nhau và hai đường chéo bằng nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết hình thang có hai đường chéo bằng nhau là hình thang cân."
+              "name": "Biết hình thang có hai đường chéo bằng nhau là hình thang cân.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -115,10 +133,12 @@
           "name": "Luyện tập chung (trang 56)",
           "knowledge": [
             {
-              "name": "Tính số đo góc của tứ giác, của hình thang cân."
+              "name": "Tính số đo góc của tứ giác, của hình thang cân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và giải thích được một tứ giác là hình thang."
+              "name": "Nhận biết và giải thích được một tứ giác là hình thang.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -126,10 +146,12 @@
           "name": "Bài 12: Hình bình hành",
           "knowledge": [
             {
-              "name": "Hiểu được và định nghĩa được thế nào là một hình bình hành; kiểm tra được một tứ giác là hình bình hành bằng cách kiểm tra trực tiếp các cạnh đối song song."
+              "name": "Hiểu được và định nghĩa được thế nào là một hình bình hành; kiểm tra được một tứ giác là hình bình hành bằng cách kiểm tra trực tiếp các cạnh đối song song.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được các tính chất của hình bình hành; dựa vào các tính chất đó để thấy tứ giác nào không thoả mãn một trong các tính chất đó thì không phải là hình bình hành."
+              "name": "Giải thích được các tính chất của hình bình hành; dựa vào các tính chất đó để thấy tứ giác nào không thoả mãn một trong các tính chất đó thì không phải là hình bình hành.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -137,13 +159,16 @@
           "name": "Luyện tập chung (trang 62)",
           "knowledge": [
             {
-              "name": "Vận dụng tính chất của hình bình hành để giải toán (chứng minh các đoạn thẳng bằng nhau, các góc bằng nhau, các đoạn thẳng giao nhau tại trung điểm mỗi đoạn, …)."
+              "name": "Vận dụng tính chất của hình bình hành để giải toán (chứng minh các đoạn thẳng bằng nhau, các góc bằng nhau, các đoạn thẳng giao nhau tại trung điểm mỗi đoạn, …).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được dấu hiệu nhận biết để chứng minh tứ giác là hình bình hành."
+              "name": "Vận dụng được dấu hiệu nhận biết để chứng minh tứ giác là hình bình hành.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Hình thành kĩ năng vẽ hình bình hành với các yếu tố cho trước bằng dụng cụ học tập."
+              "name": "Hình thành kĩ năng vẽ hình bình hành với các yếu tố cho trước bằng dụng cụ học tập.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -151,13 +176,16 @@
           "name": "Bài 13: Hình chữ nhật",
           "knowledge": [
             {
-              "name": "Mô tả được khái niệm hình chữ nhật là tứ giác có bốn góc vuông; liên hệ được hình chữ nhật cũng là hình bình hành và cũng là hình thang cân."
+              "name": "Mô tả được khái niệm hình chữ nhật là tứ giác có bốn góc vuông; liên hệ được hình chữ nhật cũng là hình bình hành và cũng là hình thang cân.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được hình chữ nhật có hai đường chéo bằng nhau."
+              "name": "Giải thích được hình chữ nhật có hai đường chéo bằng nhau.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết được dấu hiệu hình bình hành có hai đường chéo bằng nhau là hình chữ nhật."
+              "name": "Biết được dấu hiệu hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -165,13 +193,16 @@
           "name": "Bài 14: Hình thoi và hình vuông",
           "knowledge": [
             {
-              "name": "Mô tả được khái niệm hình thoi, hình vuông từ tứ giác."
+              "name": "Mô tả được khái niệm hình thoi, hình vuông từ tứ giác.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết và giải thích được các tính chất của hình thoi và hình vuông."
+              "name": "Biết và giải thích được các tính chất của hình thoi và hình vuông.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết dấu hiệu nhận biết một hình chữ nhật là hình thoi."
+              "name": "Biết dấu hiệu nhận biết một hình chữ nhật là hình thoi.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -179,10 +210,12 @@
           "name": "Luyện tập chung (trang 73)",
           "knowledge": [
             {
-              "name": "Vận dụng định nghĩa, các dấu hiệu để giải thích và chứng minh một hình bình hành là hình chữ nhật, hình thoi, hình vuông."
+              "name": "Vận dụng định nghĩa, các dấu hiệu để giải thích và chứng minh một hình bình hành là hình chữ nhật, hình thoi, hình vuông.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng tính chất các hình chữ nhật, hình thoi hình vuông để giải toán."
+              "name": "Vận dụng tính chất các hình chữ nhật, hình thoi hình vuông để giải toán.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -190,10 +223,12 @@
           "name": "Bài tập cuối chương 3",
           "knowledge": [
             {
-              "name": "Tính số đo góc của tứ giác, của hình thang cân."
+              "name": "Tính số đo góc của tứ giác, của hình thang cân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng tính chất hình bình hành, hình chữ nhật, hình thoi và hình vuông để giải toán (chứng minh các đoạn thẳng bằng nhau, các góc bằng nhau, các đoạn thẳng giao nhau tại trung điểm mỗi đoạn, …)."
+              "name": "Vận dụng tính chất hình bình hành, hình chữ nhật, hình thoi và hình vuông để giải toán (chứng minh các đoạn thẳng bằng nhau, các góc bằng nhau, các đoạn thẳng giao nhau tại trung điểm mỗi đoạn, …).",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -206,10 +241,12 @@
           "name": "Bài 15: Định lí Thalès trong tam giác",
           "knowledge": [
             {
-              "name": "Phát biểu được khái niệm tỉ số của hai đoạn thẳng, đoạn thẳng tỉ lệ."
+              "name": "Phát biểu được khái niệm tỉ số của hai đoạn thẳng, đoạn thẳng tỉ lệ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát biểu được định lí Thalès thuận và định lí Thalès đảo."
+              "name": "Phát biểu được định lí Thalès thuận và định lí Thalès đảo.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -217,10 +254,12 @@
           "name": "Bài 16: Đường trung bình của tam giác",
           "knowledge": [
             {
-              "name": "Mô tả được định nghĩa đường trung bình của tam giác."
+              "name": "Mô tả được định nghĩa đường trung bình của tam giác.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết và giải thích được tính chất đường trung bình của tam giác."
+              "name": "Biết và giải thích được tính chất đường trung bình của tam giác.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -228,7 +267,8 @@
           "name": "Bài 17: Tính chất đường phân giác của tam giác",
           "knowledge": [
             {
-              "name": "Biết và giải thích được các tính chất đường phân giác của tam giác."
+              "name": "Biết và giải thích được các tính chất đường phân giác của tam giác.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -236,7 +276,8 @@
           "name": "Luyện tập chung (trang 87)",
           "knowledge": [
             {
-              "name": "Vận dụng tính chất đường trung bình, tính chất đường phân giác của tam giác để tìm số đo độ dài đoạn thẳng."
+              "name": "Vận dụng tính chất đường trung bình, tính chất đường phân giác của tam giác để tìm số đo độ dài đoạn thẳng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -244,10 +285,12 @@
           "name": "Bài tập cuối chương 4",
           "knowledge": [
             {
-              "name": "Vận dụng định lí Thalès thuận và định lí Thalès đảo để tính số đo đoạn thẳng."
+              "name": "Vận dụng định lí Thalès thuận và định lí Thalès đảo để tính số đo đoạn thẳng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng tính chất đường trung bình, tính chất đường phân giác của tam giác để tìm số đo độ dài đoạn thẳng."
+              "name": "Vận dụng tính chất đường trung bình, tính chất đường phân giác của tam giác để tìm số đo độ dài đoạn thẳng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -260,10 +303,12 @@
           "name": "Bài 18: Thu thập và phân loại dữ liệu",
           "knowledge": [
             {
-              "name": "Thực hiện và lí giải việc thu thập dữ liệu."
+              "name": "Thực hiện và lí giải việc thu thập dữ liệu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân loại số liệu rời rạc, số liệu liên tục."
+              "name": "Phân loại số liệu rời rạc, số liệu liên tục.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -271,10 +316,12 @@
           "name": "Bài 19: Biểu diễn dữ liệu bằng bảng, biểu đồ",
           "knowledge": [
             {
-              "name": "Ôn tập lại một số loại biểu đồ đã học."
+              "name": "Ôn tập lại một số loại biểu đồ đã học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết mục đích biểu diễn dữ liệu bằng mỗi loại biểu đồ."
+              "name": "Nhận biết mục đích biểu diễn dữ liệu bằng mỗi loại biểu đồ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -282,10 +329,12 @@
           "name": "Bài 20: Phân tích số liệu thống kê dựa vào biểu đồ",
           "knowledge": [
             {
-              "name": "Ôn tập phân tích số liệu thống kê dựa vào một hoặc nhiều biểu đồ."
+              "name": "Ôn tập phân tích số liệu thống kê dựa vào một hoặc nhiều biểu đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết tính hợp lí của dữ liệu được biểu diễn."
+              "name": "Nhận biết tính hợp lí của dữ liệu được biểu diễn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -293,16 +342,20 @@
           "name": "Luyện tập chung (trang 106)",
           "knowledge": [
             {
-              "name": "Thực hiện và lí giải việc thu thập dữ liệu."
+              "name": "Thực hiện và lí giải việc thu thập dữ liệu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân loại số liệu rời rạc, số liệu liên tục."
+              "name": "Phân loại số liệu rời rạc, số liệu liên tục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn tập lại một số loại biểu đồ đã học, phân tích số liệu thống kê dựa vào một hoặc nhiều biểu đồ."
+              "name": "Ôn tập lại một số loại biểu đồ đã học, phân tích số liệu thống kê dựa vào một hoặc nhiều biểu đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết mục đích biểu diễn dữ liệu bằng mỗi loại biểu đồ, tính hợp lí của dữ liệu được biểu diễn."
+              "name": "Nhận biết mục đích biểu diễn dữ liệu bằng mỗi loại biểu đồ, tính hợp lí của dữ liệu được biểu diễn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -310,16 +363,20 @@
           "name": "Bài tập cuối chương 5",
           "knowledge": [
             {
-              "name": "Thực hiện và lí giải việc thu thập dữ liệu."
+              "name": "Thực hiện và lí giải việc thu thập dữ liệu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân loại số liệu rời rạc, số liệu liên tục"
+              "name": "Phân loại số liệu rời rạc, số liệu liên tục",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn tập lại một số loại biểu đồ đã học, phân tích số liệu thống kê dựa vào một hoặc nhiều biểu đồ."
+              "name": "Ôn tập lại một số loại biểu đồ đã học, phân tích số liệu thống kê dựa vào một hoặc nhiều biểu đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết mục đích biểu diễn dữ liệu bằng mỗi loại biểu đồ, tính hợp lí của dữ liệu được biểu diễn."
+              "name": "Nhận biết mục đích biểu diễn dữ liệu bằng mỗi loại biểu đồ, tính hợp lí của dữ liệu được biểu diễn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -332,7 +389,8 @@
           "name": "Công thức lãi kép",
           "knowledge": [
             {
-              "name": "HS biết sử dụng công thức lãi kép để tính số tiền thu được (cả vốn lẫn lãi) sau N kì gửi tiết kiệm."
+              "name": "HS biết sử dụng công thức lãi kép để tính số tiền thu được (cả vốn lẫn lãi) sau N kì gửi tiết kiệm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -340,7 +398,8 @@
           "name": "Thực hiện tính toán trên đa thức với phần mềm GeoGebra",
           "knowledge": [
             {
-              "name": "HS biết sử dụng phần mềm Geogebra để tính toán các phép tính trên đa thức."
+              "name": "HS biết sử dụng phần mềm Geogebra để tính toán các phép tính trên đa thức.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -348,10 +407,12 @@
           "name": "Vẽ hình đơn giản với phần mềm GeoGebra",
           "knowledge": [
             {
-              "name": "Nhớ được các tính chất của các hình tứ giác đặc biệt đã được học: hình chữ nhật, hình bình hành, hình thang."
+              "name": "Nhớ được các tính chất của các hình tứ giác đặc biệt đã được học: hình chữ nhật, hình bình hành, hình thang.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhớ được cách vẽ đoạn thẳng với độ dài cho trước, góc với số đo cho trước, đường thẳng vuông góc, đường thẳng song song bằng các dụng cụ học tập."
+              "name": "Nhớ được cách vẽ đoạn thẳng với độ dài cho trước, góc với số đo cho trước, đường thẳng vuông góc, đường thẳng song song bằng các dụng cụ học tập.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -359,7 +420,8 @@
           "name": "Phân tích đặc điểm khí hậu Việt Nam",
           "knowledge": [
             {
-              "name": "HS biết thu thập dữ liệu từ nguồn có sẵn như sách, báo, mạng Internet, …"
+              "name": "HS biết thu thập dữ liệu từ nguồn có sẵn như sách, báo, mạng Internet, …",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -372,13 +434,16 @@
           "name": "Bài 21: Phân thức đại số",
           "knowledge": [
             {
-              "name": "Nhận biết phân thức đại số."
+              "name": "Nhận biết phân thức đại số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết hai phân thức bằng nhau."
+              "name": "Nhận biết hai phân thức bằng nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết điều kiện xác định của phân thức."
+              "name": "Nhận biết điều kiện xác định của phân thức.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -386,10 +451,12 @@
           "name": "Bài 22: Tính chất cơ bản của phân thức đại số",
           "knowledge": [
             {
-              "name": "Nhận biết được tính chất cơ bản của phân thức."
+              "name": "Nhận biết được tính chất cơ bản của phân thức.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được thế nào là rút gọn một phân thức, thế nào là quy đồng mẫu thức nhiều phân thức."
+              "name": "Nhận biết được thế nào là rút gọn một phân thức, thế nào là quy đồng mẫu thức nhiều phân thức.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -397,13 +464,16 @@
           "name": "Luyện tập chung (trang 13)",
           "knowledge": [
             {
-              "name": "Bổ sung kĩ năng tính gái trị của phân thức đại số (rút gọn rồi mới tính giá trị)."
+              "name": "Bổ sung kĩ năng tính gái trị của phân thức đại số (rút gọn rồi mới tính giá trị).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kĩ năng sử dụng phân thức đại số biểu tị một số đại lượng trong các bài toán thực tế."
+              "name": "Kĩ năng sử dụng phân thức đại số biểu tị một số đại lượng trong các bài toán thực tế.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức ý nghĩa của bài toán tính giá trị biểu thức."
+              "name": "Nhận thức ý nghĩa của bài toán tính giá trị biểu thức.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -411,13 +481,16 @@
           "name": "Bài 23: Phép cộng và phép trừ phân thức đại số",
           "knowledge": [
             {
-              "name": "Nhận biết được các quy tắc cộng, trừ hai phân thức."
+              "name": "Nhận biết được các quy tắc cộng, trừ hai phân thức.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các tính chất của phép cộng các phân thức."
+              "name": "Nhận biết được các tính chất của phép cộng các phân thức.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được quy tắc dấu ngoặc đối với các phép tính cộng, từ nhiều phân thức."
+              "name": "Nhận biết được quy tắc dấu ngoặc đối với các phép tính cộng, từ nhiều phân thức.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -425,13 +498,16 @@
           "name": "Bài 24: Phép nhân và phép chia phân thức đại số",
           "knowledge": [
             {
-              "name": "Nhận biết được cách nhân, chia hai phân thức."
+              "name": "Nhận biết được cách nhân, chia hai phân thức.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện phép nhận và phép chia hai phân thức đại số."
+              "name": "Thực hiện phép nhận và phép chia hai phân thức đại số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng tính chất của phép nhân phân thức trong tính toán."
+              "name": "Vận dụng tính chất của phép nhân phân thức trong tính toán.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -439,10 +515,12 @@
           "name": "Luyện tập chung (trang 23)",
           "knowledge": [
             {
-              "name": "Bổ sung kĩ năng Thực hiện phép cộng, trừ, nhân và phép chia hai phân thức."
+              "name": "Bổ sung kĩ năng Thực hiện phép cộng, trừ, nhân và phép chia hai phân thức.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kĩ năng sử dụng phép cộng, trừ, nhân và chia phân thức đại số biểu thị một số đại lượng trong các bài toán thực tế."
+              "name": "Kĩ năng sử dụng phép cộng, trừ, nhân và chia phân thức đại số biểu thị một số đại lượng trong các bài toán thực tế.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -450,10 +528,12 @@
           "name": "Bài tập cuối chương 6",
           "knowledge": [
             {
-              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương."
+              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Luyện tập các kĩ năng tính toán."
+              "name": "Luyện tập các kĩ năng tính toán.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -466,10 +546,12 @@
           "name": "Bài 25: Phương trình bậc nhất một ẩn",
           "knowledge": [
             {
-              "name": "Hiểu được khái niệm phương trình bậc nhất một ẩn và cách giải."
+              "name": "Hiểu được khái niệm phương trình bậc nhất một ẩn và cách giải.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc nhất."
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc nhất.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -477,7 +559,8 @@
           "name": "Bài 26: Giải bài toán bằng cách lập phương trình",
           "knowledge": [
             {
-              "name": "Giải quyết được một số vấn đề thực tiễn gắn với phương trình bậc nhất một ẩn."
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với phương trình bậc nhất một ẩn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -485,10 +568,12 @@
           "name": "Luyện tập chung (trang 37)",
           "knowledge": [
             {
-              "name": "Củng cố, rèn luyện kĩ năng giải phương trình đơn giản quy về phương trình bậc nhất một ẩn;"
+              "name": "Củng cố, rèn luyện kĩ năng giải phương trình đơn giản quy về phương trình bậc nhất một ẩn;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải được một số bài toán có nội dung thực tiễn gắn với phương trình bậc nhất một ẩn."
+              "name": "Giải được một số bài toán có nội dung thực tiễn gắn với phương trình bậc nhất một ẩn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -496,16 +581,20 @@
           "name": "Bài 27: Khái niệm hàm số và đồ thị của hàm số",
           "knowledge": [
             {
-              "name": "Nhận biết được những mô hình thực tế dẫn đến khái niệm hàm số."
+              "name": "Nhận biết được những mô hình thực tế dẫn đến khái niệm hàm số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính giá trị của hàm số khi hàm số đó xác định bởi công thức."
+              "name": "Tính giá trị của hàm số khi hàm số đó xác định bởi công thức.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định tọa độ của một điểm trên mặt phẳng tọa độ; xác định một điểm trên mặt phẳng tọa độ khi biết tọa độ của nó."
+              "name": "Xác định tọa độ của một điểm trên mặt phẳng tọa độ; xác định một điểm trên mặt phẳng tọa độ khi biết tọa độ của nó.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được đồ thị của hàm số."
+              "name": "Nhận biết được đồ thị của hàm số.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -513,10 +602,12 @@
           "name": "Bài 28: Hàm số bậc nhất và đồ thị của hàm số bậc nhất",
           "knowledge": [
             {
-              "name": "Hiểu được khái niệm hàm số bậc nhất."
+              "name": "Hiểu được khái niệm hàm số bậc nhất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được đồ thị của hàm số bậc nhất."
+              "name": "Nhận biết được đồ thị của hàm số bậc nhất.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -524,10 +615,12 @@
           "name": "Bài 29: Hệ số góc của đường thẳng",
           "knowledge": [
             {
-              "name": "Nhận biết được khái niệm hệ số góc của đường thẳng y = ax + b (a ≠ 0)"
+              "name": "Nhận biết được khái niệm hệ số góc của đường thẳng y = ax + b (a ≠ 0)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng hệ số góc của đường thẳng để nhận biết và giải thích sự cắt nhau hoặc song song của hai đường thẳng cho trước."
+              "name": "Sử dụng hệ số góc của đường thẳng để nhận biết và giải thích sự cắt nhau hoặc song song của hai đường thẳng cho trước.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -535,13 +628,16 @@
           "name": "Luyện tập chung (trang 55)",
           "knowledge": [
             {
-              "name": "Củng cố cách xác định hệ số góc và cách vẽ đồ thị của hàm số bậc nhất y = ax + b (b ≠ 0 )."
+              "name": "Củng cố cách xác định hệ số góc và cách vẽ đồ thị của hàm số bậc nhất y = ax + b (b ≠ 0 ).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Rèn luyện lĩ năng sử dụng hệ số góc của đường thẳng để nhận biết và giải thích sự cắt nhau hoặc song song của hai đường thẳng cho trước."
+              "name": "Rèn luyện lĩ năng sử dụng hệ số góc của đường thẳng để nhận biết và giải thích sự cắt nhau hoặc song song của hai đường thẳng cho trước.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng hàm số bậc nhất và đồ thị của hàm số bậc nhất vào giải quyết một số bài toán thực tiễn."
+              "name": "Vận dụng hàm số bậc nhất và đồ thị của hàm số bậc nhất vào giải quyết một số bài toán thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -549,10 +645,12 @@
           "name": "Bài tập cuối chương 7",
           "knowledge": [
             {
-              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương."
+              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Luyện tập các kĩ năng tính toán."
+              "name": "Luyện tập các kĩ năng tính toán.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -565,10 +663,12 @@
           "name": "Bài 30: Kết quả có thể và kết quả thuận lợi",
           "knowledge": [
             {
-              "name": "Làm quen với khái niệm kết quả có thể của hành động, thực nghiệm"
+              "name": "Làm quen với khái niệm kết quả có thể của hành động, thực nghiệm",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Làm quen với khái niệm kết quả thuận lợi cho một biến cố liên quan thông qua một số ví dụ đơn giản."
+              "name": "Làm quen với khái niệm kết quả thuận lợi cho một biến cố liên quan thông qua một số ví dụ đơn giản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -576,10 +676,12 @@
           "name": "Bài 31: Cách tính xác suất của biến cố bằng tỉ số",
           "knowledge": [
             {
-              "name": "Giải thích được tính đồng khả năng của các kết quả có thể"
+              "name": "Giải thích được tính đồng khả năng của các kết quả có thể",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tính xác suất bằng tỉ số giữa số kết quả thuận lợi cho biến cố và số kết quả có thể trong trường hợp các kết quả có thể là đồng khả năng."
+              "name": "Tính xác suất bằng tỉ số giữa số kết quả thuận lợi cho biến cố và số kết quả có thể trong trường hợp các kết quả có thể là đồng khả năng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -587,16 +689,20 @@
           "name": "Bài 32: Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng",
           "knowledge": [
             {
-              "name": "Nhận biết được khái niệm xác suất thực nghiệm trong một số tình huống thực tế"
+              "name": "Nhận biết được khái niệm xác suất thực nghiệm trong một số tình huống thực tế",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính xác suất thực nghiệm trong một số ví dụ có tình huống thực tế."
+              "name": "Tính xác suất thực nghiệm trong một số ví dụ có tình huống thực tế.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ước lượng xác suất của một biến cố bằng xác suất thực nghiệm."
+              "name": "Ước lượng xác suất của một biến cố bằng xác suất thực nghiệm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ứng dụng trong một số bài toán đơn giản."
+              "name": "Ứng dụng trong một số bài toán đơn giản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -604,16 +710,20 @@
           "name": "Luyện tập chung (trang 74)",
           "knowledge": [
             {
-              "name": "Ôn tập và củng cố kiến thức toàn chương:"
+              "name": "Ôn tập và củng cố kiến thức toàn chương:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Kết quả có thể và kết quả thuận lợi."
+              "name": "+ Kết quả có thể và kết quả thuận lợi.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Cách tính xác suất của biến cố bằng tỉ số."
+              "name": "+ Cách tính xác suất của biến cố bằng tỉ số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Mỗi liên hệ giữa xác suất thực nghiệm với xác suất ứng dụng."
+              "name": "+ Mỗi liên hệ giữa xác suất thực nghiệm với xác suất ứng dụng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -621,10 +731,12 @@
           "name": "Bài tập cuối chương 8",
           "knowledge": [
             {
-              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương."
+              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Luyện tập các kĩ năng tính toán."
+              "name": "Luyện tập các kĩ năng tính toán.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -637,10 +749,12 @@
           "name": "Bài 33: Hai tam giác đồng dạng",
           "knowledge": [
             {
-              "name": "Nhận biết hai tam giác đồng dạng và giải thích các tính chất của chúng."
+              "name": "Nhận biết hai tam giác đồng dạng và giải thích các tính chất của chúng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được định lí về trường hợp đồng dạng đặc biệt của hai tam giác."
+              "name": "Giải thích được định lí về trường hợp đồng dạng đặc biệt của hai tam giác.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -648,10 +762,12 @@
           "name": "Bài 34: Ba trường hợp đồng dạng của hai tam giác",
           "knowledge": [
             {
-              "name": "Hiểu được các định lí về ba trường hợp đồng dạng của hai tam giác."
+              "name": "Hiểu được các định lí về ba trường hợp đồng dạng của hai tam giác.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Áp dụng các trường hợp đồng dạng của hai tam giác vào các vấn đề thực tiễn."
+              "name": "Áp dụng các trường hợp đồng dạng của hai tam giác vào các vấn đề thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -659,19 +775,24 @@
           "name": "Luyện tập chung (trang 91)",
           "knowledge": [
             {
-              "name": "Nhắc lại được định nghĩa về hai tam giác đồng dạng."
+              "name": "Nhắc lại được định nghĩa về hai tam giác đồng dạng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhắc lại được các trường hợp đồng dạng của hai tam giác."
+              "name": "Nhắc lại được các trường hợp đồng dạng của hai tam giác.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Cạnh – cạnh – cạnh"
+              "name": "+ Cạnh – cạnh – cạnh",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Cạnh – góc – cạnh"
+              "name": "+ Cạnh – góc – cạnh",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Góc - góc"
+              "name": "+ Góc - góc",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -679,16 +800,20 @@
           "name": "Bài 35: Định lí Pythagore và ứng dụng",
           "knowledge": [
             {
-              "name": "Giải thích được định lí Pythagore"
+              "name": "Giải thích được định lí Pythagore",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát biểu được định lí Pythagore đảo"
+              "name": "Phát biểu được định lí Pythagore đảo",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính độ dài cạnh trong tam giác vuông bằng cách sử dụng định lí Pythagore."
+              "name": "Tính độ dài cạnh trong tam giác vuông bằng cách sử dụng định lí Pythagore.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết một số vấn đề thực tiến gắn với việc vận dụng định lí Pythagore."
+              "name": "Giải quyết một số vấn đề thực tiến gắn với việc vận dụng định lí Pythagore.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -696,10 +821,12 @@
           "name": "Bài 36: Các trường hợp đồng dạng của hai tam giác vuông",
           "knowledge": [
             {
-              "name": "Giải thích được các trường hợp đồng dạng của hai tam giác vuông."
+              "name": "Giải thích được các trường hợp đồng dạng của hai tam giác vuông.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải quyết một số vấn đề thực tiễn gắn với việc vận dụng các tam giác vuông đồng dạng."
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với việc vận dụng các tam giác vuông đồng dạng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -707,10 +834,12 @@
           "name": "Bài 37: Hình đồng dạng",
           "knowledge": [
             {
-              "name": "Nhận biết hai hình đồng dạng, hai hình đồng dạng phối cảnh."
+              "name": "Nhận biết hai hình đồng dạng, hai hình đồng dạng phối cảnh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được vẻ đạp trong tự nhiên, nghê thuật, kiến trúc, công nghệ, chế tạo,… biểu hiện qua hình đồng dạng."
+              "name": "Nhận biết được vẻ đạp trong tự nhiên, nghê thuật, kiến trúc, công nghệ, chế tạo,… biểu hiện qua hình đồng dạng.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -718,13 +847,16 @@
           "name": "Luyện tập chung (trang 108)",
           "knowledge": [
             {
-              "name": "Nhắc lại được khái niệm hình đồng dạng, hình đồng dạng phối cảnh."
+              "name": "Nhắc lại được khái niệm hình đồng dạng, hình đồng dạng phối cảnh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhắc lại được định lí Pytagore."
+              "name": "Nhắc lại được định lí Pytagore.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhắc lại được các định lí về hai tam giác vuông đồng dạng."
+              "name": "Nhắc lại được các định lí về hai tam giác vuông đồng dạng.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -732,10 +864,12 @@
           "name": "Bài tập cuối chương 9",
           "knowledge": [
             {
-              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương."
+              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Luyện tập các kĩ năng tính toán."
+              "name": "Luyện tập các kĩ năng tính toán.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -748,16 +882,20 @@
           "name": "Bài 38: Hình chóp tam giác đều",
           "knowledge": [
             {
-              "name": "Mô tả đỉnh, cạnh bên, mặt bên, mặt đáy của hình chóp tam giác đều."
+              "name": "Mô tả đỉnh, cạnh bên, mặt bên, mặt đáy của hình chóp tam giác đều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo lập hình chóp tam giác đều."
+              "name": "Tạo lập hình chóp tam giác đều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính diện tích xug quanh và thể tích của hình chóp tam giác đều."
+              "name": "Tính diện tích xug quanh và thể tích của hình chóp tam giác đều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình chóp tam giác đều."
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình chóp tam giác đều.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -765,16 +903,20 @@
           "name": "Bài 39: Hình chóp tứ giác đều",
           "knowledge": [
             {
-              "name": "Mô tả đỉnh, cạnh bên, mặt bên, mặt đáy của hình chóp tứ giác đều."
+              "name": "Mô tả đỉnh, cạnh bên, mặt bên, mặt đáy của hình chóp tứ giác đều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo lập hình chóp tứ giác đều."
+              "name": "Tạo lập hình chóp tứ giác đều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính diện tích xug quanh và thể tích của hình chóp tứ giác đều."
+              "name": "Tính diện tích xug quanh và thể tích của hình chóp tứ giác đều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình chóp tứ giác đều."
+              "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình chóp tứ giác đều.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -782,7 +924,8 @@
           "name": "Luyện tập chung (trang 121)",
           "knowledge": [
             {
-              "name": "Củng cố và rèn luyện các kĩ năng tính diện tích xung quanh, thể tích của hình chóp tam giác đều, hình chóp tứ giác đều."
+              "name": "Củng cố và rèn luyện các kĩ năng tính diện tích xung quanh, thể tích của hình chóp tam giác đều, hình chóp tứ giác đều.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -790,10 +933,12 @@
           "name": "Bài tập cuối chương 10",
           "knowledge": [
             {
-              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương."
+              "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Luyện tập các kĩ năng tính toán."
+              "name": "Luyện tập các kĩ năng tính toán.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -806,10 +951,12 @@
           "name": "Một vài ứng dụng của hàm số bậc nhất trong tài chính",
           "knowledge": [
             {
-              "name": "Hiểu một vài ứng dụng của hàm số bậc nhất trong tài chính như cách xây dựng công thức của hàm chi phí và hàm khấu hao theo phương pháp khấu hao đường thẳng."
+              "name": "Hiểu một vài ứng dụng của hàm số bậc nhất trong tài chính như cách xây dựng công thức của hàm chi phí và hàm khấu hao theo phương pháp khấu hao đường thẳng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết được một số vấn đề thực tiễn đơn giản gắn với hàm số bậc nhất trong tài chính."
+              "name": "Giải quyết được một số vấn đề thực tiễn đơn giản gắn với hàm số bậc nhất trong tài chính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -817,10 +964,12 @@
           "name": "Ứng dụng định lí Thalès, định lí Pythagore và tam giác đồng dạng để đo chiều cao, khoảng cách",
           "knowledge": [
             {
-              "name": "Ứng dụng Định lí Thalès để gián tiếp đo các chiều cao trong thực tiễn như ngọn cây, tòa nhà, tòa tháp,…"
+              "name": "Ứng dụng Định lí Thalès để gián tiếp đo các chiều cao trong thực tiễn như ngọn cây, tòa nhà, tòa tháp,…",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ứng dụng định lí Pythagore và tam giác đồng dạng để gián tiếp đo khoảng cách giữa những điểm không tới được."
+              "name": "Ứng dụng định lí Pythagore và tam giác đồng dạng để gián tiếp đo khoảng cách giữa những điểm không tới được.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -828,7 +977,8 @@
           "name": "Thực hành tính toán trên phân thức đại số và vẽ đồ thị hàm số với phần mềm GeoGebra",
           "knowledge": [
             {
-              "name": "Sử dụng được phần mềm GeoGebra để tính toán các phép tính trên phân thức đại số, giải phương trình bậc nhất và vẽ đồ thị của hàm số bậc nhất."
+              "name": "Sử dụng được phần mềm GeoGebra để tính toán các phép tính trên phân thức đại số, giải phương trình bậc nhất và vẽ đồ thị của hàm số bậc nhất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -836,13 +986,16 @@
           "name": "Mô tả thí nghiệm ngẫu nhiên với phần mềm Excel",
           "knowledge": [
             {
-              "name": "Giúp HS làm quen với một phương pháp thu thập dữ liệu mới đó là phương pháp mô phỏng trên máy tính."
+              "name": "Giúp HS làm quen với một phương pháp thu thập dữ liệu mới đó là phương pháp mô phỏng trên máy tính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Ôn lại được cách tính xác suất thực nghiệm của một sự kiện."
+              "name": "Ôn lại được cách tính xác suất thực nghiệm của một sự kiện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thấy được mối liên hệ giữa xác suất và xác suất thực nghiệm: khi số lần thực hiện thí nghiệm càng lớn thì xác suất thực nghiệm càng xấp xỉ tốt cho xác suất."
+              "name": "Thấy được mối liên hệ giữa xác suất và xác suất thực nghiệm: khi số lần thực hiện thí nghiệm càng lớn thì xác suất thực nghiệm càng xấp xỉ tốt cho xác suất.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -855,10 +1008,12 @@
           "name": "Bài tập ôn tập cuối năm",
           "knowledge": [
             {
-              "name": "Củng cố toàn bộ kiến thức cả số học và hình học trong năm học."
+              "name": "Củng cố toàn bộ kiến thức cả số học và hình học trong năm học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng các kiến thức để xử lí các bài tập có liên quan."
+              "name": "Vận dụng các kiến thức để xử lí các bài tập có liên quan.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

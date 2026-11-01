@@ -11,28 +11,36 @@
           "name": "Bài 1: Tính đơn diệu và cực trị của hàm số",
           "knowledge": [
             {
-              "name": "Hiểu định nghĩa của sự đồng biến, nghịch biến của hàm số và mối liên hệ giữa khái niệm này với đạo hàm."
+              "name": "Hiểu định nghĩa của sự đồng biến, nghịch biến của hàm số và mối liên hệ giữa khái niệm này với đạo hàm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nắm được quy tắc xét tính đơn điệu của hàm số."
+              "name": "Nắm được quy tắc xét tính đơn điệu của hàm số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết vận dụng quy tắc để xét tính đơn điệu của một hàm số."
+              "name": "Biết vận dụng quy tắc để xét tính đơn điệu của một hàm số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết vận dụng tính đơn điệu của hàm số vào giải quyết các bài toán thực tế."
+              "name": "Biết vận dụng tính đơn điệu của hàm số vào giải quyết các bài toán thực tế.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được khái niệm cực đại, cực tiểu. Phân biệt được điểm cực trị của hàm số và của đồ thị hàm số; giá trị và điểm cực trị."
+              "name": "Hiểu được khái niệm cực đại, cực tiểu. Phân biệt được điểm cực trị của hàm số và của đồ thị hàm số; giá trị và điểm cực trị.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm được điều kiện đủ để hàm số có cực trị."
+              "name": "Nắm được điều kiện đủ để hàm số có cực trị.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm vững quy tắc tìm cực trị của hàm số. Bước đầu vận dụng vào giải các bài toán tìm cực trị đơn giản."
+              "name": "Nắm vững quy tắc tìm cực trị của hàm số. Bước đầu vận dụng vào giải các bài toán tìm cực trị đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Hiểu được đồ thị và bảng biến thiên, từ đó chỉ ra được các điểm cực trị, giá trị cực trị."
+              "name": "Hiểu được đồ thị và bảng biến thiên, từ đó chỉ ra được các điểm cực trị, giá trị cực trị.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -40,22 +48,28 @@
           "name": "Bài 2: Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
           "knowledge": [
             {
-              "name": "Biết các khái niệm giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một tập hợp số."
+              "name": "Biết các khái niệm giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một tập hợp số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được quy tắc tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số liên tục trên một đoạn."
+              "name": "Nắm được quy tắc tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số liên tục trên một đoạn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một đoạn, một khoảng bằng đạo hàm."
+              "name": "Biết cách tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một đoạn, một khoảng bằng đạo hàm.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân biệt việc tìm giá trị lớn nhất, giá trị nhỏ nhất với tìm cực trị của hàm số."
+              "name": "Phân biệt việc tìm giá trị lớn nhất, giá trị nhỏ nhất với tìm cực trị của hàm số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Dựa vào đồ thị chỉ ra được giá trị lớn nhất, giá trị nhỏ nhất của hàm số."
+              "name": "Dựa vào đồ thị chỉ ra được giá trị lớn nhất, giá trị nhỏ nhất của hàm số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết vận dụng giá trị lớn nhất, giá trị nhỏ nhất vào giải các bài toán thực tế."
+              "name": "Biết vận dụng giá trị lớn nhất, giá trị nhỏ nhất vào giải các bài toán thực tế.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -63,7 +77,8 @@
           "name": "Bài 3: Đường tiệm cận của đồ thị hàm số",
           "knowledge": [
             {
-              "name": "Nhận biết được đường tiệm cận đứng (TCĐ), đường tiệm cận ngang (TCN), đường tiệm cận xiên (TCX) của đồ thị hàm số trên tập xác định của nó."
+              "name": "Nhận biết được đường tiệm cận đứng (TCĐ), đường tiệm cận ngang (TCN), đường tiệm cận xiên (TCX) của đồ thị hàm số trên tập xác định của nó.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -71,17 +86,21 @@
           "name": "Bài 4: Khảo sát và vẽ đồ thị một số hàm số cơ bản",
           "knowledge": [
             {
-              "name": "Nhận biết được hình ảnh hình học của đường tiệm cận ngang, đường tiệm cận đứng, đường tiệm cận xiên của đồ thị hàm số."
+              "name": "Nhận biết được hình ảnh hình học của đường tiệm cận ngang, đường tiệm cận đứng, đường tiệm cận xiên của đồ thị hàm số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được sơ đồ tổng quát để khảo sát hàm số (tìm tập xác định, xét chiều biến thiên, tìm cực trị, tìm tiệm cận, lập bảng biến thiên, vẽ đồ thị)."
+              "name": "Mô tả được sơ đồ tổng quát để khảo sát hàm số (tìm tập xác định, xét chiều biến thiên, tìm cực trị, tìm tiệm cận, lập bảng biến thiên, vẽ đồ thị).",
+              "cognitiveLevel": null
             },
             {
               "name": "Khảo sát được tập xác định, chiều biến thiên, cực trị, tiệm cận, bảng biến thiên và vẽ đồ thị của các hàm số: y = ax 3 + bx 2 + cx + d ( a ≠ 0); y = a x + b c x + d ( c ≠ 0, ad – bc ≠ 0); y = a x 2 + b x + c m x + n ( a ≠ 0, m ≠ 1 đa thức tử không chi…",
-              "requirement": "Khảo sát được tập xác định, chiều biến thiên, cực trị, tiệm cận, bảng biến thiên và vẽ đồ thị của các hàm số: y = ax 3 + bx 2 + cx + d ( a ≠ 0); y = a x + b c x + d ( c ≠ 0, ad – bc ≠ 0); y = a x 2 + b x + c m x + n ( a ≠ 0, m ≠ 1 đa thức tử không chia hết cho đa thức mẫu)."
+              "requirement": "Khảo sát được tập xác định, chiều biến thiên, cực trị, tiệm cận, bảng biến thiên và vẽ đồ thị của các hàm số: y = ax 3 + bx 2 + cx + d ( a ≠ 0); y = a x + b c x + d ( c ≠ 0, ad – bc ≠ 0); y = a x 2 + b x + c m x + n ( a ≠ 0, m ≠ 1 đa thức tử không chia hết cho đa thức mẫu).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được tính đối xứng (trục đối xứng, tâm đối xứng) của đồ thị các hàm số trên."
+              "name": "Nhận biết được tính đối xứng (trục đối xứng, tâm đối xứng) của đồ thị các hàm số trên.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -89,23 +108,29 @@
           "name": "Bài tập cuối chương 1",
           "knowledge": [
             {
-              "name": "Ôn tập và củng cố về:"
+              "name": "Ôn tập và củng cố về:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được tính đồng biến, nghịch biến của một hàm số trên một khoảng dựa vào dấu của đạo hàm cấp một của nó. Thể hiện được tính đồng biến, nghịch biến của hàm số trong bảng biến thiên."
+              "name": "Nhận biết được tính đồng biến, nghịch biến của một hàm số trên một khoảng dựa vào dấu của đạo hàm cấp một của nó. Thể hiện được tính đồng biến, nghịch biến của hàm số trong bảng biến thiên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được tính đơn điệu, điểm cực trị, giá trị cực trị của hàm số thông qua bảng biến thiên hoặc thông qua hình ảnh hình học của đồ thị hàm số."
+              "name": "Nhận biết được tính đơn điệu, điểm cực trị, giá trị cực trị của hàm số thông qua bảng biến thiên hoặc thông qua hình ảnh hình học của đồ thị hàm số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một tập xác định cho trước. Xác định được giá trị lớn nhất, giá trị nhỏ nhất của hàm số bằng đạo hàm trong những trường hợp đơn giản."
+              "name": "Nhận biết được giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một tập xác định cho trước. Xác định được giá trị lớn nhất, giá trị nhỏ nhất của hàm số bằng đạo hàm trong những trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được hình ảnh hình học của đường tiệm cận ngang, đường tiệm cận đứng, đường tiệm cận xiên của đồ thị hàm số. Khảo sát được các hàm số y = ax 3 + bx 2 + cx + d ( a ≠ 0); và y = a x + b c x + d ( c ≠ 0 , a d - b c ≠ 0 ); y = a x 2 + b x + c m x…",
-              "requirement": "Nhận biết được hình ảnh hình học của đường tiệm cận ngang, đường tiệm cận đứng, đường tiệm cận xiên của đồ thị hàm số. Khảo sát được các hàm số y = ax 3 + bx 2 + cx + d ( a ≠ 0); và y = a x + b c x + d ( c ≠ 0 , a d - b c ≠ 0 ); y = a x 2 + b x + c m x + n ( a ≠ 0 , m ≠ 0 và đa thức tử không chia hết cho đa thức mẫu). Nhận biết được tính đối xứng (trục đối xứng, tâm đối xứng) của các hàm số trên."
+              "requirement": "Nhận biết được hình ảnh hình học của đường tiệm cận ngang, đường tiệm cận đứng, đường tiệm cận xiên của đồ thị hàm số. Khảo sát được các hàm số y = ax 3 + bx 2 + cx + d ( a ≠ 0); và y = a x + b c x + d ( c ≠ 0 , a d - b c ≠ 0 ); y = a x 2 + b x + c m x + n ( a ≠ 0 , m ≠ 0 và đa thức tử không chia hết cho đa thức mẫu). Nhận biết được tính đối xứng (trục đối xứng, tâm đối xứng) của các hàm số trên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được đạo hàm và khảo sát hàm số để giải quyết một số vấn đề liên quan đến thực tiễn."
+              "name": "Vận dụng được đạo hàm và khảo sát hàm số để giải quyết một số vấn đề liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -118,13 +143,16 @@
           "name": "Bài 1: Vectơ và các phép toán trong không gian",
           "knowledge": [
             {
-              "name": "Nhận biết được vectơ trong không gian."
+              "name": "Nhận biết được vectơ trong không gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được vectơ tổng, thành thạo các phép toán vectơ trong không gian (tổng và hiệu của hai vectơ, tích một số với một vectơ, tích vô hướng của hai vectơ)."
+              "name": "Xác định được vectơ tổng, thành thạo các phép toán vectơ trong không gian (tổng và hiệu của hai vectơ, tích một số với một vectơ, tích vô hướng của hai vectơ).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được hướng giải các bài toán thực tế liên quan đến phép toán vectơ trong không gian."
+              "name": "Xác định được hướng giải các bài toán thực tế liên quan đến phép toán vectơ trong không gian.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -132,13 +160,16 @@
           "name": "Bài 2: Toạ độ của vectơ trong không gian",
           "knowledge": [
             {
-              "name": "Nhận biết được hệ toạ độ trong không gian."
+              "name": "Nhận biết được hệ toạ độ trong không gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được toạ độ của một điểm và toạ độ của một vectơ đối với hệ trục toạ độ Oxyz ."
+              "name": "Nhận biết được toạ độ của một điểm và toạ độ của một vectơ đối với hệ trục toạ độ Oxyz .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được toạ độ của một điểm và toạ độ của một vectơ để giải một số bài toán có liên quan đến thực tiễn."
+              "name": "Vận dụng được toạ độ của một điểm và toạ độ của một vectơ để giải một số bài toán có liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -146,16 +177,20 @@
           "name": "Bài 3: Biểu thức toạ độ của các phép toán vectơ",
           "knowledge": [
             {
-              "name": "Nhận biết được các phép toán của vectơ trong không gian tổng và hiệu của hai vectơ, tích của một số với một vectơ, tích vô hướng của hai vectơ."
+              "name": "Nhận biết được các phép toán của vectơ trong không gian tổng và hiệu của hai vectơ, tích của một số với một vectơ, tích vô hướng của hai vectơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được độ dài của một vectơ khi biết toạ độ hai đầu mút của nó và biểu thức toạ độ của các phép toán vectơ."
+              "name": "Xác định được độ dài của một vectơ khi biết toạ độ hai đầu mút của nó và biểu thức toạ độ của các phép toán vectơ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được biểu thức toạ độ của các phép toán vectơ."
+              "name": "Xác định được biểu thức toạ độ của các phép toán vectơ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được toạ độ của vectơ để giải một số bài toán có liên quan đến thực tiễn."
+              "name": "Vận dụng được toạ độ của vectơ để giải một số bài toán có liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -163,22 +198,28 @@
           "name": "Bài tập cuối chương 2",
           "knowledge": [
             {
-              "name": "Ôn tập củng cố về:"
+              "name": "Ôn tập củng cố về:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được vectơ và các phép toán vectơ trong không gian (tổng và hiệu của hai vectơ, tích của một số với một vectơ, tích vô hướng của hai vectơ)."
+              "name": "Nhận biết được vectơ và các phép toán vectơ trong không gian (tổng và hiệu của hai vectơ, tích của một số với một vectơ, tích vô hướng của hai vectơ).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được toạ độ của một vectơ đối với hệ trục toạ độ."
+              "name": "Nhận biết được toạ độ của một vectơ đối với hệ trục toạ độ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được độ dài của một vectơ khi biết toạ độ hai đầu mút của nó và biểu thức toạ độ của các phép toán vectơ."
+              "name": "Xác định được độ dài của một vectơ khi biết toạ độ hai đầu mút của nó và biểu thức toạ độ của các phép toán vectơ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được biểu thức toạ độ của các phép toán vectơ."
+              "name": "Xác định được biểu thức toạ độ của các phép toán vectơ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được toạ độ của vectơ để giải một số bài toán có liên quan đến thực tiễn."
+              "name": "Vận dụng được toạ độ của vectơ để giải một số bài toán có liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -191,16 +232,20 @@
           "name": "Bài 1: Khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu ghép nhóm",
           "knowledge": [
             {
-              "name": "Nhận biết và đọc được thông tin số liệu của mẫu số liệu ghép nhóm thông qua biểu đồ, bảng biểu."
+              "name": "Nhận biết và đọc được thông tin số liệu của mẫu số liệu ghép nhóm thông qua biểu đồ, bảng biểu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được các số đặc trưng đo mức độ phân tán: khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu ghép nhóm bằng công thức."
+              "name": "Tính được các số đặc trưng đo mức độ phân tán: khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu ghép nhóm bằng công thức.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "So sánh các số liệu, giải thích được ý nghĩa và vai trò của các số đặc trưng nói trên."
+              "name": "So sánh các số liệu, giải thích được ý nghĩa và vai trò của các số đặc trưng nói trên.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng nói trên để giải quyết bài toán thực tế có liên quan đến mẫu số liệu ghép nhóm."
+              "name": "Chỉ ra được những kết luận nhờ ý nghĩa của các số đặc trưng nói trên để giải quyết bài toán thực tế có liên quan đến mẫu số liệu ghép nhóm.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -208,19 +253,24 @@
           "name": "Bài 2: Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm",
           "knowledge": [
             {
-              "name": "Nhận biết và đọc được thông tin số liệu của mẫu số liệu ghép nhóm thông qua biểu đồ, bảng biểu."
+              "name": "Nhận biết và đọc được thông tin số liệu của mẫu số liệu ghép nhóm thông qua biểu đồ, bảng biểu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được phương sai của mẫu số liệu ghép nhóm bằng công thức, để biết mức độ phân tán của dữ liệu xung quanh giá trị trung bình."
+              "name": "Tính được phương sai của mẫu số liệu ghép nhóm bằng công thức, để biết mức độ phân tán của dữ liệu xung quanh giá trị trung bình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được độ lệch chuẩn của mẫu số liệu ghép nhóm bằng công thức, để đo lường sự chênh lệch của dữ liệu."
+              "name": "Tính được độ lệch chuẩn của mẫu số liệu ghép nhóm bằng công thức, để đo lường sự chênh lệch của dữ liệu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "So sánh các số liệu, giải thích được ý nghĩa và vai trò của phương sai, độ lệch chuẩn."
+              "name": "So sánh các số liệu, giải thích được ý nghĩa và vai trò của phương sai, độ lệch chuẩn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chỉ ra được những kết luận nhờ ý nghĩa của phương sai và độ lệch chuẩn để giải quyết bài toán thực tế có liên quan đến mẫu số liệu ghép nhóm."
+              "name": "Chỉ ra được những kết luận nhờ ý nghĩa của phương sai và độ lệch chuẩn để giải quyết bài toán thực tế có liên quan đến mẫu số liệu ghép nhóm.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -228,28 +278,36 @@
           "name": "Bài tập cuối chương 3",
           "knowledge": [
             {
-              "name": "Ôn tập và củng cố về:"
+              "name": "Ôn tập và củng cố về:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và đọc được thông tin số liệu của mẫu số liệu ghép nhóm thông qua biểu đồ, bảng biểu."
+              "name": "Nhận biết và đọc được thông tin số liệu của mẫu số liệu ghép nhóm thông qua biểu đồ, bảng biểu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính đượccác số đặc trưng đo mức độ phân tán: khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu ghép nhóm bằng công thức."
+              "name": "Tính đượccác số đặc trưng đo mức độ phân tán: khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu ghép nhóm bằng công thức.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "So sánh các số liệu, giải thích được ý nghĩa và vai trò của các số đặc trưng nói trên."
+              "name": "So sánh các số liệu, giải thích được ý nghĩa và vai trò của các số đặc trưng nói trên.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tính được phương sai của mẫu số liệu ghép nhóm bằng công thức, để biết mức độ phân tán của dữ liệu xung quanh giá trị trung bình."
+              "name": "Tính được phương sai của mẫu số liệu ghép nhóm bằng công thức, để biết mức độ phân tán của dữ liệu xung quanh giá trị trung bình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được độ lệch chuẩn của mẫu số liệu ghép nhóm bằng công thức, để đo lường sự chênh lệch của dữ liệu."
+              "name": "Tính được độ lệch chuẩn của mẫu số liệu ghép nhóm bằng công thức, để đo lường sự chênh lệch của dữ liệu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "So sánh các số liệu, giải thích được ý nghĩa và vai trò của phương sai, độ lệch chuẩn."
+              "name": "So sánh các số liệu, giải thích được ý nghĩa và vai trò của phương sai, độ lệch chuẩn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chỉ ra được những kết luận (so sánh độ đồng đều hay phân tán) nhờ ý nghĩa của các số đặc trưng, phương sai và độ lệch chuẩn khi giải quyết các bài toán thực tế có liên quan đến mẫu số liệu ghép nhóm."
+              "name": "Chỉ ra được những kết luận (so sánh độ đồng đều hay phân tán) nhờ ý nghĩa của các số đặc trưng, phương sai và độ lệch chuẩn khi giải quyết các bài toán thực tế có liên quan đến mẫu số liệu ghép nhóm.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -262,13 +320,16 @@
           "name": "Bài 1: Vẽ đồ thị hàm số bằng phần mềm Geogebra",
           "knowledge": [
             {
-              "name": "Thực hành sử dụng phần mềm GeoGebra để vẽ đồ thị của các hàm số trong chương trình lớp 12."
+              "name": "Thực hành sử dụng phần mềm GeoGebra để vẽ đồ thị của các hàm số trong chương trình lớp 12.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xem xét sự thay đổi hình dạng của đồ thị hàm số bậc ba khi thay đổi các hệ số a, b, c, d trong công thức hàm số."
+              "name": "Xem xét sự thay đổi hình dạng của đồ thị hàm số bậc ba khi thay đổi các hệ số a, b, c, d trong công thức hàm số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn tập và minh họa các tính chất đã học về hàm số bậc ba."
+              "name": "Ôn tập và minh họa các tính chất đã học về hàm số bậc ba.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -276,13 +337,16 @@
           "name": "Bài 2: Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số bằng máy tính cầm tay",
           "knowledge": [
             {
-              "name": "Thực hành sử dụng máy tính cầm tay để tìm giá trị gần đúng của giá trị lớn nhất và giá trị nhỏ nhất của một hàm số trên một đoạn xác định của hàm số."
+              "name": "Thực hành sử dụng máy tính cầm tay để tìm giá trị gần đúng của giá trị lớn nhất và giá trị nhỏ nhất của một hàm số trên một đoạn xác định của hàm số.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được bảng giá trị của hàm số trên một đoạn xác định."
+              "name": "Tính được bảng giá trị của hàm số trên một đoạn xác định.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Ôn tập và minh họa cụ thể về giá trị lớn nhất và giá trị nhỏ nhất và bảng giá trị của hàm số."
+              "name": "Ôn tập và minh họa cụ thể về giá trị lớn nhất và giá trị nhỏ nhất và bảng giá trị của hàm số.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -295,19 +359,24 @@
           "name": "Bài 1: Nguyên hàm",
           "knowledge": [
             {
-              "name": "Nhận biết được khái niệm nguyên hàm của một hàm số."
+              "name": "Nhận biết được khái niệm nguyên hàm của một hàm số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được tính chất cơ bản của nguyên hàm."
+              "name": "Giải thích được tính chất cơ bản của nguyên hàm.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định được nguyên hàm của một số hàm số sơ cấp như:"
+              "name": "Xác định được nguyên hàm của một số hàm số sơ cấp như:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "y = x α ( α ≠ - 1 ) ; y = 1 x ; y = sin x ; y = cos x ; y = 1 cos 2 x ; y = 1 sin 2 x ; y = a x ; y = e x ."
+              "name": "y = x α ( α ≠ - 1 ) ; y = 1 x ; y = sin x ; y = cos x ; y = 1 cos 2 x ; y = 1 sin 2 x ; y = a x ; y = e x .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính được nguyên hàm trong những trường hợp đơn giản."
+              "name": "Tính được nguyên hàm trong những trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -315,13 +384,16 @@
           "name": "Bài 2: Tích phân",
           "knowledge": [
             {
-              "name": "Nhận biết được định nghĩa và các tính chất của tích phân."
+              "name": "Nhận biết được định nghĩa và các tính chất của tích phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được tích phân trong những trường hợp đơn giản."
+              "name": "Tính được tích phân trong những trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được tích phân để giải một số bài toán có liên quan đến thực tiễn."
+              "name": "Vận dụng được tích phân để giải một số bài toán có liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -329,13 +401,16 @@
           "name": "Bài 3: Ứng dụng hình học của tích phân",
           "knowledge": [
             {
-              "name": "Sử dụng được tích phân để tính diện tích hình phẳng, thể tích hình khối và giải quyết được những bài toán liên quan đến thực tiễn."
+              "name": "Sử dụng được tích phân để tính diện tích hình phẳng, thể tích hình khối và giải quyết được những bài toán liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Dựa vào tích phân chứng minh được các công thức thể tích các khối hình cơ bản quen thuộc đã biết."
+              "name": "Dựa vào tích phân chứng minh được các công thức thể tích các khối hình cơ bản quen thuộc đã biết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Hiểu rõ và khắc sâu diện tích hình phẳng, thể tích khối tròn xoay khi quay hình phẳng quanh trục Ox từ đồ thị, từ hàm số cho trước."
+              "name": "Hiểu rõ và khắc sâu diện tích hình phẳng, thể tích khối tròn xoay khi quay hình phẳng quanh trục Ox từ đồ thị, từ hàm số cho trước.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -343,19 +418,24 @@
           "name": "Bài tập cuối chương 4",
           "knowledge": [
             {
-              "name": "Ôn tập và củng cố về:"
+              "name": "Ôn tập và củng cố về:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Khái niệm và tính chất cơ bản của nguyên hàm."
+              "name": "Khái niệm và tính chất cơ bản của nguyên hàm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định nguyên hàm của một số hàm số sơ cấp; tính được nguyên hàm trong những trường hợp đơn giản."
+              "name": "Xác định nguyên hàm của một số hàm số sơ cấp; tính được nguyên hàm trong những trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khái niệm và các tính chất của tích phân; tính được tích phân trong những trường hợp đơn giản."
+              "name": "Khái niệm và các tính chất của tích phân; tính được tích phân trong những trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng tích phân để tính diện tích hình phẳng, thể tích hình khối và giải quyết những bài toán liên quan đến thực tiễn."
+              "name": "Sử dụng tích phân để tính diện tích hình phẳng, thể tích hình khối và giải quyết những bài toán liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -368,20 +448,25 @@
           "name": "Bài 1: Phương trình mặt phẳng",
           "knowledge": [
             {
-              "name": "Nhận biết được vectơ pháp tuyến, cặp vectơ chỉ phương của mặt phẳng."
+              "name": "Nhận biết được vectơ pháp tuyến, cặp vectơ chỉ phương của mặt phẳng.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được phương trình tổng quát của mặt phẳng, thiết lập được phương trình tổng quát của mặt phẳng trong hệ trục toạ độ Oxyz theo ba cách cơ bản: qua một điểm và biết vectơ pháp tuyến, qua một điểm và biết cặp vectơ chỉ phương, qua ba điểm không…",
-              "requirement": "Nhận biết được phương trình tổng quát của mặt phẳng, thiết lập được phương trình tổng quát của mặt phẳng trong hệ trục toạ độ Oxyz theo ba cách cơ bản: qua một điểm và biết vectơ pháp tuyến, qua một điểm và biết cặp vectơ chỉ phương, qua ba điểm không thẳng hàng."
+              "requirement": "Nhận biết được phương trình tổng quát của mặt phẳng, thiết lập được phương trình tổng quát của mặt phẳng trong hệ trục toạ độ Oxyz theo ba cách cơ bản: qua một điểm và biết vectơ pháp tuyến, qua một điểm và biết cặp vectơ chỉ phương, qua ba điểm không thẳng hàng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thiết lập được điều kiện để hai mặt phẳng song song, vuông góc với nhau."
+              "name": "Thiết lập được điều kiện để hai mặt phẳng song song, vuông góc với nhau.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính được khoảng cách từ một điểm đến một mặt phẳng bằng phương pháp toạ độ."
+              "name": "Tính được khoảng cách từ một điểm đến một mặt phẳng bằng phương pháp toạ độ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được kiến thức về phương trình mặt phẳng để giải một số bài toán liên quan đến thực tiễn."
+              "name": "Vận dụng được kiến thức về phương trình mặt phẳng để giải một số bài toán liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -389,19 +474,24 @@
           "name": "Bài 2: Phương trình đường thẳng trong không gian",
           "knowledge": [
             {
-              "name": "Nhận biết được vectơ chỉ phương, phương trình chính tắc, phương trình tham số của đường thẳng."
+              "name": "Nhận biết được vectơ chỉ phương, phương trình chính tắc, phương trình tham số của đường thẳng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thiết lập được phương trình của đường thẳng trong hệ trục toạ độ theo một trong hai cách cơ bản: qua một điểm và biết một vectơ chỉ phương, qua hai điểm của đường thẳng trong không gian."
+              "name": "Thiết lập được phương trình của đường thẳng trong hệ trục toạ độ theo một trong hai cách cơ bản: qua một điểm và biết một vectơ chỉ phương, qua hai điểm của đường thẳng trong không gian.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được điều kiện để hai đường thẳng chéo nhau, cắt nhau, song song hoặc vuông góc với nhau."
+              "name": "Xác định được điều kiện để hai đường thẳng chéo nhau, cắt nhau, song song hoặc vuông góc với nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thiết lập được công thức tính góc giữa hai đường thẳng, giữa đường thẳng và mặt phẳng, giữa hai mặt phẳng."
+              "name": "Thiết lập được công thức tính góc giữa hai đường thẳng, giữa đường thẳng và mặt phẳng, giữa hai mặt phẳng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được kiến thức về phương trình đường thẳng trong không gian để giải một số bài toán liên quan đến thực tiễn."
+              "name": "Vận dụng được kiến thức về phương trình đường thẳng trong không gian để giải một số bài toán liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -409,13 +499,16 @@
           "name": "Bài 3: Phương trình mặt cầu",
           "knowledge": [
             {
-              "name": "Nhận biết, viết được các dạng phương trình mặt cầu trong không gian."
+              "name": "Nhận biết, viết được các dạng phương trình mặt cầu trong không gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được toạ độ tâm, bán kính của mặt cầu trong không gian."
+              "name": "Xác định được toạ độ tâm, bán kính của mặt cầu trong không gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Hiểu, vận dụng được kiến thức về phương trình mặt cầu giải các bài toán thực tế liên quan đến mặt cầu trong không gian."
+              "name": "Hiểu, vận dụng được kiến thức về phương trình mặt cầu giải các bài toán thực tế liên quan đến mặt cầu trong không gian.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -423,22 +516,28 @@
           "name": "Bài tập cuối chương 5",
           "knowledge": [
             {
-              "name": "Ôn tập củng cố về:"
+              "name": "Ôn tập củng cố về:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được phương trình mặt phẳng, phương trình đường thẳng trong không gian, phương trình mặt cầu trong không gian."
+              "name": "Nhận biết được phương trình mặt phẳng, phương trình đường thẳng trong không gian, phương trình mặt cầu trong không gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được vectơ pháp tuyến của mặt phẳng, vectơ chỉ phương của đường thẳng, khoảng cách từ một điểm đến mặt phẳng."
+              "name": "Xác định được vectơ pháp tuyến của mặt phẳng, vectơ chỉ phương của đường thẳng, khoảng cách từ một điểm đến mặt phẳng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được vị trí tương đối giữa đường thẳng với đường thẳng trong không gian."
+              "name": "Xác định được vị trí tương đối giữa đường thẳng với đường thẳng trong không gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được góc giữa hai đường thẳng, giữa đường thẳng và mặt phẳng, giữa mặt phẳng và mặt phẳng trong không gian."
+              "name": "Xác định được góc giữa hai đường thẳng, giữa đường thẳng và mặt phẳng, giữa mặt phẳng và mặt phẳng trong không gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được kiến thức về phương trình mặt phẳng, đường thẳng, mặt cầu để giải một số bài toán có liên quan đến thực tế."
+              "name": "Vận dụng được kiến thức về phương trình mặt phẳng, đường thẳng, mặt cầu để giải một số bài toán có liên quan đến thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -451,19 +550,24 @@
           "name": "Bài 1: Xác suất có điều kiện",
           "knowledge": [
             {
-              "name": "Nhận biết được khái niệm xác suất có điều kiện."
+              "name": "Nhận biết được khái niệm xác suất có điều kiện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được công thức tính xác suất có điều kiện."
+              "name": "Biết được công thức tính xác suất có điều kiện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được xác suất có điều kiện bằng công thức."
+              "name": "Tính được xác suất có điều kiện bằng công thức.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được sơ đồ cây để tính xác suất."
+              "name": "Sử dụng được sơ đồ cây để tính xác suất.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được ý nghĩa của xác suất có điều kiện trong một số tình huống quen thuộc."
+              "name": "Giải thích được ý nghĩa của xác suất có điều kiện trong một số tình huống quen thuộc.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -471,16 +575,20 @@
           "name": "Bài 2: Công thức xác suất toàn phần và công thức Bayes",
           "knowledge": [
             {
-              "name": "Mô tả, nhắc lại được được công thức xác suất toàn phần và công thức Bayes."
+              "name": "Mô tả, nhắc lại được được công thức xác suất toàn phần và công thức Bayes.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được bảng số liệu 2 x 2 và biết tính xác suất dựa trên bảng số liệu 2 x 2 và sơ đồ cây."
+              "name": "Hiểu được bảng số liệu 2 x 2 và biết tính xác suất dựa trên bảng số liệu 2 x 2 và sơ đồ cây.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng được công thức xác suất toàn phần và công thức Bayes để tính xác suất có điều kiện và giải quyết một số bài toán thực tế."
+              "name": "Sử dụng được công thức xác suất toàn phần và công thức Bayes để tính xác suất có điều kiện và giải quyết một số bài toán thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được sơ đồ cây để tính xác suất có điều kiện và giải quyết một số bài toán thực tế."
+              "name": "Sử dụng được sơ đồ cây để tính xác suất có điều kiện và giải quyết một số bài toán thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -488,22 +596,28 @@
           "name": "Bài tập cuối chương 6",
           "knowledge": [
             {
-              "name": "Ôn tập và củng cố về:"
+              "name": "Ôn tập và củng cố về:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được khái niệm về xác suất có điều kiện."
+              "name": "Nhận biết được khái niệm về xác suất có điều kiện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được ý nghĩa của xác suất có điều kiện trong những tình huống thực tiễn quen thuộc."
+              "name": "Giải thích được ý nghĩa của xác suất có điều kiện trong những tình huống thực tiễn quen thuộc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được công thức xác suất toàn phần, công thức Bayes thông qua bảng dữ liệu thống kê 2×2 và sơ đồ hình cây."
+              "name": "Mô tả được công thức xác suất toàn phần, công thức Bayes thông qua bảng dữ liệu thống kê 2×2 và sơ đồ hình cây.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng được công thức Bayes để tính xác suất có điều kiện và vận dụng vào một số bài toán thực tiễn."
+              "name": "Sử dụng được công thức Bayes để tính xác suất có điều kiện và vận dụng vào một số bài toán thực tiễn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được sơ đồ hình cây để tính xác suất có điều kiện trong một số bài toán thực tiễn liên quan tới thống kê."
+              "name": "Sử dụng được sơ đồ hình cây để tính xác suất có điều kiện trong một số bài toán thực tiễn liên quan tới thống kê.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -516,10 +630,12 @@
           "name": "Bài 1: Tính giá trị gần đúng tích phân bằng máy tính cầm tay",
           "knowledge": [
             {
-              "name": "Thực hành sử dụng máy tính cầm tay để tính giá trị gần đúng của tích phân xác định."
+              "name": "Thực hành sử dụng máy tính cầm tay để tính giá trị gần đúng của tích phân xác định.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Ôn tập và minh họa giá trị của tích phân xác định."
+              "name": "Ôn tập và minh họa giá trị của tích phân xác định.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -527,13 +643,16 @@
           "name": "Bài 2: Minh hoạ và tính tích phân bằng phần mềm GeoGebra",
           "knowledge": [
             {
-              "name": "Thực hành sử dụng phần mềm Geogebra để minh họa và tính tích phân xác định."
+              "name": "Thực hành sử dụng phần mềm Geogebra để minh họa và tính tích phân xác định.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xem xét, mô phỏng các bài toán tích phân xác định."
+              "name": "Xem xét, mô phỏng các bài toán tích phân xác định.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn tập và minh họa các khái niệm đã học về tích phân."
+              "name": "Ôn tập và minh họa các khái niệm đã học về tích phân.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -541,22 +660,28 @@
           "name": "Bài 3: Sử dụng phần mềm GeoGebra để biểu diễn hình học tọa độ trong không gian",
           "knowledge": [
             {
-              "name": "Thực hành sử dụng phần mềm Geogebra để biểu diễn hình học tọa độ trong không gian."
+              "name": "Thực hành sử dụng phần mềm Geogebra để biểu diễn hình học tọa độ trong không gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biểu diễn điểm, vectơ, các phép toán vectơ trong hệ trục tọa độ Oxyz"
+              "name": "Biểu diễn điểm, vectơ, các phép toán vectơ trong hệ trục tọa độ Oxyz",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vẽ đường thẳng, mặt phẳng, mặt cầu trong hệ trục tọa độ Oxyz"
+              "name": "Vẽ đường thẳng, mặt phẳng, mặt cầu trong hệ trục tọa độ Oxyz",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xem xét sự thay đổi hình dạng khi thay đổi các yếu tố trong phương trình của chúng."
+              "name": "Xem xét sự thay đổi hình dạng khi thay đổi các yếu tố trong phương trình của chúng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xem xét, mô phỏng các bài toán tọa độ không gian."
+              "name": "Xem xét, mô phỏng các bài toán tọa độ không gian.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn tập và minh họa các khái niệm của hình học tọa độ."
+              "name": "Ôn tập và minh họa các khái niệm của hình học tọa độ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

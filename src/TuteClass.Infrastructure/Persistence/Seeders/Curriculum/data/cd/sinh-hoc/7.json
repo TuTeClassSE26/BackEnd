@@ -11,10 +11,12 @@
           "name": "Bài 17: Vai của trao đổi chất và chuyển hoá năng lượng ở sinh vật",
           "knowledge": [
             {
-              "name": "Phát biểu được khái niệm trao đổi chất và chuyển hóa năng lượng."
+              "name": "Phát biểu được khái niệm trao đổi chất và chuyển hóa năng lượng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được vai trò của trao đổi chất và chuyển hóa năng lượng trong cơ thể."
+              "name": "Nêu được vai trò của trao đổi chất và chuyển hóa năng lượng trong cơ thể.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -22,19 +24,24 @@
           "name": "Bài 18: Quang hợp ở thực vật",
           "knowledge": [
             {
-              "name": "Mô tả được một cách tổng quát quá trình quang hợp ở tế bào lá cây:"
+              "name": "Mô tả được một cách tổng quát quá trình quang hợp ở tế bào lá cây:",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Nêu được vai trò của lá cây với chức năng quang hợp."
+              "name": "+ Nêu được vai trò của lá cây với chức năng quang hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nêu được khái niệm, nguyên liệu và sản phẩm của quang hợp."
+              "name": "+ Nêu được khái niệm, nguyên liệu và sản phẩm của quang hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Viết được phương trình quang hợp dạng chữ."
+              "name": "+ Viết được phương trình quang hợp dạng chữ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vẽ được sơ đồ diễn tả quang hợp diễn ra ở lá cây, và nêu được mối quan hệ giữa trao đổi chất và chuyển hóa năng lượng."
+              "name": "Vẽ được sơ đồ diễn tả quang hợp diễn ra ở lá cây, và nêu được mối quan hệ giữa trao đổi chất và chuyển hóa năng lượng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -42,10 +49,12 @@
           "name": "Bài 19: Các yếu tố ảnh hưởng đến quang hợp",
           "knowledge": [
             {
-              "name": "Nêu được một số yếu tố chủ yếu ảnh hưởng đến quang hợp."
+              "name": "Nêu được một số yếu tố chủ yếu ảnh hưởng đến quang hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được hiểu biết về quang hợp để giải thích được ý nghĩa thực tiễn của việc trồng và bảo vệ cây xanh."
+              "name": "Vận dụng được hiểu biết về quang hợp để giải thích được ý nghĩa thực tiễn của việc trồng và bảo vệ cây xanh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -53,7 +62,8 @@
           "name": "Bài 20: Thực hành về quang hợp ở cây xanh",
           "knowledge": [
             {
-              "name": "Tiến hành thí nghiệm chứng minh quang hợp ở cây xanh."
+              "name": "Tiến hành thí nghiệm chứng minh quang hợp ở cây xanh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -61,19 +71,24 @@
           "name": "Bài 21: Hô hấp tế bào",
           "knowledge": [
             {
-              "name": "Mô tả một cách tổng quát quá trình hô hấp tế bào (ở động vật và thực vật):"
+              "name": "Mô tả một cách tổng quát quá trình hô hấp tế bào (ở động vật và thực vật):",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Nêu được khái niệm."
+              "name": "+ Nêu được khái niệm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Viết được phương trình hô hấp dạng chữ."
+              "name": "+ Viết được phương trình hô hấp dạng chữ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thể hiện được hai chiều tổng hợp và phân giải chất hữu cơ của tế bào."
+              "name": "+ Thể hiện được hai chiều tổng hợp và phân giải chất hữu cơ của tế bào.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tiến hành thí nghiệm về hô hấp tế bào ở thực vật thông qua quá trình nảy mầm của hạt."
+              "name": "Tiến hành thí nghiệm về hô hấp tế bào ở thực vật thông qua quá trình nảy mầm của hạt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -81,10 +96,12 @@
           "name": "Bài 22: Các yếu tố ảnh hưởng đến hô hấp tế bào",
           "knowledge": [
             {
-              "name": "Nêu được một số yếu tố chủ yếu ảnh hưởng đến hô hấp tế bào."
+              "name": "Nêu được một số yếu tố chủ yếu ảnh hưởng đến hô hấp tế bào.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được một số vận dụng hiểu biết về hô hấp tế bào trong thực tiễn (ví dụ: bảo quản hạt cần phơi khô, ...)."
+              "name": "Nêu được một số vận dụng hiểu biết về hô hấp tế bào trong thực tiễn (ví dụ: bảo quản hạt cần phơi khô, ...).",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -92,13 +109,16 @@
           "name": "Bài 23: Trao đổi khí ở sinh vật",
           "knowledge": [
             {
-              "name": "Dựa vào hình vẽ mô tả được cấu tạo khí khổng, nêu được chức năng của khí khổng."
+              "name": "Dựa vào hình vẽ mô tả được cấu tạo khí khổng, nêu được chức năng của khí khổng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng hình ảnh để mô tả được quá trình trao đổi khí qua khí khổng của lá."
+              "name": "Sử dụng hình ảnh để mô tả được quá trình trao đổi khí qua khí khổng của lá.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Dựa vào sơ đồ khái quát mô tả được con đườngg đi của các chất khí qua các cơ quan của hệ hô hấp ở động vật (ví dụ ở người)."
+              "name": "Dựa vào sơ đồ khái quát mô tả được con đườngg đi của các chất khí qua các cơ quan của hệ hô hấp ở động vật (ví dụ ở người).",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -106,10 +126,12 @@
           "name": "Bài 24: Vai trò của nước và các chất dinh dưỡng đối với cơ thể sinh vật",
           "knowledge": [
             {
-              "name": "Dựa vào sơ đồ (hoặc mô hình) nêu được thành phần hóa học và cấu trúc, tính chất của nước."
+              "name": "Dựa vào sơ đồ (hoặc mô hình) nêu được thành phần hóa học và cấu trúc, tính chất của nước.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được vai trò của nước và các chất dinh dưỡng đối với cơ thể sinh vật."
+              "name": "Nêu được vai trò của nước và các chất dinh dưỡng đối với cơ thể sinh vật.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -117,25 +139,32 @@
           "name": "Bài 25: Trao đổi nước và các chất dinh dưỡng ở thực vật",
           "knowledge": [
             {
-              "name": "Dựa vào sơ đồ đơn giản mô tả được con đường hấp thụ, vận chuyển nước và chất khoáng của cây từ môi trường ngoài vào miền lông hút, vào rễ, lên thân cây và lá cây."
+              "name": "Dựa vào sơ đồ đơn giản mô tả được con đường hấp thụ, vận chuyển nước và chất khoáng của cây từ môi trường ngoài vào miền lông hút, vào rễ, lên thân cây và lá cây.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Dựa vào sơ đồ, hình ảnh, phân biệt được sự vận chuyển các chất trong mạch gỗ từ rễ lên lá cây (dòng đi lên) và từ lá xuống các cơ quan trong mạch rây (dòng đi xuống)."
+              "name": "Dựa vào sơ đồ, hình ảnh, phân biệt được sự vận chuyển các chất trong mạch gỗ từ rễ lên lá cây (dòng đi lên) và từ lá xuống các cơ quan trong mạch rây (dòng đi xuống).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được vai trò thoát hơi nước ở lá và đóng mở khí khổng trong quá trình thoát hơi nước."
+              "name": "Nêu được vai trò thoát hơi nước ở lá và đóng mở khí khổng trong quá trình thoát hơi nước.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được một số yếu tố ảnh hưởng đến trao đổi nước và các chất dinh dưỡng ở thực vật."
+              "name": "Nêu được một số yếu tố ảnh hưởng đến trao đổi nước và các chất dinh dưỡng ở thực vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tiến hành được thí nghiệm chứng minh thân vận chuyển nước và lá thoát hơi nước."
+              "name": "Tiến hành được thí nghiệm chứng minh thân vận chuyển nước và lá thoát hơi nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được các yếu tố ảnh hưởng đến hút nước và khoáng ở rễ."
+              "name": "Nhận biết được các yếu tố ảnh hưởng đến hút nước và khoáng ở rễ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng hiểu biết về trao đổi nước và chuyển hóa năng lượng ở thực vật vào thực tiễn."
+              "name": "Vận dụng hiểu biết về trao đổi nước và chuyển hóa năng lượng ở thực vật vào thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -143,19 +172,24 @@
           "name": "Bài 26: Trao đổi nước và các chất dinh dưỡng ở động vật",
           "knowledge": [
             {
-              "name": "Trình bày được con đường trao đổi nước và nhu cầu sử dụng nước ở động vật (lấy ví dụ ở người)."
+              "name": "Trình bày được con đường trao đổi nước và nhu cầu sử dụng nước ở động vật (lấy ví dụ ở người).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được quá trình trao đổi chất dinh dưỡng ở động vật, lấy được ví dụ:"
+              "name": "Mô tả được quá trình trao đổi chất dinh dưỡng ở động vật, lấy được ví dụ:",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Dựa vào sơ đồ khái quát (hoặc mô hình, video, tranh ảnh) mô tả được con đường thu nhận và tiêu hóa thức ăn trong ống tiêu hóa ở động vật (đại diện ở người)."
+              "name": "+ Dựa vào sơ đồ khái quát (hoặc mô hình, video, tranh ảnh) mô tả được con đường thu nhận và tiêu hóa thức ăn trong ống tiêu hóa ở động vật (đại diện ở người).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Mô tả được quá trình vận chuyển các chất ở động vật (thông qua quan sát tranh ảnh mô hình, học liệu điện tử), ví dụ hai vòng tuần hoàn ở người."
+              "name": "+ Mô tả được quá trình vận chuyển các chất ở động vật (thông qua quan sát tranh ảnh mô hình, học liệu điện tử), ví dụ hai vòng tuần hoàn ở người.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng những hiểu biết về trao đổi chất và chuyển hóa năng lượng ở động vật vào thực tiễn (ví dụ về dinh dưỡng và vệ sinh ăn uống,…)"
+              "name": "Vận dụng những hiểu biết về trao đổi chất và chuyển hóa năng lượng ở động vật vào thực tiễn (ví dụ về dinh dưỡng và vệ sinh ăn uống,…)",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -163,28 +197,36 @@
           "name": "Bài tập Chủ đề 8",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực chung"
+              "name": "1.2. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực phối hợp với các thành viên trong nhóm và các bạn trong lớp hoàn thành nội dung bài tập chủ đề 8 Trao đổi chất và chuyển hóa năng lượng ở sinh vật."
+              "name": "Tự chủ và tự học: Chủ động, tích cực phối hợp với các thành viên trong nhóm và các bạn trong lớp hoàn thành nội dung bài tập chủ đề 8 Trao đổi chất và chuyển hóa năng lượng ở sinh vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Tích cực thực hiện các nhiệm vụ, xác định nội dung hợp tác nhóm. Đánh giá được kết quả của nhóm trong khi thực hiện nhiệm vụ."
+              "name": "Giao tiếp và hợp tác: Tích cực thực hiện các nhiệm vụ, xác định nội dung hợp tác nhóm. Đánh giá được kết quả của nhóm trong khi thực hiện nhiệm vụ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề trong thực hiện giải thích các bài tập chủ đề trao đổi chất và chuyển hóa năng lượng."
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề trong thực hiện giải thích các bài tập chủ đề trao đổi chất và chuyển hóa năng lượng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "1.2. Năng lực khoa học tự nhiên"
+              "name": "1.2. Năng lực khoa học tự nhiên",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức khoa học tự nhiên: Hệ thống hóa, ôn tập được kiến thức về trao đổi chất và chuyển hóa năng lượng ở sinh vật."
+              "name": "Nhận thức khoa học tự nhiên: Hệ thống hóa, ôn tập được kiến thức về trao đổi chất và chuyển hóa năng lượng ở sinh vật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức và kĩ năng đã học vào việc giải thích các bài tập, các tình huống thực tiễn."
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức và kĩ năng đã học vào việc giải thích các bài tập, các tình huống thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -197,16 +239,20 @@
           "name": "Bài 27: Khái quát về cảm ứng và cảm ứng ở thực vật",
           "knowledge": [
             {
-              "name": "Phát biểu được khái niệm cảm ứng ở sinh vật. Lấy được ví dụ về các hiện tượng cảm ứng ở sinh vật (ở thực vật và động vật) ."
+              "name": "Phát biểu được khái niệm cảm ứng ở sinh vật. Lấy được ví dụ về các hiện tượng cảm ứng ở sinh vật (ở thực vật và động vật) .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được vai trò cảm ứng đối với sinh vật."
+              "name": "Nêu được vai trò cảm ứng đối với sinh vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được cách làm thí nghiệm chứng minh tính cảm ứng ở thực vật (ví dụ hướng sáng, hướng nước, hướng tiếp xúc)."
+              "name": "Trình bày được cách làm thí nghiệm chứng minh tính cảm ứng ở thực vật (ví dụ hướng sáng, hướng nước, hướng tiếp xúc).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng được các kiến thức cảm ứng vào giải thích một số hiện tượng trong thực tiễn."
+              "name": "Vận dụng được các kiến thức cảm ứng vào giải thích một số hiện tượng trong thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -214,16 +260,20 @@
           "name": "Bài 28: Tập tính ở động vật",
           "knowledge": [
             {
-              "name": "Phát biểu được khái niệm tập tính ở động vật; lấy được ví dụ minh họa."
+              "name": "Phát biểu được khái niệm tập tính ở động vật; lấy được ví dụ minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được vai trò của tập tính đối với động vật."
+              "name": "Nêu được vai trò của tập tính đối với động vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hành: quan sát, ghi chép và trình bày được kết quả quan sát một số tập tính của động vật."
+              "name": "Thực hành: quan sát, ghi chép và trình bày được kết quả quan sát một số tập tính của động vật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được các kiến thức cảm ứng ở động vật vào giải thích một số hiện tượng trong thực tiễn."
+              "name": "Vận dụng được các kiến thức cảm ứng ở động vật vào giải thích một số hiện tượng trong thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -236,10 +286,12 @@
           "name": "Bài 29: Khái quát về sinh trưởng và phát triển ở sinh vật",
           "knowledge": [
             {
-              "name": "Phát biểu được khái niệm sinh trưởng và phát triển ở sinh vật. Nêu được mối quan hệ giữa sinh trưởng và phát triển."
+              "name": "Phát biểu được khái niệm sinh trưởng và phát triển ở sinh vật. Nêu được mối quan hệ giữa sinh trưởng và phát triển.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được các nhân tố chủ yếu ảnh hưởng đến sinh trưởng và phát triển của sinh vật (nhiệt độ, ánh sáng, nước, dinh dưỡng)."
+              "name": "Nêu được các nhân tố chủ yếu ảnh hưởng đến sinh trưởng và phát triển của sinh vật (nhiệt độ, ánh sáng, nước, dinh dưỡng).",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -247,22 +299,28 @@
           "name": "Bài 30: Sinh trưởng và phát triển ở thực vật",
           "knowledge": [
             {
-              "name": "Tiến hành được thí nghiệm chứng minh cây có sự sinh trưởng."
+              "name": "Tiến hành được thí nghiệm chứng minh cây có sự sinh trưởng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chỉ ra được mô phân sinh trên sơ đồ cắt ngang thân cây hai lá mầm và trình bày được chức năng của mô phân sinh làm cây lớn lên."
+              "name": "Chỉ ra được mô phân sinh trên sơ đồ cắt ngang thân cây hai lá mầm và trình bày được chức năng của mô phân sinh làm cây lớn lên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Dựa vào hình vẽ vòng đời của một thực vật, trình bày được các giai đoạn sinh trưởng và phát triển của thực vật đó."
+              "name": "Dựa vào hình vẽ vòng đời của một thực vật, trình bày được các giai đoạn sinh trưởng và phát triển của thực vật đó.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thực hành quan sát và mô tả được sự sinh trưởng, phát triển ở một số thực vật."
+              "name": "Thực hành quan sát và mô tả được sự sinh trưởng, phát triển ở một số thực vật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được một số ứng dụng sinh trưởng và phát triển ở thực vật trong thực tiễn (ví dụ điều hòa sinh trưởng và phát triển ở thực vật bằng sử dụng chất kích thích hoặc điều khiển yếu tố môi trường)."
+              "name": "Trình bày được một số ứng dụng sinh trưởng và phát triển ở thực vật trong thực tiễn (ví dụ điều hòa sinh trưởng và phát triển ở thực vật bằng sử dụng chất kích thích hoặc điều khiển yếu tố môi trường).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng được những kiến thức về sinh trưởng và phát triển ở thực vật giải thích một số hiện tượng thực tiễn."
+              "name": "Vận dụng được những kiến thức về sinh trưởng và phát triển ở thực vật giải thích một số hiện tượng thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -270,16 +328,20 @@
           "name": "Bài 31: Sinh trưởng và phát triển ở động vật",
           "knowledge": [
             {
-              "name": "Dựa vào hình vẽ vòng đời của một động vật, trình bày được các giai đoạn sinh trưởng và phát triển của động vật đó."
+              "name": "Dựa vào hình vẽ vòng đời của một động vật, trình bày được các giai đoạn sinh trưởng và phát triển của động vật đó.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thực hành quan sát và mô tả được sự sinh trưởng và phát triển ở một số động vật."
+              "name": "Thực hành quan sát và mô tả được sự sinh trưởng và phát triển ở một số động vật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được một số ứng dụng sinh trưởng và phát triển ở động vật trong thực tiễn (ví dụ điều hòa sinh trưởng và phát triển ở động vật bằng sử dụng chất kích thích hoặc điều khiển yếu tố môi trường)."
+              "name": "Trình bày được một số ứng dụng sinh trưởng và phát triển ở động vật trong thực tiễn (ví dụ điều hòa sinh trưởng và phát triển ở động vật bằng sử dụng chất kích thích hoặc điều khiển yếu tố môi trường).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng được những kiến thức về sinh trưởng và phát triển ở động vật giải thích một số hiện tượng thực tiễn (tiêu diệt muỗi ở giai đoạn ấu trùng, phòng trừ sâu bệnh, tăng năng suất chăn nuôi.)"
+              "name": "Vận dụng được những kiến thức về sinh trưởng và phát triển ở động vật giải thích một số hiện tượng thực tiễn (tiêu diệt muỗi ở giai đoạn ấu trùng, phòng trừ sâu bệnh, tăng năng suất chăn nuôi.)",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -292,19 +354,24 @@
           "name": "Bài 32: Khái quát về sinh sản và sinh sản vô tính ở sinh vật",
           "knowledge": [
             {
-              "name": "Phát biểu được khái niệm sinh sản ở sinh vật."
+              "name": "Phát biểu được khái niệm sinh sản ở sinh vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được khái niệm sinh sản vô tính ở sinh vật."
+              "name": "Nêu được khái niệm sinh sản vô tính ở sinh vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Dựa vào hình ảnh hoặc mẫu vật, phân biệt được các hình thức sinh sản sinh dưỡng ở thực vật, lấy được ví dụ minh họa."
+              "name": "Dựa vào hình ảnh hoặc mẫu vật, phân biệt được các hình thức sinh sản sinh dưỡng ở thực vật, lấy được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được vai trò của sinh sản vô tính trong thực tiễn."
+              "name": "Nêu được vai trò của sinh sản vô tính trong thực tiễn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được các ứng dụng sinh sản vô tính vào thực tiễn (Nhân giống vô tính cây, nuôi cấy mô)."
+              "name": "Trình bày được các ứng dụng sinh sản vô tính vào thực tiễn (Nhân giống vô tính cây, nuôi cấy mô).",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -312,22 +379,28 @@
           "name": "Bài 33: Sinh sản hữu tính ở sinh vật",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm sinh sản hữu tính ở sinh vật. Phân biệt được sinh sản vô tính và sinh sản hữu tính."
+              "name": "Nêu được khái niệm sinh sản hữu tính ở sinh vật. Phân biệt được sinh sản vô tính và sinh sản hữu tính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Dựa vào sơ đồ mô tả được quá trình sinh sản hữu tính ở thực vật:"
+              "name": "Dựa vào sơ đồ mô tả được quá trình sinh sản hữu tính ở thực vật:",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Mô tả được các bộ phận của hoa lưỡng tính, phân biệt với hoa đơn tính."
+              "name": "+ Mô tả được các bộ phận của hoa lưỡng tính, phân biệt với hoa đơn tính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Mô tả được sự thụ phấn, thụ tinh và lớn lên của quả."
+              "name": "+ Mô tả được sự thụ phấn, thụ tinh và lớn lên của quả.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Dựa vào sơ đồ (hoặc hình ảnh) mô tả được khái quát quá trình sinh sản hữu tính ở động vật (lấy ví dụ ở động vật đẻ con và đẻ trứng)."
+              "name": "Dựa vào sơ đồ (hoặc hình ảnh) mô tả được khái quát quá trình sinh sản hữu tính ở động vật (lấy ví dụ ở động vật đẻ con và đẻ trứng).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được vai trò của sinh sản hữu tính và một số ứng dụng trong thực tiễn. Vận dụng được những kiến thức về sinh sản hữu tính trong thực tiễn đời sống, trồng trọt và chăn nuôi. Giải thích được vì sao phải bảo vệ một số loài côn trùng thụ phấn cho cây."
+              "name": "Nêu được vai trò của sinh sản hữu tính và một số ứng dụng trong thực tiễn. Vận dụng được những kiến thức về sinh sản hữu tính trong thực tiễn đời sống, trồng trọt và chăn nuôi. Giải thích được vì sao phải bảo vệ một số loài côn trùng thụ phấn cho cây.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -335,7 +408,8 @@
           "name": "Bài 34: Các yếu tố ảnh hưởng đến sinh sản và điều khiển sinh sản ở sinh vật",
           "knowledge": [
             {
-              "name": "Nêu được một số yếu tố ảnh hưởng đến sinh sản của sinh vật và điều hòa, điều khiển sinh sản ở sinh vật."
+              "name": "Nêu được một số yếu tố ảnh hưởng đến sinh sản của sinh vật và điều hòa, điều khiển sinh sản ở sinh vật.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -349,7 +423,8 @@
           "knowledge": [
             {
               "name": "Dựa vào sơ đồ mối quan hệ giữa tế bào với cơ thể và môi trường (tế bào – cơ thể - môi trường) và sơ đồ quan hệ giữa các hoạt động sống (trao đổi chất và chuyển hóa năng lượng – sinh trưởng, phát triển – cảm ứng – sinh sản) chứng minh cơ thể sinh vật là…",
-              "requirement": "Dựa vào sơ đồ mối quan hệ giữa tế bào với cơ thể và môi trường (tế bào – cơ thể - môi trường) và sơ đồ quan hệ giữa các hoạt động sống (trao đổi chất và chuyển hóa năng lượng – sinh trưởng, phát triển – cảm ứng – sinh sản) chứng minh cơ thể sinh vật là một thể thống nhất."
+              "requirement": "Dựa vào sơ đồ mối quan hệ giữa tế bào với cơ thể và môi trường (tế bào – cơ thể - môi trường) và sơ đồ quan hệ giữa các hoạt động sống (trao đổi chất và chuyển hóa năng lượng – sinh trưởng, phát triển – cảm ứng – sinh sản) chứng minh cơ thể sinh vật là một thể thống nhất.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -357,28 +432,36 @@
           "name": "Bài tập Chủ đề 9, 10, 11, 12",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực chung"
+              "name": "1.2. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân để hoàn thành bài tập chủ đề 9, 10, 11, 12."
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân để hoàn thành bài tập chủ đề 9, 10, 11, 12.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Lắng nghe, chia sẻ với các bạn trong nhóm, xác định đúng nội dung hợp tác nhóm để hoàn thành bài tập chủ đề 9, 10, 11, 12."
+              "name": "Giao tiếp và hợp tác: Lắng nghe, chia sẻ với các bạn trong nhóm, xác định đúng nội dung hợp tác nhóm để hoàn thành bài tập chủ đề 9, 10, 11, 12.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề trong thực hiện giải thích các bài tập chủ đề 9, 10, 11, 12."
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề trong thực hiện giải thích các bài tập chủ đề 9, 10, 11, 12.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "1.2. Năng lực khoa học tự nhiên"
+              "name": "1.2. Năng lực khoa học tự nhiên",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức khoa học tự nhiên: Hệ thống hóa, ôn tập được kiến thức về chủ đề 9, 10, 11, 12."
+              "name": "Nhận thức khoa học tự nhiên: Hệ thống hóa, ôn tập được kiến thức về chủ đề 9, 10, 11, 12.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức và kĩ năng đã học vào việc giải thích các bài tập, các tình huống thực tiễn."
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức và kĩ năng đã học vào việc giải thích các bài tập, các tình huống thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

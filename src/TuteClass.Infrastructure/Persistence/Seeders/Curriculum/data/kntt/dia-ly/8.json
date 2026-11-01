@@ -11,40 +11,52 @@
           "name": "Giáo án Địa Lí 8 Bài 1: Vị trí địa lí và phạm vi lãnh thổ Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực đặc thù môn Địa lí."
+              "name": "1.1. Năng lực đặc thù môn Địa lí.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí:"
+              "name": "Năng lực nhận thức khoa học địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Trình bày được đặc điểm vị trí địa lí Việt Nam."
+              "name": "+ Trình bày được đặc điểm vị trí địa lí Việt Nam.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Phân tích ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ đối với sự hình thành đặc điểm địa lí tự nhiên Việt Nam"
+              "name": "+ Phân tích ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ đối với sự hình thành đặc điểm địa lí tự nhiên Việt Nam",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực tìm hiểu địa lí:"
+              "name": "Năng lực tìm hiểu địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Sử dụng bản đồ vị trí Việt Nam trong khu vực Đông Nam Á để trình bày được đặc điểm vị trí địa lí, phạm vi lãnh thổ Việt Nam."
+              "name": "+ Sử dụng bản đồ vị trí Việt Nam trong khu vực Đông Nam Á để trình bày được đặc điểm vị trí địa lí, phạm vi lãnh thổ Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Sử dụng các tranh ảnh liên quan đến tự nhiên Việt Nam để phát hiện kiến thức."
+              "name": "+ Sử dụng các tranh ảnh liên quan đến tự nhiên Việt Nam để phát hiện kiến thức.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Trả lời các câu hỏi vận dụng liên hệ giữa địa phương nơi em sinh sống và các địa phương khác."
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Trả lời các câu hỏi vận dụng liên hệ giữa địa phương nơi em sinh sống và các địa phương khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực chung ."
+              "name": "1.2. Năng lực chung .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học:"
+              "name": "Năng lực tự chủ và tự học:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Chủ động, tích cực thực hiện các nhiệm vụ học tập tìm hiểu về vị trí địa lí, phạm vi và đặc điểm tự nhiên của Việt Nam."
+              "name": "+ Chủ động, tích cực thực hiện các nhiệm vụ học tập tìm hiểu về vị trí địa lí, phạm vi và đặc điểm tự nhiên của Việt Nam.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -52,40 +64,52 @@
           "name": "Giáo án Địa Lí 8 Bài 2: Địa hình Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực đặc thù môn Địa lí."
+              "name": "1.1. Năng lực đặc thù môn Địa lí.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí:"
+              "name": "Năng lực nhận thức khoa học địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Trình bày được một trong những đặc điểm chủ yếu của địa hình Việt Nam."
+              "name": "+ Trình bày được một trong những đặc điểm chủ yếu của địa hình Việt Nam.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Trình bày được đặc điểm của các khu vực địa hình đồi núi, địa hìn đồng bằng, địa hình bờ biển và thềm lục địa."
+              "name": "+ Trình bày được đặc điểm của các khu vực địa hình đồi núi, địa hìn đồng bằng, địa hình bờ biển và thềm lục địa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Tìm được ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế."
+              "name": "+ Tìm được ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực tìm hiểu địa lí:"
+              "name": "Năng lực tìm hiểu địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Sử dụng bản đồ để trình bày được đặc điểm địa hình Việt Nam, đặc điểm các khu vực địa hình."
+              "name": "+ Sử dụng bản đồ để trình bày được đặc điểm địa hình Việt Nam, đặc điểm các khu vực địa hình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Sử dụng tranh ảnh, sơ đồ, video các tài liệu liên quan phân biệt, nhận diện đặc điểm các dạng địa hình."
+              "name": "+ Sử dụng tranh ảnh, sơ đồ, video các tài liệu liên quan phân biệt, nhận diện đặc điểm các dạng địa hình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Sử dụng bản đồ địa hình, tranh ảnh, sơ đồ, video để tìm ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế."
+              "name": "+ Sử dụng bản đồ địa hình, tranh ảnh, sơ đồ, video để tìm ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Sử dụng năng lực Internet để tìm các ví dụ về sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế."
+              "name": "+ Sử dụng năng lực Internet để tìm các ví dụ về sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức đã học để tìm hiểu đặc điểm địa hình địa phương nơi em sinh sống và các địa phương khác."
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức đã học để tìm hiểu đặc điểm địa hình địa phương nơi em sinh sống và các địa phương khác.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -93,7 +117,8 @@
           "name": "Giáo án Địa Lí 8 Bài 3: Khoáng sản Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -106,7 +131,8 @@
           "name": "Giáo án Địa Lí 8 Bài 4: Khí hậu Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -114,7 +140,8 @@
           "name": "Giáo án Địa Lí 8 Bài 5: Thực hành: vẽ và phân tích biểu đồ khí hậu",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -122,7 +149,8 @@
           "name": "Giáo án Địa Lí 8 Bài 6: Thuỷ văn Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -130,7 +158,8 @@
           "name": "Giáo án Địa Lí 8 Bài 7: Vai trò của tài nguyên khí hậu và tài nguyên nước đối với sự phát triển kinh tế - xã hội của nước ta",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Giáo án Địa Lí 8 Bài 7: Vai trò của tài nguyên khí hậu và tài nguyên nước đối với sự phát triển kinh tế - xã hội của nước ta."
+              "name": "Ôn tập và vận dụng nội dung: Giáo án Địa Lí 8 Bài 7: Vai trò của tài nguyên khí hậu và tài nguyên nước đối với sự phát triển kinh tế - xã hội của nước ta.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -138,7 +167,8 @@
           "name": "Giáo án Địa Lí 8 Bài 8: Tác động của biến đổi khí hậu đối với khí hậu và thuỷ văn Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -151,40 +181,52 @@
           "name": "Giáo án Địa Lí 8 Bài 9: Thổ nhưỡng Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực đặc thù môn Địa lí"
+              "name": "1.1. Năng lực đặc thù môn Địa lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí:"
+              "name": "Năng lực nhận thức khoa học địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Chứng minh được tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng."
+              "name": "+ Chứng minh được tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Trình bày được đặc điểm phân bố của ba nhóm đất chính."
+              "name": "+ Trình bày được đặc điểm phân bố của ba nhóm đất chính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Phân tích được đặc điểm và giá trị sử dụng của đất feralit và đất phù sa."
+              "name": "+ Phân tích được đặc điểm và giá trị sử dụng của đất feralit và đất phù sa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Chứng minh được tính cấp thiết của vấn đề chống thoái hóa đất và nêu được một số giải pháp chống thoái hóa đất."
+              "name": "+ Chứng minh được tính cấp thiết của vấn đề chống thoái hóa đất và nêu được một số giải pháp chống thoái hóa đất.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực tìm hiểu địa lí:"
+              "name": "Năng lực tìm hiểu địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Phát hiện nội dung kiến thức địa lí từ tranh ảnh, video"
+              "name": "+ Phát hiện nội dung kiến thức địa lí từ tranh ảnh, video",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Sơ đồ hóa kiến thức về tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng"
+              "name": "+ Sơ đồ hóa kiến thức về tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Sử dụng bản đồ phân bố các loại đất chính ở Việt Nam để kể tên và trình bày được đặc điểm phân bố của 3 nhóm đất chính ở nước ta."
+              "name": "+ Sử dụng bản đồ phân bố các loại đất chính ở Việt Nam để kể tên và trình bày được đặc điểm phân bố của 3 nhóm đất chính ở nước ta.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Tìm được nội dung địa lí trong một đoạn thông tin."
+              "name": "+ Tìm được nội dung địa lí trong một đoạn thông tin.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -192,40 +234,52 @@
           "name": "Giáo án Địa Lí 8 Bài 10: Sinh vật Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực đặc thù môn Địa lí"
+              "name": "1.1. Năng lực đặc thù môn Địa lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí:"
+              "name": "Năng lực nhận thức khoa học địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Chứng minh được sự đa dạng của sinh vật Việt Nam."
+              "name": "+ Chứng minh được sự đa dạng của sinh vật Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Chứng minh được tính cấp thiết của vấn đề bảo tồn đa dạng sinh học ở Việt Nam."
+              "name": "+ Chứng minh được tính cấp thiết của vấn đề bảo tồn đa dạng sinh học ở Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực tìm hiểu địa lí:"
+              "name": "Năng lực tìm hiểu địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Phát hiện nội dung kiến thức về đa dạng sinh học và suy giảm đa dạng sinh học từ các bài báo, video GV cung cấp"
+              "name": "+ Phát hiện nội dung kiến thức về đa dạng sinh học và suy giảm đa dạng sinh học từ các bài báo, video GV cung cấp",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Sơ đồ hóa kiến thức, triển lãm ảnh về sự đa dạng sinh học ở Việt Nam."
+              "name": "+ Sơ đồ hóa kiến thức, triển lãm ảnh về sự đa dạng sinh học ở Việt Nam.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Sử dụng bản đồ phân bố phân bố sinh vật Việt Nam, xã định được các vườn quốc gia, khu dự trữ sinh quyển, các thảm thực vật…"
+              "name": "+ Sử dụng bản đồ phân bố phân bố sinh vật Việt Nam, xã định được các vườn quốc gia, khu dự trữ sinh quyển, các thảm thực vật…",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Tìm kiếm và thu thập các thông tin về một loài động vật trong sách đỏ Việt Nam hoặc một vườn quốc gia/khu dự trữ sinh quyển để viết báo cáo."
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Tìm kiếm và thu thập các thông tin về một loài động vật trong sách đỏ Việt Nam hoặc một vườn quốc gia/khu dự trữ sinh quyển để viết báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực chung"
+              "name": "1.2. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học:"
+              "name": "Năng lực tự chủ và tự học:",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -238,40 +292,52 @@
           "name": "Giáo án Địa Lí 8 Bài 11: Phạm vi biển đông. vùng biển đảo và đặc điểm tự nhiên vùng biển đảo Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực đặc thù môn Địa lí"
+              "name": "1.1. Năng lực đặc thù môn Địa lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí:"
+              "name": "Năng lực nhận thức khoa học địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Trình bày được phạm vi của biển Đông."
+              "name": "+ Trình bày được phạm vi của biển Đông.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Trình bày được các bộ phận của vùng biển của Việt Nam ở biển Đông."
+              "name": "+ Trình bày được các bộ phận của vùng biển của Việt Nam ở biển Đông.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Trình bày được đặc điểm tự nhiên vùng biển đảo Việt Nam."
+              "name": "+ Trình bày được đặc điểm tự nhiên vùng biển đảo Việt Nam.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Năng lực tìm hiểu địa lí:"
+              "name": "Năng lực tìm hiểu địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Xác định được trên bản đồ hình 11.1 phạm vi biển Đông, các nước và vùng lãnh thổ có chung biển Đông với Việt Nam"
+              "name": "+ Xác định được trên bản đồ hình 11.1 phạm vi biển Đông, các nước và vùng lãnh thổ có chung biển Đông với Việt Nam",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Xác định được trên bản đồ hình 11.3; 11.4 các mốc xác định đường cơ sở, đường phân chia vịnh Bắc Bộ giữa Việt Nam, Trung Quốc; các đảo lớn của nước ta."
+              "name": "+ Xác định được trên bản đồ hình 11.3; 11.4 các mốc xác định đường cơ sở, đường phân chia vịnh Bắc Bộ giữa Việt Nam, Trung Quốc; các đảo lớn của nước ta.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Xác định được trên sơ đồ hình 11.2 khái quát các bộ phận hợp thành vùng biển Việt Nam"
+              "name": "+ Xác định được trên sơ đồ hình 11.2 khái quát các bộ phận hợp thành vùng biển Việt Nam",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Xác định được trên lược đồ hình 11.5 các dòng biển hoạt động trên biển Đông."
+              "name": "+ Xác định được trên lược đồ hình 11.5 các dòng biển hoạt động trên biển Đông.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Sư dụng văn bản, tranh ảnh để phát hiện được nội dung kiến thức địa lí."
+              "name": "+ Sư dụng văn bản, tranh ảnh để phát hiện được nội dung kiến thức địa lí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -279,40 +345,52 @@
           "name": "Giáo án Địa Lí 8 Bài 12: Môi trường và tài nguyên thiên nhiên biển đảo Việt Nam",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực đặc thù môn Địa lí"
+              "name": "1.1. Năng lực đặc thù môn Địa lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí:"
+              "name": "Năng lực nhận thức khoa học địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Nêu được đặc điểm môi trường biển đảo và vấn đề bảo vệ môi trường biển đảo Việt Nam"
+              "name": "+ Nêu được đặc điểm môi trường biển đảo và vấn đề bảo vệ môi trường biển đảo Việt Nam",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Trình bày được các tài nguyên biển và thềm lục địa Việt Nam"
+              "name": "+ Trình bày được các tài nguyên biển và thềm lục địa Việt Nam",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Năng lực tìm hiểu địa lí:"
+              "name": "Năng lực tìm hiểu địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Phát hiện được nội dung kiến thức địa lí từ văn bản, tranh ảnh."
+              "name": "+ Phát hiện được nội dung kiến thức địa lí từ văn bản, tranh ảnh.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Đánh giá được ảnh hưởng của các tài nguyên biển và thềm lục địa đối với sự phát triển kinh tế - xã hội nước ta."
+              "name": "+ Đánh giá được ảnh hưởng của các tài nguyên biển và thềm lục địa đối với sự phát triển kinh tế - xã hội nước ta.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "+ Xác định được sự phân bố của các tài nguyên khoáng sản, các bãi biển đẹp, các bãi tôm, bãi cá trên bản đồ."
+              "name": "+ Xác định được sự phân bố của các tài nguyên khoáng sản, các bãi biển đẹp, các bãi tôm, bãi cá trên bản đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Tìm hiểu các dẫn chứng để chứng minh được môi trường biển đảo nước ta đang bị ô nhiễm; Tìm hiểu về một trong số các nguồn tài nguyên biển đảo nước ta và việc khai thác các tài nguyên này."
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học: Tìm hiểu các dẫn chứng để chứng minh được môi trường biển đảo nước ta đang bị ô nhiễm; Tìm hiểu về một trong số các nguồn tài nguyên biển đảo nước ta và việc khai thác các tài nguyên này.",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực chung"
+              "name": "1.2. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học:"
+              "name": "Năng lực tự chủ và tự học:",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -325,7 +403,8 @@
           "name": "Chủ đề chung Lịch Sử & Địa Lí 8 Kết nối tri thức",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 8 Kết nối tri thức."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 8 Kết nối tri thức.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -338,40 +417,52 @@
           "name": "Chủ đề chung 1: Văn minh châu thổ sông Hồng và sông Cửu Long",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực đặc thù môn Lịch sử và Địa lí."
+              "name": "1.1. Năng lực đặc thù môn Lịch sử và Địa lí.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận thức khoa học Lịch sử và Địa lí."
+              "name": "Năng lực nhận thức khoa học Lịch sử và Địa lí.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Trình bày được quá trình hình thành và phát triển châu thổ."
+              "name": "+ Trình bày được quá trình hình thành và phát triển châu thổ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Mô tả được chế độ nước của các dòng sông chính."
+              "name": "+ Mô tả được chế độ nước của các dòng sông chính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Trình bày được quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long."
+              "name": "+ Trình bày được quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Năng lực tìm hiểu kiến thức Lịch sử và Địa lí:"
+              "name": "Năng lực tìm hiểu kiến thức Lịch sử và Địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Sử dụng bản đồ, các thông tin SGK đê trình bày được quá trình hình thành và phát triển của châu thổ sông Hồng và sông Cửu Long."
+              "name": "+ Sử dụng bản đồ, các thông tin SGK đê trình bày được quá trình hình thành và phát triển của châu thổ sông Hồng và sông Cửu Long.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Phân tích bảng số liệu, biểu đồ về lưu lượng nước để mô tả được chế độ nước của các dòng sông chính."
+              "name": "+ Phân tích bảng số liệu, biểu đồ về lưu lượng nước để mô tả được chế độ nước của các dòng sông chính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Sử dụng tranh ảnh, khai thác thông tin lịch sử, phim tư liệu… để mô tả, trình bày quá trình con người khai khẩn cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của châu thổ sông Hồng và sông Cửu Long."
+              "name": "+ Sử dụng tranh ảnh, khai thác thông tin lịch sử, phim tư liệu… để mô tả, trình bày quá trình con người khai khẩn cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của châu thổ sông Hồng và sông Cửu Long.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học :"
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng những hiểu biết và kiến thức đã học để tìm hiểu giải thích được tại sao cách chế ngự và thích ứng với chế độ nước của người dân châu thổ sông Hồng và sông Cửu Long lại khác nhau."
+              "name": "Vận dụng những hiểu biết và kiến thức đã học để tìm hiểu giải thích được tại sao cách chế ngự và thích ứng với chế độ nước của người dân châu thổ sông Hồng và sông Cửu Long lại khác nhau.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -384,40 +475,52 @@
           "name": "Chủ đề chung 2: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực đặc thù môn Lịch sử và Địa lí."
+              "name": "1.1. Năng lực đặc thù môn Lịch sử và Địa lí.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận thức khoa học Lịch sử và Địa lí."
+              "name": "Năng lực nhận thức khoa học Lịch sử và Địa lí.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Xác định được vị trí, phạm vi của các vùng biển và hải đảo Việt Nam (Theo Luật Biển Việt Nam)."
+              "name": "+ Xác định được vị trí, phạm vi của các vùng biển và hải đảo Việt Nam (Theo Luật Biển Việt Nam).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Trình bày được những nét chính về môi trường, tài nguyên thiên nhiên biển đảo Việt Nam."
+              "name": "+ Trình bày được những nét chính về môi trường, tài nguyên thiên nhiên biển đảo Việt Nam.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Phân tích được những thuận lợi và khó khăn đối với phát triển kinh tế biển và bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở biển Đông."
+              "name": "+ Phân tích được những thuận lợi và khó khăn đối với phát triển kinh tế biển và bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở biển Đông.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Trình bày được quá trình xác lập chủ quyền biển đảo của Việt Nam trong lịch sử."
+              "name": "+ Trình bày được quá trình xác lập chủ quyền biển đảo của Việt Nam trong lịch sử.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Năng lực tìm hiểu kiến thức Lịch sử và Địa lí:"
+              "name": "Năng lực tìm hiểu kiến thức Lịch sử và Địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Sử dụng bản đồ, sơ đồ, mô hình để xác định được vị trí phạm vi các vùng biển và hải đảo Việt Nam."
+              "name": "+ Sử dụng bản đồ, sơ đồ, mô hình để xác định được vị trí phạm vi các vùng biển và hải đảo Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thiết lập được sơ đồ timeline về quá trình xác lập chủ quyền biển đảo của Việt Nam trong lịch sử"
+              "name": "+ Thiết lập được sơ đồ timeline về quá trình xác lập chủ quyền biển đảo của Việt Nam trong lịch sử",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Sử dụng tranh ảnh, khai thác thông tin lịch sử, video… để phân tích được thuận lơi, khó khăn đối với phát triển kinh tế biển và bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở biển Đông."
+              "name": "+ Sử dụng tranh ảnh, khai thác thông tin lịch sử, video… để phân tích được thuận lơi, khó khăn đối với phát triển kinh tế biển và bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở biển Đông.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học :"
+              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học :",
+              "cognitiveLevel": null
             }
           ]
         }

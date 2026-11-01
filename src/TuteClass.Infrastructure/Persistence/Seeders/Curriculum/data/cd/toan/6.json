@@ -11,13 +11,16 @@
           "name": "Bài 1: Tập hợp",
           "knowledge": [
             {
-              "name": "Hiểu được các khái niệm: tập hợp, phần tử của tập hợp."
+              "name": "Hiểu được các khái niệm: tập hợp, phần tử của tập hợp.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết cách kí hiệu và viết một tập hợp, sử dụng kí hiệu “∈” , “∉”."
+              "name": "Biết cách kí hiệu và viết một tập hợp, sử dụng kí hiệu “∈” , “∉”.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết cách viết một tập hợp theo hai cách: liệt kê các phần tử của tập hợp hoặc chỉ ra tính chất đặc trưng cho các phần tử của tập hợp đó."
+              "name": "Biết cách viết một tập hợp theo hai cách: liệt kê các phần tử của tập hợp hoặc chỉ ra tính chất đặc trưng cho các phần tử của tập hợp đó.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -25,22 +28,28 @@
           "name": "Bài 2: Tập hợp các số tự nhiên",
           "knowledge": [
             {
-              "name": "Nhận biết và biết cách viết tập hợp các số tự nhiên; phân biệt được kí hiệu hai tập ℕ và ℕ * ."
+              "name": "Nhận biết và biết cách viết tập hợp các số tự nhiên; phân biệt được kí hiệu hai tập ℕ và ℕ * .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc và viết được các số tự nhiên có nhiều chữ số."
+              "name": "Biết đọc và viết được các số tự nhiên có nhiều chữ số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được mỗi số tự nhiên được biểu diễn một điểm trên tia số."
+              "name": "Biết được mỗi số tự nhiên được biểu diễn một điểm trên tia số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được với một số tự nhiên có nhiều chữ số thì mỗi chữ số ở những vị trí khác nhau có giá trị khác nhau; biết viết một số thành tổng các số theo các hàng và ngược lại ( đặc biệt đối với các số có chứa chữ)."
+              "name": "Biết được với một số tự nhiên có nhiều chữ số thì mỗi chữ số ở những vị trí khác nhau có giá trị khác nhau; biết viết một số thành tổng các số theo các hàng và ngược lại ( đặc biệt đối với các số có chứa chữ).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc và viết các số La Mã từ 1 đến 30."
+              "name": "Biết đọc và viết các số La Mã từ 1 đến 30.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết so sánh hai số tự nhiên có nhiều chữ số và chọn được số lớn nhất, nhỏ nhất trong dãy số cho trước."
+              "name": "Biết so sánh hai số tự nhiên có nhiều chữ số và chọn được số lớn nhất, nhỏ nhất trong dãy số cho trước.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -48,13 +57,16 @@
           "name": "Bài 3: Phép cộng, phép trừ các số tự nhiên",
           "knowledge": [
             {
-              "name": "Hiểu được ý nghĩa các phép tính cộng và phép tính trừ."
+              "name": "Hiểu được ý nghĩa các phép tính cộng và phép tính trừ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Làm được các phép tính cộng, phép tính trừ trong tập hợp các số tự nhiên."
+              "name": "Làm được các phép tính cộng, phép tính trừ trong tập hợp các số tự nhiên.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện đúng thứ tự các phép tính."
+              "name": "Thực hiện đúng thứ tự các phép tính.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -62,13 +74,16 @@
           "name": "Bài 4: Phép nhân, phép chia các số tự nhiên",
           "knowledge": [
             {
-              "name": "Hiểu được ý nghĩa các phép tính nhân và phép tính chia."
+              "name": "Hiểu được ý nghĩa các phép tính nhân và phép tính chia.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết đặt tính để nhân, chia hai số có nhiều chữ số."
+              "name": "Biết đặt tính để nhân, chia hai số có nhiều chữ số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết tìm thương và số dư trong phép chia có dư."
+              "name": "Biết tìm thương và số dư trong phép chia có dư.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -76,19 +91,24 @@
           "name": "Bài 5: Phép tính lũy thừa với số mũ tự nhiên",
           "knowledge": [
             {
-              "name": "Hiểu được khái niệm luỹ thừa; biết cách đọc luỹ thừa, phân biệt được cơ số và số mũ."
+              "name": "Hiểu được khái niệm luỹ thừa; biết cách đọc luỹ thừa, phân biệt được cơ số và số mũ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết viết luỹ thừa, biết viết gọn một tích có nhiều chữ số giống nhau bằng cách dùng luỹ thừa."
+              "name": "Biết viết luỹ thừa, biết viết gọn một tích có nhiều chữ số giống nhau bằng cách dùng luỹ thừa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc, viết, tính được bình phương, lập phương của một số tự nhiên."
+              "name": "Biết đọc, viết, tính được bình phương, lập phương của một số tự nhiên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhớ được cách biểu diễn thập phân của 10 n ."
+              "name": "Nhớ được cách biểu diễn thập phân của 10 n .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nhân, chia hai luỹ thừa cùng cơ số."
+              "name": "Biết nhân, chia hai luỹ thừa cùng cơ số.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -96,7 +116,8 @@
           "name": "Bài 6: Thứ tự thực hiện các phép tính",
           "knowledge": [
             {
-              "name": "Biết thực hiện đúng thứ tự các phép tính."
+              "name": "Biết thực hiện đúng thứ tự các phép tính.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -104,19 +125,24 @@
           "name": "Bài 7: Quan hệ chia hết Tính chất chia hết",
           "knowledge": [
             {
-              "name": "Hiểu được các khái niệm cơ bản về quan hệ chia hết: chia hết cho, ước và bội."
+              "name": "Hiểu được các khái niệm cơ bản về quan hệ chia hết: chia hết cho, ước và bội.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết dùng kí hiệu chia hết, không chia hết."
+              "name": "Biết dùng kí hiệu chia hết, không chia hết.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết kiểm tra một số có chia hết cho một số hay không."
+              "name": "Biết kiểm tra một số có chia hết cho một số hay không.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết tìm bội, ước của một số cho trước."
+              "name": "Biết tìm bội, ước của một số cho trước.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được tính chất chia hết của một tổng, một hiệu, một tích."
+              "name": "Nắm được tính chất chia hết của một tổng, một hiệu, một tích.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -124,7 +150,8 @@
           "name": "Bài 8: Dấu hiệu chia hết cho 2, cho 5",
           "knowledge": [
             {
-              "name": "Nhận biết và phát biểu được dấu hiệu chia hết cho 2, cho 5."
+              "name": "Nhận biết và phát biểu được dấu hiệu chia hết cho 2, cho 5.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -132,7 +159,8 @@
           "name": "Bài 9: Dấu hiệu chia hết cho 3, cho 9",
           "knowledge": [
             {
-              "name": "Nhận biết và phát biểu được dấu hiệu chia hết cho 3, cho 5."
+              "name": "Nhận biết và phát biểu được dấu hiệu chia hết cho 3, cho 5.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -140,22 +168,28 @@
           "name": "Bài 10: Số nguyên tố Hợp số",
           "knowledge": [
             {
-              "name": "Nắm được định nghĩa số nguyên tố, hợp số."
+              "name": "Nắm được định nghĩa số nguyên tố, hợp số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số là số nguyên tố hay hợp số trong các trường hợp"
+              "name": "Nhận biết được một số là số nguyên tố hay hợp số trong các trường hợp",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "đơn giản."
+              "name": "đơn giản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết cách chứng minh một số tự nhiên là hợp số căn cứ vào dấu hiệu chia hết."
+              "name": "Biết cách chứng minh một số tự nhiên là hợp số căn cứ vào dấu hiệu chia hết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nắm được khái niệm ước nguyên tố và tìm được ước nguyên tố trong số các"
+              "name": "Nắm được khái niệm ước nguyên tố và tìm được ước nguyên tố trong số các",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "ước của một số cho trước."
+              "name": "ước của một số cho trước.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -163,19 +197,24 @@
           "name": "Bài 11: Phân tích một số ra thừa số nguyên tố",
           "knowledge": [
             {
-              "name": "Biết tìm một ước nguyên tố của một số."
+              "name": "Biết tìm một ước nguyên tố của một số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết phân tích một số ra thừa số nguyên tố bằng cách viết “rẽ nhánh” và “theo cột dọc”."
+              "name": "Biết phân tích một số ra thừa số nguyên tố bằng cách viết “rẽ nhánh” và “theo cột dọc”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết dùng luỹ thừa để viết gọn dạng phân tích."
+              "name": "Biết dùng luỹ thừa để viết gọn dạng phân tích.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết vận dụng linh hoạt các cách phân tích một số ra thừa số nguyên tố."
+              "name": "Biết vận dụng linh hoạt các cách phân tích một số ra thừa số nguyên tố.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết dùng dấu hiệu chia hết để việc tính toán, phân tích được nhanh, gọn."
+              "name": "Biết dùng dấu hiệu chia hết để việc tính toán, phân tích được nhanh, gọn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -183,19 +222,24 @@
           "name": "Bài 12: Ước chung và ước chung lớn nhất",
           "knowledge": [
             {
-              "name": "Hiểu được khái niệm luỹ thừa; biết cách đọc luỹ thừa, phân biệt được cơ số và số mũ."
+              "name": "Hiểu được khái niệm luỹ thừa; biết cách đọc luỹ thừa, phân biệt được cơ số và số mũ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết viết luỹ thừa, biết viết gọn một tích có nhiều chữ số giống nhau bằng cách dùng luỹ thừa."
+              "name": "Biết viết luỹ thừa, biết viết gọn một tích có nhiều chữ số giống nhau bằng cách dùng luỹ thừa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc, viết, tính được bình phương, lập phương của một số tự nhiên."
+              "name": "Biết đọc, viết, tính được bình phương, lập phương của một số tự nhiên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhớ được cách biểu diễn thập phân của 10 n ."
+              "name": "Nhớ được cách biểu diễn thập phân của 10 n .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nhân, chia hai luỹ thừa cùng cơ số."
+              "name": "Biết nhân, chia hai luỹ thừa cùng cơ số.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -203,22 +247,28 @@
           "name": "Bài 13: Bội chung và bội chung nhỏ nhất",
           "knowledge": [
             {
-              "name": "Nắm được khái niệm bội chung, bội chung nhỏ nhất của hai số, ba số. Biết tìm bội chung, bội chung nhỏ nhất của hai số, ba số bằng cách liệt kê ra các bội của mỗi số."
+              "name": "Nắm được khái niệm bội chung, bội chung nhỏ nhất của hai số, ba số. Biết tìm bội chung, bội chung nhỏ nhất của hai số, ba số bằng cách liệt kê ra các bội của mỗi số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thấy được mối liên hệ giữa bội chung và bội chung nhỏ nhất của hai số, ba số; biết tìm các bội chung của hai số khi biết bội chung nhỏ nhất của hai số đó."
+              "name": "Thấy được mối liên hệ giữa bội chung và bội chung nhỏ nhất của hai số, ba số; biết tìm các bội chung của hai số khi biết bội chung nhỏ nhất của hai số đó.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết được trường hợp đặc biệt: bội chung nhỏ nhất của hai số, ba số."
+              "name": "Biết được trường hợp đặc biệt: bội chung nhỏ nhất của hai số, ba số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết tìm bội chung nhỏ nhất của hai số, ba số bằng cách phân tích các số ra thừa số nguyên tố."
+              "name": "Biết tìm bội chung nhỏ nhất của hai số, ba số bằng cách phân tích các số ra thừa số nguyên tố.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết làm phép tính cộng, trừ các phân số không cùng mẫu."
+              "name": "Biết làm phép tính cộng, trừ các phân số không cùng mẫu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết vận dụng tìm bội chung, bội chung nhỏ nhất trong các bài toán thực tế đơn giản."
+              "name": "Biết vận dụng tìm bội chung, bội chung nhỏ nhất trong các bài toán thực tế đơn giản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -226,31 +276,40 @@
           "name": "Bài tập cuối chương 1",
           "knowledge": [
             {
-              "name": "HS củng cố, rèn luyện kĩ năng:"
+              "name": "HS củng cố, rèn luyện kĩ năng:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Biểu diễn tập hợp."
+              "name": "+ Biểu diễn tập hợp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Thực hiện phép toán cộng, trừ, nhân, chia và lũy thừa với số mũ tự nhiên."
+              "name": "+ Thực hiện phép toán cộng, trừ, nhân, chia và lũy thừa với số mũ tự nhiên.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Vận dụng tính chất chia hết của một tổng."
+              "name": "+ Vận dụng tính chất chia hết của một tổng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Vận dụng dấu hiệu chia hết cho 2; 5; 3; 9."
+              "name": "+ Vận dụng dấu hiệu chia hết cho 2; 5; 3; 9.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Tìm các ước và bội."
+              "name": "+ Tìm các ước và bội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Phân tích một số tự nhiên nhỏ thành tích các thừa số nguyên tố theo sơ đồ cây và sơ đồ cột."
+              "name": "+ Phân tích một số tự nhiên nhỏ thành tích các thừa số nguyên tố theo sơ đồ cây và sơ đồ cột.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Tìm ƯCLN, BCNN bằng cách phân tích các số ra thừa số nguyên tố."
+              "name": "+ Tìm ƯCLN, BCNN bằng cách phân tích các số ra thừa số nguyên tố.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Tìm ƯC, BC thông qua ƯCLN, BCNN."
+              "name": "+ Tìm ƯC, BC thông qua ƯCLN, BCNN.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -263,13 +322,16 @@
           "name": "Bài 1: Số nguyên âm",
           "knowledge": [
             {
-              "name": "Nhận biết được số nguyên âm, biết đọc và viết số nguyên âm."
+              "name": "Nhận biết được số nguyên âm, biết đọc và viết số nguyên âm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được ví dụ về số nguyên âm."
+              "name": "Nêu được ví dụ về số nguyên âm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được ý nghĩa của số nguyên âm thông qua một số tình huống thực tiễn như: nhiệt độ dưới 0°C, độ cao dưới mực nước biển, tiền lỗ hay tiền nợ trong kinh doanh, thời gian trước Công nguyên."
+              "name": "Nhận biết được ý nghĩa của số nguyên âm thông qua một số tình huống thực tiễn như: nhiệt độ dưới 0°C, độ cao dưới mực nước biển, tiền lỗ hay tiền nợ trong kinh doanh, thời gian trước Công nguyên.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -277,13 +339,16 @@
           "name": "Bài 2: Tập hợp các số nguyên",
           "knowledge": [
             {
-              "name": "Nhận biết được tập hợp các số nguyên, biểu diễn được số nguyên trên trục số, thứ tự trong tập hợp các số nguyên, so sánh được hai số nguyên."
+              "name": "Nhận biết được tập hợp các số nguyên, biểu diễn được số nguyên trên trục số, thứ tự trong tập hợp các số nguyên, so sánh được hai số nguyên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được số đối của một số nguyên."
+              "name": "Nhận biết được số đối của một số nguyên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được ý nghĩa của số nguyên âm trong một bài toán thực tiễn."
+              "name": "Nhận biết được ý nghĩa của số nguyên âm trong một bài toán thực tiễn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -291,13 +356,16 @@
           "name": "Bài 3: Phép cộng các số nguyên",
           "knowledge": [
             {
-              "name": "Thực hiện được phép cộng hai số nguyên cùng dấu, phép cộng hai số nguyên khác dấu."
+              "name": "Thực hiện được phép cộng hai số nguyên cùng dấu, phép cộng hai số nguyên khác dấu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Làm được các phép tính cộng, phép tính trừ trong tập hợp các số tự nhiên."
+              "name": "Làm được các phép tính cộng, phép tính trừ trong tập hợp các số tự nhiên.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện đúng thứ tự các phép tính."
+              "name": "Thực hiện đúng thứ tự các phép tính.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -305,7 +373,8 @@
           "name": "Bài 4: Phép trừ số nguyên. Quy tắc dấu ngoặc",
           "knowledge": [
             {
-              "name": "Thực hiện được phép trừ một số nguyên cho một số nguyên"
+              "name": "Thực hiện được phép trừ một số nguyên cho một số nguyên",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -313,7 +382,8 @@
           "name": "Bài 5: Phép nhân các số nguyên",
           "knowledge": [
             {
-              "name": "Thực hiện được phép nhân hai số nguyên khác dấu, nhân hai số nguyên cùng dấu, vận đụng được tính chất của phép nhân các số nguyên trong tính toán."
+              "name": "Thực hiện được phép nhân hai số nguyên khác dấu, nhân hai số nguyên cùng dấu, vận đụng được tính chất của phép nhân các số nguyên trong tính toán.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -321,10 +391,12 @@
           "name": "Bài 6: Phép chia hết hai số nguyên. Quan hệ chia hết trong tập hợp số nguyên",
           "knowledge": [
             {
-              "name": "Thực hiện được phép chia hết hai số nguyên khác dấu; phép chia hết hai số nguyên cùng dấu."
+              "name": "Thực hiện được phép chia hết hai số nguyên khác dấu; phép chia hết hai số nguyên cùng dấu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận biết được khái niệm về chia hết; khái niệm bội; ước của số nguyên."
+              "name": "Nhận biết được khái niệm về chia hết; khái niệm bội; ước của số nguyên.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -332,25 +404,32 @@
           "name": "Bài tập cuối chương 2",
           "knowledge": [
             {
-              "name": "HS củng cố, rèn luyện kĩ năng:"
+              "name": "HS củng cố, rèn luyện kĩ năng:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Biểu diễn tập hợp số nguyên, so sánh số nguyên."
+              "name": "+ Biểu diễn tập hợp số nguyên, so sánh số nguyên.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Thực hiện phép toán cộng, trừ, nhân, chia số nguyên."
+              "name": "+ Thực hiện phép toán cộng, trừ, nhân, chia số nguyên.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Các tính chất của phép cộng và phép nhân số nguyên."
+              "name": "+ Các tính chất của phép cộng và phép nhân số nguyên.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Khái niệm và cách tìm ước, bội của một số nguyên ."
+              "name": "+ Khái niệm và cách tìm ước, bội của một số nguyên .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương."
+              "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học."
+              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -363,7 +442,8 @@
           "name": "Hoạt động thực hành và trải nghiệm. Chủ đề 1: Đầu tư và kinh doanh",
           "knowledge": [
             {
-              "name": "Nhận biết được một số khái niệm cơ bản về tài chính và kinh doanh, các cách để tăng lợi nhuận."
+              "name": "Nhận biết được một số khái niệm cơ bản về tài chính và kinh doanh, các cách để tăng lợi nhuận.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -376,13 +456,16 @@
           "name": "Bài 1: Tam giác đều. Hình vuông. Lục giác đều",
           "knowledge": [
             {
-              "name": "Nhận biết được tam giác đều với các đặc điểm: ba cạnh bằng nhau, ba góc bằng nhau."
+              "name": "Nhận biết được tam giác đều với các đặc điểm: ba cạnh bằng nhau, ba góc bằng nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được hình vuông với các đặc điểm: bốn cạnh bằng nhau, hai cạnh đối song song với nhau, bốn góc đều là góc vuông và hai đường chéo bằng nhau;"
+              "name": "Nhận biết được hình vuông với các đặc điểm: bốn cạnh bằng nhau, hai cạnh đối song song với nhau, bốn góc đều là góc vuông và hai đường chéo bằng nhau;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được lục giác đều với các đặc điểm: sáu cạnh bằng nhau, sáu góc bằng nhau, ba đường chéo chính bằng nhau và cắt nhau tại một điểm."
+              "name": "Nhận biết được lục giác đều với các đặc điểm: sáu cạnh bằng nhau, sáu góc bằng nhau, ba đường chéo chính bằng nhau và cắt nhau tại một điểm.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -390,10 +473,12 @@
           "name": "Bài 2: Hình chữ nhật. Hình thoi",
           "knowledge": [
             {
-              "name": "Nhận biết được hình chữ nhật với các đặc điểm: hai cạnh đối bằng nhau và song song với nhau, hai đường chéo bằng nhau, bốn góc đều là góc vuông."
+              "name": "Nhận biết được hình chữ nhật với các đặc điểm: hai cạnh đối bằng nhau và song song với nhau, hai đường chéo bằng nhau, bốn góc đều là góc vuông.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được hình thoi với các đặc điểm: bốn cạnh bằng nhau, hai cạnh song song với nhau, hai đường chéo vuông góc với nhau."
+              "name": "Nhận biết được hình thoi với các đặc điểm: bốn cạnh bằng nhau, hai cạnh song song với nhau, hai đường chéo vuông góc với nhau.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -401,10 +486,12 @@
           "name": "Bài 3: Hình bình hành",
           "knowledge": [
             {
-              "name": "Nhận biết được hình bình hành với các đặc điểm: hai cạnh đối song song với nhau và bằng nhau, hai góc đối bằng nhau."
+              "name": "Nhận biết được hình bình hành với các đặc điểm: hai cạnh đối song song với nhau và bằng nhau, hai góc đối bằng nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một số vật thể trong thực tế cuộc sống có cấu trúc dạng hình bình hành như: đồ gỗ trang trí; lan can cầu thang, ..."
+              "name": "Nhận biết một số vật thể trong thực tế cuộc sống có cấu trúc dạng hình bình hành như: đồ gỗ trang trí; lan can cầu thang, ...",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -412,10 +499,12 @@
           "name": "Bài 4: Hình thang cân",
           "knowledge": [
             {
-              "name": "Nhận biết được hình thang cân với các đặc điểm: hai cạnh đáy song song với nhau, hai cạnh bên bằng nhau, hai đường chéo bằng nhau, hai góc kề với một cạnh đáy bằng nhau."
+              "name": "Nhận biết được hình thang cân với các đặc điểm: hai cạnh đáy song song với nhau, hai cạnh bên bằng nhau, hai đường chéo bằng nhau, hai góc kề với một cạnh đáy bằng nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một số vật thể trong thực tế cuộc sống có cấu trúc dạng hình thang cân."
+              "name": "Nhận biết một số vật thể trong thực tế cuộc sống có cấu trúc dạng hình thang cân.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -423,13 +512,16 @@
           "name": "Bài 5: Hình có trục đối xứng",
           "knowledge": [
             {
-              "name": "Nhận biết được hình có trục đối xứng và trục đối xứng của một hình."
+              "name": "Nhận biết được hình có trục đối xứng và trục đối xứng của một hình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số hình hình học (như hình tròn, hình thang cân,...) là hình có trục đối xứng và trục đối xứng của mỗi hình đó."
+              "name": "Nhận biết được một số hình hình học (như hình tròn, hình thang cân,...) là hình có trục đối xứng và trục đối xứng của mỗi hình đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một số vật thể trong thực tế cuộc sống có dạng hình có trục đối xứng như: bông tuyết; ngôi sao 5 cánh."
+              "name": "Nhận biết một số vật thể trong thực tế cuộc sống có dạng hình có trục đối xứng như: bông tuyết; ngôi sao 5 cánh.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -437,13 +529,16 @@
           "name": "Bài 6: Hình có tâm đối xứng",
           "knowledge": [
             {
-              "name": "Nhận biết được hình có tâm đối xứng và tâm đối xứng của một hình."
+              "name": "Nhận biết được hình có tâm đối xứng và tâm đối xứng của một hình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số hình hình học (như đoạn thẳng, hình tròn, hình thoi, ...) là hình có tâm đối xứng và tâm đối xứng của từng hình đó."
+              "name": "Nhận biết được một số hình hình học (như đoạn thẳng, hình tròn, hình thoi, ...) là hình có tâm đối xứng và tâm đối xứng của từng hình đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một số vật thể trong thực tế cuộc sống có dạng hình có tâm đối xứng như: bông tuyết hay viên gạch hoa (gạch lát nền); ..."
+              "name": "Nhận biết một số vật thể trong thực tế cuộc sống có dạng hình có tâm đối xứng như: bông tuyết hay viên gạch hoa (gạch lát nền); ...",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -451,10 +546,12 @@
           "name": "Bài 7: Đối xứng trong thực tiễn",
           "knowledge": [
             {
-              "name": "Nhận biết được tính đối xứng trong tự nhiên, nghệ thuật, kiến trúc và công nghệ."
+              "name": "Nhận biết được tính đối xứng trong tự nhiên, nghệ thuật, kiến trúc và công nghệ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một số vật thể trong thực tế có cấu trúc đối xứng, cân xứng như: cầu vồng; con bướm; ..."
+              "name": "Nhận biết một số vật thể trong thực tế có cấu trúc đối xứng, cân xứng như: cầu vồng; con bướm; ...",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -462,10 +559,12 @@
           "name": "Bài tập cuối chương 3",
           "knowledge": [
             {
-              "name": "Tổng hợp, kết nối kiến thức của các bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương."
+              "name": "Tổng hợp, kết nối kiến thức của các bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học."
+              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -473,14 +572,17 @@
           "name": "Thực hành phần mềm Geogebra",
           "knowledge": [
             {
-              "name": "Hiểu được tính năng của các hộp công cụ trên giao diện của phần mềm GeoGebra."
+              "name": "Hiểu được tính năng của các hộp công cụ trên giao diện của phần mềm GeoGebra.",
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết và thực hành được một số lệnh tính trong phần mềm GeoGebra để tính toán số học như: DanhsachUocSo (Liệt kê tất cả các ước của số tự nhiên); BSCNN (Tìm bội chung nhỏ nhất của hai số tự nhiên); USCLN (Tìm ước chung lớn nhất của hai số tự nhiên)…",
-              "requirement": "Nhận biết và thực hành được một số lệnh tính trong phần mềm GeoGebra để tính toán số học như: DanhsachUocSo (Liệt kê tất cả các ước của số tự nhiên); BSCNN (Tìm bội chung nhỏ nhất của hai số tự nhiên); USCLN (Tìm ước chung lớn nhất của hai số tự nhiên); SoDu (Tìm số dư của phép chia có dư)."
+              "requirement": "Nhận biết và thực hành được một số lệnh tính trong phần mềm GeoGebra để tính toán số học như: DanhsachUocSo (Liệt kê tất cả các ước của số tự nhiên); BSCNN (Tìm bội chung nhỏ nhất của hai số tự nhiên); USCLN (Tìm ước chung lớn nhất của hai số tự nhiên); SoDu (Tìm số dư của phép chia có dư).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và thực hành được một số công cụ trong phần mềm GeoGebra để vẽ hình tam giác đều, hình vuông, hình lục giác đều."
+              "name": "Nhận biết và thực hành được một số công cụ trong phần mềm GeoGebra để vẽ hình tam giác đều, hình vuông, hình lục giác đều.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -493,16 +595,20 @@
           "name": "Bài 1: Thu thập, tổ chức, biểu diễn, phân tích và xử lí dữ liệu",
           "knowledge": [
             {
-              "name": "Thực hiện được việc thu thập, phân loại theo các tiêu chí cho trước từ những nguồn: bảng biểu, kiến thức trong các môn khác."
+              "name": "Thực hiện được việc thu thập, phân loại theo các tiêu chí cho trước từ những nguồn: bảng biểu, kiến thức trong các môn khác.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận biết được tính hợp lí của dữ liệu theo các tiêu chí đơn giản."
+              "name": "Nhận biết được tính hợp lí của dữ liệu theo các tiêu chí đơn giản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ cột đơn."
+              "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ cột đơn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Lựa chọn và biểu diễn được dữ liệu vào bảng thống kê, biểu đồ thích hợp."
+              "name": "Lựa chọn và biểu diễn được dữ liệu vào bảng thống kê, biểu đồ thích hợp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -510,10 +616,12 @@
           "name": "Bài 2: Biểu đồ cột kép",
           "knowledge": [
             {
-              "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng: biểu đồ cột kép."
+              "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng: biểu đồ cột kép.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Lựa chọn và biểu diễn dược dữ liệu vào bảng từ biểu đồ cột kép."
+              "name": "Lựa chọn và biểu diễn dược dữ liệu vào bảng từ biểu đồ cột kép.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -521,7 +629,8 @@
           "name": "Bài 3: Mô hình xác suất trong một số trò chơi và thí nghiệm đơn giản",
           "knowledge": [
             {
-              "name": "Làm quen với mô hình xác suất trong một số trò chơi, thí nghiệm đơn giản (ví dụ trò chơi tung đồng xu thì mô hình xác suất gồm hai khả năng ứng với mặt xuất hiện của đồng xu,…)"
+              "name": "Làm quen với mô hình xác suất trong một số trò chơi, thí nghiệm đơn giản (ví dụ trò chơi tung đồng xu thì mô hình xác suất gồm hai khả năng ứng với mặt xuất hiện của đồng xu,…)",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -529,10 +638,12 @@
           "name": "Bài 4: Xác suất thực nghiệm trong một trò chơi và thí nghiệm đơn giản",
           "knowledge": [
             {
-              "name": "Làm quen với việc mô tả xác suất (thực nghiệm) của một khả năng xảy ra nhiều lần trong một số trò chơi và thí nghiệm đơn giản."
+              "name": "Làm quen với việc mô tả xác suất (thực nghiệm) của một khả năng xảy ra nhiều lần trong một số trò chơi và thí nghiệm đơn giản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng được phân bố để mô tả xác suất (thực nghiệm) của một khả năng xảy ra nhiều lần thông qua kiểm đếm số lần lặp lại của khả năng đó trong một số trò chơi và thí nghiệm đơn giản."
+              "name": "Sử dụng được phân bố để mô tả xác suất (thực nghiệm) của một khả năng xảy ra nhiều lần thông qua kiểm đếm số lần lặp lại của khả năng đó trong một số trò chơi và thí nghiệm đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -540,16 +651,20 @@
           "name": "Bài tập chương 4",
           "knowledge": [
             {
-              "name": "HS cần nắm được các kiến thức sau:"
+              "name": "HS cần nắm được các kiến thức sau:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thu thập, tổ chức, phân loại, biểu diễn, phân tích và xử lí dữ liệu"
+              "name": "Thu thập, tổ chức, phân loại, biểu diễn, phân tích và xử lí dữ liệu",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mô hình xác suất trong một số trò chơi và thí nghiệm đơn giản"
+              "name": "Mô hình xác suất trong một số trò chơi và thí nghiệm đơn giản",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác suất thực nghiệm một số trò chơi và thí nghiệm đơn giản"
+              "name": "Xác suất thực nghiệm một số trò chơi và thí nghiệm đơn giản",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -562,22 +677,28 @@
           "name": "Bài 1: Phân số với tử và mẫu là số nguyên",
           "knowledge": [
             {
-              "name": "Nắm được khái niệm phân số với tử số và mẫu số là số nguyên."
+              "name": "Nắm được khái niệm phân số với tử số và mẫu số là số nguyên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc và viết được các phân số với tử và mẫu số là số nguyên"
+              "name": "Biết đọc và viết được các phân số với tử và mẫu số là số nguyên",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được khái niệm hai phân số bằng nhau"
+              "name": "Nắm được khái niệm hai phân số bằng nhau",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và chứng minh hai phân số bằng nhau hay không bằng nhau"
+              "name": "Nhận biết và chứng minh hai phân số bằng nhau hay không bằng nhau",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết tìm một phân số bằng phân số đá cho."
+              "name": "Biết tìm một phân số bằng phân số đá cho.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết rút gọn một phân số thành phân số tối giản."
+              "name": "Biết rút gọn một phân số thành phân số tối giản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -585,22 +706,28 @@
           "name": "Bài 2: So sánh các phân số. Hỗn số dương",
           "knowledge": [
             {
-              "name": "Biết dùng kí hiệu <, > để thể hiện quan hệ thứ tự của hai phân số."
+              "name": "Biết dùng kí hiệu <, > để thể hiện quan hệ thứ tự của hai phân số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được khái niệm phân số dương, phân số âm."
+              "name": "Nắm được khái niệm phân số dương, phân số âm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được tính chất bắc cầu trong so sánh phân số"
+              "name": "Nắm được tính chất bắc cầu trong so sánh phân số",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết so sánh hai phân số."
+              "name": "Biết so sánh hai phân số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được khái niệm hỗn số dương."
+              "name": "Nắm được khái niệm hỗn số dương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết viết một phân số thành hỗn số và ngược lại."
+              "name": "Biết viết một phân số thành hỗn số và ngược lại.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -608,19 +735,24 @@
           "name": "Bài 3: Phép cộng. Phép trừ phân số",
           "knowledge": [
             {
-              "name": "Biết cộng, trừ hai phân số cùng mẫu và không cùng mẫu."
+              "name": "Biết cộng, trừ hai phân số cùng mẫu và không cùng mẫu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết các tính chất của phép cộng phân số: giao hoán, kết hợp, cộng vơi số 0."
+              "name": "Biết các tính chất của phép cộng phân số: giao hoán, kết hợp, cộng vơi số 0.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được khái niệm số đối của một phân số và biết tìm số đối của một phân số cho trước."
+              "name": "Hiểu được khái niệm số đối của một phân số và biết tìm số đối của một phân số cho trước.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu rõ mối quan hệ giữa phép trừ phân số và phép cộng với số đối"
+              "name": "Hiểu rõ mối quan hệ giữa phép trừ phân số và phép cộng với số đối",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết sử dụng quy tắc dấu ngoặc để tính gá trị của biểu thức nhanh và hợp lí."
+              "name": "Biết sử dụng quy tắc dấu ngoặc để tính gá trị của biểu thức nhanh và hợp lí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -628,13 +760,16 @@
           "name": "Bài 4: Phép nhân, phép chia phân số",
           "knowledge": [
             {
-              "name": "Biết và vận dụng được quy tắc nhân, chia phân số."
+              "name": "Biết và vận dụng được quy tắc nhân, chia phân số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết các tính chất của phép nhân phân số: giao hoán, kết hợp, nhân với số 1, phân phối của phép nhân đối với phep cộng và phép trừ."
+              "name": "Biết các tính chất của phép nhân phân số: giao hoán, kết hợp, nhân với số 1, phân phối của phép nhân đối với phep cộng và phép trừ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được khái niệm phân số nghịch đảo và biết tìm phân số nghịch đảo của phân số đã cho"
+              "name": "Hiểu được khái niệm phân số nghịch đảo và biết tìm phân số nghịch đảo của phân số đã cho",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -642,28 +777,36 @@
           "name": "Bài 5: Số thập phân",
           "knowledge": [
             {
-              "name": "Nắm được khái niệm phân số thập phân, số thập phân."
+              "name": "Nắm được khái niệm phân số thập phân, số thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc và viết số thập phân"
+              "name": "Biết đọc và viết số thập phân",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết viết các phân số, hỗn số thành số thập phân"
+              "name": "Biết viết các phân số, hỗn số thành số thập phân",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết viết các số thập phân dưới dạng phân số tối giản"
+              "name": "Biết viết các số thập phân dưới dạng phân số tối giản",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết dùng kí hiệu <, > để thể hiện quan hệ thứ tự của hai só thập phân."
+              "name": "Biết dùng kí hiệu <, > để thể hiện quan hệ thứ tự của hai só thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được số thập phân âm và số thập phân dương"
+              "name": "Nhận biết được số thập phân âm và số thập phân dương",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được tính chất bắc cầu trong so sánh số thập phân."
+              "name": "Nắm được tính chất bắc cầu trong so sánh số thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết và vận dụng được quy tắc so sánh hai số thập phân"
+              "name": "Biết và vận dụng được quy tắc so sánh hai số thập phân",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -671,16 +814,20 @@
           "name": "Bài 6: Phép cộng, phép trừ số thập phân",
           "knowledge": [
             {
-              "name": "Hiểu được khái niệm số đối của số thập phân."
+              "name": "Hiểu được khái niệm số đối của số thập phân.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết tìm số đối của số thập phân cho trước."
+              "name": "Biết tìm số đối của số thập phân cho trước.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cộng trừ hai số thập phân bất kì."
+              "name": "Biết cộng trừ hai số thập phân bất kì.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết sử dụng dấu ngoặc để tính giá trị biểu thức nhanh và hợp lí."
+              "name": "Biết sử dụng dấu ngoặc để tính giá trị biểu thức nhanh và hợp lí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -688,13 +835,16 @@
           "name": "Bài 7: Phép nhân, phép chia số thập phân",
           "knowledge": [
             {
-              "name": "Biết và thực hiện được quy tắc nhân hai số thập phân"
+              "name": "Biết và thực hiện được quy tắc nhân hai số thập phân",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết và thực hiện được quy tắc chia một số thập phân cho một số nguyên, cho một số thập phân."
+              "name": "Biết và thực hiện được quy tắc chia một số thập phân cho một số nguyên, cho một số thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết các tính chất của phép nhân các số thập phân và áp dụng vào các bài toán tính nhanh"
+              "name": "Biết các tính chất của phép nhân các số thập phân và áp dụng vào các bài toán tính nhanh",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -702,13 +852,16 @@
           "name": "Bài 8: Ước lượng và làm tròn số",
           "knowledge": [
             {
-              "name": "Biết và vận dụng được quy tắc làm tròn số nguyên."
+              "name": "Biết và vận dụng được quy tắc làm tròn số nguyên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết và vận dụng dược quy tắc làm tròn số thập phân."
+              "name": "Biết và vận dụng dược quy tắc làm tròn số thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết dựa vào quy tắc làm tròn số để ước lượng kết quả trong các phép tính."
+              "name": "Biết dựa vào quy tắc làm tròn số để ước lượng kết quả trong các phép tính.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -716,22 +869,28 @@
           "name": "Bài 9: Tỉ số. Tỉ số phần trăm",
           "knowledge": [
             {
-              "name": "Nắm được khái niệm, biết đọc và viết tỉ số phần trăm của hai số."
+              "name": "Nắm được khái niệm, biết đọc và viết tỉ số phần trăm của hai số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân biệt được sự khác nhau giữa tỉ số và phân số."
+              "name": "Phân biệt được sự khác nhau giữa tỉ số và phân số.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm được khái niệm, biết đọc và viết tỉ số của hai đại lượng cùng đơn vị đo."
+              "name": "Nắm được khái niệm, biết đọc và viết tỉ số của hai đại lượng cùng đơn vị đo.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết tính tỉ số phần trăm của hai số, tỉ số phần trăm của hai đại lượng cùng đơn vị đo."
+              "name": "Biết tính tỉ số phần trăm của hai số, tỉ số phần trăm của hai đại lượng cùng đơn vị đo.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc số liệu từ bảng thống kê, biểu đồ từ đó tính toán được theo yêu cầu đặt ra."
+              "name": "Biết đọc số liệu từ bảng thống kê, biểu đồ từ đó tính toán được theo yêu cầu đặt ra.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết căn cứ vào tỉ số phần trăm để phân tích các số liệu giúp cho việc tiếp nhận thông tin chính xác."
+              "name": "Biết căn cứ vào tỉ số phần trăm để phân tích các số liệu giúp cho việc tiếp nhận thông tin chính xác.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -739,16 +898,20 @@
           "name": "Bài 10: Hai bài toán về phân số",
           "knowledge": [
             {
-              "name": "Biết và hiểu quy tắc tìm giá trị phân số của một số cho trước."
+              "name": "Biết và hiểu quy tắc tìm giá trị phân số của một số cho trước.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết và hiểu quy tắc tìm một số biết giá trị một phân số của nó."
+              "name": "Biết và hiểu quy tắc tìm một số biết giá trị một phân số của nó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Có kĩ năng vận dụng hai quy tắc này để làm toán."
+              "name": "Có kĩ năng vận dụng hai quy tắc này để làm toán.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Có ý thức áp dụng hai quy tắc này để giải một số bài toán thực tế."
+              "name": "Có ý thức áp dụng hai quy tắc này để giải một số bài toán thực tế.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -756,10 +919,12 @@
           "name": "Bài tập chương 5",
           "knowledge": [
             {
-              "name": "Ôn tập kiến thức trong chương V"
+              "name": "Ôn tập kiến thức trong chương V",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chữa bài và làm các bài tập tổng hợp cuối chương V"
+              "name": "Chữa bài và làm các bài tập tổng hợp cuối chương V",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -772,16 +937,20 @@
           "name": "Bài ôn tập cuối chương 4",
           "knowledge": [
             {
-              "name": "HS cần nắm được các kiến thức sau:"
+              "name": "HS cần nắm được các kiến thức sau:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thu thập, tổ chức, phân loại, biểu diễn, phân tích và xử lí dữ liệu"
+              "name": "Thu thập, tổ chức, phân loại, biểu diễn, phân tích và xử lí dữ liệu",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mô hình xác suất trong một số trò chơi và thí nghiệm đơn giản"
+              "name": "Mô hình xác suất trong một số trò chơi và thí nghiệm đơn giản",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác suất thực nghiệm một số trò chơi và thí nghiệm đơn giản"
+              "name": "Xác suất thực nghiệm một số trò chơi và thí nghiệm đơn giản",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -789,10 +958,12 @@
           "name": "Bài tập cuối chương 5",
           "knowledge": [
             {
-              "name": "Ôn tập kiến thức trong chương V"
+              "name": "Ôn tập kiến thức trong chương V",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chữa bài và làm các bài tập tổng hợp cuối chương V"
+              "name": "Chữa bài và làm các bài tập tổng hợp cuối chương V",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -805,10 +976,12 @@
           "name": "Bài 1: Điểm. Đường thẳng",
           "knowledge": [
             {
-              "name": "Nhận biết được những quan hệ cơ bản giữa điểm, đường thẳng: điểm thuộc đường thẳng; điểm không thuộc đường thẳng; tiên đề về đường thẳng đi qua hai điểm phân biệt."
+              "name": "Nhận biết được những quan hệ cơ bản giữa điểm, đường thẳng: điểm thuộc đường thẳng; điểm không thuộc đường thẳng; tiên đề về đường thẳng đi qua hai điểm phân biệt.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một số hình ảnh trong thực tiễn gợi nên điểm, đường thẳng, điểm thuộc đường thẳng, điểm không thuộc đường thẳng, đường thẳng đi qua hai điểm phân biệt, ba điểm thẳng hàng."
+              "name": "Nhận biết một số hình ảnh trong thực tiễn gợi nên điểm, đường thẳng, điểm thuộc đường thẳng, điểm không thuộc đường thẳng, đường thẳng đi qua hai điểm phân biệt, ba điểm thẳng hàng.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -816,10 +989,12 @@
           "name": "Bài 2: Hai đường thẳng cắt nhau. Hai đường thẳng song song",
           "knowledge": [
             {
-              "name": "Nhận biết được khái niệm hai đường thẳng song song, hai đường thẳng cắt nhau."
+              "name": "Nhận biết được khái niệm hai đường thẳng song song, hai đường thẳng cắt nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một số hình ảnh trong thực tiễn gợi nên hai đường thẳng song song, hai đường thẳng cắt nhau."
+              "name": "Nhận biết một số hình ảnh trong thực tiễn gợi nên hai đường thẳng song song, hai đường thẳng cắt nhau.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -827,10 +1002,12 @@
           "name": "Bài 3: Đoạn thẳng",
           "knowledge": [
             {
-              "name": "Nhận biết được đoạn thẳng, độ dài đoạn thẳng, hai đoạn thẳng bằng nhau, trung điểm của đoạn thẳng; biết so sánh hai đoạn thẳng."
+              "name": "Nhận biết được đoạn thẳng, độ dài đoạn thẳng, hai đoạn thẳng bằng nhau, trung điểm của đoạn thẳng; biết so sánh hai đoạn thẳng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một số hình ảnh trong thực tiễn có liên quan đến đoạn thẳng, trung điểm của đoạn thẳng, hai đoạn thẳng bằng nhau."
+              "name": "Nhận biết một số hình ảnh trong thực tiễn có liên quan đến đoạn thẳng, trung điểm của đoạn thẳng, hai đoạn thẳng bằng nhau.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -838,10 +1015,12 @@
           "name": "Bài 4: Tia",
           "knowledge": [
             {
-              "name": "Nhận biết được khái niệm tia, hai tia đối nhau, hai tia trùng nhau."
+              "name": "Nhận biết được khái niệm tia, hai tia đối nhau, hai tia trùng nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết một số hình ảnh trong thực tiễn có liên quan đến tia."
+              "name": "Nhận biết một số hình ảnh trong thực tiễn có liên quan đến tia.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -849,13 +1028,16 @@
           "name": "Bài 5: Góc",
           "knowledge": [
             {
-              "name": "Nhận biết được khái niệm góc, điểm trong của góc (không đề cập đến góc lõm)."
+              "name": "Nhận biết được khái niệm góc, điểm trong của góc (không đề cập đến góc lõm).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được góc đặc biệt (góc vuông, góc nhọn, góc tù, góc bẹt)."
+              "name": "Nhận biết được góc đặc biệt (góc vuông, góc nhọn, góc tù, góc bẹt).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được khái niệm số đo góc, đo được góc; biết so sánh hai góc."
+              "name": "Nhận biết được khái niệm số đo góc, đo được góc; biết so sánh hai góc.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -863,7 +1045,8 @@
           "name": "Bài tập cuối chương 6",
           "knowledge": [
             {
-              "name": "Hệ thống được các nội dung đã học trong chương. Giải được một số bài tập tổng hợp và vận dụng có liên quan"
+              "name": "Hệ thống được các nội dung đã học trong chương. Giải được một số bài tập tổng hợp và vận dụng có liên quan",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -876,10 +1059,12 @@
           "name": "Hoạt động thực hành và trải nghiệm Chủ đề 3: Sắp xếp các vị trí thẳng hàng",
           "knowledge": [
             {
-              "name": "Nhận biết được một số hình ảnh về sắp xếp thẳng hàng trong thực tiễn cuộc sống."
+              "name": "Nhận biết được một số hình ảnh về sắp xếp thẳng hàng trong thực tiễn cuộc sống.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được ý nghĩa của việc sắp xếp thành các vị trí thẳng hàng trong thiên nhiên, nghệ thuật, kiến trúc."
+              "name": "Biết được ý nghĩa của việc sắp xếp thành các vị trí thẳng hàng trong thiên nhiên, nghệ thuật, kiến trúc.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

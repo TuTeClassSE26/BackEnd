@@ -11,10 +11,12 @@
           "name": "Bài 1: Khái quát về môn vật lí",
           "knowledge": [
             {
-              "name": "Nêu được đối tượng, mục tiêu, phương pháp nghiên cứu của vật lí."
+              "name": "Nêu được đối tượng, mục tiêu, phương pháp nghiên cứu của vật lí.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được ảnh hưởng của vật lí đối với đời sống và đối với sự phát triển của khoa học, công nghệ và kĩ thuật."
+              "name": "Phân tích được ảnh hưởng của vật lí đối với đời sống và đối với sự phát triển của khoa học, công nghệ và kĩ thuật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -22,10 +24,12 @@
           "name": "Bài 2: Vấn đề an toàn trong Vật Lí",
           "knowledge": [
             {
-              "name": "HS hiểu được các rủi ro có thể xảy ra."
+              "name": "HS hiểu được các rủi ro có thể xảy ra.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết thực hiện các biện pháp an toàn cho bản thân, cộng đồng, môi trường theo quy định của nơi học tập, làm việc."
+              "name": "Biết thực hiện các biện pháp an toàn cho bản thân, cộng đồng, môi trường theo quy định của nơi học tập, làm việc.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -33,10 +37,12 @@
           "name": "Bài 3: Đơn vị và sai số trong vật lí",
           "knowledge": [
             {
-              "name": "Nắm vững kiến thức về đơn vị và thứ nguyên trong vật lí."
+              "name": "Nắm vững kiến thức về đơn vị và thứ nguyên trong vật lí.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết các loại sai số, cách biểu diễn và cách hạn chế sai số."
+              "name": "Biết các loại sai số, cách biểu diễn và cách hạn chế sai số.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -49,10 +55,12 @@
           "name": "Bài 4: Chuyển động thẳng",
           "knowledge": [
             {
-              "name": "Biết được tốc độ trung bình, quãng đường đi được, độ dịch chuyển, vận tốc."
+              "name": "Biết được tốc độ trung bình, quãng đường đi được, độ dịch chuyển, vận tốc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được đồ thị độ dịch chuyển – thời gian."
+              "name": "Biết được đồ thị độ dịch chuyển – thời gian.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -60,10 +68,12 @@
           "name": "Bài 5: Chuyển động tổng hợp",
           "knowledge": [
             {
-              "name": "Viết được công thức tính vận tốc tổng hợp: Vận tốc tuyệt đối bằng tổng vận tốc tương đối và vận tốc kéo theo."
+              "name": "Viết được công thức tính vận tốc tổng hợp: Vận tốc tuyệt đối bằng tổng vận tốc tương đối và vận tốc kéo theo.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết xác định độ dịch chuyển tổng hợp."
+              "name": "Biết xác định độ dịch chuyển tổng hợp.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -71,10 +81,12 @@
           "name": "Bài 6: Thực hành đo tốc độ của vật chuyển động thẳng",
           "knowledge": [
             {
-              "name": "Nắm được các phương pháp đo tốc độ thông dụng."
+              "name": "Nắm được các phương pháp đo tốc độ thông dụng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thiết kế và thực hiện thí nghiệm đo tốc độ."
+              "name": "Thiết kế và thực hiện thí nghiệm đo tốc độ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -87,16 +99,20 @@
           "name": "Bài 7: Gia tốc – Chuyển động thẳng biến đổi đều",
           "knowledge": [
             {
-              "name": "Biết được công thức, ý nghĩa và đơn vị của gia tốc."
+              "name": "Biết được công thức, ý nghĩa và đơn vị của gia tốc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được đồ thị vận tốc – thời gian."
+              "name": "Biết được đồ thị vận tốc – thời gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết chuyển động biến đổi."
+              "name": "Biết chuyển động biến đổi.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết các công thức, phương trình của chuyển động thẳng biến đổi đều."
+              "name": "Biết các công thức, phương trình của chuyển động thẳng biến đổi đều.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -104,7 +120,8 @@
           "name": "Bài 8: Thực hành đo gia tốc rơi tự do",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 8: Thực hành đo gia tốc rơi tự do."
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Thực hành đo gia tốc rơi tự do.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -112,10 +129,12 @@
           "name": "Bài 9: Chuyển động ném",
           "knowledge": [
             {
-              "name": "Biết chuyển động ném."
+              "name": "Biết chuyển động ném.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết thiết kế và thực hiện dự án tìm điều kiện ném vật trong không khí ở độ cao nào đó để đạt độ cao hoặc tầm xa lớn nhất."
+              "name": "Biết thiết kế và thực hiện dự án tìm điều kiện ném vật trong không khí ở độ cao nào đó để đạt độ cao hoặc tầm xa lớn nhất.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -128,13 +147,16 @@
           "name": "Bài 10: Ba định luật Newton về chuyển động",
           "knowledge": [
             {
-              "name": "Nhận biết và phân biệt được ba định luật Newton."
+              "name": "Nhận biết và phân biệt được ba định luật Newton.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết về quán tính và mức quán tính."
+              "name": "Biết về quán tính và mức quán tính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đến lực bằng nhau, lực không bằng nhau."
+              "name": "Biết đến lực bằng nhau, lực không bằng nhau.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -142,10 +164,12 @@
           "name": "Bài 11: Một số lực trong thực tiễn",
           "knowledge": [
             {
-              "name": "Biết được một số lực trong thực tiễn: trọng lực, lực ma sát, lực căng dây, lực đẩy Archimedes."
+              "name": "Biết được một số lực trong thực tiễn: trọng lực, lực ma sát, lực căng dây, lực đẩy Archimedes.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm vững kiến thức về khối lượng riêng, áp suất chất lỏng."
+              "name": "Nắm vững kiến thức về khối lượng riêng, áp suất chất lỏng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -153,13 +177,16 @@
           "name": "Bài 12: Chuyển động của vật trong chất lưu",
           "knowledge": [
             {
-              "name": "Biết chuyển động rơi của vật trong chất lưu."
+              "name": "Biết chuyển động rơi của vật trong chất lưu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết sức cản của không khí phụ thuộc vào hình dạng vật."
+              "name": "Biết sức cản của không khí phụ thuộc vào hình dạng vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết thiết kế và thực hiện dự án nghiên cứu ứng dụng sự tăng hay giảm sức cản không khí theo hình dạng vật."
+              "name": "Biết thiết kế và thực hiện dự án nghiên cứu ứng dụng sự tăng hay giảm sức cản không khí theo hình dạng vật.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -172,10 +199,12 @@
           "name": "Bài 13: Tổng hợp lực – Phân tích lực",
           "knowledge": [
             {
-              "name": "HS biết tổng hợp lực, phân tích lực."
+              "name": "HS biết tổng hợp lực, phân tích lực.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết thiết kế và thực hiện thí nghiệm tổng hợp hai lực: đồng quy và song song."
+              "name": "Biết thiết kế và thực hiện thí nghiệm tổng hợp hai lực: đồng quy và song song.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -183,10 +212,12 @@
           "name": "Bài 14: Moment. Điều kiện cân bằng của vật",
           "knowledge": [
             {
-              "name": "HS nắm bắt kiến thức về moment lực, moment ngẫu lực."
+              "name": "HS nắm bắt kiến thức về moment lực, moment ngẫu lực.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết về các quy tắc moment và điều kiện cân bằng của vật."
+              "name": "Biết về các quy tắc moment và điều kiện cân bằng của vật.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -199,10 +230,12 @@
           "name": "Bài 15: Năng lượng và công",
           "knowledge": [
             {
-              "name": "Biết được vai trò của năng lượng đối với thực tiễn. Phát biểu được định luật bảo toàn năng lượng."
+              "name": "Biết được vai trò của năng lượng đối với thực tiễn. Phát biểu được định luật bảo toàn năng lượng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và viết được công thức công của một lực."
+              "name": "Nhận biết và viết được công thức công của một lực.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -210,10 +243,12 @@
           "name": "Bài 16: Công suất – Hiệu suất",
           "knowledge": [
             {
-              "name": "HS nêu được khái niệm, viết được công thức tính và đơn vị đo của công suất."
+              "name": "HS nêu được khái niệm, viết được công thức tính và đơn vị đo của công suất.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS nêu được khái niệm và viết được công thức xác định hiệu suất."
+              "name": "HS nêu được khái niệm và viết được công thức xác định hiệu suất.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -221,10 +256,12 @@
           "name": "Bài 17: Động năng và thế năng. Định luật bảo toàn cơ năng",
           "knowledge": [
             {
-              "name": "HS nêu được khái niệm, công thức tính, đơn vị của động năng, thế năng."
+              "name": "HS nêu được khái niệm, công thức tính, đơn vị của động năng, thế năng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách xác định cơ năng và phát biểu được định luật bảo toàn cơ năng."
+              "name": "Biết cách xác định cơ năng và phát biểu được định luật bảo toàn cơ năng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -237,13 +274,16 @@
           "name": "Bài 18: Động lượng và định luật bảo toàn động lượng",
           "knowledge": [
             {
-              "name": "HS biết về động lượng."
+              "name": "HS biết về động lượng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS biết đến hệ kín."
+              "name": "HS biết đến hệ kín.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS phát biểu được định luật bảo toàn động lượng."
+              "name": "HS phát biểu được định luật bảo toàn động lượng.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -251,10 +291,12 @@
           "name": "Bài 19: Các loại va chạm",
           "knowledge": [
             {
-              "name": "Biết được mối liên hệ giữa lực tổng hợp tác dụng lên vật và tốc độ thay đổi của động lượng."
+              "name": "Biết được mối liên hệ giữa lực tổng hợp tác dụng lên vật và tốc độ thay đổi của động lượng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được động lượng của hệ luôn được bảo toàn trong quá trình va chạm đàn hồi và va chạm mềm."
+              "name": "Biết được động lượng của hệ luôn được bảo toàn trong quá trình va chạm đàn hồi và va chạm mềm.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -267,13 +309,16 @@
           "name": "Bài 20: Động học của chuyển động tròn",
           "knowledge": [
             {
-              "name": "Biết được đơn vị radian."
+              "name": "Biết được đơn vị radian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được tốc độ góc và công thức tính."
+              "name": "Biết được tốc độ góc và công thức tính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được gia tốc hướng tâm trong chuyển động tròn đều."
+              "name": "Biết được gia tốc hướng tâm trong chuyển động tròn đều.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -281,13 +326,16 @@
           "name": "Bài 21: Động lực học của chuyển động tròn. Lực hướng tâm",
           "knowledge": [
             {
-              "name": "Lực hưởng tâm có phương bán kính, chiều hướng vào tâm quỹ đạo và có độ lớn được xác định bởi biểu thức:"
+              "name": "Lực hưởng tâm có phương bán kính, chiều hướng vào tâm quỹ đạo và có độ lớn được xác định bởi biểu thức:",
+              "cognitiveLevel": null
             },
             {
-              "name": "F h t = m . a h t = m . v 2 R = m . ω 2 . R"
+              "name": "F h t = m . a h t = m . v 2 R = m . ω 2 . R",
+              "cognitiveLevel": null
             },
             {
-              "name": "Một vật chuyển động tròn đều khi chịu tác dụng của một lực hay hợp lực là lực hướng tâm."
+              "name": "Một vật chuyển động tròn đều khi chịu tác dụng của một lực hay hợp lực là lực hướng tâm.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -300,19 +348,24 @@
           "name": "Bài 22: Biến dạng của vật rắn. Đặc tính của lò xo",
           "knowledge": [
             {
-              "name": "Vật rắn như lò xo có thể có biến dạng kéo (kích thước vật tăng lên theo phương của lực) hoặc biến dạng nén (kích thước vật giảm xuống theo phương của lực) khi vật chịu tác dụng của ngoại lực."
+              "name": "Vật rắn như lò xo có thể có biến dạng kéo (kích thước vật tăng lên theo phương của lực) hoặc biến dạng nén (kích thước vật giảm xuống theo phương của lực) khi vật chịu tác dụng của ngoại lực.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Độ biến dạng của lò xo là hiệu số giữa chiều dài khi bị biến dạng và chiều dài tự nhiên của lò xo."
+              "name": "Độ biến dạng của lò xo là hiệu số giữa chiều dài khi bị biến dạng và chiều dài tự nhiên của lò xo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Khi lò xo biến dạng nén: Độ biến dạng của lò xo âm, độ lớn của độ biến dạng được gọi là độ nén."
+              "name": "+ Khi lò xo biến dạng nén: Độ biến dạng của lò xo âm, độ lớn của độ biến dạng được gọi là độ nén.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Khi lò xo biến dạng kéo: Độ biến dạng của lò xo dương, độ lớn của độ biến dạng được gọi là độ dãn."
+              "name": "+ Khi lò xo biến dạng kéo: Độ biến dạng của lò xo dương, độ lớn của độ biến dạng được gọi là độ dãn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới hạn đàn hồi của lò xo là giới hạn trong đó lò xo còn giữ được tính đàn hồi của nó."
+              "name": "Giới hạn đàn hồi của lò xo là giới hạn trong đó lò xo còn giữ được tính đàn hồi của nó.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -320,19 +373,24 @@
           "name": "Bài 23: Định luật Hooke",
           "knowledge": [
             {
-              "name": "Vật rắn như lò xo có thể có biến dạng kéo (kích thước vật tăng lên theo phương của lực) hoặc biến dạng nén (kích thước vật giảm xuống theo phương của lực) khi vật chịu tác dụng của ngoại lực."
+              "name": "Vật rắn như lò xo có thể có biến dạng kéo (kích thước vật tăng lên theo phương của lực) hoặc biến dạng nén (kích thước vật giảm xuống theo phương của lực) khi vật chịu tác dụng của ngoại lực.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Độ biến dạng của lò xo là hiệu số giữa chiều dài khi bị biến dạng và chiều dài tự nhiên của lò xo."
+              "name": "Độ biến dạng của lò xo là hiệu số giữa chiều dài khi bị biến dạng và chiều dài tự nhiên của lò xo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Khi lò xo biến dạng nén: Độ biến dạng của lò xo âm, độ lớn của độ biến dạng được gọi là độ nén."
+              "name": "+ Khi lò xo biến dạng nén: Độ biến dạng của lò xo âm, độ lớn của độ biến dạng được gọi là độ nén.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Khi lò xo biến dạng kéo: Độ biến dạng của lò xo dương, độ lớn của độ biến dạng được gọi là độ dãn."
+              "name": "+ Khi lò xo biến dạng kéo: Độ biến dạng của lò xo dương, độ lớn của độ biến dạng được gọi là độ dãn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới hạn đàn hồi của lò xo là giới hạn trong đó lò xo còn giữ được tính đàn hồi của nó."
+              "name": "Giới hạn đàn hồi của lò xo là giới hạn trong đó lò xo còn giữ được tính đàn hồi của nó.",
+              "cognitiveLevel": null
             }
           ]
         }

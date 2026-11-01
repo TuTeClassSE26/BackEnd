@@ -117,6 +117,20 @@ public sealed partial class AssignmentService
         var safeFileName = NormalizeClientFileName(input.FileName);
         fileValidator.Validate(input.Content, safeFileName, input.ContentType, input.Length);
 
+        if (input.TextbookSeriesId == Guid.Empty)
+        {
+            throw new BadRequestException("Phải chọn bộ sách trước khi gắn thẻ câu hỏi.", "INVALID_TEXTBOOK_SERIES");
+        }
+
+        if (curriculumCatalog is not null)
+        {
+            var series = await curriculumCatalog.ListSeriesAsync(input.SubjectId, inputGradeStorage, cancellationToken);
+            if (!series.Any(item => item.TextbookSeriesId == input.TextbookSeriesId))
+            {
+                throw new BadRequestException("Bộ sách không thuộc môn và khối đã chọn.", "INVALID_TEXTBOOK_SERIES");
+            }
+        }
+
         var bucket = storageOptions.Value.BucketName;
         if (string.IsNullOrWhiteSpace(bucket))
         {
@@ -137,6 +151,7 @@ public sealed partial class AssignmentService
             SubjectId = input.SubjectId,
             GradeId = inputGradeStorage,
             SessionId = input.SessionId,
+            TextbookSeriesId = input.TextbookSeriesId,
             OriginalFileName = safeFileName,
             Source = ExamImportSource.File,
             OriginalBucket = null,
@@ -690,6 +705,8 @@ public sealed partial class AssignmentService
                     existingQuestion.Rubric = mq.Rubric;
                 }
 
+                QuestionTagFields.ApplyOfficial(existingQuestion, mq);
+
                 if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     var choiceOptionIds = mq.Choices.Select(c => c.OptionId).Where(id => id != Guid.Empty).ToHashSet();
@@ -743,6 +760,7 @@ public sealed partial class AssignmentService
                     OrderIndex = mq.OrderIndex,
                     Rubric = mq.Rubric,
                 };
+                QuestionTagFields.ApplyOfficial(newQuestion, mq);
 
                 if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {

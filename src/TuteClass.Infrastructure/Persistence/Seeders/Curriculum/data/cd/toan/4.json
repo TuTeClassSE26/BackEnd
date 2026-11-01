@@ -11,7 +11,8 @@
           "name": "Bài 1: Ôn tập về số và phép tính trong phạm vi 100 000",
           "knowledge": [
             {
-              "name": "Bài 1: Ôn tập về số và phép tính trong phạm vi 100 000"
+              "name": "Bài 1: Ôn tập về số và phép tính trong phạm vi 100 000",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: Ôn tập về hình học và đo lường",
           "knowledge": [
             {
-              "name": "Bài 2: Ôn tập về hình học và đo lường"
+              "name": "Bài 2: Ôn tập về hình học và đo lường",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Bài 3: Ôn tập về một số yếu tố thống kê và xác suất",
           "knowledge": [
             {
-              "name": "Bài 3: Ôn tập về một số yếu tố thống kê và xác suất"
+              "name": "Bài 3: Ôn tập về một số yếu tố thống kê và xác suất",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -35,7 +38,8 @@
           "name": "Bài 4: Các số trong phạm vi 1 000 000",
           "knowledge": [
             {
-              "name": "Bài 4: Các số trong phạm vi 1 000 000"
+              "name": "Bài 4: Các số trong phạm vi 1 000 000",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -43,7 +47,8 @@
           "name": "Bài 5: Các số trong phạm vi 1 000 000 (tiếp theo)",
           "knowledge": [
             {
-              "name": "Bài 5: Các số trong phạm vi 1 000 000 (tiếp theo)"
+              "name": "Bài 5: Các số trong phạm vi 1 000 000 (tiếp theo)",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -51,7 +56,8 @@
           "name": "Bài 6: Các số có nhiều chữ số",
           "knowledge": [
             {
-              "name": "Bài 6: Các số có nhiều chữ số"
+              "name": "Bài 6: Các số có nhiều chữ số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -59,7 +65,8 @@
           "name": "Bài 7: Các số có nhiều chữ số (tiếp theo)",
           "knowledge": [
             {
-              "name": "Bài 7: Các số có nhiều chữ số (tiếp theo)"
+              "name": "Bài 7: Các số có nhiều chữ số (tiếp theo)",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -67,7 +74,8 @@
           "name": "Bài 8: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 8: Luyện tập"
+              "name": "Bài 8: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -75,7 +83,8 @@
           "name": "Bài 9: So sánh các số có nhiều chữ số",
           "knowledge": [
             {
-              "name": "Bài 9: So sánh các số có nhiều chữ số"
+              "name": "Bài 9: So sánh các số có nhiều chữ số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -83,7 +92,8 @@
           "name": "Bài 10: Làm tròn số đến hàng trăm nghìn",
           "knowledge": [
             {
-              "name": "Bài 10: Làm tròn số đến hàng trăm nghìn"
+              "name": "Bài 10: Làm tròn số đến hàng trăm nghìn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -91,7 +101,8 @@
           "name": "Bài 11: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 11: Luyện tập"
+              "name": "Bài 11: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -99,7 +110,8 @@
           "name": "Bài 12: Số tự nhiên. Dãy số tự nhiên",
           "knowledge": [
             {
-              "name": "Bài 12: Số tự nhiên. Dãy số tự nhiên"
+              "name": "Bài 12: Số tự nhiên. Dãy số tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -107,7 +119,8 @@
           "name": "Bài 13: Viết số tự nhiên trong hệ thập phân",
           "knowledge": [
             {
-              "name": "Bài 13: Viết số tự nhiên trong hệ thập phân"
+              "name": "Bài 13: Viết số tự nhiên trong hệ thập phân",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -115,7 +128,8 @@
           "name": "Bài 14: Yến - tạ - tấn",
           "knowledge": [
             {
-              "name": "Bài 14: Yến - tạ - tấn"
+              "name": "Bài 14: Yến - tạ - tấn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -123,7 +137,8 @@
           "name": "Bài 15: Giây",
           "knowledge": [
             {
-              "name": "Bài 15: Giây"
+              "name": "Bài 15: Giây",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -131,7 +146,8 @@
           "name": "Bài 16: Thế kỉ",
           "knowledge": [
             {
-              "name": "Bài 16: Thế kỉ"
+              "name": "Bài 16: Thế kỉ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -139,7 +155,8 @@
           "name": "Bài 17: Bài toán liên quan đến rút về đơn vị",
           "knowledge": [
             {
-              "name": "Bài 17: Bài toán liên quan đến rút về đơn vị"
+              "name": "Bài 17: Bài toán liên quan đến rút về đơn vị",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -147,7 +164,8 @@
           "name": "Bài 18: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 18: Luyện tập"
+              "name": "Bài 18: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -155,7 +173,8 @@
           "name": "Bài 19: Góc nhọn, góc tù, góc bẹt",
           "knowledge": [
             {
-              "name": "Bài 19: Góc nhọn, góc tù, góc bẹt"
+              "name": "Bài 19: Góc nhọn, góc tù, góc bẹt",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -163,7 +182,8 @@
           "name": "Bài 20: Đơn vị đo góc. Độ",
           "knowledge": [
             {
-              "name": "Bài 20: Đơn vị đo góc. Độ"
+              "name": "Bài 20: Đơn vị đo góc. Độ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -171,7 +191,8 @@
           "name": "Bài 21: Hai đường thẳng vuông góc",
           "knowledge": [
             {
-              "name": "Bài 21: Hai đường thẳng vuông góc"
+              "name": "Bài 21: Hai đường thẳng vuông góc",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -179,7 +200,8 @@
           "name": "Bài 22: Hai đường thẳng song song",
           "knowledge": [
             {
-              "name": "Bài 22: Hai đường thẳng song song"
+              "name": "Bài 22: Hai đường thẳng song song",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -187,7 +209,8 @@
           "name": "Bài 23: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Bài 23: Luyện tập chung"
+              "name": "Bài 23: Luyện tập chung",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -195,7 +218,8 @@
           "name": "Bài 24: Em ôn lại những gì đã học",
           "knowledge": [
             {
-              "name": "Bài 24: Em ôn lại những gì đã học"
+              "name": "Bài 24: Em ôn lại những gì đã học",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -208,7 +232,8 @@
           "name": "Bài 26: Phép cộng, phép trừ",
           "knowledge": [
             {
-              "name": "Bài 26: Phép cộng, phép trừ"
+              "name": "Bài 26: Phép cộng, phép trừ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -216,7 +241,8 @@
           "name": "Bài 27: Các tính chất của phép cộng",
           "knowledge": [
             {
-              "name": "Bài 27: Các tính chất của phép cộng"
+              "name": "Bài 27: Các tính chất của phép cộng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -224,7 +250,8 @@
           "name": "Bài 28: Tìm số trung bình cộng",
           "knowledge": [
             {
-              "name": "Bài 28: Tìm số trung bình cộng"
+              "name": "Bài 28: Tìm số trung bình cộng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -232,7 +259,8 @@
           "name": "Bài 29: Tìm hai số khi biết tổng và hiệu của hai số đó",
           "knowledge": [
             {
-              "name": "Bài 29: Tìm hai số khi biết tổng và hiệu của hai số đó"
+              "name": "Bài 29: Tìm hai số khi biết tổng và hiệu của hai số đó",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -240,7 +268,8 @@
           "name": "Bài 30: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Bài 30: Luyện tập chung"
+              "name": "Bài 30: Luyện tập chung",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -248,7 +277,8 @@
           "name": "Bài 31: Nhân với số có một chữ số",
           "knowledge": [
             {
-              "name": "Bài 31: Nhân với số có một chữ số"
+              "name": "Bài 31: Nhân với số có một chữ số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -256,7 +286,8 @@
           "name": "Bài 32: Nhân với số có hai chữ số",
           "knowledge": [
             {
-              "name": "Bài 32: Nhân với số có hai chữ số"
+              "name": "Bài 32: Nhân với số có hai chữ số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -264,7 +295,8 @@
           "name": "Bài 33: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 33: Luyện tập"
+              "name": "Bài 33: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -272,7 +304,8 @@
           "name": "Bài 34: Các tính chất của phép nhân",
           "knowledge": [
             {
-              "name": "Bài 34: Các tính chất của phép nhân"
+              "name": "Bài 34: Các tính chất của phép nhân",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -280,7 +313,8 @@
           "name": "Bài 35: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 35: Luyện tập"
+              "name": "Bài 35: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -288,7 +322,8 @@
           "name": "Bài 36: Nhân với 10, 100, 1 000",
           "knowledge": [
             {
-              "name": "Bài 36: Nhân với 10, 100, 1 000"
+              "name": "Bài 36: Nhân với 10, 100, 1 000",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -296,7 +331,8 @@
           "name": "Bài 37: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Bài 37: Luyện tập chung"
+              "name": "Bài 37: Luyện tập chung",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -304,7 +340,8 @@
           "name": "Bài 38: Chia cho số có một chữ số",
           "knowledge": [
             {
-              "name": "Bài 38: Chia cho số có một chữ số"
+              "name": "Bài 38: Chia cho số có một chữ số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -312,7 +349,8 @@
           "name": "Bài 39: Chia cho 10, 100, 1 000",
           "knowledge": [
             {
-              "name": "Bài 39: Chia cho 10, 100, 1 000"
+              "name": "Bài 39: Chia cho 10, 100, 1 000",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -320,7 +358,8 @@
           "name": "Bài 40: Chia cho số có hai chữ số",
           "knowledge": [
             {
-              "name": "Bài 40: Chia cho số có hai chữ số"
+              "name": "Bài 40: Chia cho số có hai chữ số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -328,7 +367,8 @@
           "name": "Bài 41: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 41: Luyện tập"
+              "name": "Bài 41: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -336,7 +376,8 @@
           "name": "Bài 42: Chia cho số có hai chữ số (tiếp theo)",
           "knowledge": [
             {
-              "name": "Bài 42: Chia cho số có hai chữ số (tiếp theo)"
+              "name": "Bài 42: Chia cho số có hai chữ số (tiếp theo)",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -344,7 +385,8 @@
           "name": "Bài 43: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 43: Luyện tập"
+              "name": "Bài 43: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -352,7 +394,8 @@
           "name": "Bài 44: Thương có chữ số 0",
           "knowledge": [
             {
-              "name": "Bài 44: Thương có chữ số 0"
+              "name": "Bài 44: Thương có chữ số 0",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -360,7 +403,8 @@
           "name": "Bài 45: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 45: Luyện tập"
+              "name": "Bài 45: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -368,7 +412,8 @@
           "name": "Bài 46: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Bài 46: Luyện tập chung"
+              "name": "Bài 46: Luyện tập chung",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -376,7 +421,8 @@
           "name": "Bài 47: Ước lượng tính",
           "knowledge": [
             {
-              "name": "Bài 47: Ước lượng tính"
+              "name": "Bài 47: Ước lượng tính",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -384,7 +430,8 @@
           "name": "Bài 48: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 48: Luyện tập"
+              "name": "Bài 48: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -392,7 +439,8 @@
           "name": "Bài 49: Biểu thức có chứa chữ",
           "knowledge": [
             {
-              "name": "Bài 49: Biểu thức có chứa chữ"
+              "name": "Bài 49: Biểu thức có chứa chữ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -400,7 +448,8 @@
           "name": "Bài 50: Em ôn lại những gì đã học",
           "knowledge": [
             {
-              "name": "Bài 50: Em ôn lại những gì đã học"
+              "name": "Bài 50: Em ôn lại những gì đã học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -408,7 +457,8 @@
           "name": "Bài 52: Ôn tập chung",
           "knowledge": [
             {
-              "name": "Bài 52: Ôn tập chung"
+              "name": "Bài 52: Ôn tập chung",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -421,7 +471,8 @@
           "name": "Bài 53: Khái niệm phân số",
           "knowledge": [
             {
-              "name": "Bài 53: Khái niệm phân số"
+              "name": "Bài 53: Khái niệm phân số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -429,7 +480,8 @@
           "name": "Bài 54: Khái niệm phân số (tiếp theo)",
           "knowledge": [
             {
-              "name": "Bài 54: Khái niệm phân số (tiếp theo)"
+              "name": "Bài 54: Khái niệm phân số (tiếp theo)",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -437,7 +489,8 @@
           "name": "Bài 55: Phân số và phép chia số tự nhiên",
           "knowledge": [
             {
-              "name": "Bài 55: Phân số và phép chia số tự nhiên"
+              "name": "Bài 55: Phân số và phép chia số tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -445,7 +498,8 @@
           "name": "Bài 56: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 56: Luyện tập"
+              "name": "Bài 56: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -453,7 +507,8 @@
           "name": "Bài 57: Phân số bằng nhau",
           "knowledge": [
             {
-              "name": "Bài 57: Phân số bằng nhau"
+              "name": "Bài 57: Phân số bằng nhau",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -461,7 +516,8 @@
           "name": "Bài 58: Tính chất cơ bản của phân số",
           "knowledge": [
             {
-              "name": "Bài 58: Tính chất cơ bản của phân số"
+              "name": "Bài 58: Tính chất cơ bản của phân số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -469,7 +525,8 @@
           "name": "Bài 59: Rút gọn phân số",
           "knowledge": [
             {
-              "name": "Bài 59: Rút gọn phân số"
+              "name": "Bài 59: Rút gọn phân số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -477,7 +534,8 @@
           "name": "Bài 60: Quy đồng mẫu số các phân số",
           "knowledge": [
             {
-              "name": "Bài 60: Quy đồng mẫu số các phân số"
+              "name": "Bài 60: Quy đồng mẫu số các phân số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -485,7 +543,8 @@
           "name": "Bài 61: So sánh hai phân số cùng mẫu số",
           "knowledge": [
             {
-              "name": "Bài 61: So sánh hai phân số cùng mẫu số"
+              "name": "Bài 61: So sánh hai phân số cùng mẫu số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -493,7 +552,8 @@
           "name": "Bài 62: So sánh hai phân số khác mẫu số",
           "knowledge": [
             {
-              "name": "Bài 62: So sánh hai phân số khác mẫu số"
+              "name": "Bài 62: So sánh hai phân số khác mẫu số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -501,7 +561,8 @@
           "name": "Bài 63: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 63: Luyện tập"
+              "name": "Bài 63: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -509,7 +570,8 @@
           "name": "Bài 64: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Bài 64: Luyện tập chung"
+              "name": "Bài 64: Luyện tập chung",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -517,7 +579,8 @@
           "name": "Bài 65: Hình bình hành",
           "knowledge": [
             {
-              "name": "Bài 65: Hình bình hành"
+              "name": "Bài 65: Hình bình hành",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -525,7 +588,8 @@
           "name": "Bài 66: Hình thoi",
           "knowledge": [
             {
-              "name": "Bài 66: Hình thoi"
+              "name": "Bài 66: Hình thoi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -533,7 +597,8 @@
           "name": "Bài 67: Mét vuông",
           "knowledge": [
             {
-              "name": "Bài 67: Mét vuông"
+              "name": "Bài 67: Mét vuông",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -541,7 +606,8 @@
           "name": "Bài 68: Đề-xi-mét vuông",
           "knowledge": [
             {
-              "name": "Bài 68: Đề-xi-mét vuông"
+              "name": "Bài 68: Đề-xi-mét vuông",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -549,7 +615,8 @@
           "name": "Bài 69: Mi-li-mét vuông",
           "knowledge": [
             {
-              "name": "Bài 69: Mi-li-mét vuông"
+              "name": "Bài 69: Mi-li-mét vuông",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -557,7 +624,8 @@
           "name": "Bài 70: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Bài 70: Luyện tập chung"
+              "name": "Bài 70: Luyện tập chung",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -565,7 +633,8 @@
           "name": "Bài 71: Em ôn lại những gì đã học",
           "knowledge": [
             {
-              "name": "Bài 71: Em ôn lại những gì đã học"
+              "name": "Bài 71: Em ôn lại những gì đã học",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -578,7 +647,8 @@
           "name": "Bài 73: Cộng các phân số cùng mẫu số",
           "knowledge": [
             {
-              "name": "Bài 73: Cộng các phân số cùng mẫu số"
+              "name": "Bài 73: Cộng các phân số cùng mẫu số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -586,7 +656,8 @@
           "name": "Bài 74: Trừ các phân số cùng mẫu số",
           "knowledge": [
             {
-              "name": "Bài 74: Trừ các phân số cùng mẫu số"
+              "name": "Bài 74: Trừ các phân số cùng mẫu số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -594,7 +665,8 @@
           "name": "Bài 75: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 75: Luyện tập"
+              "name": "Bài 75: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -602,7 +674,8 @@
           "name": "Bài 76: Cộng các phân số khác mẫu số",
           "knowledge": [
             {
-              "name": "Bài 76: Cộng các phân số khác mẫu số"
+              "name": "Bài 76: Cộng các phân số khác mẫu số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -610,7 +683,8 @@
           "name": "Bài 77: Trừ hai phân số khác mẫu số",
           "knowledge": [
             {
-              "name": "Bài 77: Trừ hai phân số khác mẫu số"
+              "name": "Bài 77: Trừ hai phân số khác mẫu số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -618,7 +692,8 @@
           "name": "Bài 78: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 78: Luyện tập"
+              "name": "Bài 78: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -626,7 +701,8 @@
           "name": "Bài 79: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Bài 79: Luyện tập chung"
+              "name": "Bài 79: Luyện tập chung",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -634,7 +710,8 @@
           "name": "Bài 80: Phép nhân phân số",
           "knowledge": [
             {
-              "name": "Bài 80: Phép nhân phân số"
+              "name": "Bài 80: Phép nhân phân số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -642,7 +719,8 @@
           "name": "Bài 81: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 81: Luyện tập"
+              "name": "Bài 81: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -650,7 +728,8 @@
           "name": "Bài 82: Tìm phân số của một số",
           "knowledge": [
             {
-              "name": "Bài 82: Tìm phân số của một số"
+              "name": "Bài 82: Tìm phân số của một số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -658,7 +737,8 @@
           "name": "Bài 83: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 83: Luyện tập"
+              "name": "Bài 83: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -666,7 +746,8 @@
           "name": "Bài 84: Phép chia phân số",
           "knowledge": [
             {
-              "name": "Bài 84: Phép chia phân số"
+              "name": "Bài 84: Phép chia phân số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -674,7 +755,8 @@
           "name": "Bài 85: Luyện tập",
           "knowledge": [
             {
-              "name": "Bài 85: Luyện tập"
+              "name": "Bài 85: Luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -682,7 +764,8 @@
           "name": "Bài 86: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Bài 86: Luyện tập chung"
+              "name": "Bài 86: Luyện tập chung",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -690,7 +773,8 @@
           "name": "Bài 87: Dãy số liệu thống kê",
           "knowledge": [
             {
-              "name": "Bài 87: Dãy số liệu thống kê"
+              "name": "Bài 87: Dãy số liệu thống kê",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -698,7 +782,8 @@
           "name": "Bài 88: Biểu đồ cột",
           "knowledge": [
             {
-              "name": "Bài 88: Biểu đồ cột"
+              "name": "Bài 88: Biểu đồ cột",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -706,7 +791,8 @@
           "name": "Bài 89: Kiểm đếm số lần xuất hiện của một sự kiện",
           "knowledge": [
             {
-              "name": "Bài 89: Kiểm đếm số lần xuất hiện của một sự kiện"
+              "name": "Bài 89: Kiểm đếm số lần xuất hiện của một sự kiện",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -714,7 +800,8 @@
           "name": "Bài 90: Em ôn lại những gì đã học",
           "knowledge": [
             {
-              "name": "Bài 90: Em ôn lại những gì đã học"
+              "name": "Bài 90: Em ôn lại những gì đã học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -722,7 +809,8 @@
           "name": "Bài 92: Ôn tập về số tự nhiên và các phép tính với số tự nhiên",
           "knowledge": [
             {
-              "name": "Bài 92: Ôn tập về số tự nhiên và các phép tính với số tự nhiên"
+              "name": "Bài 92: Ôn tập về số tự nhiên và các phép tính với số tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -730,7 +818,8 @@
           "name": "Bài 93: Ôn tập về phân số",
           "knowledge": [
             {
-              "name": "Bài 93: Ôn tập về phân số"
+              "name": "Bài 93: Ôn tập về phân số",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -738,7 +827,8 @@
           "name": "Bài 94: Ôn tập về hình học và đo lường",
           "knowledge": [
             {
-              "name": "Bài 94: Ôn tập về hình học và đo lường"
+              "name": "Bài 94: Ôn tập về hình học và đo lường",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -746,7 +836,8 @@
           "name": "Bài 95: Ôn tập về một số yếu tố thống kê và xác suất",
           "knowledge": [
             {
-              "name": "Bài 95: Ôn tập về một số yếu tố thống kê và xác suất"
+              "name": "Bài 95: Ôn tập về một số yếu tố thống kê và xác suất",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -754,7 +845,8 @@
           "name": "Bài 96: Ôn tập chung",
           "knowledge": [
             {
-              "name": "Bài 96: Ôn tập chung"
+              "name": "Bài 96: Ôn tập chung",
+              "cognitiveLevel": null
             }
           ]
         }

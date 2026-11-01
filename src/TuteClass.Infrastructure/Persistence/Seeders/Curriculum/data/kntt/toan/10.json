@@ -11,10 +11,12 @@
           "name": "Bài 1: Mệnh đề",
           "knowledge": [
             {
-              "name": "Thiết lập và phát biểu được các mệnh đề toán học, bao gồm: mệnh đề phủ định; mệnh đề đảo; mệnh đề tương đương; mệnh đề có chứa kí hiệu ∀, ∃; điều kiện cần, điều kiện đủ, điều kiện cần và đủ."
+              "name": "Thiết lập và phát biểu được các mệnh đề toán học, bao gồm: mệnh đề phủ định; mệnh đề đảo; mệnh đề tương đương; mệnh đề có chứa kí hiệu ∀, ∃; điều kiện cần, điều kiện đủ, điều kiện cần và đủ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được tính đúng/sai của một mệnh đề toán học trong những trường hợp đơn giản."
+              "name": "Xác định được tính đúng/sai của một mệnh đề toán học trong những trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -22,13 +24,16 @@
           "name": "Bài 2: Tập hợp và các phép toán trên tập hợp",
           "knowledge": [
             {
-              "name": "Nhận biết được các khái niệm cơ bản về tập hợp (tập con, hai tập hợp bằng nhau, tập rỗng) và biết sử dụng các kí hiệu ⊂, ∈, ∅."
+              "name": "Nhận biết được các khái niệm cơ bản về tập hợp (tập con, hai tập hợp bằng nhau, tập rỗng) và biết sử dụng các kí hiệu ⊂, ∈, ∅.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được phép toán trên các tập hợp (hợp, giao, hiệu của hai tập hợp, phần bù của một tập con) và biết dùng biểu đồ Ven để biểu diễn chúng trong những trường hợp cụ thể."
+              "name": "Thực hiện được phép toán trên các tập hợp (hợp, giao, hiệu của hai tập hợp, phần bù của một tập con) và biết dùng biểu đồ Ven để biểu diễn chúng trong những trường hợp cụ thể.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết được một số vấn đề thực tiễn gắn với phép toán trên tập hợp (ví dụ: những bài toán liên quan đến đếm số phần tử của hợp các tập hợp)."
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với phép toán trên tập hợp (ví dụ: những bài toán liên quan đến đếm số phần tử của hợp các tập hợp).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -36,7 +41,8 @@
           "name": "Bài tập cuối chương I",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương I."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương I.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -49,13 +55,16 @@
           "name": "Bài 3: Bất phương trình bậc nhất hai ẩn",
           "knowledge": [
             {
-              "name": "Nhận biết được bất phương trình bậc nhất hai ẩn."
+              "name": "Nhận biết được bất phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biểu diễn được miền nghiệm của bất phương trình bậc nhất hai ẩn trên mặt phẳng toạ độ."
+              "name": "Biểu diễn được miền nghiệm của bất phương trình bậc nhất hai ẩn trên mặt phẳng toạ độ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được kiến thức về bất phương trình bậc nhất hai ẩn vào giải quyết bài toán thực tiễn (ví dụ: bài toán tìm cực trị của biểu thức F = ax + by trên một miền đa giác)."
+              "name": "Vận dụng được kiến thức về bất phương trình bậc nhất hai ẩn vào giải quyết bài toán thực tiễn (ví dụ: bài toán tìm cực trị của biểu thức F = ax + by trên một miền đa giác).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -63,13 +72,16 @@
           "name": "Bài 4: Hệ bất phương trình bậc nhất hai ẩn",
           "knowledge": [
             {
-              "name": "Nhận biết được hệ bất phương trình bậc nhất hai ẩn."
+              "name": "Nhận biết được hệ bất phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biểu diễn được miền nghiệm của hệ bất phương trình bậc nhất hai ẩn trên mặt phẳng toạ độ."
+              "name": "Biểu diễn được miền nghiệm của hệ bất phương trình bậc nhất hai ẩn trên mặt phẳng toạ độ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được kiến thức về hệ bất phương trình bậc nhất hai ẩn vào giải quyết bài toán thực tiễn (ví dụ: bài toán tìm cực trị của biểu thức F = ax + by trên một miền đa giác)."
+              "name": "Vận dụng được kiến thức về hệ bất phương trình bậc nhất hai ẩn vào giải quyết bài toán thực tiễn (ví dụ: bài toán tìm cực trị của biểu thức F = ax + by trên một miền đa giác).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -77,7 +89,8 @@
           "name": "Bài tập cuối chương II",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương II."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương II.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -90,13 +103,16 @@
           "name": "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°",
           "knowledge": [
             {
-              "name": "Nhận biết được giá trị lượng giác của một góc từ 0° đến 180°."
+              "name": "Nhận biết được giá trị lượng giác của một góc từ 0° đến 180°.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được giá trị lượng giác (đúng hoặc gần đúng) của một góc từ 0° đến 180° bằng máy tính cầm tay."
+              "name": "Tính được giá trị lượng giác (đúng hoặc gần đúng) của một góc từ 0° đến 180° bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được hệ thức liên hệ giữa giá trị lượng giác của các góc phụ nhau, bù nhau."
+              "name": "Giải thích được hệ thức liên hệ giữa giá trị lượng giác của các góc phụ nhau, bù nhau.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -104,10 +120,12 @@
           "name": "Bài 6: Hệ thức lượng trong tam giác",
           "knowledge": [
             {
-              "name": "Giải thích được các hệ thức lượng cơ bản trong tam giác: định lí côsin, định lí sin, công thức tính diện tích tam giác."
+              "name": "Giải thích được các hệ thức lượng cơ bản trong tam giác: định lí côsin, định lí sin, công thức tính diện tích tam giác.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được cách giải tam giác và vận dụng được vào việc giải một số bài toán có nội dung thực tiễn (ví dụ: xác định khoảng cách giữa hai địa điểm khi gặp vật cản, xác định chiều cao của vật khi không thể đo trực tiếp)."
+              "name": "Mô tả được cách giải tam giác và vận dụng được vào việc giải một số bài toán có nội dung thực tiễn (ví dụ: xác định khoảng cách giữa hai địa điểm khi gặp vật cản, xác định chiều cao của vật khi không thể đo trực tiếp).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -115,7 +133,8 @@
           "name": "Bài tập cuối chương III",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương III."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương III.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -128,10 +147,12 @@
           "name": "Bài 7: Các khái niệm mở đầu",
           "knowledge": [
             {
-              "name": "Nhận biết được khái niệm vectơ, vectơ bằng nhau, vectơ-không."
+              "name": "Nhận biết được khái niệm vectơ, vectơ bằng nhau, vectơ-không.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biểu thị được một số đại lượng trong thực tiễn bằng vectơ."
+              "name": "Biểu thị được một số đại lượng trong thực tiễn bằng vectơ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -139,7 +160,8 @@
           "name": "Bài 8: Tổng và hiệu của hai vectơ",
           "knowledge": [
             {
-              "name": "Thực hiện được các phép toán trên vectơ: tổng và hiệu hai vectơ."
+              "name": "Thực hiện được các phép toán trên vectơ: tổng và hiệu hai vectơ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -147,7 +169,8 @@
           "name": "Bài 9: Tích của một vectơ với một số",
           "knowledge": [
             {
-              "name": "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ."
+              "name": "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -155,37 +178,48 @@
           "name": "Bài 10: Vectơ trong mặt phẳng toạ độ",
           "knowledge": [
             {
-              "name": "Nhận biết được toạ độ của vectơ đối với một hệ trục toạ độ."
+              "name": "Nhận biết được toạ độ của vectơ đối với một hệ trục toạ độ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tìm được toạ độ của một vectơ, độ dài của một vectơ khi biết toạ độ hai đầu mút của nó."
+              "name": "Tìm được toạ độ của một vectơ, độ dài của một vectơ khi biết toạ độ hai đầu mút của nó.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được biểu thức toạ độ của các phép toán vectơ trong tính toán."
+              "name": "Sử dụng được biểu thức toạ độ của các phép toán vectơ trong tính toán.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được phương pháp toạ độ vào bài toán giải tam giác."
+              "name": "Vận dụng được phương pháp toạ độ vào bài toán giải tam giác.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được kiến thức về toạ độ của vectơ để giải một số bài toán liên quan đến thực tiễn (ví dụ: vị trí của vật trên mặt phẳng toạ độ)."
+              "name": "Vận dụng được kiến thức về toạ độ của vectơ để giải một số bài toán liên quan đến thực tiễn (ví dụ: vị trí của vật trên mặt phẳng toạ độ).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mô tả được những tính chất hình học bằng vectơ: ba điểm thẳng hàng."
+              "name": "Mô tả được những tính chất hình học bằng vectơ: ba điểm thẳng hàng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được những tính chất hình học bằng vectơ: trung điểm của đoạn thẳng."
+              "name": "Mô tả được những tính chất hình học bằng vectơ: trung điểm của đoạn thẳng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được những tính chất hình học bằng vectơ: trọng tâm của tam giác."
+              "name": "Mô tả được những tính chất hình học bằng vectơ: trọng tâm của tam giác.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng được vectơ và các phép toán trên vectơ để giải thích một số hiện tượng có liên quan đến Vật lí và Hoá học (ví dụ: những vấn đề liên quan đến lực, đến chuyển động)."
+              "name": "Sử dụng được vectơ và các phép toán trên vectơ để giải thích một số hiện tượng có liên quan đến Vật lí và Hoá học (ví dụ: những vấn đề liên quan đến lực, đến chuyển động).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được kiến thức về vectơ để giải một số bài toán hình học."
+              "name": "Vận dụng được kiến thức về vectơ để giải một số bài toán hình học.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được kiến thức về vectơ để giải một số bài toán liên quan đến thực tiễn (ví dụ: xác định lực tác dụng lên vật)."
+              "name": "Vận dụng được kiến thức về vectơ để giải một số bài toán liên quan đến thực tiễn (ví dụ: xác định lực tác dụng lên vật).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -193,7 +227,8 @@
           "name": "Bài 11: Tích vô hướng của hai vectơ",
           "knowledge": [
             {
-              "name": "Thực hiện được các phép toán trên vectơ: tích vô hướng của hai vectơ."
+              "name": "Thực hiện được các phép toán trên vectơ: tích vô hướng của hai vectơ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -201,7 +236,8 @@
           "name": "Bài tập cuối chương IV",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương IV."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương IV.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -214,22 +250,28 @@
           "name": "Bài 12: Số gần đúng và sai số",
           "knowledge": [
             {
-              "name": "Hiểu được khái niệm số gần đúng, sai số tuyệt đối."
+              "name": "Hiểu được khái niệm số gần đúng, sai số tuyệt đối.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định được số gần đúng của một số với độ chính xác cho trước."
+              "name": "Xác định được số gần đúng của một số với độ chính xác cho trước.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được sai số tương đối của số gần đúng."
+              "name": "Xác định được sai số tương đối của số gần đúng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được số quy tròn của số gần đúng với độ chính xác cho trước."
+              "name": "Xác định được số quy tròn của số gần đúng với độ chính xác cho trước.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết sử dụng máy tính cầm tay để tính toán với các số gần đúng."
+              "name": "Biết sử dụng máy tính cầm tay để tính toán với các số gần đúng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn trong nhiều ví dụ."
+              "name": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn trong nhiều ví dụ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -237,13 +279,16 @@
           "name": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
           "knowledge": [
             {
-              "name": "Tính được số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm: số trung bình cộng (hay số trung bình), trung vị (median), tứ phân vị (quartiles), mốt (mode)."
+              "name": "Tính được số đặc trưng đo xu thế trung tâm cho mẫu số liệu không ghép nhóm: số trung bình cộng (hay số trung bình), trung vị (median), tứ phân vị (quartiles), mốt (mode).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được ý nghĩa và vai trò của các số đặc trưng nói trên của mẫu số liệu trong thực tiễn."
+              "name": "Giải thích được ý nghĩa và vai trò của các số đặc trưng nói trên của mẫu số liệu trong thực tiễn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chỉ ra được những kết luận nhờ ý nghĩa của số đặc trưng nói trên của mẫu số liệu trong trường hợp đơn giản."
+              "name": "Chỉ ra được những kết luận nhờ ý nghĩa của số đặc trưng nói trên của mẫu số liệu trong trường hợp đơn giản.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -251,16 +296,20 @@
           "name": "Bài 14: Các số đặc trưng đo độ phân tán",
           "knowledge": [
             {
-              "name": "Tính được số đặc trưng đo mức độ phân tán cho mẫu số liệu không ghép nhóm: khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn."
+              "name": "Tính được số đặc trưng đo mức độ phân tán cho mẫu số liệu không ghép nhóm: khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được ý nghĩa và vai trò của các số đặc trưng nói trên của mẫu số liệu trong thực tiễn."
+              "name": "Giải thích được ý nghĩa và vai trò của các số đặc trưng nói trên của mẫu số liệu trong thực tiễn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chỉ ra được những kết luận nhờ ý nghĩa của số đặc trưng nói trên của mẫu số liệu trong trường hợp đơn giản."
+              "name": "Chỉ ra được những kết luận nhờ ý nghĩa của số đặc trưng nói trên của mẫu số liệu trong trường hợp đơn giản.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được mối liên hệ giữa thống kê với những kiến thức của các môn học trong Chương trình lớp 10 và trong thực tiễn."
+              "name": "Nhận biết được mối liên hệ giữa thống kê với những kiến thức của các môn học trong Chương trình lớp 10 và trong thực tiễn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -268,7 +317,8 @@
           "name": "Bài tập cuối chương V",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương V."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương V.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -281,7 +331,8 @@
           "name": "Tìm hiểu một số kiến thức về tài chính",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tìm hiểu một số kiến thức về tài chính."
+              "name": "Ôn tập và vận dụng nội dung: Tìm hiểu một số kiến thức về tài chính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -289,7 +340,8 @@
           "name": "Mạng xã hội: lợi và hại",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Mạng xã hội: lợi và hại."
+              "name": "Ôn tập và vận dụng nội dung: Mạng xã hội: lợi và hại.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -302,16 +354,20 @@
           "name": "Bài 15: Hàm số",
           "knowledge": [
             {
-              "name": "Nhận biết được những mô hình thực tế (dạng bảng, biểu đồ, công thức) dẫn đến khái niệm hàm số."
+              "name": "Nhận biết được những mô hình thực tế (dạng bảng, biểu đồ, công thức) dẫn đến khái niệm hàm số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được các khái niệm cơ bản về hàm số: định nghĩa hàm số, tập xác định, tập giá trị, hàm số đồng biến, hàm số nghịch biến, đồ thị của hàm số."
+              "name": "Mô tả được các khái niệm cơ bản về hàm số: định nghĩa hàm số, tập xác định, tập giá trị, hàm số đồng biến, hàm số nghịch biến, đồ thị của hàm số.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được các đặc trưng hình học của đồ thị hàm số đồng biến, hàm số nghịch biến."
+              "name": "Mô tả được các đặc trưng hình học của đồ thị hàm số đồng biến, hàm số nghịch biến.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn (ví dụ: xây dựng hàm số bậc nhất trên những khoảng khác nhau để tính số tiền phải trả theo số phút gọi đối với một gói cước điện thoại)."
+              "name": "Vận dụng được kiến thức của hàm số vào giải quyết bài toán thực tiễn (ví dụ: xây dựng hàm số bậc nhất trên những khoảng khác nhau để tính số tiền phải trả theo số phút gọi đối với một gói cước điện thoại).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -319,19 +375,24 @@
           "name": "Bài 16: Hàm số bậc hai",
           "knowledge": [
             {
-              "name": "Thiết lập được bảng giá trị của hàm số bậc hai."
+              "name": "Thiết lập được bảng giá trị của hàm số bậc hai.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vẽ được parabol là đồ thị hàm số bậc hai."
+              "name": "Vẽ được parabol là đồ thị hàm số bậc hai.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận biết được các tính chất cơ bản của parabol như đỉnh, trục đối xứng."
+              "name": "Nhận biết được các tính chất cơ bản của parabol như đỉnh, trục đối xứng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và giải thích được các tính chất của hàm số bậc hai thông qua đồ thị."
+              "name": "Nhận biết và giải thích được các tính chất của hàm số bậc hai thông qua đồ thị.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được kiến thức về hàm số bậc hai và đồ thị vào giải quyết bài toán thực tiễn (ví dụ: xác định độ cao của cầu, cổng có hình dạng parabol)."
+              "name": "Vận dụng được kiến thức về hàm số bậc hai và đồ thị vào giải quyết bài toán thực tiễn (ví dụ: xác định độ cao của cầu, cổng có hình dạng parabol).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -339,13 +400,16 @@
           "name": "Bài 17: Dấu của tam thức bậc hai",
           "knowledge": [
             {
-              "name": "Giải thích được định lí về dấu của tam thức bậc hai từ việc quan sát đồ thị của hàm bậc hai."
+              "name": "Giải thích được định lí về dấu của tam thức bậc hai từ việc quan sát đồ thị của hàm bậc hai.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải được bất phương trình bậc hai."
+              "name": "Giải được bất phương trình bậc hai.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn (ví dụ: xác định chiều cao tối đa để xe có thể qua hầm có hình dạng parabol)."
+              "name": "Vận dụng được bất phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn (ví dụ: xác định chiều cao tối đa để xe có thể qua hầm có hình dạng parabol).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -353,7 +417,8 @@
           "name": "Bài 18: Phương trình quy về phương trình bậc hai",
           "knowledge": [
             {
-              "name": "Giải được phương trình chứa căn thức có dạng: √(ax² + bx + c) = √(dx² + ex + f); √(ax² + bx + c) = dx + e."
+              "name": "Giải được phương trình chứa căn thức có dạng: √(ax² + bx + c) = √(dx² + ex + f); √(ax² + bx + c) = dx + e.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -361,7 +426,8 @@
           "name": "Bài tập cuối chương VI",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương VI."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương VI.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -374,10 +440,12 @@
           "name": "Bài 19: Phương trình đường thẳng",
           "knowledge": [
             {
-              "name": "Mô tả được phương trình tổng quát và phương trình tham số của đường thẳng trong mặt phẳng toạ độ."
+              "name": "Mô tả được phương trình tổng quát và phương trình tham số của đường thẳng trong mặt phẳng toạ độ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thiết lập được phương trình của đường thẳng trong mặt phẳng khi biết một điểm và một vectơ pháp tuyến; biết một điểm và một vectơ chỉ phương; biết hai điểm."
+              "name": "Thiết lập được phương trình của đường thẳng trong mặt phẳng khi biết một điểm và một vectơ pháp tuyến; biết một điểm và một vectơ chỉ phương; biết hai điểm.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -385,19 +453,24 @@
           "name": "Bài 20: Vị trí tương đối giữa hai đường thẳng, góc và khoảng cách",
           "knowledge": [
             {
-              "name": "Nhận biết được hai đường thẳng cắt nhau, song song, trùng nhau, vuông góc với nhau bằng phương pháp toạ độ."
+              "name": "Nhận biết được hai đường thẳng cắt nhau, song song, trùng nhau, vuông góc với nhau bằng phương pháp toạ độ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thiết lập được công thức tính góc giữa hai đường thẳng."
+              "name": "Thiết lập được công thức tính góc giữa hai đường thẳng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính được khoảng cách từ một điểm đến một đường thẳng bằng phương pháp toạ độ."
+              "name": "Tính được khoảng cách từ một điểm đến một đường thẳng bằng phương pháp toạ độ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được mối liên hệ giữa đồ thị hàm số bậc nhất và đường thẳng trong mặt phẳng toạ độ."
+              "name": "Giải thích được mối liên hệ giữa đồ thị hàm số bậc nhất và đường thẳng trong mặt phẳng toạ độ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng được kiến thức về phương trình đường thẳng để giải một số bài toán có liên quan đến thực tiễn."
+              "name": "Vận dụng được kiến thức về phương trình đường thẳng để giải một số bài toán có liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -405,13 +478,16 @@
           "name": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
           "knowledge": [
             {
-              "name": "Thiết lập được phương trình đường tròn khi biết toạ độ tâm và bán kính; biết toạ độ ba điểm mà đường tròn đi qua; xác định được tâm và bán kính đường tròn khi biết phương trình của đường tròn."
+              "name": "Thiết lập được phương trình đường tròn khi biết toạ độ tâm và bán kính; biết toạ độ ba điểm mà đường tròn đi qua; xác định được tâm và bán kính đường tròn khi biết phương trình của đường tròn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thiết lập được phương trình tiếp tuyến của đường tròn khi biết toạ độ của tiếp điểm."
+              "name": "Thiết lập được phương trình tiếp tuyến của đường tròn khi biết toạ độ của tiếp điểm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được kiến thức về phương trình đường tròn để giải một số bài toán liên quan đến thực tiễn (ví dụ: bài toán về chuyển động tròn trong Vật lí)."
+              "name": "Vận dụng được kiến thức về phương trình đường tròn để giải một số bài toán liên quan đến thực tiễn (ví dụ: bài toán về chuyển động tròn trong Vật lí).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -419,13 +495,16 @@
           "name": "Bài 22: Ba đường conic",
           "knowledge": [
             {
-              "name": "Nhận biết được ba đường conic bằng hình học."
+              "name": "Nhận biết được ba đường conic bằng hình học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được phương trình chính tắc của ba đường conic trong mặt phẳng toạ độ."
+              "name": "Nhận biết được phương trình chính tắc của ba đường conic trong mặt phẳng toạ độ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải quyết được một số vấn đề thực tiễn gắn với ba đường conic (ví dụ: giải thích một số hiện tượng trong Quang học)."
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với ba đường conic (ví dụ: giải thích một số hiện tượng trong Quang học).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -433,7 +512,8 @@
           "name": "Bài tập cuối chương VII",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương VII."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương VII.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -446,10 +526,12 @@
           "name": "Bài 23: Quy tắc đếm",
           "knowledge": [
             {
-              "name": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống đơn giản (ví dụ: đếm số khả năng xuất hiện mặt sấp/ngửa khi tung một số đồng xu)."
+              "name": "Vận dụng được quy tắc cộng và quy tắc nhân trong một số tình huống đơn giản (ví dụ: đếm số khả năng xuất hiện mặt sấp/ngửa khi tung một số đồng xu).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được sơ đồ hình cây trong các bài toán đếm đơn giản các đối tượng trong Toán học, trong các môn học khác cũng như trong thực tiễn (ví dụ: đếm số hợp tử tạo thành trong Sinh học, hoặc đếm số trận đấu trong một giải thể thao)."
+              "name": "Vận dụng được sơ đồ hình cây trong các bài toán đếm đơn giản các đối tượng trong Toán học, trong các môn học khác cũng như trong thực tiễn (ví dụ: đếm số hợp tử tạo thành trong Sinh học, hoặc đếm số trận đấu trong một giải thể thao).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -457,22 +539,28 @@
           "name": "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
           "knowledge": [
             {
-              "name": "Tính được số các hoán vị."
+              "name": "Tính được số các hoán vị.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được số các hoán vị bằng máy tính cầm tay."
+              "name": "Tính được số các hoán vị bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được số các chỉnh hợp."
+              "name": "Tính được số các chỉnh hợp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được số các chỉnh hợp bằng máy tính cầm tay."
+              "name": "Tính được số các chỉnh hợp bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được số các tổ hợp."
+              "name": "Tính được số các tổ hợp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được số các tổ hợp bằng máy tính cầm tay."
+              "name": "Tính được số các tổ hợp bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -480,7 +568,8 @@
           "name": "Bài 25: Nhị thức Newton",
           "knowledge": [
             {
-              "name": "Khai triển được nhị thức Newton (a + b)ⁿ với số mũ thấp (n = 4 hoặc n = 5) bằng cách vận dụng tổ hợp."
+              "name": "Khai triển được nhị thức Newton (a + b)ⁿ với số mũ thấp (n = 4 hoặc n = 5) bằng cách vận dụng tổ hợp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -488,7 +577,8 @@
           "name": "Bài tập cuối chương VIII",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương VIII."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương VIII.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -501,10 +591,12 @@
           "name": "Bài 26: Biến cố và định nghĩa cổ điển của xác suất",
           "knowledge": [
             {
-              "name": "Nhận biết được một số khái niệm về xác suất cổ điển: phép thử ngẫu nhiên; không gian mẫu; biến cố (biến cố là tập con của không gian mẫu); biến cố đối; định nghĩa cổ điển của xác suất; nguyên lí xác suất bé."
+              "name": "Nhận biết được một số khái niệm về xác suất cổ điển: phép thử ngẫu nhiên; không gian mẫu; biến cố (biến cố là tập con của không gian mẫu); biến cố đối; định nghĩa cổ điển của xác suất; nguyên lí xác suất bé.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được không gian mẫu, biến cố trong một số thí nghiệm đơn giản (ví dụ: tung đồng xu hai lần, tung đồng xu ba lần, tung xúc xắc hai lần)."
+              "name": "Mô tả được không gian mẫu, biến cố trong một số thí nghiệm đơn giản (ví dụ: tung đồng xu hai lần, tung đồng xu ba lần, tung xúc xắc hai lần).",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -512,16 +604,20 @@
           "name": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
           "knowledge": [
             {
-              "name": "Tính được xác suất của biến cố trong một số bài toán đơn giản bằng phương pháp tổ hợp (trường hợp xác suất phân bố đều)."
+              "name": "Tính được xác suất của biến cố trong một số bài toán đơn giản bằng phương pháp tổ hợp (trường hợp xác suất phân bố đều).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được xác suất trong một số thí nghiệm lặp bằng cách sử dụng sơ đồ hình cây (ví dụ: tung xúc xắc hai lần, tính xác suất để tổng số chấm xuất hiện trong hai lần tung bằng 7)."
+              "name": "Tính được xác suất trong một số thí nghiệm lặp bằng cách sử dụng sơ đồ hình cây (ví dụ: tung xúc xắc hai lần, tính xác suất để tổng số chấm xuất hiện trong hai lần tung bằng 7).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mô tả được các tính chất cơ bản của xác suất."
+              "name": "Mô tả được các tính chất cơ bản của xác suất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tính được xác suất của biến cố đối."
+              "name": "Tính được xác suất của biến cố đối.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -529,7 +625,8 @@
           "name": "Bài tập cuối chương IX",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương IX."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập cuối chương IX.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -542,7 +639,8 @@
           "name": "Một số nội dung cho hoạt động trải nghiệm hình học",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Một số nội dung cho hoạt động trải nghiệm hình học."
+              "name": "Ôn tập và vận dụng nội dung: Một số nội dung cho hoạt động trải nghiệm hình học.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -550,7 +648,8 @@
           "name": "Ước tính số cá thể trong một quần thể",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ước tính số cá thể trong một quần thể."
+              "name": "Ôn tập và vận dụng nội dung: Ước tính số cá thể trong một quần thể.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -563,7 +662,8 @@
           "name": "Bài tập ôn tập cuối năm",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập ôn tập cuối năm."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập ôn tập cuối năm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -571,7 +671,8 @@
           "name": "Bảng tra cứu thuật ngữ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bảng tra cứu thuật ngữ."
+              "name": "Ôn tập và vận dụng nội dung: Bảng tra cứu thuật ngữ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -579,7 +680,8 @@
           "name": "Bảng giải thích thuật ngữ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bảng giải thích thuật ngữ."
+              "name": "Ôn tập và vận dụng nội dung: Bảng giải thích thuật ngữ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

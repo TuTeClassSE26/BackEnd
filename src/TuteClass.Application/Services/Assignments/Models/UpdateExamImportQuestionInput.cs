@@ -9,7 +9,11 @@ public sealed record UpdateExamImportQuestionInput(
     IReadOnlyList<UpdateExamImportChoiceInput> Choices,
     string? Rubric = null,
     int? ExpectedQuestionVersion = null,
-    string? ExpectedSnapshotHash = null);
+    string? ExpectedSnapshotHash = null,
+    bool UpdateTags = false,
+    Guid? CurriculumNodeId = null,
+    string? CognitiveLevel = null,
+    bool TagConfirmed = false);
 
 public sealed record UpdateExamImportChoiceInput(
     Guid? OptionId,

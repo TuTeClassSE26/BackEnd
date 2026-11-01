@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Curriculum;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Infrastructure.Persistence.Configurations.Assignments;
@@ -29,7 +30,14 @@ public sealed class ExamImportJobConfiguration : IEntityTypeConfiguration<ExamIm
         builder.Property(j => j.CurrentStage).HasMaxLength(100);
         builder.Property(j => j.ErrorCode).HasMaxLength(100);
         builder.Property(j => j.ErrorMessage).HasMaxLength(1000);
+        builder.Property(j => j.QuestionPlanJson);
+        builder.Property(j => j.TaggingWarning).HasMaxLength(500);
         builder.Property(j => j.ConcurrencyToken).IsRequired().IsConcurrencyToken();
+
+        builder.HasOne<TextbookSeries>()
+            .WithMany()
+            .HasForeignKey(j => j.TextbookSeriesId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(j => j.Teacher)
             .WithMany()

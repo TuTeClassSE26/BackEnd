@@ -11,10 +11,12 @@
           "name": "Bài 1: Ôn tập số tự nhiên",
           "knowledge": [
             {
-              "name": "Củng cố các kĩ năng liên quan đến số tự nhiên và dãy số tự nhiên: Đọc, viết, so sánh, thứ tự, cấu tạo số, làm tròn số, …"
+              "name": "Củng cố các kĩ năng liên quan đến số tự nhiên và dãy số tự nhiên: Đọc, viết, so sánh, thứ tự, cấu tạo số, làm tròn số, …",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -27,13 +29,16 @@
           "name": "Bài 2: Ôn tập các phép tính với số tự nhiên",
           "knowledge": [
             {
-              "name": "Thực hiện được các phép tính cộng, trừ, nhân, chia các số tự nhiên; vận dụng được tính chất của phép tính để tính giá trị của biểu thức bằng cách thuận tiện; tìm được các thành phần chưa biết trong phép tính."
+              "name": "Thực hiện được các phép tính cộng, trừ, nhân, chia các số tự nhiên; vận dụng được tính chất của phép tính để tính giá trị của biểu thức bằng cách thuận tiện; tìm được các thành phần chưa biết trong phép tính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết được vấn đề gắn với việc giải các bài toán có tới ba bước tính."
+              "name": "Giải quyết được vấn đề gắn với việc giải các bài toán có tới ba bước tính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -46,16 +51,20 @@
           "name": "Bài 3: Ôn tập phân số",
           "knowledge": [
             {
-              "name": "Viết và đọc được phân số chỉ số phần đã tô màu của hình, nhận biết được phân số tối giản; rút gọn, quy đồng được mẫu số các phân số."
+              "name": "Viết và đọc được phân số chỉ số phần đã tô màu của hình, nhận biết được phân số tối giản; rút gọn, quy đồng được mẫu số các phân số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "So sánh, sắp xếp các phân số theo thứ tự."
+              "name": "So sánh, sắp xếp các phân số theo thứ tự.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được việc rút gọn phân số để giải quyết tình huống."
+              "name": "Vận dụng được việc rút gọn phân số để giải quyết tình huống.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -68,10 +77,12 @@
           "name": "Bài 4: Phân số thập phân",
           "knowledge": [
             {
-              "name": "Nhận biết được phân số thập phân; viết được một số phân số thành phân số thập phân."
+              "name": "Nhận biết được phân số thập phân; viết được một số phân số thành phân số thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được việc nhận biết phân số thập phân, viết một số phân số thành phân số thập phân để giải quyết một số tình huống."
+              "name": "Vận dụng được việc nhận biết phân số thập phân, viết một số phân số thành phân số thập phân để giải quyết một số tình huống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -84,10 +95,12 @@
           "name": "Bài 5: Ôn tập các phép tính với phân số",
           "knowledge": [
             {
-              "name": "HS thực hiện được các phép tính cộng, trừ, nhân, chia phân số."
+              "name": "HS thực hiện được các phép tính cộng, trừ, nhân, chia phân số.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc thực hiện các phép tính cộng, trừ, nhân, chia phân số để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc thực hiện các phép tính cộng, trừ, nhân, chia phân số để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -100,10 +113,12 @@
           "name": "Bài 6: Cộng, trừ hai phân số khác mẫu số",
           "knowledge": [
             {
-              "name": "Thực hiện được quy đồng mẫu số hai phân số; cộng, trừ được hai phân số khác mẫu số."
+              "name": "Thực hiện được quy đồng mẫu số hai phân số; cộng, trừ được hai phân số khác mẫu số.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc thực hiện cộng, trừ hai phân số khác mẫu số để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc thực hiện cộng, trừ hai phân số khác mẫu số để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -116,10 +131,12 @@
           "name": "Bài 7: Hỗn số",
           "knowledge": [
             {
-              "name": "Nhận biết được hỗn số gồm hai phần: phần nguyên là số tự nhiên và phần phân số; đọc, viết được hỗn số."
+              "name": "Nhận biết được hỗn số gồm hai phần: phần nguyên là số tự nhiên và phần phân số; đọc, viết được hỗn số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được việc nhận biết, đọc, viết hỗn số để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc nhận biết, đọc, viết hỗn số để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -132,16 +149,20 @@
           "name": "Bài 8: Ôn tập hình học và đo lường",
           "knowledge": [
             {
-              "name": "Nhận biết được góc nhọn, góc vuông, góc tù; các đường thẳng song song, đường thẳng vuông góc; đo được góc bằng thước đo."
+              "name": "Nhận biết được góc nhọn, góc vuông, góc tù; các đường thẳng song song, đường thẳng vuông góc; đo được góc bằng thước đo.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chuyển đổi được số đo khối lượng, số đo thời gian; tính diện tích hình chữ nhật; thực hiện được phép chia số đo diện tích cho một số."
+              "name": "Chuyển đổi được số đo khối lượng, số đo thời gian; tính diện tích hình chữ nhật; thực hiện được phép chia số đo diện tích cho một số.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc chuyển đổi số đo khối lượng; số đo thời gian; chia số đo diện tích cho một số để giải quyết tình huống thực tế."
+              "name": "Vận dụng được việc chuyển đổi số đo khối lượng; số đo thời gian; chia số đo diện tích cho một số để giải quyết tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -154,7 +175,8 @@
           "name": "Chủ đề 2: Số thập phân",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 2: Số thập phân."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 2: Số thập phân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -167,13 +189,16 @@
           "name": "Bài 10: Khái niệm số thập phân",
           "knowledge": [
             {
-              "name": "Nhận biết được số thập phân, phần nguyên, phần thập phân của số thập phân."
+              "name": "Nhận biết được số thập phân, phần nguyên, phần thập phân của số thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được hàng của số thập phân; đọc, viết được số thập phân."
+              "name": "Nhận biết được hàng của số thập phân; đọc, viết được số thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -186,13 +211,16 @@
           "name": "Bài 11: So sánh các số thập phân",
           "knowledge": [
             {
-              "name": "Nhận biết được cách so sánh và so sánh được các số thập phân."
+              "name": "Nhận biết được cách so sánh và so sánh được các số thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các số thập phân bằng nhau."
+              "name": "Nhận biết được các số thập phân bằng nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -205,13 +233,16 @@
           "name": "Bài 12: Viết số đo đại lượng dưới dạng số thập phân",
           "knowledge": [
             {
-              "name": "Viết được số đo độ dài, khối lượng, dung tích dưới dạng số thập phân."
+              "name": "Viết được số đo độ dài, khối lượng, dung tích dưới dạng số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết được số đo diện tích dưới dạng số thập phân."
+              "name": "Viết được số đo diện tích dưới dạng số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -224,13 +255,16 @@
           "name": "Bài 13: Làm tròn số thập phân",
           "knowledge": [
             {
-              "name": "Làm tròn được số thập phân đến số tự nhiên gần nhất."
+              "name": "Làm tròn được số thập phân đến số tự nhiên gần nhất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Làm tròn được số tự nhiên đến hàng phần mười, hàng phần trăm."
+              "name": "Làm tròn được số tự nhiên đến hàng phần mười, hàng phần trăm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được việc làm tròn các số thập phân để giải quyết tình huống thực tế."
+              "name": "Vận dụng được việc làm tròn các số thập phân để giải quyết tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -243,7 +277,8 @@
           "name": "Chủ đề 3: Một số đơn vị đo diện tích",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 3: Một số đơn vị đo diện tích."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 3: Một số đơn vị đo diện tích.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -256,13 +291,16 @@
           "name": "Bài 15: Ki-lô-mét vuông. Héc-ta",
           "knowledge": [
             {
-              "name": "Nhận biết được đơn vị đo diện tích: ki – lô – mét vuông (km 2 ); thực hiện được việc chuyển đổi giữa các đơn vị đo diện tích (km 2 , m 2 )."
+              "name": "Nhận biết được đơn vị đo diện tích: ki – lô – mét vuông (km 2 ); thực hiện được việc chuyển đổi giữa các đơn vị đo diện tích (km 2 , m 2 ).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được đơn vị đo diện tích: héc – ta (ha); thực hiện được việc chuyển đổi giữa các đơn vị đo diện tích (km 2 , ha, m 2 )."
+              "name": "Nhận biết được đơn vị đo diện tích: héc – ta (ha); thực hiện được việc chuyển đổi giữa các đơn vị đo diện tích (km 2 , ha, m 2 ).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -275,13 +313,16 @@
           "name": "Bài 16: Các đơn vị đo diện tích",
           "knowledge": [
             {
-              "name": "Thực hiện được việc chuyển đổi giữa các đơn vị đo diện tích đã học."
+              "name": "Thực hiện được việc chuyển đổi giữa các đơn vị đo diện tích đã học.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc chuyển đổi giữa các đơn vị đo diện tích đã học để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc chuyển đổi giữa các đơn vị đo diện tích đã học để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -294,10 +335,12 @@
           "name": "Bài 17: Thực hành và trải nghiệm với một số đơn vị đo đại lượng",
           "knowledge": [
             {
-              "name": "Thực hành tính toán, đo lường và ước lượng được diện tích."
+              "name": "Thực hành tính toán, đo lường và ước lượng được diện tích.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được thực hành tính toán, đo lường và ước lượng diện tích để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được thực hành tính toán, đo lường và ước lượng diện tích để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -310,7 +353,8 @@
           "name": "Chủ đề 4: Các phép tính với số thập phân",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 4: Các phép tính với số thập phân."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 4: Các phép tính với số thập phân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -323,10 +367,12 @@
           "name": "Bài 19: Phép cộng số thập phân",
           "knowledge": [
             {
-              "name": "Thực hiện được phép cộng số thập phân."
+              "name": "Thực hiện được phép cộng số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc cộng số thập phân để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc cộng số thập phân để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -339,13 +385,16 @@
           "name": "Bài 20: Phép trừ số thập phân",
           "knowledge": [
             {
-              "name": "Thực hiện được phép trừ số thập phân."
+              "name": "Thực hiện được phép trừ số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc trừ số thập phân để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc trừ số thập phân để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -358,19 +407,24 @@
           "name": "Bài 21: Phép nhân số thập phân",
           "knowledge": [
             {
-              "name": "Thực hiện được phép nhân một số thập phân với một số tự nhiên."
+              "name": "Thực hiện được phép nhân một số thập phân với một số tự nhiên.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được phép nhân một số thập phân với một số thập phân."
+              "name": "Thực hiện được phép nhân một số thập phân với một số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận biết được tính chất giao hoán, tính chất kết hợp của phép nhân."
+              "name": "Nhận biết được tính chất giao hoán, tính chất kết hợp của phép nhân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được việc nhân số thập phân, tính chất giao hoán, tính chất kết hợp của phép nhân để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc nhân số thập phân, tính chất giao hoán, tính chất kết hợp của phép nhân để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -383,22 +437,28 @@
           "name": "Bài 22: Phép chia số thập phân",
           "knowledge": [
             {
-              "name": "Thực hiện được phép chia một số thập phân cho một số tự nhiên."
+              "name": "Thực hiện được phép chia một số thập phân cho một số tự nhiên.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được phép chia một số tự nhiên cho một số tự nhiên mà thương tìm được là một số thập phân."
+              "name": "Thực hiện được phép chia một số tự nhiên cho một số tự nhiên mà thương tìm được là một số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được phép chia một số tự nhiên cho một số thập phân."
+              "name": "Thực hiện được phép chia một số tự nhiên cho một số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được phép chia một số thập phân cho một số thập phân."
+              "name": "Thực hiện được phép chia một số thập phân cho một số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học về phép chia số thập phân để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng kiến thức, kĩ năng đã học về phép chia số thập phân để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -411,16 +471,20 @@
           "name": "Bài 23: Nhân, chia số thập phân với 10; 100; 1000;... hoặc với 0,1; 0,01; 0,001; ...",
           "knowledge": [
             {
-              "name": "Thực hiện được nhân nhẩm một số thập phân với 10; 100; 1 000;... hoặc với 0,1; 0,01; 0,001;..."
+              "name": "Thực hiện được nhân nhẩm một số thập phân với 10; 100; 1 000;... hoặc với 0,1; 0,01; 0,001;...",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được chia nhẩm một số thập phân cho 10; 100; 1 000;... hoặc cho 0,1; 0,01; 0,001."
+              "name": "Thực hiện được chia nhẩm một số thập phân cho 10; 100; 1 000;... hoặc cho 0,1; 0,01; 0,001.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc nhân, chia số thập phân với 10; 100; 1 000;... hoặc với 0,1; 0,01; 0,001;... để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc nhân, chia số thập phân với 10; 100; 1 000;... hoặc với 0,1; 0,01; 0,001;... để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -433,7 +497,8 @@
           "name": "Chủ đề 5: Một số hình phẳng. Chu vi và diện tích",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 5: Một số hình phẳng. Chu vi và diện tích."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 5: Một số hình phẳng. Chu vi và diện tích.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -446,19 +511,24 @@
           "name": "Bài 25: Hình tam giác. Diện tích hình tam giác",
           "knowledge": [
             {
-              "name": "Nhận biết được đặc điểm của hình tam giác: phân biệt 4 dạng hình tam giác theo góc, cạnh; nhận biết đáy và đường cao."
+              "name": "Nhận biết được đặc điểm của hình tam giác: phân biệt 4 dạng hình tam giác theo góc, cạnh; nhận biết đáy và đường cao.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vẽ được đường cao của tam giác: vẽ đường cao của hình tam giác có hai góc nhọn ở đáy; vẽ dường cao của hình tam giác có một góc tù ở đáy."
+              "name": "Vẽ được đường cao của tam giác: vẽ đường cao của hình tam giác có hai góc nhọn ở đáy; vẽ dường cao của hình tam giác có một góc tù ở đáy.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết cách tính diện tích hình tam giác."
+              "name": "Biết cách tính diện tích hình tam giác.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học về hình tam giác, diện tích hình tam giác để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng kiến thức, kĩ năng đã học về hình tam giác, diện tích hình tam giác để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -471,19 +541,24 @@
           "name": "Bài 26: Hình thang. Diện tích hình thang",
           "knowledge": [
             {
-              "name": "Nhận biết được đặc điểm của hình thang: có hai cạnh đáy song song, hai cạnh bên; hình thang có đường cao vuông góc với hai đáy."
+              "name": "Nhận biết được đặc điểm của hình thang: có hai cạnh đáy song song, hai cạnh bên; hình thang có đường cao vuông góc với hai đáy.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách vẽ hình thang."
+              "name": "Biết cách vẽ hình thang.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết cách tính diện tích hình thang dựa vào diện tích của các hình đã được học; nhận biết và ghi nhớ được cách tính diện tích của hình thang."
+              "name": "Biết cách tính diện tích hình thang dựa vào diện tích của các hình đã được học; nhận biết và ghi nhớ được cách tính diện tích của hình thang.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học về hình thang, diện tích hình thang để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng kiến thức, kĩ năng đã học về hình thang, diện tích hình thang để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -496,19 +571,24 @@
           "name": "Bài 27: Đường tròn. Chu vi và diện tích hình tròn",
           "knowledge": [
             {
-              "name": "Nhận biết được đường tròn và cách vẽ đường tròn, phân biệt được hình tròn và đường tròn."
+              "name": "Nhận biết được đường tròn và cách vẽ đường tròn, phân biệt được hình tròn và đường tròn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách tính chu vi hình tròn."
+              "name": "Biết cách tính chu vi hình tròn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết cách tính diện tích hình tròn."
+              "name": "Biết cách tính diện tích hình tròn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học về hình tròn, diện tích hình tròn để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng kiến thức, kĩ năng đã học về hình tròn, diện tích hình tròn để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -521,19 +601,24 @@
           "name": "Bài 28: Thực hành và trải nghiệm đo, vẽ, lắp ghép, tạo hình",
           "knowledge": [
             {
-              "name": "Nhận diện và cắt dán được các hình để ghép được thành ngôi nhà."
+              "name": "Nhận diện và cắt dán được các hình để ghép được thành ngôi nhà.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được cắt dán để tạo thành các hình theo mẫu."
+              "name": "Thực hiện được cắt dán để tạo thành các hình theo mẫu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xếp được các hình theo mẫu từ bộ trò chơi xếp hình."
+              "name": "Xếp được các hình theo mẫu từ bộ trò chơi xếp hình.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được việc trừ số thập phân để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc trừ số thập phân để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -546,22 +631,28 @@
           "name": "Bài 29: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Ôn tập và củng cố đặc điểm của hình tam giác, hình tròn."
+              "name": "Ôn tập và củng cố đặc điểm của hình tam giác, hình tròn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vẽ được các hình theo mẫu cho trước."
+              "name": "Vẽ được các hình theo mẫu cho trước.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính chu vi hình tròn, diện tích của hình thang, hình tam giác, hình tròn."
+              "name": "Tính chu vi hình tròn, diện tích của hình thang, hình tam giác, hình tròn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia hình thành các hình quen thuộc để tính, tính diện tích phần còn lại."
+              "name": "Chia hình thành các hình quen thuộc để tính, tính diện tích phần còn lại.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được các kĩ năng, kiến thức đã học về hình tam giác, hình thang, hình tròn để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được các kĩ năng, kiến thức đã học về hình tam giác, hình thang, hình tròn để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -574,19 +665,24 @@
           "name": "Bài 30: Ôn tập số thập phân",
           "knowledge": [
             {
-              "name": "Ôn tập và củng cố cách đọc, viết số thập phân; nhận biết được cấu tạo và giá trị theo hàng của các chữ số trong một số thập phân."
+              "name": "Ôn tập và củng cố cách đọc, viết số thập phân; nhận biết được cấu tạo và giá trị theo hàng của các chữ số trong một số thập phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "So sánh, sắp xếp các số thập phân theo đúng thứ tự; làm tròn số thập phân."
+              "name": "So sánh, sắp xếp các số thập phân theo đúng thứ tự; làm tròn số thập phân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Viết các số đo dưới dạng số thập phân."
+              "name": "Viết các số đo dưới dạng số thập phân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được các kĩ năng, kiến thức đã học về số thập phân để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được các kĩ năng, kiến thức đã học về số thập phân để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -599,19 +695,24 @@
           "name": "Bài 31: Ôn tập các phép tính với số thập phân",
           "knowledge": [
             {
-              "name": "Thực hiện được các phép tính cộng, trừ, nhân, chia số thập phân."
+              "name": "Thực hiện được các phép tính cộng, trừ, nhân, chia số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng tính chất của phép tính: tính chất giao hoán, thính chất kết hợp, tính chất phân phối để tính nhanh các biểu thức."
+              "name": "Sử dụng tính chất của phép tính: tính chất giao hoán, thính chất kết hợp, tính chất phân phối để tính nhanh các biểu thức.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Dự đoán kết quả của phép tính dựa vào quy tắc nhân, chia một số thập phân với 10; 100; 1 000;... hoặc 0,1; 0,01; 0,001;..."
+              "name": "Dự đoán kết quả của phép tính dựa vào quy tắc nhân, chia một số thập phân với 10; 100; 1 000;... hoặc 0,1; 0,01; 0,001;...",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được các kĩ năng, kiến thức đã học về phép tính với số thập phân để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được các kĩ năng, kiến thức đã học về phép tính với số thập phân để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -624,19 +725,24 @@
           "name": "Bài 32: Ôn tập một số hình phẳng",
           "knowledge": [
             {
-              "name": "Nhận dạng được một số hình học phẳng đã học; xác định được đáy và chiều cao của hình tam giác, hình thang; xác định được tâm, bán kính của hình tròn."
+              "name": "Nhận dạng được một số hình học phẳng đã học; xác định được đáy và chiều cao của hình tam giác, hình thang; xác định được tâm, bán kính của hình tròn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vẽ được một số hình phẳng theo mẫu trên lưới ô vuông; thực hiện được cắt ghép hình phẳng."
+              "name": "Vẽ được một số hình phẳng theo mẫu trên lưới ô vuông; thực hiện được cắt ghép hình phẳng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính được diện tích của một số hình phẳng."
+              "name": "Tính được diện tích của một số hình phẳng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được các kĩ năng, kiến thức đã học về hình phẳng để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được các kĩ năng, kiến thức đã học về hình phẳng để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -649,16 +755,20 @@
           "name": "Bài 33: Ôn tập diện tích, chu vi một số hình phẳng",
           "knowledge": [
             {
-              "name": "Ôn tập cách tính diện tích của hình tam giác, hình thang."
+              "name": "Ôn tập cách tính diện tích của hình tam giác, hình thang.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Ôn tập cách tính chu vi, diện tích hình tròn."
+              "name": "Ôn tập cách tính chu vi, diện tích hình tròn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được các kĩ năng, kiến thức đã học về cách tính diện tích các hình phẳng để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được các kĩ năng, kiến thức đã học về cách tính diện tích các hình phẳng để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -671,16 +781,20 @@
           "name": "Bài 34: Ôn tập đo lường",
           "knowledge": [
             {
-              "name": "Nắm được các đơn vị đo độ dài, diện tích, khối lượng và mối quan hệ giữa các đơn vị."
+              "name": "Nắm được các đơn vị đo độ dài, diện tích, khối lượng và mối quan hệ giữa các đơn vị.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được các đơn vị đo dưới dạng số thập phân."
+              "name": "Viết được các đơn vị đo dưới dạng số thập phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được các kĩ năng, kiến thức đã học về đo lường để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được các kĩ năng, kiến thức đã học về đo lường để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -693,7 +807,8 @@
           "name": "Chủ đề 7: Tỉ số và các bài toán liên quan",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 7: Tỉ số và các bài toán liên quan."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 7: Tỉ số và các bài toán liên quan.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -706,13 +821,16 @@
           "name": "Bài 36: Tỉ số. Tỉ số phần trăm",
           "knowledge": [
             {
-              "name": "Nhận biết được tỉ số, tỉ số phần trăm của hai đại lượng cùng loại."
+              "name": "Nhận biết được tỉ số, tỉ số phần trăm của hai đại lượng cùng loại.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng giải được các bài tập, bài toán có liên quan đến tỉ số, tỉ số phần trăm."
+              "name": "Vận dụng giải được các bài tập, bài toán có liên quan đến tỉ số, tỉ số phần trăm.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -725,13 +843,16 @@
           "name": "Bài 37: Tỉ lệ bản đồ và ứng dụng",
           "knowledge": [
             {
-              "name": "Nhận biết được tỉ lệ bản đồ, đọc được tỉ lệ trên bản đồ."
+              "name": "Nhận biết được tỉ lệ bản đồ, đọc được tỉ lệ trên bản đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng giải được việc nhận biết, đọc tỉ lệ bản đồ để giải quyết tình huống thực tế."
+              "name": "Vận dụng giải được việc nhận biết, đọc tỉ lệ bản đồ để giải quyết tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -744,13 +865,16 @@
           "name": "Bài 38: Tìm hai số khi biết tổng và tỉ số của hai số đó",
           "knowledge": [
             {
-              "name": "Nhận biết được bài toán tìm hai số khi biết tổng và tỉ số của hai số, tìm được hai số khi biết tổng và tỉ số của hai số đó."
+              "name": "Nhận biết được bài toán tìm hai số khi biết tổng và tỉ số của hai số, tìm được hai số khi biết tổng và tỉ số của hai số đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được việc tìm hai số khi biết tổng và tỉ số của hai số đó để giải quyết tình huống thực tế."
+              "name": "Vận dụng được việc tìm hai số khi biết tổng và tỉ số của hai số đó để giải quyết tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -763,13 +887,16 @@
           "name": "Bài 39: Tìm hai số khi biết hiệu và tỉ số của hai số đó",
           "knowledge": [
             {
-              "name": "Nhận biết được bài toán tìm hai số khi biết hiệu và tỉ số của hai số, tìm được hai số khi biết hiệu và tỉ số của hai số đó."
+              "name": "Nhận biết được bài toán tìm hai số khi biết hiệu và tỉ số của hai số, tìm được hai số khi biết hiệu và tỉ số của hai số đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được việc tìm hai số khi biết hiệu và tỉ số của hai số đó để giải quyết tình huống thực tế."
+              "name": "Vận dụng được việc tìm hai số khi biết hiệu và tỉ số của hai số đó để giải quyết tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -782,13 +909,16 @@
           "name": "Bài 40: Tìm tỉ số phần trăm của hai số",
           "knowledge": [
             {
-              "name": "Tìm được tỉ số phần trăm của hai số."
+              "name": "Tìm được tỉ số phần trăm của hai số.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc tìm tỉ số phần trăm của hai số để giải quyết vấn đề thực tế."
+              "name": "Vận dụng được việc tìm tỉ số phần trăm của hai số để giải quyết vấn đề thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -801,13 +931,16 @@
           "name": "Bài 41: Tìm giá trị phần trăm của một số",
           "knowledge": [
             {
-              "name": "Tìm được giá trị phần trăm của một số."
+              "name": "Tìm được giá trị phần trăm của một số.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc tìm giá trị phần trăm của một số để giải quyết vấn đề thực tế."
+              "name": "Vận dụng được việc tìm giá trị phần trăm của một số để giải quyết vấn đề thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -820,13 +953,16 @@
           "name": "Bài 42: Máy tính cầm tay",
           "knowledge": [
             {
-              "name": "Làm quen với việc sử dụng máy tính cầm tay để thực hiện các phép tính cộng, trừ, nhân, chia các số tự nhiên; tính tỉ số phần trăm của hai số; tính giá trị phần trăm của một số cho trước."
+              "name": "Làm quen với việc sử dụng máy tính cầm tay để thực hiện các phép tính cộng, trừ, nhân, chia các số tự nhiên; tính tỉ số phần trăm của hai số; tính giá trị phần trăm của một số cho trước.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng được máy tính cầm tay thực hiện các phép tính cộng, trừ, nhân, chia các số tự nhiên; tính tỉ số phần trăm của hai số; tính giá trị phần trăm của một số cho trước để giải quyết vấn đề thực tế."
+              "name": "Sử dụng được máy tính cầm tay thực hiện các phép tính cộng, trừ, nhân, chia các số tự nhiên; tính tỉ số phần trăm của hai số; tính giá trị phần trăm của một số cho trước để giải quyết vấn đề thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -839,7 +975,8 @@
           "name": "Bài 43: Thực hành và trải nghiệm sử dụng máy tính cầm tay",
           "knowledge": [
             {
-              "name": "Sử dụng máy tính cầm tay để thực hiện các phép tính cộng, trừ, nhân, chia các số tự nhiên, tính giá trị phần trăm của một số để giải quyết vấn đề thực tế."
+              "name": "Sử dụng máy tính cầm tay để thực hiện các phép tính cộng, trừ, nhân, chia các số tự nhiên, tính giá trị phần trăm của một số để giải quyết vấn đề thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -852,7 +989,8 @@
           "name": "Chủ đề 8: Thể tích. Đơn vị đo thể tích",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 8: Thể tích. Đơn vị đo thể tích."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 8: Thể tích. Đơn vị đo thể tích.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -865,16 +1003,20 @@
           "name": "Bài 45: Thể tích của một hình",
           "knowledge": [
             {
-              "name": "Nhận biết được các kích thước của hình hộp chữ nhật, hình lập phương."
+              "name": "Nhận biết được các kích thước của hình hộp chữ nhật, hình lập phương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được “thể tích” thông qua một số biểu tượng cụ thể."
+              "name": "Nhận biết được “thể tích” thông qua một số biểu tượng cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được cách tính thể tích để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được cách tính thể tích để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -887,16 +1029,20 @@
           "name": "Bài 46: Xăng-ti-mét khối. Đề-xi-mét khối",
           "knowledge": [
             {
-              "name": "Nhận biết được một số đơn vị đo thể tích thông dụng xăng-ti-mét khối (cm 3 ) và đề-xi-mét khối (dm 3 )."
+              "name": "Nhận biết được một số đơn vị đo thể tích thông dụng xăng-ti-mét khối (cm 3 ) và đề-xi-mét khối (dm 3 ).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được việc chuyển đổi và tính toán với các số đo thể tích (cm 3 , dm 3 )."
+              "name": "Thực hiện được việc chuyển đổi và tính toán với các số đo thể tích (cm 3 , dm 3 ).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc chuyển đổi và tính toán với các số đo thể tích để giải quyết vấn đề thực tế."
+              "name": "Vận dụng được việc chuyển đổi và tính toán với các số đo thể tích để giải quyết vấn đề thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -909,16 +1055,20 @@
           "name": "Bài 47: Mét khối",
           "knowledge": [
             {
-              "name": "Nhận biết được một số đơn vị đo thể tích thông dụng mét khối (m 3 )."
+              "name": "Nhận biết được một số đơn vị đo thể tích thông dụng mét khối (m 3 ).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được việc chuyển đổi và tính toán với các số đo thể tích (cm 3 , dm 3 , m 3 )."
+              "name": "Thực hiện được việc chuyển đổi và tính toán với các số đo thể tích (cm 3 , dm 3 , m 3 ).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết được một số vấn đề thực tiễn liên quan đến đo thể tích."
+              "name": "Giải quyết được một số vấn đề thực tiễn liên quan đến đo thể tích.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -931,7 +1081,8 @@
           "name": "Chủ đề 9: Diện tích và thể tích của một số hình khối",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 9: Diện tích và thể tích của một số hình khối."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 9: Diện tích và thể tích của một số hình khối.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -944,13 +1095,16 @@
           "name": "Bài 49: Hình khai triển của hình lập phương, hình hộp chữ nhật và hình trụ",
           "knowledge": [
             {
-              "name": "Nhận biết được hình khai triển của hình lập phương, hình hộp chữ nhật và hình trụ."
+              "name": "Nhận biết được hình khai triển của hình lập phương, hình hộp chữ nhật và hình trụ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được việc nhận biết hình khai triển của hình lập phương, hình hộp chữ nhật và hình trụ để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc nhận biết hình khai triển của hình lập phương, hình hộp chữ nhật và hình trụ để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -963,13 +1117,16 @@
           "name": "Bài 50: Diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật",
           "knowledge": [
             {
-              "name": "Tính được diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật."
+              "name": "Tính được diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc tình diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc tình diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -982,13 +1139,16 @@
           "name": "Bài 51: Diện tích xung quanh và diện tích toàn phần của hình lập phương",
           "knowledge": [
             {
-              "name": "Tính được diện tích xung quanh, diện tích toàn phần của hình lập phương."
+              "name": "Tính được diện tích xung quanh, diện tích toàn phần của hình lập phương.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được việc tính diện tích xung quanh, diện tích toàn phần của hình lập phương để giải quyết một số tình huống thực tế."
+              "name": "Vận dụng được việc tính diện tích xung quanh, diện tích toàn phần của hình lập phương để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1001,13 +1161,16 @@
           "name": "Bài 52: Thể tích của hình hộp chữ nhật",
           "knowledge": [
             {
-              "name": "Thực hiện được việc tính thể tích của hình hộp chữ nhật."
+              "name": "Thực hiện được việc tính thể tích của hình hộp chữ nhật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết được một số vấn đề thực tế liên quan đến đo thể tích."
+              "name": "Giải quyết được một số vấn đề thực tế liên quan đến đo thể tích.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1020,13 +1183,16 @@
           "name": "Bài 53: Thể tích của hình lập phương",
           "knowledge": [
             {
-              "name": "Thực hiện được việc tính thể tích của hình lập phương."
+              "name": "Thực hiện được việc tính thể tích của hình lập phương.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết được một số vấn đề thực tế liên quan đến đo thể tích."
+              "name": "Giải quyết được một số vấn đề thực tế liên quan đến đo thể tích.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1039,10 +1205,12 @@
           "name": "Bài 54: Thực hành tính toán và ước lượng thể tích một số hình khối",
           "knowledge": [
             {
-              "name": "Tính toán, đo lường và ước lượng được thể tích của một số hình khối trong thực tế liên quan đến các hình đã học."
+              "name": "Tính toán, đo lường và ước lượng được thể tích của một số hình khối trong thực tế liên quan đến các hình đã học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1055,7 +1223,8 @@
           "name": "Chủ đề 10: Số đo thời gian, vận tốc. Các bài toán liên quan đến chuyển động đều",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 10: Số đo thời gian, vận tốc. Các bài toán liên quan đến chuyển động đều."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 10: Số đo thời gian, vận tốc. Các bài toán liên quan đến chuyển động đều.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1068,19 +1237,24 @@
           "name": "Bài 56: Các đơn vị đo thời gian",
           "knowledge": [
             {
-              "name": "HS nhận biết khái niệm đơn vị đo thời gian, mối quan hệ giữa một số đơn vị đo thời gian đã học."
+              "name": "HS nhận biết khái niệm đơn vị đo thời gian, mối quan hệ giữa một số đơn vị đo thời gian đã học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS thực hiện được việc chuyển đổi một số đơn vị đo thời gian."
+              "name": "HS thực hiện được việc chuyển đổi một số đơn vị đo thời gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "HS được củng cố kiến thức về năm nhuận, thế kỉ."
+              "name": "HS được củng cố kiến thức về năm nhuận, thế kỉ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS vận dụng được việc chuyển đổi các số đo thời gian để giải quyết một số tình huống thực tế."
+              "name": "HS vận dụng được việc chuyển đổi các số đo thời gian để giải quyết một số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1093,13 +1267,16 @@
           "name": "Bài 57: Cộng, trừ số đo thời gian",
           "knowledge": [
             {
-              "name": "HS thực hiện được phép cộng số đo thời gian."
+              "name": "HS thực hiện được phép cộng số đo thời gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "HS vận dụng được việc cộng số đo thời gian để giải quyết một số vấn đề thực tế."
+              "name": "HS vận dụng được việc cộng số đo thời gian để giải quyết một số vấn đề thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1112,22 +1289,28 @@
           "name": "Bài 58: Nhân, chia số đo thời gian với một số",
           "knowledge": [
             {
-              "name": "HS thực hiện được phép nhân số đo thời gian."
+              "name": "HS thực hiện được phép nhân số đo thời gian.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS vận dụng được việc nhân số đo thời gian để giải quyết một số vấn đề thực tế."
+              "name": "HS vận dụng được việc nhân số đo thời gian để giải quyết một số vấn đề thực tế.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS thực hiện được phép chia số đo thời gian với một số."
+              "name": "HS thực hiện được phép chia số đo thời gian với một số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS vận dụng được việc chia số đo thời gian với một số để giải quyết một số vấn đề thực tế."
+              "name": "HS vận dụng được việc chia số đo thời gian với một số để giải quyết một số vấn đề thực tế.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS có cơ hội phát triển năng lực giao tiếp toán học, năng lực tư duy và lập luận toán học,..."
+              "name": "HS có cơ hội phát triển năng lực giao tiếp toán học, năng lực tư duy và lập luận toán học,...",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1140,19 +1323,24 @@
           "name": "Bài 59: Vận tốc của một chuyển động đều",
           "knowledge": [
             {
-              "name": "Học sinh nhận biết khái niệm ban đầu về vận tốc, 1 số đơn vị đo vận tốc."
+              "name": "Học sinh nhận biết khái niệm ban đầu về vận tốc, 1 số đơn vị đo vận tốc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Học sinh tính được vận tốc của 1 chuyển động đều và vận dụng để giải quyết 1 số tình huống thực tế."
+              "name": "Học sinh tính được vận tốc của 1 chuyển động đều và vận dụng để giải quyết 1 số tình huống thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Học sinh thực hiện đổi đơn vị đo vận tốc km/h ra m/s và ngược lại."
+              "name": "Học sinh thực hiện đổi đơn vị đo vận tốc km/h ra m/s và ngược lại.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Học sinh vận dụng được đổi đơn vị đo vận tốc, tính vận tốc của một chuyển động đều để giải quyết một số vấn đề thực tế."
+              "name": "Học sinh vận dụng được đổi đơn vị đo vận tốc, tính vận tốc của một chuyển động đều để giải quyết một số vấn đề thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1165,16 +1353,20 @@
           "name": "Bài 60: Quãng đường, thời gian của một chuyển động đều",
           "knowledge": [
             {
-              "name": "Tìm được quãng đường khi cho biết vận tốc và thời gian trong một chuyển động đều."
+              "name": "Tìm được quãng đường khi cho biết vận tốc và thời gian trong một chuyển động đều.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tìm được thời gian khi biết quãng đường và vận tốc trong một chuyển động đều."
+              "name": "Tìm được thời gian khi biết quãng đường và vận tốc trong một chuyển động đều.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết được các bài toán thực tế liên quan đến tìm quãng đường, thời gian trong một chuyển động đểu."
+              "name": "Giải quyết được các bài toán thực tế liên quan đến tìm quãng đường, thời gian trong một chuyển động đểu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1187,13 +1379,16 @@
           "name": "Bài 61: Thực hành tính toán và ước lượng về vận tốc, quãng đường, thời gian trong chuyển động đều",
           "knowledge": [
             {
-              "name": "HS thực hành tính toán và ước lượng về vận tốc, quãng đường, thời gian trong chuyển động đều."
+              "name": "HS thực hành tính toán và ước lượng về vận tốc, quãng đường, thời gian trong chuyển động đều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS vận dụng được cách tính quãng đường, vận tốc, thời gian để tính toán được trong các bài toán thực tế."
+              "name": "HS vận dụng được cách tính quãng đường, vận tốc, thời gian để tính toán được trong các bài toán thực tế.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1206,7 +1401,8 @@
           "name": "Chủ đề 11: Một số yếu tố thống kê và xác suất",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 11: Một số yếu tố thống kê và xác suất."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 11: Một số yếu tố thống kê và xác suất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1219,13 +1415,16 @@
           "name": "Bài 63: Thu thập, phân loại, sắp xếp các số liệu",
           "knowledge": [
             {
-              "name": "Thực hiện được việc thu thập, phân loại, so sánh và sắp xếp các số liệu thống kê theo các tiêu chí cho trước."
+              "name": "Thực hiện được việc thu thập, phân loại, so sánh và sắp xếp các số liệu thống kê theo các tiêu chí cho trước.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "HS có cơ hội phát triển năng lực lập luận, tư duy toán học, năng lực quan sát, mô hình hóa toán học."
+              "name": "HS có cơ hội phát triển năng lực lập luận, tư duy toán học, năng lực quan sát, mô hình hóa toán học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1238,19 +1437,24 @@
           "name": "Bài 64: Biểu đồ hình quạt tròn",
           "knowledge": [
             {
-              "name": "Đọc và mô tả được các số liệu ở dạng biểu đồ hình quạt tròn."
+              "name": "Đọc và mô tả được các số liệu ở dạng biểu đồ hình quạt tròn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sắp xếp được số liệu vào biểu đồ hình quạt tròn."
+              "name": "Sắp xếp được số liệu vào biểu đồ hình quạt tròn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được một số nhận xét đơn giản từ biểu đồ hình quạt tròn."
+              "name": "Nêu được một số nhận xét đơn giản từ biểu đồ hình quạt tròn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải quyết được những vấn đề đơn giản liên quan đến số liệu thu được từ biểu đồ hình quạt tròn."
+              "name": "Giải quyết được những vấn đề đơn giản liên quan đến số liệu thu được từ biểu đồ hình quạt tròn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1263,13 +1467,16 @@
           "name": "Bài 65: Tỉ số của số lần lặp lại một sự kiện so với tổng số lần thực hiện",
           "knowledge": [
             {
-              "name": "Sử dụng được tỉ số để mô tả số lần lặp lại của một khả năng xảy ra (nhiều lần) của một sự kiện trong một thí nghiệm so với tổng số lần thực hiện thí nghiệm đó ở những trường hợp đơn giản."
+              "name": "Sử dụng được tỉ số để mô tả số lần lặp lại của một khả năng xảy ra (nhiều lần) của một sự kiện trong một thí nghiệm so với tổng số lần thực hiện thí nghiệm đó ở những trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "HS có cơ hội phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học,..."
+              "name": "HS có cơ hội phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học,...",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1282,17 +1489,21 @@
           "name": "Bài 66: Thực hành và trải nghiệm thu thập, phân tích, biểu diễn các số liệu thống kê",
           "knowledge": [
             {
-              "name": "Thực hành thu thập, phân tích, biểu diễn các số liệu thống kê."
+              "name": "Thực hành thu thập, phân tích, biểu diễn các số liệu thống kê.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Củng cố kĩ năng sử dụng tỉ số để mô tả số lần lặp lại của một khả năng xảy ra (nhiều lần) của một sự kiện trong một thí nghiệm so với tổng số lần thực hiện thí nghiệm đó ở những trường hợp đơn giản và hiểu được ứng dụng của yếu tố xác suất trong cuộc s…",
-              "requirement": "Củng cố kĩ năng sử dụng tỉ số để mô tả số lần lặp lại của một khả năng xảy ra (nhiều lần) của một sự kiện trong một thí nghiệm so với tổng số lần thực hiện thí nghiệm đó ở những trường hợp đơn giản và hiểu được ứng dụng của yếu tố xác suất trong cuộc sống (trong hoạt động lựa chọn)."
+              "requirement": "Củng cố kĩ năng sử dụng tỉ số để mô tả số lần lặp lại của một khả năng xảy ra (nhiều lần) của một sự kiện trong một thí nghiệm so với tổng số lần thực hiện thí nghiệm đó ở những trường hợp đơn giản và hiểu được ứng dụng của yếu tố xác suất trong cuộc sống (trong hoạt động lựa chọn).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS có cơ hội phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học,..."
+              "name": "HS có cơ hội phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học,...",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1305,7 +1516,8 @@
           "name": "Chủ đề 12: Ôn tập cuối năm",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề 12: Ôn tập cuối năm."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 12: Ôn tập cuối năm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1318,37 +1530,48 @@
           "name": "Bài 68: Ôn tập số tự nhiên, phân số, số thập phân",
           "knowledge": [
             {
-              "name": "HS đọc, viết được số tự nhiên; nhận biết được cấu tạo và giá trị theo hàng của các chữ số trong một số tự nhiên."
+              "name": "HS đọc, viết được số tự nhiên; nhận biết được cấu tạo và giá trị theo hàng của các chữ số trong một số tự nhiên.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS viết được số tự nhiên thành tổng theo hàng."
+              "name": "HS viết được số tự nhiên thành tổng theo hàng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS thực hiện được so sánh, xếp thứ tự các số tự nhiên; làm tròn số đến hàng nghìn."
+              "name": "HS thực hiện được so sánh, xếp thứ tự các số tự nhiên; làm tròn số đến hàng nghìn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết được khái niệm, cách đọc, cách viết phân số, hỗn số."
+              "name": "HS nhận biết được khái niệm, cách đọc, cách viết phân số, hỗn số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS rút gọn được phân số đã cho về phân số tối giản, so sánh được các phân số, viết phân số thành hỗn số."
+              "name": "HS rút gọn được phân số đã cho về phân số tối giản, so sánh được các phân số, viết phân số thành hỗn số.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS đọc, viết được số thập phân."
+              "name": "HS đọc, viết được số thập phân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS viết được phân số, tỉ số phần trăm thành số thập phân và ngược lại."
+              "name": "HS viết được phân số, tỉ số phần trăm thành số thập phân và ngược lại.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS thực hiện được việc so sánh, xếp thứ tự các số thập phân."
+              "name": "HS thực hiện được việc so sánh, xếp thứ tự các số thập phân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS vận dụng được những kiến thức về số tự nhiên, phân số, số thập phân để giải quyết một số vấn đề thực tế."
+              "name": "HS vận dụng được những kiến thức về số tự nhiên, phân số, số thập phân để giải quyết một số vấn đề thực tế.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS có cơ hội phát triển năng lực lập luận, tư duy toán học và năng lực giao tiếp toán học."
+              "name": "HS có cơ hội phát triển năng lực lập luận, tư duy toán học và năng lực giao tiếp toán học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1361,25 +1584,32 @@
           "name": "Bài 69: Ôn tập các phép tính với số tự nhiên, phân số, số thập phân",
           "knowledge": [
             {
-              "name": "HS thực hiện được phép tính cộng, trừ số tự nhiên, số thập phân, phân số và vận dụng để giải quyết một số vấn đề thực tế."
+              "name": "HS thực hiện được phép tính cộng, trừ số tự nhiên, số thập phân, phân số và vận dụng để giải quyết một số vấn đề thực tế.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nắm được ý nghĩa của số 0 trong phép cộng, phép trừ."
+              "name": "HS nắm được ý nghĩa của số 0 trong phép cộng, phép trừ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nắm được một số tính chất của phép cộng số thập phân và vận dụng để tính thuận tiện."
+              "name": "HS nắm được một số tính chất của phép cộng số thập phân và vận dụng để tính thuận tiện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết thử lại và thực hiện được việc thử lại phép chia; tính nhẩm được các phép nhân, phép chia với 10; 100; 1 000 và 0,1; 0,01; 0,001…"
+              "name": "Biết thử lại và thực hiện được việc thử lại phép chia; tính nhẩm được các phép nhân, phép chia với 10; 100; 1 000 và 0,1; 0,01; 0,001…",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được giá trị của biểu thức có và không có dấu ngoặc."
+              "name": "Tính được giá trị của biểu thức có và không có dấu ngoặc.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải được bài toán thực tế liên quan đến phép chia."
+              "name": "Giải được bài toán thực tế liên quan đến phép chia.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1392,16 +1622,20 @@
           "name": "Bài 70: Ôn tập tỉ số, tỉ số phần trăm",
           "knowledge": [
             {
-              "name": "Nhận biết được tỉ số và tỉ số phần trăm của hai đại lượng cùng loại."
+              "name": "Nhận biết được tỉ số và tỉ số phần trăm của hai đại lượng cùng loại.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải quyết được các bài toán liên quan đến: Tìm hai số khi biết tổng (hoặc hiệu) và tỉ số của hai số đó."
+              "name": "Giải quyết được các bài toán liên quan đến: Tìm hai số khi biết tổng (hoặc hiệu) và tỉ số của hai số đó.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tính tỉ số phần trăm của hai số; tìm giá trị phần trăm của một số cho trước."
+              "name": "Tính tỉ số phần trăm của hai số; tìm giá trị phần trăm của một số cho trước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1414,19 +1648,24 @@
           "name": "Bài 71: Ôn tập hình học",
           "knowledge": [
             {
-              "name": "HS thực hành tính chu vi, diện tích hình vuông, hình chữ nhật, hình tam giác, hình thang, hình tròn."
+              "name": "HS thực hành tính chu vi, diện tích hình vuông, hình chữ nhật, hình tam giác, hình thang, hình tròn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "HS ôn tập, củng cố kiến thức về tính diện tích xung quanh, diện tích toàn phần và thể tích của hình lập phương, hình hộp chữ nhật."
+              "name": "HS ôn tập, củng cố kiến thức về tính diện tích xung quanh, diện tích toàn phần và thể tích của hình lập phương, hình hộp chữ nhật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng giải quyết được các bài toán liên quan đến diện tích và thể tích."
+              "name": "Vận dụng giải quyết được các bài toán liên quan đến diện tích và thể tích.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải quyết được các bài toán liên quan đến chu vi, diện tích."
+              "name": "Giải quyết được các bài toán liên quan đến chu vi, diện tích.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1439,13 +1678,16 @@
           "name": "Bài 72: Ôn tập đo lường",
           "knowledge": [
             {
-              "name": "Chuyển đổi được các đơn vị đo độ dài, khối lượng, dung tích, thời gian, diện tích, thể tích đã học."
+              "name": "Chuyển đổi được các đơn vị đo độ dài, khối lượng, dung tích, thời gian, diện tích, thể tích đã học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được các phép tính với số đo các đại lượng đã học."
+              "name": "Thực hiện được các phép tính với số đo các đại lượng đã học.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1458,10 +1700,12 @@
           "name": "Bài 73: Ôn tập toán chuyển động đều",
           "knowledge": [
             {
-              "name": "HS vận dụng được cách tính vận tốc, quãng đường, thời gian để giải các bài toán của chuyển động đều mang tính thực tế."
+              "name": "HS vận dụng được cách tính vận tốc, quãng đường, thời gian để giải các bài toán của chuyển động đều mang tính thực tế.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1474,10 +1718,12 @@
           "name": "Bài 74: Ôn tập một số yếu tố thống kê và xác suất",
           "knowledge": [
             {
-              "name": "HS ôn tập và vận dụng kiến thức về yếu tố thống kê để hoàn thành các bảng và đưa ra các thông tin cần thiết cho các bài toán."
+              "name": "HS ôn tập và vận dụng kiến thức về yếu tố thống kê để hoàn thành các bảng và đưa ra các thông tin cần thiết cho các bài toán.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học."
+              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1490,22 +1736,28 @@
           "name": "Bài 75: Ôn tập chung",
           "knowledge": [
             {
-              "name": "HS ôn tập và vận dụng kiến thức về cấu tạo số tự nhiên, phân số, số thập phân để thực hiện giải một số bài toán."
+              "name": "HS ôn tập và vận dụng kiến thức về cấu tạo số tự nhiên, phân số, số thập phân để thực hiện giải một số bài toán.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS ôn tập và thực hành các phép tính với số tự nhiên, số thập phân, số đo thời gian."
+              "name": "HS ôn tập và thực hành các phép tính với số tự nhiên, số thập phân, số đo thời gian.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS vận dụng được các tính chất của phép cộng, phép nhân để tính bằng cách thuận tiện."
+              "name": "HS vận dụng được các tính chất của phép cộng, phép nhân để tính bằng cách thuận tiện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS ôn tập và vận dụng kiến thức tổng hợp để giải các bài toán trong các tình huống khác nhau."
+              "name": "HS ôn tập và vận dụng kiến thức tổng hợp để giải các bài toán trong các tình huống khác nhau.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS ôn tập, tổng hợp các kiến thức toán học để vận dụng vào giải các bài toán."
+              "name": "HS ôn tập, tổng hợp các kiến thức toán học để vận dụng vào giải các bài toán.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS có cơ hội phát triển năng lực lập luận, tư duy toán học và năng lực giao tiếp toán học."
+              "name": "HS có cơ hội phát triển năng lực lập luận, tư duy toán học và năng lực giao tiếp toán học.",
+              "cognitiveLevel": null
             }
           ]
         }

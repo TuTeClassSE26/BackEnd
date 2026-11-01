@@ -11,42 +11,54 @@
           "name": "Bài 36: Khái quát về di truyền học",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực chung"
+              "name": "1.1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu khái quát về di truyền học."
+              "name": "Tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu khái quát về di truyền học.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Tương tác tích cực với các thành viên trong nhóm, sử dụng ngôn ngữ một cách khoa học để diễn đạt. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi th…",
-              "requirement": "Giao tiếp và hợp tác: Tương tác tích cực với các thành viên trong nhóm, sử dụng ngôn ngữ một cách khoa học để diễn đạt. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi thực hiện các nhiệm vụ được giao trong quá trình học tập."
+              "requirement": "Giao tiếp và hợp tác: Tương tác tích cực với các thành viên trong nhóm, sử dụng ngôn ngữ một cách khoa học để diễn đạt. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi thực hiện các nhiệm vụ được giao trong quá trình học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "1.2. Năng lực khoa học tự nhiên"
+              "name": "1.2. Năng lực khoa học tự nhiên",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức khoa học tự nhiên:"
+              "name": "Nhận thức khoa học tự nhiên:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Nêu được khái niệm di truyền, khái niệm biến dị."
+              "name": "+ Nêu được khái niệm di truyền, khái niệm biến dị.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nêu được gene quy định di truyền và biến dị ở sinh vật, qua đó gene được xem là trung tâm của di truyền học."
+              "name": "+ Nêu được gene quy định di truyền và biến dị ở sinh vật, qua đó gene được xem là trung tâm của di truyền học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nêu được ý tưởng của Mendel về nhân tố di truyền là cơ sở cho những nghiên cứu về gene."
+              "name": "+ Nêu được ý tưởng của Mendel về nhân tố di truyền là cơ sở cho những nghiên cứu về gene.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Dựa vào thí nghiệm lai một cặp tính trạng, nêu được các thuật ngữ trong nghiên cứu các quy luật di truyền: tính trạng, nhân tố di truyền, cơ thể thuần chủng, tỉnh trạng tương phản, tính trạng trội, tính trạng lặn, kiểu hình, kiểu gene, allele, dòng t…",
-              "requirement": "+ Dựa vào thí nghiệm lai một cặp tính trạng, nêu được các thuật ngữ trong nghiên cứu các quy luật di truyền: tính trạng, nhân tố di truyền, cơ thể thuần chủng, tỉnh trạng tương phản, tính trạng trội, tính trạng lặn, kiểu hình, kiểu gene, allele, dòng thuần."
+              "requirement": "+ Dựa vào thí nghiệm lai một cặp tính trạng, nêu được các thuật ngữ trong nghiên cứu các quy luật di truyền: tính trạng, nhân tố di truyền, cơ thể thuần chủng, tỉnh trạng tương phản, tính trạng trội, tính trạng lặn, kiểu hình, kiểu gene, allele, dòng thuần.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Phân biệt, sử dụng được một số kí hiệu trong nghiên cứu di truyền (P, F 1 , F 2 ,…)"
+              "name": "+ Phân biệt, sử dụng được một số kí hiệu trong nghiên cứu di truyền (P, F 1 , F 2 ,…)",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -54,40 +66,52 @@
           "name": "Bài 37: Các quy luật di truyền của Mendel",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực chung"
+              "name": "1.1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về các quy luật di truyền của Mendel."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về các quy luật di truyền của Mendel.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Tập hợp nhóm theo đúng yêu cầu, nhanh và đảm bảo trật tự. Xác định nội dung hợp tác nhóm. Thảo luận nhóm, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "name": "Giao tiếp và hợp tác: Tập hợp nhóm theo đúng yêu cầu, nhanh và đảm bảo trật tự. Xác định nội dung hợp tác nhóm. Thảo luận nhóm, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "1.2. Năng lực khoa học tự nhiên"
+              "name": "1.2. Năng lực khoa học tự nhiên",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức khoa học tự nhiên:"
+              "name": "Nhận thức khoa học tự nhiên:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Dựa vào công thức lai một cặp tính trạng và kết quả lai trong thí nghiệm của Mendel; giải thích được kết quả thí nghiệm theo Mendel; phát biểu được quy luật phân li."
+              "name": "+ Dựa vào công thức lai một cặp tính trạng và kết quả lai trong thí nghiệm của Mendel; giải thích được kết quả thí nghiệm theo Mendel; phát biểu được quy luật phân li.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Trình bày được thí nghiệm lai phân tích. Nêu được vai trò của phép lai phân tích."
+              "name": "+ Trình bày được thí nghiệm lai phân tích. Nêu được vai trò của phép lai phân tích.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Dựa vào công thức lai hai tính trạng và kết quả lai trong thí nghiệm của Mendel. Giải thích được kết quả thí nghiệm theo Mendel. Phát biểu được quy luật phân li độc lập."
+              "name": "+ Dựa vào công thức lai hai tính trạng và kết quả lai trong thí nghiệm của Mendel. Giải thích được kết quả thí nghiệm theo Mendel. Phát biểu được quy luật phân li độc lập.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tìm hiểu tự nhiên: Phân tích được kết quả thí nghiệm và giải thích quy luật phân li và quy luật phân li độc lập."
+              "name": "Tìm hiểu tự nhiên: Phân tích được kết quả thí nghiệm và giải thích quy luật phân li và quy luật phân li độc lập.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học:"
+              "name": "Vận dụng kiến thức, kĩ năng đã học:",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -95,40 +119,52 @@
           "name": "Bài 38: Nucleic acid và gene",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực chung"
+              "name": "1.1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về nucleic acid và gene."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về nucleic acid và gene.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về nucleic acid và gene."
+              "name": "Giao tiếp và hợp tác: Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về nucleic acid và gene.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "1.2. Năng lực khoa học tự nhiên"
+              "name": "1.2. Năng lực khoa học tự nhiên",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức khoa học tự nhiên:"
+              "name": "Nhận thức khoa học tự nhiên:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Nêu được khái niệm nucleic acid. Kể tên được các loại nucleic acid: DNA và RNA."
+              "name": "+ Nêu được khái niệm nucleic acid. Kể tên được các loại nucleic acid: DNA và RNA.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nêu được chức năng của DNA trong việc lưu trữ, bảo quản, truyền đạt thông tin di truyền."
+              "name": "+ Nêu được chức năng của DNA trong việc lưu trữ, bảo quản, truyền đạt thông tin di truyền.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nêu được khái niệm gene."
+              "name": "+ Nêu được khái niệm gene.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nêu được sơ lược về tính đặc trưng cá thể của hệ gene và một số ứng dụng của phân tích DNA trong xác định huyết thống, truy tìm tội phạm,…"
+              "name": "+ Nêu được sơ lược về tính đặc trưng cá thể của hệ gene và một số ứng dụng của phân tích DNA trong xác định huyết thống, truy tìm tội phạm,…",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Trình bày được RNA có cấu trúc 1 mạch, chứa 4 loại ribonucleotide. Phân biệt được các loại RNA dựa vào chức năng."
+              "name": "+ Trình bày được RNA có cấu trúc 1 mạch, chứa 4 loại ribonucleotide. Phân biệt được các loại RNA dựa vào chức năng.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -136,13 +172,16 @@
           "name": "Bài 39: Tái bản DNA và phiên mã tạo RNA",
           "knowledge": [
             {
-              "name": "Quan sát hình ảnh (hoặc sơ đồ), mô tả sơ lược quá trình tái bản của DNA và kết quả của quá trình."
+              "name": "Quan sát hình ảnh (hoặc sơ đồ), mô tả sơ lược quá trình tái bản của DNA và kết quả của quá trình.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được ý nghĩa di truyền của tái bản DNA."
+              "name": "Nêu được ý nghĩa di truyền của tái bản DNA.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Dựa vào hình ảnh (sơ đồ) quá trình phiên mã, nêu được khái niệm phiên mã."
+              "name": "Dựa vào hình ảnh (sơ đồ) quá trình phiên mã, nêu được khái niệm phiên mã.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -150,16 +189,20 @@
           "name": "Bài 40: Dịch mã và mối quan hệ từ gene đến tính trạng",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm mã di truyền; giải thích được từ bốn loại nucleotide tạo ra được sự đa dạng của mã di truyền; nêu được ý nghĩa của đa dạng mã di truyền, mã di truyền quy định thành phần hóa học và cấu trúc của protein."
+              "name": "Nêu được khái niệm mã di truyền; giải thích được từ bốn loại nucleotide tạo ra được sự đa dạng của mã di truyền; nêu được ý nghĩa của đa dạng mã di truyền, mã di truyền quy định thành phần hóa học và cấu trúc của protein.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Dựa vào sơ đồ hoặc hình ảnh quá trình dịch mã, nêu được khái niệm dịch mã."
+              "name": "Dựa vào sơ đồ hoặc hình ảnh quá trình dịch mã, nêu được khái niệm dịch mã.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Dựa vào sơ đồ, hình ảnh, nêu được mối quan hệ giữa DNA – mRNA – protein – tính trạng thông qua phiên mã, dịch mã và ý nghĩa di truyền của mối quan hệ này."
+              "name": "Dựa vào sơ đồ, hình ảnh, nêu được mối quan hệ giữa DNA – mRNA – protein – tính trạng thông qua phiên mã, dịch mã và ý nghĩa di truyền của mối quan hệ này.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng kiến thức từ gene đến tính trạng, nêu được cơ sở của sự đa dạng về tính trạng của các loài."
+              "name": "Vận dụng kiến thức từ gene đến tính trạng, nêu được cơ sở của sự đa dạng về tính trạng của các loài.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -167,10 +210,12 @@
           "name": "Bài 41: Đột biến gene",
           "knowledge": [
             {
-              "name": "Phát biểu được khái niệm đột biến gene. Lấy được ví dụ minh họa."
+              "name": "Phát biểu được khái niệm đột biến gene. Lấy được ví dụ minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được ý nghĩa và tác hại của đột biến gene."
+              "name": "Trình bày được ý nghĩa và tác hại của đột biến gene.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -183,19 +228,24 @@
           "name": "Bài 42: Nhiễm sắc thể và bộ nhiễm sắc thể",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm nhiễm sắc thể."
+              "name": "Nêu được khái niệm nhiễm sắc thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được hình dạng nhiễm sắc thể thông qua hình vẽ nhiễm sắc thể ở kì giữa với tâm động, các cánh."
+              "name": "Mô tả được hình dạng nhiễm sắc thể thông qua hình vẽ nhiễm sắc thể ở kì giữa với tâm động, các cánh.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân biệt được bộ nhiễm sắc thể lưỡng bội, đơn bội. Lấy được ví dụ minh họa."
+              "name": "Phân biệt được bộ nhiễm sắc thể lưỡng bội, đơn bội. Lấy được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Lấy được ví dụ chứng minh mỗi loài có bộ nhiễm sắc thể đặc trưng."
+              "name": "Lấy được ví dụ chứng minh mỗi loài có bộ nhiễm sắc thể đặc trưng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành: Quan sát được tiêu bản nhiễm sắc thể dưới kính hiển vi."
+              "name": "Thực hành: Quan sát được tiêu bản nhiễm sắc thể dưới kính hiển vi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -203,19 +253,24 @@
           "name": "Bài 43: Nguyên phân và giảm phân",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm nguyên phân, lấy được ví dụ. Nêu được ý nghĩa về mặt di truyền học của nguyên phân và giảm phân."
+              "name": "Nêu được khái niệm nguyên phân, lấy được ví dụ. Nêu được ý nghĩa về mặt di truyền học của nguyên phân và giảm phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân biệt được nguyên phân, giảm phân và mối liên hệ giữa hai quá trình này trong sinh sản hữu tính."
+              "name": "Phân biệt được nguyên phân, giảm phân và mối liên hệ giữa hai quá trình này trong sinh sản hữu tính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thông qua sơ đồ lai hai cặp gene, trình bày được cơ chế biến dị tổ hợp trong giảm phân và thụ tinh."
+              "name": "Thông qua sơ đồ lai hai cặp gene, trình bày được cơ chế biến dị tổ hợp trong giảm phân và thụ tinh.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được nhiễm sắc thể vừa là vật chất mang thông tin di truyền, vừa là đơn vị truyền đạt vật chất di truyền qua các thế hệ tế bào và cơ thể."
+              "name": "Nêu được nhiễm sắc thể vừa là vật chất mang thông tin di truyền, vừa là đơn vị truyền đạt vật chất di truyền qua các thế hệ tế bào và cơ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được các ứng dụng của nguyên phân và giảm phân trong thực tiễn."
+              "name": "Trình bày được các ứng dụng của nguyên phân và giảm phân trong thực tiễn.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -223,7 +278,8 @@
           "name": "Bài 44: Nhiễm sắc thể giới tính và cơ chế xác định giới tính",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 44: Nhiễm sắc thể giới tính và cơ chế xác định giới tính."
+              "name": "Ôn tập và vận dụng nội dung: Bài 44: Nhiễm sắc thể giới tính và cơ chế xác định giới tính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -231,7 +287,8 @@
           "name": "Bài 45: Di truyền liên kết",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 45: Di truyền liên kết."
+              "name": "Ôn tập và vận dụng nội dung: Bài 45: Di truyền liên kết.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -239,7 +296,8 @@
           "name": "Bài 46: Đột biến nhiễm sắc thể",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 46: Đột biến nhiễm sắc thể."
+              "name": "Ôn tập và vận dụng nội dung: Bài 46: Đột biến nhiễm sắc thể.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -252,7 +310,8 @@
           "name": "Bài 47: Di truyền học với con người",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 47: Di truyền học với con người."
+              "name": "Ôn tập và vận dụng nội dung: Bài 47: Di truyền học với con người.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -260,7 +319,8 @@
           "name": "Bài 48: Ứng dụng công nghệ di truyền vào đời sống",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 48: Ứng dụng công nghệ di truyền vào đời sống."
+              "name": "Ôn tập và vận dụng nội dung: Bài 48: Ứng dụng công nghệ di truyền vào đời sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -273,7 +333,8 @@
           "name": "Bài 49: Khái niệm tiến hoá và các hình thức chọn lọc",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 49: Khái niệm tiến hoá và các hình thức chọn lọc."
+              "name": "Ôn tập và vận dụng nội dung: Bài 49: Khái niệm tiến hoá và các hình thức chọn lọc.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -281,7 +342,8 @@
           "name": "Bài 50: Cơ chế tiến hoá",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 50: Cơ chế tiến hoá."
+              "name": "Ôn tập và vận dụng nội dung: Bài 50: Cơ chế tiến hoá.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -289,7 +351,8 @@
           "name": "Bài 51: Sự phát sinh và phát triển sự sống trên Trái Đất",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 51: Sự phát sinh và phát triển sự sống trên Trái Đất."
+              "name": "Ôn tập và vận dụng nội dung: Bài 51: Sự phát sinh và phát triển sự sống trên Trái Đất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

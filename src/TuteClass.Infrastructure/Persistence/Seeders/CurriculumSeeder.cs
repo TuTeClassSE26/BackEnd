@@ -54,9 +54,10 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
         var desiredCodes = desired.Select(node => node.Code).ToHashSet(StringComparer.Ordinal);
         var added = 0;
         var updated = 0;
+        const int saveBatchSize = 300;
         foreach (var nodeType in new[] { CurriculumNodeType.Chapter, CurriculumNodeType.Lesson, CurriculumNodeType.Knowledge })
         {
-            var pending = false;
+            var pending = 0;
             foreach (var node in desired.Where(item => item.NodeType == nodeType))
             {
                 if (!existing.TryGetValue(node.Code, out var current))
@@ -64,18 +65,22 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
                     db.CurriculumNodes.Add(node);
                     existing[node.Code] = node;
                     added++;
-                    pending = true;
-                    continue;
+                    pending++;
                 }
-
-                if (ApplyChanges(current, node))
+                else if (ApplyChanges(current, node))
                 {
                     updated++;
-                    pending = true;
+                    pending++;
+                }
+
+                if (pending >= saveBatchSize)
+                {
+                    await db.SaveChangesAsync(cancellationToken);
+                    pending = 0;
                 }
             }
 
-            if (pending)
+            if (pending > 0)
             {
                 await db.SaveChangesAsync(cancellationToken);
             }
@@ -195,7 +200,7 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
             var chapter = chapters[chapterIndex];
             var chapterCode = $"{slice.SeriesCode}.{slice.SubjectSlug}.{slice.Grade}.ch{chapterIndex + 1:00}";
             var chapterId = IdFromCode(chapterCode);
-            yield return CreateNode(chapterId, null, CurriculumNodeType.Chapter, chapterCode, chapter.Name, null, chapterIndex + 1);
+            yield return CreateNode(chapterId, null, CurriculumNodeType.Chapter, chapterCode, chapter.Name, null, null, chapterIndex + 1);
 
             var lessons = chapter.Lessons ?? [];
             for (var lessonIndex = 0; lessonIndex < lessons.Count; lessonIndex++)
@@ -203,7 +208,7 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
                 var lesson = lessons[lessonIndex];
                 var lessonCode = $"{chapterCode}.b{lessonIndex + 1:00}";
                 var lessonId = IdFromCode(lessonCode);
-                yield return CreateNode(lessonId, chapterId, CurriculumNodeType.Lesson, lessonCode, lesson.Name, null, lessonIndex + 1);
+                yield return CreateNode(lessonId, chapterId, CurriculumNodeType.Lesson, lessonCode, lesson.Name, null, null, lessonIndex + 1);
 
                 var knowledge = lesson.Knowledge ?? [];
                 for (var knowledgeIndex = 0; knowledgeIndex < knowledge.Count; knowledgeIndex++)
@@ -217,6 +222,7 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
                         knowledgeCode,
                         item.Name,
                         item.Requirement,
+                        item.CognitiveLevel,
                         knowledgeIndex + 1);
                 }
             }
@@ -229,6 +235,7 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
             string code,
             string name,
             string? requirement,
+            string? requirementLevel,
             int sortOrder) => new()
         {
             CurriculumNodeId = id,
@@ -240,6 +247,7 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
             Code = code,
             Name = name.Trim(),
             Requirement = string.IsNullOrWhiteSpace(requirement) ? null : requirement.Trim(),
+            RequirementLevel = AllowedLevel(requirementLevel),
             ProgramLabel = string.IsNullOrWhiteSpace(slice.ProgramLabel) ? null : slice.ProgramLabel.Trim(),
             SortOrder = sortOrder,
             CreatedAt = now,
@@ -257,6 +265,7 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
         changed |= Assign(current.NodeType != desired.NodeType, () => current.NodeType = desired.NodeType);
         changed |= Assign(current.Name != desired.Name, () => current.Name = desired.Name);
         changed |= Assign(current.Requirement != desired.Requirement, () => current.Requirement = desired.Requirement);
+        changed |= Assign(current.RequirementLevel != desired.RequirementLevel, () => current.RequirementLevel = desired.RequirementLevel);
         changed |= Assign(current.ProgramLabel != desired.ProgramLabel, () => current.ProgramLabel = desired.ProgramLabel);
         changed |= Assign(current.SortOrder != desired.SortOrder, () => current.SortOrder = desired.SortOrder);
         changed |= Assign(current.IsDeleted, () =>
@@ -271,6 +280,11 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
         }
 
         return changed;
+    }
+
+    private static string? AllowedLevel(string? level)
+    {
+        return level is "Recognize" or "Understand" or "Apply" or "ApplyHigh" ? level : null;
     }
 
     private static bool Assign(bool shouldAssign, Action assign)
@@ -309,5 +323,6 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
     {
         public string Name { get; set; } = string.Empty;
         public string? Requirement { get; set; }
+        public string? CognitiveLevel { get; set; }
     }
 }

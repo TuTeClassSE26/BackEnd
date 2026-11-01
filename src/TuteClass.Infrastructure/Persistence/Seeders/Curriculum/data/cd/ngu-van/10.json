@@ -11,7 +11,8 @@
           "name": "Hê-ra-clet đi tìm táo vàng",
           "knowledge": [
             {
-              "name": "Hê-ra-clet đi tìm táo vàng"
+              "name": "Hê-ra-clet đi tìm táo vàng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Chiến thắng Mtao Mxây",
           "knowledge": [
             {
-              "name": "Chiến thắng Mtao Mxây"
+              "name": "Chiến thắng Mtao Mxây",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Ra-ma buộc tội",
           "knowledge": [
             {
-              "name": "Ra-ma buộc tội"
+              "name": "Ra-ma buộc tội",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -35,7 +38,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -43,7 +47,8 @@
           "name": "Viết bài văn nghị luận về một vấn đề xã hội",
           "knowledge": [
             {
-              "name": "Viết bài văn nghị luận về một vấn đề xã hội"
+              "name": "Viết bài văn nghị luận về một vấn đề xã hội",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -51,7 +56,8 @@
           "name": "Thuyết trình về một vấn đề xã hội",
           "knowledge": [
             {
-              "name": "Thuyết trình về một vấn đề xã hội"
+              "name": "Thuyết trình về một vấn đề xã hội",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -59,7 +65,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -72,7 +79,8 @@
           "name": "Cảm xúc mùa thu",
           "knowledge": [
             {
-              "name": "Cảm xúc mùa thu"
+              "name": "Cảm xúc mùa thu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -80,7 +88,8 @@
           "name": "Tự tình (II)",
           "knowledge": [
             {
-              "name": "Tự tình (II)"
+              "name": "Tự tình (II)",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -88,7 +97,8 @@
           "name": "Thu điếu",
           "knowledge": [
             {
-              "name": "Thu điếu"
+              "name": "Thu điếu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -96,7 +106,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -104,7 +115,8 @@
           "name": "Báo cáo kết quả nghiên cứu về một vấn đề",
           "knowledge": [
             {
-              "name": "Báo cáo kết quả nghiên cứu về một vấn đề"
+              "name": "Báo cáo kết quả nghiên cứu về một vấn đề",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -112,7 +124,8 @@
           "name": "Trình bày báo cáo kết quả nghiên cứu của một vấn đề",
           "knowledge": [
             {
-              "name": "Trình bày báo cáo kết quả nghiên cứu của một vấn đề"
+              "name": "Trình bày báo cáo kết quả nghiên cứu của một vấn đề",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -120,7 +133,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -133,7 +147,8 @@
           "name": "Xúy Vân giả dại",
           "knowledge": [
             {
-              "name": "Xúy Vân giả dại"
+              "name": "Xúy Vân giả dại",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -141,7 +156,8 @@
           "name": "Mắc mưu Thị Hến",
           "knowledge": [
             {
-              "name": "Mắc mưu Thị Hến"
+              "name": "Mắc mưu Thị Hến",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -149,7 +165,8 @@
           "name": "Thị Mầu lên chùa",
           "knowledge": [
             {
-              "name": "Thị Mầu lên chùa"
+              "name": "Thị Mầu lên chùa",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -157,7 +174,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -165,7 +183,8 @@
           "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
           "knowledge": [
             {
-              "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm"
+              "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -173,7 +192,8 @@
           "name": "Thảo luận về một vấn đề có những ý kiến khác nhau",
           "knowledge": [
             {
-              "name": "Thảo luận về một vấn đề có những ý kiến khác nhau"
+              "name": "Thảo luận về một vấn đề có những ý kiến khác nhau",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -181,7 +201,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -194,7 +215,8 @@
           "name": "Thăng Long – Đông Đô – Hà Nội: Một hằng số văn hóa Việt Nam",
           "knowledge": [
             {
-              "name": "Thăng Long – Đông Đô – Hà Nội: Một hằng số văn hóa Việt Nam"
+              "name": "Thăng Long – Đông Đô – Hà Nội: Một hằng số văn hóa Việt Nam",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -202,7 +224,8 @@
           "name": "Lễ hội Đền Hùng",
           "knowledge": [
             {
-              "name": "Lễ hội Đền Hùng"
+              "name": "Lễ hội Đền Hùng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -210,7 +233,8 @@
           "name": "Lễ hội dân gian đặc sắc của dân tộc Chăm ở Ninh Thuận",
           "knowledge": [
             {
-              "name": "Lễ hội dân gian đặc sắc của dân tộc Chăm ở Ninh Thuận"
+              "name": "Lễ hội dân gian đặc sắc của dân tộc Chăm ở Ninh Thuận",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -218,7 +242,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -226,7 +251,8 @@
           "name": "Viết bản nội quy, hướng dẫn nơi công cộng",
           "knowledge": [
             {
-              "name": "Viết bản nội quy, hướng dẫn nơi công cộng"
+              "name": "Viết bản nội quy, hướng dẫn nơi công cộng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -234,7 +260,8 @@
           "name": "Viết bài luận về bản thân",
           "knowledge": [
             {
-              "name": "Viết bài luận về bản thân"
+              "name": "Viết bài luận về bản thân",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -242,7 +269,8 @@
           "name": "Thuyết trình và thảo luận về một địa chỉ văn hóa",
           "knowledge": [
             {
-              "name": "Thuyết trình và thảo luận về một địa chỉ văn hóa"
+              "name": "Thuyết trình và thảo luận về một địa chỉ văn hóa",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -250,7 +278,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -263,7 +292,8 @@
           "name": "Nội dung ôn tập",
           "knowledge": [
             {
-              "name": "Nội dung ôn tập"
+              "name": "Nội dung ôn tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -271,7 +301,8 @@
           "name": "Tự đánh giá cuối học kì I",
           "knowledge": [
             {
-              "name": "Tự đánh giá cuối học kì I"
+              "name": "Tự đánh giá cuối học kì I",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -284,7 +315,8 @@
           "name": "Nguyễn Trãi – cuộc đời và sự nghiệp",
           "knowledge": [
             {
-              "name": "Nguyễn Trãi – cuộc đời và sự nghiệp"
+              "name": "Nguyễn Trãi – cuộc đời và sự nghiệp",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -292,7 +324,8 @@
           "name": "Đại cáo bình Ngô",
           "knowledge": [
             {
-              "name": "Đại cáo bình Ngô"
+              "name": "Đại cáo bình Ngô",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -300,7 +333,8 @@
           "name": "Bảo kính cảnh giới (bài 43)",
           "knowledge": [
             {
-              "name": "Bảo kính cảnh giới (bài 43)"
+              "name": "Bảo kính cảnh giới (bài 43)",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -308,7 +342,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -316,7 +351,8 @@
           "name": "Viết bài nghị luận về một vấn đề xã hội",
           "knowledge": [
             {
-              "name": "Viết bài nghị luận về một vấn đề xã hội"
+              "name": "Viết bài nghị luận về một vấn đề xã hội",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -324,7 +360,8 @@
           "name": "Thuyết trình và thảo luận về một vấn đề xã hội",
           "knowledge": [
             {
-              "name": "Thuyết trình và thảo luận về một vấn đề xã hội"
+              "name": "Thuyết trình và thảo luận về một vấn đề xã hội",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -332,7 +369,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -345,7 +383,8 @@
           "name": "Kiêu binh nổi loạn",
           "knowledge": [
             {
-              "name": "Kiêu binh nổi loạn"
+              "name": "Kiêu binh nổi loạn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -353,7 +392,8 @@
           "name": "Người ở bến sông Châu",
           "knowledge": [
             {
-              "name": "Người ở bến sông Châu"
+              "name": "Người ở bến sông Châu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -361,7 +401,8 @@
           "name": "Hồi trống cổ thành",
           "knowledge": [
             {
-              "name": "Hồi trống cổ thành"
+              "name": "Hồi trống cổ thành",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -369,7 +410,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -377,7 +419,8 @@
           "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm truyện",
           "knowledge": [
             {
-              "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm truyện"
+              "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm truyện",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -385,7 +428,8 @@
           "name": "Giới thiệu, đánh giá về một tác phẩm truyện",
           "knowledge": [
             {
-              "name": "Giới thiệu, đánh giá về một tác phẩm truyện"
+              "name": "Giới thiệu, đánh giá về một tác phẩm truyện",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -393,7 +437,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -406,7 +451,8 @@
           "name": "Đất nước",
           "knowledge": [
             {
-              "name": "Đất nước"
+              "name": "Đất nước",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -414,7 +460,8 @@
           "name": "Lính đảo hát tình ca trên đảo",
           "knowledge": [
             {
-              "name": "Lính đảo hát tình ca trên đảo"
+              "name": "Lính đảo hát tình ca trên đảo",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -422,7 +469,8 @@
           "name": "Mùa hoa mận",
           "knowledge": [
             {
-              "name": "Mùa hoa mận"
+              "name": "Mùa hoa mận",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -430,7 +478,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -438,7 +487,8 @@
           "name": "Phân tích, đánh giá một tác phẩm thơ",
           "knowledge": [
             {
-              "name": "Phân tích, đánh giá một tác phẩm thơ"
+              "name": "Phân tích, đánh giá một tác phẩm thơ",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -446,7 +496,8 @@
           "name": "Giới thiệu, đánh giá một tác phẩm thơ",
           "knowledge": [
             {
-              "name": "Giới thiệu, đánh giá một tác phẩm thơ"
+              "name": "Giới thiệu, đánh giá một tác phẩm thơ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -454,7 +505,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -467,7 +519,8 @@
           "name": "Bản sắc là hành trang",
           "knowledge": [
             {
-              "name": "Bản sắc là hành trang"
+              "name": "Bản sắc là hành trang",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -475,7 +528,8 @@
           "name": "Gió thanh lay động cành cô trúc",
           "knowledge": [
             {
-              "name": "Gió thanh lay động cành cô trúc"
+              "name": "Gió thanh lay động cành cô trúc",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -483,7 +537,8 @@
           "name": "Đừng gây tổn thương",
           "knowledge": [
             {
-              "name": "Đừng gây tổn thương"
+              "name": "Đừng gây tổn thương",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -491,7 +546,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -499,7 +555,8 @@
           "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm văn học",
           "knowledge": [
             {
-              "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm văn học"
+              "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm văn học",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -507,7 +564,8 @@
           "name": "Giới thiệu, đánh giá vẻ đẹp của tác phẩm văn học",
           "knowledge": [
             {
-              "name": "Giới thiệu, đánh giá vẻ đẹp của tác phẩm văn học"
+              "name": "Giới thiệu, đánh giá vẻ đẹp của tác phẩm văn học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -515,7 +573,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -528,7 +587,8 @@
           "name": "Tự đánh giá cuối học kì II",
           "knowledge": [
             {
-              "name": "Tự đánh giá cuối học kì II"
+              "name": "Tự đánh giá cuối học kì II",
+              "cognitiveLevel": null
             }
           ]
         }

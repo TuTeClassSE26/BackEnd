@@ -208,4 +208,33 @@ public sealed class AssignmentGenerationResultMapperTests
         Assert.Contains(mcq.Choices!, choice => choice is { Label: "A", IsCorrect: true });
         Assert.DoesNotContain(mcq.Choices!, choice => choice is { Label: "B", IsCorrect: true });
     }
+
+    [Fact]
+    public void ToExamImportResult_KeepsLatexCommandsWhenSplittingLiteralNewlines()
+    {
+        var questions = new[]
+        {
+            JsonDocument.Parse("""
+            {
+              "sequence": 1,
+              "questionType": "essay",
+              "stem": "Tính độ dài và phương.",
+              "difficulty": "hard",
+              "score": 1,
+              "verificationStatus": "passed",
+              "finalAnswer": "$\\left(3\\sqrt{3}\\right)$\\n$x \\neq 1$, $\\nabla f$, $\\rightarrow$"
+            }
+            """).RootElement.Clone()
+        };
+
+        var result = AssignmentGenerationResultMapper.ToExamImportResult("Đề AI", questions);
+        var answer = result.Questions![0].Explanation;
+
+        Assert.Contains("\\right", answer);
+        Assert.Contains("\\neq", answer);
+        Assert.Contains("\\nabla", answer);
+        Assert.Contains("\\rightarrow", answer);
+        Assert.Contains("\n", answer);
+        Assert.DoesNotContain("\night", answer);
+    }
 }

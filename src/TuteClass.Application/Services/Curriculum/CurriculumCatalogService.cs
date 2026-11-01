@@ -84,7 +84,8 @@ public sealed class CurriculumCatalogService(ICurriculumRepository curriculumRep
                                 item.CurriculumNodeId,
                                 item.Name,
                                 item.Requirement,
-                                item.SortOrder)).ToList());
+                                item.SortOrder,
+                                item.RequirementLevel)).ToList());
                     }).ToList());
             })
             .ToList();

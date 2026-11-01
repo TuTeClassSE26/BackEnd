@@ -11,22 +11,28 @@
           "name": "Bài 1: Sự chuyển thể của các chất",
           "knowledge": [
             {
-              "name": "Hiểu được mô hình động học phân tử về cấu tạo chất:"
+              "name": "Hiểu được mô hình động học phân tử về cấu tạo chất:",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Các chất được cấu tạo từ các hạt riêng biệt là phân tử."
+              "name": "Các chất được cấu tạo từ các hạt riêng biệt là phân tử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các phân tử chuyển động không ngừng. Nhiệt độ của vật càng cao thì tốc độ trung bình của các phân tử càng lớn."
+              "name": "Các phân tử chuyển động không ngừng. Nhiệt độ của vật càng cao thì tốc độ trung bình của các phân tử càng lớn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giữa các phân tử có lực liên kết phân tử."
+              "name": "Giữa các phân tử có lực liên kết phân tử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các chất có thể chuyển từ thể này sang thể khác."
+              "name": "Các chất có thể chuyển từ thể này sang thể khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được sơ lược một số hiện tượng vật lí liên quan đến sự chuyển thể: Sự nóng chảy, sự hoá hơi."
+              "name": "Giải thích được sơ lược một số hiện tượng vật lí liên quan đến sự chuyển thể: Sự nóng chảy, sự hoá hơi.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -34,10 +40,12 @@
           "name": "Bài 2: Định luật 1 của nhiệt động lực học",
           "knowledge": [
             {
-              "name": "Thực hiện thí nghiệm, nêu được: Mối liên hệ nội năng của vật với năng lượng của các phân tử tạo nên vật, định luật 1 của nhiệt động lực học."
+              "name": "Thực hiện thí nghiệm, nêu được: Mối liên hệ nội năng của vật với năng lượng của các phân tử tạo nên vật, định luật 1 của nhiệt động lực học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được định luật 1 của nhiệt động lực học trong một số trường hợp đơn giản."
+              "name": "Vận dụng được định luật 1 của nhiệt động lực học trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -46,17 +54,21 @@
           "knowledge": [
             {
               "name": "Thực hiện thí nghiệm đơn giản, thảo luận để nêu được sự chênh lệch nhiệt độ giữa hai vật tiếp xúc nhau có thể cho ta biết chiều truyền năng lượng nhiệt giữa chúng; từ đó nêu được khi hai vật tiếp xúc với nhau, ở cùng nhiệt độ, sẽ không có sự truyền năn…",
-              "requirement": "Thực hiện thí nghiệm đơn giản, thảo luận để nêu được sự chênh lệch nhiệt độ giữa hai vật tiếp xúc nhau có thể cho ta biết chiều truyền năng lượng nhiệt giữa chúng; từ đó nêu được khi hai vật tiếp xúc với nhau, ở cùng nhiệt độ, sẽ không có sự truyền năng lượng nhiệt giữa chúng."
+              "requirement": "Thực hiện thí nghiệm đơn giản, thảo luận để nêu được sự chênh lệch nhiệt độ giữa hai vật tiếp xúc nhau có thể cho ta biết chiều truyền năng lượng nhiệt giữa chúng; từ đó nêu được khi hai vật tiếp xúc với nhau, ở cùng nhiệt độ, sẽ không có sự truyền năng lượng nhiệt giữa chúng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được nhiệt độ không tuyệt đối là nhiệt độ mà tại đó tất cả các chất có động năng chuyển động nhiệt của các phân tử hoặc nguyên tử bằng không và thế năng của chúng là tối thiểu."
+              "name": "Nêu được nhiệt độ không tuyệt đối là nhiệt độ mà tại đó tất cả các chất có động năng chuyển động nhiệt của các phân tử hoặc nguyên tử bằng không và thế năng của chúng là tối thiểu.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Thảo luận để nêu được mỗi độ chia (1 0 C) trong thang Celsius bằng 1/100 của khoảng cách giữa nhiệt độ tan chảy của nước tinh khiết đóng băng và nhiệt độ sôi của nước tinh khiết (ở áp suất tiêu chuẩn), mỗi độ chia (1 K) trong thang Kelvin bằng 1/(273,1…",
-              "requirement": "Thảo luận để nêu được mỗi độ chia (1 0 C) trong thang Celsius bằng 1/100 của khoảng cách giữa nhiệt độ tan chảy của nước tinh khiết đóng băng và nhiệt độ sôi của nước tinh khiết (ở áp suất tiêu chuẩn), mỗi độ chia (1 K) trong thang Kelvin bằng 1/(273,165) của khoảng cách giữa nhiệt độ không tuyệt đối và nhiệt độ điểm mà nước tinh khiết tồn tại đồng thời ở thể rắn, lỏng và hơi (ở áp suất tiêu chuẩn)."
+              "requirement": "Thảo luận để nêu được mỗi độ chia (1 0 C) trong thang Celsius bằng 1/100 của khoảng cách giữa nhiệt độ tan chảy của nước tinh khiết đóng băng và nhiệt độ sôi của nước tinh khiết (ở áp suất tiêu chuẩn), mỗi độ chia (1 K) trong thang Kelvin bằng 1/(273,165) của khoảng cách giữa nhiệt độ không tuyệt đối và nhiệt độ điểm mà nước tinh khiết tồn tại đồng thời ở thể rắn, lỏng và hơi (ở áp suất tiêu chuẩn).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chuyển đổi được nhiệt độ đo theo thang Celsius sang nhiệt độ đo theo thang Kelvin và ngược lại."
+              "name": "Chuyển đổi được nhiệt độ đo theo thang Celsius sang nhiệt độ đo theo thang Kelvin và ngược lại.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -64,10 +76,12 @@
           "name": "Bài 4: Nhiệt dung riêng, nhiệt nóng chảy riêng, nhiệt hoá hơi riêng",
           "knowledge": [
             {
-              "name": "Nêu được định nghĩa nhiệt dung riêng, nhiệt nóng chảy riêng, nhiệt hóa hơi riêng."
+              "name": "Nêu được định nghĩa nhiệt dung riêng, nhiệt nóng chảy riêng, nhiệt hóa hơi riêng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, đo được nhiệt dung riêng, nhiệt nóng chảy riêng, nhiệt hóa hơi riêng bằng dụng cụ thực hành."
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, đo được nhiệt dung riêng, nhiệt nóng chảy riêng, nhiệt hóa hơi riêng bằng dụng cụ thực hành.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -75,13 +89,16 @@
           "name": "Bài tập chủ đề 1",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày tóm tắt được những kiến thức đã học về Chủ đề 1 Vật lí nhiệt."
+              "name": "Trình bày tóm tắt được những kiến thức đã học về Chủ đề 1 Vật lí nhiệt.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Áp dụng được các công thức tính nhiệt lượng, công thức của định luật 1 của nhiệt động lực học để giải được các bài tập định tính và định lượng có liên quan đến sự biến đổi nội năng của vật và các quá trình chuyển thể."
+              "name": "Áp dụng được các công thức tính nhiệt lượng, công thức của định luật 1 của nhiệt động lực học để giải được các bài tập định tính và định lượng có liên quan đến sự biến đổi nội năng của vật và các quá trình chuyển thể.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -94,10 +111,12 @@
           "name": "Bài 1: Mô hình động học phân tử chất khí",
           "knowledge": [
             {
-              "name": "Phân tích mô hình chuyển động Brown, nêu được các phân tử trong chất khí chuyển động hỗn loạn."
+              "name": "Phân tích mô hình chuyển động Brown, nêu được các phân tử trong chất khí chuyển động hỗn loạn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Từ các kết quả thực nghiệm hoặc mô hình, thảo luận để nêu được các giả thuyết của thuyết động học phân tử chất khí."
+              "name": "Từ các kết quả thực nghiệm hoặc mô hình, thảo luận để nêu được các giả thuyết của thuyết động học phân tử chất khí.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -105,16 +124,20 @@
           "name": "Bài 2: Phương trình trạng thái khí lí tưởng",
           "knowledge": [
             {
-              "name": "Thực hiện thí nghiệm khảo sát được định luật Boyle: Khi giữ không đổi nhiệt độ của một khối lượng khí xác định thì áp suất gây ra bởi khí tỉ lệ nghịch với thể tích của nó."
+              "name": "Thực hiện thí nghiệm khảo sát được định luật Boyle: Khi giữ không đổi nhiệt độ của một khối lượng khí xác định thì áp suất gây ra bởi khí tỉ lệ nghịch với thể tích của nó.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện thí nghiệm minh hoạ được định luật Charles: Khi giữ không đổi áp suất của một khối lượng khí xác định thì thể tích của khí tỉ lệ với nhiệt độ tuyệt đối của nó."
+              "name": "Thực hiện thí nghiệm minh hoạ được định luật Charles: Khi giữ không đổi áp suất của một khối lượng khí xác định thì thể tích của khí tỉ lệ với nhiệt độ tuyệt đối của nó.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng định luật Boyle và định luật Charles rút ra được phương trình trạng thái của khí lí tưởng."
+              "name": "Sử dụng định luật Boyle và định luật Charles rút ra được phương trình trạng thái của khí lí tưởng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được phương trình trạng thái của khí lí tưởng."
+              "name": "Vận dụng được phương trình trạng thái của khí lí tưởng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -123,13 +146,16 @@
           "knowledge": [
             {
               "name": "Giải thích được chuyển động của các phân tử ảnh hưởng như thế nào đến áp suất tác dụng lên thành bình và từ đó rút ra được hệ thức p = 1 3 μ m v 2 ¯ với µ là số phân tử khí trong một đơn vị thể tích (sử dụng mô hình va chạm một chiều đơn giản rồi mở rộ…",
-              "requirement": "Giải thích được chuyển động của các phân tử ảnh hưởng như thế nào đến áp suất tác dụng lên thành bình và từ đó rút ra được hệ thức p = 1 3 μ m v 2 ¯ với µ là số phân tử khí trong một đơn vị thể tích (sử dụng mô hình va chạm một chiều đơn giản rồi mở rộng ra cho trường hợp ba chiều bằng cách sử dụng 1 3 v 2 ¯ = v x 2 ¯ , không yêu cầu chứng minh một cách chính xác và chi tiết)."
+              "requirement": "Giải thích được chuyển động của các phân tử ảnh hưởng như thế nào đến áp suất tác dụng lên thành bình và từ đó rút ra được hệ thức p = 1 3 μ m v 2 ¯ với µ là số phân tử khí trong một đơn vị thể tích (sử dụng mô hình va chạm một chiều đơn giản rồi mở rộng ra cho trường hợp ba chiều bằng cách sử dụng 1 3 v 2 ¯ = v x 2 ¯ , không yêu cầu chứng minh một cách chính xác và chi tiết).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được công thức hằng số Boltzmann, k = R N A ."
+              "name": "Nêu được công thức hằng số Boltzmann, k = R N A .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "So sánh p V = 1 3 N m v 2 ¯ với pV = nRT, rút ra được động năng tịnh tiến trung bình của phân tử tỉ lệ với nhiệt độ T."
+              "name": "So sánh p V = 1 3 N m v 2 ¯ với pV = nRT, rút ra được động năng tịnh tiến trung bình của phân tử tỉ lệ với nhiệt độ T.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -137,13 +163,16 @@
           "name": "Bài tập chủ đề 2",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày tóm tắt được những kiến thức đã học về Chủ đề 2 Khí lí tưởng."
+              "name": "Trình bày tóm tắt được những kiến thức đã học về Chủ đề 2 Khí lí tưởng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Áp dụng được các kiến thức về mô hình động học phân tử chất khí, phương trình trạng thái khí lí tưởng, áp suất và động năng phân tử chất khí."
+              "name": "Áp dụng được các kiến thức về mô hình động học phân tử chất khí, phương trình trạng thái khí lí tưởng, áp suất và động năng phân tử chất khí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -156,7 +185,8 @@
           "name": "Bài 1: Từ trường",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Từ trường."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Từ trường.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -164,7 +194,8 @@
           "name": "Bài 2: Lực từ tác dụng lên đoạn dây dẫn mang dòng điện. Cảm ứng từ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Lực từ tác dụng lên đoạn dây dẫn mang dòng điện. Cảm ứng từ."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Lực từ tác dụng lên đoạn dây dẫn mang dòng điện. Cảm ứng từ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -172,7 +203,8 @@
           "name": "Bài 3: Cảm ứng điện từ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Cảm ứng điện từ."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Cảm ứng điện từ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -180,7 +212,8 @@
           "name": "Bài 4: Đại cương về dòng điện xoay chiều",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Đại cương về dòng điện xoay chiều."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Đại cương về dòng điện xoay chiều.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -188,7 +221,8 @@
           "name": "Bài tập chủ đề 3",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập chủ đề 3."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập chủ đề 3.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -201,7 +235,8 @@
           "name": "Bài 1: Cấu trúc hạt nhân",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Cấu trúc hạt nhân."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Cấu trúc hạt nhân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -209,7 +244,8 @@
           "name": "Bài 2: Năng lượng hạt nhân",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Năng lượng hạt nhân."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Năng lượng hạt nhân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -217,7 +253,8 @@
           "name": "Bài 3: Phóng xạ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Phóng xạ."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Phóng xạ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -225,7 +262,8 @@
           "name": "Bài tập chủ đề 4",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài tập chủ đề 4."
+              "name": "Ôn tập và vận dụng nội dung: Bài tập chủ đề 4.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

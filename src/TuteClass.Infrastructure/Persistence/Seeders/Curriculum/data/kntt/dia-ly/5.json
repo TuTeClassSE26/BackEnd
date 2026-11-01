@@ -11,19 +11,24 @@
           "name": "Bài 1: Vị trí địa lí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca",
           "knowledge": [
             {
-              "name": "Xác định được vị trí địa lí của Việt Nam trên bản đồ hoặc lược đồ."
+              "name": "Xác định được vị trí địa lí của Việt Nam trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được ảnh hưởng của vị trí địa lí đối với tự nhiên và hoạt động sản xuất."
+              "name": "Trình bày được ảnh hưởng của vị trí địa lí đối với tự nhiên và hoạt động sản xuất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được hình dạng lãnh thổ phần đất liền của Việt Nam."
+              "name": "Mô tả được hình dạng lãnh thổ phần đất liền của Việt Nam.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được số lượng đơn vị hành chính của Việt Nam, kể được tên một số tỉnh, thành phố của Việt Nam."
+              "name": "Nêu được số lượng đơn vị hành chính của Việt Nam, kể được tên một số tỉnh, thành phố của Việt Nam.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được ý nghĩa của Quốc kì, Quốc huy, Quốc ca của Việt Nam."
+              "name": "Nêu được ý nghĩa của Quốc kì, Quốc huy, Quốc ca của Việt Nam.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -31,19 +36,24 @@
           "name": "Bài 2: Thiên nhiên Việt Nam",
           "knowledge": [
             {
-              "name": "Trình bày được một số đặc điểm của một trong những thành phần của thiên nhiên Việt Nam (ví dụ: địa hình, khí hậu, sông ngòi, đất, rừng,...)."
+              "name": "Trình bày được một số đặc điểm của một trong những thành phần của thiên nhiên Việt Nam (ví dụ: địa hình, khí hậu, sông ngòi, đất, rừng,...).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể được tên và xác định được trên lược đồ hoặc bản đồ một số khoáng sản chính."
+              "name": "Kể được tên và xác định được trên lược đồ hoặc bản đồ một số khoáng sản chính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được vai trò của tài nguyên thiên nhiên đối với sự phát triển kinh tế"
+              "name": "Nêu được vai trò của tài nguyên thiên nhiên đối với sự phát triển kinh tế",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được một số khó khăn của môi trường thiên nhiên đối với sản xuất và đời sống."
+              "name": "Trình bày được một số khó khăn của môi trường thiên nhiên đối với sản xuất và đời sống.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đưa ra được một số biện pháp bảo vệ tài nguyên thiên nhiên và phòng, chống thiên tai."
+              "name": "Đưa ra được một số biện pháp bảo vệ tài nguyên thiên nhiên và phòng, chống thiên tai.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -51,13 +61,16 @@
           "name": "Bài 3: Biển, đảo Việt Nam",
           "knowledge": [
             {
-              "name": "Xác định được vị trí địa lí của vùng biển, một số đảo, quần đảo lớn của Việt Nam trên bản đồ hoặc lược đồ."
+              "name": "Xác định được vị trí địa lí của vùng biển, một số đảo, quần đảo lớn của Việt Nam trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được công cuộc bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông trong lịch sử, có sử dụng một số tư liệu, tranh ảnh, câu chuyện liên quan (đội Hoàng Sa, lễ Khao lề thế lính Hoàng Sa,...)."
+              "name": "Trình bày được công cuộc bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông trong lịch sử, có sử dụng một số tư liệu, tranh ảnh, câu chuyện liên quan (đội Hoàng Sa, lễ Khao lề thế lính Hoàng Sa,...).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sưu tầm, đọc và kể lại được một số câu chuyện, bài thơ về biển, đảo Việt Nam."
+              "name": "Sưu tầm, đọc và kể lại được một số câu chuyện, bài thơ về biển, đảo Việt Nam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -65,16 +78,20 @@
           "name": "Bài 4: Dân cư và dân tộc ở Việt Nam",
           "knowledge": [
             {
-              "name": "Nêu được số dân và so sánh được quy mô dân số Việt Nam với một số nước trong khu vực Đông Nam Á."
+              "name": "Nêu được số dân và so sánh được quy mô dân số Việt Nam với một số nước trong khu vực Đông Nam Á.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận xét được sự gia tăng dân số ở Việt Nam và một số hậu quả do gia tăng dân số nhanh và phân bố dân cư chưa hợp lí ở Việt Nam, có sử dụng tranh ảnh, biểu đồ hoặc bảng số liệu."
+              "name": "Nhận xét được sự gia tăng dân số ở Việt Nam và một số hậu quả do gia tăng dân số nhanh và phân bố dân cư chưa hợp lí ở Việt Nam, có sử dụng tranh ảnh, biểu đồ hoặc bảng số liệu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể được tên một số dân tộc ở Việt Nam và kể lại được một số câu chuyện về tình đoàn kết của cộng đồng các dân tộc Việt Nam."
+              "name": "Kể được tên một số dân tộc ở Việt Nam và kể lại được một số câu chuyện về tình đoàn kết của cộng đồng các dân tộc Việt Nam.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bày tỏ được thái độ tôn trọng đối với sự đa dạng văn hoá của các dân tộc Việt Nam."
+              "name": "Bày tỏ được thái độ tôn trọng đối với sự đa dạng văn hoá của các dân tộc Việt Nam.",
+              "cognitiveLevel": null
             }
           ]
         }

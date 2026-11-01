@@ -11,10 +11,12 @@
           "name": "Bài 3: Trái đất. Thuyết kiến tạo mảng",
           "knowledge": [
             {
-              "name": "Trình bày được nguồn gốc hình thành Trái Đất, đặc điểm của vỏ Trái Đất, các vật liệu cấu tạo vỏ Trái Đất."
+              "name": "Trình bày được nguồn gốc hình thành Trái Đất, đặc điểm của vỏ Trái Đất, các vật liệu cấu tạo vỏ Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được khái quát thuyết kiến tạo mảng; vận dụng để giải thích được nguyên nhân hình thành các vùng núi trẻ, các vành đai động đất, núi lửa."
+              "name": "Trình bày được khái quát thuyết kiến tạo mảng; vận dụng để giải thích được nguyên nhân hình thành các vùng núi trẻ, các vành đai động đất, núi lửa.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -22,10 +24,12 @@
           "name": "Bài 4: Hệ quả địa lí các chuyển động chính của Trái Đất",
           "knowledge": [
             {
-              "name": "Phân tích (kết hợp sử dụng hình vẽ, lược đồ) được hệ quả địa lí các chuyển động chính của Trái Đất: chuyển động tự quay (sự luân phiên ngày đêm, giờ trên Trái Đất); chuyển động quanh Mặt Trời (các mùa trong năm, ngày đêm dài ngắn theo vĩ độ)."
+              "name": "Phân tích (kết hợp sử dụng hình vẽ, lược đồ) được hệ quả địa lí các chuyển động chính của Trái Đất: chuyển động tự quay (sự luân phiên ngày đêm, giờ trên Trái Đất); chuyển động quanh Mặt Trời (các mùa trong năm, ngày đêm dài ngắn theo vĩ độ).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Liên hệ được thực tế địa phương về các mùa trong năm và chênh lệch thời gian ngày đêm."
+              "name": "Liên hệ được thực tế địa phương về các mùa trong năm và chênh lệch thời gian ngày đêm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -38,16 +42,20 @@
           "name": "Bài 5: Thạch quyển. Nội lực và tác động của nội lực đến địa hình bề mặt Trái Đất",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm thạch quyển, phân biệt được thạch quyển với vỏ Trái Đất."
+              "name": "Trình bày được khái niệm thạch quyển, phân biệt được thạch quyển với vỏ Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày khái niệm, nguyên nhân của nội lực và tác động của nội lực đến sự hình thành địa hình bề mặt Trái Đất."
+              "name": "Trình bày khái niệm, nguyên nhân của nội lực và tác động của nội lực đến sự hình thành địa hình bề mặt Trái Đất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân tích được sơ đồ, lược đồ, tranh ảnh về tác động của nội lực đến địa hình bề mặt Trái Đất."
+              "name": "Phân tích được sơ đồ, lược đồ, tranh ảnh về tác động của nội lực đến địa hình bề mặt Trái Đất.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận xét và giải thích được sự phân bố các vành đai động đất, các vành đai núi lửa trên Trái Đất."
+              "name": "Nhận xét và giải thích được sự phân bố các vành đai động đất, các vành đai núi lửa trên Trái Đất.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -55,10 +63,12 @@
           "name": "Bài 6: Ngoại lực và tác động của ngoại lực đến địa hình bề mặt Trái Đất",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm, nguyên nhân của ngoại lực và tác động của ngoại lực đến sự hình thành địa hình bề mặt Trái Đất."
+              "name": "Trình bày được khái niệm, nguyên nhân của ngoại lực và tác động của ngoại lực đến sự hình thành địa hình bề mặt Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được sơ đồ, lược đồ, tranh ảnh về tác động của ngoại lực đến địa hình bề mặt Trái Đất."
+              "name": "Phân tích được sơ đồ, lược đồ, tranh ảnh về tác động của ngoại lực đến địa hình bề mặt Trái Đất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -71,16 +81,20 @@
           "name": "Bài 7: Khí quyển. Nhiệt độ không khí",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm khí quyển."
+              "name": "Nêu được khái niệm khí quyển.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được sự phân bố nhiệt độ không khí trên Trái Đất theo vĩ độ địa lí; lục địa, đại dương; địa hình."
+              "name": "Trình bày được sự phân bố nhiệt độ không khí trên Trái Đất theo vĩ độ địa lí; lục địa, đại dương; địa hình.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được bảng số liệu, hình vẽ, bản đồ, lược đồ về nhiệt độ."
+              "name": "Phân tích được bảng số liệu, hình vẽ, bản đồ, lược đồ về nhiệt độ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được một số hiện tượng về thời tiết và khí hậu trong thực tế."
+              "name": "Giải thích được một số hiện tượng về thời tiết và khí hậu trong thực tế.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -88,16 +102,20 @@
           "name": "Bài 8: Khí áp, gió và mưa",
           "knowledge": [
             {
-              "name": "Trình bày được sự hình thành các đai khí áp trên Trái Đất, nguyên nhân của sự thay đổi khí áp."
+              "name": "Trình bày được sự hình thành các đai khí áp trên Trái Đất, nguyên nhân của sự thay đổi khí áp.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được một số loại gió chính trên Trái Đất; một số loại gió địa phương."
+              "name": "Trình bày được một số loại gió chính trên Trái Đất; một số loại gió địa phương.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được các nhân tố ảnh hưởng đến lượng mưa và trình bày được sự phân bố mưa trên thế giới."
+              "name": "Phân tích được các nhân tố ảnh hưởng đến lượng mưa và trình bày được sự phân bố mưa trên thế giới.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích được bảng số liệu, hình vẽ, bản đồ, lược đồ về khí áp, gió và mưa."
+              "name": "Phân tích được bảng số liệu, hình vẽ, bản đồ, lược đồ về khí áp, gió và mưa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -105,7 +123,8 @@
           "name": "Bài 9: Thực hành: Đọc bản đồ các đới khí hậu trên Trái Đất. Phân tích biểu đồ một số kiểu khí hậu",
           "knowledge": [
             {
-              "name": "Đọc được bản đồ các đới khí hậu trên Trái Đất; phân tích được biểu đồ một số kiểu khí hậu."
+              "name": "Đọc được bản đồ các đới khí hậu trên Trái Đất; phân tích được biểu đồ một số kiểu khí hậu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -118,22 +137,28 @@
           "name": "Bài 10: Thủy quyển. Nước trên lục địa",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm thủy quyển."
+              "name": "Nêu được khái niệm thủy quyển.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được các nhân tố ảnh hưởng tới chế độ nước sông và trình bày được chế độ nước của một con sông cụ thể."
+              "name": "Phân tích được các nhân tố ảnh hưởng tới chế độ nước sông và trình bày được chế độ nước của một con sông cụ thể.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân biệt được các loại hồ theo nguồn gốc hình thành."
+              "name": "Phân biệt được các loại hồ theo nguồn gốc hình thành.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được đặc điểm chủ yếu của nước băng tuyết và nước ngầm."
+              "name": "Trình bày được đặc điểm chủ yếu của nước băng tuyết và nước ngầm.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vẽ được sơ đồ; phân tích hình vẽ về thủy quyển."
+              "name": "Vẽ được sơ đồ; phân tích hình vẽ về thủy quyển.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được các giải pháp bảo vệ nguồn nước ngọt."
+              "name": "Nêu được các giải pháp bảo vệ nguồn nước ngọt.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -141,16 +166,20 @@
           "name": "Bài 11: Nước biển và đại dương",
           "knowledge": [
             {
-              "name": "Trình bày được tính chất của nước biển và đại dương."
+              "name": "Trình bày được tính chất của nước biển và đại dương.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được hiện tượng sóng biển và thủy triều."
+              "name": "Giải thích được hiện tượng sóng biển và thủy triều.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được chuyển động của các dòng biển trong đại dương."
+              "name": "Trình bày được chuyển động của các dòng biển trong đại dương.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được vai trò của biển và đại dương đối với phát triển kinh tế-xã hội."
+              "name": "Nêu được vai trò của biển và đại dương đối với phát triển kinh tế-xã hội.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -163,13 +192,16 @@
           "name": "Bài 12: Đất và sinh quyển",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm về đất; phân biệt được lớp vỏ phong hóa và đất; trình bày được các nhân tố hình thành đất."
+              "name": "Trình bày được khái niệm về đất; phân biệt được lớp vỏ phong hóa và đất; trình bày được các nhân tố hình thành đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được khái niệm sinh quyển; phân tích được đặc điểm và giới hạn của sinh quyển, các nhân tố ảnh hưởng đến sự phát triển, phân bố của sinh vật."
+              "name": "Trình bày được khái niệm sinh quyển; phân tích được đặc điểm và giới hạn của sinh quyển, các nhân tố ảnh hưởng đến sự phát triển, phân bố của sinh vật.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Liên hệ được thực tế ở địa phương."
+              "name": "Liên hệ được thực tế ở địa phương.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -177,7 +209,8 @@
           "name": "Bài 13: Thực hành: Phân tích bản đồ, sơ đồ về phân bố của đất và sinh vật trên thế giới",
           "knowledge": [
             {
-              "name": "Phân tích được sơ đồ, hình vẽ, bản đồ phân bố các nhóm đất và sinh vật trên thế giới."
+              "name": "Phân tích được sơ đồ, hình vẽ, bản đồ phân bố các nhóm đất và sinh vật trên thế giới.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -190,13 +223,16 @@
           "name": "Bài 14: Vỏ địa lí. Quy luật thống nhất và hoàn chỉnh",
           "knowledge": [
             {
-              "name": "Trình bày khái niệm vỏ địa lí; phân biệt được vỏ địa lí và vỏ Trái Đất."
+              "name": "Trình bày khái niệm vỏ địa lí; phân biệt được vỏ địa lí và vỏ Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được khái niệm, biểu hiện và ý nghĩa thực tiễn của quy luật thống nhất và hoàn chỉnh của vỏ địa lí; liên hệ được thực tế ở địa phương."
+              "name": "Trình bày được khái niệm, biểu hiện và ý nghĩa thực tiễn của quy luật thống nhất và hoàn chỉnh của vỏ địa lí; liên hệ được thực tế ở địa phương.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được một số hiện tượng phổ biến trong môi trường tự nhiên bằng quy luật thống nhất và hoàn chỉnh của vỏ địa lí."
+              "name": "Giải thích được một số hiện tượng phổ biến trong môi trường tự nhiên bằng quy luật thống nhất và hoàn chỉnh của vỏ địa lí.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -204,10 +240,12 @@
           "name": "Bài 15: Quy luật địa đới và phi địa đới",
           "knowledge": [
             {
-              "name": "Trình bày khái niệm, biểu hiện và ý nghĩa thực tiễn của quy luật địa đới và phi địa đới; liên hệ được thực tế ở địa phương."
+              "name": "Trình bày khái niệm, biểu hiện và ý nghĩa thực tiễn của quy luật địa đới và phi địa đới; liên hệ được thực tế ở địa phương.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được một số hiện tượng phổ biến trong môi trường tự nhiên bằng các quy luật địa lí."
+              "name": "Giải thích được một số hiện tượng phổ biến trong môi trường tự nhiên bằng các quy luật địa lí.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -220,19 +258,24 @@
           "name": "Bài 16: Dân số và gia tăng dân số. Cơ cấu dân số",
           "knowledge": [
             {
-              "name": "Trình bày được đặc điểm và tình hình phát triển dân số thế giới."
+              "name": "Trình bày được đặc điểm và tình hình phát triển dân số thế giới.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân biệt được gia tăng dân số tự nhiên (tỉ suất sinh, tỉ suất tử) và cơ học (xuất cư, nhập cư) và trình bày được khái niệm gia tăng dân số thực tế; phân tích được các nhân tố tác động đến gia tăng dân số."
+              "name": "Phân biệt được gia tăng dân số tự nhiên (tỉ suất sinh, tỉ suất tử) và cơ học (xuất cư, nhập cư) và trình bày được khái niệm gia tăng dân số thực tế; phân tích được các nhân tố tác động đến gia tăng dân số.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được các loại cơ cấu dân số: cơ cấu sinh học (tuổi và giới tính), cơ cấu xã hội (lao động, trình độ văn hóa)."
+              "name": "Trình bày được các loại cơ cấu dân số: cơ cấu sinh học (tuổi và giới tính), cơ cấu xã hội (lao động, trình độ văn hóa).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "So sánh các loại tháp dân số tiêu biểu."
+              "name": "So sánh các loại tháp dân số tiêu biểu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được một số hiện tượng dân số trong thực tiễn."
+              "name": "Giải thích được một số hiện tượng dân số trong thực tiễn.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -240,19 +283,24 @@
           "name": "Bài 17: Phân bố dân cư và đô thị hóa",
           "knowledge": [
             {
-              "name": "− Phân tích được tác động của các nhân tố tự nhiên, kinh tế - xã hội đến sự phân bố dân cư."
+              "name": "− Phân tích được tác động của các nhân tố tự nhiên, kinh tế - xã hội đến sự phân bố dân cư.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "− Trình bày được khái niệm, phân tích được các nhân tố tác động đến đô thị hóa và ảnh hưởng của đô thị hoá đến phát triển kinh tế - xã hội và môi trường."
+              "name": "− Trình bày được khái niệm, phân tích được các nhân tố tác động đến đô thị hóa và ảnh hưởng của đô thị hoá đến phát triển kinh tế - xã hội và môi trường.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "− Nhận xét và giải thích được sự phân bố dân cư trên thế giới thông qua bản đồ."
+              "name": "− Nhận xét và giải thích được sự phân bố dân cư trên thế giới thông qua bản đồ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "− Vẽ được biểu đồ về dân số (quy mô, động thái, cơ cấu)."
+              "name": "− Vẽ được biểu đồ về dân số (quy mô, động thái, cơ cấu).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "− Phân tích được biểu đồ, số liệu thống kê về dân số, xử lí số liệu."
+              "name": "− Phân tích được biểu đồ, số liệu thống kê về dân số, xử lí số liệu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -265,10 +313,12 @@
           "name": "Bài 18: Các nguồn lực phát triển kinh tế",
           "knowledge": [
             {
-              "name": "+ Trình bày được khái niệm và phân loại các nguồn lực, phân tích được vai trò của mỗi loại nguồn lực đối với phát triển kinh tế"
+              "name": "+ Trình bày được khái niệm và phân loại các nguồn lực, phân tích được vai trò của mỗi loại nguồn lực đối với phát triển kinh tế",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Phân tích được sơ đồ nguồn lực"
+              "name": "+ Phân tích được sơ đồ nguồn lực",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -276,13 +326,16 @@
           "name": "Bài 19: Cơ cấu nền kinh tế, tổng sản phẩm trong nước và tổng thu nhập quốc gia",
           "knowledge": [
             {
-              "name": "+ Trình bày được khái niệm cơ cấu kinh tế và phân biệt các cơ cấu kinh tế các loại theo ngành, theo thành phần kinh tế, theo lãnh thổ"
+              "name": "+ Trình bày được khái niệm cơ cấu kinh tế và phân biệt các cơ cấu kinh tế các loại theo ngành, theo thành phần kinh tế, theo lãnh thổ",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ So sánh được một số tiêu chí đánh giá sự phát triển kinh tế: GDP, GNI, GDP/người, GNI/người"
+              "name": "+ So sánh được một số tiêu chí đánh giá sự phát triển kinh tế: GDP, GNI, GDP/người, GNI/người",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Phân tích được sơ đồ cơ cấu kinh tế"
+              "name": "+ Phân tích được sơ đồ cơ cấu kinh tế",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -295,16 +348,20 @@
           "name": "Bài 20: Vai trò, đặc điểm, các nhân tố ảnh hưởng đến sự phát triển và phân bố nông nghiệp, lâm nghiệp, thuỷ sản",
           "knowledge": [
             {
-              "name": "Trình bày được vai trò và đặc điểm của các ngành trong nông nghiệp, lâm nghiệp, thủy sản."
+              "name": "Trình bày được vai trò và đặc điểm của các ngành trong nông nghiệp, lâm nghiệp, thủy sản.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được các nhân tố ảnh hưởng sự phát triển và phân bố ngành nông nghiệp, lâm nghiệp, thủy sản."
+              "name": "Phân tích được các nhân tố ảnh hưởng sự phát triển và phân bố ngành nông nghiệp, lâm nghiệp, thủy sản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được các kiến thức đã học vào giải thích thực tế sản xuất nông nghiệp, lâm nghiệp, thủy sản ở địa phương."
+              "name": "Vận dụng được các kiến thức đã học vào giải thích thực tế sản xuất nông nghiệp, lâm nghiệp, thủy sản ở địa phương.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích sơ đồ nhân tố ảnh hưởng đến sự phát triển và phân bố ngành nông nghiệp, lâm nghiệp, thủy sản."
+              "name": "Phân tích sơ đồ nhân tố ảnh hưởng đến sự phát triển và phân bố ngành nông nghiệp, lâm nghiệp, thủy sản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -312,19 +369,24 @@
           "name": "Bài 21: Địa Lí các ngành nông nghiệp, lâm nghiệp, thuỷ sản",
           "knowledge": [
             {
-              "name": "+ Trình bày được vai trò, đặc điểm các ngành trong nông nghiệp, lâm nghiệp, thủy sản."
+              "name": "+ Trình bày được vai trò, đặc điểm các ngành trong nông nghiệp, lâm nghiệp, thủy sản.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Trình bày và giải thích được phân bố cây trồng, vật nuôi chủ yếu trên thế giới."
+              "name": "+ Trình bày và giải thích được phân bố cây trồng, vật nuôi chủ yếu trên thế giới.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Vận dụng kiến thức giải thích thực tế sản xuất ngành nông nghiệp, lâm nghiệp, thủy sản."
+              "name": "+ Vận dụng kiến thức giải thích thực tế sản xuất ngành nông nghiệp, lâm nghiệp, thủy sản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "ở địa phương."
+              "name": "ở địa phương.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Đọc được bản đồ , xử lí, phân tích số liệu thống kê và vẽ được biểu đồ về nông nghiệp, lâm nghiệp, thủy sản."
+              "name": "+ Đọc được bản đồ , xử lí, phân tích số liệu thống kê và vẽ được biểu đồ về nông nghiệp, lâm nghiệp, thủy sản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -332,10 +394,12 @@
           "name": "Bài 22: Tổ chức lãnh thổ nông nghiệp",
           "knowledge": [
             {
-              "name": "Trình bày được quan niệm, vai trò của tổ chức lãnh thổ nông nghiệp; phân biệt được vai trò, đặc điểm của một số hình thức tổ chức lãnh thổ nông nghiệp."
+              "name": "Trình bày được quan niệm, vai trò của tổ chức lãnh thổ nông nghiệp; phân biệt được vai trò, đặc điểm của một số hình thức tổ chức lãnh thổ nông nghiệp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được một số vần đề phát triển nền nông nghiệp hiện đại trên thế giới; những định hướng phát triển nông nghiệp trong tương lai."
+              "name": "Nêu được một số vần đề phát triển nền nông nghiệp hiện đại trên thế giới; những định hướng phát triển nông nghiệp trong tương lai.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -343,10 +407,12 @@
           "name": "Bài 23: Vai trò, đặc điểm, cơ cấu, các nhân tố ảnh hưởng đến sự phát triển và phân bố công nghiệp",
           "knowledge": [
             {
-              "name": "Trình bày được vai trò, đặc điểm, cơ cấu ngành công nghiệp."
+              "name": "Trình bày được vai trò, đặc điểm, cơ cấu ngành công nghiệp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân tích được những ảnh hưởng tới sự phát triển và phân bố công nghiệp."
+              "name": "Phân tích được những ảnh hưởng tới sự phát triển và phân bố công nghiệp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -354,13 +420,16 @@
           "name": "Bài 24: Địa Lí một số ngành công nghiệp",
           "knowledge": [
             {
-              "name": "Trình bày được vai trò, đặc điểm và giải thích được sự phân bố của một số ngành công nghiệp: khai thác than, dầu khí, quặng kim loại: điện lực; điện tử – tin học; sản xuất hàng tiêu dùng; thực phẩm."
+              "name": "Trình bày được vai trò, đặc điểm và giải thích được sự phân bố của một số ngành công nghiệp: khai thác than, dầu khí, quặng kim loại: điện lực; điện tử – tin học; sản xuất hàng tiêu dùng; thực phẩm.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được vai trò, cơ cấu, tình hình sản xuất và phân bố của ngành công nghiệp năng lượng: khai thác than, khai thác dầu và công nghiệp điện lực."
+              "name": "Phân tích được vai trò, cơ cấu, tình hình sản xuất và phân bố của ngành công nghiệp năng lượng: khai thác than, khai thác dầu và công nghiệp điện lực.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định trên bản đồ những khu vực phân bố, trữ lượng dầu mỏ, những nước khai thác than, dầu mỏ, sản xuất điện chủ yếu trên thế giới."
+              "name": "Xác định trên bản đồ những khu vực phân bố, trữ lượng dầu mỏ, những nước khai thác than, dầu mỏ, sản xuất điện chủ yếu trên thế giới.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -368,10 +437,12 @@
           "name": "Bài 25: Tổ chức lãnh thổ công nghiệp",
           "knowledge": [
             {
-              "name": "Trình bày được quan niệm và vai trò của tồ chức lãnh thổ công nghiệp."
+              "name": "Trình bày được quan niệm và vai trò của tồ chức lãnh thổ công nghiệp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân biệt được vai trò và đặc điểm của các hình TCLTCN."
+              "name": "Phân biệt được vai trò và đặc điểm của các hình TCLTCN.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -379,10 +450,12 @@
           "name": "Bài 26: Vai trò, đặc điểm, cơ cấu, các nhân tố ảnh hưởng đến sự phát triển và phân bố dịch vụ",
           "knowledge": [
             {
-              "name": "Trình bày được cơ cấu, vai trò, đặc điểm của dịch vụ; phân tích được các nhân tố ảnh hưởng tới phát triển và phân bố dịch vụ."
+              "name": "Trình bày được cơ cấu, vai trò, đặc điểm của dịch vụ; phân tích được các nhân tố ảnh hưởng tới phát triển và phân bố dịch vụ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển và phân bố của ngành dịch vụ."
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển và phân bố của ngành dịch vụ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -390,13 +463,16 @@
           "name": "Bài 27: Địa Lí giao thông vận tải và bưu chính viễn thông",
           "knowledge": [
             {
-              "name": "Trình bày được vai trò và đặc điểm của ngành giao thông vận tải, bưu chính viễn thông."
+              "name": "Trình bày được vai trò và đặc điểm của ngành giao thông vận tải, bưu chính viễn thông.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển và phân bố của giao thông vận tải, bưu chính viễn thông."
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển và phân bố của giao thông vận tải, bưu chính viễn thông.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được đặc điểm phát triển và phân bố của các ngành giao thông vận tải, bưu chính viễn thông."
+              "name": "Trình bày được đặc điểm phát triển và phân bố của các ngành giao thông vận tải, bưu chính viễn thông.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -404,19 +480,24 @@
           "name": "Bài 28: Thương mại, tài chính ngân hàng và dịch vụ",
           "knowledge": [
             {
-              "name": "Trình bày được vai trò, đặc điểm của ngành thương mại, tài chính ngân hàng và du lịch."
+              "name": "Trình bày được vai trò, đặc điểm của ngành thương mại, tài chính ngân hàng và du lịch.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển và phân bố của ngành thương mại, tài chính ngân hàng và du lịch."
+              "name": "Phân tích được các nhân tố ảnh hưởng đến sự phát triển và phân bố của ngành thương mại, tài chính ngân hàng và du lịch.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được tình hình phát triển và phân bố của ngành thương mại, tài chính ngân hàng và du lịch."
+              "name": "Trình bày được tình hình phát triển và phân bố của ngành thương mại, tài chính ngân hàng và du lịch.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vẽ được biểu đồ và phân tích được số liệu thống kê ngành dịch vụ"
+              "name": "Vẽ được biểu đồ và phân tích được số liệu thống kê ngành dịch vụ",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết được báo cáo tìm hiểu 1 ngành dịch vụ"
+              "name": "Viết được báo cáo tìm hiểu 1 ngành dịch vụ",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -429,10 +510,12 @@
           "name": "Bài 29: Môi trường và tài nguyên thiên nhiên",
           "knowledge": [
             {
-              "name": "Phân biệt được khái niệm, đặc điểm của môi trường và tài nguyên thiên nhiên"
+              "name": "Phân biệt được khái niệm, đặc điểm của môi trường và tài nguyên thiên nhiên",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được vai trò của môi trường và tài nguyên thiên nhiên đến sự phát triển của xã hội loài người."
+              "name": "Phân tích được vai trò của môi trường và tài nguyên thiên nhiên đến sự phát triển của xã hội loài người.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -440,13 +523,16 @@
           "name": "Bài 30: Phát triển bền vững và tăng trưởng xanh",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm và sự cần thiết phát triển bền vững"
+              "name": "Trình bày được khái niệm và sự cần thiết phát triển bền vững",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được khái niệm và biểu hiện của tăng trưởng xanh"
+              "name": "Trình bày được khái niệm và biểu hiện của tăng trưởng xanh",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Liên hệ được một số vấn đề về tăng trưởng xanh của địa phương"
+              "name": "Liên hệ được một số vấn đề về tăng trưởng xanh của địa phương",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

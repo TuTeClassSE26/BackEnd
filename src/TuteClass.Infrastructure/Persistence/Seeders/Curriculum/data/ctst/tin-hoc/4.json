@@ -11,7 +11,8 @@
           "name": "Bài 1: Phần cứng và phần mềm máy tính",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: Gõ bàn phím đúng cách",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -32,7 +34,8 @@
           "name": "Bài 3: Thông tin trên Internet",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -45,7 +48,8 @@
           "name": "Bài 4: Tìm kiếm thông tin trên internet",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -53,7 +57,8 @@
           "name": "Bài 5: Thao tác với thư mục, tệp",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -66,7 +71,8 @@
           "name": "Bài 6: Sử dụng phần mềm khi được phép",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -79,7 +85,8 @@
           "name": "Bài 7: Soạn thảo văn bản tiếng việt",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -87,7 +94,8 @@
           "name": "Bài 8: Chèn hình ảnh, sao chép, di chuyển, xóa văn bản",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -95,7 +103,8 @@
           "name": "Bài 9: Bài trình chiếu của em",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -103,7 +112,8 @@
           "name": "Bài 10: Định dạng, tạo hiệu ứng cho trang chiếu",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -111,7 +121,8 @@
           "name": "Bài 11A: Xem video về lịch sử, văn hóa",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11A: Xem video về lịch sử, văn hóa."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11A: Xem video về lịch sử, văn hóa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -119,7 +130,8 @@
           "name": "Bài 11B: Thực hành luyện tập gõ bàn phím",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -132,7 +144,8 @@
           "name": "Bài 12: Làm quen với scratch",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -140,7 +153,8 @@
           "name": "Bài 13: Tạo chương trình máy tính để kể chuyện",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -148,7 +162,8 @@
           "name": "Bài 14: Điều khiển nhân vật chuyển động trên sân khấu",
           "knowledge": [
             {
-              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm"
+              "name": "1. Phẩm chất: Chăm chỉ, trung thực, trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         }

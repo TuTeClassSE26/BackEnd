@@ -113,6 +113,10 @@ public sealed partial class AssignmentService
                 var parsed = stemVisualService is null
                     ? AssignmentGenerationResultMapper.ToExamImportResult(job.ExamName, evt.Questions)
                     : await stemVisualService.PrepareGenerationAsync(job, evt.Questions, ct);
+                parsed = AssignmentGenerationResultMapper.ApplyMatrixTags(
+                    parsed,
+                    evt.Questions,
+                    QuestionTagPlan.Deserialize(job.QuestionPlanJson));
                 if (parsed.Questions is null || parsed.Questions.Count == 0)
                 {
                     job.MarkAsFailed(

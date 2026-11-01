@@ -11,10 +11,12 @@
           "name": "Bài 1: Bộ xử lí thông tin ở quanh ta",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sự có mặt của các thiết bị có gắn bộ xử lí thông tin ở khắp nơi (trong gia đình, ở trường học, cửa hàng, bệnh viện, công sở, nhà máy,…), trong mọi lĩnh vực (y tế, ngân hàng, hàng không, toán học, sinh học,…)."
+              "name": "Sự có mặt của các thiết bị có gắn bộ xử lí thông tin ở khắp nơi (trong gia đình, ở trường học, cửa hàng, bệnh viện, công sở, nhà máy,…), trong mọi lĩnh vực (y tế, ngân hàng, hàng không, toán học, sinh học,…).",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -22,13 +24,16 @@
           "name": "Bài 2: Khả năng và ứng dụng thực tế của máy tính",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Khả năng của máy tính và một số ứng dụng thực tế của nó trong khoa học kĩ thuật và đời sống."
+              "name": "Khả năng của máy tính và một số ứng dụng thực tế của nó trong khoa học kĩ thuật và đời sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tác động của công nghệ thông tin lên giáo dục và xã hội thông qua các ví dụ cụ thể."
+              "name": "Tác động của công nghệ thông tin lên giáo dục và xã hội thông qua các ví dụ cụ thể.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -41,10 +46,12 @@
           "name": "Bài 1: Một số đặc điểm quan trọng của thông tin trong giải quyết vấn đề",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cách đánh giá chất lượng thông tin trong giải quyết vấn đề thông qua các tiêu chí: tính chính xác, tính mới, tính đầy đủ, tính sử dụng được,…"
+              "name": "Cách đánh giá chất lượng thông tin trong giải quyết vấn đề thông qua các tiêu chí: tính chính xác, tính mới, tính đầy đủ, tính sử dụng được,…",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -52,10 +59,12 @@
           "name": "Bài 2: Chất lượng thông tin khi tìm kiếm, tiếp nhận và trao đổi thông tin",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sự cần thiết phải quan tâm đến chất lượng thông tin khi tìm kiếm, tiếp nhận và trao đổi thông tin."
+              "name": "Sự cần thiết phải quan tâm đến chất lượng thông tin khi tìm kiếm, tiếp nhận và trao đổi thông tin.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -68,10 +77,12 @@
           "name": "Bài 1: Một số tác động tiêu cực của công nghệ kĩ thuật số",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Một số tác động tiêu cực của công nghệ kĩ thuật số đối với đời sống con người và xã hội."
+              "name": "Một số tác động tiêu cực của công nghệ kĩ thuật số đối với đời sống con người và xã hội.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -79,13 +90,16 @@
           "name": "Bài 2: Khía cạnh pháp lí, đạo đức, văn hoá của việc trao đổi thông tin qua mạng",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Một số nội dung liên quan đến luật Công nghệ thông tin, nghị định về sử dụng dịch vụ Internet, các khía cạnh pháp lí của việc sở hữu, sử dụng và trao đổi thông tin."
+              "name": "Một số nội dung liên quan đến luật Công nghệ thông tin, nghị định về sử dụng dịch vụ Internet, các khía cạnh pháp lí của việc sở hữu, sử dụng và trao đổi thông tin.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Một số hành vi vi phạm pháp luật, trái đạo đức, thiếu văn hoá khi hoạt động trong môi trường số thông qua một vài ví dụ."
+              "name": "Một số hành vi vi phạm pháp luật, trái đạo đức, thiếu văn hoá khi hoạt động trong môi trường số thông qua một vài ví dụ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -98,7 +112,8 @@
           "name": "E1: Phần mềm mô phỏng và khám phá tri thức",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: E1: Phần mềm mô phỏng và khám phá tri thức."
+              "name": "Ôn tập và vận dụng nội dung: E1: Phần mềm mô phỏng và khám phá tri thức.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -106,13 +121,16 @@
           "name": "Bài 1: Phần mềm mô phỏng và ứng dụng",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ví dụ phần mềm mô phỏng."
+              "name": "Ví dụ phần mềm mô phỏng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sự mô phỏng thế giới thực nhờ máy tính có thể giúp con người khám phá tri thức và giải quyết vấn đề."
+              "name": "Sự mô phỏng thế giới thực nhờ máy tính có thể giúp con người khám phá tri thức và giải quyết vấn đề.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -120,10 +138,12 @@
           "name": "Bài 2: Thực hành sử dụng phần mềm mô phỏng",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Những kiến thức đã thu nhận từ việc khai thác một vài phần mềm mô phỏng cụ thể."
+              "name": "Những kiến thức đã thu nhận từ việc khai thác một vài phần mềm mô phỏng cụ thể.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -131,7 +151,8 @@
           "name": "E2: Trình bày thông tin trong trao đổi và hợp tác",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: E2: Trình bày thông tin trong trao đổi và hợp tác."
+              "name": "Ôn tập và vận dụng nội dung: E2: Trình bày thông tin trong trao đổi và hợp tác.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -139,10 +160,12 @@
           "name": "Bài 1: Sử dụng bài trình chiếu trong trao đổi thông tin",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình ảnh, biểu đồ, video một cách hợp lí trong bài trình chiếu."
+              "name": "Hình ảnh, biểu đồ, video một cách hợp lí trong bài trình chiếu.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -150,13 +173,16 @@
           "name": "Bài 2: Sử dụng sơ đồ tư duy trình bày thông tin trong trao đổi và hợp tác",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Khả năng đính kèm văn bản, video, trang tính vào sơ đồ tư duy."
+              "name": "Khả năng đính kèm văn bản, video, trang tính vào sơ đồ tư duy.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sơ đồ tư duy trong trao đổi thông tin và hợp tác."
+              "name": "Sơ đồ tư duy trong trao đổi thông tin và hợp tác.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -164,10 +190,12 @@
           "name": "Bài 3: Thực hành trình bày thông tin đa phương tiện trong trao đổi và hợp tác",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ:"
+              "name": "Trong bài học này, HS sẽ:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành các thao tác đính kèm tệp vào bài trình chiếu và sơ đồ tư duy."
+              "name": "Thực hành các thao tác đính kèm tệp vào bài trình chiếu và sơ đồ tư duy.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -175,7 +203,8 @@
           "name": "E3: Sử dụng bảng tính điện tử nâng cao",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: E3: Sử dụng bảng tính điện tử nâng cao."
+              "name": "Ôn tập và vận dụng nội dung: E3: Sử dụng bảng tính điện tử nâng cao.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -183,13 +212,16 @@
           "name": "Bài 1: Xác thực dữ liệu nhập vào bảng tính",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được ý nghĩa của việc xác thực dữ liệu."
+              "name": "Nêu được ý nghĩa của việc xác thực dữ liệu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách thiết lập điều kiện để xác thực dữ liệu, nhập dữ liệu từ danh sách."
+              "name": "Biết cách thiết lập điều kiện để xác thực dữ liệu, nhập dữ liệu từ danh sách.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -197,13 +229,16 @@
           "name": "Bài 2: Hàm điều kiện IF",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Quy tắc viết hàm IF và quy tắc thực hiện hàm IF."
+              "name": "Quy tắc viết hàm IF và quy tắc thực hiện hàm IF.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hàm IF trong một số tình huống đơn giản."
+              "name": "Hàm IF trong một số tình huống đơn giản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -211,13 +246,16 @@
           "name": "Bài 3: Hàm điều kiện IF (tiếp theo)",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Quy tắc viết nhiều hàm IF lồng nhau."
+              "name": "Quy tắc viết nhiều hàm IF lồng nhau.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cách thực hiện và xác định được kết quả của công thức có nhiều hàm IF lồng nhau."
+              "name": "Cách thực hiện và xác định được kết quả của công thức có nhiều hàm IF lồng nhau.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -225,13 +263,16 @@
           "name": "Bài 4: Một số hàm thống kê có điều kiện",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cách sử dụng hàm COUNTIF để đếm dữ liệu có điều kiện."
+              "name": "Cách sử dụng hàm COUNTIF để đếm dữ liệu có điều kiện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cách sử dụng hàm SUMIF, AVERAGEIF để tính toán có điều kiện."
+              "name": "Cách sử dụng hàm SUMIF, AVERAGEIF để tính toán có điều kiện.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -239,16 +280,20 @@
           "name": "Bài 5: Thực hành tổng hợp",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ:"
+              "name": "Trong bài học này, HS sẽ:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thiết lập được điều kiện để xác thực dữ liệu, nhập dữ liệu phù hợp và thực hiện tính toán được."
+              "name": "Thiết lập được điều kiện để xác thực dữ liệu, nhập dữ liệu phù hợp và thực hiện tính toán được.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được một số hàm thống kê có điều kiện để tổng hợp dữ liệu."
+              "name": "Sử dụng được một số hàm thống kê có điều kiện để tổng hợp dữ liệu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được thao tác lọc, sắp xếp và tạo biểu đồ."
+              "name": "Thực hiện được thao tác lọc, sắp xếp và tạo biểu đồ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -256,7 +301,8 @@
           "name": "Dự án học tập",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Dự án học tập."
+              "name": "Ôn tập và vận dụng nội dung: Dự án học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -264,7 +310,8 @@
           "name": "E4: Làm quen với phần mềm video",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: E4: Làm quen với phần mềm video."
+              "name": "Ôn tập và vận dụng nội dung: E4: Làm quen với phần mềm video.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -272,13 +319,16 @@
           "name": "Bài 1: Giới thiệu phần mềm làm video",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được một số ứng dụng phổ biến của video."
+              "name": "Nêu được một số ứng dụng phổ biến của video.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được một số cách tạo video, các chức năng cơ bản của phần mềm làm video."
+              "name": "Nêu được một số cách tạo video, các chức năng cơ bản của phần mềm làm video.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -286,13 +336,16 @@
           "name": "Bài 2: Thực hành làm quen với phần mềm Video Editor",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được các thành phần trong giao diện của phần mềm Video Editor."
+              "name": "Nhận biết được các thành phần trong giao diện của phần mềm Video Editor.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu thực hiện được một số thao tác cơ bản với phần mềm Video Editor: tạo dự án, thêm tư liệu vào dự án, xem và xuất video."
+              "name": "Bước đầu thực hiện được một số thao tác cơ bản với phần mềm Video Editor: tạo dự án, thêm tư liệu vào dự án, xem và xuất video.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -300,10 +353,12 @@
           "name": "Bài 3: Biên tập hình ảnh",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu chỉnh được phần hình ảnh của video: thêm, xoá bớt hình ảnh, thay đổi thứ tự, hiệu chỉnh kích thước và thời gian xuất hiện."
+              "name": "Hiểu chỉnh được phần hình ảnh của video: thêm, xoá bớt hình ảnh, thay đổi thứ tự, hiệu chỉnh kích thước và thời gian xuất hiện.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -311,13 +366,16 @@
           "name": "Bài 4: Biên tập âm thanh",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thêm được nhạc nền cho video."
+              "name": "Thêm được nhạc nền cho video.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Điều chỉnh được âm thanh trong video."
+              "name": "Điều chỉnh được âm thanh trong video.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -325,13 +383,16 @@
           "name": "Bài 5: Biên tập đoạn video trong bảng phân cảnh",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cắt và xoá được một phần video trong bảng phân cảnh."
+              "name": "Cắt và xoá được một phần video trong bảng phân cảnh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Điều chỉnh được âm lượng và tốc độ phát video trong bảng phân cảnh."
+              "name": "Điều chỉnh được âm lượng và tốc độ phát video trong bảng phân cảnh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -339,10 +400,12 @@
           "name": "Bài 6: Thực hành biên tập video",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo và biên tập được một video đơn giản."
+              "name": "Tạo và biên tập được một video đơn giản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -350,10 +413,12 @@
           "name": "Bài 7: Thực hành thêm hiệu ứng cho video",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thêm được hiệu ứng cho các hình ảnh/video: hiệu ứng chuyển động, hiệu ứng 3D, bộ lọc màu."
+              "name": "Thêm được hiệu ứng cho các hình ảnh/video: hiệu ứng chuyển động, hiệu ứng 3D, bộ lọc màu.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -361,13 +426,16 @@
           "name": "Bài 8: Thêm tiêu đề, phụ đề cho video",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thêm được tiêu đề và phụ đề cho video."
+              "name": "Thêm được tiêu đề và phụ đề cho video.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sửa được định dạng, hiệu ứng của tiêu đề và phụ đề."
+              "name": "Sửa được định dạng, hiệu ứng của tiêu đề và phụ đề.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -375,10 +443,12 @@
           "name": "Bài 9: Thực hành tổng hợp",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng phần mềm Video Editor để tạo được video hoàn chỉnh đáp ứng nhu cầu cuộc sống của cá nhân, gia đình, trường học, địa phương."
+              "name": "Sử dụng phần mềm Video Editor để tạo được video hoàn chỉnh đáp ứng nhu cầu cuộc sống của cá nhân, gia đình, trường học, địa phương.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -391,16 +461,20 @@
           "name": "Bài 1: Các bước giải bài toán bằng máy tính",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được quá trình giải quyết vấn đề và giải thích được trong quy trình đó có những bước (những vấn đề nhỏ hơn) có thể chuyển giao cho máy tính thực hiện, nêu được ví dụ minh hoạ."
+              "name": "Trình bày được quá trình giải quyết vấn đề và giải thích được trong quy trình đó có những bước (những vấn đề nhỏ hơn) có thể chuyển giao cho máy tính thực hiện, nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được khái niệm bài toán trong tin học, nêu được ví dụ minh hoạ."
+              "name": "Giải thích được khái niệm bài toán trong tin học, nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Bước đầu nêu được quy trình con người giao bài toán cho máy tính giải quyết."
+              "name": "Bước đầu nêu được quy trình con người giao bài toán cho máy tính giải quyết.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -408,13 +482,16 @@
           "name": "Bài 2: Thực hành xác định bài toán và tìm thuật toán",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mô tả được giải pháp giải quyết vấn đề dưới dạng thuật toán."
+              "name": "Mô tả được giải pháp giải quyết vấn đề dưới dạng thuật toán.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng được cấu trúc tuần tự, rẽ nhánh, lặp."
+              "name": "Sử dụng được cấu trúc tuần tự, rẽ nhánh, lặp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -422,13 +499,16 @@
           "name": "Bài 3: Thực hành tạo và chạy thử chương trình",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được chương trình là bản mô tả thuật toán bằng ngôn ngữ mà máy tính có thể \"hiểu” và thực hiện."
+              "name": "Giải thích được chương trình là bản mô tả thuật toán bằng ngôn ngữ mà máy tính có thể \"hiểu” và thực hiện.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chạy thử được chương trình và có thể sửa lỗi hoặc điều chỉnh để có được chương trình tốt hơn."
+              "name": "Chạy thử được chương trình và có thể sửa lỗi hoặc điều chỉnh để có được chương trình tốt hơn.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -436,10 +516,12 @@
           "name": "Bài 4: Dùng máy tính để giải quyết bài toán",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được quy trình con người giao bài toán cho máy tính giải quyết."
+              "name": "Nêu được quy trình con người giao bài toán cho máy tính giải quyết.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -452,16 +534,20 @@
           "name": "Bài 1: Nhóm nghề Phân tích và phát triển phần mềm và các ứng dụng",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được công việc đặc thù và sản phẩm chính của người làm trong nhóm nghề Phát triển phần mềm."
+              "name": "Trình bày được công việc đặc thù và sản phẩm chính của người làm trong nhóm nghề Phát triển phần mềm.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được đặc trưng cơ bản của nhóm nghề thuộc định hướng Khoa học máy tính."
+              "name": "Nhận biết được đặc trưng cơ bản của nhóm nghề thuộc định hướng Khoa học máy tính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được cả nam và nữ đều có thể thích hợp với nhóm nghề Phát triển phần mềm."
+              "name": "Giải thích được cả nam và nữ đều có thể thích hợp với nhóm nghề Phát triển phần mềm.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -469,16 +555,20 @@
           "name": "Bài 2: Nhóm nghề Đa phương tiện và nhóm nghề Vận hành hệ thống thông tin",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được công việc đặc thù và sản phẩm chính của người làm trong nhóm nghề Đa phương tiện và nhóm nghề Vận hành hệ thống thông tin."
+              "name": "Trình bày được công việc đặc thù và sản phẩm chính của người làm trong nhóm nghề Đa phương tiện và nhóm nghề Vận hành hệ thống thông tin.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được đặc trưng cơ bản của nhóm nghề Đa phương tiện (thuộc định hướng Tin học ứng dụng) và nhóm nghề Vận hành hệ thống thông tin (thuộc định hướng Khoa học máy tính)."
+              "name": "Nhận biết được đặc trưng cơ bản của nhóm nghề Đa phương tiện (thuộc định hướng Tin học ứng dụng) và nhóm nghề Vận hành hệ thống thông tin (thuộc định hướng Khoa học máy tính).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được cả nam và nữ đều có thể thích hợp với nhóm nghề Đa phương tiện và nhóm nghề Vận hành hệ thống thông tin."
+              "name": "Giải thích được cả nam và nữ đều có thể thích hợp với nhóm nghề Đa phương tiện và nhóm nghề Vận hành hệ thống thông tin.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -486,16 +576,20 @@
           "name": "Bài 3: Thực hành tìm hiểu thông tin về các nhóm nghề",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:"
+              "name": "Trong bài học này, HS sẽ tìm hiểu:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tìm hiểu được (thông qua Internet và những kênh thông tin khác) công việc ở một số doanh nghiệp, công ty có sử dụng nhân lực thuộc nhóm nghề Phát triển phần mềm, Đa phương tiện, Vận hành hệ thống thông tin."
+              "name": "Tìm hiểu được (thông qua Internet và những kênh thông tin khác) công việc ở một số doanh nghiệp, công ty có sử dụng nhân lực thuộc nhóm nghề Phát triển phần mềm, Đa phương tiện, Vận hành hệ thống thông tin.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu và giải thích được ý kiến cá nhân (thích hay không thích,...) về các nhóm nghề kể trên."
+              "name": "Nêu và giải thích được ý kiến cá nhân (thích hay không thích,...) về các nhóm nghề kể trên.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ví dụ minh hoạ cho việc cả nam và nữ đều có thể thích hợp với các ngành nghề trong lĩnh vực tin học."
+              "name": "Nêu được ví dụ minh hoạ cho việc cả nam và nữ đều có thể thích hợp với các ngành nghề trong lĩnh vực tin học.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

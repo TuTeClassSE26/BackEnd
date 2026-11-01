@@ -11,7 +11,8 @@
           "name": "Bài 1: Thông tin và quyết định",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh được học về thông tin và quyết định, ba dạng thông tin cơ bản: chữ, hình ảnh, âm thanh."
+              "name": "+ Trong bài học này học sinh được học về thông tin và quyết định, ba dạng thông tin cơ bản: chữ, hình ảnh, âm thanh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: Xử lí thông tin",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh được học về việc quá trình con người và máy móc xử lí thông tin như thế nào?"
+              "name": "+ Trong bài học này học sinh được học về việc quá trình con người và máy móc xử lí thông tin như thế nào?",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Bài 3: Máy tính và em",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh được học về hình dạng thường gặp của máy tính thông dụng cùng các bộ phận cơ bản và chức năng của các bộ phận cùng các quy tắc an toàn về điện."
+              "name": "+ Trong bài học này học sinh được học về hình dạng thường gặp của máy tính thông dụng cùng các bộ phận cơ bản và chức năng của các bộ phận cùng các quy tắc an toàn về điện.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -35,7 +38,8 @@
           "name": "Bài 4: Làm việc với máy tính",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh sẽ được học về cách để làm việc với máy tính một cách hợp lý."
+              "name": "+ Trong bài học này học sinh sẽ được học về cách để làm việc với máy tính một cách hợp lý.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -43,7 +47,8 @@
           "name": "Bài 5: Sử dụng bàn phím",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh sẽ được học về cách để sử dụng bàn phím một cách hợp lý và khoa học."
+              "name": "+ Trong bài học này học sinh sẽ được học về cách để sử dụng bàn phím một cách hợp lý và khoa học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -56,7 +61,8 @@
           "name": "Bài 6: Khám phá thông tin trên internet",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh sẽ được học về khám phá thông tin trên internet."
+              "name": "+ Trong bài học này học sinh sẽ được học về khám phá thông tin trên internet.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -69,7 +75,8 @@
           "name": "Bài 7: Sắp xếp để dễ tìm",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh sẽ được học về cách sắp xếp một cách hợp lý để dễ tìm kiếm."
+              "name": "+ Trong bài học này học sinh sẽ được học về cách sắp xếp một cách hợp lý để dễ tìm kiếm.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -77,7 +84,8 @@
           "name": "Bài 8: Sơ đồ hình cây. Tổ chức thông tin trong máy tính",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh sẽ được học về sơ đồ hình cây và cách tổ chức thông tin trong máy tính."
+              "name": "+ Trong bài học này học sinh sẽ được học về sơ đồ hình cây và cách tổ chức thông tin trong máy tính.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -85,7 +93,8 @@
           "name": "Bài 9: Thực hành với tệp và thư mục trong máy tính",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 9: Thực hành với tệp và thư mục trong máy tính."
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Thực hành với tệp và thư mục trong máy tính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -98,7 +107,8 @@
           "name": "Bài 10: Bảo vệ thông tin khi dùng máy tính",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh sẽ được học về cách bảo vệ thông tin khi dùng máy tính."
+              "name": "+ Trong bài học này học sinh sẽ được học về cách bảo vệ thông tin khi dùng máy tính.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -111,7 +121,8 @@
           "name": "Bài 11: Bài trình chiếu của em",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh được học về thao tác tạo tệp trình chiếu, thêm trang chiếu, lưu bài trình chiếu trong máy tính."
+              "name": "+ Trong bài học này học sinh được học về thao tác tạo tệp trình chiếu, thêm trang chiếu, lưu bài trình chiếu trong máy tính.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -119,7 +130,8 @@
           "name": "Bài 12: Tìm hiểu về thế giới tự nhiên",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh được tìm hiểu về thế giới tự nhiên thông qua phần mềm được cài đặt trong máy tính."
+              "name": "+ Trong bài học này học sinh được tìm hiểu về thế giới tự nhiên thông qua phần mềm được cài đặt trong máy tính.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -127,7 +139,8 @@
           "name": "Bài 13: Luyện tập sử dụng chuột",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh được học về cầm chuột đúng cách, thực hiện được các thao tác với chuột máy tính."
+              "name": "+ Trong bài học này học sinh được học về cầm chuột đúng cách, thực hiện được các thao tác với chuột máy tính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -140,7 +153,8 @@
           "name": "Bài 14: Em thực hiện công việc như thế nào",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh sẽ được học về cách để thực hiện công việc một cách hợp lý."
+              "name": "+ Trong bài học này học sinh sẽ được học về cách để thực hiện công việc một cách hợp lý.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -148,7 +162,8 @@
           "name": "Bài 15: Công việc được thực hiện theo điều kiện",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh sẽ được học về một việc có được thực hiện hay không tuỳ thuộc vào điều kiện."
+              "name": "+ Trong bài học này học sinh sẽ được học về một việc có được thực hiện hay không tuỳ thuộc vào điều kiện.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -156,7 +171,8 @@
           "name": "Bài 16: Công việc của em và sự trợ giúp của máy tính",
           "knowledge": [
             {
-              "name": "+ Trong bài học này học sinh sẽ được học về công việc được thực hiện nhờ sự trợ giúp của máy tính."
+              "name": "+ Trong bài học này học sinh sẽ được học về công việc được thực hiện nhờ sự trợ giúp của máy tính.",
+              "cognitiveLevel": null
             }
           ]
         }

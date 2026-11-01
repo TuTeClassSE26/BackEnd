@@ -11,22 +11,28 @@
           "name": "Bài 1: Bé Mai đã lớn",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn một việc nhà mà em đã làm; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh hoạ."
+              "name": "Nói được với bạn một việc nhà mà em đã làm; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh hoạ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dâu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Những việc nhà Mai đã làm giúp em lớn hơn trong mắt bố mẹ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dâu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Những việc nhà Mai đã làm giúp em lớn hơn trong mắt bố mẹ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ A hoa và câu ứng dụng."
+              "name": "Viết đúng chữ A hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu làm quen với các khái niệm từ ngữ và câu; tìm và đặt được câu với từ ngữ chỉ sự vật, hoạt động."
+              "name": "Bước đầu làm quen với các khái niệm từ ngữ và câu; tìm và đặt được câu với từ ngữ chỉ sự vật, hoạt động.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chia sẻ được với bạn cảm xúc của em sau khi làm việc nhà."
+              "name": "Chia sẻ được với bạn cảm xúc của em sau khi làm việc nhà.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -34,17 +40,21 @@
           "name": "Bài 2: Thời gian biểu",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn những việc em làm trong một ngày, nêu được phóng đoán của bản thân về nội dưng bài qua tên bài và tranh minh hoạ."
+              "name": "Nói được với bạn những việc em làm trong một ngày, nêu được phóng đoán của bản thân về nội dưng bài qua tên bài và tranh minh hoạ.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu nội dung bài đọc: Thời gian biểu giúp em có thể thực hiện các công việc trong ngày một cách hợp lí, khoa học, biết liên hệ bản thân: lập thời gian biểu đề thực hiện các công việc…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu nội dung bài đọc: Thời gian biểu giúp em có thể thực hiện các công việc trong ngày một cách hợp lí, khoa học, biết liên hệ bản thân: lập thời gian biểu đề thực hiện các công việc trong ngày."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu nội dung bài đọc: Thời gian biểu giúp em có thể thực hiện các công việc trong ngày một cách hợp lí, khoa học, biết liên hệ bản thân: lập thời gian biểu đề thực hiện các công việc trong ngày.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe - viết đúng đoạn văn; làm quen với tên gọi của một số chữ cái; phân biệt c⁄k."
+              "name": "Nghe - viết đúng đoạn văn; làm quen với tên gọi của một số chữ cái; phân biệt c⁄k.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -57,17 +67,21 @@
           "name": "Bài 3: Ngày hôm qua đâu rồi?",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết xem lịch và nói được ích lợi của lịch; nêu được phỏng đoản của bản thân về nội dung bài qua tên bài và tranh minh hoạ."
+              "name": "Biết xem lịch và nói được ích lợi của lịch; nêu được phỏng đoản của bản thân về nội dung bài qua tên bài và tranh minh hoạ.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Chúng ta cần làm những việc có ích để không lãng phí thời gian, biết liên hệ bản thân: chăm c…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Chúng ta cần làm những việc có ích để không lãng phí thời gian, biết liên hệ bản thân: chăm chỉ học hành, không để lãng phí thời gian, tìm được 3 - 5 từ ngữ chỉ sự vật, hoạt động có trong bài thơ."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Chúng ta cần làm những việc có ích để không lãng phí thời gian, biết liên hệ bản thân: chăm chỉ học hành, không để lãng phí thời gian, tìm được 3 - 5 từ ngữ chỉ sự vật, hoạt động có trong bài thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ Ă, Â hoa và câu ứng dụng."
+              "name": "Viết đúng chữ Ă, Â hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -75,22 +89,28 @@
           "name": "Bài 4: Út Tin",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được những điểm đáng yêu ở một người bạn của em; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh hoạ."
+              "name": "Nói được những điểm đáng yêu ở một người bạn của em; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh hoạ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Nét đáng yêu của Út Tín san khi cắt tóc; biết liên hệ bản thân: tôn trọng nét đáng yêu của mỗi người, giữ gìn những nét đẹp đáng yêu."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Nét đáng yêu của Út Tín san khi cắt tóc; biết liên hệ bản thân: tôn trọng nét đáng yêu của mỗi người, giữ gìn những nét đẹp đáng yêu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhìn - viết đúng đoạn thơ; làm quen với tên gọi của một số chữ cái; phân biệt g/gh."
+              "name": "Nhìn - viết đúng đoạn thơ; làm quen với tên gọi của một số chữ cái; phân biệt g/gh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mở rộng được vốn từ về trẻ em (từ ngữ có tiếng sách, học); đặt được câu với từ ngữ tìm được."
+              "name": "Mở rộng được vốn từ về trẻ em (từ ngữ có tiếng sách, học); đặt được câu với từ ngữ tìm được.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nghe - kể được từng đoạn của câu chuyện Thử tài theo tranh và câu gợi ý; kể lại được toàn bộ câu chuyện."
+              "name": "Nghe - kể được từng đoạn của câu chuyện Thử tài theo tranh và câu gợi ý; kể lại được toàn bộ câu chuyện.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -103,20 +123,25 @@
           "name": "Bài 1: Tóc xoăn và tóc thẳng",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ những điều em yêu thích ở mỗi bạn trong nhóm; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Chia sẻ những điều em yêu thích ở mỗi bạn trong nhóm; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài học: Mỗi người có đặc điểm riêng đáng yêu; biết liên hệ bản thân: tôn trọng nét riêng của bạn, rèn luyện…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài học: Mỗi người có đặc điểm riêng đáng yêu; biết liên hệ bản thân: tôn trọng nét riêng của bạn, rèn luyện để nét riêng của mình đáng yêu hơn; biết thể hiện tình cảm tôn trọng, quý mến bạn qua việc thực hiện vẽ bạn và đặt tên cho bức vẽ."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài học: Mỗi người có đặc điểm riêng đáng yêu; biết liên hệ bản thân: tôn trọng nét riêng của bạn, rèn luyện để nét riêng của mình đáng yêu hơn; biết thể hiện tình cảm tôn trọng, quý mến bạn qua việc thực hiện vẽ bạn và đặt tên cho bức vẽ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ B hoa và câu ứng dụng."
+              "name": "Viết đúng chữ B hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đặt được tên cho các kiểu tóc và nói về kiểu tóc và nói về kiểu tóc em thích."
+              "name": "Đặt được tên cho các kiểu tóc và nói về kiểu tóc và nói về kiểu tóc em thích.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -124,32 +149,41 @@
           "name": "Bài 2: Làm việc thật là vui",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được những việc em thích làm; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Nói được những việc em thích làm; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu nội dung bài đọc: Xung quanh ta, mọi người, mọi vật đều làm việc. Công việc đem lại niềm vui cho mọi người, mọi vật; biết liên hệ bản thân: chăm chỉ học tập, rèm luyện sẽ có niềm…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu nội dung bài đọc: Xung quanh ta, mọi người, mọi vật đều làm việc. Công việc đem lại niềm vui cho mọi người, mọi vật; biết liên hệ bản thân: chăm chỉ học tập, rèm luyện sẽ có niềm vui."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu nội dung bài đọc: Xung quanh ta, mọi người, mọi vật đều làm việc. Công việc đem lại niềm vui cho mọi người, mọi vật; biết liên hệ bản thân: chăm chỉ học tập, rèm luyện sẽ có niềm vui.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn văn; làm quen với tên gọi một số chữ cái; phân biệt s/x, en/eng."
+              "name": "Nghe – viết đúng đoạn văn; làm quen với tên gọi một số chữ cái; phân biệt s/x, en/eng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chọn đúng từ ngữ phù hợp điền vào chỗ trống đề hoàn chỉnh đoạn văn."
+              "name": "Chọn đúng từ ngữ phù hợp điền vào chỗ trống đề hoàn chỉnh đoạn văn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói và đáp được lời khen ngợi, chúc mừng."
+              "name": "Nói và đáp được lời khen ngợi, chúc mừng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói, viết được lời cảm ơn."
+              "name": "Nói, viết được lời cảm ơn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chia sẻ được một bài thơ đã đọc về trẻ em."
+              "name": "Chia sẻ được một bài thơ đã đọc về trẻ em.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đặt được tên cho một bức tranh tự vẽ."
+              "name": "Đặt được tên cho một bức tranh tự vẽ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -162,17 +196,21 @@
           "name": "Bài 3: Những cái tên",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn tên của em; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Nói được với bạn tên của em; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Mỗi cái tên đều có ý nghĩa, gửi gắm những điều đẹp đẽ mẹ cha mong ước cho em; biết liên hệ bản thân: chăm chỉ rèn luyện để xứng với tên mình - mong ước mà…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Mỗi cái tên đều có ý nghĩa, gửi gắm những điều đẹp đẽ mẹ cha mong ước cho em; biết liên hệ bản thân: chăm chỉ rèn luyện để xứng với tên mình - mong ước mà cha mẹ gửi gắm; biết viết tên riêng đúng chính tả và trang trí bảng tên của mình."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Mỗi cái tên đều có ý nghĩa, gửi gắm những điều đẹp đẽ mẹ cha mong ước cho em; biết liên hệ bản thân: chăm chỉ rèn luyện để xứng với tên mình - mong ước mà cha mẹ gửi gắm; biết viết tên riêng đúng chính tả và trang trí bảng tên của mình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ C hoa và câu ứng dụng."
+              "name": "Viết đúng chữ C hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -180,31 +218,40 @@
           "name": "Bài 4: Cô Gió",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được về lợi ích của gió đối với người và vật; nêu được phỏng đoán của bản thân về nội dung qua tên bài và tranh minh họa."
+              "name": "Nói được về lợi ích của gió đối với người và vật; nêu được phỏng đoán của bản thân về nội dung qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": ">Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Ai cũng yêu quý cô giáo vì cô luôn đi khắp đây đó để làm những việc có ích; biết liên hệ bản thân: yên mến cuộc sống, luôn vui tươi và làm việc có ích."
+              "name": ">Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Ai cũng yêu quý cô giáo vì cô luôn đi khắp đây đó để làm những việc có ích; biết liên hệ bản thân: yên mến cuộc sống, luôn vui tươi và làm việc có ích.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nghe – viết đúng đoạn thơ; phân biệt ai/ay."
+              "name": "Nghe – viết đúng đoạn thơ; phân biệt ai/ay.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mở rộng được vốn từ về trẻ em (từ ngữ chỉ phẩm chất); đặt được câu với từ ngữ tìm được."
+              "name": "Mở rộng được vốn từ về trẻ em (từ ngữ chỉ phẩm chất); đặt được câu với từ ngữ tìm được.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nghe - kể được từng đoạn của câu chuyện Chuyện ở phố Cây Xanh theo tranh và câu gợi ý; kể lại được toàn bộ câu chuyện."
+              "name": "Nghe - kể được từng đoạn của câu chuyện Chuyện ở phố Cây Xanh theo tranh và câu gợi ý; kể lại được toàn bộ câu chuyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đặt được tên cho bức tranh em chọn."
+              "name": "Đặt được tên cho bức tranh em chọn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được một bài văn đã đọc về trẻ em."
+              "name": "Chia sẻ được một bài văn đã đọc về trẻ em.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được trò chơi Gió thổi để nói về những đặc điểm riêng, nét đáng yêu của các bạn trong lớp."
+              "name": "Thực hiện được trò chơi Gió thổi để nói về những đặc điểm riêng, nét đáng yêu của các bạn trong lớp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -217,20 +264,25 @@
           "name": "Bài 1: Bọ rùa tìm mẹ",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn các hình ảnh em thấy trong bức tranh, nêu được phỏng đoán của bản thân về nhân vật chính qua tên bài học, tên bài đọc và tranh minh họa."
+              "name": "Chia sẻ được với bạn các hình ảnh em thấy trong bức tranh, nêu được phỏng đoán của bản thân về nhân vật chính qua tên bài học, tên bài đọc và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lượt lời của các nhân vật, lời người dẫn chuyện; hiểu nội dung bài đọc: Mọi người cần quan tâm, chia sẻ, yêu thương giúp đỡ người khác; biết liên hệ bản thân: cần quan…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lượt lời của các nhân vật, lời người dẫn chuyện; hiểu nội dung bài đọc: Mọi người cần quan tâm, chia sẻ, yêu thương giúp đỡ người khác; biết liên hệ bản thân: cần quan tâm, giúp đỡ bạn bè; bước đầu biết đọc phân vai."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lượt lời của các nhân vật, lời người dẫn chuyện; hiểu nội dung bài đọc: Mọi người cần quan tâm, chia sẻ, yêu thương giúp đỡ người khác; biết liên hệ bản thân: cần quan tâm, giúp đỡ bạn bè; bước đầu biết đọc phân vai.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ D, Đ hoa và câu ứng dụng."
+              "name": "Viết đúng chữ D, Đ hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được trò chơi Tìm đường về nhà, nói được 1-2 câu có sử dụng từ ngữ tìm được trên đường về nhà của bọ rùa."
+              "name": "Thực hiện được trò chơi Tìm đường về nhà, nói được 1-2 câu có sử dụng từ ngữ tìm được trên đường về nhà của bọ rùa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -238,22 +290,28 @@
           "name": "Bài 2: Cánh đồng của bố",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được với bạn bè về gia đình mình, nêu được phỏng đoán về nội dung bài qua tên bài đọc và tranh minh họa."
+              "name": "Giới thiệu được với bạn bè về gia đình mình, nêu được phỏng đoán về nội dung bài qua tên bài đọc và tranh minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: tình cảm yêu thương, trìu mến vô bờ của bố dành cho con; biết liên hệ bản thân: yêu quý, kính trọng, biết ơn bố."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: tình cảm yêu thương, trìu mến vô bờ của bố dành cho con; biết liên hệ bản thân: yêu quý, kính trọng, biết ơn bố.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn văn; phân biệt ng/ngh, l/n, hỏi/ngã."
+              "name": "Nghe – viết đúng đoạn văn; phân biệt ng/ngh, l/n, hỏi/ngã.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được một truyện đã đọc về gia đình."
+              "name": "Chia sẻ được một truyện đã đọc về gia đình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nói được 1-2 câu thể hiện tình cảm với bố mẹ hoặc người thân."
+              "name": "Nói được 1-2 câu thể hiện tình cảm với bố mẹ hoặc người thân.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -266,20 +324,25 @@
           "name": "Bài 3: Mẹ",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được việc người thân thường làm để chăm sóc em; nêu được phỏng đoán của bản thân về nội dung bài thơ qua tên bài và tranh minh họa."
+              "name": "Nói được việc người thân thường làm để chăm sóc em; nêu được phỏng đoán của bản thân về nội dung bài thơ qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài thơ, ngắt nghỉ đúng nhịp, dấu câu, dòng thơ; đúng logic ngữ nghĩa; hiểu được nội dung bài thơ: Nỗi vất vả, cực nhọc khi nuôi con và tình yêu thương vô bờ bến của mẹ dành cho con; biết liên hệ với bản thân: biết ơn, kính yêu mẹ; học th…",
-              "requirement": "Đọc trôi chảy bài thơ, ngắt nghỉ đúng nhịp, dấu câu, dòng thơ; đúng logic ngữ nghĩa; hiểu được nội dung bài thơ: Nỗi vất vả, cực nhọc khi nuôi con và tình yêu thương vô bờ bến của mẹ dành cho con; biết liên hệ với bản thân: biết ơn, kính yêu mẹ; học thuộc lòng 6 dòng thơ cuối; nói được 1-2 câu về mẹ, người thân theo mẫu."
+              "requirement": "Đọc trôi chảy bài thơ, ngắt nghỉ đúng nhịp, dấu câu, dòng thơ; đúng logic ngữ nghĩa; hiểu được nội dung bài thơ: Nỗi vất vả, cực nhọc khi nuôi con và tình yêu thương vô bờ bến của mẹ dành cho con; biết liên hệ với bản thân: biết ơn, kính yêu mẹ; học thuộc lòng 6 dòng thơ cuối; nói được 1-2 câu về mẹ, người thân theo mẫu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ E, Ê hoa và câu ứng dụng."
+              "name": "Viết đúng chữ E, Ê hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được trò chơi Bàn tay diệu kì theo lệnh của quản trò; nói được 1-2 câu điều mình thích nhất ở trò chơi."
+              "name": "Thực hiện được trò chơi Bàn tay diệu kì theo lệnh của quản trò; nói được 1-2 câu điều mình thích nhất ở trò chơi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -287,28 +350,36 @@
           "name": "Bài 4: Con lợn đất",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ với bạn cách em đã làm để thực hiện tiết kiệm; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Chia sẻ với bạn cách em đã làm để thực hiện tiết kiệm; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Lời khuyên về cách tiết kiệm tiền và sử dụng tiền tiết kiệm qua bài văn tả con lợn đất của nhân vật – bạn nhỏ trong bài văn; biết liên hệ bản thân: biết tiết kiệm."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Lời khuyên về cách tiết kiệm tiền và sử dụng tiền tiết kiệm qua bài văn tả con lợn đất của nhân vật – bạn nhỏ trong bài văn; biết liên hệ bản thân: biết tiết kiệm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhìn viết đúng đoạn thơ; phân biệt đúng c/k, iu/ưu, d/v."
+              "name": "Nhìn viết đúng đoạn thơ; phân biệt đúng c/k, iu/ưu, d/v.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nghe kể từng đoạn của câu chuyện Sự tích hoa cúc trắng theo tranh và câu hỏi gợi ý; kể lại được toàn bộ câu chuyện."
+              "name": "Nghe kể từng đoạn của câu chuyện Sự tích hoa cúc trắng theo tranh và câu hỏi gợi ý; kể lại được toàn bộ câu chuyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đặt được tên cho bức tranh."
+              "name": "Đặt được tên cho bức tranh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được một bài đã đọc về gia đình."
+              "name": "Chia sẻ được một bài đã đọc về gia đình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vẽ được con lợn đất và nói về bức vẽ của em."
+              "name": "Vẽ được con lợn đất và nói về bức vẽ của em.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -321,17 +392,21 @@
           "name": "Bài 1: Cô chủ nhà tí hon",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ghép được chữ cái và thêm dấu thanh (nếu cần) thành từ ngữ chỉ người trong gia đình, nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Ghép được chữ cái và thêm dấu thanh (nếu cần) thành từ ngữ chỉ người trong gia đình, nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Tình cảm yêu thương ông ngoại dành cho bạn nhỏ thể hiện qua những bài học đơn giản trong cuộc sống…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Tình cảm yêu thương ông ngoại dành cho bạn nhỏ thể hiện qua những bài học đơn giản trong cuộc sống hàng ngày; biết liên hệ bản thân: yêu thương, kính trọng, biết ơn ông bà, bố mẹ; kể được một số việc làm thể hiện sự kính trọng, lễ phép với ông bà, cha mẹ."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Tình cảm yêu thương ông ngoại dành cho bạn nhỏ thể hiện qua những bài học đơn giản trong cuộc sống hàng ngày; biết liên hệ bản thân: yêu thương, kính trọng, biết ơn ông bà, bố mẹ; kể được một số việc làm thể hiện sự kính trọng, lễ phép với ông bà, cha mẹ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết chữ G hoa và câu ứng dụng."
+              "name": "Viết chữ G hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -339,28 +414,36 @@
           "name": "Bài 2: Bưu thiếp",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn những điều mà em thấy trong tấm bưu thiếp; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Nói được với bạn những điều mà em thấy trong tấm bưu thiếp; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Công dụng của bưu thiếp và cách làm bưu thiếp; liên hệ bản thân: sẽ học làm bưu thiếp, làm thiệp chúc mừng bạn bè, người thân."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Công dụng của bưu thiếp và cách làm bưu thiếp; liên hệ bản thân: sẽ học làm bưu thiếp, làm thiệp chúc mừng bạn bè, người thân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhìn – viết đúng đoạn văn; phân biết ng/ngh, iu/ưu, g/r."
+              "name": "Nhìn – viết đúng đoạn văn; phân biết ng/ngh, iu/ưu, g/r.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói và đáp được lời chào."
+              "name": "Nói và đáp được lời chào.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Viết được lời xin lỗi."
+              "name": "Viết được lời xin lỗi.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chia sẻ được một bài thơ đã đọc về gia đình."
+              "name": "Chia sẻ được một bài thơ đã đọc về gia đình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chia sẻ được với bạn về những điều em sẽ viết trong bưu thiếp tặng người thân."
+              "name": "Chia sẻ được với bạn về những điều em sẽ viết trong bưu thiếp tặng người thân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -373,17 +456,21 @@
           "name": "Bài 3: Bà nội, bà ngoại",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được một vài điều em biết về ông bà, người thân; nêu được phỏng đoán của bản thân về nội dung bài quan tên bài và tranh minh họa."
+              "name": "Nói được một vài điều em biết về ông bà, người thân; nêu được phỏng đoán của bản thân về nội dung bài quan tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng ngữ nghĩa; hiểu nội dung bài đọc: Tình cảm yêu thương, quý mến của bạn nhỏ đối với bà nội, bà ngoại và tình cảm của bà nội, bà ngoại với bạn nhỏ; biết liên hệ bản thân: yêu quý, kính trọng, biết…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng ngữ nghĩa; hiểu nội dung bài đọc: Tình cảm yêu thương, quý mến của bạn nhỏ đối với bà nội, bà ngoại và tình cảm của bà nội, bà ngoại với bạn nhỏ; biết liên hệ bản thân: yêu quý, kính trọng, biết ơn ông bà; kể được một số việc làm mà người thân đã chăm sóc em, giúp đỡ em và một số việc em làm để giúp đỡ, chăm sóc người thân."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng ngữ nghĩa; hiểu nội dung bài đọc: Tình cảm yêu thương, quý mến của bạn nhỏ đối với bà nội, bà ngoại và tình cảm của bà nội, bà ngoại với bạn nhỏ; biết liên hệ bản thân: yêu quý, kính trọng, biết ơn ông bà; kể được một số việc làm mà người thân đã chăm sóc em, giúp đỡ em và một số việc em làm để giúp đỡ, chăm sóc người thân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ H hoa và câu ứng dụng."
+              "name": "Viết đúng chữ H hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -391,28 +478,36 @@
           "name": "Bài 4: Bà tôi",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trao đổi được với bạn những điều em thấy trong bức tranh; nêu được phỏng đoán của bản thân về nội dung qua tên bài và tranh minh họa."
+              "name": "Trao đổi được với bạn những điều em thấy trong bức tranh; nêu được phỏng đoán của bản thân về nội dung qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Tình cảm, sự quan tâm, chăm sóc của bà đối với cháu qua những việc làm quen thuộc mỗi ngày; biết lên hệ: quý trọng, kính yêu ông bà."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Tình cảm, sự quan tâm, chăm sóc của bà đối với cháu qua những việc làm quen thuộc mỗi ngày; biết lên hệ: quý trọng, kính yêu ông bà.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn văn; viết tên người thân theo thứ tự bảng chữ cái; phân biệt l/n, uôn/uông."
+              "name": "Nghe – viết đúng đoạn văn; viết tên người thân theo thứ tự bảng chữ cái; phân biệt l/n, uôn/uông.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được 1-2 câu về nội dung từng tranh trong câu chuyện Những quả đào; kể được từng đoạn của câu chuyện theo tranh và câu gợi ý; kể lại được toàn bộ câu chuyện."
+              "name": "Nói được 1-2 câu về nội dung từng tranh trong câu chuyện Những quả đào; kể được từng đoạn của câu chuyện theo tranh và câu gợi ý; kể lại được toàn bộ câu chuyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được bưu thiếp."
+              "name": "Viết được bưu thiếp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chia sẻ được một bài văn đã đọc về gia đình."
+              "name": "Chia sẻ được một bài văn đã đọc về gia đình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Hát được bài hát về ông bà, nói được 1-2 câu về bài hát."
+              "name": "Hát được bài hát về ông bà, nói được 1-2 câu về bài hát.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -425,13 +520,16 @@
           "name": "Ôn tập 1 Tập 1 trang 74, 75",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu đúng tên bài (văn bản truyện); đọc trôi chảy một đoạn trong bài và trả lời được câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi được với bạn về nhân vật mình thích."
+              "name": "Nêu đúng tên bài (văn bản truyện); đọc trôi chảy một đoạn trong bài và trả lời được câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi được với bạn về nhân vật mình thích.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng các chữ Â, B, C, Đ, Ê, G, H hoa và viết đúng tên địa danh."
+              "name": "Viết đúng các chữ Â, B, C, Đ, Ê, G, H hoa và viết đúng tên địa danh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -439,13 +537,16 @@
           "name": "Ôn tập 2 Tập 1 trang 75, 76, 77",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu đúng tên bài (văn bản thông tin); đọc trôi chảy một đoạn trong bài và trả lời được câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi được với bạn về một thông tin thú vị."
+              "name": "Nêu đúng tên bài (văn bản thông tin); đọc trôi chảy một đoạn trong bài và trả lời được câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi được với bạn về một thông tin thú vị.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe viết được đoạn trích của bài đồng dao; phân biệt được các trường hợp chính ta ng/ngh; ch/tr; dấu hỏi, dấu ngã."
+              "name": "Nghe viết được đoạn trích của bài đồng dao; phân biệt được các trường hợp chính ta ng/ngh; ch/tr; dấu hỏi, dấu ngã.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -453,13 +554,16 @@
           "name": "Ôn tập 3 Tập 1 trang 77, 78",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thay thế được hình ảnh bằng từ ngữ để hoàn chỉnh đoạn thơ, nêu tên bài đọc dựa vào đoạn thơ; đọc thuộc lòng một đoạn trong bài và trả lời được các câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi với bạn về hình ảnh mình thích."
+              "name": "Thay thế được hình ảnh bằng từ ngữ để hoàn chỉnh đoạn thơ, nêu tên bài đọc dựa vào đoạn thơ; đọc thuộc lòng một đoạn trong bài và trả lời được các câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi với bạn về hình ảnh mình thích.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được 1-2 câu về nội dung từng tranh của câu chuyện Vai diễn của Mít, kể từng đoạn của câu chuyện theo tranh và câu hỏi gợi ý; kể lại được toàn bộ câu chuyện."
+              "name": "Nói được 1-2 câu về nội dung từng tranh của câu chuyện Vai diễn của Mít, kể từng đoạn của câu chuyện theo tranh và câu hỏi gợi ý; kể lại được toàn bộ câu chuyện.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -467,14 +571,17 @@
           "name": "Ôn tập 4 Tập 1 trang 79",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
               "name": "Thay thế được hình ảnh bằng từ ngữ để hoàn chỉnh đoạn thơ, nêu tên bài đọc dựa vào đoạn thơ; đọc thuộc lòng một đoạn trong bài và trả lời được các câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi với bạn về đặc điểm của một người, vật có trong…",
-              "requirement": "Thay thế được hình ảnh bằng từ ngữ để hoàn chỉnh đoạn thơ, nêu tên bài đọc dựa vào đoạn thơ; đọc thuộc lòng một đoạn trong bài và trả lời được các câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi với bạn về đặc điểm của một người, vật có trong bài đọc."
+              "requirement": "Thay thế được hình ảnh bằng từ ngữ để hoàn chỉnh đoạn thơ, nêu tên bài đọc dựa vào đoạn thơ; đọc thuộc lòng một đoạn trong bài và trả lời được các câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi với bạn về đặc điểm của một người, vật có trong bài đọc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tìm được 3 từ ngữ cho từng loại: chỉ sự vật, hoạt động, đặc điểm; đặt được 1-2 câu có từ ngữ chỉ sự vật, hoạt động, đặc điểm; phân biệt được câu Ai là gì, Ai làm gì; đặt được 1-2 câu giới thiệu về một người thân và nói về hoạt động của người đó."
+              "name": "Tìm được 3 từ ngữ cho từng loại: chỉ sự vật, hoạt động, đặc điểm; đặt được 1-2 câu có từ ngữ chỉ sự vật, hoạt động, đặc điểm; phân biệt được câu Ai là gì, Ai làm gì; đặt được 1-2 câu giới thiệu về một người thân và nói về hoạt động của người đó.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -482,16 +589,20 @@
           "name": "Ôn tập 5 Tập 1 trang 80, 81",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc và trả lời các câu hỏi về nội dung bài Điều ước."
+              "name": "Đọc và trả lời các câu hỏi về nội dung bài Điều ước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Viết được bưu thiếp gửi người thân theo gợi ý."
+              "name": "Viết được bưu thiếp gửi người thân theo gợi ý.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chia sẻ được một truyện đã đọc theo gợi ý."
+              "name": "Chia sẻ được một truyện đã đọc theo gợi ý.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -504,20 +615,25 @@
           "name": "Bài 1: Cô chủ không biết quý tình bạn",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn về một con vật nuôi; nêu được phỏng đoán của bản thân về nội dung câu chuyện qua tên bài đọc và tranh minh họa."
+              "name": "Chia sẻ được với bạn về một con vật nuôi; nêu được phỏng đoán của bản thân về nội dung câu chuyện qua tên bài đọc và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Ai cũng cần phải biết quý trọng, giữ gìn tình bạn; biết liên hệ bản thân: cần biết quý trọng bạn bè, gi…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Ai cũng cần phải biết quý trọng, giữ gìn tình bạn; biết liên hệ bản thân: cần biết quý trọng bạn bè, giữ gìn tình bạn; giải được câu đố, tìm thêm được câu đố về vật nuôi/đồ vật trong nhà; nói được 1-2 câu về con vật."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Ai cũng cần phải biết quý trọng, giữ gìn tình bạn; biết liên hệ bản thân: cần biết quý trọng bạn bè, giữ gìn tình bạn; giải được câu đố, tìm thêm được câu đố về vật nuôi/đồ vật trong nhà; nói được 1-2 câu về con vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ I hoa và câu ứng dụng."
+              "name": "Viết đúng chữ I hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vẽ được con vật nuôi mà mình thích và nói được 1-2 câu về bức vẽ của mình."
+              "name": "Vẽ được con vật nuôi mà mình thích và nói được 1-2 câu về bức vẽ của mình.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -525,28 +641,36 @@
           "name": "Bài 2: Đồng hồ báo thức",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được một đồ vật trong nhà; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Giới thiệu được một đồ vật trong nhà; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Các bộ phận chính của chiếc đồng hồ báo thức và công dụng của nó; biết liên hệ bản thân: giữ gìn, bảo vệ đồ dùng; học hành, làm việc đúng giờ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Các bộ phận chính của chiếc đồng hồ báo thức và công dụng của nó; biết liên hệ bản thân: giữ gìn, bảo vệ đồ dùng; học hành, làm việc đúng giờ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn văn; phân biệt c/k, ay/ây, ác/ất."
+              "name": "Nghe – viết đúng đoạn văn; phân biệt c/k, ay/ây, ác/ất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói và đáp được lời xin lỗi, lời từ chối."
+              "name": "Nói và đáp được lời xin lỗi, lời từ chối.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được đồ vật quen thuộc."
+              "name": "Giới thiệu được đồ vật quen thuộc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chia sẻ được một truyện đã đọc về đồ vật hoặc con vật."
+              "name": "Chia sẻ được một truyện đã đọc về đồ vật hoặc con vật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chia sẻ được cách giữ gìn đồ vật trong nhà."
+              "name": "Chia sẻ được cách giữ gìn đồ vật trong nhà.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -559,20 +683,25 @@
           "name": "Bài 3: Đồ đạc trong nhà",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hát được bài hát có nhắc tên đồ vật, nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Hát được bài hát có nhắc tên đồ vật, nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Mọi đồ đạc trong nhà đều có ích lợi và gần gũi, thân quen với con người; biết liên hệ bản thân: cần yêu quý, bảo quản, giữ gìn mọi đồ vật; biết gọi tên mộ…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Mọi đồ đạc trong nhà đều có ích lợi và gần gũi, thân quen với con người; biết liên hệ bản thân: cần yêu quý, bảo quản, giữ gìn mọi đồ vật; biết gọi tên một số đồ dùng quen thuộc và nơi để đồ vật đó."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Mọi đồ đạc trong nhà đều có ích lợi và gần gũi, thân quen với con người; biết liên hệ bản thân: cần yêu quý, bảo quản, giữ gìn mọi đồ vật; biết gọi tên một số đồ dùng quen thuộc và nơi để đồ vật đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ hoa K và câu ứng dụng."
+              "name": "Viết đúng chữ hoa K và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được trò chơi tìm đường đi; nói được tên những đồ vật thấy trên đường đi."
+              "name": "Thực hiện được trò chơi tìm đường đi; nói được tên những đồ vật thấy trên đường đi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -580,29 +709,37 @@
           "name": "Bài 4: Cái bàn học của tôi",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn bè về cái bàn học của em; nêu được phỏng đoán của bản thân về nội dung qua tên bài và tranh minh họa."
+              "name": "Nói được với bạn bè về cái bàn học của em; nêu được phỏng đoán của bản thân về nội dung qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Hình dáng, công dụng của cái bàn học, tình cảm của bạn nhỏ đối với bàn học và bố mình; biết liên hệ bản thân: yêu quý, bảo quản, giữ gìn, sắp xếp bàn học gọn gà…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Hình dáng, công dụng của cái bàn học, tình cảm của bạn nhỏ đối với bàn học và bố mình; biết liên hệ bản thân: yêu quý, bảo quản, giữ gìn, sắp xếp bàn học gọn gàng, sạch sẽ, ngăn nắp."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Hình dáng, công dụng của cái bàn học, tình cảm của bạn nhỏ đối với bàn học và bố mình; biết liên hệ bản thân: yêu quý, bảo quản, giữ gìn, sắp xếp bàn học gọn gàng, sạch sẽ, ngăn nắp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn văn; phân biết c/k, r/d, ai/ay."
+              "name": "Nghe – viết đúng đoạn văn; phân biết c/k, r/d, ai/ay.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được 1-2 câu về nội dung từng tranh của câu chuyện Con chó nhà hàng xóm; kể được từng đoạn của câu chuyện theo tranh và từ ngữ gợi ý; kể lại được toàn bộ câu chuyện."
+              "name": "Nói được 1-2 câu về nội dung từng tranh của câu chuyện Con chó nhà hàng xóm; kể được từng đoạn của câu chuyện theo tranh và từ ngữ gợi ý; kể lại được toàn bộ câu chuyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giới thiệu được đồ vật quen thuộc."
+              "name": "Giới thiệu được đồ vật quen thuộc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chia sẻ được một bài đã đọc về đồ vật hoặc con vật."
+              "name": "Chia sẻ được một bài đã đọc về đồ vật hoặc con vật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được trò chơi Đi tìm kho báu, nói được về đồ vật có trong kho báu đã tìm."
+              "name": "Thực hiện được trò chơi Đi tìm kho báu, nói được về đồ vật có trong kho báu đã tìm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -615,20 +752,25 @@
           "name": "Bài 1: Bàn tay dịu dàng",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được việc làm của từng người trong tranh, dự đoán được cảm xúc của các nhân vật trong tranh."
+              "name": "Nêu được việc làm của từng người trong tranh, dự đoán được cảm xúc của các nhân vật trong tranh.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu được nội dung bài: Thái độ trìu mến, thương yêu học sinh và sự chia sẻ của thầy giáo đã động viên An, giúp bạn cố gắn…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu được nội dung bài: Thái độ trìu mến, thương yêu học sinh và sự chia sẻ của thầy giáo đã động viên An, giúp bạn cố gắng hơn trong học tập; biết liên hệ bản thân: cần biết chia sẻ, động viên, an ủi bạn bè khi bạn gặp chuyện buồn; viết được 1-2 câu động viên (chia buồn)."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu được nội dung bài: Thái độ trìu mến, thương yêu học sinh và sự chia sẻ của thầy giáo đã động viên An, giúp bạn cố gắng hơn trong học tập; biết liên hệ bản thân: cần biết chia sẻ, động viên, an ủi bạn bè khi bạn gặp chuyện buồn; viết được 1-2 câu động viên (chia buồn).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ L hoa và câu ứng dụng."
+              "name": "Viết đúng chữ L hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được trò chơi Bàn tay dịu dàng, nói một vài việc người thân chăm sóc em."
+              "name": "Thực hiện được trò chơi Bàn tay dịu dàng, nói một vài việc người thân chăm sóc em.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -636,29 +778,37 @@
           "name": "Bài 2: Danh sách tổ em",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được về các thành viên trong tổ em."
+              "name": "Giới thiệu được về các thành viên trong tổ em.",
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu được nội dung bài đọc: Danh sách tổ để biết thông tin về các thành viên và câu lạc bộ các bạn tham gia; biết liên hệ bản thân: hiểu biết thông tin về bạn bè để có thể chia sẻ, gi…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu được nội dung bài đọc: Danh sách tổ để biết thông tin về các thành viên và câu lạc bộ các bạn tham gia; biết liên hệ bản thân: hiểu biết thông tin về bạn bè để có thể chia sẻ, giúp đỡ nhau."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu được nội dung bài đọc: Danh sách tổ để biết thông tin về các thành viên và câu lạc bộ các bạn tham gia; biết liên hệ bản thân: hiểu biết thông tin về bạn bè để có thể chia sẻ, giúp đỡ nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn văn; luyện tập viết hoa tên người; phân biết ch/tr, ăc/ăt."
+              "name": "Nghe – viết đúng đoạn văn; luyện tập viết hoa tên người; phân biết ch/tr, ăc/ăt.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói và đáp được lời chia buồn, lời chào trước khi ra về."
+              "name": "Nói và đáp được lời chia buồn, lời chào trước khi ra về.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được đồ vật quen thuộc."
+              "name": "Giới thiệu được đồ vật quen thuộc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chia sẻ được một bài thơ đã đọc về trường học."
+              "name": "Chia sẻ được một bài thơ đã đọc về trường học.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Lập được danh sách nhóm hoặc tổ."
+              "name": "Lập được danh sách nhóm hoặc tổ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -671,20 +821,25 @@
           "name": "Bài 3: Yêu lắm trường ơi!",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ với bạn một trò chơi ở trường. Quan sát tranh, nêu phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Chia sẻ với bạn một trò chơi ở trường. Quan sát tranh, nêu phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": null
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu được nội dung bài đọc: Tình cảm yêu quý ngôi trường của bạn nhỏ; biết liên hệ bản thân: cần biết yêu quý ngôi trường của mình; nói viết được 1-2 câu thể hiện tình cảm yêu quý, bi…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu được nội dung bài đọc: Tình cảm yêu quý ngôi trường của bạn nhỏ; biết liên hệ bản thân: cần biết yêu quý ngôi trường của mình; nói viết được 1-2 câu thể hiện tình cảm yêu quý, biết ơn thầy cô và các cô bác làm việc ở trường."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu được nội dung bài đọc: Tình cảm yêu quý ngôi trường của bạn nhỏ; biết liên hệ bản thân: cần biết yêu quý ngôi trường của mình; nói viết được 1-2 câu thể hiện tình cảm yêu quý, biết ơn thầy cô và các cô bác làm việc ở trường.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ M hoa và câu ứng dụng."
+              "name": "Viết đúng chữ M hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hát được một bài hát về trường học và nói được 1-2 câu về bài hát."
+              "name": "Hát được một bài hát về trường học và nói được 1-2 câu về bài hát.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -692,29 +847,37 @@
           "name": "Bài 4: Góc nhỏ yêu thương",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được về nơi em thường đọc sách; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Giới thiệu được về nơi em thường đọc sách; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu được nội dung bài đọc: Thư viện xanh là thư viện ngoài trời, có nhiều góc đọc sách thú vị, là góc nhỏ yêu thương của các bạn học sinh trong trường; biết liên hệ bản thân: yêu quý…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu được nội dung bài đọc: Thư viện xanh là thư viện ngoài trời, có nhiều góc đọc sách thú vị, là góc nhỏ yêu thương của các bạn học sinh trong trường; biết liên hệ bản thân: yêu quý thư viện."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, hiểu được nội dung bài đọc: Thư viện xanh là thư viện ngoài trời, có nhiều góc đọc sách thú vị, là góc nhỏ yêu thương của các bạn học sinh trong trường; biết liên hệ bản thân: yêu quý thư viện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe - viết đúng đoạn văn; phân biệt g/gh, au/âu, ac/at."
+              "name": "Nghe - viết đúng đoạn văn; phân biệt g/gh, au/âu, ac/at.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nghe - kể từng đoạn của câu chuyện Loài chim học xây tổ theo tranh và từ ngữ gợi ý; kể lại được toàn bộ câu chuyện."
+              "name": "Nghe - kể từng đoạn của câu chuyện Loài chim học xây tổ theo tranh và từ ngữ gợi ý; kể lại được toàn bộ câu chuyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giới thiệu được đồ vật quen thuộc."
+              "name": "Giới thiệu được đồ vật quen thuộc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chia sẻ được một bài văn đã đọc về trường học."
+              "name": "Chia sẻ được một bài văn đã đọc về trường học.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trao đổi được về cách bảo quản sách."
+              "name": "Trao đổi được về cách bảo quản sách.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -727,23 +890,29 @@
           "name": "Bài 1: Chuyện của thước kẻ",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được với bạn một đồ dùng học tập mà em thích; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Giới thiệu được với bạn một đồ dùng học tập mà em thích; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu được nội dung bài đọc: Mỗi đồ vật đều có ích, không nên kiêu căng, chỉ nghĩ đến ích lợi của bản thân, coi thường ngườ…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu được nội dung bài đọc: Mỗi đồ vật đều có ích, không nên kiêu căng, chỉ nghĩ đến ích lợi của bản thân, coi thường người khác; biết liên hệ bản thân: không kiêu căng, tự phụ, biết quan tâm người khác. Biết đọc phân vai cùng bạn."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu được nội dung bài đọc: Mỗi đồ vật đều có ích, không nên kiêu căng, chỉ nghĩ đến ích lợi của bản thân, coi thường người khác; biết liên hệ bản thân: không kiêu căng, tự phụ, biết quan tâm người khác. Biết đọc phân vai cùng bạn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ N hoa và câu ứng dụng."
+              "name": "Viết đúng chữ N hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải được câu đố, tìm được từ ngữ chỉ đồ vật và màu sắc của nó; đặt và trả lời được câu hỏi Ai thế nào? theo mẫu."
+              "name": "Giải được câu đố, tìm được từ ngữ chỉ đồ vật và màu sắc của nó; đặt và trả lời được câu hỏi Ai thế nào? theo mẫu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vẽ được đồ dùng học tập, đặt được tên cho bức vẽ và giới thiệu được bức vẽ với người thân."
+              "name": "Vẽ được đồ dùng học tập, đặt được tên cho bức vẽ và giới thiệu được bức vẽ với người thân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -751,28 +920,36 @@
           "name": "Bài 2: Thời khóa biểu",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kể tên được các môn học em học ở lớp Hai; nêu được phỏng đoán của bản thân về nội dung bài học qua tên bài."
+              "name": "Kể tên được các môn học em học ở lớp Hai; nêu được phỏng đoán của bản thân về nội dung bài học qua tên bài.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc được thời khóa biểu theo hai cách, hiểu được nội dung bài đọc: Thời khóa biểu giúp em biết được các môn học trong ngày, trong tuần học; liên hệ bản thân: biết học và làm việc theo thời khóa biểu."
+              "name": "Đọc được thời khóa biểu theo hai cách, hiểu được nội dung bài đọc: Thời khóa biểu giúp em biết được các môn học trong ngày, trong tuần học; liên hệ bản thân: biết học và làm việc theo thời khóa biểu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn văn; phân biệt g/gh, ch/tr, ao/au."
+              "name": "Nghe – viết đúng đoạn văn; phân biệt g/gh, ch/tr, ao/au.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói và đáp được lời chào, nói được lời khuyên bảo."
+              "name": "Nói và đáp được lời chào, nói được lời khuyên bảo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tả được đồ vật quen thuộc."
+              "name": "Tả được đồ vật quen thuộc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được một truyện đã đọc về bạn bè."
+              "name": "Chia sẻ được một truyện đã đọc về bạn bè.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chia sẻ được với bạn cách em chuẩn bị sách vở hàng ngày, trang trí thời khóa biểu."
+              "name": "Chia sẻ được với bạn cách em chuẩn bị sách vở hàng ngày, trang trí thời khóa biểu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -785,20 +962,25 @@
           "name": "Bài 3: Khi trang sách mở ra",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn một điều thú vị em đọc được từ sách; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn một điều thú vị em đọc được từ sách; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, giọng đọc vui tươi, hồn nhiên, thể hiện cảm xúc thú vị khi đọc bài; hiểu được nội dung bài đọc: Sách là người bạn đem lại cho em những hiểu biết mới mẻ, thú vị; biết liên hệ bản thân:…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, giọng đọc vui tươi, hồn nhiên, thể hiện cảm xúc thú vị khi đọc bài; hiểu được nội dung bài đọc: Sách là người bạn đem lại cho em những hiểu biết mới mẻ, thú vị; biết liên hệ bản thân: yêu quý, giữ gìn, bảo quản sách, chăm đọc sách; nêu được nội dung về sách, báo theo mẫu."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, giọng đọc vui tươi, hồn nhiên, thể hiện cảm xúc thú vị khi đọc bài; hiểu được nội dung bài đọc: Sách là người bạn đem lại cho em những hiểu biết mới mẻ, thú vị; biết liên hệ bản thân: yêu quý, giữ gìn, bảo quản sách, chăm đọc sách; nêu được nội dung về sách, báo theo mẫu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ O hoa và câu ứng dụng."
+              "name": "Viết đúng chữ O hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trao đổi được về lợi ích của việc đọc sách."
+              "name": "Trao đổi được về lợi ích của việc đọc sách.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -806,28 +988,36 @@
           "name": "Bài 4: Bạn mới",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn những điều em học được ở các bạn trong lớp; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Nói được với bạn những điều em học được ở các bạn trong lớp; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Những điều thú vị khi được làm quen với những người bạn mới; biết liên hệ bản thân: quý mến, tôn trọng bạn bè."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Những điều thú vị khi được làm quen với những người bạn mới; biết liên hệ bản thân: quý mến, tôn trọng bạn bè.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn thơ; phân biệt g/gh, ay/ây, an/ang."
+              "name": "Nghe – viết đúng đoạn thơ; phân biệt g/gh, ay/ây, an/ang.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kể được truyện Chuyện của thước kẻ đã đọc và đặt được tên khác cho truyện."
+              "name": "Kể được truyện Chuyện của thước kẻ đã đọc và đặt được tên khác cho truyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tả được đồ vật quen thuộc."
+              "name": "Tả được đồ vật quen thuộc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ một bài thơ đã đọc về bạn bè."
+              "name": "Chia sẻ một bài thơ đã đọc về bạn bè.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được với bạn bè về trang phục em thích."
+              "name": "Giới thiệu được với bạn bè về trang phục em thích.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -840,20 +1030,25 @@
           "name": "Bài 1: Mẹ của Oanh",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn về công việc của một người thân trong gia đình; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn về công việc của một người thân trong gia đình; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, phân biệt được giọng đọc của nhân vật và lời người dẫn chuyện; hiểu được nội dung bài đọc: Người làm nghề nào cũng đáng quý; biết liên hệ bản thân: kính trọng, biết ơn người lao động;…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, phân biệt được giọng đọc của nhân vật và lời người dẫn chuyện; hiểu được nội dung bài đọc: Người làm nghề nào cũng đáng quý; biết liên hệ bản thân: kính trọng, biết ơn người lao động; giải được câu đố, nói được câu về nghề đã giải đố và tìm thêm được câu đố về nghề nghiệp."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, phân biệt được giọng đọc của nhân vật và lời người dẫn chuyện; hiểu được nội dung bài đọc: Người làm nghề nào cũng đáng quý; biết liên hệ bản thân: kính trọng, biết ơn người lao động; giải được câu đố, nói được câu về nghề đã giải đố và tìm thêm được câu đố về nghề nghiệp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ Ô, Ơ hoa và câu ứng dụng."
+              "name": "Viết đúng chữ Ô, Ơ hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được 1-2 câu về một người trong trường không làm công tác dạy học theo gợi ý."
+              "name": "Nói được 1-2 câu về một người trong trường không làm công tác dạy học theo gợi ý.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -861,28 +1056,36 @@
           "name": "Bài 2: sách",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn cách em tìm bài đọc trong một cuốn sách; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn cách em tìm bài đọc trong một cuốn sách; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Mục lục sách giúp em tìm được bài đọc một cách dễ dàng; biết liên hệ bản thân: chú ý cách tìm kiếm nhanh gọn, hiệu quả."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Mục lục sách giúp em tìm được bài đọc một cách dễ dàng; biết liên hệ bản thân: chú ý cách tìm kiếm nhanh gọn, hiệu quả.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn văn; phân biệt eo/oeo, d/r, ăc/ăt."
+              "name": "Nghe – viết đúng đoạn văn; phân biệt eo/oeo, d/r, ăc/ăt.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói và đáp được lời cảm ơn."
+              "name": "Nói và đáp được lời cảm ơn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tả được đồ vật quen thuộc."
+              "name": "Tả được đồ vật quen thuộc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được một bài thơ đã đọc về nghề nghiệp."
+              "name": "Chia sẻ được một bài thơ đã đọc về nghề nghiệp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nói được cách tìm một bài thơ và một truyện ở mục lục sách."
+              "name": "Nói được cách tìm một bài thơ và một truyện ở mục lục sách.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -895,19 +1098,24 @@
           "name": "Bài 3: Cô giáo lớp em",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trao đổi được với bạn về một vài công việc ở trường của thầy cô giáo lớp em; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Trao đổi được với bạn về một vài công việc ở trường của thầy cô giáo lớp em; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Cô giáo yêu thương và dạy em nhiều điều hay; biết liên hệ bản thân: yêu quý thầy cô, chăm chỉ học hành; viết được bưu thiếp chúc mừng/cảm ơn thầy cô giáo."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Cô giáo yêu thương và dạy em nhiều điều hay; biết liên hệ bản thân: yêu quý thầy cô, chăm chỉ học hành; viết được bưu thiếp chúc mừng/cảm ơn thầy cô giáo.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ P hoa và câu ứng dụng."
+              "name": "Viết đúng chữ P hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hát được bài hát về thầy cô giáo và nói được 1-2 câu về bài hát vừa hát."
+              "name": "Hát được bài hát về thầy cô giáo và nói được 1-2 câu về bài hát vừa hát.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -915,29 +1123,37 @@
           "name": "Bài 4: Người nặn tò he",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn một đồ chơi em thích; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn một đồ chơi em thích; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Đôi bàn tay khéo léo của bác Huấn đã tạo nên những món đồ chơi dân gian thật sinh động; biết liên hệ bản thân: kính trọng người lao động, yêu quý các sản p…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Đôi bàn tay khéo léo của bác Huấn đã tạo nên những món đồ chơi dân gian thật sinh động; biết liên hệ bản thân: kính trọng người lao động, yêu quý các sản phẩm họ làm ra."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Đôi bàn tay khéo léo của bác Huấn đã tạo nên những món đồ chơi dân gian thật sinh động; biết liên hệ bản thân: kính trọng người lao động, yêu quý các sản phẩm họ làm ra.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng đoạn văn; phân biệt ng/ngh, s/x, uôc/uôt."
+              "name": "Nghe – viết đúng đoạn văn; phân biệt ng/ngh, s/x, uôc/uôt.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kể lại được truyện Mẹ của Oanh đã đọc."
+              "name": "Kể lại được truyện Mẹ của Oanh đã đọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tả được đồ vật quen thuộc."
+              "name": "Tả được đồ vật quen thuộc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được một bài văn đã đọc về nghề nghiệp."
+              "name": "Chia sẻ được một bài văn đã đọc về nghề nghiệp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tham gia được trò chơi Đoán nghề nghiệp qua hoạt động."
+              "name": "Tham gia được trò chơi Đoán nghề nghiệp qua hoạt động.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -950,19 +1166,24 @@
           "name": "Ôn tập 1 trang 146, 147, 148",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc đúng và trả lời được các câu hỏi về nội dung bài đọc Những người giữ lửa trên biển."
+              "name": "Đọc đúng và trả lời được các câu hỏi về nội dung bài đọc Những người giữ lửa trên biển.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được các chữ I, K, L, M, N, P, Ơ hoa và viết đúng tên người."
+              "name": "Viết được các chữ I, K, L, M, N, P, Ơ hoa và viết đúng tên người.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết nói và đáp lời cảm ơn, lời khen ngợi."
+              "name": "Biết nói và đáp lời cảm ơn, lời khen ngợi.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chia sẻ được một bài đọc về người lao động."
+              "name": "Chia sẻ được một bài đọc về người lao động.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -970,16 +1191,20 @@
           "name": "Ôn tập 2 trang 148, 149, 150",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc đúng và trả lời được các câu hỏi về nội dung bài đọc Cán cửa nhớ bài."
+              "name": "Đọc đúng và trả lời được các câu hỏi về nội dung bài đọc Cán cửa nhớ bài.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết đúng hai khổ thơ; phân biệt được các trường hợp chính tả: c/k, g/gh, ng/ngh, im/iêm, an/ang, ch/tr, ui/uôi."
+              "name": "Nghe – viết đúng hai khổ thơ; phân biệt được các trường hợp chính tả: c/k, g/gh, ng/ngh, im/iêm, an/ang, ch/tr, ui/uôi.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Điền đúng dấu chấm, dấu chấm hỏi, dấu chấm than."
+              "name": "Điền đúng dấu chấm, dấu chấm hỏi, dấu chấm than.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -992,19 +1217,24 @@
           "name": "Bài 1: Khu vườn tuổi thơ",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn về một khu vườn em biết; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn về một khu vườn em biết; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Trò chơi của bố giúp bạn nhỏ gắn bó với khu vườn nhà mình ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Trò chơi của bố giúp bạn nhỏ gắn bó với khu vườn nhà mình .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng chữ Q hoa và câu ứng dụng."
+              "name": "Viết đúng chữ Q hoa và câu ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được trò chơi Đôi bàn tay và chiếc mũi kì diệu ."
+              "name": "Thực hiện được trò chơi Đôi bàn tay và chiếc mũi kì diệu .",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1012,22 +1242,28 @@
           "name": "Bài 2: Con suối bản tôi",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được với bạn một cảnh vật nơi em ở, nêu được phỏng đoán của bản than về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Giới thiệu được với bạn một cảnh vật nơi em ở, nêu được phỏng đoán của bản than về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Con suối đã đem lại cho bản vẻ thanh bình, trù phú với bao nhiêu điều hữu ích ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Con suối đã đem lại cho bản vẻ thanh bình, trù phú với bao nhiêu điều hữu ích .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận diện được kiểu bài thuật việc đã chứng kiến."
+              "name": "Nhận diện được kiểu bài thuật việc đã chứng kiến.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chia sẻ được một truyện đã đọc về nơi thân quen, gắn bó."
+              "name": "Chia sẻ được một truyện đã đọc về nơi thân quen, gắn bó.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chia sẻ được hiểu biết về một dòng sông hoặc ao, hồ."
+              "name": "Chia sẻ được hiểu biết về một dòng sông hoặc ao, hồ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1040,16 +1276,20 @@
           "name": "Bài 3: Con đường làng",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn về con đường quen thuộc với em; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn về con đường quen thuộc với em; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Vào mỗi buổi trong ngày, con đường làng đều có vẻ đẹp riêng. Ai đi xa cũng nhớ về con đường mình luôn gắn bói;"
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Vào mỗi buổi trong ngày, con đường làng đều có vẻ đẹp riêng. Ai đi xa cũng nhớ về con đường mình luôn gắn bói;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu có thể đóng vai hướng dẫn viên và giới thiệu về con đường nơi mình ở."
+              "name": "Bước đầu có thể đóng vai hướng dẫn viên và giới thiệu về con đường nơi mình ở.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1057,16 +1297,20 @@
           "name": "Bài 4: Bên cửa sổ",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn những cảnh vật em thấy qua khung cửa nhà mình; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn những cảnh vật em thấy qua khung cửa nhà mình; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Bên khung cửa sổ nhà mình, Hà thấy được nhiều âm thanh và cảnh đẹp. Đây cũng là nơi bà thường đọc truyện cho Hà nghe ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Bên khung cửa sổ nhà mình, Hà thấy được nhiều âm thanh và cảnh đẹp. Đây cũng là nơi bà thường đọc truyện cho Hà nghe .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chia sẻ được một bài đã đọc về nơi thân quen, gắn bó."
+              "name": "Chia sẻ được một bài đã đọc về nơi thân quen, gắn bó.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1079,13 +1323,16 @@
           "name": "Bài 1: Chuyện bốn mùa",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kể được tên các mùa trong năm; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa;"
+              "name": "Kể được tên các mùa trong năm; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Mỗi mùa trong năm đều có vẻ đẹp riêng, đều có ích cho cuộc sống ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Mỗi mùa trong năm đều có vẻ đẹp riêng, đều có ích cho cuộc sống .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1093,13 +1340,16 @@
           "name": "Bài 2: Đầm sen",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được về một loài hoa mà HS biết theo gợi ý; nêu được phỏn đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Nói được về một loài hoa mà HS biết theo gợi ý; nêu được phỏn đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Vẻ đẹp của đầm sen và hoạt động hái sen ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Vẻ đẹp của đầm sen và hoạt động hái sen .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1112,13 +1362,16 @@
           "name": "Bài 3: Dàn nhạc mùa hè",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải được câu đố về các mùa; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Giải được câu đố về các mùa; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp thú vị của thiên nhiên mùa hè, bày tỏ tình yêu vạn vật quanh mình, thiên nhiên thanh bình ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp thú vị của thiên nhiên mùa hè, bày tỏ tình yêu vạn vật quanh mình, thiên nhiên thanh bình .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1126,13 +1379,16 @@
           "name": "Bài 4: Mùa đông ở vùng cao",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được về những hình ảnh em thây trong bức tranh; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Nói được về những hình ảnh em thây trong bức tranh; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp của mùa đông ở vùng núi cao, bày tỏ tình yêu vẻ đẹp thanh bình của thiên nhiên đất nước ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp của mùa đông ở vùng núi cao, bày tỏ tình yêu vẻ đẹp thanh bình của thiên nhiên đất nước .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1145,14 +1401,17 @@
           "name": "Bài 1: Chuyện của vàng anh",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn về những âm thanh nghe được trong thiên nhiên; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn về những âm thanh nghe được trong thiên nhiên; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Kể về sự thay đổi tuyệt vời của vạn vật theo thời gian, bày tỏ sự yêu mến những thay đổi tuyệt vời…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Kể về sự thay đổi tuyệt vời của vạn vật theo thời gian, bày tỏ sự yêu mến những thay đổi tuyệt vời đó ."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Kể về sự thay đổi tuyệt vời của vạn vật theo thời gian, bày tỏ sự yêu mến những thay đổi tuyệt vời đó .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1160,13 +1419,16 @@
           "name": "Bài 2: Ong xây tổ",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn về nơi ở của các con vật em biết; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Nói được với bạn về nơi ở của các con vật em biết; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Nhờ đoàn kết, làm việc có kỉ luật, ong xây được tổ vững chãi ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Nhờ đoàn kết, làm việc có kỉ luật, ong xây được tổ vững chãi .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1179,13 +1441,16 @@
           "name": "Bài 3: Trái chín",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải được câu đố về các loại trái cây; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Giải được câu đố về các loại trái cây; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp, đặc điểm riêng của các loại trái cây khi chín ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp, đặc điểm riêng của các loại trái cây khi chín .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1193,13 +1458,16 @@
           "name": "Bài 4: Hoa mai vàng",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải được các câu đố về một loài hoa em thích; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Giải được các câu đố về một loài hoa em thích; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp của hoa mai vàng – loài hoa tiêu biểu cho Tết ở miền Nam ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp của hoa mai vàng – loài hoa tiêu biểu cho Tết ở miền Nam .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1212,13 +1480,16 @@
           "name": "Bài 1: Quê mình đẹp nhất",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn về cảnh đẹp nơi em sống; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Nói được với bạn về cảnh đẹp nơi em sống; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Tình yêu quê hương của hai bạn nhỏ ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Tình yêu quê hương của hai bạn nhỏ .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1226,13 +1497,16 @@
           "name": "Bài 2: Rừng ngập mặn Cà Mau",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được một vài điều em biết về rừng; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Nói được một vài điều em biết về rừng; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Cung cấp thông tin về hệ sinh thái phong phú của rừng ngập mặn Cà Mau – nơi cực Nam của Tổ quốc ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Cung cấp thông tin về hệ sinh thái phong phú của rừng ngập mặn Cà Mau – nơi cực Nam của Tổ quốc .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1245,13 +1519,16 @@
           "name": "Bài 3: Mùa lúa chín",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tìm được từ ngữ tả mùi hương của một loại cây, hoa, quả theo gợi ý; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Tìm được từ ngữ tả mùi hương của một loại cây, hoa, quả theo gợi ý; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp của đồng lúa chín và bày tỏ lòng biết ơn những người nông dân đã làm ra hạt lúa ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp của đồng lúa chín và bày tỏ lòng biết ơn những người nông dân đã làm ra hạt lúa .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1259,13 +1536,16 @@
           "name": "Bài 4: Sông Hương",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải được các câu đố về tên dòng sông; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Giải được các câu đố về tên dòng sông; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp thơ mộng, luôn luôn biến đổi theo thời gian của sông Hương, bày tỏ tình yêu sông Hương ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp thơ mộng, luôn luôn biến đổi theo thời gian của sông Hương, bày tỏ tình yêu sông Hương .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1278,10 +1558,12 @@
           "name": "Ôn tập 1 Tập 2 trang 74, 75",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu đúng tên bài (văn bản truyện) đã đọc; đọc trôi chảy một đoạn trong bài và trả lời câu hỏi về nội dung bài; trao đổi với bạn về một nhân vật trong truyện."
+              "name": "Nêu đúng tên bài (văn bản truyện) đã đọc; đọc trôi chảy một đoạn trong bài và trả lời câu hỏi về nội dung bài; trao đổi với bạn về một nhân vật trong truyện.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1289,10 +1571,12 @@
           "name": "Ôn tập 2 Tập 2 trang 75, 76",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu đúng tên bài (văn bản thông tin) đã đọc; đọc trôi chảy một đoạn trong bài và trả lời câu hỏi về nội dung đoạn đọc hoặc về nội dung bài; trao đổi với với bạn về một thông tin biết thêm từ bài đọc."
+              "name": "Nêu đúng tên bài (văn bản thông tin) đã đọc; đọc trôi chảy một đoạn trong bài và trả lời câu hỏi về nội dung đoạn đọc hoặc về nội dung bài; trao đổi với với bạn về một thông tin biết thêm từ bài đọc.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1300,10 +1584,12 @@
           "name": "Ôn tập 3 Tập 2 trang 77, 78",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc thuộc lòng đúng đoạn thơ; nêu đúng tên bài thơ có đoạn thơ đã đọc; trả lời được các câu hỏi về nội dung đoạn thơ; trao đổi được với bạn về những câu thơ em thích."
+              "name": "Đọc thuộc lòng đúng đoạn thơ; nêu đúng tên bài thơ có đoạn thơ đã đọc; trả lời được các câu hỏi về nội dung đoạn thơ; trao đổi được với bạn về những câu thơ em thích.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1311,10 +1597,12 @@
           "name": "Ôn tập 4 Tập 2 trang 78, 79",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu đúng tên bài đọc; đọc trôi chảy một đoạn trong bài và trả lời được các câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi được với bạn về một hình ảnh em thích trong bài đọc."
+              "name": "Nêu đúng tên bài đọc; đọc trôi chảy một đoạn trong bài và trả lời được các câu hỏi về nội dung đoạn đọc hoặc nội dung bài; trao đổi được với bạn về một hình ảnh em thích trong bài đọc.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1322,13 +1610,16 @@
           "name": "Ôn tập 5 Tập 2 trang 80, 81",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc thầm và trả lời được các câu hỏi về nội dung bài đọc."
+              "name": "Đọc thầm và trả lời được các câu hỏi về nội dung bài đọc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được một bài thơ đã đọc về thiên nhiên."
+              "name": "Chia sẻ được một bài thơ đã đọc về thiên nhiên.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1341,14 +1632,17 @@
           "name": "Bài 1: Ai ngoan sẽ được thưởng",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hát, đọc được đoạn/bài thơ về Bác Hồ; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Hát, đọc được đoạn/bài thơ về Bác Hồ; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Bác Hồ luôn yêu thương, quan tâm đến các cháu thiếu nhi, mong muốn các cháu thật thà, dũng cảm ; bi…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Bác Hồ luôn yêu thương, quan tâm đến các cháu thiếu nhi, mong muốn các cháu thật thà, dũng cảm ; biết liên hệ bản thân: Biết nhận lỗi nếu mắc lỗi; kính trọng, yêu quý Bác Hồ ; đọc được 5 điều Bác Hồ dạy thiếu niên nhi đồng và rút ra được nội dung liên hệ với nhân vật."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Bác Hồ luôn yêu thương, quan tâm đến các cháu thiếu nhi, mong muốn các cháu thật thà, dũng cảm ; biết liên hệ bản thân: Biết nhận lỗi nếu mắc lỗi; kính trọng, yêu quý Bác Hồ ; đọc được 5 điều Bác Hồ dạy thiếu niên nhi đồng và rút ra được nội dung liên hệ với nhân vật.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1356,14 +1650,17 @@
           "name": "Bài 2: Thư Trung thu",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn về một món quà Trung thu mà em thích; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn về một món quà Trung thu mà em thích; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung ài đọc: Tình yêu thương, sự quan tâm của Bác Hồ dành cho các cháu thiếu nhi thể hiện qua Thư Trung thu ; biết liên hệ bản thân: Kính yêu, biết ơn Bác Hồ; chăm chỉ học tậ…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung ài đọc: Tình yêu thương, sự quan tâm của Bác Hồ dành cho các cháu thiếu nhi thể hiện qua Thư Trung thu ; biết liên hệ bản thân: Kính yêu, biết ơn Bác Hồ; chăm chỉ học tập rèn luyện theo 5 điều Bác Hồ dạy thiếu niên nhi đồng ."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung ài đọc: Tình yêu thương, sự quan tâm của Bác Hồ dành cho các cháu thiếu nhi thể hiện qua Thư Trung thu ; biết liên hệ bản thân: Kính yêu, biết ơn Bác Hồ; chăm chỉ học tập rèn luyện theo 5 điều Bác Hồ dạy thiếu niên nhi đồng .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1376,14 +1673,17 @@
           "name": "Bài 3: Cháu thăm nhà Bác",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn về những điều em thấy trong bức tranh; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Nói được với bạn về những điều em thấy trong bức tranh; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy và ngắt nghỉ đúng nhịp thơ, dấu câu; giọng đọc thong thả, tình cảm; hiểu nội dung bài thơ: Miêu tả vẻ đẹp của nhà sàn và thể hiện tình cảm của tác giả khi đến thăm nhà Bác Hồ ; biết liên hệ bản thân: Kính yêu Bác Hồ ; đọc, hát và nêu được…",
-              "requirement": "Đọc trôi chảy và ngắt nghỉ đúng nhịp thơ, dấu câu; giọng đọc thong thả, tình cảm; hiểu nội dung bài thơ: Miêu tả vẻ đẹp của nhà sàn và thể hiện tình cảm của tác giả khi đến thăm nhà Bác Hồ ; biết liên hệ bản thân: Kính yêu Bác Hồ ; đọc, hát và nêu được suy nghĩ của bản thân về bài hát Tiếng chim trong vườn Bác (Hàn Ngọc Bích)."
+              "requirement": "Đọc trôi chảy và ngắt nghỉ đúng nhịp thơ, dấu câu; giọng đọc thong thả, tình cảm; hiểu nội dung bài thơ: Miêu tả vẻ đẹp của nhà sàn và thể hiện tình cảm của tác giả khi đến thăm nhà Bác Hồ ; biết liên hệ bản thân: Kính yêu Bác Hồ ; đọc, hát và nêu được suy nghĩ của bản thân về bài hát Tiếng chim trong vườn Bác (Hàn Ngọc Bích).",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1391,13 +1691,16 @@
           "name": "Bài 4: Cây và hoa bên lăng Bác",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn một vài điều em biết về Bác Hồ; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn một vài điều em biết về Bác Hồ; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Cây và hoa cũng mang tình cảm thiêng liêng như của con người dành cho Bác ; biết liên hệ bản thân: Kính yêu Bác Hồ; gìn giữ, bảo vệ khu di tích văn hóa, lịch sử ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Cây và hoa cũng mang tình cảm thiêng liêng như của con người dành cho Bác ; biết liên hệ bản thân: Kính yêu Bác Hồ; gìn giữ, bảo vệ khu di tích văn hóa, lịch sử .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1410,14 +1713,17 @@
           "name": "Bài 1: Chuyện quả bầu",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kể được tên một vài dân tộc ít người mà em biết; nêu được phỏng đoán của bản thân về tên chủ điểm, về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Kể được tên một vài dân tộc ít người mà em biết; nêu được phỏng đoán của bản thân về tên chủ điểm, về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Các dân tộc trên đất nước Việt Nam là anh em một nhà, cùng chung một tổ tiên ; biết liên hệ với ban thân: Yêu quý bạn bè, dân tộc anh em ; biết tưởng tượng, hoà…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Các dân tộc trên đất nước Việt Nam là anh em một nhà, cùng chung một tổ tiên ; biết liên hệ với ban thân: Yêu quý bạn bè, dân tộc anh em ; biết tưởng tượng, hoàn thành các câu gợi ý để kể tiếp được câu chuyện một cách đơn giản."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Các dân tộc trên đất nước Việt Nam là anh em một nhà, cùng chung một tổ tiên ; biết liên hệ với ban thân: Yêu quý bạn bè, dân tộc anh em ; biết tưởng tượng, hoàn thành các câu gợi ý để kể tiếp được câu chuyện một cách đơn giản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1425,14 +1731,17 @@
           "name": "Bài 2: Sóng và cát ở Trường Sa",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn về màu sắc của những sự vật trong thiên nhiên; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Nói được với bạn về màu sắc của những sự vật trong thiên nhiên; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp đặc biệt của sóng và cát ở các đảo Trường Sa; thể hiện tình cảm trân trọng của tác giả đối với những ngời làm nhiệm vụ canh giữ biển đảo ; biết l…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp đặc biệt của sóng và cát ở các đảo Trường Sa; thể hiện tình cảm trân trọng của tác giả đối với những ngời làm nhiệm vụ canh giữ biển đảo ; biết liên hệ bản thân: Yêu quý thiên nhiên, trân trọng những người làm nhiệm vụ bảo vệ Tổ quốc ."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Miêu tả vẻ đẹp đặc biệt của sóng và cát ở các đảo Trường Sa; thể hiện tình cảm trân trọng của tác giả đối với những ngời làm nhiệm vụ canh giữ biển đảo ; biết liên hệ bản thân: Yêu quý thiên nhiên, trân trọng những người làm nhiệm vụ bảo vệ Tổ quốc .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1445,7 +1754,8 @@
           "name": "Bài 3: Cây dừa",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Cây dừa."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Cây dừa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1453,13 +1763,16 @@
           "name": "Bài 4: Tôi yêu Sài Gòn",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ghép được các chữ cái và thêm dấu thanh (nếu cần) để tạo thành từ ngữ chỉ tên tỉnh và thành phố; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Ghép được các chữ cái và thêm dấu thanh (nếu cần) để tạo thành từ ngữ chỉ tên tỉnh và thành phố; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Tình yêu, lòng quý trọng và biết ơn với cảnh vật, con người Sài Gòn của tác giả ; biết liên hệ với bản thân: Yêu thương, quý trọng Tổ quốc Việt Nam ."
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Tình yêu, lòng quý trọng và biết ơn với cảnh vật, con người Sài Gòn của tác giả ; biết liên hệ với bản thân: Yêu thương, quý trọng Tổ quốc Việt Nam .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1472,14 +1785,17 @@
           "name": "Bài 1: Cây nhút nhát",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải được câu đố về các loài cây; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Giải được câu đố về các loài cây; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Vì nhút nhát, cây xấu hổ đã bỏ lỡ cơ hội được ngắm một chim đẹp ; biết liên hệ với bản thân: Cần mạ…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Vì nhút nhát, cây xấu hổ đã bỏ lỡ cơ hội được ngắm một chim đẹp ; biết liên hệ với bản thân: Cần mạnh dạn, tự tin ; biết tưởng tượng và kể tiếp câu chuyện bằng cách hoàn thành các câu gợi ý."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nội dung bài đọc: Vì nhút nhát, cây xấu hổ đã bỏ lỡ cơ hội được ngắm một chim đẹp ; biết liên hệ với bản thân: Cần mạnh dạn, tự tin ; biết tưởng tượng và kể tiếp câu chuyện bằng cách hoàn thành các câu gợi ý.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1487,14 +1803,17 @@
           "name": "Bài 2: Bạn có biết?",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn một điều thú vị về một loài vật mà em biết; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn một điều thú vị về một loài vật mà em biết; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Thế giới thiên nhiên vô cùng diệu kì. Từ đó thể hiện tình yêu thiên nhiên và kích thích sự ham hiểu biết, tìm hiểu về thiên nhiên ; biết liên hệ bản thân: Yêu t…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Thế giới thiên nhiên vô cùng diệu kì. Từ đó thể hiện tình yêu thiên nhiên và kích thích sự ham hiểu biết, tìm hiểu về thiên nhiên ; biết liên hệ bản thân: Yêu thiên nhiên, có ý thức bảo vệ thiên nhiên tươi đẹp ."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Thế giới thiên nhiên vô cùng diệu kì. Từ đó thể hiện tình yêu thiên nhiên và kích thích sự ham hiểu biết, tìm hiểu về thiên nhiên ; biết liên hệ bản thân: Yêu thiên nhiên, có ý thức bảo vệ thiên nhiên tươi đẹp .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1507,14 +1826,17 @@
           "name": "Bài 3: Trái Đất xinh của em",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nói được với bạn về một cảnh thiên nhiên mà em thích; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bai và tranh minh họa."
+              "name": "Nói được với bạn về một cảnh thiên nhiên mà em thích; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bai và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Ca ngợi vẻ đẹp của Trái Đất và khẳng định Trái Đất và khẳng định Trái Đất là của tất cả mọi người, chúng ta cần biết yêu quý và bảo vệ Trái Đất ; biết…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Ca ngợi vẻ đẹp của Trái Đất và khẳng định Trái Đất và khẳng định Trái Đất là của tất cả mọi người, chúng ta cần biết yêu quý và bảo vệ Trái Đất ; biết liên hệ bản thân: Cùng bạn bè yêu quý và bảo vệ Trái Đất – ngôi nhà chung ; viết được điều mình ước mong cho Trái Đất."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Ca ngợi vẻ đẹp của Trái Đất và khẳng định Trái Đất và khẳng định Trái Đất là của tất cả mọi người, chúng ta cần biết yêu quý và bảo vệ Trái Đất ; biết liên hệ bản thân: Cùng bạn bè yêu quý và bảo vệ Trái Đất – ngôi nhà chung ; viết được điều mình ước mong cho Trái Đất.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1522,14 +1844,17 @@
           "name": "Bài 4: Hừng đông mặt biển",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn về tên gọi và vẻ đẹp của một bãi biển mà em biết; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn về tên gọi và vẻ đẹp của một bãi biển mà em biết; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Tả vẻ đẹp của cảnh biển lúc bình minh, thể hiện tình yêu thiên nhiên thanh bình, tươi đẹp ; biết liên hệ bản thân: Yêu quý vẻ đẹp bình minh, vẻ đẹp của thiên nh…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Tả vẻ đẹp của cảnh biển lúc bình minh, thể hiện tình yêu thiên nhiên thanh bình, tươi đẹp ; biết liên hệ bản thân: Yêu quý vẻ đẹp bình minh, vẻ đẹp của thiên nhiên ."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Tả vẻ đẹp của cảnh biển lúc bình minh, thể hiện tình yêu thiên nhiên thanh bình, tươi đẹp ; biết liên hệ bản thân: Yêu quý vẻ đẹp bình minh, vẻ đẹp của thiên nhiên .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1542,14 +1867,17 @@
           "name": "Bài 5: Bạn biết phân loại rác không?",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bày tỏ được ý kiến của em về hành động của các bạn nhỏ trong tranh; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Bày tỏ được ý kiến của em về hành động của các bạn nhỏ trong tranh; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Hướng dẫn cách phân loại rác; cần giữ gìn môi trường xanh – sạch – đẹp ; biết liên hệ bản thân: Vận dụng các phân loại rác để giữ gìn môi trường ; viết được 2 –…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Hướng dẫn cách phân loại rác; cần giữ gìn môi trường xanh – sạch – đẹp ; biết liên hệ bản thân: Vận dụng các phân loại rác để giữ gìn môi trường ; viết được 2 – 3 điều nên và không nên làm để bảo vệ môi trường."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Hướng dẫn cách phân loại rác; cần giữ gìn môi trường xanh – sạch – đẹp ; biết liên hệ bản thân: Vận dụng các phân loại rác để giữ gìn môi trường ; viết được 2 – 3 điều nên và không nên làm để bảo vệ môi trường.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1557,14 +1885,17 @@
           "name": "Bài 6: Cuộc giải cứu bên bờ biển",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ được với bạn về những điều em thấy trong tranh; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa."
+              "name": "Chia sẻ được với bạn về những điều em thấy trong tranh; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Thông qua việc tham gia một hoạt động giải cứu con vật, bản nhỏ biết thể hiện tinh thần trách nhiệm của mình với các vấn đề về bảo vệ môi trường và bảo vệ động…",
-              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Thông qua việc tham gia một hoạt động giải cứu con vật, bản nhỏ biết thể hiện tinh thần trách nhiệm của mình với các vấn đề về bảo vệ môi trường và bảo vệ động vật hoang dã ; biết liên hệ bản thân: Tham gia bảo vệ vạn vật xung quanh mình ."
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu nội dung bài đọc: Thông qua việc tham gia một hoạt động giải cứu con vật, bản nhỏ biết thể hiện tinh thần trách nhiệm của mình với các vấn đề về bảo vệ môi trường và bảo vệ động vật hoang dã ; biết liên hệ bản thân: Tham gia bảo vệ vạn vật xung quanh mình .",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1577,13 +1908,16 @@
           "name": "Ôn tập 1 trang 138, 139, 140",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc đúng bài đọc với tốc độ 60 – 70 tiếng/ phút; trả lời được các câu hỏi về bài đọc Những đám mây sẽ kể ."
+              "name": "Đọc đúng bài đọc với tốc độ 60 – 70 tiếng/ phút; trả lời được các câu hỏi về bài đọc Những đám mây sẽ kể .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết đúng các chữ hoa A, Ă, Â, Q, N, M, V hoa (kiểu 2) và viết đúng các tên riêng địa lí."
+              "name": "Viết đúng các chữ hoa A, Ă, Â, Q, N, M, V hoa (kiểu 2) và viết đúng các tên riêng địa lí.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1591,13 +1925,16 @@
           "name": "Ôn tập 2 trang 140, 141, 142",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt"
+              "name": "1. Mức độ, yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc đúng bài đọc với tốc độ 60 – 70 tiếng/ phút; đọc hiểu và trả lời câu hỏi về bài đọc Khu rừng Hạnh Phúc ."
+              "name": "Đọc đúng bài đọc với tốc độ 60 – 70 tiếng/ phút; đọc hiểu và trả lời câu hỏi về bài đọc Khu rừng Hạnh Phúc .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe – viết được đoạn thơ, tốc độ khoảng 50 – 55 chữ/ 15 phút; viết đúng một số từ dễ viết sai do cấu tạo hoặc do ảnh hưởng phương ngữ."
+              "name": "Nghe – viết được đoạn thơ, tốc độ khoảng 50 – 55 chữ/ 15 phút; viết đúng một số từ dễ viết sai do cấu tạo hoặc do ảnh hưởng phương ngữ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

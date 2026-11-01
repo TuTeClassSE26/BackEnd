@@ -11,13 +11,16 @@
           "name": "Bài 1: Quá trình hình thành và phát triển của chế độ phong kiến Tây Âu",
           "knowledge": [
             {
-              "name": "Quá trình hình thành và phát triển của chế độ phong kiến ở Tây Âu."
+              "name": "Quá trình hình thành và phát triển của chế độ phong kiến ở Tây Âu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các cuộc phát kiến địa lí và sự hình thành quan hệ sản xuất tư bản chủ nghĩa ở Tây Âu."
+              "name": "Các cuộc phát kiến địa lí và sự hình thành quan hệ sản xuất tư bản chủ nghĩa ở Tây Âu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phong trào văn hóa phục hung và cải cách tôn giáo."
+              "name": "Phong trào văn hóa phục hung và cải cách tôn giáo.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -25,16 +28,20 @@
           "name": "Bài 2: Các cuộc phát kiến địa lí và sự hình thành quan hệ sản xuất tư bản chủ nghĩa ở Tây Âu",
           "knowledge": [
             {
-              "name": "Học sinhsử dụng được lược đồ hoặc bản đồ giới thiệu được những nét chính về hành trình của một số cuộc phát kiến địa lí lớn trên thế giới."
+              "name": "Học sinhsử dụng được lược đồ hoặc bản đồ giới thiệu được những nét chính về hành trình của một số cuộc phát kiến địa lí lớn trên thế giới.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được hệ quả của các cuộc phát kiến địa lí."
+              "name": "Nêu được hệ quả của các cuộc phát kiến địa lí.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được sự nảy sinh phương thức sản xuất tư bản chủ nghĩa ở Tây Âu."
+              "name": "Trình bày được sự nảy sinh phương thức sản xuất tư bản chủ nghĩa ở Tây Âu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định được những biến đổi chính trong xã hội Tây Âu."
+              "name": "Xác định được những biến đổi chính trong xã hội Tây Âu.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -42,19 +49,24 @@
           "name": "Bài 3: Phong trào văn hóa Phục hưng và cải cách tôn giáo",
           "knowledge": [
             {
-              "name": "Giới thiệu được sự biến đổi quan trọng về kinh tế - xã hội của Tây Âu từ thế kỉ XIII đến thế kỉ XVI."
+              "name": "Giới thiệu được sự biến đổi quan trọng về kinh tế - xã hội của Tây Âu từ thế kỉ XIII đến thế kỉ XVI.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được những thành tựu tiêu biểu của phong trào Văn hóa Phục hưng."
+              "name": "Trình bày được những thành tựu tiêu biểu của phong trào Văn hóa Phục hưng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được ý nghĩa và tác động của phong trào Văn hóa Phục hưng đối với xã hội Tây Âu"
+              "name": "Nhận biết được ý nghĩa và tác động của phong trào Văn hóa Phục hưng đối với xã hội Tây Âu",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu và giải thích được nguyên nhân của phong trào Cải cách tôn giáo."
+              "name": "Nêu và giải thích được nguyên nhân của phong trào Cải cách tôn giáo.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả khái quát được nội dung cơ bản và tác động của các cuộc Cải cách tôn giáo đối với xã hội Tây Âu ."
+              "name": "Mô tả khái quát được nội dung cơ bản và tác động của các cuộc Cải cách tôn giáo đối với xã hội Tây Âu .",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -67,16 +79,20 @@
           "name": "Bài 4: Trung Quốc từ thế kỉ VII đến giữa thế kỉ XIX",
           "knowledge": [
             {
-              "name": "Lập được sơ đồ tiến trình phát triển của Trung Quốc từ thế kỷ VII đến giữa thế kỷ XIX (các thời Đường, Tống, Nguyên, Minh, Thanh);"
+              "name": "Lập được sơ đồ tiến trình phát triển của Trung Quốc từ thế kỷ VII đến giữa thế kỷ XIX (các thời Đường, Tống, Nguyên, Minh, Thanh);",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được những nét chính về sự thịnh vượng của Trung Quốc Dưới thời Đường;"
+              "name": "Nêu được những nét chính về sự thịnh vượng của Trung Quốc Dưới thời Đường;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được sự phát triển kinh tế của Trung Quốc dưới thời Minh - Thanh;"
+              "name": "Mô tả được sự phát triển kinh tế của Trung Quốc dưới thời Minh - Thanh;",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giới thiệu và nhận xét được những thành tựu chủ yếu của văn hóa Trung Quốc từ thế kỷ VII đến giữa thế kỷ XIX (Nho giáo, Sử học, Kiến trúc,…)."
+              "name": "Giới thiệu và nhận xét được những thành tựu chủ yếu của văn hóa Trung Quốc từ thế kỷ VII đến giữa thế kỷ XIX (Nho giáo, Sử học, Kiến trúc,…).",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -84,13 +100,16 @@
           "name": "Bài 5: Ấn Độ từ thế kỉ IV đến giữa thế kỉ XIX",
           "knowledge": [
             {
-              "name": "Nêu được nét chính về điều kiện tự nhiên của Ấn Độ"
+              "name": "Nêu được nét chính về điều kiện tự nhiên của Ấn Độ",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày khái quát được sự ra đời và tình hình kinh tế, chính trị, xã hội của Ấn Độ thời các vương triều Gúp-ta, Đê-li và Mô-gôn."
+              "name": "Trình bày khái quát được sự ra đời và tình hình kinh tế, chính trị, xã hội của Ấn Độ thời các vương triều Gúp-ta, Đê-li và Mô-gôn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu và nhận xét được một số thành tựu văn hóa của Ân Độ từ thế kỉ IV đến giữa thế kỉ XIX."
+              "name": "Giới thiệu và nhận xét được một số thành tựu văn hóa của Ân Độ từ thế kỉ IV đến giữa thế kỉ XIX.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -103,10 +122,12 @@
           "name": "Bài 6: Các vương quốc phong kiến Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉ XVI",
           "knowledge": [
             {
-              "name": "Mô tả được quá trình hình thành, phát triển của các quốc gia Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉXVI."
+              "name": "Mô tả được quá trình hình thành, phát triển của các quốc gia Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉXVI.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giới thiệu và nhận xét được những thành tựu văn hoá tiêu biểu của Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉXVI."
+              "name": "Giới thiệu và nhận xét được những thành tựu văn hoá tiêu biểu của Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉXVI.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -114,13 +135,16 @@
           "name": "Bài 7: Vương quốc Lào",
           "knowledge": [
             {
-              "name": "Mô tả được quá trình hình thành và phát triển của Vương Quốc Lào."
+              "name": "Mô tả được quá trình hình thành và phát triển của Vương Quốc Lào.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết và đánh giá được sự phát triển của Vương quốc Lào thời Lan Xang."
+              "name": "Nhận biết và đánh giá được sự phát triển của Vương quốc Lào thời Lan Xang.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được một số nét tiêu biểu về văn hóa của Vương quốc Lào."
+              "name": "Nêu được một số nét tiêu biểu về văn hóa của Vương quốc Lào.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -128,13 +152,16 @@
           "name": "Bài 8: Vương quốc Cam-pu-chia",
           "knowledge": [
             {
-              "name": "Mô tả được quá trình hình thành và phát triển của Vương quốc Cam-pu-chia."
+              "name": "Mô tả được quá trình hình thành và phát triển của Vương quốc Cam-pu-chia.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết và đánh giá được sự phát triển của Vương quốc Cam-pu-chia thời Ăng-co."
+              "name": "Nhận biết và đánh giá được sự phát triển của Vương quốc Cam-pu-chia thời Ăng-co.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được một số nét tiêu biểu về văn hoá của Vương quốc Cam-pu-chia."
+              "name": "Nêu được một số nét tiêu biểu về văn hoá của Vương quốc Cam-pu-chia.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -147,16 +174,20 @@
           "name": "Bài 9: Đất nước buổi đầu độc lập (939 - 967)",
           "knowledge": [
             {
-              "name": "Hiểu được Ngô Quyền xây dựng nền độc lập nhất là về tổ chức nhà nước."
+              "name": "Hiểu được Ngô Quyền xây dựng nền độc lập nhất là về tổ chức nhà nước.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tình hình chính trị cuối thời Ngô"
+              "name": "Tình hình chính trị cuối thời Ngô",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nắm được quá trình thống nhất đất nước của Đinh Bộ lĩnh"
+              "name": "Nắm được quá trình thống nhất đất nước của Đinh Bộ lĩnh",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đánh giá được công lao của Ngô Quyền, Đinh bộ Lĩnh trong công cuộc củng cố nền độc lập & bước đầu xây dựng đất nước."
+              "name": "Đánh giá được công lao của Ngô Quyền, Đinh bộ Lĩnh trong công cuộc củng cố nền độc lập & bước đầu xây dựng đất nước.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -164,13 +195,16 @@
           "name": "Bài 10: Đại Cồ Việt thời Đinh và Tiền Lê (968 - 1009)",
           "knowledge": [
             {
-              "name": "Thời Đinh - Tiền Lê, bộ máy nhà nước đã xây dựng tương đối hoàn chỉnh."
+              "name": "Thời Đinh - Tiền Lê, bộ máy nhà nước đã xây dựng tương đối hoàn chỉnh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mô tả được cuộc kháng chiến chống Tống năm 981 của Lê Hoàn."
+              "name": "Mô tả được cuộc kháng chiến chống Tống năm 981 của Lê Hoàn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được đời sống văn hóa xã hội thời Đinh Tiền Lê."
+              "name": "Nhận biết được đời sống văn hóa xã hội thời Đinh Tiền Lê.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -183,22 +217,28 @@
           "name": "Bài 11: Nhà Lý xây dựng và phát triển đất nước (1009 - 1225)",
           "knowledge": [
             {
-              "name": "1. Mục tiêu về kiến thức"
+              "name": "1. Mục tiêu về kiến thức",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sau bài học này, HS sẽ:"
+              "name": "Sau bài học này, HS sẽ:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được những nét chính về thành lập nhà Lý."
+              "name": "Trình bày được những nét chính về thành lập nhà Lý.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đánh giá được ý nghĩa của sự kiện dời đô ra Đại La của Lý Công Uẩn."
+              "name": "Đánh giá được ý nghĩa của sự kiện dời đô ra Đại La của Lý Công Uẩn.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Mô tả được những nét chính về chính trị, kinh tế, văn hóa, xã hội, tôn giáo thời Lý."
+              "name": "Mô tả được những nét chính về chính trị, kinh tế, văn hóa, xã hội, tôn giáo thời Lý.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giới thiệu được những thành tựu tiêu biểu về văn hóa, giáo dục."
+              "name": "Giới thiệu được những thành tựu tiêu biểu về văn hóa, giáo dục.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -206,13 +246,16 @@
           "name": "Bài 12: Cuộc kháng chiến chống quân xâm lược Tống (1075 - 1077)",
           "knowledge": [
             {
-              "name": "Đánh giá được những nét độc đáo trong cuộc kháng chiến chống Tống (Trong kế hoạch đánh giặc, tổ chức chiến đấu, cách kết thúc cuộc chiến)"
+              "name": "Đánh giá được những nét độc đáo trong cuộc kháng chiến chống Tống (Trong kế hoạch đánh giặc, tổ chức chiến đấu, cách kết thúc cuộc chiến)",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Đánh giá được vai trò của Lý Thường Kiệt trong cuộc kháng chiến chống Tống (1075 - 1077)."
+              "name": "Đánh giá được vai trò của Lý Thường Kiệt trong cuộc kháng chiến chống Tống (1075 - 1077).",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Tích hợp GDMT: Sự sáng tạo của tổ tiên ta trong việc dựa vào điều kiện tự nhiên để chiến đấu bảo vệ Tổ quốc."
+              "name": "Tích hợp GDMT: Sự sáng tạo của tổ tiên ta trong việc dựa vào điều kiện tự nhiên để chiến đấu bảo vệ Tổ quốc.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -220,13 +263,16 @@
           "name": "Bài 13: Đại Việt thời Trần (1226 - 1400)",
           "knowledge": [
             {
-              "name": "Mô tả được sự thành lập nhà Trần."
+              "name": "Mô tả được sự thành lập nhà Trần.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được những nét chính về tình hình chính trị, kinh tế, xã hội, văn hoá, tôn giáo thời Trần."
+              "name": "Trình bày được những nét chính về tình hình chính trị, kinh tế, xã hội, văn hoá, tôn giáo thời Trần.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được những thành tựu chủ yếu về văn hoá của Đại Việt thời Trần."
+              "name": "Nêu được những thành tựu chủ yếu về văn hoá của Đại Việt thời Trần.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -234,16 +280,20 @@
           "name": "Bài 14: Ba lần kháng chiến chống quân xâm lược Mông - Nguyên",
           "knowledge": [
             {
-              "name": "Vẽ, lập được lược đồ diễn biến chính ba lần kháng chiến của nhà Trần chống quân xâm lược Mông - Nguyên."
+              "name": "Vẽ, lập được lược đồ diễn biến chính ba lần kháng chiến của nhà Trần chống quân xâm lược Mông - Nguyên.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân tích được nguyên nhân thắng lợi, nêu được ý nghĩa lịch sử của ba lần kháng chiến chống quân xâm lược Mông – Nguyên."
+              "name": "Phân tích được nguyên nhân thắng lợi, nêu được ý nghĩa lịch sử của ba lần kháng chiến chống quân xâm lược Mông – Nguyên.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận thức được sâu sắc tinh thần đoàn kết và quyết tâm chống giặc ngoại xâm của quân dân Đại Việt."
+              "name": "Nhận thức được sâu sắc tinh thần đoàn kết và quyết tâm chống giặc ngoại xâm của quân dân Đại Việt.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đánh giá được vai trò của một số nhân vật lịch sử tiêu biểu thời Trần: Trần Thủ Độ, Trần Quốc Tuấn, Trần Nhân Tông,..."
+              "name": "Đánh giá được vai trò của một số nhân vật lịch sử tiêu biểu thời Trần: Trần Thủ Độ, Trần Quốc Tuấn, Trần Nhân Tông,...",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -251,13 +301,16 @@
           "name": "Bài 15: Nước Đại Ngu thời Hồ (1400 - 1407)",
           "knowledge": [
             {
-              "name": "Hiểu được: Nhà Hồ lên thay nhà Trần trong hoàn cảnh đất nước gặp nhiều khó khăn, đói kém. Sau khi lên ngôi, Hồ Quý Ly đã thi hành nhiều chính sách cải cách để chấn hưng đất nước. Nắm được cuộc kháng chiến chống quân Minh của nhà Hồ."
+              "name": "Hiểu được: Nhà Hồ lên thay nhà Trần trong hoàn cảnh đất nước gặp nhiều khó khăn, đói kém. Sau khi lên ngôi, Hồ Quý Ly đã thi hành nhiều chính sách cải cách để chấn hưng đất nước. Nắm được cuộc kháng chiến chống quân Minh của nhà Hồ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Lược thuật sự kiện lịch sử."
+              "name": "Lược thuật sự kiện lịch sử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đánh giá công lao nhân vật lịch sử, ý nghĩa sự kiện lịch sử."
+              "name": "Đánh giá công lao nhân vật lịch sử, ý nghĩa sự kiện lịch sử.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -270,16 +323,20 @@
           "name": "Bài 16: Khởi nghĩa Lam Sơn (1418 - 1427)",
           "knowledge": [
             {
-              "name": "Trình bày được một số sự kiện tiêu biểu của cuộc khởi nghĩa Lam Sơn."
+              "name": "Trình bày được một số sự kiện tiêu biểu của cuộc khởi nghĩa Lam Sơn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được nguyên nhân chính dân đến thắng lợi của cuộc khởi nghĩa Lam Sơn."
+              "name": "Giải thích được nguyên nhân chính dân đến thắng lợi của cuộc khởi nghĩa Lam Sơn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ý nghĩa của cuộc khởi nghĩa Lam Sơn."
+              "name": "Nêu được ý nghĩa của cuộc khởi nghĩa Lam Sơn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đánh giá được vai trò của các nhân vật lịch sử tiêu biểu trong cuộc khởi nghĩa Lam Sơn như: Lê Lợi, Nguyên Trãi, Nguyên Chích,..."
+              "name": "Đánh giá được vai trò của các nhân vật lịch sử tiêu biểu trong cuộc khởi nghĩa Lam Sơn như: Lê Lợi, Nguyên Trãi, Nguyên Chích,...",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -287,13 +344,16 @@
           "name": "Bài 17: Đại Việt thời Lê sơ (1428 - 1527)",
           "knowledge": [
             {
-              "name": "Mô tả được sự thành lập nhà Lê Sơ."
+              "name": "Mô tả được sự thành lập nhà Lê Sơ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được tình hình kinh tế thời Lê Sơ."
+              "name": "Nhận biết được tình hình kinh tế thời Lê Sơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giới thiệu được sự phát triển văn hóa, giáo dục và một số danh nhân văn hóa tiêu biểu thời Lê Sơ."
+              "name": "Giới thiệu được sự phát triển văn hóa, giáo dục và một số danh nhân văn hóa tiêu biểu thời Lê Sơ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -306,10 +366,12 @@
           "name": "Bài 18: Vương quốc Chăm-pa và vùng đất Nam Bộ từ đầu thế kỉ X đến thế kỉ XVI",
           "knowledge": [
             {
-              "name": "Nêu được những diễn biến cơ bản về chính trị của Vương quốc Chăm-pa, vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI"
+              "name": "Nêu được những diễn biến cơ bản về chính trị của Vương quốc Chăm-pa, vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được nhưỡng nét chính về kinh tế, văn hóa của Vương quốc Chăm-pa, vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI"
+              "name": "Trình bày được nhưỡng nét chính về kinh tế, văn hóa của Vương quốc Chăm-pa, vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI",
+              "cognitiveLevel": "Understand"
             }
           ]
         }

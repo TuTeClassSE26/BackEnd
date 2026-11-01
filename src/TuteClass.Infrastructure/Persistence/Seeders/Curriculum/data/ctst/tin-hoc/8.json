@@ -11,13 +11,16 @@
           "name": "Bài 1: Lịch Sử phát triển máy tính",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được sơ lược lịch sử phát triển máy tính."
+              "name": "Trình bày được sơ lược lịch sử phát triển máy tính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ví dụ cho thấy sự phát triển máy tính đã đem đến những thay đổi lớn lao cho xã hội loài người."
+              "name": "Nêu được ví dụ cho thấy sự phát triển máy tính đã đem đến những thay đổi lớn lao cho xã hội loài người.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -30,16 +33,20 @@
           "name": "Bài 2: Thông tin trong môi trường số",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được các đặc điểm của thông tin số."
+              "name": "Nêu được các đặc điểm của thông tin số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được tầm quan trọng của việc biết khai thác các nguồn thông tin đáng tin cậy, nêu được ví dụ minh họa."
+              "name": "Trình bày được tầm quan trọng của việc biết khai thác các nguồn thông tin đáng tin cậy, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng được công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số, nêu được ví dụ minh họa."
+              "name": "Sử dụng được công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -47,16 +54,20 @@
           "name": "Bài 3: Thông tin với giải quyết vấn đề",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chủ động tìm kiếm được thông tin để thực hiện nhiệm vụ cụ thể."
+              "name": "Chủ động tìm kiếm được thông tin để thực hiện nhiệm vụ cụ thể.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đánh giá được lợi ích của thông tin tìm được trong giải quyết vấn đề, nêu được ví dụ minh họa."
+              "name": "Đánh giá được lợi ích của thông tin tìm được trong giải quyết vấn đề, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Sử dụng được công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số, nêu được ví dụ minh họa."
+              "name": "Sử dụng được công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -69,13 +80,16 @@
           "name": "Bài 4: Sử dụng công nghệ kĩ thuật số",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và giải thích được một số biểu hiện vi phạm đạo đức, pháp luật, thiếu văn hoá khi sử dụng công nghệ kĩ thuật số."
+              "name": "Nhận biết và giải thích được một số biểu hiện vi phạm đạo đức, pháp luật, thiếu văn hoá khi sử dụng công nghệ kĩ thuật số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bảo đảm được các sản phẩm số do bản thân tạo ra thể hiện được đạo đức, tính văn hoá và không vi phạm pháp luật."
+              "name": "Bảo đảm được các sản phẩm số do bản thân tạo ra thể hiện được đạo đức, tính văn hoá và không vi phạm pháp luật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -88,13 +102,16 @@
           "name": "Bài 5: Sử dụng địa chỉ tương đối, tuyệt đối trong công thức",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được sự thay đổi địa chỉ tương đối trong công thức khi sao chép công thức."
+              "name": "Giải thích được sự thay đổi địa chỉ tương đối trong công thức khi sao chép công thức.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được sự khác nhau giữa địa chỉ tương đối và địa chỉ tuyệt đối của một ô tính."
+              "name": "Giải thích được sự khác nhau giữa địa chỉ tương đối và địa chỉ tuyệt đối của một ô tính.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -102,19 +119,24 @@
           "name": "Bài 6: Sắp xếp, lọc dữ liệu",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được các thao tác sắp xếp, lọc dữ liệu."
+              "name": "Thực hiện được các thao tác sắp xếp, lọc dữ liệu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng sắp xếp, lọc dữ liệu."
+              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng sắp xếp, lọc dữ liệu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế."
+              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sao chép được dữ liệu từ tệp văn bản sang trang tính."
+              "name": "Sao chép được dữ liệu từ tệp văn bản sang trang tính.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -122,19 +144,24 @@
           "name": "Bài 7: Tạo, chỉnh sửa biểu đồ",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được các thao tác tạo biểu đồ."
+              "name": "Thực hiện được các thao tác tạo biểu đồ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng tạo biểu đồ."
+              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng tạo biểu đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sao chép được dữ liệu từ tệp trình chiếu sang trang tính."
+              "name": "Sao chép được dữ liệu từ tệp trình chiếu sang trang tính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế."
+              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -142,13 +169,16 @@
           "name": "Bài 8A: Thêm hình minh họa cho văn bản",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được các thao tác vẽ hình đồ họa trong văn bản."
+              "name": "Thực hiện được các thao tác vẽ hình đồ họa trong văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được các thao tác chèn thêm, co dãn, xóa hình ảnh."
+              "name": "Thực hiện được các thao tác chèn thêm, co dãn, xóa hình ảnh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -156,13 +186,16 @@
           "name": "Bài 9A: Trình bày văn bản",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo được danh sách dạng liệt kê, đánh số trang, thêm đầu trang và chân trang."
+              "name": "Tạo được danh sách dạng liệt kê, đánh số trang, thêm đầu trang và chân trang.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tạo được một số sản phẩm là văn bản có tính thẩm mĩ phục vụ nhu cầu thực tế."
+              "name": "Tạo được một số sản phẩm là văn bản có tính thẩm mĩ phục vụ nhu cầu thực tế.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -170,16 +203,20 @@
           "name": "Bài 10A: Trình bày trang chiếu",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được màu sắc, cỡ chữ hài hòa và hợp lí với nội dung trang chiếu."
+              "name": "Sử dụng được màu sắc, cỡ chữ hài hòa và hợp lí với nội dung trang chiếu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đưa được vào trang chiếu đường dẫn đến video hay tài liệu khác."
+              "name": "Đưa được vào trang chiếu đường dẫn đến video hay tài liệu khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được đánh số trang, thêm chân trang cho trang chiếu."
+              "name": "Thực hiện được đánh số trang, thêm chân trang cho trang chiếu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -187,13 +224,16 @@
           "name": "Bài 11A: Sử dụng bản mẫu",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được các bản mẫu cho bài trình chiếu."
+              "name": "Sử dụng được các bản mẫu cho bài trình chiếu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tạo được các sản phẩm số phục vụ học tập, giao lưu và trao đổi thông tin."
+              "name": "Tạo được các sản phẩm số phục vụ học tập, giao lưu và trao đổi thông tin.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -201,13 +241,16 @@
           "name": "Bài 8B: Xử lí ảnh",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết một số thao tác cơ bản chỉnh sửa ảnh kĩ thuật số."
+              "name": "Biết một số thao tác cơ bản chỉnh sửa ảnh kĩ thuật số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được chọn vùng ảnh, thay đổi độ sáng, màu sắc, độ rực màu, độ sáng của đối tượng."
+              "name": "Thực hiện được chọn vùng ảnh, thay đổi độ sáng, màu sắc, độ rực màu, độ sáng của đối tượng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -215,13 +258,16 @@
           "name": "Bài 9B: Ghép ảnh",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được thêm, xóa, thay đổi kích thước, di chuyển ảnh, thay đổi thứ tự lớp (layers)."
+              "name": "Thực hiện được thêm, xóa, thay đổi kích thước, di chuyển ảnh, thay đổi thứ tự lớp (layers).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết được vai trò của lớp ảnh trong xử lí ảnh."
+              "name": "Biết được vai trò của lớp ảnh trong xử lí ảnh.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -229,10 +275,12 @@
           "name": "Bài 10B: Xoay, cắt, thêm chữ vào ảnh",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được xoay ảnh, cắt ảnh, thêm chữ vào ảnh."
+              "name": "Thực hiện được xoay ảnh, cắt ảnh, thêm chữ vào ảnh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -240,13 +288,16 @@
           "name": "Bài 11B: Tẩy, tạo hiệu ứng cho ảnh",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện tẩy chi tiết không mong muốn trên bức ảnh; áp dụng hiệu ứng để tạo bức ảnh phác hoạ, làm mờ viền bức ảnh để làm nổi bật đối tượng, tạo hiệu ứng chuyển động cho ảnh."
+              "name": "Thực hiện tẩy chi tiết không mong muốn trên bức ảnh; áp dụng hiệu ứng để tạo bức ảnh phác hoạ, làm mờ viền bức ảnh để làm nổi bật đối tượng, tạo hiệu ứng chuyển động cho ảnh.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được việc lựa chọn kiểu tệp để lưu trữ kết quả xử lí ánh phù hợp với mục đích sử dụng."
+              "name": "Thực hiện được việc lựa chọn kiểu tệp để lưu trữ kết quả xử lí ánh phù hợp với mục đích sử dụng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -259,19 +310,24 @@
           "name": "Bài 12: Thuật toán, chương trình máy tính",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mô tả được kịch bản đơn giản dưới dạng thuật toán và tạo được một số chương trình đơn giản."
+              "name": "Mô tả được kịch bản đơn giản dưới dạng thuật toán và tạo được một số chương trình đơn giản.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thể hiện được cấu trúc tuần tự phục trong chương trình."
+              "name": "Thể hiện được cấu trúc tuần tự phục trong chương trình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Hiểu được chương trình là dãy các lệnh điều khiển máy tính thực hiện một thuật toán."
+              "name": "Hiểu được chương trình là dãy các lệnh điều khiển máy tính thực hiện một thuật toán.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được khái niệm biến, hằng, kiểu dữ liệu và sử dụng được các khái niệm này ở các chương trình đơn giản."
+              "name": "Nêu được khái niệm biến, hằng, kiểu dữ liệu và sử dụng được các khái niệm này ở các chương trình đơn giản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -279,13 +335,16 @@
           "name": "Bài 13: Cấu trúc rẽ nhánh",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thể hiện được cấu trúc rẽ nhánh trong chương trình."
+              "name": "Thể hiện được cấu trúc rẽ nhánh trong chương trình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được biểu thức và sử dụng được khái niệm này ở các chương trình đơn giản."
+              "name": "Nêu được biểu thức và sử dụng được khái niệm này ở các chương trình đơn giản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -293,7 +352,8 @@
           "name": "Bài 14: Cấu trúc lặp",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -301,7 +361,8 @@
           "name": "Bài 15: Gỡ lỗi chương trình",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -314,16 +375,20 @@
           "name": "Bài 16: Tin học và nghề nghiệp",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được một số nghề nghiệp mà ứng dụng tin học sẽ làm tăng hiệu quả công việc."
+              "name": "Nêu được một số nghề nghiệp mà ứng dụng tin học sẽ làm tăng hiệu quả công việc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được tên một số nghề thuộc lĩnh vực tin học và một số nghề liên quan đến ứng dụng tin học."
+              "name": "Nêu được tên một số nghề thuộc lĩnh vực tin học và một số nghề liên quan đến ứng dụng tin học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận thức và trình bày được vấn đề bình đẳng giới trong việc sử dụng máy tính và trong ứng dụng tin học, nêu được ví dụ minh hoạ."
+              "name": "Nhận thức và trình bày được vấn đề bình đẳng giới trong việc sử dụng máy tính và trong ứng dụng tin học, nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }

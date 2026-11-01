@@ -11,7 +11,8 @@
           "name": "Tri thức ngữ văn trang 10",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 10."
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 10.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -19,19 +20,24 @@
           "name": "Lời của cây",
           "knowledge": [
             {
-              "name": "Nhận biết và nhận xét được một số nét độc đáo của bài thơ bốn chữ, năm chữthể hiện qua từ ngữ, hình ảnh, vần, nhịp, biệp pháp tu từ."
+              "name": "Nhận biết và nhận xét được một số nét độc đáo của bài thơ bốn chữ, năm chữthể hiện qua từ ngữ, hình ảnh, vần, nhịp, biệp pháp tu từ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được chủ đề, thông điệp mà văn bản muốn gởi đến người đọc; tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản."
+              "name": "Nhận biết được chủ đề, thông điệp mà văn bản muốn gởi đến người đọc; tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết đặc điểm chức năng của phó từ."
+              "name": "Nhận biết đặc điểm chức năng của phó từ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết làm làm một bài thơ bốn chữ hoặc năm chữ, viết đoạn văn ghi lại cảm xúc về một bài thơ bốn chữ hoặc năm chữ."
+              "name": "Bước đầu biết làm làm một bài thơ bốn chữ hoặc năm chữ, viết đoạn văn ghi lại cảm xúc về một bài thơ bốn chữ hoặc năm chữ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết tóm tắt ý chính do người khác trình bày."
+              "name": "Biết tóm tắt ý chính do người khác trình bày.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -39,7 +45,8 @@
           "name": "Sang thu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Sang thu."
+              "name": "Ôn tập và vận dụng nội dung: Sang thu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -47,28 +54,36 @@
           "name": "Ông Một",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung:"
+              "name": "a. Năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp, hợp tác và giải quyết vấn đề."
+              "name": "Năng lực giao tiếp, hợp tác và giải quyết vấn đề.",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực đặc thù :"
+              "name": "b. Năng lực đặc thù :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được thông điệp mà tác giả muốn gửi gắm trong văn bản."
+              "name": "Nhận biết được thông điệp mà tác giả muốn gửi gắm trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cảm nhận được những tình cảm và vẻ đẹp từ thiên nhiên nhiên , vạn vật."
+              "name": "Cảm nhận được những tình cảm và vẻ đẹp từ thiên nhiên nhiên , vạn vật.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tóm tắt ngắn gọn văn bản ."
+              "name": "Tóm tắt ngắn gọn văn bản .",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được suy nghĩ, cảm nhận của bản thân sau khi đọc văn bản"
+              "name": "Nêu được suy nghĩ, cảm nhận của bản thân sau khi đọc văn bản",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -76,7 +91,8 @@
           "name": "Thực hành tiếng Việt trang 18",
           "knowledge": [
             {
-              "name": "Đặc điểm và tác dụng của phó từ."
+              "name": "Đặc điểm và tác dụng của phó từ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -84,7 +100,8 @@
           "name": "Con chim chiền chiện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Con chim chiền chiện."
+              "name": "Ôn tập và vận dụng nội dung: Con chim chiền chiện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -92,7 +109,8 @@
           "name": "Làm một bài thơ bốn chữ hoặc năm chữ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Làm một bài thơ bốn chữ hoặc năm chữ."
+              "name": "Ôn tập và vận dụng nội dung: Làm một bài thơ bốn chữ hoặc năm chữ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -100,7 +118,8 @@
           "name": "Viết đoạn văn ghi lại cảm xúc về một bài thơ bốn chữ hoặc năm chữ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Viết đoạn văn ghi lại cảm xúc về một bài thơ bốn chữ hoặc năm chữ."
+              "name": "Ôn tập và vận dụng nội dung: Viết đoạn văn ghi lại cảm xúc về một bài thơ bốn chữ hoặc năm chữ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -108,19 +127,24 @@
           "name": "Tóm tắt ý chính do người khác trình bày",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung"
+              "name": "a. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực đặc thù:"
+              "name": "b. Năng lực đặc thù:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tóm tắt được ý chính do người khác trình bày."
+              "name": "Tóm tắt được ý chính do người khác trình bày.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -128,28 +152,36 @@
           "name": "Ôn tập trang 30",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực đặc thù"
+              "name": "1.1. Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực thu thập thông tin liên quan đến đề bài."
+              "name": "Năng lực thu thập thông tin liên quan đến đề bài.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận."
+              "name": "Năng lực hợp tác khi trao đổi, thảo luận.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực viết, tạo lập văn bản."
+              "name": "Năng lực viết, tạo lập văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực sáng tạo."
+              "name": "Năng lực sáng tạo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực chung"
+              "name": "1.2. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -162,7 +194,8 @@
           "name": "Tri thức ngữ văn trang 32",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 32."
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 32.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -170,7 +203,8 @@
           "name": "Những cái nhìn hạn hẹp",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Những cái nhìn hạn hẹp."
+              "name": "Ôn tập và vận dụng nội dung: Những cái nhìn hạn hẹp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -178,16 +212,20 @@
           "name": "Ếch ngồi đáy giếng",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết các yếu tố thể hiện đặc điểm của truyện ngụ ngôn như: đề tài, nhân vật, sự kiện, cốt truyện, tình huống, không gian, thời gian."
+              "name": "Nhận biết các yếu tố thể hiện đặc điểm của truyện ngụ ngôn như: đề tài, nhân vật, sự kiện, cốt truyện, tình huống, không gian, thời gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được sự kết hợp giữa lời của người kể chuyện và lời của nhân vật trong truyện."
+              "name": "Nhận biết được sự kết hợp giữa lời của người kể chuyện và lời của nhân vật trong truyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Rút ra được bài học của truyện và nêu được nhận xét về ý nghĩa, tác dụng của bài học ấy đối với người đọc, người nghe."
+              "name": "Rút ra được bài học của truyện và nêu được nhận xét về ý nghĩa, tác dụng của bài học ấy đối với người đọc, người nghe.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -195,16 +233,20 @@
           "name": "Thầy bói xem voi",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết các yếu tố thể hiện đặc điểm của truyện ngụ ngôn như: đề tài, nhân vật, sự kiện, cốt truyện, tình huống, không gian, thời gian."
+              "name": "Nhận biết các yếu tố thể hiện đặc điểm của truyện ngụ ngôn như: đề tài, nhân vật, sự kiện, cốt truyện, tình huống, không gian, thời gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được sự kết hợp giữa lời của người kể chuyện và lời của nhân vật trong truyện."
+              "name": "Nhận biết được sự kết hợp giữa lời của người kể chuyện và lời của nhân vật trong truyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Rút ra được bài học của truyện và nêu được nhận xét về ý nghĩa, tác dụng của bài học ấy đối với người đọc, người nghe."
+              "name": "Rút ra được bài học của truyện và nêu được nhận xét về ý nghĩa, tác dụng của bài học ấy đối với người đọc, người nghe.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -212,7 +254,8 @@
           "name": "Những tình huống hiểm nghèo",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Những tình huống hiểm nghèo."
+              "name": "Ôn tập và vận dụng nội dung: Những tình huống hiểm nghèo.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -220,7 +263,8 @@
           "name": "Hai người bạn đồng hành và con gấu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Hai người bạn đồng hành và con gấu."
+              "name": "Ôn tập và vận dụng nội dung: Hai người bạn đồng hành và con gấu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -228,7 +272,8 @@
           "name": "Chó sói và chiên con",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chó sói và chiên con."
+              "name": "Ôn tập và vận dụng nội dung: Chó sói và chiên con.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -236,7 +281,8 @@
           "name": "Biết người, biết ta",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Biết người, biết ta."
+              "name": "Ôn tập và vận dụng nội dung: Biết người, biết ta.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -244,7 +290,8 @@
           "name": "Thực hành tiếng Việt trang 41",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 41."
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 41.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -252,19 +299,24 @@
           "name": "Chân, tay, tai, mắt, miệng",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực chung"
+              "name": "1.1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: biết chủ động, tích cực thực hiện những công việc của bản thân trong học tập và trong cuộc sống."
+              "name": "Năng lực tự chủ và tự học: biết chủ động, tích cực thực hiện những công việc của bản thân trong học tập và trong cuộc sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực đặc thù"
+              "name": "1.2. Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết một số yếu tố của truyện ngụ ngôn như: đề tài, sự kiện, tình huống, cốt truyện, nhân vật không gian, thời gian."
+              "name": "Nhận biết một số yếu tố của truyện ngụ ngôn như: đề tài, sự kiện, tình huống, cốt truyện, nhân vật không gian, thời gian.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -272,10 +324,12 @@
           "name": "Viết bài văn kể lại sự việc có thật liên quan đến nhân vật hoặc sự kiện lịch sử",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết viết bài văn kể lại sự việc có thật liên quan đến nhân vật hoặc sự kiện lịch sử; bài viết có sử dụng yếu tố miêu tả."
+              "name": "Biết viết bài văn kể lại sự việc có thật liên quan đến nhân vật hoặc sự kiện lịch sử; bài viết có sử dụng yếu tố miêu tả.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -283,10 +337,12 @@
           "name": "Kể lại một truyện ngụ ngôn",
           "knowledge": [
             {
-              "name": "Kể lại được truyện ngụ ngôn."
+              "name": "Kể lại được truyện ngụ ngôn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết vận dụng và thưởng thức những cách nói thú vị trong khi nói và nghe."
+              "name": "Biết vận dụng và thưởng thức những cách nói thú vị trong khi nói và nghe.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -294,7 +350,8 @@
           "name": "Ôn tập trang 53",
           "knowledge": [
             {
-              "name": "Vận dụng được kiến thức, kĩ năng đã học trong bài học để thực hiện các nhiệm vụ ôn tập."
+              "name": "Vận dụng được kiến thức, kĩ năng đã học trong bài học để thực hiện các nhiệm vụ ôn tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -307,7 +364,8 @@
           "name": "Tri thức ngữ văn trang 55",
           "knowledge": [
             {
-              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn học; mục đích và nội dung chính của văn bản, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn học; mục đích và nội dung chính của văn bản, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -315,10 +373,12 @@
           "name": "Em bé thông minh – Nhân vật kết tinh trí tuệ dân gian",
           "knowledge": [
             {
-              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn học; Mục đích và nội dung chính của văn bản; chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn học; Mục đích và nội dung chính của văn bản; chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu hơn các ý tưởng hay vấn đề đặt ra trong văn bản."
+              "name": "Nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu hơn các ý tưởng hay vấn đề đặt ra trong văn bản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -326,31 +386,40 @@
           "name": "Hình ảnh hoa sen trong bài ca dao Trong đầm gì đẹp bằng sen",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung :"
+              "name": "a. Năng lực chung :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chủ động tìm kiếm tài liệu học tập"
+              "name": "Chủ động tìm kiếm tài liệu học tập",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ghi chép chọn lọc và sáng tạo hệ thống hóa kiến thức bằng sơ đồ tư duy."
+              "name": "Ghi chép chọn lọc và sáng tạo hệ thống hóa kiến thức bằng sơ đồ tư duy.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận ra và điểu chỉnh những sai sót và hạn chế của bản thân"
+              "name": "Nhận ra và điểu chỉnh những sai sót và hạn chế của bản thân",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực đặc thù"
+              "name": "b. Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn hoc."
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn hoc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được mục đích và nội dung chính của văn bản, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+              "name": "Nêu được mục đích và nội dung chính của văn bản, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu ra được các vấn đề đặt ra trong văn bản."
+              "name": "Nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu ra được các vấn đề đặt ra trong văn bản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -358,19 +427,24 @@
           "name": "Bức thư gửi chú lính chì dũng cảm",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kĩ năng đọc để nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu hơn các ý tưởng hay vấn đề đặt ra trong văn bản."
+              "name": "Vận dụng kĩ năng đọc để nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu hơn các ý tưởng hay vấn đề đặt ra trong văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được bài học về cách nghĩ, cách ứng xử của mình qua việc đọc văn bản."
+              "name": "Nêu được bài học về cách nghĩ, cách ứng xử của mình qua việc đọc văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng kĩ năng đọc để hiểu nội dung VB."
+              "name": "Vận dụng kĩ năng đọc để hiểu nội dung VB.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Liên hệ, kết nối với văn bản: Em bé thông minh – nhân vật kết tinh trí tuệ dân gian và Hình ảnh hoa sen trong bài ca dao “Trong đầm gì đẹp bằng sen ” để hiểu hơn về chủ điểm: Những góc nhìn văn chương."
+              "name": "Liên hệ, kết nối với văn bản: Em bé thông minh – nhân vật kết tinh trí tuệ dân gian và Hình ảnh hoa sen trong bài ca dao “Trong đầm gì đẹp bằng sen ” để hiểu hơn về chủ điểm: Những góc nhìn văn chương.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -378,13 +452,16 @@
           "name": "Thực hành tiếng Việt trang 64",
           "knowledge": [
             {
-              "name": "1.Về năng lực:"
+              "name": "1.Về năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được nghĩa của một số yếu tố Hán Việt và nghĩa của những từ có yếu tố đó."
+              "name": "Xác định được nghĩa của một số yếu tố Hán Việt và nghĩa của những từ có yếu tố đó.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực giao tiếp tiếng Việt."
+              "name": "Năng lực giao tiếp tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -392,16 +469,20 @@
           "name": "Sức hấp dẫn của truyện ngắn Chiếc lá cuối cùng",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn hoc."
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận phân tích một tác phẩm văn hoc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được mục đích và nội dung chính của văn bản, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+              "name": "Nêu được mục đích và nội dung chính của văn bản, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu ra được các vấn đề đặt ra trong văn bản."
+              "name": "Nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu ra được các vấn đề đặt ra trong văn bản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -409,10 +490,12 @@
           "name": "Viết bài văn phân tích đặc điểm nhân vật trong một tác phẩm văn học",
           "knowledge": [
             {
-              "name": "Khái niệm kiểu bài phân tích đặc điểm nhân vật trong một tác phẩm văn học"
+              "name": "Khái niệm kiểu bài phân tích đặc điểm nhân vật trong một tác phẩm văn học",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Các yêu cầu, quy trình, kĩ năng viết bài văn phân tích đặc điểm nhân vật trong một tác phẩm văn học"
+              "name": "Các yêu cầu, quy trình, kĩ năng viết bài văn phân tích đặc điểm nhân vật trong một tác phẩm văn học",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -420,13 +503,16 @@
           "name": "Thảo luận nhóm về vấn đề gây tranh cãi",
           "knowledge": [
             {
-              "name": "Trình bàyý kiến về một vấn đề đời sống."
+              "name": "Trình bàyý kiến về một vấn đề đời sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết nêuý kiến, dùng lời lẽ, bằng chứng thuyết phục."
+              "name": "Biết nêuý kiến, dùng lời lẽ, bằng chứng thuyết phục.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết bảo vệ ý kiến của mình trước sự phản bác của người nghe."
+              "name": "Biết bảo vệ ý kiến của mình trước sự phản bác của người nghe.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -434,10 +520,12 @@
           "name": "Ôn tập trang 75",
           "knowledge": [
             {
-              "name": "Hiểu được các đặc điểm của văn nghị luận phân tích một tác phẩm văn học."
+              "name": "Hiểu được các đặc điểm của văn nghị luận phân tích một tác phẩm văn học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được các đặc điểm, cách viết/ trình bày bài văn trình bày phân tích một tác phẩm văn học"
+              "name": "Hiểu được các đặc điểm, cách viết/ trình bày bài văn trình bày phân tích một tác phẩm văn học",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -450,7 +538,8 @@
           "name": "Tri thức ngữ văn trang 76",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 76."
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 76.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -458,16 +547,20 @@
           "name": "Cốm Vòng",
           "knowledge": [
             {
-              "name": "Nhận biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản."
+              "name": "Nhận biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được chất trữ tình, cái tôi, ngôn ngữ của tuỳ bút, tản văn."
+              "name": "Nhận biết được chất trữ tình, cái tôi, ngôn ngữ của tuỳ bút, tản văn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được chủ đề của văn bản"
+              "name": "Nhận biết được chủ đề của văn bản",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Liên hệ, vận dụng."
+              "name": "Liên hệ, vận dụng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -475,13 +568,16 @@
           "name": "Mùa thu về Trùng Khánh nghe hạt dẻ hát",
           "knowledge": [
             {
-              "name": "Chất trữ tình, cái tôi, ngôn ngữ của tản văn."
+              "name": "Chất trữ tình, cái tôi, ngôn ngữ của tản văn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chủ đề của văn bản; tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản."
+              "name": "Chủ đề của văn bản; tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sự mạch lạc của văn bản, nhận biết ngôn ngữ của các vùng miền; hiểu và trân trọng sự khác biệt về ngôn ngữ giữa các vùng miền."
+              "name": "Sự mạch lạc của văn bản, nhận biết ngôn ngữ của các vùng miền; hiểu và trân trọng sự khác biệt về ngôn ngữ giữa các vùng miền.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -489,16 +585,20 @@
           "name": "Thu sang",
           "knowledge": [
             {
-              "name": "Nhận biết và nhận xét được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ."
+              "name": "Nhận biết và nhận xét được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được chủ đề, thông điệp mà VB muốn gửi đến người đọc; tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ VB."
+              "name": "Nhận biết được chủ đề, thông điệp mà VB muốn gửi đến người đọc; tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ VB.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được chủ đề của văn bản"
+              "name": "Nhận biết được chủ đề của văn bản",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Liên hệ, vận dụng."
+              "name": "Liên hệ, vận dụng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -506,10 +606,12 @@
           "name": "Thực hành tiếng Việt trang 86",
           "knowledge": [
             {
-              "name": "Nhận biết được sự mạch lạc của văn bản."
+              "name": "Nhận biết được sự mạch lạc của văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết ngôn ngữ của các vùng miền; hiểu và trân trọng sự khác biệt về ngôn ngữ giữa các vùng miền."
+              "name": "Nhận biết ngôn ngữ của các vùng miền; hiểu và trân trọng sự khác biệt về ngôn ngữ giữa các vùng miền.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -517,7 +619,8 @@
           "name": "Mùa phơi sân trước",
           "knowledge": [
             {
-              "name": "HS nhận biết được chất trữ tình, cái tôi, ngôn ngữ của tùy bút, tản văn, nhận biết được chủ đề của văn bản, đồng thời biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản."
+              "name": "HS nhận biết được chất trữ tình, cái tôi, ngôn ngữ của tùy bút, tản văn, nhận biết được chủ đề của văn bản, đồng thời biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -525,7 +628,8 @@
           "name": "Viết bài văn biểu cảm về con người, sự việc",
           "knowledge": [
             {
-              "name": "Viết được bài văn biểu cảm về con người, sự việc."
+              "name": "Viết được bài văn biểu cảm về con người, sự việc.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -533,7 +637,8 @@
           "name": "Tóm tắt ý chính do người khác trình bày",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tóm tắt ý chính do người khác trình bày."
+              "name": "Ôn tập và vận dụng nội dung: Tóm tắt ý chính do người khác trình bày.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -541,7 +646,8 @@
           "name": "Ôn tập trang 95",
           "knowledge": [
             {
-              "name": "Tóm tắt ý chính do người khác trình bày."
+              "name": "Tóm tắt ý chính do người khác trình bày.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -554,7 +660,8 @@
           "name": "Tri thức ngữ văn trang 97",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 97."
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 97.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -562,13 +669,16 @@
           "name": "Chúng ta có thể đọc nhanh hơn",
           "knowledge": [
             {
-              "name": "Đặc điểm văn bản giới thiệu một quy tắc hay luật lệ trong trò chơi hay hoạt động;"
+              "name": "Đặc điểm văn bản giới thiệu một quy tắc hay luật lệ trong trò chơi hay hoạt động;",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mối quan hệ giữa đặc điểm văn bản với mục đích của nó; vai trò các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+              "name": "Mối quan hệ giữa đặc điểm văn bản với mục đích của nó; vai trò các chi tiết trong việc thể hiện thông tin cơ bản của văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cước chú và tác dụng của cước chú, tài liệu tham khảo;"
+              "name": "Cước chú và tác dụng của cước chú, tài liệu tham khảo;",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -576,28 +686,36 @@
           "name": "Cách ghi chép để nắm chắc nội dung bài học",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được đặc điểm của văn bản giới thiệu một quy tắc hay luật lệ trong hoạt động; chỉ ra được đặc điểm văn bản với mục đích của nó; nhận biết được vai trò của các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+              "name": "Nhận biết được đặc điểm của văn bản giới thiệu một quy tắc hay luật lệ trong hoạt động; chỉ ra được đặc điểm văn bản với mục đích của nó; nhận biết được vai trò của các chi tiết trong việc thể hiện thông tin cơ bản của văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và hiểu được tác dụng của cước chú, tài liệu tham khảo trong văn bản thông tin; nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu hơn các ý tưởng hay vấn đề trong văn bản"
+              "name": "Nhận biết và hiểu được tác dụng của cước chú, tài liệu tham khảo trong văn bản thông tin; nêu được những trải nghiệm trong cuộc sống đã giúp bản thân hiểu hơn các ý tưởng hay vấn đề trong văn bản",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -605,7 +723,8 @@
           "name": "Bài học từ cây cau",
           "knowledge": [
             {
-              "name": "Giúp HS hiểu thêm về sự cần thiết của việc hoàn thiện bản thân cùng một số quy tắc, cách thức hoàn thiện bản thân trong học tập, sinh hoạt, ứng xử."
+              "name": "Giúp HS hiểu thêm về sự cần thiết của việc hoàn thiện bản thân cùng một số quy tắc, cách thức hoàn thiện bản thân trong học tập, sinh hoạt, ứng xử.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -613,10 +732,12 @@
           "name": "Thực hành tiếng Việt trang 107",
           "knowledge": [
             {
-              "name": "Nắm được khái niệm : thuật ngữ là gì."
+              "name": "Nắm được khái niệm : thuật ngữ là gì.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được một số thuật ngữ và giải thích sơ bộ về thuật ngữ đó."
+              "name": "Xác định được một số thuật ngữ và giải thích sơ bộ về thuật ngữ đó.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -624,10 +745,12 @@
           "name": "Phòng tránh đuối nước",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được một số yếu tố của văn bản thông tin giới thiệu quy tắc phòng tránh đuối nước thông tin cơ bản, chi tiết."
+              "name": "Nhận biết được một số yếu tố của văn bản thông tin giới thiệu quy tắc phòng tránh đuối nước thông tin cơ bản, chi tiết.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -635,10 +758,12 @@
           "name": "Viết bài văn thuyết minh về một quy tắc hay luật lệ trong hoạt động",
           "knowledge": [
             {
-              "name": "Nắm được khái niệm kiểu văn bản và các yêu cầu đối với bài văn thuyết minh về một quy tắc hay luật lệ trong hoạt động."
+              "name": "Nắm được khái niệm kiểu văn bản và các yêu cầu đối với bài văn thuyết minh về một quy tắc hay luật lệ trong hoạt động.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết viết văn bản thuyết minh về một quy tắc hay luật lệ trong trò chơi hay hoạt động."
+              "name": "Bước đầu biết viết văn bản thuyết minh về một quy tắc hay luật lệ trong trò chơi hay hoạt động.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -646,7 +771,8 @@
           "name": "Giải thích quy tắc hoặc luật lệ trong một trò chơi hay hoạt động",
           "knowledge": [
             {
-              "name": "Nắm được kĩ năng giải thích về một quy tắc hay luật lệ trong trò chơi hay hoạt động."
+              "name": "Nắm được kĩ năng giải thích về một quy tắc hay luật lệ trong trò chơi hay hoạt động.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -654,13 +780,16 @@
           "name": "Ôn tập trang 120",
           "knowledge": [
             {
-              "name": "Hiểu được các đặc điểm của VB thông tin."
+              "name": "Hiểu được các đặc điểm của VB thông tin.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được cách trình bày văn bản thuyết minh về một quy tắc hay luật lệ trong hoạt động."
+              "name": "Hiểu được cách trình bày văn bản thuyết minh về một quy tắc hay luật lệ trong hoạt động.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được ý nghĩa, thông điệp thông qua các bài đã học trong chủ đề: Từng bước hoàn thiện bản thân."
+              "name": "Hiểu được ý nghĩa, thông điệp thông qua các bài đã học trong chủ đề: Từng bước hoàn thiện bản thân.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -673,7 +802,8 @@
           "name": "Tri thức ngữ văn trang 5",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 5."
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 5.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -681,7 +811,8 @@
           "name": "Tự học - một thú vui bổ ích",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tự học - một thú vui bổ ích."
+              "name": "Ôn tập và vận dụng nội dung: Tự học - một thú vui bổ ích.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -689,7 +820,8 @@
           "name": "Bàn về đọc sách",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bàn về đọc sách."
+              "name": "Ôn tập và vận dụng nội dung: Bàn về đọc sách.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -697,7 +829,8 @@
           "name": "Tôi đi học",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tôi đi học."
+              "name": "Ôn tập và vận dụng nội dung: Tôi đi học.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -705,7 +838,8 @@
           "name": "Thực hành tiếng Việt trang 14",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 14."
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 14.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -713,7 +847,8 @@
           "name": "Đừng từ bỏ cố gắng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Đừng từ bỏ cố gắng."
+              "name": "Ôn tập và vận dụng nội dung: Đừng từ bỏ cố gắng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -721,7 +856,8 @@
           "name": "Viết bài văn nghị luận về một vấn đề trong đời sống",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Viết bài văn nghị luận về một vấn đề trong đời sống."
+              "name": "Ôn tập và vận dụng nội dung: Viết bài văn nghị luận về một vấn đề trong đời sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -729,7 +865,8 @@
           "name": "Trình bày ý kiến về một vấn đề trong đời sống",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Trình bày ý kiến về một vấn đề trong đời sống."
+              "name": "Ôn tập và vận dụng nội dung: Trình bày ý kiến về một vấn đề trong đời sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -737,7 +874,8 @@
           "name": "Ôn tập trang 26",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 26."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 26.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -750,19 +888,24 @@
           "name": "Tri thức ngữ văn trang 27",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung: Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác."
+              "name": "a. Năng lực chung: Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực riêng biệt:"
+              "name": "b. Năng lực riêng biệt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc - hiểu- Nhận biết được khái niệm của tục ngữ."
+              "name": "Đọc - hiểu- Nhận biết được khái niệm của tục ngữ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được đặc điểm và chức năng của tục ngữ;"
+              "name": "Nhận biết được đặc điểm và chức năng của tục ngữ;",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -770,19 +913,24 @@
           "name": "Những kinh nghiệm dân gian về thời tiết",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung: Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác."
+              "name": "a. Năng lực chung: Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực riêng biệt:"
+              "name": "b. Năng lực riêng biệt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc - hiểu, phân tích nghĩa của tục ngữ về thời tiết."
+              "name": "Đọc - hiểu, phân tích nghĩa của tục ngữ về thời tiết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được ở mức độ nhất định một số câu tục ngữ về thời tiết vào đời sống."
+              "name": "Vận dụng được ở mức độ nhất định một số câu tục ngữ về thời tiết vào đời sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -790,19 +938,24 @@
           "name": "Những kinh nghiệm dân gian về lao động sản xuất",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung: Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác."
+              "name": "a. Năng lực chung: Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực riêng biệt:"
+              "name": "b. Năng lực riêng biệt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc - hiểu, phân tích nghĩa của các câu tục ngữ về lao động sản xuất."
+              "name": "Đọc - hiểu, phân tích nghĩa của các câu tục ngữ về lao động sản xuất.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được ở mức độ nhất định một số câu tục ngữ về lao động sản xuất vào đời sống."
+              "name": "Vận dụng được ở mức độ nhất định một số câu tục ngữ về lao động sản xuất vào đời sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -810,7 +963,8 @@
           "name": "Tục ngữ và sáng tác văn chương",
           "knowledge": [
             {
-              "name": "Mở rộng kiến thức về chủ điểm."
+              "name": "Mở rộng kiến thức về chủ điểm.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -818,7 +972,8 @@
           "name": "Thực hành tiếng Việt trang 35",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 35."
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 35.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -826,10 +981,12 @@
           "name": "Những kinh nghiệm dân gian về con người và xã hội",
           "knowledge": [
             {
-              "name": "Nhận biết được một số yếu tố của tục ngữ: số lượng câu, chữ, vần."
+              "name": "Nhận biết được một số yếu tố của tục ngữ: số lượng câu, chữ, vần.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được chủ đề, thông điệp mà văn bản muốn gửi đến người đọc."
+              "name": "Nhận biết được chủ đề, thông điệp mà văn bản muốn gửi đến người đọc.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -837,13 +994,16 @@
           "name": "Viết bài văn nghị luận về một vấn đề trong đời sống",
           "knowledge": [
             {
-              "name": "Bài văn nghị luận về một vấn đề (câu tục ngữ, danh ngôn…) trong đời sống."
+              "name": "Bài văn nghị luận về một vấn đề (câu tục ngữ, danh ngôn…) trong đời sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vấn đề và ý kiến trong bài văn nghị luận về một vấn đề trong đời sống."
+              "name": "Vấn đề và ý kiến trong bài văn nghị luận về một vấn đề trong đời sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Lí lẽ và dẫn chứng trong bài văn nghị luận về một vấn đề trong đời sống."
+              "name": "Lí lẽ và dẫn chứng trong bài văn nghị luận về một vấn đề trong đời sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -851,22 +1011,28 @@
           "name": "Trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung"
+              "name": "a. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực riêng biệt:"
+              "name": "b. Năng lực riêng biệt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt."
+              "name": "Biết trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết bảo vệ ý kiến của mình trước sự phản bác của người nghe."
+              "name": "Biết bảo vệ ý kiến của mình trước sự phản bác của người nghe.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -874,7 +1040,8 @@
           "name": "Ôn tập trang 41",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 41."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 41.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -887,7 +1054,8 @@
           "name": "Tri thức ngữ văn trang 43",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 43."
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 43.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -895,7 +1063,8 @@
           "name": "Trò chơi cướp cờ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Trò chơi cướp cờ."
+              "name": "Ôn tập và vận dụng nội dung: Trò chơi cướp cờ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -903,34 +1072,44 @@
           "name": "Cách gọt củ hoa thuỷ tiên",
           "knowledge": [
             {
-              "name": "Học sinh đạt được :"
+              "name": "Học sinh đạt được :",
+              "cognitiveLevel": null
             },
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được đặc điểm VB giới thiệu một quy tắc hoặc luật lệ trong trò chơi hay hoạt động, chỉ ra được mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+              "name": "Nhận biết được đặc điểm VB giới thiệu một quy tắc hoặc luật lệ trong trò chơi hay hoạt động, chỉ ra được mối quan hệ giữa đặc điểm văn bản với mục đích của nó.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được cách triển khai các ý tưởng và thông tin trong VB chẳng hạn ( theo trật tự thời gian, quan hệ nhân quả. mức độ quan trọng, hoặc các đối tượng được phân loại)"
+              "name": "Nhận biết được cách triển khai các ý tưởng và thông tin trong VB chẳng hạn ( theo trật tự thời gian, quan hệ nhân quả. mức độ quan trọng, hoặc các đối tượng được phân loại)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được tác dụng biểu đạt của một kiểu phương tiện phi ngỏn ngữ trong một VB in hoặc VB điện tử."
+              "name": "Nhận biết được tác dụng biểu đạt của một kiểu phương tiện phi ngỏn ngữ trong một VB in hoặc VB điện tử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết đuơc thông tin cơ bản cùa VB."
+              "name": "Nhận biết đuơc thông tin cơ bản cùa VB.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Kỹ năng giao tiếp và hợp tác nhóm với các thành viên khác."
+              "name": "Giao tiếp và hợp tác: Kỹ năng giao tiếp và hợp tác nhóm với các thành viên khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học, biết thu thập thông tin và giải quyết vấn đề được đặt ra."
+              "name": "Tự chủ và tự học, biết thu thập thông tin và giải quyết vấn đề được đặt ra.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -938,22 +1117,28 @@
           "name": "Hương khúc",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung:"
+              "name": "a. Năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp, hợp tác và giải quyết vấn đề."
+              "name": "Năng lực giao tiếp, hợp tác và giải quyết vấn đề.",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực đặc thù :"
+              "name": "b. Năng lực đặc thù :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kĩ năng đọc để nhận biết chủ đề của VB;nhận biết được tình cảm,cảm xúc của người viết thể hiện qua ngôn ngữ VB."
+              "name": "Vận dụng kĩ năng đọc để nhận biết chủ đề của VB;nhận biết được tình cảm,cảm xúc của người viết thể hiện qua ngôn ngữ VB.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Liên hệ với chủ điểm của bài học để hiểu hơn về chủ điểm Nét đẹp văn hoá Việt ."
+              "name": "Liên hệ với chủ điểm của bài học để hiểu hơn về chủ điểm Nét đẹp văn hoá Việt .",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -961,7 +1146,8 @@
           "name": "Thực hành tiếng Việt trang 54",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 54."
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 54.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -969,28 +1155,36 @@
           "name": "Kéo Co",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được đặc điểm văn bản giới thiệu một quy tắc hoặc luật lệ trong trò chơi hay hoạt động, chỉ ra được mối quan hệ giữa đặc điểm văn bản với mục đích của nó."
+              "name": "Nhận biết được đặc điểm văn bản giới thiệu một quy tắc hoặc luật lệ trong trò chơi hay hoạt động, chỉ ra được mối quan hệ giữa đặc điểm văn bản với mục đích của nó.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được cách triển khai các ý tưởng và thông tin trong văn bản."
+              "name": "Nhận biết được cách triển khai các ý tưởng và thông tin trong văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được tác dụng biểu đạt của một kiểu phương tiện phi ngôn ngữ trong văn bản in hoặc văn bản điện tử."
+              "name": "Nhận biết được tác dụng biểu đạt của một kiểu phương tiện phi ngôn ngữ trong văn bản in hoặc văn bản điện tử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kỹ năng giao tiếp và hợp tác nhóm với các thành viên, thu thập được thông tin của văn bản và giải quyết vấn đề được đặt ra.."
+              "name": "Kỹ năng giao tiếp và hợp tác nhóm với các thành viên, thu thập được thông tin của văn bản và giải quyết vấn đề được đặt ra..",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tự chủ và tự học."
+              "name": "Tự chủ và tự học.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -998,34 +1192,44 @@
           "name": "Viết văn bản tường trình",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung"
+              "name": "a. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết đặc điểm của văn bản tường trình."
+              "name": "Biết đặc điểm của văn bản tường trình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết viết văn bản đảm bảo các bước, chuẩn bị trước khi viết, tìm ý và lập ý, viết bài, xem lại và chỉnh sửa- rút kinh nghiệm."
+              "name": "Biết viết văn bản đảm bảo các bước, chuẩn bị trước khi viết, tìm ý và lập ý, viết bài, xem lại và chỉnh sửa- rút kinh nghiệm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được văn bản tường trình đầy đủ, rõ ràng, đúng quy cách."
+              "name": "Viết được văn bản tường trình đầy đủ, rõ ràng, đúng quy cách.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "b. Năng lực riêng biệt:"
+              "name": "b. Năng lực riêng biệt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực phân tích được kiểu văn bản. ."
+              "name": "Năng lực phân tích được kiểu văn bản. .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân ."
+              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận."
+              "name": "Năng lực hợp tác khi trao đổi, thảo luận.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực viết, tạo lập văn bản."
+              "name": "Năng lực viết, tạo lập văn bản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1033,19 +1237,24 @@
           "name": "Trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung"
+              "name": "a. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực đặc thù:"
+              "name": "b. Năng lực đặc thù:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trao đổi một cách tôn trọng, tôn trọng các ý kiến khác biệt."
+              "name": "Trao đổi một cách tôn trọng, tôn trọng các ý kiến khác biệt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1053,31 +1262,40 @@
           "name": "Ôn tập trang 65",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực riêng"
+              "name": "a. Năng lực riêng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hệ thống các kiến thức đã học về văn bản thông tin, đặc điểm chức năng của số từ, văn bản tường trình."
+              "name": "Hệ thống các kiến thức đã học về văn bản thông tin, đặc điểm chức năng của số từ, văn bản tường trình.",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực chung"
+              "name": "b. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực thu thập thông tin liên quan đến đề bài."
+              "name": "Năng lực thu thập thông tin liên quan đến đề bài.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận."
+              "name": "Năng lực hợp tác khi trao đổi, thảo luận.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực viết, tạo lập văn bản."
+              "name": "Năng lực viết, tạo lập văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực sáng tạo."
+              "name": "Năng lực sáng tạo.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1090,7 +1308,8 @@
           "name": "Tri thức ngữ văn trang 67",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 67."
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 67.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1098,7 +1317,8 @@
           "name": "Dòng “Sông Đen”",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Dòng “Sông Đen”."
+              "name": "Ôn tập và vận dụng nội dung: Dòng “Sông Đen”.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1106,7 +1326,8 @@
           "name": "Xưởng Sô-cô-la",
           "knowledge": [
             {
-              "name": "Củng cố kiến thức về truyện khoa học viễn tưởng như: đề tài, sự kiện, tình huống, cốt truyện, nhân vật, không gian, thời gian."
+              "name": "Củng cố kiến thức về truyện khoa học viễn tưởng như: đề tài, sự kiện, tình huống, cốt truyện, nhân vật, không gian, thời gian.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1114,7 +1335,8 @@
           "name": "Trái tim Đan- kô",
           "knowledge": [
             {
-              "name": "Củng cố kiến thức về truyện khoa học viễn tưởng như: đề tài, sự kiện, tình huống, cốt truyện, nhân vật, không gian, thời gian."
+              "name": "Củng cố kiến thức về truyện khoa học viễn tưởng như: đề tài, sự kiện, tình huống, cốt truyện, nhân vật, không gian, thời gian.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1122,7 +1344,8 @@
           "name": "Thực hành tiếng Việt trang 83",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 83."
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 83.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1130,7 +1353,8 @@
           "name": "Một ngày của Ích- chi- an",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Một ngày của Ích- chi- an."
+              "name": "Ôn tập và vận dụng nội dung: Một ngày của Ích- chi- an.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1138,13 +1362,16 @@
           "name": "Viết đoạn văn tóm tắt văn bản",
           "knowledge": [
             {
-              "name": "1. Về k iến thức :"
+              "name": "1. Về k iến thức :",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS biết viết đoạn văn tóm tắt văn bản đảm bảo theo đúng các bước: chuẩn bị trước khi viết (xác định đề tài, thu thập tư liệu; tìm ý và lập dàn ý; viết đoạn, xem lại và chỉnh sửa, rút kinh nghiệm."
+              "name": "HS biết viết đoạn văn tóm tắt văn bản đảm bảo theo đúng các bước: chuẩn bị trước khi viết (xác định đề tài, thu thập tư liệu; tìm ý và lập dàn ý; viết đoạn, xem lại và chỉnh sửa, rút kinh nghiệm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS biết cách lựa chọn, nắm vững các sự kiện chính, chi tiết chính, luận điểm chính trong một văn bản cụ thể."
+              "name": "HS biết cách lựa chọn, nắm vững các sự kiện chính, chi tiết chính, luận điểm chính trong một văn bản cụ thể.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1152,16 +1379,20 @@
           "name": "Thảo luận nhóm về một vấn đề gây tranh cãi",
           "knowledge": [
             {
-              "name": "1. Về k iến thức :"
+              "name": "1. Về k iến thức :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được vấn đề chính của một cuộc thảo luận ."
+              "name": "Xác định được vấn đề chính của một cuộc thảo luận .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Có những nhận định về đúng/sai, hay/dở riêng cho bản thân."
+              "name": "Có những nhận định về đúng/sai, hay/dở riêng cho bản thân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết cách lập ý, tìm ý để bảo vệ ý kiến."
+              "name": "Biết cách lập ý, tìm ý để bảo vệ ý kiến.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1169,16 +1400,20 @@
           "name": "Ôn tập trang 95",
           "knowledge": [
             {
-              "name": "Hiểu được các đặc điểm của thể loại truyện khoa học viễn tưởng."
+              "name": "Hiểu được các đặc điểm của thể loại truyện khoa học viễn tưởng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết cách mở rộng thành phần chính và trạng ngữ trong câu bằng cụm từ."
+              "name": "Biết cách mở rộng thành phần chính và trạng ngữ trong câu bằng cụm từ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "HS nắm được những lưu ý khi viết đoạn văn tóm tắt văn bản."
+              "name": "HS nắm được những lưu ý khi viết đoạn văn tóm tắt văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS biết cách trình bày những kinh nghiệm rút ra sau tiết nói và nghe."
+              "name": "HS biết cách trình bày những kinh nghiệm rút ra sau tiết nói và nghe.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1191,25 +1426,32 @@
           "name": "Tri thức ngữ văn trang 96",
           "knowledge": [
             {
-              "name": "Nhận biết và nhận xét được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, vần nhịp, biện pháp tu từ."
+              "name": "Nhận biết và nhận xét được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, vần nhịp, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được ý nghĩa của bài thơ, hiểu được cảm xúc của tác giả qua bài thơ; thông điệp mà văn bản muốn gửi đến người đọc."
+              "name": "Nêu được ý nghĩa của bài thơ, hiểu được cảm xúc của tác giả qua bài thơ; thông điệp mà văn bản muốn gửi đến người đọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận xét được những chi tiết, hình ảnh tiêu biểu trong việc thể hiện nội dung văn bản."
+              "name": "Nhận xét được những chi tiết, hình ảnh tiêu biểu trong việc thể hiện nội dung văn bản.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận xét được giá trị biểu cảm của bài thơ."
+              "name": "Nhận xét được giá trị biểu cảm của bài thơ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Có khả năng lựa chọn những từ ngữ cho phù hợp với việc thể hiện nghĩa của văn bản."
+              "name": "Có khả năng lựa chọn những từ ngữ cho phù hợp với việc thể hiện nghĩa của văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết cảm nhận, trình bày ý kiến của mình giá trị nội dung, nghệ thuật của bài thơ “Đợi mẹ” vừa tìm hiểu."
+              "name": "Biết cảm nhận, trình bày ý kiến của mình giá trị nội dung, nghệ thuật của bài thơ “Đợi mẹ” vừa tìm hiểu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Có khả năng sáng tác một bài thơ tự do với cách gieo vần linh hoạt thể hiện cảm xúc của chính mình."
+              "name": "Có khả năng sáng tác một bài thơ tự do với cách gieo vần linh hoạt thể hiện cảm xúc của chính mình.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1217,7 +1459,8 @@
           "name": "Đợi mẹ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Đợi mẹ."
+              "name": "Ôn tập và vận dụng nội dung: Đợi mẹ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1225,19 +1468,24 @@
           "name": "Một con mèo nằm ngủ trên ngực tôi",
           "knowledge": [
             {
-              "name": "Đặc điểm hình thức của thể loại thơ; một số nét độc đáo nghệ thuật khác như từ ngữ, hình ảnh, biện pháp tu từ…; tình cảm cảm xúc của người viết thể hiện qua ngôn ngữ thơ; thông điệp của văn bản."
+              "name": "Đặc điểm hình thức của thể loại thơ; một số nét độc đáo nghệ thuật khác như từ ngữ, hình ảnh, biện pháp tu từ…; tình cảm cảm xúc của người viết thể hiện qua ngôn ngữ thơ; thông điệp của văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "2 . Về năng lực:"
+              "name": "2 . Về năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của bài thơ về hình ảnh, ngôn từ, biện pháp nghệ thuật."
+              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của bài thơ về hình ảnh, ngôn từ, biện pháp nghệ thuật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ thơ."
+              "name": "Nhận biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được thông điệp của văn bản thơ."
+              "name": "Hiểu được thông điệp của văn bản thơ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1245,10 +1493,12 @@
           "name": "Lời trái tim",
           "knowledge": [
             {
-              "name": "Vận dụng kỹ năng đọc để hiểu nội dung văn bản."
+              "name": "Vận dụng kỹ năng đọc để hiểu nội dung văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Liên hệ kết nối với văn bản Đợi mẹ, Một con mèo nằm ngủ trên ngực tôi để hiểu hơn về chủ điểm Lắng nghe trái tim mình."
+              "name": "Liên hệ kết nối với văn bản Đợi mẹ, Một con mèo nằm ngủ trên ngực tôi để hiểu hơn về chủ điểm Lắng nghe trái tim mình.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1256,16 +1506,20 @@
           "name": "Thực hành tiếng Việt trang 104",
           "knowledge": [
             {
-              "name": "Nhận biết được ngữ cảnh."
+              "name": "Nhận biết được ngữ cảnh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được nghĩa của từ trong ngữ cảnh."
+              "name": "Xác định được nghĩa của từ trong ngữ cảnh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "2 . Năng lực chung"
+              "name": "2 . Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp, hợp tác: thể hiện trong hoạt động làm bài tập nhóm và trình bày bài tập."
+              "name": "Năng lực giao tiếp, hợp tác: thể hiện trong hoạt động làm bài tập nhóm và trình bày bài tập.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1273,7 +1527,8 @@
           "name": "Mẹ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Mẹ."
+              "name": "Ôn tập và vận dụng nội dung: Mẹ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1281,25 +1536,32 @@
           "name": "Viết bài văn biểu cảm về con người",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung"
+              "name": "a. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác..."
+              "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
+              "cognitiveLevel": null
             },
             {
-              "name": "b. Năng lực chuyên biệt:"
+              "name": "b. Năng lực chuyên biệt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết viết VB đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; xem lại và chỉnh sửa, rút kinh nghiệm."
+              "name": "Biết viết VB đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; xem lại và chỉnh sửa, rút kinh nghiệm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết viết VB biểu cảm về con người"
+              "name": "Bước đầu biết viết VB biểu cảm về con người",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Diễn đạt đoạn văn, bài văn mạch lạc, cấu trúc chặt chẽ."
+              "name": "Diễn đạt đoạn văn, bài văn mạch lạc, cấu trúc chặt chẽ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1307,13 +1569,16 @@
           "name": "Trình bày ý kiến về một vấn đề trong đời sống",
           "knowledge": [
             {
-              "name": "1. Về k iến thức :"
+              "name": "1. Về k iến thức :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ý kiến, lí lẽ, bằng chứng, mối liên hệ giữa chúng."
+              "name": "Ý kiến, lí lẽ, bằng chứng, mối liên hệ giữa chúng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vấn đề trong đời sống"
+              "name": "Vấn đề trong đời sống",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1321,7 +1586,8 @@
           "name": "Ôn tập trang 112",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 112."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 112.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

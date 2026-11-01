@@ -11,19 +11,24 @@
           "name": "Bài 1: Ester – Lipid",
           "knowledge": [
             {
-              "name": "1) Năng lực chung"
+              "name": "1) Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục."
+              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp."
+              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập."
+              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất được một số giải thích về các hiện tượng xảy ra là hiện tượng vật lý hay hiện tượng hóa học."
+              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất được một số giải thích về các hiện tượng xảy ra là hiện tượng vật lý hay hiện tượng hóa học.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -31,19 +36,24 @@
           "name": "Bài 2: Xà phòng và chất giặt rửa",
           "knowledge": [
             {
-              "name": "1) Năng lực chung"
+              "name": "1) Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục."
+              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp."
+              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập."
+              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất được một số giải thích về các hiện tượng xảy ra là hiện tượng vật lý hay hiện tượng hóa học."
+              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất được một số giải thích về các hiện tượng xảy ra là hiện tượng vật lý hay hiện tượng hóa học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -56,17 +66,21 @@
           "name": "Bài 3: Glucose và fructose",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về loại hợp chất hữu cơ là một trong ba nhóm thực phẩm cung cấp nhu cầu dinh dưỡng cho cơ thể."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về loại hợp chất hữu cơ là một trong ba nhóm thực phẩm cung cấp nhu cầu dinh dưỡng cho cơ thể.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt những vấn đề về carbohydrate, saccharide, monosaccharide, hemiacetal, hemiketal, đóng vòng, mở vòng; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viê…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt những vấn đề về carbohydrate, saccharide, monosaccharide, hemiacetal, hemiketal, đóng vòng, mở vòng; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt những vấn đề về carbohydrate, saccharide, monosaccharide, hemiacetal, hemiketal, đóng vòng, mở vòng; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết những vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết những vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -74,17 +88,21 @@
           "name": "Bài 4: Saccharose và maltose",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về các carbohydrate thuộc nhóm disaccharide phổ biến trong đời sống."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về các carbohydrate thuộc nhóm disaccharide phổ biến trong đời sống.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về disaccharide, về khoá vòng, mở vòng, về liên kết α-1,2-glycoside, liên kết α-1,4-glycoside; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thàn…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về disaccharide, về khoá vòng, mở vòng, về liên kết α-1,2-glycoside, liên kết α-1,4-glycoside; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về disaccharide, về khoá vòng, mở vòng, về liên kết α-1,2-glycoside, liên kết α-1,4-glycoside; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -92,16 +110,20 @@
           "name": "Bài 5: Tinh bột và cellulose",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về các carbohydrate thuộc nhóm polysaccharide phổ biến trong đời sống."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về các carbohydrate thuộc nhóm polysaccharide phổ biến trong đời sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về polysaccharide; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về polysaccharide; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -114,17 +136,21 @@
           "name": "Bài 6: Amine",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm amine, cách phân loại, công thức cấu tạo và tên của amine, tìm hiểu về các tính chất và ứng dụng của amine."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm amine, cách phân loại, công thức cấu tạo và tên của amine, tìm hiểu về các tính chất và ứng dụng của amine.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về danh pháp, tính chất vật lí, hoá học của amine; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham g…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về danh pháp, tính chất vật lí, hoá học của amine; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về danh pháp, tính chất vật lí, hoá học của amine; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -132,17 +158,21 @@
           "name": "Bài 7: Amino acid và peptide",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm amino acid, amino acid thiên nhiên, amino acid trong cơ thể người, khái niệm về peptide, cấu trúc và cách gọi tên, tìm hiểu được các tính chất của amino acid và peptide."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm amino acid, amino acid thiên nhiên, amino acid trong cơ thể người, khái niệm về peptide, cấu trúc và cách gọi tên, tìm hiểu được các tính chất của amino acid và peptide.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về danh pháp, tính chất vật lí, hoá học của amino acid, peptide; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày b…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về danh pháp, tính chất vật lí, hoá học của amino acid, peptide; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về danh pháp, tính chất vật lí, hoá học của amino acid, peptide; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -150,17 +180,21 @@
           "name": "Bài 8: Protein và enzyme",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm, đặc điểm cấu tạo phân tử, tìm hiểu về các tính chất, vai trò và ứng dụng của protein đối với sự sống, vai trò của enzyme trong các phản ứng sinh hoá."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm, đặc điểm cấu tạo phân tử, tìm hiểu về các tính chất, vai trò và ứng dụng của protein đối với sự sống, vai trò của enzyme trong các phản ứng sinh hoá.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về cấu tạo, tính chất, vai trò, ứng dụng của protein, enzyme; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về cấu tạo, tính chất, vai trò, ứng dụng của protein, enzyme; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về cấu tạo, tính chất, vai trò, ứng dụng của protein, enzyme; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -173,16 +207,20 @@
           "name": "Bài 9: Đại cương về polymer",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về polymer và tính chất của polymer."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về polymer và tính chất của polymer.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về polymer; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về polymer; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -190,16 +228,20 @@
           "name": "Bài 10: Chất dẻo và vật liệu composite",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về chất dẻo và vật liệu polymer."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về chất dẻo và vật liệu polymer.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về chất dẻo và vật liệu polymer; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về chất dẻo và vật liệu polymer; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -207,16 +249,20 @@
           "name": "Bài 11: Tơ – Cao su – Keo dán tổng hợp",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về các vật liệu polymer như tơ, cao su, keo dán tổng hợp."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về các vật liệu polymer như tơ, cao su, keo dán tổng hợp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các khái niệm tơ, cao su, keo dán tổng hợp; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các khái niệm tơ, cao su, keo dán tổng hợp; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -229,17 +275,21 @@
           "name": "Bài 12: Thế điện cực và nguồn điện hoá học",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về thế điện cực và nguồn điện hoá học."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về thế điện cực và nguồn điện hoá học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để mô tả được khái niệm về cặp oxi hoá – khử của kim loại, giá trị thế điện cực chuẩn; Cấu tạo, nguyên tắc hoạt động của pin Galvani."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để mô tả được khái niệm về cặp oxi hoá – khử của kim loại, giá trị thế điện cực chuẩn; Cấu tạo, nguyên tắc hoạt động của pin Galvani.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến tính khử, tính oxi hoá giữa các cặp oxi hoá – khử cũng như chiều hướng xảy ra phản ứng giữa hai cặp oxi hoá – khử để hoàn thàn…",
-              "requirement": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến tính khử, tính oxi hoá giữa các cặp oxi hoá – khử cũng như chiều hướng xảy ra phản ứng giữa hai cặp oxi hoá – khử để hoàn thành nhiệm vụ học tập."
+              "requirement": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến tính khử, tính oxi hoá giữa các cặp oxi hoá – khử cũng như chiều hướng xảy ra phản ứng giữa hai cặp oxi hoá – khử để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -247,16 +297,20 @@
           "name": "Bài 13: Điện phân",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về điện phân."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về điện phân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Nêu được ứng dụng của một số hiện tượng điện phân trong thực tiễn (mạ điện, tinh chế kim loại)."
+              "name": "Giao tiếp và hợp tác: Nêu được ứng dụng của một số hiện tượng điện phân trong thực tiễn (mạ điện, tinh chế kim loại).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến sự điện phân để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến sự điện phân để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -269,16 +323,20 @@
           "name": "Bài 14: Đặc điểm cấu tạo và liên kết kin loại. Tính chất kim loại",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về đặc điểm cấu tạo, tính chất kim loại và liên kết kim loại."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về đặc điểm cấu tạo, tính chất kim loại và liên kết kim loại.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày được đặc điểm cấu tạo của nguyên tử kim loại và tinh thể kim loại."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày được đặc điểm cấu tạo của nguyên tử kim loại và tinh thể kim loại.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến tính chất kim loại để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến tính chất kim loại để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -286,16 +344,20 @@
           "name": "Bài 15: Các phương pháp tách kim loại",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về quặng, mỏ kim loại trong tự nhiên và các phương pháp tách kim loại."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về quặng, mỏ kim loại trong tự nhiên và các phương pháp tách kim loại.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày được nhu cầu và thực tiễn tái chế kim loại phổ biến sắt, nhôm, đồng, ..."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày được nhu cầu và thực tiễn tái chế kim loại phổ biến sắt, nhôm, đồng, ...",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến quặng, mỏ kim loại trong tự nhiên để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến quặng, mỏ kim loại trong tự nhiên để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -303,16 +365,20 @@
           "name": "Bài 16: Hợp kim – Sự ăn mòn kim loại",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về hợp kim và sự ăn mòn kim loại."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về hợp kim và sự ăn mòn kim loại.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày được khái niệm hợp kim và việc sử dụng phổ biến hợp kim."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày được khái niệm hợp kim và việc sử dụng phổ biến hợp kim.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến hợp kim và sự ăn mòn kim loại để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến hợp kim và sự ăn mòn kim loại để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -325,17 +391,21 @@
           "name": "Bài 17: Nguyên tố nhóm IA",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về tính chất vật lí, tính chất hoá học, trạng thái tồn tại của nguyên tố hay các hợp chất nhóm IA trong tự nhiên."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về tính chất vật lí, tính chất hoá học, trạng thái tồn tại của nguyên tố hay các hợp chất nhóm IA trong tự nhiên.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về xu hướng biến đổi tính chất vật lí, tính chất hoá học hay các ứng dụng phổ biến của các hợp chất nhóm IA; Hoạt động nhóm và cặp đôi một cách hiệu quả, đảm bảo các thành viên trong nhóm đều…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về xu hướng biến đổi tính chất vật lí, tính chất hoá học hay các ứng dụng phổ biến của các hợp chất nhóm IA; Hoạt động nhóm và cặp đôi một cách hiệu quả, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về xu hướng biến đổi tính chất vật lí, tính chất hoá học hay các ứng dụng phổ biến của các hợp chất nhóm IA; Hoạt động nhóm và cặp đôi một cách hiệu quả, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Liên hệ thực tiễn nhằm giải quyết các vấn đề trong thực tiễn."
+              "name": "Giải quyết vấn đề và sáng tạo: Liên hệ thực tiễn nhằm giải quyết các vấn đề trong thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -343,16 +413,20 @@
           "name": "Bài 18: Nguyên tố nhóm IIA",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về tính chất vật lí, tính chất hoá học, trạng thái tồn tại của nguyên tố hay các hợp chất nhóm IIA trong tự nhiên."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về tính chất vật lí, tính chất hoá học, trạng thái tồn tại của nguyên tố hay các hợp chất nhóm IIA trong tự nhiên.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về xu hướng biến đổi tính chất vật lí, tính chất hoá học hay các ứng dụng phổ biến của các hợp chất nhóm IIA. Hoạt động nhóm và cặp đôi hiệu quả."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về xu hướng biến đổi tính chất vật lí, tính chất hoá học hay các ứng dụng phổ biến của các hợp chất nhóm IIA. Hoạt động nhóm và cặp đôi hiệu quả.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Liên hệ thực tiễn nhằm giải quyết các vấn đề trong thực tiễn: vai trò một số hợp chất của calcium trong cơ thể con người, tác hại của nước cứng, ..."
+              "name": "Giải quyết vấn đề và sáng tạo: Liên hệ thực tiễn nhằm giải quyết các vấn đề trong thực tiễn: vai trò một số hợp chất của calcium trong cơ thể con người, tác hại của nước cứng, ...",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -365,17 +439,21 @@
           "name": "Bài 19: Đại cương về kim loại chuyển tiếp dãy thứ nhất.",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "− Tự chủ và tự học: Chủ động, tích cực tìm hiểu về đặc điểm, tính chất vật lí và một số ứng dụng của kim loại chuyển tiếp dãy thứ nhất."
+              "name": "− Tự chủ và tự học: Chủ động, tích cực tìm hiểu về đặc điểm, tính chất vật lí và một số ứng dụng của kim loại chuyển tiếp dãy thứ nhất.",
+              "cognitiveLevel": null
             },
             {
               "name": "− Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề liên quan đến kim loại chuyển tiếp dãy thứ nhất; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình…",
-              "requirement": "− Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề liên quan đến kim loại chuyển tiếp dãy thứ nhất; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "requirement": "− Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề liên quan đến kim loại chuyển tiếp dãy thứ nhất; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "− Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "− Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -383,16 +461,20 @@
           "name": "Bài 20: Sơ lược về phức chất và sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "− Tự chủ và tự học: Chủ động, tích cực tìm hiểu về phức chất và sự hình thành phức chất."
+              "name": "− Tự chủ và tự học: Chủ động, tích cực tìm hiểu về phức chất và sự hình thành phức chất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "− Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về phức chất; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "name": "− Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt các vấn đề về phức chất; Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "− Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "− Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": null
             }
           ]
         }

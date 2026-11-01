@@ -149,6 +149,7 @@ public sealed partial class AssignmentService
             SubjectId = input.SubjectId,
             GradeId = inputGradeStorage,
             SessionId = input.SessionId,
+            TextbookSeriesId = input.TextbookSeriesId,
             OriginalFileName = "ai-generated",
             Source = ExamImportSource.AiGenerate,
             OriginalBucket = null,
@@ -162,7 +163,10 @@ public sealed partial class AssignmentService
             CompletedAt = null,
             CreatedByUserId = userId,
             Progress = 10,
-            CurrentStage = "queued"
+            CurrentStage = "queued",
+            QuestionPlanJson = QuestionTagPlan.Serialize(plan.QuestionPlan
+                .Select((slot, index) => new QuestionTagSlot(index + 1, slot.KnowledgeNodeId, slot.CognitiveLevel))
+                .ToList())
         };
 
         await examImportJobRepository.AddAsync(job, cancellationToken);

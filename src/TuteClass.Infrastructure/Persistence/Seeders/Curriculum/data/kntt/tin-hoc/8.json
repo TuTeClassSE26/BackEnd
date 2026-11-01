@@ -11,7 +11,8 @@
           "name": "Bài 1: Lược sử công cụ tính toán",
           "knowledge": [
             {
-              "name": "Sự tiến bộ của công nghệ điện tử tạo nên máy tính điện tử có kích thước nhỏ, tốc độ xử lí cao, có khả năng kết nối toàn cầu, tiêu thụ ít năng lượng và được trang bị nhiều ứng dụng thân thiện với con người."
+              "name": "Sự tiến bộ của công nghệ điện tử tạo nên máy tính điện tử có kích thước nhỏ, tốc độ xử lí cao, có khả năng kết nối toàn cầu, tiêu thụ ít năng lượng và được trang bị nhiều ứng dụng thân thiện với con người.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -25,10 +26,12 @@
           "knowledge": [
             {
               "name": "Nêu được các đặc điểm của thông tin số: đa dạng, được thu thập ngày càng nhanh và nhiều, được lưu trữ với lưu lượng khổng lồ bởi nhiều tổ chức và cá nhân, có tính bản quyền, có độ tin cậy rất khác nhau, có các công cụ tìm kiếm, chuyên đổi truyền và xử…",
-              "requirement": "Nêu được các đặc điểm của thông tin số: đa dạng, được thu thập ngày càng nhanh và nhiều, được lưu trữ với lưu lượng khổng lồ bởi nhiều tổ chức và cá nhân, có tính bản quyền, có độ tin cậy rất khác nhau, có các công cụ tìm kiếm, chuyên đổi truyền và xử lý hiệu quả"
+              "requirement": "Nêu được các đặc điểm của thông tin số: đa dạng, được thu thập ngày càng nhanh và nhiều, được lưu trữ với lưu lượng khổng lồ bởi nhiều tổ chức và cá nhân, có tính bản quyền, có độ tin cậy rất khác nhau, có các công cụ tìm kiếm, chuyên đổi truyền và xử lý hiệu quả",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được tầm quan trọng của việc biết khai thác các nguồn thông tin đáng tin cậy, nêu được các ví dụ minh họa"
+              "name": "Trình bày được tầm quan trọng của việc biết khai thác các nguồn thông tin đáng tin cậy, nêu được các ví dụ minh họa",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -36,13 +39,16 @@
           "name": "Bài 3: Thực hành: Khai thác thông tin số",
           "knowledge": [
             {
-              "name": "Sử dụng được công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số. Nêu được ví dụ minh hoạ."
+              "name": "Sử dụng được công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số. Nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chủ động tìm kiếm được thông tin để thực hiện nhiệm vụ cụ thể."
+              "name": "Chủ động tìm kiếm được thông tin để thực hiện nhiệm vụ cụ thể.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đánh giá được lợi ích của thông tin tìm được trong giải quyết vấn đề, nêu được ví dụ minh hoạ."
+              "name": "Đánh giá được lợi ích của thông tin tìm được trong giải quyết vấn đề, nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -55,7 +61,8 @@
           "name": "Bài 4: Đạo đức và văn hóa trong sử dụng công nghệ kĩ thuật số",
           "knowledge": [
             {
-              "name": "Nhận biết và giải thích được một số biểu hiện vi phạm đạo đức và pháp luật, biểu hiện thiếu văn hoá khi sử dụng công nghệ kĩ thuật số."
+              "name": "Nhận biết và giải thích được một số biểu hiện vi phạm đạo đức và pháp luật, biểu hiện thiếu văn hoá khi sử dụng công nghệ kĩ thuật số.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -68,13 +75,16 @@
           "name": "Bài 5: Sử dụng bảng tính giải quyết bài toán thực tế",
           "knowledge": [
             {
-              "name": "Giải thích được sự thay đổi địa chỉ tương đối trong công thức khi sao chép công thức. Giải thích được sự khác nhau giữa địa chỉ tương đối và địa chỉ tuyệt đối của một ô tính."
+              "name": "Giải thích được sự thay đổi địa chỉ tương đối trong công thức khi sao chép công thức. Giải thích được sự khác nhau giữa địa chỉ tương đối và địa chỉ tuyệt đối của một ô tính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế."
+              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sao chép được dữ liệu từ các tệp văn bản, trang trình chiếu sang trang tính."
+              "name": "Sao chép được dữ liệu từ các tệp văn bản, trang trình chiếu sang trang tính.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -82,13 +92,16 @@
           "name": "Bài 6: Sắp xếp và lọc dữ liệu",
           "knowledge": [
             {
-              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế."
+              "name": "Sử dụng được phần mềm bảng tính trợ giúp giải quyết bài toán thực tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng sắp xếp và lọc dữ liệu."
+              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng sắp xếp và lọc dữ liệu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được các thao tác lọc, sắp xếp dữ liệu của phần mềm bảng tính."
+              "name": "Thực hiện được các thao tác lọc, sắp xếp dữ liệu của phần mềm bảng tính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -96,10 +109,12 @@
           "name": "Bài 7: Trình bày dữ liệu bằng biểu đồ",
           "knowledge": [
             {
-              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng tạo biểu đồ."
+              "name": "Nêu được một số tình huống thực tế cần sử dụng các chức năng tạo biểu đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được các thao tác tạo biểu đồ của phần mềm bảng tính."
+              "name": "Thực hiện được các thao tác tạo biểu đồ của phần mềm bảng tính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -107,10 +122,12 @@
           "name": "Bài 8a: Làm việc với danh sách dạng liệt kê và hình ảnh trong văn bản",
           "knowledge": [
             {
-              "name": "Thực hiện được các thao tác: tạo danh sách dạng liệt kê; chèn thêm, xoá bỏ, co dãn hình ảnh; vẽ hình đồ hoạ trong văn bản,..."
+              "name": "Thực hiện được các thao tác: tạo danh sách dạng liệt kê; chèn thêm, xoá bỏ, co dãn hình ảnh; vẽ hình đồ hoạ trong văn bản,...",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tạo được sản phẩm là văn bản có tính thẩm mĩ phục vụ nhu cầu thực tế."
+              "name": "Tạo được sản phẩm là văn bản có tính thẩm mĩ phục vụ nhu cầu thực tế.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -118,10 +135,12 @@
           "name": "Bài 9a: Tạo đầu trang, chân trang cho văn bản",
           "knowledge": [
             {
-              "name": "Thực hiện được các thao tác: đánh số trang, thêm đầu trang và chân trang."
+              "name": "Thực hiện được các thao tác: đánh số trang, thêm đầu trang và chân trang.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tạo được sản phẩm là văn bản có tính thẩm mĩ phục vụ nhu cầu thực tế."
+              "name": "Tạo được sản phẩm là văn bản có tính thẩm mĩ phục vụ nhu cầu thực tế.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -129,10 +148,12 @@
           "name": "Bài 10a: Định dạng nâng cao cho trang chiếu",
           "knowledge": [
             {
-              "name": "Chọn đặt được màu sắc, cỡ chữ hài hoà và hợp lí với nội dung."
+              "name": "Chọn đặt được màu sắc, cỡ chữ hài hoà và hợp lí với nội dung.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được thao tác đánh số trang, thêm đầu trang và chân trang."
+              "name": "Thực hiện được thao tác đánh số trang, thêm đầu trang và chân trang.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -140,7 +161,8 @@
           "name": "Bài 11a: Sử dụng bản mẫu tạo bài trình chiếu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11a: Sử dụng bản mẫu tạo bài trình chiếu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11a: Sử dụng bản mẫu tạo bài trình chiếu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -148,7 +170,8 @@
           "name": "Bài 8b: Phần mềm chỉnh sửa ảnh",
           "knowledge": [
             {
-              "name": "Chức năng chính của phần mềm chỉnh sửa ảnh."
+              "name": "Chức năng chính của phần mềm chỉnh sửa ảnh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -156,7 +179,8 @@
           "name": "Bài 9b: Thay đổi khung hình, kích thước ảnh",
           "knowledge": [
             {
-              "name": "Công cụ cắt, xoay, thay đổi kíc thước hình ảnh."
+              "name": "Công cụ cắt, xoay, thay đổi kíc thước hình ảnh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -164,7 +188,8 @@
           "name": "Bài 10b: Thêm văn bản, tạo hiệu ứng cho ảnh",
           "knowledge": [
             {
-              "name": "Thêm văn bản, điều chỉnh độ sáng, độ tương phản, làm mờ, sắc nét ảnh"
+              "name": "Thêm văn bản, điều chỉnh độ sáng, độ tương phản, làm mờ, sắc nét ảnh",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -172,7 +197,8 @@
           "name": "Bài 11b: Thực hành tổng hợp",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11b: Thực hành tổng hợp."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11b: Thực hành tổng hợp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -185,7 +211,8 @@
           "name": "Bài 12: Từ thuật toán đến chương trình",
           "knowledge": [
             {
-              "name": "Chương trình là dãy các lệnh điều khiển máy tính thực hiện một thuật toán."
+              "name": "Chương trình là dãy các lệnh điều khiển máy tính thực hiện một thuật toán.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -193,7 +220,8 @@
           "name": "Bài 13: Biểu diễn dữ liệu",
           "knowledge": [
             {
-              "name": "Khái niệm hằng, biến, kiểu dữ liệu, biểu thức."
+              "name": "Khái niệm hằng, biến, kiểu dữ liệu, biểu thức.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -201,7 +229,8 @@
           "name": "Bài 14: Cấu trúc điều khiển",
           "knowledge": [
             {
-              "name": "Cấu trúc tuần tự, rẽ nhánh, lặp."
+              "name": "Cấu trúc tuần tự, rẽ nhánh, lặp.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -209,7 +238,8 @@
           "name": "Bài 15: Gỡ lỗi",
           "knowledge": [
             {
-              "name": "Chạy thử, tìm lỗi và sửa được lỗi cho chương trình."
+              "name": "Chạy thử, tìm lỗi và sửa được lỗi cho chương trình.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -222,7 +252,8 @@
           "name": "Bài 16: Tin học với nghề nghiệp",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 16: Tin học với nghề nghiệp."
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Tin học với nghề nghiệp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

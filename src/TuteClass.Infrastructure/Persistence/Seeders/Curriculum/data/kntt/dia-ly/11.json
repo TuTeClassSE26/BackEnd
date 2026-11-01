@@ -11,16 +11,20 @@
           "name": "Bài 1: Sự khác biệt về trình độ phát triển kinh tế - xã hội của các nhóm nước",
           "knowledge": [
             {
-              "name": "Phân biệt được các nước trên thế giới theo trình độ phát triển kinh tế: nước phát triển và nước đang phát triển với các chỉ tiêu về thu nhập bình quân (tỉnh theo GNI người), cơ cấu kinh tế và chỉ số phát triển con người (HDI)."
+              "name": "Phân biệt được các nước trên thế giới theo trình độ phát triển kinh tế: nước phát triển và nước đang phát triển với các chỉ tiêu về thu nhập bình quân (tỉnh theo GNI người), cơ cấu kinh tế và chỉ số phát triển con người (HDI).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được sự khác biệt về kinh tế và một số khía cạnh xã hội của các nhóm nước."
+              "name": "Trình bày được sự khác biệt về kinh tế và một số khía cạnh xã hội của các nhóm nước.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng được bản đồ để xác định sự phân bố các nhóm nước, phân tích được bảng số liệu về kinh tế – xã hội của các nhóm nước."
+              "name": "Sử dụng được bản đồ để xác định sự phân bố các nhóm nước, phân tích được bảng số liệu về kinh tế – xã hội của các nhóm nước.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thu thập được tư liệu về kinh tế – xã hội của một số nước từ các nguồn khác nhau."
+              "name": "Thu thập được tư liệu về kinh tế – xã hội của một số nước từ các nguồn khác nhau.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -33,16 +37,20 @@
           "name": "Bài 2: Toàn cầu hóa và khu vực hóa kinh tế",
           "knowledge": [
             {
-              "name": "Trình bày được các biểu hiện, hệ quả của toàn cầu hoá kinh tế."
+              "name": "Trình bày được các biểu hiện, hệ quả của toàn cầu hoá kinh tế.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích ảnh hưởng của toàn cầu hoá kinh tế đối với các nước trên thế giới."
+              "name": "Phân tích ảnh hưởng của toàn cầu hoá kinh tế đối với các nước trên thế giới.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được các biểu hiện, hệ quả của khu vực hoá kinh tế."
+              "name": "Trình bày được các biểu hiện, hệ quả của khu vực hoá kinh tế.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được ý nghĩa của khu vực hoá kinh tế đối với các nước trên thế giới."
+              "name": "Phân tích được ý nghĩa của khu vực hoá kinh tế đối với các nước trên thế giới.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -55,10 +63,12 @@
           "name": "Bài 3: Thực hành tìm hiểu về cơ hội và thách thức của toàn cầu hóa và khu vực hóa kinh tế",
           "knowledge": [
             {
-              "name": "Sưu tầm và hệ thống hoá các tư liệu, số liệu về toàn cầu hoá và khu vực hoá kinh tế."
+              "name": "Sưu tầm và hệ thống hoá các tư liệu, số liệu về toàn cầu hoá và khu vực hoá kinh tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được cơ hội và thách thức của toàn cầu hoá, khu vực hoá đối với các nước đang phát triển."
+              "name": "Trình bày được cơ hội và thách thức của toàn cầu hoá, khu vực hoá đối với các nước đang phát triển.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -71,13 +81,16 @@
           "name": "Bài 4: Một số tổ chức quốc tế và khu vực, an ninh toàn cầu",
           "knowledge": [
             {
-              "name": "Trình bày được một số tổ chức quốc tế và khu vực: Liên hợp quốc, Quỹ tiền tệ quốc tế, Tổ chức thương mại thế giới, Diễn đàn hợp tác kinh tế châu Á – Thái Bình Dương."
+              "name": "Trình bày được một số tổ chức quốc tế và khu vực: Liên hợp quốc, Quỹ tiền tệ quốc tế, Tổ chức thương mại thế giới, Diễn đàn hợp tác kinh tế châu Á – Thái Bình Dương.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được một số vấn đề an ninh toàn cầu hiện nay."
+              "name": "Nêu được một số vấn đề an ninh toàn cầu hiện nay.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Khẳng định được sự cần thiết phải bảo vệ hoà bình."
+              "name": "Khẳng định được sự cần thiết phải bảo vệ hoà bình.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -90,7 +103,8 @@
           "name": "Khu vực Mỹ La tinh",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Khu vực Mỹ La tinh."
+              "name": "Ôn tập và vận dụng nội dung: Khu vực Mỹ La tinh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -103,10 +117,12 @@
           "name": "Bài 6: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội khu vực Mỹ La tinh",
           "knowledge": [
             {
-              "name": "Phân tích được ảnh hưởng của vị trí địa lí và một số đặc điểm nổi bật về tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế xã hội."
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí và một số đặc điểm nổi bật về tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế xã hội.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được vấn đề đô thị hóa một số vấn đề về dân cư xã hội và phân tích ảnh hưởng đến phát triển kinh tế xã hội."
+              "name": "Trình bày được vấn đề đô thị hóa một số vấn đề về dân cư xã hội và phân tích ảnh hưởng đến phát triển kinh tế xã hội.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -119,7 +135,8 @@
           "name": "Bài 7: Kinh tế khu vực Mỹ La tinh",
           "knowledge": [
             {
-              "name": "Trình bày và giải thích được tình hình phát triển kinh tế chung của khu vực."
+              "name": "Trình bày và giải thích được tình hình phát triển kinh tế chung của khu vực.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -132,7 +149,8 @@
           "name": "Liên minh châu Âu (EU)",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Liên minh châu Âu (EU)."
+              "name": "Ôn tập và vận dụng nội dung: Liên minh châu Âu (EU).",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -145,10 +163,12 @@
           "name": "Bài 9: Liên minh Châu Âu một liên kết kinh tế khu vực lớn",
           "knowledge": [
             {
-              "name": "Xác định được quy mô, mục tiêu, thể chế hoạt động của EU."
+              "name": "Xác định được quy mô, mục tiêu, thể chế hoạt động của EU.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được vị thế của EU trong nền kinh tế thế giới và một số biểu hiện của hợp tác và liên kết trong khu vực."
+              "name": "Phân tích được vị thế của EU trong nền kinh tế thế giới và một số biểu hiện của hợp tác và liên kết trong khu vực.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -161,7 +181,8 @@
           "name": "Khu vực Đông Nam Á",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Khu vực Đông Nam Á."
+              "name": "Ôn tập và vận dụng nội dung: Khu vực Đông Nam Á.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -174,13 +195,16 @@
           "name": "Bài 11: Vị trí địa lý, điều kiện tự nhiên, dân cư và xã hội khu vực Đông Nam Á",
           "knowledge": [
             {
-              "name": "Phân tích được ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ, đặc điểm tự nhiên, tài nguyên thiên nhiên đến phát triển kinh tế – xã hội."
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ, đặc điểm tự nhiên, tài nguyên thiên nhiên đến phát triển kinh tế – xã hội.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích được tác động của các đặc điểm dân cư, xã hội tới phát triển kinh tế – xã hội."
+              "name": "Phân tích được tác động của các đặc điểm dân cư, xã hội tới phát triển kinh tế – xã hội.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc được bản đồ, rút ra nhận xét; phân tích được số liệu, tư liệu"
+              "name": "Đọc được bản đồ, rút ra nhận xét; phân tích được số liệu, tư liệu",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -193,7 +217,8 @@
           "name": "Bài 12: Kinh tế khu vực Đông Nam Á",
           "knowledge": [
             {
-              "name": "Trình bày và giải thích được tình hình phát triển kinh tế chung, sự phát triển các ngành kinh tế của khu vực Đông Nam Á"
+              "name": "Trình bày và giải thích được tình hình phát triển kinh tế chung, sự phát triển các ngành kinh tế của khu vực Đông Nam Á",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -206,10 +231,12 @@
           "name": "Bài 13: Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
           "knowledge": [
             {
-              "name": "Nêu được mục tiêu của ASEAN, so sánh được mục tiêu của ASEAN với EU; cơ chế hoạt động, một số hợp táccụ thể trong kinh tế, văn hoá, y tế. Phân tích được các thành tựu và thách thức của ASEAN."
+              "name": "Nêu được mục tiêu của ASEAN, so sánh được mục tiêu của ASEAN với EU; cơ chế hoạt động, một số hợp táccụ thể trong kinh tế, văn hoá, y tế. Phân tích được các thành tựu và thách thức của ASEAN.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chứng minh được sự hợp tác đa dạng và vai trò của Việt Nam trong ASEAN."
+              "name": "Chứng minh được sự hợp tác đa dạng và vai trò của Việt Nam trong ASEAN.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -222,7 +249,8 @@
           "name": "Khu vực Tây Nam Á",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Khu vực Tây Nam Á."
+              "name": "Ôn tập và vận dụng nội dung: Khu vực Tây Nam Á.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -235,13 +263,16 @@
           "name": "Bài 15: Vị trí địa lý, điều kiện tự nhiên, dân cư và xã hội khu vực Tây Nam Á",
           "knowledge": [
             {
-              "name": "Học x\"WebContent/giao-an-dia-li-11/bai-17-thuc-hanh-viet-bao-cao-ve-van-de-dau-mo-kntt.jsp\"ong bài này, em sẽ:"
+              "name": "Học x\"WebContent/giao-an-dia-li-11/bai-17-thuc-hanh-viet-bao-cao-ve-van-de-dau-mo-kntt.jsp\"ong bài này, em sẽ:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân tích được ảnh hưởng của vị trí địa lí, một số đặc điểm nổi bật về tự nhiên, dân cư, xã hội đến phát triển kinh tế – xã hội."
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí, một số đặc điểm nổi bật về tự nhiên, dân cư, xã hội đến phát triển kinh tế – xã hội.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc được bản đồ, rút ra nhận xét; phân tích được số liệu, tư liệu."
+              "name": "Đọc được bản đồ, rút ra nhận xét; phân tích được số liệu, tư liệu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -254,13 +285,16 @@
           "name": "Bài 16: Kinh tế khu vực Tây Nam Á",
           "knowledge": [
             {
-              "name": "Trình bày và giải thích được tình hình phát triển kinh tế chung, sự phát triển một số ngành kinh tế của khu vực Tây Nam Á."
+              "name": "Trình bày và giải thích được tình hình phát triển kinh tế chung, sự phát triển một số ngành kinh tế của khu vực Tây Nam Á.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc được bản đồ phân bố nông nghiệp và công nghiệp khu vực Tây Nam Á, rút ra nhận xét; phân tích được các bảng số liệu, biểu đồ"
+              "name": "Đọc được bản đồ phân bố nông nghiệp và công nghiệp khu vực Tây Nam Á, rút ra nhận xét; phân tích được các bảng số liệu, biểu đồ",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khai thác, chọn lọc, thu thập được các tư liệu từ các nguồn khác nhau về địa lí khu vực Tây Nam Á"
+              "name": "Khai thác, chọn lọc, thu thập được các tư liệu từ các nguồn khác nhau về địa lí khu vực Tây Nam Á",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -273,7 +307,8 @@
           "name": "Hợp chủng quốc Hoa Kỳ (Hoa Kỳ)",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Hợp chủng quốc Hoa Kỳ (Hoa Kỳ)."
+              "name": "Ôn tập và vận dụng nội dung: Hợp chủng quốc Hoa Kỳ (Hoa Kỳ).",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -286,10 +321,12 @@
           "name": "Bài 18: Vị trí địa lý, điều kiện tự nhiên, và dân cư Hoa Kỳ",
           "knowledge": [
             {
-              "name": "Phân tích được ảnh hưởng của vị trí địa lí, đặc điểm tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế-xã hội"
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí, đặc điểm tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế-xã hội",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích được tác động của quy mô và sự gia tăng dân số, sự đa dạng về chủng tộc, nhập cư, sự phân bố dân cư tới phát triển kinh tế- xã hội"
+              "name": "Phân tích được tác động của quy mô và sự gia tăng dân số, sự đa dạng về chủng tộc, nhập cư, sự phân bố dân cư tới phát triển kinh tế- xã hội",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -302,7 +339,8 @@
           "name": "Liên Bang Nga",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Liên Bang Nga."
+              "name": "Ôn tập và vận dụng nội dung: Liên Bang Nga.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -315,40 +353,52 @@
           "name": "Bài 20: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Liên Bang Nga",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực địa lí:"
+              "name": "Năng lực địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực nhận thức khoa học địa lí:"
+              "name": "+ Năng lực nhận thức khoa học địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết được vị trí địa lí, phạm vi lãnh thổ Liên bang Nga."
+              "name": "Biết được vị trí địa lí, phạm vi lãnh thổ Liên bang Nga.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được đặc điểm tự nhiên, tài nguyên thiên nhiên và phân tích được thuận lợi, khó khăn về tự nhiên đối với sự phát triển kinh tế."
+              "name": "Trình bày được đặc điểm tự nhiên, tài nguyên thiên nhiên và phân tích được thuận lợi, khó khăn về tự nhiên đối với sự phát triển kinh tế.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được đặc điểm dân cư và ảnh hưởng của chúng tới kinh tế"
+              "name": "Phân tích được đặc điểm dân cư và ảnh hưởng của chúng tới kinh tế",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Năng lực tìm hiểu địa lí: Phân tích được bản đồ tự nhiên, tháp dân số Liên Bang Nga"
+              "name": "+ Năng lực tìm hiểu địa lí: Phân tích được bản đồ tự nhiên, tháp dân số Liên Bang Nga",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực vận dụng kiến thức, kĩ năng địa lí: Sưu tầm các thành tựu trong lĩnh vực giáo dục, văn hóa và khoa học kĩ thuật của Liên Bang Nga"
+              "name": "+ Năng lực vận dụng kiến thức, kĩ năng địa lí: Sưu tầm các thành tựu trong lĩnh vực giáo dục, văn hóa và khoa học kĩ thuật của Liên Bang Nga",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung:"
+              "name": "Năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tự chủ và tự học: Thông qua các hoạt động học tập như thu thập thông tin và trình bày báo cáo địa lí; vận dụng kiến thức để giải quyết các vấn đề thực tế."
+              "name": "+ Tự chủ và tự học: Thông qua các hoạt động học tập như thu thập thông tin và trình bày báo cáo địa lí; vận dụng kiến thức để giải quyết các vấn đề thực tế.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Giao tiếp và hợp tác: Thông qua thông qua các hoạt động nhóm."
+              "name": "+ Giao tiếp và hợp tác: Thông qua thông qua các hoạt động nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Giải quyết vấn đề và sáng tạo: Thông qua các hoạt động phát hiện, giải quyết vấn đề thực tiễn liên quan đến khí hậu."
+              "name": "+ Giải quyết vấn đề và sáng tạo: Thông qua các hoạt động phát hiện, giải quyết vấn đề thực tiễn liên quan đến khí hậu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -361,13 +411,16 @@
           "name": "Bài 21: Kinh tế Liên Bang Nga",
           "knowledge": [
             {
-              "name": "Trình bày được tình hình phát triển ngành công nghiệp, nông nghiệp, dịch vụ, đặc điểm nổi bật của các vùng kinh tế quan trọng ở Liên bang Nga."
+              "name": "Trình bày được tình hình phát triển ngành công nghiệp, nông nghiệp, dịch vụ, đặc điểm nổi bật của các vùng kinh tế quan trọng ở Liên bang Nga.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được một số ảnh hưởng của đặc điểm tự nhiên đến nông nghiệp Liên bang Nga."
+              "name": "Phân tích được một số ảnh hưởng của đặc điểm tự nhiên đến nông nghiệp Liên bang Nga.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mở rộng được về mối quan hệ kinh tế giữa Liên Bang Nga và Việt Nam."
+              "name": "Mở rộng được về mối quan hệ kinh tế giữa Liên Bang Nga và Việt Nam.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -380,7 +433,8 @@
           "name": "Nhật Bản",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Nhật Bản."
+              "name": "Ôn tập và vận dụng nội dung: Nhật Bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -393,19 +447,24 @@
           "name": "Bài 23: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Nhật Bản",
           "knowledge": [
             {
-              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ của Nhật Bản."
+              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ của Nhật Bản.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được ảnh hưởng của vị trí địa lí đến phát triển kinh tế - xã hội Nhật Bản."
+              "name": "Phân tích được ảnh hưởng của vị trí địa lí đến phát triển kinh tế - xã hội Nhật Bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được đặc điểm điều kiện tự nhiên và tài nguyên thiên nhiên của Nhật Bản. - Phân tích được ảnh hưởng của điều kiện tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế - xã hội Nhật Bản."
+              "name": "Trình bày được đặc điểm điều kiện tự nhiên và tài nguyên thiên nhiên của Nhật Bản. - Phân tích được ảnh hưởng của điều kiện tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế - xã hội Nhật Bản.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được đặc điểm dân cư và xã hội của Nhật Bản; phân tích được đặc điểm dân cư đến phát triển kinh tế - xã hội."
+              "name": "Trình bày được đặc điểm dân cư và xã hội của Nhật Bản; phân tích được đặc điểm dân cư đến phát triển kinh tế - xã hội.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Rèn kỹ năng khai thác thông tin từ bản đồ, bảng số liệu, video clip."
+              "name": "Rèn kỹ năng khai thác thông tin từ bản đồ, bảng số liệu, video clip.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -418,16 +477,20 @@
           "name": "Bài 24: Kinh tế Nhật Bản",
           "knowledge": [
             {
-              "name": "Trình bày và giải thích được tình hình phát triển kinh tế của Nhật Bản."
+              "name": "Trình bày và giải thích được tình hình phát triển kinh tế của Nhật Bản.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày và giải thích được sự phân bố của các ngành kinh tế: Nông nghiệp, lâm nghiệp và thủy sản; Công nghiệp; Dịch vụ."
+              "name": "Trình bày và giải thích được sự phân bố của các ngành kinh tế: Nông nghiệp, lâm nghiệp và thủy sản; Công nghiệp; Dịch vụ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích và trình bày được đặc điểm nổi bật của bốn vùng kinh tế."
+              "name": "Phân tích và trình bày được đặc điểm nổi bật của bốn vùng kinh tế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và ghi nhớ một số địa danh."
+              "name": "Xác định và ghi nhớ một số địa danh.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -440,7 +503,8 @@
           "name": "Cộng hòa Nhân dân Trung Hoa (Trung Quốc)",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Cộng hòa Nhân dân Trung Hoa (Trung Quốc)."
+              "name": "Ôn tập và vận dụng nội dung: Cộng hòa Nhân dân Trung Hoa (Trung Quốc).",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -453,13 +517,16 @@
           "name": "Bài 26: Vị trí địa lý, điều kiện tự nhiên, dân cư và xã hội Trung Quốc",
           "knowledge": [
             {
-              "name": "Biết được vị trí địa lí, phạm vi lãnh thổ của Trung Quốc. Phân tích được những thuận lợi, khó khắn của vị trí địa lí, phạm vi lãnh thổ đến sự phát triển kinh tế - xã hội của Trung Quốc."
+              "name": "Biết được vị trí địa lí, phạm vi lãnh thổ của Trung Quốc. Phân tích được những thuận lợi, khó khắn của vị trí địa lí, phạm vi lãnh thổ đến sự phát triển kinh tế - xã hội của Trung Quốc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được đặc điểm tự nhiên, tài nguyên thiên nhiên và phân tích được những thuận lợi, khó khăn của chúng đến phát triển kinh tế Trung Quốc."
+              "name": "Trình bày được đặc điểm tự nhiên, tài nguyên thiên nhiên và phân tích được những thuận lợi, khó khăn của chúng đến phát triển kinh tế Trung Quốc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích đặc điểm dân cư và ảnh hưởng của chúng tới kinh tế Trung Quốc."
+              "name": "Phân tích đặc điểm dân cư và ảnh hưởng của chúng tới kinh tế Trung Quốc.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -472,31 +539,40 @@
           "name": "Bài 27: Kinh tế Trung Quốc",
           "knowledge": [
             {
-              "name": "Mục tiêu"
+              "name": "Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "1. Năng lực địa lí"
+              "name": "1. Năng lực địa lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức địa lí"
+              "name": "Nhận thức địa lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được đặc điểm chung phát triển kinh tế, sự phát triển, phân bố của một số ngành kinh tế và vị thế của nền kinh tế Trung Quốc trên thế giới;"
+              "name": "Trình bày được đặc điểm chung phát triển kinh tế, sự phát triển, phân bố của một số ngành kinh tế và vị thế của nền kinh tế Trung Quốc trên thế giới;",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tìm hiểu địa lí"
+              "name": "Tìm hiểu địa lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được bản đồ, rút ra nhận xét;"
+              "name": "Sử dụng được bản đồ, rút ra nhận xét;",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khai thác được kiến thức trên Internet phân tích được số liệu, tư liệu"
+              "name": "Khai thác được kiến thức trên Internet phân tích được số liệu, tư liệu",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học"
+              "name": "Vận dụng kiến thức, kĩ năng đã học",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức đã học để phân tích được nguyên nhân phát triển kinh tế Trung Quốc."
+              "name": "Vận dụng kiến thức đã học để phân tích được nguyên nhân phát triển kinh tế Trung Quốc.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -509,7 +585,8 @@
           "name": "Ô-xtrây-li-a",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ô-xtrây-li-a."
+              "name": "Ôn tập và vận dụng nội dung: Ô-xtrây-li-a.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -522,7 +599,8 @@
           "name": "Cộng hòa Nam Phi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Cộng hòa Nam Phi."
+              "name": "Ôn tập và vận dụng nội dung: Cộng hòa Nam Phi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -535,16 +613,20 @@
           "name": "Bài 30: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Cộng hòa Nam Phi",
           "knowledge": [
             {
-              "name": "+ Phân tích đượcảnh hưởng của vị trí địa lí, đặc điểm tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế - xã hội."
+              "name": "+ Phân tích đượcảnh hưởng của vị trí địa lí, đặc điểm tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế - xã hội.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Phân tích được tác động của các đặc điểm dân cư, xã hội tới phát triển kinh tế - xã hội."
+              "name": "+ Phân tích được tác động của các đặc điểm dân cư, xã hội tới phát triển kinh tế - xã hội.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Trình bày được xu hướng chuyển dịch cơ cấu kinh tế, đặc điểm phát triển các ngành kinh tế của Cộng hòa Nam Phi."
+              "name": "+ Trình bày được xu hướng chuyển dịch cơ cấu kinh tế, đặc điểm phát triển các ngành kinh tế của Cộng hòa Nam Phi.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Đọc được bản đồ rút ra nhận xét; phân tích được số liệu, tư liệu về Cộng hòa Nam Phi."
+              "name": "+ Đọc được bản đồ rút ra nhận xét; phân tích được số liệu, tư liệu về Cộng hòa Nam Phi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -557,25 +639,32 @@
           "name": "Bài 31: Kinh tế Cộng hòa Nam Phi",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung:"
+              "name": "Năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Giao tiếp và hợp tác: Thông qua thông qua các hoạt động nhóm và báo cáo sản phẩm."
+              "name": "+ Giao tiếp và hợp tác: Thông qua thông qua các hoạt động nhóm và báo cáo sản phẩm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Giải quyết vấn đề và sáng tạo: Thông qua các hoạt động phát hiện, giải quyết vấn đề thực tiễn liên quan."
+              "name": "+ Giải quyết vấn đề và sáng tạo: Thông qua các hoạt động phát hiện, giải quyết vấn đề thực tiễn liên quan.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực địa lí:"
+              "name": "Năng lực địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực viết báo cáo địa lí."
+              "name": "+ Năng lực viết báo cáo địa lí.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực tìm hiểu địa lí thông qua việc khai thác chọn, chọn lọc, thu thập được tư liệu từ các nguồn khác nhau về địa lí Cộng hòa Nam Phi."
+              "name": "+ Năng lực tìm hiểu địa lí thông qua việc khai thác chọn, chọn lọc, thu thập được tư liệu từ các nguồn khác nhau về địa lí Cộng hòa Nam Phi.",
+              "cognitiveLevel": null
             }
           ]
         }

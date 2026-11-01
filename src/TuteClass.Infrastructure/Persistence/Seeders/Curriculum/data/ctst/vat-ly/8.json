@@ -11,7 +11,8 @@
           "name": "Bài 15: Khối lượng riêng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 15: Khối lượng riêng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Khối lượng riêng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 16: Áp suất",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 16: Áp suất."
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Áp suất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Bài 17: Áp suất trong chất lỏng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 17: Áp suất trong chất lỏng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Áp suất trong chất lỏng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -35,7 +38,8 @@
           "name": "Bài 18: Áp suất trong chất khí",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 18: Áp suất trong chất khí."
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Áp suất trong chất khí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -43,7 +47,8 @@
           "name": "Bài 19: Tác dụng làm quay của lực – Moment lực",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 19: Tác dụng làm quay của lực – Moment lực."
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Tác dụng làm quay của lực – Moment lực.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -51,7 +56,8 @@
           "name": "Bài 20: Đòn bẩy",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 20: Đòn bẩy."
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Đòn bẩy.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -64,7 +70,8 @@
           "name": "Bài 21: Hiện tượng nhiễm điện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 21: Hiện tượng nhiễm điện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Hiện tượng nhiễm điện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -72,7 +79,8 @@
           "name": "Bài 22: Dòng điện – Nguồn điện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 22: Dòng điện – Nguồn điện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Dòng điện – Nguồn điện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -80,7 +88,8 @@
           "name": "Bài 23: Mạch điện đơn giản",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 23: Mạch điện đơn giản."
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Mạch điện đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -88,7 +97,8 @@
           "name": "Bài 24: Tác dụng của dòng điện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 24: Tác dụng của dòng điện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Tác dụng của dòng điện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -96,7 +106,8 @@
           "name": "Bài 25: Cường độ dòng điện và hiệu điện thế",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 25: Cường độ dòng điện và hiệu điện thế."
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Cường độ dòng điện và hiệu điện thế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -109,7 +120,8 @@
           "name": "Bài 26: Năng lượng nhiệt và nội năng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 26: Năng lượng nhiệt và nội năng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Năng lượng nhiệt và nội năng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -117,7 +129,8 @@
           "name": "Bài 27: Sự truyền nhiệt",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 27: Sự truyền nhiệt."
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Sự truyền nhiệt.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -125,7 +138,8 @@
           "name": "Bài 28: Sự nở vì nhiệt",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 28: Sự nở vì nhiệt."
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Sự nở vì nhiệt.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

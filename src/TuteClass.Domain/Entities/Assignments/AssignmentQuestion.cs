@@ -1,4 +1,6 @@
 using TuteClass.Domain.Common;
+using TuteClass.Domain.Entities.Curriculum;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Domain.Entities.Assignments;
 
@@ -18,11 +20,25 @@ public class AssignmentQuestion : SoftDeletableEntity
 
     public string? Rubric { get; set; }
     public string? TeacherReferenceJson { get; set; }
+
+    /// <summary>Nút kiến thức đã xác nhận. Chương và bài đọc từ cây cha.</summary>
+    public Guid? CurriculumNodeId { get; set; }
+
+    public CognitiveLevel? CognitiveLevel { get; set; }
+
+    public QuestionTagSource? TagSource { get; set; }
+
+    public decimal? TagConfidence { get; set; }
+
+    public bool TagConfirmed { get; set; }
+
     public int? PublishedQuestionVersion { get; set; }
     public string? PublishedSnapshotHash { get; set; }
     public Guid? PublishedVisualOperationId { get; set; }
 
     public Assignment Assignment { get; set; } = null!;
+
+    public CurriculumNode? CurriculumNode { get; set; }
 
 
     public ICollection<AssignmentQuestionOption> Options { get; set; } = [];

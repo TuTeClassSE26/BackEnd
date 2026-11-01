@@ -11,17 +11,21 @@
           "name": "Bài 2: Thành phần của nguyên tử",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về thành phần cấu tạo nguyên tử."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về thành phần cấu tạo nguyên tử.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về thành phần của nguyên tử (các loại hạt cơ bản tạo nên hạt nhân và lớp vỏ nguyên tử, điện tích và khối lượng mỗi loại hạt); Hoạt động nhóm một cách hiệu quả theo đúng yêu cẩu của GV, đảm bảo c…",
-              "requirement": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về thành phần của nguyên tử (các loại hạt cơ bản tạo nên hạt nhân và lớp vỏ nguyên tử, điện tích và khối lượng mỗi loại hạt); Hoạt động nhóm một cách hiệu quả theo đúng yêu cẩu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "requirement": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về thành phần của nguyên tử (các loại hạt cơ bản tạo nên hạt nhân và lớp vỏ nguyên tử, điện tích và khối lượng mỗi loại hạt); Hoạt động nhóm một cách hiệu quả theo đúng yêu cẩu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -29,17 +33,21 @@
           "name": "Bài 3: Nguyên tố hóa học",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về nguyên tố hoá học."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về nguyên tố hoá học.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt khái niệm về nguyên tố hoá học, số hiệu nguyên tử và kí hiệu nguyên tử, đồng vị, nguyên tử khối; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của giáo viên, đảm bảo các thành viên trong…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt khái niệm về nguyên tố hoá học, số hiệu nguyên tử và kí hiệu nguyên tử, đồng vị, nguyên tử khối; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của giáo viên, đảm bảo các thành viên trong nhóm đều được tham gia trình bày và báo cáo."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt khái niệm về nguyên tố hoá học, số hiệu nguyên tử và kí hiệu nguyên tử, đồng vị, nguyên tử khối; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của giáo viên, đảm bảo các thành viên trong nhóm đều được tham gia trình bày và báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo : Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học, hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo : Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học, hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -47,17 +55,21 @@
           "name": "Bài 4: Cấu trúc lớp vỏ electron của nguyên tử",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: HS nghiêm túc, chủ động tìm hiểu về cấu trúc lớp vỏ electron của nguyên tử."
+              "name": "Tự chủ và tự học: HS nghiêm túc, chủ động tìm hiểu về cấu trúc lớp vỏ electron của nguyên tử.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để trình bày và so sánh được mô hình của Rutherford - Bohr với mô hình hiện đại mô tả sự chuyển động của electron trong nguyên tử; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thàn…",
-              "requirement": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để trình bày và so sánh được mô hình của Rutherford - Bohr với mô hình hiện đại mô tả sự chuyển động của electron trong nguyên tử; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo;"
+              "requirement": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để trình bày và so sánh được mô hình của Rutherford - Bohr với mô hình hiện đại mô tả sự chuyển động của electron trong nguyên tử; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo;",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -70,17 +82,21 @@
           "name": "Bài 5: Cấu tạo bảng tuần hoàn các nguyên tố hóa học",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về cấu tạo bảng tuần hoàn các nguyên tố hóa học."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về cấu tạo bảng tuần hoàn các nguyên tố hóa học.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để nêu được lịch sử phát minh định luật tuần hoàn và bảng tuần hoàn các nguyên tố hóa học; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để nêu được lịch sử phát minh định luật tuần hoàn và bảng tuần hoàn các nguyên tố hóa học; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để nêu được lịch sử phát minh định luật tuần hoàn và bảng tuần hoàn các nguyên tố hóa học; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -88,17 +104,21 @@
           "name": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố, thành phần và một số tính chất của hợp chất trong một chu kì và nhóm",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về sự biến đổi tính chất của nguyên tố, đơn chất và hợp chất trong bảng tuần hoàn."
+              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về sự biến đổi tính chất của nguyên tố, đơn chất và hợp chất trong bảng tuần hoàn.",
+              "cognitiveLevel": null
             },
             {
               "name": "Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để giải thích được xu hướng biến đổi bán kính nguyên tử trong một chu kì, trong một nhóm (nhóm A) (dựa theo lực hút của hạt nhân với electron ngoài cùng và dựa theo số lớp electron tăng trong một…",
-              "requirement": "Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để giải thích được xu hướng biến đổi bán kính nguyên tử trong một chu kì, trong một nhóm (nhóm A) (dựa theo lực hút của hạt nhân với electron ngoài cùng và dựa theo số lớp electron tăng trong một nhóm theo chiều từ trên xuống dưới); Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo tất cả các thành viên đều được tham gia trình bày và báo cáo."
+              "requirement": "Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để giải thích được xu hướng biến đổi bán kính nguyên tử trong một chu kì, trong một nhóm (nhóm A) (dựa theo lực hút của hạt nhân với electron ngoài cùng và dựa theo số lớp electron tăng trong một nhóm theo chiều từ trên xuống dưới); Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo tất cả các thành viên đều được tham gia trình bày và báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập."
+              "name": "Năng lực giải quyết vấn đề và sáng tạo : Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -106,16 +126,20 @@
           "name": "Bài 7: Định luật tuần hoàn – Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự học, tự chủ: Chủ động, tích cực tìm hiểu định luật tuần hoàn và bảng tuần hoàn các nguyên tố hóa học."
+              "name": "Tự học, tự chủ: Chủ động, tích cực tìm hiểu định luật tuần hoàn và bảng tuần hoàn các nguyên tố hóa học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp, hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của giáo viên; Đảm bảo các thành viên trong nhóm đều được tham gia trình bày và báo cáo."
+              "name": "Giao tiếp, hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của giáo viên; Đảm bảo các thành viên trong nhóm đều được tham gia trình bày và báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề bài học để hoàn thiện nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề bài học để hoàn thiện nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -128,7 +152,8 @@
           "name": "Bài 8: Quy tắc octet",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 8: Quy tắc octet."
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Quy tắc octet.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -136,13 +161,16 @@
           "name": "Bài 9: Liên kết ion",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về loại liên kết hóa học hình thành giữa kim loại điển hình và phi kim điển hình khi chúng phản ứng với nhau."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về loại liên kết hóa học hình thành giữa kim loại điển hình và phi kim điển hình khi chúng phản ứng với nhau.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt sự hình thành các loại ion và liên kết ion; hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của giáo viên, đảm bảo các thành viên trong nhóm đều được tham gia thảo luận và thuyết trình."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt sự hình thành các loại ion và liên kết ion; hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của giáo viên, đảm bảo các thành viên trong nhóm đều được tham gia thảo luận và thuyết trình.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -150,16 +178,20 @@
           "name": "Bài 10: Liên kết cộng hóa trị",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về loại liên kết hoá học hình thành giữa phi kim và phi kim, qua đó hiểu và giải thích được tính chất vật lí cũng như tính chất hoá học của các chất."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về loại liên kết hoá học hình thành giữa phi kim và phi kim, qua đó hiểu và giải thích được tính chất vật lí cũng như tính chất hoá học của các chất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về sự hình thành liên kết cộng hoá trị; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia thảo luận và thuyết trình."
+              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về sự hình thành liên kết cộng hoá trị; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia thảo luận và thuyết trình.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học đế hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học đế hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -167,17 +199,21 @@
           "name": "Bài 11: Liên kết hydrogen và tương tác van der waals",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về các loại lực liên kết phân tử, qua đó hiểu và giải thích được tính chất vật lí của chất."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về các loại lực liên kết phân tử, qua đó hiểu và giải thích được tính chất vật lí của chất.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ hoá học để diễn đạt về sự hình thành liên kết hydrogen; tương tác van der Waals; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia thảo luận, thuyết trì…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ hoá học để diễn đạt về sự hình thành liên kết hydrogen; tương tác van der Waals; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia thảo luận, thuyết trình và báo cáo;"
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ hoá học để diễn đạt về sự hình thành liên kết hydrogen; tương tác van der Waals; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia thảo luận, thuyết trình và báo cáo;",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học và thực tiễn cuộc sống để hoàn thành nhiệm vụ học tập."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học và thực tiễn cuộc sống để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -190,16 +226,20 @@
           "name": "Bài 12: Phản ứng oxi hóa – khử và ứng dụng trong cuộc sống",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về phản ứng oxi hoá - khử, các ứng dụng và vai trò của phản ứng oxi hoá - khử."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về phản ứng oxi hoá - khử, các ứng dụng và vai trò của phản ứng oxi hoá - khử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Hoạt động nhóm và cặp đôi theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Sử dụng ngôn ngữ hoá học để diễn đạt về phản ứng oxi hoá - khử."
+              "name": "Giao tiếp và hợp tác: Hoạt động nhóm và cặp đôi theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Sử dụng ngôn ngữ hoá học để diễn đạt về phản ứng oxi hoá - khử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống."
+              "name": "Giải quyết vấn đề: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -212,16 +252,20 @@
           "name": "Bài 13: Enthalpy tạo thành và biến thiên enthalpy của phản ứng hóa học",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về sự đa dạng của năng lượng hoá học của hầu hết các phản ứng hoá học cũng như quá trình chuyển thể của chất."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về sự đa dạng của năng lượng hoá học của hầu hết các phản ứng hoá học cũng như quá trình chuyển thể của chất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp, hợp tác: Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo."
+              "name": "Giao tiếp, hợp tác: Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -229,13 +273,16 @@
           "name": "Bài 14: Tính biến thiên enthalpy của phản ứng hóa học",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Hoạt động nhóm theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia hoạt động hiệu quả."
+              "name": "Giao tiếp và hợp tác: Hoạt động nhóm theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia hoạt động hiệu quả.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, vận dụng năng lực tính toán để tính các giá trị enthalpy của phản ứng."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, vận dụng năng lực tính toán để tính các giá trị enthalpy của phản ứng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -248,17 +295,21 @@
           "name": "Bài 15: Phương trình tốc độ phản ứng và hằng số tốc độ phản ứng",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu vể nhiệt động học của phản ứng."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu vể nhiệt động học của phản ứng.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về tốc độ phản ứng; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về tốc độ phản ứng; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng cùa bản thân."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về tốc độ phản ứng; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng cùa bản thân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -266,17 +317,21 @@
           "name": "Bài 16: Các yếu tố ảnh hưởng đến tốc độ phản ứng hóa học",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về nhiệt động học của phản ứng, ý nghĩa và tìm hiểu ứng dụng của các yếu tố ảnh hưởng đến tốc độ phản ứng trong đời sống, sản xuất."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về nhiệt động học của phản ứng, ý nghĩa và tìm hiểu ứng dụng của các yếu tố ảnh hưởng đến tốc độ phản ứng trong đời sống, sản xuất.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về các yếu tố ảnh hưởng đến tốc độ phản ứng; Hoạt động nhóm hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về các yếu tố ảnh hưởng đến tốc độ phản ứng; Hoạt động nhóm hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân."
+              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về các yếu tố ảnh hưởng đến tốc độ phản ứng; Hoạt động nhóm hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -289,7 +344,8 @@
           "name": "Bài 17: Tính chất vật lí và hóa học các đơn chất nhóm VIIA",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 17: Tính chất vật lí và hóa học các đơn chất nhóm VIIA."
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Tính chất vật lí và hóa học các đơn chất nhóm VIIA.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -297,17 +353,21 @@
           "name": "Bài 18: Hydrogen halide và một số phản ứng của ion halide",
           "knowledge": [
             {
-              "name": "1. Năng lực chung"
+              "name": "1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu các đặc điểm vật lí, tính chất hóa học của các hợp chất chứa halogen, cũng như những ứng dụng phổ biến của ion halide trong đời sống."
+              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu các đặc điểm vật lí, tính chất hóa học của các hợp chất chứa halogen, cũng như những ứng dụng phổ biến của ion halide trong đời sống.",
+              "cognitiveLevel": null
             },
             {
               "name": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về tính chất của hydrogen halide, ion halide, các ứng dụng trong thực tiễn. Hoạt động nhóm và cặp đôi một cách hiệu quả theo yêu cầu của giáo viên, các thành viên trong nhóm đều tham gia và trìn…",
-              "requirement": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về tính chất của hydrogen halide, ion halide, các ứng dụng trong thực tiễn. Hoạt động nhóm và cặp đôi một cách hiệu quả theo yêu cầu của giáo viên, các thành viên trong nhóm đều tham gia và trình bày báo cáo. Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân."
+              "requirement": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về tính chất của hydrogen halide, ion halide, các ứng dụng trong thực tiễn. Hoạt động nhóm và cặp đôi một cách hiệu quả theo yêu cầu của giáo viên, các thành viên trong nhóm đều tham gia và trình bày báo cáo. Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống."
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

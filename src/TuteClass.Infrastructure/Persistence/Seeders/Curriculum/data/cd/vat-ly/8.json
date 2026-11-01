@@ -11,13 +11,16 @@
           "name": "Bài 14: Khối lượng riêng",
           "knowledge": [
             {
-              "name": "Nêu được định nghĩa khối lượng riêng, xác định được khối lượng riêng qua khối lượng và thể tích tương ứng, khối lượng riêng = khối lượng : thể tích."
+              "name": "Nêu được định nghĩa khối lượng riêng, xác định được khối lượng riêng qua khối lượng và thể tích tương ứng, khối lượng riêng = khối lượng : thể tích.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Liệt kê được một số đơn vị đo khối lượng riêng thường dùng."
+              "name": "Liệt kê được một số đơn vị đo khối lượng riêng thường dùng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được thí nghiệm để xác định được khối lượng riêng của một khối hộp chữ nhật, của một vật có hình dạng bất kì, của một lượng chất lỏng."
+              "name": "Thực hiện được thí nghiệm để xác định được khối lượng riêng của một khối hộp chữ nhật, của một vật có hình dạng bất kì, của một lượng chất lỏng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -25,7 +28,8 @@
           "name": "Bài 15: Tác dụng của chất lỏng lên vật nhúng trong nó",
           "knowledge": [
             {
-              "name": "Thực hiện thí nghiệm khảo sát tác dụng của chất lỏng lên vật đặt trong chất lỏng, rút ra được điều kiện định tính về vật nổi, vật chìm; định luật Acsimet (Archimedes)."
+              "name": "Thực hiện thí nghiệm khảo sát tác dụng của chất lỏng lên vật đặt trong chất lỏng, rút ra được điều kiện định tính về vật nổi, vật chìm; định luật Acsimet (Archimedes).",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -33,13 +37,16 @@
           "name": "Bài 16: Áp suất",
           "knowledge": [
             {
-              "name": "Dùng dụng cụ thực hành, khẳng định được áp suất sinh ra khi có áp lực tác dụng lên một diện tích bề mặt."
+              "name": "Dùng dụng cụ thực hành, khẳng định được áp suất sinh ra khi có áp lực tác dụng lên một diện tích bề mặt.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Liệt kê được một số đơn vị áp suất thông dụng."
+              "name": "Liệt kê được một số đơn vị áp suất thông dụng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thảo luận được công dụng của việc tăng, giảm áp suất qua một số hiện tượng thực tế."
+              "name": "Thảo luận được công dụng của việc tăng, giảm áp suất qua một số hiện tượng thực tế.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -47,16 +54,20 @@
           "name": "Bài 17: Áp suất trong chất lỏng và trong chất khí",
           "knowledge": [
             {
-              "name": "Nêu được áp suất tác dụng vào chất lỏng sẽ được truyền đi nguyên vẹn theo mọi hướng; lấy được ví dụ minh họa."
+              "name": "Nêu được áp suất tác dụng vào chất lỏng sẽ được truyền đi nguyên vẹn theo mọi hướng; lấy được ví dụ minh họa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được thí nghiệm để chứng tỏ tồn tại áp suất khí quyển và áp suất này tác dụng theo mọi phương."
+              "name": "Thực hiện được thí nghiệm để chứng tỏ tồn tại áp suất khí quyển và áp suất này tác dụng theo mọi phương.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mô tả được sự tạo thành tiếng động trong tai khi tai chịu sự thay đổi áp suất đột ngột."
+              "name": "Mô tả được sự tạo thành tiếng động trong tai khi tai chịu sự thay đổi áp suất đột ngột.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được một số ứng dụng về áp suất không khí trong đời sống."
+              "name": "Giải thích được một số ứng dụng về áp suất không khí trong đời sống.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -69,7 +80,8 @@
           "name": "Bài 18: Lực có thể làm quay vật",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 18: Lực có thể làm quay vật."
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Lực có thể làm quay vật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -77,7 +89,8 @@
           "name": "Bài 19: Đòn bẩy",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 19: Đòn bẩy."
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Đòn bẩy.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -90,16 +103,20 @@
           "name": "Bài 20: Sự nhiễm điện",
           "knowledge": [
             {
-              "name": "Giải thích được sơ lược nguyên nhân một vật cách điện nhiễm điện do co xát"
+              "name": "Giải thích được sơ lược nguyên nhân một vật cách điện nhiễm điện do co xát",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được một vài hiện tượng thực tế liên quan đến sự nhiễm điện do co xát."
+              "name": "Giải thích được một vài hiện tượng thực tế liên quan đến sự nhiễm điện do co xát.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Định nghĩa được dòng điện là dòng chuyển dời có hướng của các hạt mang điện."
+              "name": "Định nghĩa được dòng điện là dòng chuyển dời có hướng của các hạt mang điện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân loại được vật dẫn điện, vật không dẫn điện."
+              "name": "Phân loại được vật dẫn điện, vật không dẫn điện.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -107,13 +124,16 @@
           "name": "Bài 21: Mạch điện",
           "knowledge": [
             {
-              "name": "Vẽ được sơ đồ mạch điện với các kí hiệu mô tả: điện trở, biến trở, chuông điện, ampe kế, vốn kế, điốt và điốt phát quang."
+              "name": "Vẽ được sơ đồ mạch điện với các kí hiệu mô tả: điện trở, biến trở, chuông điện, ampe kế, vốn kế, điốt và điốt phát quang.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mắc được mạch điện đơn giản với: pin, công tắc, dây nối, bóng đèn."
+              "name": "Mắc được mạch điện đơn giản với: pin, công tắc, dây nối, bóng đèn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mô tả được sơ lược công dụng của cầu chì, rơle, cầu dao tự động, chuông điện."
+              "name": "Mô tả được sơ lược công dụng của cầu chì, rơle, cầu dao tự động, chuông điện.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -121,10 +141,12 @@
           "name": "Bài 22: Tác dụng của dòng điện",
           "knowledge": [
             {
-              "name": "Nêu được nguồn điện có khả năng cung cấp năng lượng điện và liệt kê được một số nguồn điện thông thường trong đời sống."
+              "name": "Nêu được nguồn điện có khả năng cung cấp năng lượng điện và liệt kê được một số nguồn điện thông thường trong đời sống.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thí nghiệm để minh họa được các tác dụng cơ bản của dòng điện: Nhiệt, phát sáng, hóa học, sinh lý."
+              "name": "Thí nghiệm để minh họa được các tác dụng cơ bản của dòng điện: Nhiệt, phát sáng, hóa học, sinh lý.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -132,16 +154,20 @@
           "name": "Bài 23: Cường độ dòng điện và hiệu điện thế",
           "knowledge": [
             {
-              "name": "Thực hiện thí nghiệm để nêu được số chỉ ampe kế là giá trị của cường độ dòng điện."
+              "name": "Thực hiện thí nghiệm để nêu được số chỉ ampe kế là giá trị của cường độ dòng điện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện thí nghiệm để nêu được khả năng sinh ra dòng điện của pin (hay acquy) được đo bằng hiệu điện thế (còn gọi điện áp) giữa hai cực của nó."
+              "name": "Thực hiện thí nghiệm để nêu được khả năng sinh ra dòng điện của pin (hay acquy) được đo bằng hiệu điện thế (còn gọi điện áp) giữa hai cực của nó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được đơn vị đo cường độ dòng điện và đơn vị đo hiệu điện thế."
+              "name": "Nêu được đơn vị đo cường độ dòng điện và đơn vị đo hiệu điện thế.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đo được cường độ dòng điện và hiệu điện thế bằng dụng cụ thực hành."
+              "name": "Đo được cường độ dòng điện và hiệu điện thế bằng dụng cụ thực hành.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -154,13 +180,16 @@
           "name": "Bài 24: Năng lượng nhiệt",
           "knowledge": [
             {
-              "name": "Nêu được năng lượng nhiệt, khái niệm nội năng."
+              "name": "Nêu được năng lượng nhiệt, khái niệm nội năng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được khi một vật được làm nóng, các phân tử của vật chuyển động nhanh lên và nội năng của vật tăng."
+              "name": "Nêu được khi một vật được làm nóng, các phân tử của vật chuyển động nhanh lên và nội năng của vật tăng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đo được năng lượng nhiệt mà vật nhận được khi bị đun nóng (có thể sử dụng joulemeter hay oát kế (wattmeter)."
+              "name": "Đo được năng lượng nhiệt mà vật nhận được khi bị đun nóng (có thể sử dụng joulemeter hay oát kế (wattmeter).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -168,13 +197,16 @@
           "name": "Bài 25: Truyền năng lượng nhiệt",
           "knowledge": [
             {
-              "name": "Lấy được ví dụ về hiện tượng dẫn nhiệt, đối lưu, bức xạ nhiệt và mô tả sơ lược được sự truyền năng lượng trong mỗi hiện tượng đó."
+              "name": "Lấy được ví dụ về hiện tượng dẫn nhiệt, đối lưu, bức xạ nhiệt và mô tả sơ lược được sự truyền năng lượng trong mỗi hiện tượng đó.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mô tả được sơ lược sự truyền năng lượng trong hiệu ứng nhà kính."
+              "name": "Mô tả được sơ lược sự truyền năng lượng trong hiệu ứng nhà kính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được một số ví dụ về công dụng của vật dẫn nhiệt tốt, công dụng của vật cách nhiệt tốt."
+              "name": "Phân tích được một số ví dụ về công dụng của vật dẫn nhiệt tốt, công dụng của vật cách nhiệt tốt.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -182,22 +214,28 @@
           "name": "Bài 26: Sự nở vì nhiệt",
           "knowledge": [
             {
-              "name": "Mô tả được hiện tượng sự nở vì nhiệt của các chất (chất rắn, chất lỏng, chất khí)."
+              "name": "Mô tả được hiện tượng sự nở vì nhiệt của các chất (chất rắn, chất lỏng, chất khí).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được các chất khí khác nhau nở vì nhiệt giống nhau."
+              "name": "Nhận biết được các chất khí khác nhau nở vì nhiệt giống nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các chất rắn, chất lỏng khác nhau nở vì nhiệt khác nhau."
+              "name": "Nhận biết được các chất rắn, chất lỏng khác nhau nở vì nhiệt khác nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được thí nghiệm để chứng tỏ được các chất (rắn, lỏng) khác nhau nở vì nhiệt khác nhau; các chất khí khác nhau nở vì nhiệt giống nhau."
+              "name": "Thực hiện được thí nghiệm để chứng tỏ được các chất (rắn, lỏng) khác nhau nở vì nhiệt khác nhau; các chất khí khác nhau nở vì nhiệt giống nhau.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Lấy được ví dụ về công dụng và tác hại của sự nở vì nhiệt."
+              "name": "Lấy được ví dụ về công dụng và tác hại của sự nở vì nhiệt.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức về sự truyền nhiệt, sự nở vì nhiệt, giải thích được một số hiện tượng đơn giản thường gặp trong thực tế."
+              "name": "Vận dụng kiến thức về sự truyền nhiệt, sự nở vì nhiệt, giải thích được một số hiện tượng đơn giản thường gặp trong thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

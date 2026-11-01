@@ -117,6 +117,16 @@ public sealed partial class AssignmentService
 
         if (stemVisualService is not null)
             mergedQuestions = (await stemVisualService.EnrichReviewAsync(jobId, mergedQuestions, cancellationToken)).ToList();
+        mergedQuestions = await AttachTagNamesAsync(job, mergedQuestions, cancellationToken);
+
+        if (!string.IsNullOrWhiteSpace(job.TaggingWarning))
+        {
+            globalIssues.Insert(0, new ExamImportReviewIssueDto(
+                "taggingFailed",
+                job.TaggingWarning,
+                "warning",
+                null));
+        }
 
         return new ExamImportReviewDto(
             JobId: job.JobId,
@@ -132,7 +142,8 @@ public sealed partial class AssignmentService
             DurationMinutes: parsedResult.DurationMinutes is > 0
                 ? parsedResult.DurationMinutes
                 : null,
-            FigureUrls: figureUrls, ReviewVersion: job.ConcurrencyToken);
+            FigureUrls: figureUrls, ReviewVersion: job.ConcurrencyToken,
+            TextbookSeriesId: job.TextbookSeriesId);
     }
 
     public async Task<ExamImportReviewQuestionDto> UpdateQuestionAsync(
@@ -213,6 +224,7 @@ public sealed partial class AssignmentService
         var sanitizedChoices = patch.Choices;
         var explanation = patch.Explanation;
         var choicesJson = JsonSerializer.Serialize(sanitizedChoices, JsonOptions);
+        var tags = await ResolveEditedTagsAsync(job, input, originalQuestion, cancellationToken);
 
         var existingCorrection = await examImportJobRepository.GetCorrectionAsync(jobId, questionId, cancellationToken);
         var isNewCorrection = existingCorrection is null;
@@ -231,6 +243,11 @@ public sealed partial class AssignmentService
                 ChoicesJson = choicesJson,
                 Explanation = explanation,
                 Rubric = input.Rubric ?? originalQuestion.Rubric,
+                CurriculumNodeId = tags.NodeId,
+                CognitiveLevel = tags.Level,
+                TagSource = tags.Source,
+                TagConfidence = tags.Confidence,
+                TagConfirmed = tags.Confirmed,
             };
             await examImportJobRepository.AddCorrectionAsync(correction, cancellationToken);
         }
@@ -246,6 +263,12 @@ public sealed partial class AssignmentService
             {
                 existingCorrection.Rubric = input.Rubric;
             }
+
+            existingCorrection.CurriculumNodeId = tags.NodeId;
+            existingCorrection.CognitiveLevel = tags.Level;
+            existingCorrection.TagSource = tags.Source;
+            existingCorrection.TagConfidence = tags.Confidence;
+            existingCorrection.TagConfirmed = tags.Confirmed;
 
             examImportJobRepository.UpdateCorrection(existingCorrection);
         }
@@ -294,9 +317,15 @@ public sealed partial class AssignmentService
             ImageKey: originalQuestion.ImageKey,
             ImageUrl: originalQuestion.ImageUrl,
             SourceBlockIds: originalQuestion.SourceBlockIds,
-            PageNumber: originalQuestion.PageNumber, Rubric: input.Rubric ?? originalQuestion.Rubric);
-        return stemVisualService is null ? updatedQuestion
-            : (await stemVisualService.EnrichReviewAsync(jobId, [updatedQuestion], cancellationToken)).Single();
+            PageNumber: originalQuestion.PageNumber, Rubric: input.Rubric ?? originalQuestion.Rubric,
+            CurriculumNodeId: tags.NodeId,
+            CognitiveLevel: tags.Level?.ToString(),
+            TagSource: tags.Source?.ToString(),
+            TagConfidence: tags.Confidence,
+            TagConfirmed: tags.Confirmed);
+        var taggedQuestion = (await AttachTagNamesAsync(job, [updatedQuestion], cancellationToken)).Single();
+        return stemVisualService is null ? taggedQuestion
+            : (await stemVisualService.EnrichReviewAsync(jobId, [taggedQuestion], cancellationToken)).Single();
     }
 
     public async Task<ExamImportQuestionScoresDto> UpdateQuestionScoresAsync(
@@ -401,7 +430,13 @@ public sealed partial class AssignmentService
                 OrderIndex = question.OrderIndex,
                 ChoicesJson = JsonSerializer.Serialize(question.Choices, JsonOptions),
                 Explanation = question.Explanation,
-}, cancellationToken);
+                Rubric = question.Rubric,
+                CurriculumNodeId = question.CurriculumNodeId,
+                CognitiveLevel = QuestionTagPlan.TryParseLevel(question.CognitiveLevel, out var level) ? level : null,
+                TagSource = Enum.TryParse<QuestionTagSource>(question.TagSource, out var source) ? source : null,
+                TagConfidence = question.TagConfidence,
+                TagConfirmed = question.TagConfirmed,
+            }, cancellationToken);
         }
 
         examImportJobRepository.Update(job);

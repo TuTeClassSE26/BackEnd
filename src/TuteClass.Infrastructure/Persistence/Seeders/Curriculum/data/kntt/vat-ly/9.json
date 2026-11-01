@@ -11,10 +11,12 @@
           "name": "Bài 2: Động năng. Thế năng",
           "knowledge": [
             {
-              "name": "Viết được biểu thức tính động năng của vật."
+              "name": "Viết được biểu thức tính động năng của vật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết được biểu thức tính thế năng của vật ở gần mặt đất."
+              "name": "Viết được biểu thức tính thế năng của vật ở gần mặt đất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -22,10 +24,12 @@
           "name": "Bài 3: Cơ năng",
           "knowledge": [
             {
-              "name": "Nêu được cơ năng là tổng động năng và thế năng của vật."
+              "name": "Nêu được cơ năng là tổng động năng và thế năng của vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng khái niệm cơ năng phân tích được sự chuyển hóa năng lượng trong một số trường hợp đơn giản."
+              "name": "Vận dụng khái niệm cơ năng phân tích được sự chuyển hóa năng lượng trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -33,13 +37,16 @@
           "name": "Bài 4: Công và công suất",
           "knowledge": [
             {
-              "name": "Phân tích ví dụ cụ thể để rút ra được: công có giá trị bằng lực nhân với quãng đường dịch chuyển theo hướng của lực, công suất là tốc độ thực hiện công."
+              "name": "Phân tích ví dụ cụ thể để rút ra được: công có giá trị bằng lực nhân với quãng đường dịch chuyển theo hướng của lực, công suất là tốc độ thực hiện công.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Liệt kê được một số đơn vị thường dùng đo công và công suất."
+              "name": "Liệt kê được một số đơn vị thường dùng đo công và công suất.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được công và công suất trong một số trường hợp đơn giản."
+              "name": "Tính được công và công suất trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -52,19 +59,24 @@
           "name": "Bài 5: Khúc xạ ánh sáng",
           "knowledge": [
             {
-              "name": "Thực hiện được thí nghiệm chứng tỏ được khi truyền từ môi trường này sang môi trường khác, tia sáng có thể bị khúc xạ (bị lệch khỏi phương truyền ban đầu)."
+              "name": "Thực hiện được thí nghiệm chứng tỏ được khi truyền từ môi trường này sang môi trường khác, tia sáng có thể bị khúc xạ (bị lệch khỏi phương truyền ban đầu).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được chiết suất có giá trị bằng tỉ số tốc độ ánh sáng trong không khí (hoặc chân không) với tốc độ ánh sáng trong môi trường."
+              "name": "Nêu được chiết suất có giá trị bằng tỉ số tốc độ ánh sáng trong không khí (hoặc chân không) với tốc độ ánh sáng trong môi trường.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được thí nghiệm để rút ra và phát biểu được định luật khúc xạ ánh sáng."
+              "name": "Thực hiện được thí nghiệm để rút ra và phát biểu được định luật khúc xạ ánh sáng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được biểu thức n = sin i sin r trong một số trường hợp đơn giản."
+              "name": "Vận dụng được biểu thức n = sin i sin r trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức về sự khúc xạ ánh sáng để giải quyết một số hiện tượng đơn giản thường gặp trong thực tế."
+              "name": "Vận dụng kiến thức về sự khúc xạ ánh sáng để giải quyết một số hiện tượng đơn giản thường gặp trong thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -72,10 +84,12 @@
           "name": "Bài 6: Phản xạ toàn phần",
           "knowledge": [
             {
-              "name": "Thực hiện thí nghiệm để rút ra được điều kiện xảy ra phản xạ toàn phần và xác định được góc tới hạn."
+              "name": "Thực hiện thí nghiệm để rút ra được điều kiện xảy ra phản xạ toàn phần và xác định được góc tới hạn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức về phản xạ toàn phần để giải thích một số hiện tượng đơn giản thường gặp trong thực tế."
+              "name": "Vận dụng kiến thức về phản xạ toàn phần để giải thích một số hiện tượng đơn giản thường gặp trong thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -83,22 +97,28 @@
           "name": "Bài 7: Lăng kính",
           "knowledge": [
             {
-              "name": "Vẽ được sơ đồ đường truyền của tia sáng qua lăng kính."
+              "name": "Vẽ được sơ đồ đường truyền của tia sáng qua lăng kính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện thí nghiệm với lăng kính tạo được quang phổ của ánh sáng trắng qua lăng kính."
+              "name": "Thực hiện thí nghiệm với lăng kính tạo được quang phổ của ánh sáng trắng qua lăng kính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được một cách định tính sự tán sắc ánh sáng mặt trời qua lăng kính."
+              "name": "Giải thích được một cách định tính sự tán sắc ánh sáng mặt trời qua lăng kính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Từ kết quả thí nghiệm truyền ánh sáng qua lăng kính, nêu được khái niệm về ánh sáng màu."
+              "name": "Từ kết quả thí nghiệm truyền ánh sáng qua lăng kính, nêu được khái niệm về ánh sáng màu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được màu sắc của một vật được nhìn thấy phụ thuộc vào màu sắc của ánh sáng bị vật đó hấp thụ và phản xạ."
+              "name": "Nêu được màu sắc của một vật được nhìn thấy phụ thuộc vào màu sắc của ánh sáng bị vật đó hấp thụ và phản xạ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng kiến thức về sự truyền ánh sáng, màu sắc ánh sáng, giải thích được một số hiện tượng đơn giản thường gặp trong thực tế."
+              "name": "Vận dụng kiến thức về sự truyền ánh sáng, màu sắc ánh sáng, giải thích được một số hiện tượng đơn giản thường gặp trong thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -106,19 +126,24 @@
           "name": "Bài 8: Thấu kính",
           "knowledge": [
             {
-              "name": "Nêu được các khái niệm: quang tâm, trục chính, tiêu điểm chính và tiêu cự của thấu kính."
+              "name": "Nêu được các khái niệm: quang tâm, trục chính, tiêu điểm chính và tiêu cự của thấu kính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tiến hành thí nghiệm rút ra được đường đi một số tia sáng qua thấu kính (tia qua quang tâm, tia song song quang trục chính)."
+              "name": "Tiến hành thí nghiệm rút ra được đường đi một số tia sáng qua thấu kính (tia qua quang tâm, tia song song quang trục chính).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được nguyên lí hoạt động của một số thấu kính bằng việc sử dụng sự khúc xạ của các lăng kính nhỏ."
+              "name": "Giải thích được nguyên lí hoạt động của một số thấu kính bằng việc sử dụng sự khúc xạ của các lăng kính nhỏ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vẽ được ảnh qua thấu kính."
+              "name": "Vẽ được ảnh qua thấu kính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện thí nghiệm khẳng định được: Ảnh thật là ảnh hứng được trên màn; ảnh ảo là ảnh không hứng được trên màn."
+              "name": "Thực hiện thí nghiệm khẳng định được: Ảnh thật là ảnh hứng được trên màn; ảnh ảo là ảnh không hứng được trên màn.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -126,7 +151,8 @@
           "name": "Bài 9: Thực hành đo tiêu cự của thấu kính hội tụ",
           "knowledge": [
             {
-              "name": "Đo được tiêu cự của thấu kính hội tụ bằng dụng cụ thực hành."
+              "name": "Đo được tiêu cự của thấu kính hội tụ bằng dụng cụ thực hành.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -134,7 +160,8 @@
           "name": "Bài 10: Kính lúp. Bài tập thấu kính",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 10: Kính lúp. Bài tập thấu kính."
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Kính lúp. Bài tập thấu kính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -147,7 +174,8 @@
           "name": "Bài 11: Điện trở. Định luật Ohm",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11: Điện trở. Định luật Ohm."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Điện trở. Định luật Ohm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -155,7 +183,8 @@
           "name": "Bài 12: Đoạn mạch nối tiếp, song song",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 12: Đoạn mạch nối tiếp, song song."
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Đoạn mạch nối tiếp, song song.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -163,7 +192,8 @@
           "name": "Bài 13: Năng lượng của dòng diện và công suất điện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 13: Năng lượng của dòng diện và công suất điện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Năng lượng của dòng diện và công suất điện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -176,7 +206,8 @@
           "name": "Bài 14: Cảm ứng điện từ. Nguyên tắc tạo ra dòng diện xoay chiều",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 14: Cảm ứng điện từ. Nguyên tắc tạo ra dòng diện xoay chiều."
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Cảm ứng điện từ. Nguyên tắc tạo ra dòng diện xoay chiều.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -184,7 +215,8 @@
           "name": "Bài 15: Tác dụng của dòng diện xoay chiều",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 15: Tác dụng của dòng diện xoay chiều."
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Tác dụng của dòng diện xoay chiều.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -197,7 +229,8 @@
           "name": "Bài 16: Vòng năng lượng trên Trái Đất. Năng lượng hoá thạch",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 16: Vòng năng lượng trên Trái Đất. Năng lượng hoá thạch."
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Vòng năng lượng trên Trái Đất. Năng lượng hoá thạch.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -205,7 +238,8 @@
           "name": "Bài 17: Một số dạng năng lượng tái tạo",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 17: Một số dạng năng lượng tái tạo."
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Một số dạng năng lượng tái tạo.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
