@@ -11,13 +11,16 @@
           "name": "Bài 1: Dữ liệu, thông tin và xử lí thông tin",
           "knowledge": [
             {
-              "name": "Biết được thông tin là gì, dữ liệu là gì."
+              "name": "Biết được thông tin là gì, dữ liệu là gì.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân biệt được thông tin và dữ liệu, nêu được ví dụ minh họa."
+              "name": "Phân biệt được thông tin và dữ liệu, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết được xử lí thông tin là gì."
+              "name": "Biết được xử lí thông tin là gì.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -25,13 +28,16 @@
           "name": "Bài 2: Sự ưu việt của máy tính và những thành tựu của tin học",
           "knowledge": [
             {
-              "name": "Nêu được sự ưu việt của việc lưu trữ, xử lí và truyền thông tin bằng thiết bị số."
+              "name": "Nêu được sự ưu việt của việc lưu trữ, xử lí và truyền thông tin bằng thiết bị số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chuyển đổi được giữa các đơn vị lưu trữ dữ liệu: B, KB, MB,…"
+              "name": "Chuyển đổi được giữa các đơn vị lưu trữ dữ liệu: B, KB, MB,…",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được các thành tựu nổi bật ở một số mốc thời gian để minh họa sự phát triển của ngành tin học."
+              "name": "Giới thiệu được các thành tựu nổi bật ở một số mốc thời gian để minh họa sự phát triển của ngành tin học.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -39,10 +45,12 @@
           "name": "Bài 3: Thực hành sử dụng thiết bị số",
           "knowledge": [
             {
-              "name": "Biết các thao tác sử dụng máy tính đúng cách và áp dụng được các thao tác đó."
+              "name": "Biết các thao tác sử dụng máy tính đúng cách và áp dụng được các thao tác đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng được các chức năng cơ bản của điện thoại thông minh."
+              "name": "Sử dụng được các chức năng cơ bản của điện thoại thông minh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -50,16 +58,20 @@
           "name": "Bài 4: Tin học trong phát triển kinh tế - xã hội",
           "knowledge": [
             {
-              "name": "Trình bày được những đóng góp cơ bản của tin học đối với xã hội, nêu được ví dụ minh họa."
+              "name": "Trình bày được những đóng góp cơ bản của tin học đối với xã hội, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được một vài thiết bị số thông dụng khác ngoài máy tính để bàn và máy tính xách tay, giải thích được các thiết bị đó cũng là những hệ thống xử lí thông tin."
+              "name": "Nhận biết được một vài thiết bị số thông dụng khác ngoài máy tính để bàn và máy tính xách tay, giải thích được các thiết bị đó cũng là những hệ thống xử lí thông tin.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được đặc trưng của Cách mạng công nghiệp lần thứ tư."
+              "name": "Nêu được đặc trưng của Cách mạng công nghiệp lần thứ tư.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được vai trò của những thiết bị thông minh đối với sự phát triển của xã hội và cuộc Cách mạng công nghiệp lần thứ tư."
+              "name": "Giải thích được vai trò của những thiết bị thông minh đối với sự phát triển của xã hội và cuộc Cách mạng công nghiệp lần thứ tư.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -72,13 +84,16 @@
           "name": "Bài 1: Mạng máy tính với cuộc sống",
           "knowledge": [
             {
-              "name": "Trình bày được những thay đổi về chất lượng cuộc sống, phương thức học tập và làm việc mà mạng máy tính đem lại."
+              "name": "Trình bày được những thay đổi về chất lượng cuộc sống, phương thức học tập và làm việc mà mạng máy tính đem lại.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được những nguy cơ và tác hại mà Internet có thể gây ra. Trình bày được một số cách đề phòng những tác hại đó. Nêu được một vài cách phòng vệ khi bị bắt nạt trên mạng. biết cách tự bảo vệ dữ liệu của cá nhân."
+              "name": "Nêu được những nguy cơ và tác hại mà Internet có thể gây ra. Trình bày được một số cách đề phòng những tác hại đó. Nêu được một vài cách phòng vệ khi bị bắt nạt trên mạng. biết cách tự bảo vệ dữ liệu của cá nhân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được sơ lược về phần mềm độc hại. Sử dụng được một số công cụ thông dụng để ngăn ngừa và diệt phần mềm độc hại."
+              "name": "Trình bày được sơ lược về phần mềm độc hại. Sử dụng được một số công cụ thông dụng để ngăn ngừa và diệt phần mềm độc hại.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -86,16 +101,20 @@
           "name": "Bài 2: Điện toán đám mây và internet vạn vật",
           "knowledge": [
             {
-              "name": "So sánh được mạng LAN và Internet."
+              "name": "So sánh được mạng LAN và Internet.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được một số dịch vụ cụ thể mà Điện toán đám mây cung cấp cho người dùng."
+              "name": "Nêu được một số dịch vụ cụ thể mà Điện toán đám mây cung cấp cho người dùng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được khái niệm Internet vạn vật (Internet of Thing – IoT)."
+              "name": "Nêu được khái niệm Internet vạn vật (Internet of Thing – IoT).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được ví dụ cụ thể về thay đổi trong cuộc sống mà IoT đem lại. Phát biểu được ý kiến cá nhân về lợi ích của IoT."
+              "name": "Nêu được ví dụ cụ thể về thay đổi trong cuộc sống mà IoT đem lại. Phát biểu được ý kiến cá nhân về lợi ích của IoT.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -103,22 +122,28 @@
           "name": "Bài 3: Thực hành một số ứng dụng của mạng máy tính",
           "knowledge": [
             {
-              "name": "Hiểu rõ hơn dịch vụ điện toán đám mây thông qua việc sử dụng một dịch vụ đơn giản."
+              "name": "Hiểu rõ hơn dịch vụ điện toán đám mây thông qua việc sử dụng một dịch vụ đơn giản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng một số chức năng xử lí thông tin trên máy tính cá nhân và thiết bị số, dịch tự động văn bản hay tiếng nói."
+              "name": "Sử dụng một số chức năng xử lí thông tin trên máy tính cá nhân và thiết bị số, dịch tự động văn bản hay tiếng nói.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Khai thác được một số nguồn học liệu mở trên Internet."
+              "name": "Khai thác được một số nguồn học liệu mở trên Internet.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được một số cách để phòng tác hại từ Internet."
+              "name": "Thực hiện được một số cách để phòng tác hại từ Internet.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được một vài cách thông dụng để tự bảo vệ dữ liệu của cá nhân."
+              "name": "Thực hiện được một vài cách thông dụng để tự bảo vệ dữ liệu của cá nhân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được một số công cụ thông dụng để ngăn ngừa và diệt phần mềm độc hại."
+              "name": "Sử dụng được một số công cụ thông dụng để ngăn ngừa và diệt phần mềm độc hại.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -131,19 +156,24 @@
           "name": "Bài 1: Tuân thủ pháp luật trong môi trường số",
           "knowledge": [
             {
-              "name": "Nêu được một số vấn đề này sinh về pháp luật, đạo đức, văn hóa khi việc giao tiếp qua mạng trở nên phổ biến."
+              "name": "Nêu được một số vấn đề này sinh về pháp luật, đạo đức, văn hóa khi việc giao tiếp qua mạng trở nên phổ biến.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được ví dụ minh họa sự vi phạm bản quyền thông tin và sản phẩm số. Qua ví dụ đó giải thích được sự vi phạm đã diễn ra thế nào và có thể dẫn tới hậu quả gì."
+              "name": "Nêu được ví dụ minh họa sự vi phạm bản quyền thông tin và sản phẩm số. Qua ví dụ đó giải thích được sự vi phạm đã diễn ra thế nào và có thể dẫn tới hậu quả gì.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày và giải thích được một số nội dung cơ bản của Luật Công nghệ thông tin, Nghị định về quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin. Luật An ninh mạng. Nêu được ví dụ minh họa."
+              "name": "Trình bày và giải thích được một số nội dung cơ bản của Luật Công nghệ thông tin, Nghị định về quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin. Luật An ninh mạng. Nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được một số khía cạnh pháp lí của vấn đề bản quyền, của việc sở hữu, sử dụng và trao đổi thông tin trong môi trường số. Nêu được ví dụ minh họa."
+              "name": "Giải thích được một số khía cạnh pháp lí của vấn đề bản quyền, của việc sở hữu, sử dụng và trao đổi thông tin trong môi trường số. Nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ví dụ về những tác hại của việc chia sẻ và phổ biến thông tin một cách bất cẩn."
+              "name": "Nêu được ví dụ về những tác hại của việc chia sẻ và phổ biến thông tin một cách bất cẩn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -152,10 +182,12 @@
           "knowledge": [
             {
               "name": "Vận dụng được Luật và Nghị định về quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin, Luật An ninh mạng để xác định được tính hợp pháp của một hành vi nào đó trong lĩnh vực quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công ng…",
-              "requirement": "Vận dụng được Luật và Nghị định về quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin, Luật An ninh mạng để xác định được tính hợp pháp của một hành vi nào đó trong lĩnh vực quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin."
+              "requirement": "Vận dụng được Luật và Nghị định về quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin, Luật An ninh mạng để xác định được tính hợp pháp của một hành vi nào đó trong lĩnh vực quản lí, cung cấp, sử dụng các sản phẩm và dịch vụ công nghệ thông tin.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được một vài biện pháp đơn giản và thông dụng để nâng cao tính an toàn và hợp pháp của việc chia sẻ thông tin trong môi trường số."
+              "name": "Nêu được một vài biện pháp đơn giản và thông dụng để nâng cao tính an toàn và hợp pháp của việc chia sẻ thông tin trong môi trường số.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -168,13 +200,16 @@
           "name": "Bài 1: Làm quen với ngôn ngữ lập trình bậc cao",
           "knowledge": [
             {
-              "name": "Biết được vì sao chúng ta cần lập trình và cần có ngôn ngữ lập trình bậc cao."
+              "name": "Biết được vì sao chúng ta cần lập trình và cần có ngôn ngữ lập trình bậc cao.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết sơ lược về Python – một ngôn ngữ lập trình bậc cao thông dụng."
+              "name": "Biết sơ lược về Python – một ngôn ngữ lập trình bậc cao thông dụng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bắt đầu chạy được một vài chương trình tính toán đơn giản trong môi trường Python."
+              "name": "Bắt đầu chạy được một vài chương trình tính toán đơn giản trong môi trường Python.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -182,13 +217,16 @@
           "name": "Bài 2: Biến, phép gán và biểu thức số học",
           "knowledge": [
             {
-              "name": "Biết được vai trò của biến và phép gán."
+              "name": "Biết được vai trò của biến và phép gán.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đặt được tên cho biến, sử dụng được phép gán và cách đưa ra giá trị của biến trong Python."
+              "name": "Đặt được tên cho biến, sử dụng được phép gán và cách đưa ra giá trị của biến trong Python.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Làm quen được với cửa sổ Code trong Python để soạn thảo, lưu và thực hiện chương trình."
+              "name": "Làm quen được với cửa sổ Code trong Python để soạn thảo, lưu và thực hiện chương trình.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -196,16 +234,20 @@
           "name": "Bài 3: Thực hành làm quen và khám phá Python",
           "knowledge": [
             {
-              "name": "Viết và thực hiện được một vài chương trình Python đơn giản có sử dụng biểu thức số học."
+              "name": "Viết và thực hiện được một vài chương trình Python đơn giản có sử dụng biểu thức số học.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bước đầu nhận thấy được cách báo lỗi của Python."
+              "name": "Bước đầu nhận thấy được cách báo lỗi của Python.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết được Python dùng màu sắc để hỗ trợ người dùng."
+              "name": "Biết được Python dùng màu sắc để hỗ trợ người dùng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được câu lệnh nhập dữ liệu là một dòng chữ."
+              "name": "Viết được câu lệnh nhập dữ liệu là một dòng chữ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -213,16 +255,20 @@
           "name": "Bài 4: Các kiểu dữ liệu số và câu lệnh vào – ra đơn giản",
           "knowledge": [
             {
-              "name": "Biết được hai kiểu dữ liệu số trong lập trình: kiểu số nguyên, kiểu số thực"
+              "name": "Biết được hai kiểu dữ liệu số trong lập trình: kiểu số nguyên, kiểu số thực",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được cách nhập dữ liệu số trong Python"
+              "name": "Biết được cách nhập dữ liệu số trong Python",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được cách đưa ra kết quả trong Python"
+              "name": "Biết được cách đưa ra kết quả trong Python",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết khái niệm hằng trong chương trình."
+              "name": "Biết khái niệm hằng trong chương trình.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -230,13 +276,16 @@
           "name": "Bài 5: Thực hành viết chương trình đơn giản",
           "knowledge": [
             {
-              "name": "Viết và thực hiện một vài chương trình Python đơn giản với dữ liệu nhập vào từ bàn phím."
+              "name": "Viết và thực hiện một vài chương trình Python đơn giản với dữ liệu nhập vào từ bàn phím.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết được một số hàm toán học do Python cung cấp."
+              "name": "Biết được một số hàm toán học do Python cung cấp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được cách viết chú thích trong chương trình."
+              "name": "Biết được cách viết chú thích trong chương trình.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -244,10 +293,12 @@
           "name": "Bài 6: Câu lệnh rẽ nhánh",
           "knowledge": [
             {
-              "name": "Biết được các phép so sánh và các phép tính logic tạo thành biểu thức logic thể hiện điều kiện rẽ nhánh trong chương trình."
+              "name": "Biết được các phép so sánh và các phép tính logic tạo thành biểu thức logic thể hiện điều kiện rẽ nhánh trong chương trình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được câu lệnh rẽ nhánh trong Python."
+              "name": "Viết được câu lệnh rẽ nhánh trong Python.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -255,7 +306,8 @@
           "name": "Bài 7: Thực hành câu lệnh rẽ nhánh",
           "knowledge": [
             {
-              "name": "Viết được chương trình đơn giản có sử dụng cấu trúc rẽ nhánh."
+              "name": "Viết được chương trình đơn giản có sử dụng cấu trúc rẽ nhánh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -263,10 +315,12 @@
           "name": "Bài 8: Câu lệnh lặp",
           "knowledge": [
             {
-              "name": "Biết được có hai loại cấu trúc lặp để mô tả thuật toán: lặp với số lần biết trước và lặp với số lần không biết trước."
+              "name": "Biết được có hai loại cấu trúc lặp để mô tả thuật toán: lặp với số lần biết trước và lặp với số lần không biết trước.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được câu lệnh lặp dạng for và dạng while trong Python."
+              "name": "Viết được câu lệnh lặp dạng for và dạng while trong Python.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -274,10 +328,12 @@
           "name": "Bài 9: Thực hành câu lệnh lặp",
           "knowledge": [
             {
-              "name": "Viết được chương trình đơn giản có sử dụng câu lệnh lặp."
+              "name": "Viết được chương trình đơn giản có sử dụng câu lệnh lặp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết được chương trình đơn giản có sử dụng câu lệnh rẽ nhánh kết hợp với câu lệnh lặp."
+              "name": "Viết được chương trình đơn giản có sử dụng câu lệnh rẽ nhánh kết hợp với câu lệnh lặp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -285,10 +341,12 @@
           "name": "Bài 10: Chương trình con và thư viện các chương trình con có sẵn",
           "knowledge": [
             {
-              "name": "Xây dựng và sử dụng được chương trình con trong Python."
+              "name": "Xây dựng và sử dụng được chương trình con trong Python.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được chương trình con xây dựng sẵn của hệ thống"
+              "name": "Sử dụng được chương trình con xây dựng sẵn của hệ thống",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -296,13 +354,16 @@
           "name": "Bài 11: Thực hành lập trình với hàm và thư viện",
           "knowledge": [
             {
-              "name": "Chạy và kiểm thử được chương trình"
+              "name": "Chạy và kiểm thử được chương trình",
+              "cognitiveLevel": null
             },
             {
-              "name": "Rèn luyện được kĩ năng viết chương trình có khai báo và gọi hàm"
+              "name": "Rèn luyện được kĩ năng viết chương trình có khai báo và gọi hàm",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tìm hiểu và sử dụng được hàm time có trong thư viện"
+              "name": "Tìm hiểu và sử dụng được hàm time có trong thư viện",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -310,13 +371,16 @@
           "name": "Bài 12: Kiểu dữ liệu xâu kí tự - xử lí xâu kí tự",
           "knowledge": [
             {
-              "name": "Biết dữ liệu kiểu xâu"
+              "name": "Biết dữ liệu kiểu xâu",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách trích xâu con từ xâu cho trước"
+              "name": "Biết cách trích xâu con từ xâu cho trước",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết các phép xử lí xâu thường dùng"
+              "name": "Biết các phép xử lí xâu thường dùng",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -324,13 +388,16 @@
           "name": "Bài 13: Thực hành dữ liệu kiểu xâu",
           "knowledge": [
             {
-              "name": "Tìm và xóa được kí tự trong xâu"
+              "name": "Tìm và xóa được kí tự trong xâu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tách được xâu con, thay thế được xâu con."
+              "name": "Tách được xâu con, thay thế được xâu con.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đếm được số lần xuất hiện kí tự cho trước trong xâu"
+              "name": "Đếm được số lần xuất hiện kí tự cho trước trong xâu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -338,16 +405,20 @@
           "name": "Bài 14: Kiểu dữ liệu danh sách - Xử lí danh sách",
           "knowledge": [
             {
-              "name": "Nhận biết được sơ lược cấu trúc của kiểu dữ liệu mảng trong các ngôn ngữ lập trình bậc cao."
+              "name": "Nhận biết được sơ lược cấu trúc của kiểu dữ liệu mảng trong các ngôn ngữ lập trình bậc cao.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được kiểu danh sách trong Python có cấu trúc giống như kiểu mảng."
+              "name": "Mô tả được kiểu danh sách trong Python có cấu trúc giống như kiểu mảng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết được câu lệnh trong Python để khởi tạo và truy cập tới các phần tử của danh sách."
+              "name": "Viết được câu lệnh trong Python để khởi tạo và truy cập tới các phần tử của danh sách.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được một số hàm xử lí danh sách thường dùng."
+              "name": "Sử dụng được một số hàm xử lí danh sách thường dùng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -355,10 +426,12 @@
           "name": "Bài 15: Thực hành với dữ liệu kiểu danh sách",
           "knowledge": [
             {
-              "name": "Viết được chương trình đơn giản sử dụng kiểu dữ liệu danh sách"
+              "name": "Viết được chương trình đơn giản sử dụng kiểu dữ liệu danh sách",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Làm quen và khai thác được một số hàm xử lí danh sách"
+              "name": "Làm quen và khai thác được một số hàm xử lí danh sách",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -366,10 +439,12 @@
           "name": "Bài 16: Kiểm thử và gỡ lỗi chương trình",
           "knowledge": [
             {
-              "name": "Biết và khắc phục được một số lỗi thường gặp khi viết chương trình"
+              "name": "Biết và khắc phục được một số lỗi thường gặp khi viết chương trình",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách sử dụng công cụ gỡ lỗi trong Python để truy vết tìm lỗi nhằm sửa lỗi trong chương trình."
+              "name": "Biết cách sử dụng công cụ gỡ lỗi trong Python để truy vết tìm lỗi nhằm sửa lỗi trong chương trình.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -377,10 +452,12 @@
           "name": "Bài 17: Thực hành lập trình giải bài toán trên máy tính",
           "knowledge": [
             {
-              "name": "Mô tả được thuật toán bằng liệt kê các bước hoặc bằng sơ đồ khối"
+              "name": "Mô tả được thuật toán bằng liệt kê các bước hoặc bằng sơ đồ khối",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết và thực hiện được chương trình máy tính giải bài toán đơn giản"
+              "name": "Viết và thực hiện được chương trình máy tính giải bài toán đơn giản",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -388,7 +465,8 @@
           "name": "Bài 18: Lập trình giải quyết bài toán trên máy tính",
           "knowledge": [
             {
-              "name": "Trình bày tóm tắt được các bước cần thực hiện khi giải một bài toán bằng lập trình trên máy tính với một ngôn ngữ lập trình bậc cao."
+              "name": "Trình bày tóm tắt được các bước cần thực hiện khi giải một bài toán bằng lập trình trên máy tính với một ngôn ngữ lập trình bậc cao.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -401,19 +479,24 @@
           "name": "Bài 1: Nhóm nghề thiết kế và lập trình",
           "knowledge": [
             {
-              "name": "Biết được một số thông tin cơ bản về nhóm nghề thiết kế và lập trình:"
+              "name": "Biết được một số thông tin cơ bản về nhóm nghề thiết kế và lập trình:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sơ lược về các công việc chính."
+              "name": "Sơ lược về các công việc chính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Yêu cầu chính về kiến thức và kĩ năng."
+              "name": "Yêu cầu chính về kiến thức và kĩ năng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các ngành học có liên quan ở các bậc học tiếp theo."
+              "name": "Các ngành học có liên quan ở các bậc học tiếp theo.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhu cầu nhân lực hiện tại và tương lai."
+              "name": "Nhu cầu nhân lực hiện tại và tương lai.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -421,13 +504,16 @@
           "name": "Bài 2: Dự án nhỏ: Tìm hiểu về nghề lập trình web, lập trình trò chơi và lập trình cho thiết bị di động",
           "knowledge": [
             {
-              "name": "Tìm kiếm và khai thác thông tin khái quát về nghề thiết kế và lập trình web, thiết kế và lập trình trò chơi, phát triển ứng dụng trên thiết bị di động và các ngành nghề khác."
+              "name": "Tìm kiếm và khai thác thông tin khái quát về nghề thiết kế và lập trình web, thiết kế và lập trình trò chơi, phát triển ứng dụng trên thiết bị di động và các ngành nghề khác.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi thông tin hướng nghiệp."
+              "name": "Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi thông tin hướng nghiệp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày, giới thiệu về một vài nghề trong nhóm nghề thiết kế và lập trình."
+              "name": "Trình bày, giới thiệu về một vài nghề trong nhóm nghề thiết kế và lập trình.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -440,19 +526,24 @@
           "name": "Bài 1: Hệ nhị phân và ứng dụng",
           "knowledge": [
             {
-              "name": "Hiểu và thực hiện được các phép toán cơ bản NOT, AND, OR và XOR theo từng bit và cho các dãy bit."
+              "name": "Hiểu và thực hiện được các phép toán cơ bản NOT, AND, OR và XOR theo từng bit và cho các dãy bit.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết hệ nhị phân (hệ đếm cơ số 2) là gì."
+              "name": "Biết hệ nhị phân (hệ đếm cơ số 2) là gì.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chuyển đổi được số đếm hệ nhị phân sang giá trị thập phân và ngược lại."
+              "name": "Chuyển đổi được số đếm hệ nhị phân sang giá trị thập phân và ngược lại.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết được các phép toán bit là cơ sở để thực hiện các tính toán số học nhị phân."
+              "name": "Biết được các phép toán bit là cơ sở để thực hiện các tính toán số học nhị phân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được ứng dụng của hệ nhị phân trong tin học."
+              "name": "Giải thích được ứng dụng của hệ nhị phân trong tin học.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -460,13 +551,16 @@
           "name": "Bài 2: Thực hành về các phép toán bit và hệ nhị phân",
           "knowledge": [
             {
-              "name": "Thực hiện các phép toán bit NOT, AND, OR và XOR theo từng bit và cho dãy bit."
+              "name": "Thực hiện các phép toán bit NOT, AND, OR và XOR theo từng bit và cho dãy bit.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được các phép toán cộng và nhân hai số nhị phân."
+              "name": "Thực hiện được các phép toán cộng và nhân hai số nhị phân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết được số bù 1, số bù 2 của một số nguyên nhị phân và biết được số bù 2 là số đối của số nguyên nhị phân."
+              "name": "Viết được số bù 1, số bù 2 của một số nguyên nhị phân và biết được số bù 2 là số đối của số nguyên nhị phân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -474,13 +568,16 @@
           "name": "Bài 3: Số hóa văn bản",
           "knowledge": [
             {
-              "name": "Biết một số bảng mã kí tự như ASCII, ASCII mở rộng, bảng mã chuẩn quốc tế Unicode là gì và chức năng của chúng."
+              "name": "Biết một số bảng mã kí tự như ASCII, ASCII mở rộng, bảng mã chuẩn quốc tế Unicode là gì và chức năng của chúng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được dữ liệu văn bản chứa thông tin về các kí tự kèm màu sắc, kiểu dáng, định dạng,…"
+              "name": "Biết được dữ liệu văn bản chứa thông tin về các kí tự kèm màu sắc, kiểu dáng, định dạng,…",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết vài khía cạnh lịch sử liên quan đến văn bản tiếng Việt trong máy tính."
+              "name": "Biết vài khía cạnh lịch sử liên quan đến văn bản tiếng Việt trong máy tính.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -488,10 +585,12 @@
           "name": "Bài 4: Số hóa hình ảnh và số hóa âm thanh",
           "knowledge": [
             {
-              "name": "Giải thích được sơ lược cách số hóa hình ảnh."
+              "name": "Giải thích được sơ lược cách số hóa hình ảnh.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được sơ lược cách số hóa âm thanh"
+              "name": "Giải thích được sơ lược cách số hóa âm thanh",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -504,16 +603,20 @@
           "name": "Bài 1: Tạo văn bản tô màu và ghép ảnh",
           "knowledge": [
             {
-              "name": "Bước đầu quen được với một số thành phần chính trong màn hình làm việc của GIMP."
+              "name": "Bước đầu quen được với một số thành phần chính trong màn hình làm việc của GIMP.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo được tệp ảnh mới, lưu được tệp ảnh với định dạng chuẩn."
+              "name": "Tạo được tệp ảnh mới, lưu được tệp ảnh với định dạng chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu nhận diện được các lớp ảnh, chọn và đổi được tên lớp ảnh."
+              "name": "Bước đầu nhận diện được các lớp ảnh, chọn và đổi được tên lớp ảnh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu sử dụng được các công cụ: Tạo văn bản, tô màu, ghép ảnh đơn giản để tạo được các sản phẩm đồ họa như thiệp chúc mừng, thiệp mới, bưu thiếp."
+              "name": "Bước đầu sử dụng được các công cụ: Tạo văn bản, tô màu, ghép ảnh đơn giản để tạo được các sản phẩm đồ họa như thiệp chúc mừng, thiệp mới, bưu thiếp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -521,10 +624,12 @@
           "name": "Bài 2: Một số kĩ thuật thiết kế sử dụng vùng chọn, đường dẫn và các lớp ảnh",
           "knowledge": [
             {
-              "name": "Thực hiện được các thao tác cơ bản đối với lớp, vùng chọn và đường dẫn"
+              "name": "Thực hiện được các thao tác cơ bản đối với lớp, vùng chọn và đường dẫn",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết và thực hiện được một số kĩ thuật thiết kế dựa trên lớp, vùng chọn và đường dẫn."
+              "name": "Biết và thực hiện được một số kĩ thuật thiết kế dựa trên lớp, vùng chọn và đường dẫn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -532,10 +637,12 @@
           "name": "Bài 3: Tách ảnh và thiết kế đồ họa với kênh alpha",
           "knowledge": [
             {
-              "name": "Hiểu được khái niệm độ “trong suốt”."
+              "name": "Hiểu được khái niệm độ “trong suốt”.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng được kênh alpha và các kĩ thuật thiết kế dựa trên vùng chọn, đường dẫn để thiết kế được banner hoặc băng rôn ."
+              "name": "Sử dụng được kênh alpha và các kĩ thuật thiết kế dựa trên vùng chọn, đường dẫn để thiết kế được banner hoặc băng rôn .",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -543,13 +650,16 @@
           "name": "Bài 4: Thực hành tổng hợp",
           "knowledge": [
             {
-              "name": "Sử dụng được các lớp ảnh, kênh alpha và ôn luyện các kĩ thuật thiết kế."
+              "name": "Sử dụng được các lớp ảnh, kênh alpha và ôn luyện các kĩ thuật thiết kế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Làm quen với các lệnh tạo hiệu ứng."
+              "name": "Làm quen với các lệnh tạo hiệu ứng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tạo được các sản phẩm đồ hoạ đơn giản như logo, poster."
+              "name": "Tạo được các sản phẩm đồ hoạ đơn giản như logo, poster.",
+              "cognitiveLevel": null
             }
           ]
         }

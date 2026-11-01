@@ -1,12 +1,17 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Assignments.Helpers;
 
 public static class AssignmentGenerationResultMapper
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+    private static readonly Regex LiteralNewline = new(
+        @"\\r\\n|\\n(?!(?:abla|eq|ewline|gtr|less|ot|subseteqq?|supseteqq?|u)(?![A-Za-z]))|\\r(?!(?:ightarrow|ight|ho|angle|ceil|floor)(?![A-Za-z]))",
+        RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     public static ExamImportParsedResult ToExamImportResult(
         string examName,
@@ -63,6 +68,75 @@ public static class AssignmentGenerationResultMapper
             TotalScore: mapped.Sum(q => q.Score ?? 0m),
             Questions: mapped,
             ReviewIssues: []);
+    }
+
+    public static ExamImportParsedResult ApplyMatrixTags(
+        ExamImportParsedResult result,
+        IReadOnlyList<JsonElement> rawQuestions,
+        IReadOnlyList<QuestionTagSlot> slots)
+    {
+        if (result.Questions is not { Count: > 0 } questions || slots.Count == 0)
+        {
+            return result;
+        }
+
+        var slotBySequence = slots
+            .Where(slot => slot.Sequence > 0)
+            .GroupBy(slot => slot.Sequence)
+            .Where(group => group.Count() == 1)
+            .ToDictionary(group => group.Key, group => group.First());
+        var difficultyBySequence = new Dictionary<int, string>();
+        foreach (var raw in rawQuestions)
+        {
+            if (raw.ValueKind != JsonValueKind.Object
+                || !raw.TryGetProperty("sequence", out var sequence)
+                || !sequence.TryGetInt32(out var value)
+                || value <= 0)
+            {
+                continue;
+            }
+
+            var difficulty = ReadString(raw, "difficulty");
+            if (!string.IsNullOrWhiteSpace(difficulty))
+            {
+                difficultyBySequence[value] = difficulty;
+            }
+        }
+
+        var tagged = questions.Select(question => StampMatrixTag(question, slotBySequence, difficultyBySequence)).ToList();
+        return result with { Questions = tagged };
+    }
+
+    private static ExamImportParsedQuestion StampMatrixTag(
+        ExamImportParsedQuestion question,
+        IReadOnlyDictionary<int, QuestionTagSlot> slotBySequence,
+        IReadOnlyDictionary<int, string> difficultyBySequence)
+    {
+        if (question.Sequence is not int sequence || !slotBySequence.TryGetValue(sequence, out var slot))
+        {
+            return question;
+        }
+
+        var issues = question.ReviewIssues?.ToList() ?? [];
+        if (difficultyBySequence.TryGetValue(sequence, out var difficulty)
+            && !string.Equals(difficulty, QuestionTagPlan.ToDifficulty(slot.CognitiveLevel), StringComparison.OrdinalIgnoreCase))
+        {
+            issues.Add(new ExamImportReviewIssue(
+                Code: "difficultyMismatch",
+                Message: "Độ khó AI trả về khác mức độ đã chọn trên ma trận. Giữ mức độ của ma trận.",
+                Severity: "warning",
+                Field: "cognitiveLevel"));
+        }
+
+        return question with
+        {
+            CurriculumNodeId = slot.KnowledgeNodeId,
+            CognitiveLevel = slot.CognitiveLevel.ToString(),
+            TagSource = QuestionTagSource.Matrix.ToString(),
+            TagConfidence = null,
+            TagConfirmed = true,
+            ReviewIssues = issues
+        };
     }
 
     private static Guid ResolveIdentity(JsonElement question, IReadOnlyDictionary<int, Guid>? identities)
@@ -368,11 +442,8 @@ public static class AssignmentGenerationResultMapper
             return value;
         }
 
-        // LLM sometimes returns literal "\n" sequences instead of real line breaks.
-        return value
-            .Replace("\\r\\n", "\n", StringComparison.Ordinal)
-            .Replace("\\n", "\n", StringComparison.Ordinal)
-            .Replace("\\r", "\n", StringComparison.Ordinal);
+        // Literal "\n" / "\r" become line breaks. A following letter is a LaTeX command.
+        return LiteralNewline.Replace(value, "\n");
     }
 
     private static string BuildRubricJson(

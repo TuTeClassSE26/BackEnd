@@ -788,12 +788,19 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("AssignmentId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("CognitiveLevel")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CurriculumNodeId")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp with time zone");
@@ -828,6 +835,19 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)");
 
+                    b.Property<decimal?>("TagConfidence")
+                        .HasPrecision(4, 3)
+                        .HasColumnType("numeric(4,3)");
+
+                    b.Property<bool>("TagConfirmed")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("TagSource")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<string>("TeacherReferenceJson")
                         .HasColumnType("text");
 
@@ -835,6 +855,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("QuestionId");
+
+                    b.HasIndex("CurriculumNodeId")
+                        .HasDatabaseName("IX_AssignmentQuestions_CurriculumNodeId");
 
                     b.HasIndex("AssignmentId", "OrderIndex")
                         .HasDatabaseName("IX_AssignmentQuestions_AssignmentId_OrderIndex")
@@ -1083,6 +1106,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<int>("Progress")
                         .HasColumnType("integer");
 
+                    b.Property<string>("QuestionPlanJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("ResultBucket")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
@@ -1109,7 +1135,14 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("SubjectId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("TaggingWarning")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<Guid>("TeacherId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("TextbookSeriesId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -1140,6 +1173,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.HasIndex("TeacherId")
                         .HasDatabaseName("IX_ExamImportJobs_TeacherId")
                         .HasFilter("\"IsDeleted\" = false");
+
+                    b.HasIndex("TextbookSeriesId");
 
                     b.HasIndex("TeacherId", "CreatedAt")
                         .HasDatabaseName("IX_ExamImportJobs_TeacherId_CreatedAt")
@@ -1222,6 +1257,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("CognitiveLevel")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasColumnType("text");
@@ -1230,6 +1269,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CurriculumNodeId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime?>("DeletedAt")
@@ -1265,6 +1307,19 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)");
 
+                    b.Property<decimal?>("TagConfidence")
+                        .HasPrecision(4, 3)
+                        .HasColumnType("numeric(4,3)");
+
+                    b.Property<bool>("TagConfirmed")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("TagSource")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -1272,6 +1327,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.HasKey("CorrectionId");
+
+                    b.HasIndex("CurriculumNodeId");
 
                     b.HasIndex("JobId", "QuestionId")
                         .IsUnique()
@@ -3096,6 +3153,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<string>("Requirement")
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("RequirementLevel")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<int>("SortOrder")
                         .HasColumnType("integer");
@@ -5337,7 +5398,14 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("TuteClass.Domain.Entities.Curriculum.CurriculumNode", "CurriculumNode")
+                        .WithMany()
+                        .HasForeignKey("CurriculumNodeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Assignment");
+
+                    b.Navigation("CurriculumNode");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.AssignmentQuestionOption", b =>
@@ -5414,6 +5482,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("TuteClass.Domain.Entities.Curriculum.TextbookSeries", null)
+                        .WithMany()
+                        .HasForeignKey("TextbookSeriesId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Session");
 
                     b.Navigation("Subject");
@@ -5434,6 +5507,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Assignments.ExamImportQuestionCorrection", b =>
                 {
+                    b.HasOne("TuteClass.Domain.Entities.Curriculum.CurriculumNode", null)
+                        .WithMany()
+                        .HasForeignKey("CurriculumNodeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("TuteClass.Domain.Entities.Assignments.ExamImportJob", "Job")
                         .WithMany("Corrections")
                         .HasForeignKey("JobId")

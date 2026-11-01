@@ -11,7 +11,8 @@
           "name": "Chia sẻ và đọc: Làm việc thật là vui",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Làm việc thật là vui"
+              "name": "Chia sẻ và đọc: Làm việc thật là vui",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Viết: Tập chép Đôi bàn tay bé. Chữ hoa A",
           "knowledge": [
             {
-              "name": "Viết: Tập chép Đôi bàn tay bé. Chữ hoa A"
+              "name": "Viết: Tập chép Đôi bàn tay bé. Chữ hoa A",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Đọc: Mỗi người một việc",
           "knowledge": [
             {
-              "name": "Đọc: Mỗi người một việc"
+              "name": "Đọc: Mỗi người một việc",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -35,7 +38,8 @@
           "name": "Nói và nghe: Chào hỏi, tự giới thiệu",
           "knowledge": [
             {
-              "name": "Nói và nghe: Chào hỏi, tự giới thiệu"
+              "name": "Nói và nghe: Chào hỏi, tự giới thiệu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -43,7 +47,8 @@
           "name": "Viết: Luyện tập chào hỏi, tự giới thiệu",
           "knowledge": [
             {
-              "name": "Viết: Luyện tập chào hỏi, tự giới thiệu"
+              "name": "Viết: Luyện tập chào hỏi, tự giới thiệu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -51,7 +56,8 @@
           "name": "Tự đọc sách báo: Đọc mục lục sách",
           "knowledge": [
             {
-              "name": "Tự đọc sách báo: Đọc mục lục sách"
+              "name": "Tự đọc sách báo: Đọc mục lục sách",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -64,7 +70,8 @@
           "name": "Chia sẻ và đọc: Ngày hôm qua đâu rồi?",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Ngày hôm qua đâu rồi?"
+              "name": "Chia sẻ và đọc: Ngày hôm qua đâu rồi?",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -72,7 +79,8 @@
           "name": "Viết: Nghe – viết Đồng hồ báo thức. Chữ hoa Ă, Â",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Đồng hồ báo thức. Chữ hoa Ă, Â"
+              "name": "Viết: Nghe – viết Đồng hồ báo thức. Chữ hoa Ă, Â",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -80,7 +88,8 @@
           "name": "Đọc: Một ngày hoài phí",
           "knowledge": [
             {
-              "name": "Đọc: Một ngày hoài phí"
+              "name": "Đọc: Một ngày hoài phí",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -88,7 +97,8 @@
           "name": "Nói và nghe: Kể chuyện Một ngày hoài phí",
           "knowledge": [
             {
-              "name": "Nói và nghe: Kể chuyện Một ngày hoài phí"
+              "name": "Nói và nghe: Kể chuyện Một ngày hoài phí",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -96,7 +106,8 @@
           "name": "Viết: Viết tự thuật",
           "knowledge": [
             {
-              "name": "Viết: Viết tự thuật"
+              "name": "Viết: Viết tự thuật",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -104,7 +115,8 @@
           "name": "Góc sáng tạo: Bạn là ai?",
           "knowledge": [
             {
-              "name": "Góc sáng tạo: Bạn là ai?"
+              "name": "Góc sáng tạo: Bạn là ai?",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -112,7 +124,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -125,7 +138,8 @@
           "name": "Chia sẻ và đọc: Chơi bán hàng",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Chơi bán hàng"
+              "name": "Chia sẻ và đọc: Chơi bán hàng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -133,7 +147,8 @@
           "name": "Viết: Tập chép Ếch con và bạn. Chữ hoa B",
           "knowledge": [
             {
-              "name": "Viết: Tập chép Ếch con và bạn. Chữ hoa B"
+              "name": "Viết: Tập chép Ếch con và bạn. Chữ hoa B",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -141,7 +156,8 @@
           "name": "Đọc: Mít làm thơ",
           "knowledge": [
             {
-              "name": "Đọc: Mít làm thơ"
+              "name": "Đọc: Mít làm thơ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -149,7 +165,8 @@
           "name": "Nói và nghe: Kể chuyện Mít làm thơ",
           "knowledge": [
             {
-              "name": "Nói và nghe: Kể chuyện Mít làm thơ"
+              "name": "Nói và nghe: Kể chuyện Mít làm thơ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -157,7 +174,8 @@
           "name": "Viết: Viết tên riêng theo thứ tự bảng chữ cái",
           "knowledge": [
             {
-              "name": "Viết: Viết tên riêng theo thứ tự bảng chữ cái"
+              "name": "Viết: Viết tên riêng theo thứ tự bảng chữ cái",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -165,7 +183,8 @@
           "name": "Tự đọc sách báo: Đọc sách báo viết về tình bạn",
           "knowledge": [
             {
-              "name": "Tự đọc sách báo: Đọc sách báo viết về tình bạn"
+              "name": "Tự đọc sách báo: Đọc sách báo viết về tình bạn",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -178,7 +197,8 @@
           "name": "Chia sẻ và đọc: Giờ ra chơi",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Giờ ra chơi"
+              "name": "Chia sẻ và đọc: Giờ ra chơi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -186,7 +206,8 @@
           "name": "Viết: Nghe – viết Giờ ra chơi. Chữ hoa C",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Giờ ra chơi. Chữ hoa C"
+              "name": "Viết: Nghe – viết Giờ ra chơi. Chữ hoa C",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -194,7 +215,8 @@
           "name": "Đọc: Phần thưởng",
           "knowledge": [
             {
-              "name": "Đọc: Phần thưởng"
+              "name": "Đọc: Phần thưởng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -202,7 +224,8 @@
           "name": "Nói và nghe: Kể chuyện Phần thưởng",
           "knowledge": [
             {
-              "name": "Nói và nghe: Kể chuyện Phần thưởng"
+              "name": "Nói và nghe: Kể chuyện Phần thưởng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -210,7 +233,8 @@
           "name": "Viết: Lập danh sách học sinh",
           "knowledge": [
             {
-              "name": "Viết: Lập danh sách học sinh"
+              "name": "Viết: Lập danh sách học sinh",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -218,7 +242,8 @@
           "name": "Góc sáng tạo: Thơ tặng bạn",
           "knowledge": [
             {
-              "name": "Góc sáng tạo: Thơ tặng bạn"
+              "name": "Góc sáng tạo: Thơ tặng bạn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -226,7 +251,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -239,7 +265,8 @@
           "name": "Chia sẻ và đọc: Cái trống trường em",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Cái trống trường em"
+              "name": "Chia sẻ và đọc: Cái trống trường em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -247,7 +274,8 @@
           "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa D",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa D"
+              "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa D",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -255,7 +283,8 @@
           "name": "Đọc: Trường em",
           "knowledge": [
             {
-              "name": "Đọc: Trường em"
+              "name": "Đọc: Trường em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -263,7 +292,8 @@
           "name": "Nói và nghe: Nói lời chào, lời chia tay. Giới thiệu về trường em",
           "knowledge": [
             {
-              "name": "Nói và nghe: Nói lời chào, lời chia tay. Giới thiệu về trường em"
+              "name": "Nói và nghe: Nói lời chào, lời chia tay. Giới thiệu về trường em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -271,7 +301,8 @@
           "name": "Viết: Luyện tập viết tên riêng, nội quy",
           "knowledge": [
             {
-              "name": "Viết: Luyện tập viết tên riêng, nội quy"
+              "name": "Viết: Luyện tập viết tên riêng, nội quy",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -279,7 +310,8 @@
           "name": "Tự đọc sách báo: Đọc sách báo nói về trường học",
           "knowledge": [
             {
-              "name": "Tự đọc sách báo: Đọc sách báo nói về trường học"
+              "name": "Tự đọc sách báo: Đọc sách báo nói về trường học",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -292,7 +324,8 @@
           "name": "Chia sẻ và đọc: Cô giáo lớp em",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Cô giáo lớp em"
+              "name": "Chia sẻ và đọc: Cô giáo lớp em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -300,7 +333,8 @@
           "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa Đ",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa Đ"
+              "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa Đ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -308,7 +342,8 @@
           "name": "Đọc: Chậu hoa",
           "knowledge": [
             {
-              "name": "Đọc: Chậu hoa"
+              "name": "Đọc: Chậu hoa",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -316,7 +351,8 @@
           "name": "Nói và nghe: Kể chuyện Chậu hoa",
           "knowledge": [
             {
-              "name": "Nói và nghe: Kể chuyện Chậu hoa"
+              "name": "Nói và nghe: Kể chuyện Chậu hoa",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -324,7 +360,8 @@
           "name": "Viết: Viết về một lần mắc lỗi",
           "knowledge": [
             {
-              "name": "Viết: Viết về một lần mắc lỗi"
+              "name": "Viết: Viết về một lần mắc lỗi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -332,7 +369,8 @@
           "name": "Góc sáng tạo: Ngôi nhà mơ ước",
           "knowledge": [
             {
-              "name": "Góc sáng tạo: Ngôi nhà mơ ước"
+              "name": "Góc sáng tạo: Ngôi nhà mơ ước",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -340,7 +378,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -353,7 +392,8 @@
           "name": "Chia sẻ và đọc: Cô giáo lớp em",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Cô giáo lớp em"
+              "name": "Chia sẻ và đọc: Cô giáo lớp em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -361,7 +401,8 @@
           "name": "Viết: Nghe – viết Cô giáo lớp em. Chữ hoa E, Ê",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Cô giáo lớp em. Chữ hoa E, Ê"
+              "name": "Viết: Nghe – viết Cô giáo lớp em. Chữ hoa E, Ê",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -369,7 +410,8 @@
           "name": "Đọc: Một tiết học vui",
           "knowledge": [
             {
-              "name": "Đọc: Một tiết học vui"
+              "name": "Đọc: Một tiết học vui",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -377,7 +419,8 @@
           "name": "Nói và nghe: Nghe kể Mẩu giấy vụn",
           "knowledge": [
             {
-              "name": "Nói và nghe: Nghe kể Mẩu giấy vụn"
+              "name": "Nói và nghe: Nghe kể Mẩu giấy vụn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -385,7 +428,8 @@
           "name": "Viết: Viết về một tiết học em thích",
           "knowledge": [
             {
-              "name": "Viết: Viết về một tiết học em thích"
+              "name": "Viết: Viết về một tiết học em thích",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -393,7 +437,8 @@
           "name": "Tự đọc sách báo: Đọc sách báo viết về thầy cô",
           "knowledge": [
             {
-              "name": "Tự đọc sách báo: Đọc sách báo viết về thầy cô"
+              "name": "Tự đọc sách báo: Đọc sách báo viết về thầy cô",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -406,7 +451,8 @@
           "name": "Chia sẻ và đọc: Bức tranh bàn tay",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Bức tranh bàn tay"
+              "name": "Chia sẻ và đọc: Bức tranh bàn tay",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -414,7 +460,8 @@
           "name": "Viết: Tập chép Nghe thầy đọc thơ. Chữ hoa G",
           "knowledge": [
             {
-              "name": "Viết: Tập chép Nghe thầy đọc thơ. Chữ hoa G"
+              "name": "Viết: Tập chép Nghe thầy đọc thơ. Chữ hoa G",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -422,7 +469,8 @@
           "name": "Đọc: Những cây sen đá",
           "knowledge": [
             {
-              "name": "Đọc: Những cây sen đá"
+              "name": "Đọc: Những cây sen đá",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -430,7 +478,8 @@
           "name": "Nói và nghe: Kể chuyện Những cây sen đá",
           "knowledge": [
             {
-              "name": "Nói và nghe: Kể chuyện Những cây sen đá"
+              "name": "Nói và nghe: Kể chuyện Những cây sen đá",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -438,7 +487,8 @@
           "name": "Viết: Viết về thầy cô",
           "knowledge": [
             {
-              "name": "Viết: Viết về thầy cô"
+              "name": "Viết: Viết về thầy cô",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -446,7 +496,8 @@
           "name": "Góc sáng tạo: Thầy cô của em",
           "knowledge": [
             {
-              "name": "Góc sáng tạo: Thầy cô của em"
+              "name": "Góc sáng tạo: Thầy cô của em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -454,7 +505,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -467,7 +519,8 @@
           "name": "Ôn tập giữa học kì I",
           "knowledge": [
             {
-              "name": "Ôn tập giữa học kì I"
+              "name": "Ôn tập giữa học kì I",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -480,7 +533,8 @@
           "name": "Chia sẻ và đọc: Bài hát tới trường",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Bài hát tới trường"
+              "name": "Chia sẻ và đọc: Bài hát tới trường",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -488,7 +542,8 @@
           "name": "Viết: Nghe – viết Bài hát tới trường. Chữ hoa H",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Bài hát tới trường. Chữ hoa H"
+              "name": "Viết: Nghe – viết Bài hát tới trường. Chữ hoa H",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -496,7 +551,8 @@
           "name": "Đọc: Đến trường",
           "knowledge": [
             {
-              "name": "Đọc: Đến trường"
+              "name": "Đọc: Đến trường",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -504,7 +560,8 @@
           "name": "Nói và nghe: Thời khoá biểu",
           "knowledge": [
             {
-              "name": "Nói và nghe: Thời khoá biểu"
+              "name": "Nói và nghe: Thời khoá biểu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -512,7 +569,8 @@
           "name": "Viết: Viết về một ngày đi học của em",
           "knowledge": [
             {
-              "name": "Viết: Viết về một ngày đi học của em"
+              "name": "Viết: Viết về một ngày đi học của em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -520,7 +578,8 @@
           "name": "Tự đọc sách báo: Đọc sách báo viết về học tập",
           "knowledge": [
             {
-              "name": "Tự đọc sách báo: Đọc sách báo viết về học tập"
+              "name": "Tự đọc sách báo: Đọc sách báo viết về học tập",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -533,7 +592,8 @@
           "name": "Chia sẻ và đọc: Có chuyện này",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Có chuyện này"
+              "name": "Chia sẻ và đọc: Có chuyện này",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -541,7 +601,8 @@
           "name": "Viết: Nghe – viết Các nhà toán học của mùa xuân. Chữ hoa I",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Các nhà toán học của mùa xuân. Chữ hoa I"
+              "name": "Viết: Nghe – viết Các nhà toán học của mùa xuân. Chữ hoa I",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -549,7 +610,8 @@
           "name": "Đọc: Ươm mầm",
           "knowledge": [
             {
-              "name": "Đọc: Ươm mầm"
+              "name": "Đọc: Ươm mầm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -557,7 +619,8 @@
           "name": "Nói và nghe: Nghe – kể Cậu bé đứng ngoài lớp học",
           "knowledge": [
             {
-              "name": "Nói và nghe: Nghe – kể Cậu bé đứng ngoài lớp học"
+              "name": "Nói và nghe: Nghe – kể Cậu bé đứng ngoài lớp học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -565,7 +628,8 @@
           "name": "Viết: Viết về một đồ vật yêu thích",
           "knowledge": [
             {
-              "name": "Viết: Viết về một đồ vật yêu thích"
+              "name": "Viết: Viết về một đồ vật yêu thích",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -573,7 +637,8 @@
           "name": "Góc sáng tạo: Câu đố về đồ dùng học tập",
           "knowledge": [
             {
-              "name": "Góc sáng tạo: Câu đố về đồ dùng học tập"
+              "name": "Góc sáng tạo: Câu đố về đồ dùng học tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -581,7 +646,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -594,7 +660,8 @@
           "name": "Viết: Nghe – viết Ông và cháu. Chữ hoa K",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Ông và cháu. Chữ hoa K"
+              "name": "Viết: Nghe – viết Ông và cháu. Chữ hoa K",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -602,7 +669,8 @@
           "name": "Đọc: Sáng kiến của bé Hà",
           "knowledge": [
             {
-              "name": "Đọc: Sáng kiến của bé Hà"
+              "name": "Đọc: Sáng kiến của bé Hà",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -610,7 +678,8 @@
           "name": "Nói và nghe: Trao đổi về bài hát Bà cháu",
           "knowledge": [
             {
-              "name": "Nói và nghe: Trao đổi về bài hát Bà cháu"
+              "name": "Nói và nghe: Trao đổi về bài hát Bà cháu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -618,7 +687,8 @@
           "name": "Viết: Viết về ông bà",
           "knowledge": [
             {
-              "name": "Viết: Viết về ông bà"
+              "name": "Viết: Viết về ông bà",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -626,7 +696,8 @@
           "name": "Tự đọc sách báo: Đọc sách báo viết về ông bà",
           "knowledge": [
             {
-              "name": "Tự đọc sách báo: Đọc sách báo viết về ông bà"
+              "name": "Tự đọc sách báo: Đọc sách báo viết về ông bà",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -639,7 +710,8 @@
           "name": "Chia sẻ và đọc: Bà nội, bà ngoại",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Bà nội, bà ngoại"
+              "name": "Chia sẻ và đọc: Bà nội, bà ngoại",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -647,7 +719,8 @@
           "name": "Viết: Nghe – viết Bà nội, bà ngoại. Chữ hoa L",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Bà nội, bà ngoại. Chữ hoa L"
+              "name": "Viết: Nghe – viết Bà nội, bà ngoại. Chữ hoa L",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -655,7 +728,8 @@
           "name": "Đọc: Vầng trăng của ngoại",
           "knowledge": [
             {
-              "name": "Đọc: Vầng trăng của ngoại"
+              "name": "Đọc: Vầng trăng của ngoại",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -663,7 +737,8 @@
           "name": "Nói và nghe: Kể chuyện Vầng trăng của ngoại",
           "knowledge": [
             {
-              "name": "Nói và nghe: Kể chuyện Vầng trăng của ngoại"
+              "name": "Nói và nghe: Kể chuyện Vầng trăng của ngoại",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -671,7 +746,8 @@
           "name": "Viết: Viết về một việc em đã làm để quan tâm, chăm sóc ông bà",
           "knowledge": [
             {
-              "name": "Viết: Viết về một việc em đã làm để quan tâm, chăm sóc ông bà"
+              "name": "Viết: Viết về một việc em đã làm để quan tâm, chăm sóc ông bà",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -679,7 +755,8 @@
           "name": "Góc sáng tạo: Quà tặng ông bà",
           "knowledge": [
             {
-              "name": "Góc sáng tạo: Quà tặng ông bà"
+              "name": "Góc sáng tạo: Quà tặng ông bà",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -687,7 +764,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -700,7 +778,8 @@
           "name": "Chia sẻ và đọc: Con chả biết được đâu",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Con chả biết được đâu"
+              "name": "Chia sẻ và đọc: Con chả biết được đâu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -708,7 +787,8 @@
           "name": "Viết: Nghe – viết Cho con. Chữ hoa M",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Cho con. Chữ hoa M"
+              "name": "Viết: Nghe – viết Cho con. Chữ hoa M",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -716,7 +796,8 @@
           "name": "Đọc: Con nuôi",
           "knowledge": [
             {
-              "name": "Đọc: Con nuôi"
+              "name": "Đọc: Con nuôi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -724,7 +805,8 @@
           "name": "Nói và nghe: Trao đổi về bài hát Ba ngọn nến lung linh",
           "knowledge": [
             {
-              "name": "Nói và nghe: Trao đổi về bài hát Ba ngọn nến lung linh"
+              "name": "Nói và nghe: Trao đổi về bài hát Ba ngọn nến lung linh",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -732,7 +814,8 @@
           "name": "Viết: Viết về một việc bố mẹ đã làm để chăm sóc em",
           "knowledge": [
             {
-              "name": "Viết: Viết về một việc bố mẹ đã làm để chăm sóc em"
+              "name": "Viết: Viết về một việc bố mẹ đã làm để chăm sóc em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -740,7 +823,8 @@
           "name": "Tự đọc sách báo: Đọc sách báo viết về bố mẹ",
           "knowledge": [
             {
-              "name": "Tự đọc sách báo: Đọc sách báo viết về bố mẹ"
+              "name": "Tự đọc sách báo: Đọc sách báo viết về bố mẹ",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -753,7 +837,8 @@
           "name": "Chia sẻ và đọc: Nấu bữa cơm đầu tiên",
           "knowledge": [
             {
-              "name": "Chia sẻ và đọc: Nấu bữa cơm đầu tiên"
+              "name": "Chia sẻ và đọc: Nấu bữa cơm đầu tiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -761,7 +846,8 @@
           "name": "Viết: Nghe – viết Mai con đi nhà trẻ. Chữ hoa N",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Mai con đi nhà trẻ. Chữ hoa N"
+              "name": "Viết: Nghe – viết Mai con đi nhà trẻ. Chữ hoa N",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -769,7 +855,8 @@
           "name": "Đọc: Sự tích cây vú sữa",
           "knowledge": [
             {
-              "name": "Đọc: Sự tích cây vú sữa"
+              "name": "Đọc: Sự tích cây vú sữa",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -777,7 +864,8 @@
           "name": "Nói và nghe: Kể chuyện Sự tích cây vú sữa",
           "knowledge": [
             {
-              "name": "Nói và nghe: Kể chuyện Sự tích cây vú sữa"
+              "name": "Nói và nghe: Kể chuyện Sự tích cây vú sữa",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -785,7 +873,8 @@
           "name": "Viết: Viết về một việc em đã làm để biết ơn bố mẹ",
           "knowledge": [
             {
-              "name": "Viết: Viết về một việc em đã làm để biết ơn bố mẹ"
+              "name": "Viết: Viết về một việc em đã làm để biết ơn bố mẹ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -793,7 +882,8 @@
           "name": "Góc sáng tạo: Trao tặng yêu thương",
           "knowledge": [
             {
-              "name": "Góc sáng tạo: Trao tặng yêu thương"
+              "name": "Góc sáng tạo: Trao tặng yêu thương",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -801,7 +891,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -814,7 +905,8 @@
           "name": "Viết: Nghe – viết Bé Hoa. Chữ hoa O",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Bé Hoa. Chữ hoa O"
+              "name": "Viết: Nghe – viết Bé Hoa. Chữ hoa O",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -822,7 +914,8 @@
           "name": "Đọc: Đón em",
           "knowledge": [
             {
-              "name": "Đọc: Đón em"
+              "name": "Đọc: Đón em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -830,7 +923,8 @@
           "name": "Nói và nghe: Quan sát tranh ảnh anh chị em",
           "knowledge": [
             {
-              "name": "Nói và nghe: Quan sát tranh ảnh anh chị em"
+              "name": "Nói và nghe: Quan sát tranh ảnh anh chị em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -838,7 +932,8 @@
           "name": "Viết: Viết về anh chị em của em",
           "knowledge": [
             {
-              "name": "Viết: Viết về anh chị em của em"
+              "name": "Viết: Viết về anh chị em của em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -846,7 +941,8 @@
           "name": "Tự đọc sách báo: Đọc sách báo viết về anh chị em",
           "knowledge": [
             {
-              "name": "Tự đọc sách báo: Đọc sách báo viết về anh chị em"
+              "name": "Tự đọc sách báo: Đọc sách báo viết về anh chị em",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -859,7 +955,8 @@
           "name": "Viết: Nghe – viết Tiếng võng kêu. Chữ hoa Ô, Ơ",
           "knowledge": [
             {
-              "name": "Viết: Nghe – viết Tiếng võng kêu. Chữ hoa Ô, Ơ"
+              "name": "Viết: Nghe – viết Tiếng võng kêu. Chữ hoa Ô, Ơ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -867,7 +964,8 @@
           "name": "Đọc: Câu chuyện bó đũa",
           "knowledge": [
             {
-              "name": "Đọc: Câu chuyện bó đũa"
+              "name": "Đọc: Câu chuyện bó đũa",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -875,7 +973,8 @@
           "name": "Nói và nghe: Kể chuyện Câu chuyện bó đũa",
           "knowledge": [
             {
-              "name": "Nói và nghe: Kể chuyện Câu chuyện bó đũa"
+              "name": "Nói và nghe: Kể chuyện Câu chuyện bó đũa",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -883,7 +982,8 @@
           "name": "Viết: Tập viết tin nhắn",
           "knowledge": [
             {
-              "name": "Viết: Tập viết tin nhắn"
+              "name": "Viết: Tập viết tin nhắn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -891,7 +991,8 @@
           "name": "Góc sáng tạo: Chúng tôi là anh chị em",
           "knowledge": [
             {
-              "name": "Góc sáng tạo: Chúng tôi là anh chị em"
+              "name": "Góc sáng tạo: Chúng tôi là anh chị em",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -899,7 +1000,8 @@
           "name": "Tự đánh giá",
           "knowledge": [
             {
-              "name": "Tự đánh giá"
+              "name": "Tự đánh giá",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -912,7 +1014,8 @@
           "name": "Ôn tập cuối học kì I",
           "knowledge": [
             {
-              "name": "Ôn tập cuối học kì I"
+              "name": "Ôn tập cuối học kì I",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -925,7 +1028,8 @@
           "name": "Bảng tra cứu từ ngữ",
           "knowledge": [
             {
-              "name": "Bảng tra cứu từ ngữ"
+              "name": "Bảng tra cứu từ ngữ",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -938,7 +1042,8 @@
           "name": "Tập 2 – Bài 19: Bạn trong nhà",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 19: Bạn trong nhà"
+              "name": "Tập 2 – Bài 19: Bạn trong nhà",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -951,7 +1056,8 @@
           "name": "Tập 2 – Bài 20: Gắn bó với con người",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 20: Gắn bó với con người"
+              "name": "Tập 2 – Bài 20: Gắn bó với con người",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -964,7 +1070,8 @@
           "name": "Tập 2 – Bài 21: Lá phổi xanh",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 21: Lá phổi xanh"
+              "name": "Tập 2 – Bài 21: Lá phổi xanh",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -977,7 +1084,8 @@
           "name": "Tập 2 – Bài 22: Chuyện cây, chuyện người",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 22: Chuyện cây, chuyện người"
+              "name": "Tập 2 – Bài 22: Chuyện cây, chuyện người",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -990,7 +1098,8 @@
           "name": "Tập 2 – Bài 23: Thế giới loài chim",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 23: Thế giới loài chim"
+              "name": "Tập 2 – Bài 23: Thế giới loài chim",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1003,7 +1112,8 @@
           "name": "Tập 2 – Bài 24: Những người bạn nhỏ",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 24: Những người bạn nhỏ"
+              "name": "Tập 2 – Bài 24: Những người bạn nhỏ",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1016,7 +1126,8 @@
           "name": "Tập 2 – Bài 25: Thế giới rừng xanh",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 25: Thế giới rừng xanh"
+              "name": "Tập 2 – Bài 25: Thế giới rừng xanh",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1029,7 +1140,8 @@
           "name": "Tập 2 – Bài 26: Muôn loài sống chung",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 26: Muôn loài sống chung"
+              "name": "Tập 2 – Bài 26: Muôn loài sống chung",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1042,7 +1154,8 @@
           "name": "Tập 2 – Bài 27: Ôn tập giữa học kì II",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 27: Ôn tập giữa học kì II"
+              "name": "Tập 2 – Bài 27: Ôn tập giữa học kì II",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1055,7 +1168,8 @@
           "name": "Tập 2 – Bài 28: Các mùa trong năm",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 28: Các mùa trong năm"
+              "name": "Tập 2 – Bài 28: Các mùa trong năm",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1068,7 +1182,8 @@
           "name": "Tập 2 – Bài 29: Con người với thiên nhiên",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 29: Con người với thiên nhiên"
+              "name": "Tập 2 – Bài 29: Con người với thiên nhiên",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1081,7 +1196,8 @@
           "name": "Tập 2 – Bài 30: Quê hương của em",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 30: Quê hương của em"
+              "name": "Tập 2 – Bài 30: Quê hương của em",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1094,7 +1210,8 @@
           "name": "Tập 2 – Bài 31: Em yêu quê hương",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 31: Em yêu quê hương"
+              "name": "Tập 2 – Bài 31: Em yêu quê hương",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1107,7 +1224,8 @@
           "name": "Tập 2 – Bài 32: Người Việt Nam",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 32: Người Việt Nam"
+              "name": "Tập 2 – Bài 32: Người Việt Nam",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1120,7 +1238,8 @@
           "name": "Tập 2 – Bài 33: Những người quanh ta",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 33: Những người quanh ta"
+              "name": "Tập 2 – Bài 33: Những người quanh ta",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1133,7 +1252,8 @@
           "name": "Tập 2 – Bài 34: Thiếu nhi đất Việt",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 34: Thiếu nhi đất Việt"
+              "name": "Tập 2 – Bài 34: Thiếu nhi đất Việt",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1146,7 +1266,8 @@
           "name": "Tập 2 – Bài 35: Ôn tập cuối năm",
           "knowledge": [
             {
-              "name": "Tập 2 – Bài 35: Ôn tập cuối năm"
+              "name": "Tập 2 – Bài 35: Ôn tập cuối năm",
+              "cognitiveLevel": null
             }
           ]
         }

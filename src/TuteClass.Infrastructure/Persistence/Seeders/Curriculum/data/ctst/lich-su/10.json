@@ -11,19 +11,24 @@
           "name": "Bài 1: Hiện thực lịch sử và nhận thức lịch sử",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm lịch sử; phân biệt được hiện thực lịch sử và nhận thức lịch sử thông qua ví dụ cụ thể."
+              "name": "Trình bày được khái niệm lịch sử; phân biệt được hiện thực lịch sử và nhận thức lịch sử thông qua ví dụ cụ thể.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được khái niệm Sử học."
+              "name": "Giải thích được khái niệm Sử học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được chức năng nhiệm vụ và một số nguyên tắc cơ bản của Sử học"
+              "name": "Nêu được chức năng nhiệm vụ và một số nguyên tắc cơ bản của Sử học",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được một số phương pháp cơ bản của Sử học thông qua các bài tập cụ thể (ở mức độ đơn giản)"
+              "name": "Nêu được một số phương pháp cơ bản của Sử học thông qua các bài tập cụ thể (ở mức độ đơn giản)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân biệt được các nguồn sử liệu, biết cách sưu tầm, thu thập, xử lí thông tin, sử liệu để học tập, khám phá lịch sử."
+              "name": "Phân biệt được các nguồn sử liệu, biết cách sưu tầm, thu thập, xử lí thông tin, sử liệu để học tập, khám phá lịch sử.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -31,10 +36,12 @@
           "name": "Bài 2: Tri thức lịch sử và cuộc sống",
           "knowledge": [
             {
-              "name": "Nêu được vai trò và ý nghĩa của tri thức lịch sử đối với đời sống của cá nhân và xã hội hiện đại thông qua ví dụ cụ thể"
+              "name": "Nêu được vai trò và ý nghĩa của tri thức lịch sử đối với đời sống của cá nhân và xã hội hiện đại thông qua ví dụ cụ thể",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được sự cần thiết phải học tập lịch sử suốt đời."
+              "name": "Giải thích được sự cần thiết phải học tập lịch sử suốt đời.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -42,16 +49,20 @@
           "name": "Bài 3: Sử học với các lĩnh vực khoa học khác",
           "knowledge": [
             {
-              "name": "Giải thích được Sử học là một môn khoa học có tính liên ngành."
+              "name": "Giải thích được Sử học là một môn khoa học có tính liên ngành.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được mối liên hệ giữa Sử học với các ngành khoa học xã hội và nhân văn khác."
+              "name": "Phân tích được mối liên hệ giữa Sử học với các ngành khoa học xã hội và nhân văn khác.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được vai trò của các môn khoa học tự nhiên và công nghệ đối với nghiên cứu lịch sử"
+              "name": "Nêu được vai trò của các môn khoa học tự nhiên và công nghệ đối với nghiên cứu lịch sử",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được sự hỗ trợ của Sử học đối với các ngành khoa học tự nhiên và công nghệ."
+              "name": "Giải thích được sự hỗ trợ của Sử học đối với các ngành khoa học tự nhiên và công nghệ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -59,7 +70,8 @@
           "name": "Bài 4: Sử học với một số lĩnh vực, ngành nghề hiện đại",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Sử học với một số lĩnh vực, ngành nghề hiện đại."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Sử học với một số lĩnh vực, ngành nghề hiện đại.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -72,16 +84,20 @@
           "name": "Bài 5: Khái quát lịch sử văn minh thế giới cổ - trung đại",
           "knowledge": [
             {
-              "name": "Giải thích và phân biệt được khái niệm văn hóa và văn minh"
+              "name": "Giải thích và phân biệt được khái niệm văn hóa và văn minh",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được sự phát triển của các nền văn minh thế giới trên trục thời gian"
+              "name": "Trình bày được sự phát triển của các nền văn minh thế giới trên trục thời gian",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích, phân tích được cơ sở hình thành của các nền văn minh phương Đông"
+              "name": "Giải thích, phân tích được cơ sở hình thành của các nền văn minh phương Đông",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Ai Cập cổ đại, văn minh Trung Hoa và văn minh Ấn Độ thời kì cổ - trung đại."
+              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Ai Cập cổ đại, văn minh Trung Hoa và văn minh Ấn Độ thời kì cổ - trung đại.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -89,13 +105,16 @@
           "name": "Bài 6: Văn minh Ai Cập",
           "knowledge": [
             {
-              "name": "Giải thích được cơ sở hình thành văn minh Ai Cập cổ đại"
+              "name": "Giải thích được cơ sở hình thành văn minh Ai Cập cổ đại",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ý nghĩa của những thành tựu chính của văn minh Ai Cập cổ đại."
+              "name": "Nêu được ý nghĩa của những thành tựu chính của văn minh Ai Cập cổ đại.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đánh giá được vai trò vị trí và cống hiến của văn minh Ai Cập cổ đại trong lịch sử văn minh thế giới"
+              "name": "Đánh giá được vai trò vị trí và cống hiến của văn minh Ai Cập cổ đại trong lịch sử văn minh thế giới",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -103,13 +122,16 @@
           "name": "Bài 7: Văn minh Trung Hoa cổ - trung đại",
           "knowledge": [
             {
-              "name": "Phân tích được cơ sở hình thành văn minh Trung Hoa thời cổ - trung đại."
+              "name": "Phân tích được cơ sở hình thành văn minh Trung Hoa thời cổ - trung đại.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được ý nghĩa của những thành tựu chính của văn minh Trung Hoa thời cổ - Trung đại"
+              "name": "Nêu được ý nghĩa của những thành tựu chính của văn minh Trung Hoa thời cổ - Trung đại",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đánh giá được vai trò vị trí và cống hiến của văn minh Trung Hoa thời cổ - trung đại trong lịch sử văn minh thế giới"
+              "name": "Đánh giá được vai trò vị trí và cống hiến của văn minh Trung Hoa thời cổ - trung đại trong lịch sử văn minh thế giới",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -117,13 +139,16 @@
           "name": "Bài 8: Văn minh Ân Độ cổ - trung đại",
           "knowledge": [
             {
-              "name": "Phân tích được cơ sở hình thành văn minh Ấn Độ thời kì cổ - trung đại."
+              "name": "Phân tích được cơ sở hình thành văn minh Ấn Độ thời kì cổ - trung đại.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Ấn Độ thời kì cổ - Trung đại"
+              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Ấn Độ thời kì cổ - Trung đại",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đánh giá được vai trò vị trí và cống hiến của văn minh Ấn Độ thời kì cổ - trung đại trong lịch sử văn minh thế giới"
+              "name": "Đánh giá được vai trò vị trí và cống hiến của văn minh Ấn Độ thời kì cổ - trung đại trong lịch sử văn minh thế giới",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -131,13 +156,16 @@
           "name": "Bài 9: Văn minh Hy Lạp - La Mã cổ đại",
           "knowledge": [
             {
-              "name": "Trình bày được sự phát triển của các nền văn minh phương Tây thời kì cổ - trung đại"
+              "name": "Trình bày được sự phát triển của các nền văn minh phương Tây thời kì cổ - trung đại",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích, phân tích được cơ sở hình thành của các nền văn minh phương Tây thời kì cổ - trung đại"
+              "name": "Giải thích, phân tích được cơ sở hình thành của các nền văn minh phương Tây thời kì cổ - trung đại",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Hy Lạp – La mã cổ đại và văn minh Tây Âu thời Phục hưng"
+              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Hy Lạp – La mã cổ đại và văn minh Tây Âu thời Phục hưng",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -145,13 +173,16 @@
           "name": "Bài 10: Văn minh tây âu thời phục hưng",
           "knowledge": [
             {
-              "name": "Trình bày được sự phát triển của các nền văn minh phương Tây thời kì cổ - trung đại"
+              "name": "Trình bày được sự phát triển của các nền văn minh phương Tây thời kì cổ - trung đại",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích, phân tích được cơ sở hình thành của các nền văn minh phương Tây thời kì cổ - trung đại"
+              "name": "Giải thích, phân tích được cơ sở hình thành của các nền văn minh phương Tây thời kì cổ - trung đại",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Hy Lạp – La mã cổ đại và văn minh Tây Âu thời Phục hưng"
+              "name": "Nêu được ý nghĩa của những thành tựu tiêu biểu của văn minh Hy Lạp – La mã cổ đại và văn minh Tây Âu thời Phục hưng",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -164,7 +195,8 @@
           "name": "Bài 11: Các cuộc cách mạng công nghiệp thời kì cận đại",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11: Các cuộc cách mạng công nghiệp thời kì cận đại."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Các cuộc cách mạng công nghiệp thời kì cận đại.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -172,7 +204,8 @@
           "name": "Bài 12: Các cuộc cách mạng công nghiệp thời kì hiện đại",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 12: Các cuộc cách mạng công nghiệp thời kì hiện đại."
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Các cuộc cách mạng công nghiệp thời kì hiện đại.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -185,10 +218,12 @@
           "name": "Bài 13: Cơ sở hình thành văn minh Đông Nam Á cổ - trung đại",
           "knowledge": [
             {
-              "name": "Phân tích được tác động của vị trí địa lí, điều kiện tự nhiên đối với sự hình thành và khái quát được cơ sở xã hội của văn minh Đông Nam Á cổ – trung đại."
+              "name": "Phân tích được tác động của vị trí địa lí, điều kiện tự nhiên đối với sự hình thành và khái quát được cơ sở xã hội của văn minh Đông Nam Á cổ – trung đại.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được những ảnh hưởng từ văn hoá Trung Quốc, Ấn Độ đối với nền văn minh này."
+              "name": "Nêu được những ảnh hưởng từ văn hoá Trung Quốc, Ấn Độ đối với nền văn minh này.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -196,10 +231,12 @@
           "name": "Bài 14: Hành trình phát triển và thành tựu văn minh Đông Nam Á cổ - trung đại",
           "knowledge": [
             {
-              "name": "Trình bày được các thời kì phát triển và những thành tựu tiêu biểu của văn minh Đông Nam Á."
+              "name": "Trình bày được các thời kì phát triển và những thành tựu tiêu biểu của văn minh Đông Nam Á.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết cách sưu tầm tư liệu để tìm hiểu về nền văn minh này; biết trận trọng giá trị di sản, tham gia bảo tồn di sản vẫn hoá Đông Nam Á, trong đó có Việt Nam."
+              "name": "Biết cách sưu tầm tư liệu để tìm hiểu về nền văn minh này; biết trận trọng giá trị di sản, tham gia bảo tồn di sản vẫn hoá Đông Nam Á, trong đó có Việt Nam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -212,10 +249,12 @@
           "name": "Bài 15: Văn minh Văn Lang – Âu Lạc",
           "knowledge": [
             {
-              "name": "Nêu được cơ sở hình thành và những thành tựu tiêu biểu của nền văn minh Văn Lang – Âu Lạc."
+              "name": "Nêu được cơ sở hình thành và những thành tựu tiêu biểu của nền văn minh Văn Lang – Âu Lạc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách sưu tầm và sử dụng tài liệu lịch sử để tìm hiểu về nền văn minh đầu tiên trong lịch sử Việt Nam."
+              "name": "Biết cách sưu tầm và sử dụng tài liệu lịch sử để tìm hiểu về nền văn minh đầu tiên trong lịch sử Việt Nam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -223,7 +262,8 @@
           "name": "Bài 16: Văn minh Chăm–pa",
           "knowledge": [
             {
-              "name": "Nêu được cơ sở hình thành văn minh Chămpa. Trình bày được những thành tựu tiêu biểu của văn minh Champa."
+              "name": "Nêu được cơ sở hình thành văn minh Chămpa. Trình bày được những thành tựu tiêu biểu của văn minh Champa.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -231,10 +271,12 @@
           "name": "Bài 17: Văn minh Phù Nam",
           "knowledge": [
             {
-              "name": "Nêu được cơ sở hình thành và trình bày được những thành tựu cơ bản văn minh Phù Nam"
+              "name": "Nêu được cơ sở hình thành và trình bày được những thành tựu cơ bản văn minh Phù Nam",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết vận dụng những hiểu biết về giá trị của nền văn minh có để giới thiệu về đất nước, con người Việt Nam, có ý thức trán trọng và trách nhiệm trong việc góp phần bảo tồn di sản văn hoá của dân tộc."
+              "name": "Biết vận dụng những hiểu biết về giá trị của nền văn minh có để giới thiệu về đất nước, con người Việt Nam, có ý thức trán trọng và trách nhiệm trong việc góp phần bảo tồn di sản văn hoá của dân tộc.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -242,10 +284,12 @@
           "name": "Bài 18: Văn minh Đại Việt",
           "knowledge": [
             {
-              "name": "Giải thích được khái niệm văn minh Đại Việt; nêu được cơ sở hình thành, quá trình phát triển và những thành tựu cơ bản của văn minh Đại Việt."
+              "name": "Giải thích được khái niệm văn minh Đại Việt; nêu được cơ sở hình thành, quá trình phát triển và những thành tựu cơ bản của văn minh Đại Việt.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết cách sưu tầm tư liệu lịch sử để tìm hiểu nền văn minh Đại Việt; biết trấn trọng giá trị, ý nghĩa của văn minh này và vận dụng trong viên giới thiệu quảng bá về đất nước, con người, di sản văn hoá Việt Nam."
+              "name": "Biết cách sưu tầm tư liệu lịch sử để tìm hiểu nền văn minh Đại Việt; biết trấn trọng giá trị, ý nghĩa của văn minh này và vận dụng trong viên giới thiệu quảng bá về đất nước, con người, di sản văn hoá Việt Nam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -258,10 +302,12 @@
           "name": "Bài 19: Các dân tộc trên đất nước Việt Nam",
           "knowledge": [
             {
-              "name": "Nêu được thành phần các dân tộc theo dân số. Trình bày được khái niệm ngữ hệ và việc phân chia tộc người theo ngữ hệ."
+              "name": "Nêu được thành phần các dân tộc theo dân số. Trình bày được khái niệm ngữ hệ và việc phân chia tộc người theo ngữ hệ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được những nét chính về đời sống vật chất, đời sống tinh thần của cộng đồng các dân tộc Việt Nam."
+              "name": "Trình bày được những nét chính về đời sống vật chất, đời sống tinh thần của cộng đồng các dân tộc Việt Nam.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -269,10 +315,12 @@
           "name": "Bài 20: Khối đại đoàn kết dân tộc Việt Nam",
           "knowledge": [
             {
-              "name": "Nêu được nét chính về sự hình thành, vai trò, tầm quan trọng của khối đại đoàn kết dân tộc trong lịch sử dựng nước, giữ nước ở Việt Nam."
+              "name": "Nêu được nét chính về sự hình thành, vai trò, tầm quan trọng của khối đại đoàn kết dân tộc trong lịch sử dựng nước, giữ nước ở Việt Nam.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được quan điểm và nội dung cơ bản về chính sách dân tộc của Đảng và Nhà nước Việt Nam."
+              "name": "Nêu được quan điểm và nội dung cơ bản về chính sách dân tộc của Đảng và Nhà nước Việt Nam.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

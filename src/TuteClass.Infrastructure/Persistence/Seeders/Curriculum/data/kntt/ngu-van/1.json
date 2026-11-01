@@ -11,7 +11,8 @@
           "name": "Làm quen với trường lớp, bạn bè; làm quen với đồ dùng học tập",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Làm quen với trường lớp, bạn bè; làm quen với đồ dùng học tập."
+              "name": "Ôn tập và vận dụng nội dung: Làm quen với trường lớp, bạn bè; làm quen với đồ dùng học tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Làm quen với tư thế đọc, viết, nói, nghe",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Làm quen với tư thế đọc, viết, nói, nghe."
+              "name": "Ôn tập và vận dụng nội dung: Làm quen với tư thế đọc, viết, nói, nghe.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -27,13 +29,16 @@
           "name": "Làm quen với các nét cơ bản, các chữ số và dấu thanh; làm quen với bảng chữ cái",
           "knowledge": [
             {
-              "name": "Qua bài học, HS cần đạt:"
+              "name": "Qua bài học, HS cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "1. Phẩm chất:"
+              "name": "1. Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thêm yêu thích và hứng thú với việc học viết, thêm tự tin khi giao tiếp."
+              "name": "Thêm yêu thích và hứng thú với việc học viết, thêm tự tin khi giao tiếp.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -41,13 +46,16 @@
           "name": "Làm quen với các nét cơ bản, các chữ số và dấu thanh; làm quen với bảng chữ cái",
           "knowledge": [
             {
-              "name": "Qua bài học, HS cần đạt:"
+              "name": "Qua bài học, HS cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "1. Phẩm chất:"
+              "name": "1. Phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thêm yêu thích và hứng thú với việc học viết, thêm tự tin khi giao tiếp."
+              "name": "Thêm yêu thích và hứng thú với việc học viết, thêm tự tin khi giao tiếp.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -55,7 +63,8 @@
           "name": "Ôn luyện các nét cơ bản và chữ số",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn luyện các nét cơ bản và chữ số."
+              "name": "Ôn tập và vận dụng nội dung: Ôn luyện các nét cơ bản và chữ số.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -68,7 +77,8 @@
           "name": "Bài 1: A, a",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: A, a."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: A, a.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -76,7 +86,8 @@
           "name": "Bài 2: B, b, `",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: B, b, `."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: B, b, `.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -84,7 +95,8 @@
           "name": "Bài 3: C, c, ´",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: C, c, ´."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: C, c, ´.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -92,7 +104,8 @@
           "name": "Bài 4: E, e, Ê, ê",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: E, e, Ê, ê."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: E, e, Ê, ê.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -100,7 +113,8 @@
           "name": "Bài 5: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -113,7 +127,8 @@
           "name": "Bài 6: O, o, ˀ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 6: O, o, ˀ."
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: O, o, ˀ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -121,7 +136,8 @@
           "name": "Bài 7: Ô, ô, .",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 7: Ô, ô, .."
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Ô, ô, ..",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -129,7 +145,8 @@
           "name": "Bài 8: D, d, Đ, đ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 8: D, d, Đ, đ."
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: D, d, Đ, đ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -137,7 +154,8 @@
           "name": "Bài 9: Ơ, ơ, ˜",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 9: Ơ, ơ, ˜."
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Ơ, ơ, ˜.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -145,7 +163,8 @@
           "name": "Bài 10: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 10: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -158,7 +177,8 @@
           "name": "Bài 11: I, i, K, k",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11: I, i, K, k."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: I, i, K, k.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -166,7 +186,8 @@
           "name": "Bài 12: H, h, L, l",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 12: H, h, L, l."
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: H, h, L, l.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -174,7 +195,8 @@
           "name": "Bài 13: U, u, Ư, ư",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 13: U, u, Ư, ư."
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: U, u, Ư, ư.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -182,7 +204,8 @@
           "name": "Bài 14: Ch, ch, Kh, kh",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 14: Ch, ch, Kh, kh."
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Ch, ch, Kh, kh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -190,7 +213,8 @@
           "name": "Bài 15: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 15: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -203,7 +227,8 @@
           "name": "Bài 16: M, m, N, n",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 16: M, m, N, n."
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: M, m, N, n.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -211,7 +236,8 @@
           "name": "Bài 17: G, g, Gi, gi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 17: G, g, Gi, gi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: G, g, Gi, gi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -219,7 +245,8 @@
           "name": "Bài 18: Gh, gh, Nh, nh",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 18: Gh, gh, Nh, nh."
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Gh, gh, Nh, nh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -227,7 +254,8 @@
           "name": "Bài 19: Ng, ng, Ngh, ngh",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 19: Ng, ng, Ngh, ngh."
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Ng, ng, Ngh, ngh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -235,7 +263,8 @@
           "name": "Bài 20: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 20: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -248,7 +277,8 @@
           "name": "Bài 21: R, r, S, s",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 21: R, r, S, s."
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: R, r, S, s.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -256,7 +286,8 @@
           "name": "Bài 22: T, t, Tr, tr",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 22: T, t, Tr, tr."
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: T, t, Tr, tr.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -264,7 +295,8 @@
           "name": "Bài 23: Th, th, ia",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 23: Th, th, ia."
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Th, th, ia.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -272,7 +304,8 @@
           "name": "Bài 24: ua, ưa",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 24: ua, ưa."
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: ua, ưa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -280,7 +313,8 @@
           "name": "Bài 25: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 25: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -293,7 +327,8 @@
           "name": "Bài 26: Ph, ph, Qu, qu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 26: Ph, ph, Qu, qu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Ph, ph, Qu, qu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -301,7 +336,8 @@
           "name": "Bài 27: V, v, X, x",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 27: V, v, X, x."
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: V, v, X, x.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -309,7 +345,8 @@
           "name": "Bài 28: Y, y",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 28: Y, y."
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Y, y.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -317,7 +354,8 @@
           "name": "Bài 29: Luyện tập chính tả",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 29: Luyện tập chính tả."
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Luyện tập chính tả.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -325,7 +363,8 @@
           "name": "Bài 30: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 30: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -338,7 +377,8 @@
           "name": "Bài 31: an, ăn, ân",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 31: an, ăn, ân."
+              "name": "Ôn tập và vận dụng nội dung: Bài 31: an, ăn, ân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -346,7 +386,8 @@
           "name": "Bài 32: on, ôn, ơn",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 32: on, ôn, ơn."
+              "name": "Ôn tập và vận dụng nội dung: Bài 32: on, ôn, ơn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -354,7 +395,8 @@
           "name": "Bài 33: en, ên, in, un",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 33: en, ên, in, un."
+              "name": "Ôn tập và vận dụng nội dung: Bài 33: en, ên, in, un.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -362,7 +404,8 @@
           "name": "Bài 34: am, ăm, âm",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 34: am, ăm, âm."
+              "name": "Ôn tập và vận dụng nội dung: Bài 34: am, ăm, âm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -370,7 +413,8 @@
           "name": "Bài 35: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 35: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 35: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -383,7 +427,8 @@
           "name": "Bài 36: om, ôm, ơm",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 36: om, ôm, ơm."
+              "name": "Ôn tập và vận dụng nội dung: Bài 36: om, ôm, ơm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -391,7 +436,8 @@
           "name": "Bài 37 : em, êm, im, um",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 37 : em, êm, im, um."
+              "name": "Ôn tập và vận dụng nội dung: Bài 37 : em, êm, im, um.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -399,7 +445,8 @@
           "name": "Bài 38 : ai, ay, ây",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 38 : ai, ay, ây."
+              "name": "Ôn tập và vận dụng nội dung: Bài 38 : ai, ay, ây.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -407,7 +454,8 @@
           "name": "Bài 39: oi, ôi, ơi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 39: oi, ôi, ơi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 39: oi, ôi, ơi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -415,7 +463,8 @@
           "name": "Bài 40: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 40: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 40: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -428,7 +477,8 @@
           "name": "Bài 41: ui, ưi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 41: ui, ưi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 41: ui, ưi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -436,7 +486,8 @@
           "name": "Bài 42 : ao, eo",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 42 : ao, eo."
+              "name": "Ôn tập và vận dụng nội dung: Bài 42 : ao, eo.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -444,7 +495,8 @@
           "name": "Bài 43: au, âu, êu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 43: au, âu, êu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 43: au, âu, êu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -452,7 +504,8 @@
           "name": "Bài 44: iu, ưu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 44: iu, ưu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 44: iu, ưu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -460,7 +513,8 @@
           "name": "Bài 45: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 45: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 45: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -473,7 +527,8 @@
           "name": "Bài 46: ac, ăc, âc",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 46: ac, ăc, âc."
+              "name": "Ôn tập và vận dụng nội dung: Bài 46: ac, ăc, âc.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -481,7 +536,8 @@
           "name": "Bài 47: oc, ôc, uc, ưc",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 47: oc, ôc, uc, ưc."
+              "name": "Ôn tập và vận dụng nội dung: Bài 47: oc, ôc, uc, ưc.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -489,7 +545,8 @@
           "name": "Bài 48: at, ăt, ât",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 48: at, ăt, ât."
+              "name": "Ôn tập và vận dụng nội dung: Bài 48: at, ăt, ât.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -497,7 +554,8 @@
           "name": "Bài 49: ot, ôt, ơt",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 49: ot, ôt, ơt."
+              "name": "Ôn tập và vận dụng nội dung: Bài 49: ot, ôt, ơt.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -505,7 +563,8 @@
           "name": "Bài 50: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 50: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 50: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -518,7 +577,8 @@
           "name": "Bài 51: et, êt, it",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 51: et, êt, it."
+              "name": "Ôn tập và vận dụng nội dung: Bài 51: et, êt, it.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -526,7 +586,8 @@
           "name": "Bài 52 : ut, ưt",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 52 : ut, ưt."
+              "name": "Ôn tập và vận dụng nội dung: Bài 52 : ut, ưt.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -534,7 +595,8 @@
           "name": "Bài 53: ap, ăp, âp",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 53: ap, ăp, âp."
+              "name": "Ôn tập và vận dụng nội dung: Bài 53: ap, ăp, âp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -542,7 +604,8 @@
           "name": "Bài 54: op, ôp, ôp",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 54: op, ôp, ôp."
+              "name": "Ôn tập và vận dụng nội dung: Bài 54: op, ôp, ôp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -550,7 +613,8 @@
           "name": "Bài 55: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 55: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 55: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -558,7 +622,8 @@
           "name": "Bài 56: ep, êp, ip, up",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 56: ep, êp, ip, up."
+              "name": "Ôn tập và vận dụng nội dung: Bài 56: ep, êp, ip, up.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -566,7 +631,8 @@
           "name": "Bài 57: anh, ênh, inh",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 57: anh, ênh, inh."
+              "name": "Ôn tập và vận dụng nội dung: Bài 57: anh, ênh, inh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -574,7 +640,8 @@
           "name": "Bài 58: ach, êch, ich",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 58: ach, êch, ich."
+              "name": "Ôn tập và vận dụng nội dung: Bài 58: ach, êch, ich.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -582,7 +649,8 @@
           "name": "Bài 59: ang, ăng, âng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 59: ang, ăng, âng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 59: ang, ăng, âng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -590,7 +658,8 @@
           "name": "Bài 60: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 60: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 60: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -603,7 +672,8 @@
           "name": "Bài 61: ong, ông, ung, ưng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 61: ong, ông, ung, ưng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 61: ong, ông, ung, ưng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -611,7 +681,8 @@
           "name": "Bài 62: iêc, iên, iêp",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 62: iêc, iên, iêp."
+              "name": "Ôn tập và vận dụng nội dung: Bài 62: iêc, iên, iêp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -619,7 +690,8 @@
           "name": "Bài 63 : iêng, iêm, yên",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 63 : iêng, iêm, yên."
+              "name": "Ôn tập và vận dụng nội dung: Bài 63 : iêng, iêm, yên.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -627,7 +699,8 @@
           "name": "Bài 64: iêt, iêu, yêu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 64: iêt, iêu, yêu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 64: iêt, iêu, yêu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -635,7 +708,8 @@
           "name": "Bài 65: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 65: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 65: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -648,7 +722,8 @@
           "name": "Bài 66: uôi, uôm",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 66: uôi, uôm."
+              "name": "Ôn tập và vận dụng nội dung: Bài 66: uôi, uôm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -656,7 +731,8 @@
           "name": "Bài 67: uôc, uôt",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 67: uôc, uôt."
+              "name": "Ôn tập và vận dụng nội dung: Bài 67: uôc, uôt.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -664,7 +740,8 @@
           "name": "Bài 68: uôn, uông",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 68: uôn, uông."
+              "name": "Ôn tập và vận dụng nội dung: Bài 68: uôn, uông.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -672,7 +749,8 @@
           "name": "Bài 69: ươi, ươu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 69: ươi, ươu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 69: ươi, ươu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -680,7 +758,8 @@
           "name": "Bài 70: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 70: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 70: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -693,7 +772,8 @@
           "name": "Bài 71: ươc, ươt",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 71: ươc, ươt."
+              "name": "Ôn tập và vận dụng nội dung: Bài 71: ươc, ươt.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -701,7 +781,8 @@
           "name": "Bài 72: ươm, ươp",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 72: ươm, ươp."
+              "name": "Ôn tập và vận dụng nội dung: Bài 72: ươm, ươp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -709,7 +790,8 @@
           "name": "Bài 73: uơn, ương",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 73: uơn, ương."
+              "name": "Ôn tập và vận dụng nội dung: Bài 73: uơn, ương.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -717,7 +799,8 @@
           "name": "Bài 74: oa, oe",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 74: oa, oe."
+              "name": "Ôn tập và vận dụng nội dung: Bài 74: oa, oe.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -725,7 +808,8 @@
           "name": "Bài 75: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 75: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 75: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -738,7 +822,8 @@
           "name": "Bài 76: oan, oăn, oat, oăt",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 76: oan, oăn, oat, oăt."
+              "name": "Ôn tập và vận dụng nội dung: Bài 76: oan, oăn, oat, oăt.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -746,7 +831,8 @@
           "name": "Bài 77: oai, uê, uy",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 77: oai, uê, uy."
+              "name": "Ôn tập và vận dụng nội dung: Bài 77: oai, uê, uy.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -754,7 +840,8 @@
           "name": "Bài 78: uân, uât",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 78: uân, uât."
+              "name": "Ôn tập và vận dụng nội dung: Bài 78: uân, uât.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -762,7 +849,8 @@
           "name": "Bài 79: uyên, uyêt",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 79: uyên, uyêt."
+              "name": "Ôn tập và vận dụng nội dung: Bài 79: uyên, uyêt.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -770,7 +858,8 @@
           "name": "Bài 80: Ôn tập và kể chuyện",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 80: Ôn tập và kể chuyện."
+              "name": "Ôn tập và vận dụng nội dung: Bài 80: Ôn tập và kể chuyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -783,7 +872,8 @@
           "name": "Bài 81: Ôn tập",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 81: Ôn tập."
+              "name": "Ôn tập và vận dụng nội dung: Bài 81: Ôn tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -791,7 +881,8 @@
           "name": "Bài 82: Ôn tập",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 82: Ôn tập."
+              "name": "Ôn tập và vận dụng nội dung: Bài 82: Ôn tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -799,7 +890,8 @@
           "name": "Bài 83: Ôn tập",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 83: Ôn tập."
+              "name": "Ôn tập và vận dụng nội dung: Bài 83: Ôn tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -812,7 +904,8 @@
           "name": "Tuần 18",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tuần 18."
+              "name": "Ôn tập và vận dụng nội dung: Tuần 18.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -825,7 +918,8 @@
           "name": "Bài 1: Tôi là học sinh lớp 1",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Tôi là học sinh lớp 1."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Tôi là học sinh lớp 1.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -833,7 +927,8 @@
           "name": "Bài 2: Đôi tai xấu xí",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Đôi tai xấu xí."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Đôi tai xấu xí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -841,7 +936,8 @@
           "name": "Bài 3: Bạn của gió",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Bạn của gió."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Bạn của gió.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -854,7 +950,8 @@
           "name": "Bài 4: Giải thưởng tình bạn",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Giải thưởng tình bạn."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Giải thưởng tình bạn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -862,7 +959,8 @@
           "name": "Bài 5: Sinh nhật của con voi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 5: Sinh nhật của con voi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Sinh nhật của con voi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -870,7 +968,8 @@
           "name": "Ôn tập - 22",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 22."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 22.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -883,7 +982,8 @@
           "name": "Bài 1: Nụ hôn trên bàn tay",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Nụ hôn trên bàn tay."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Nụ hôn trên bàn tay.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -891,7 +991,8 @@
           "name": "Bài 2: Làm anh",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Làm anh."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Làm anh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -899,7 +1000,8 @@
           "name": "Bài 3: Cả nhà đi chơi núi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Cả nhà đi chơi núi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Cả nhà đi chơi núi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -912,7 +1014,8 @@
           "name": "Bài 4: Quạt cho bà ngủ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Quạt cho bà ngủ."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Quạt cho bà ngủ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -920,7 +1023,8 @@
           "name": "Bài 5: Bữa cơm gia đình",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 5: Bữa cơm gia đình."
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Bữa cơm gia đình.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -928,7 +1032,8 @@
           "name": "Bài 6: Ngôi nhà",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 6: Ngôi nhà."
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Ngôi nhà.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -936,7 +1041,8 @@
           "name": "Ôn tập - 42",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 42."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 42.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -949,7 +1055,8 @@
           "name": "Bài 1: Tôi đi học",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Tôi đi học."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Tôi đi học.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -957,7 +1064,8 @@
           "name": "bài 2: đi học",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: bài 2: đi học."
+              "name": "Ôn tập và vận dụng nội dung: bài 2: đi học.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -965,7 +1073,8 @@
           "name": "Bài 3: Hoa yêu thương",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Hoa yêu thương."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Hoa yêu thương.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -978,14 +1087,17 @@
           "name": "Bài 4: Cây bàng và lớp học",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng hai khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; q…",
-              "requirement": "Đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng hai khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng hai khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh. Mở rộng và tích cực hoá vốn từ theo chủ để trường học."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh. Mở rộng và tích cực hoá vốn từ theo chủ để trường học.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -993,17 +1105,21 @@
           "name": "Bài 5: Bác trống trường",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn viết dưới dạng tự sự; đọc đúng vẩn eng và tiếng, từ ngữ có vẩn eng; hiểu và trả lời các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy…",
-              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn viết dưới dạng tự sự; đọc đúng vẩn eng và tiếng, từ ngữ có vẩn eng; hiểu và trả lời các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn viết dưới dạng tự sự; đọc đúng vẩn eng và tiếng, từ ngữ có vẩn eng; hiểu và trả lời các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh; đọc và giải được chính xác câu đố trong bài."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh; đọc và giải được chính xác câu đố trong bài.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1011,7 +1127,8 @@
           "name": "Bài 6: Giờ ra chơi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 6: Giờ ra chơi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Giờ ra chơi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1019,7 +1136,8 @@
           "name": "Ôn tập - 62",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 62."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 62.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1032,20 +1150,25 @@
           "name": "Bài 1: Rửa tay trước khi ăn",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; nhận biết được trình tự của các sự việc trong VB; quan sát, nhận biết được các chi tiết trong tra…",
-              "requirement": "Phát triển kĩ năng đọc thông qua thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; nhận biết được trình tự của các sự việc trong VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; nhận biết được trình tự của các sự việc trong VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thông qua hoạt động trò chơi HS có cơ hội phát triển các kĩ năng ngôn ngữ và mở rộng hiểu biết vể vấn để giữ gìn vệ sinh, sức khoẻ."
+              "name": "Thông qua hoạt động trò chơi HS có cơ hội phát triển các kĩ năng ngôn ngữ và mở rộng hiểu biết vể vấn để giữ gìn vệ sinh, sức khoẻ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong văn bản đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn. Củng cố quy tắc chính tả g/gh."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong văn bản đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn. Củng cố quy tắc chính tả g/gh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của văn bản và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của văn bản và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1053,14 +1176,17 @@
           "name": "Bài 2: Lời chào",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua thông qua rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vẩn; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp củ…",
-              "requirement": "Phát triển kĩ năng đọc thông qua thông qua rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vẩn; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vẩn và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua thông qua rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vẩn; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vẩn và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vể nội dung của bài thơ và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vể nội dung của bài thơ và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1068,16 +1194,20 @@
           "name": "Bài 3: Khi mẹ vắng nhà",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua thông qua việc đọc đúng, rõ ràng một một câu chuyện đơn giản, có lời thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "name": "Phát triển kĩ năng đọc thông qua thông qua việc đọc đúng, rõ ràng một một câu chuyện đơn giản, có lời thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong văn bản đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong văn bản đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của văn bản và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của văn bản và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1090,17 +1220,21 @@
           "name": "Bài 4: Nếu không may bị lạc",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua thông qua việc đọc đúng, rõ ràng một VB tự sự ngắn và đơn giản, kể lại một trải nghiệm của người kể ở ngôi thứ ba, có dẫn trực tiếp lời nhân vật; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết…",
-              "requirement": "Phát triển kĩ năng đọc thông qua thông qua việc đọc đúng, rõ ràng một VB tự sự ngắn và đơn giản, kể lại một trải nghiệm của người kể ở ngôi thứ ba, có dẫn trực tiếp lời nhân vật; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát. Ôn lại vần im, iêm, ep, êp thông qua hoạt động tìm tiếng trong và ngoài bài."
+              "requirement": "Phát triển kĩ năng đọc thông qua thông qua việc đọc đúng, rõ ràng một VB tự sự ngắn và đơn giản, kể lại một trải nghiệm của người kể ở ngôi thứ ba, có dẫn trực tiếp lời nhân vật; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát. Ôn lại vần im, iêm, ep, êp thông qua hoạt động tìm tiếng trong và ngoài bài.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.Tìm và thay r, d /gi cho những bông hoa."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.Tìm và thay r, d /gi cho những bông hoa.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1108,17 +1242,21 @@
           "name": "Bài 5: Đèn giao thông",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua thông qua đọc rõ ràng một VB thông tin ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến thông tin trong VB; hiểu nghĩa của một số tín hiệu đơn giản, gẩn gũi với HS; quan sát, nhận biết được các chi ti…",
-              "requirement": "Phát triển kĩ năng đọc thông qua thông qua đọc rõ ràng một VB thông tin ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến thông tin trong VB; hiểu nghĩa của một số tín hiệu đơn giản, gẩn gũi với HS; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua thông qua đọc rõ ràng một VB thông tin ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến thông tin trong VB; hiểu nghĩa của một số tín hiệu đơn giản, gẩn gũi với HS; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1126,7 +1264,8 @@
           "name": "Ôn tập - 82",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 82."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 82.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1139,17 +1278,21 @@
           "name": "Bài 1: Kiến và chim bồ câu",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc Phát triên kĩ năng đọc thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có lời thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biêt được các chi tiết trong tranh và suy luận từ tranh đ…",
-              "requirement": "Phát triển kĩ năng đọc Phát triên kĩ năng đọc thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có lời thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biêt được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc Phát triên kĩ năng đọc thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có lời thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biêt được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1157,14 +1300,17 @@
           "name": "Bài 2: Câu chuyện của rễ",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua thông qua rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vẩn; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp củ…",
-              "requirement": "Phát triển kĩ năng đọc thông qua thông qua rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vẩn; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vẩn và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua thông qua rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vẩn; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vẩn và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vể nội dung của bài thơ và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vể nội dung của bài thơ và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1172,17 +1318,21 @@
           "name": "Bài 3: Câu hỏi của sói",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc Phát triên kĩ năng đọ c thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có lời thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biêt được các chi tiết trong tranh và suy luận từ tranh…",
-              "requirement": "Phát triển kĩ năng đọc Phát triên kĩ năng đọ c thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có lời thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biêt được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc Phát triên kĩ năng đọ c thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có lời thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biêt được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1195,17 +1345,21 @@
           "name": "Bài 4: Chú bé chăn cừu",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một truyện ngụ ngôn ngắn, đơn giản, có dẫn trực tiếp lời nhân vật; hiểu và trả lời đúng các câu hỏi liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được qu…",
-              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một truyện ngụ ngôn ngắn, đơn giản, có dẫn trực tiếp lời nhân vật; hiểu và trả lời đúng các câu hỏi liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một truyện ngụ ngôn ngắn, đơn giản, có dẫn trực tiếp lời nhân vật; hiểu và trả lời đúng các câu hỏi liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1213,17 +1367,21 @@
           "name": "Bài 5: Tiếng vọng của núi",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có dẫn trực tiếp lời nhân vật; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được qu…",
-              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có dẫn trực tiếp lời nhân vật; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có dẫn trực tiếp lời nhân vật; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.Củng cố kiến thức về vần."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.Củng cố kiến thức về vần.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1231,7 +1389,8 @@
           "name": "Ôn tập - 102",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 102."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 102.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1244,16 +1403,20 @@
           "name": "Bài 1: Loài chim của biển cả",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng VB thông tin đơn giản và ngắn; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng VB thông tin đơn giản và ngắn; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1261,14 +1424,17 @@
           "name": "Bài 2: Bảy sắc cầu vồng",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vần; thuộc lòng một khổ thơ và cảm nhận được…",
-              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vần; thuộc lòng một khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vẩn và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vần; thuộc lòng một khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vẩn và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vê nội dung của bài thơ và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vê nội dung của bài thơ và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1276,16 +1442,20 @@
           "name": "Bài 3: Chúa tể rừng xanh",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1298,17 +1468,21 @@
           "name": "Bài 4: Cuộc thi tài năng của rừng xanh",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có yếu tố thông tin; đọc đúng các vần yêt, yêng, oen, oao, oet, uênh, ooc và các tiếng, từ ngữ có các vần này; hiểu và trả lời đúng các câ…",
-              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có yếu tố thông tin; đọc đúng các vần yêt, yêng, oen, oao, oet, uênh, ooc và các tiếng, từ ngữ có các vần này; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, thông qua việc đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản, có yếu tố thông tin; đọc đúng các vần yêt, yêng, oen, oao, oet, uênh, ooc và các tiếng, từ ngữ có các vần này; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn; viết một câu sáng tạo ngắn dựa vào gợi ý từ tranh vẽ."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn; viết một câu sáng tạo ngắn dựa vào gợi ý từ tranh vẽ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1316,16 +1490,20 @@
           "name": "Bài 5: Cây liễu dẻo dai",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một VB thông tin được viết dưới hình thức hội thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một VB thông tin được viết dưới hình thức hội thoại; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết vlại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết vlại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1333,7 +1511,8 @@
           "name": "Ôn tập - 122",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 122."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 122.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1346,14 +1525,17 @@
           "name": "Bài 1: Tia nắng đi đâu",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Đọc đúng, rõ ràng một bài thơ; thông qua việc đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng một số khổ thơ; cảm nhận đượ…",
-              "requirement": "Đọc đúng, rõ ràng một bài thơ; thông qua việc đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng một số khổ thơ; cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Đọc đúng, rõ ràng một bài thơ; thông qua việc đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng một số khổ thơ; cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi thông qua hoạt động trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi thông qua hoạt động trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1361,14 +1543,17 @@
           "name": "Bài 2: Trong giấc mơ buổi sáng",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng bài thơ hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức ve vần; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp củ…",
-              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng bài thơ hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức ve vần; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng bài thơ hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức ve vần; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1376,16 +1561,20 @@
           "name": "Bài 3: Ngày mới bắt đầu",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một VB miêu tả ngắn; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một VB miêu tả ngắn; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1393,14 +1582,17 @@
           "name": "Bài 4: Hỏi mẹ",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng bài thơ và cảm nhận được vẻ đẹp của…",
-              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng bài thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng bài thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1413,23 +1605,29 @@
           "name": "Bài 5: Những cánh cò",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua:"
+              "name": "Phát triển kĩ năng đọc thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Đọc đúng, rõ ràng một VB tự sự ngắn và đơn giản, kể lại một trải nghiệm của người kể ở ngôi thứ ba."
+              "name": "+ Đọc đúng, rõ ràng một VB tự sự ngắn và đơn giản, kể lại một trải nghiệm của người kể ở ngôi thứ ba.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Hiểu nghĩa các từ sải cánh, đại dương, màng, dập dềnh, bão để giải nghĩa cho HS. Hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "name": "+ Hiểu nghĩa các từ sải cánh, đại dương, màng, dập dềnh, bão để giải nghĩa cho HS. Hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.viết lại đúng câu trả lời cho câu hỏi trong VB đọc;…",
-              "requirement": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "requirement": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1437,20 +1635,25 @@
           "name": "Bài 6: Buổi trưa hè",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua:"
+              "name": "Phát triển kĩ năng đọc thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+Đọc đúng, rõ ràng một bài thơ."
+              "name": "+Đọc đúng, rõ ràng một bài thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Hiểu nghĩa các từ ẩn hiện, bừng tỉnh, mưa rào trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức về vần; thuộc lòng bài thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh t…",
-              "requirement": "+ Hiểu nghĩa các từ ẩn hiện, bừng tỉnh, mưa rào trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức về vần; thuộc lòng bài thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "+ Hiểu nghĩa các từ ẩn hiện, bừng tỉnh, mưa rào trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức về vần; thuộc lòng bài thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vê nội dung của bài thơ và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi vê nội dung của bài thơ và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1458,17 +1661,21 @@
           "name": "Bài 7: Hoa phượng",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một bài thơ;"
+              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng một bài thơ;",
+              "cognitiveLevel": null
             },
             {
               "name": "Hiểu nghĩa các từ lấm tấm, bừng, rừng rực cháy. trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng một khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ả…",
-              "requirement": "Hiểu nghĩa các từ lấm tấm, bừng, rừng rực cháy. trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng một khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Hiểu nghĩa các từ lấm tấm, bừng, rừng rực cháy. trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức vể vần; thuộc lòng một khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của bài thơ và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của bài thơ và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1476,7 +1683,8 @@
           "name": "Ôn tập - 142",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 142."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 142.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1489,22 +1697,28 @@
           "name": "Bài 1: Cậu bé thông minh",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua thông qua :"
+              "name": "Phát triển kĩ năng đọc thông qua thông qua :",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "name": "+ Đọc đúng, rõ ràng một câu chuyện ngắn và đơn giản; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Hiểu nghĩa các từ : nuối tiếc, thán phục, nhà toán học, xuất sắc."
+              "name": "+ Hiểu nghĩa các từ : nuối tiếc, thán phục, nhà toán học, xuất sắc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1512,19 +1726,24 @@
           "name": "Bài 2: Lính cứu hỏa",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua thông qua thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn và đơn giản;"
+              "name": "Phát triển kĩ năng đọc thông qua thông qua thông qua việc đọc đúng, rõ ràng một VB thông tin ngắn và đơn giản;",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nghĩa các từ cứu hoả, ủng, găng, hoả hoạn và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "name": "Hiểu nghĩa các từ cứu hoả, ủng, găng, hoả hoạn và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1532,14 +1751,17 @@
           "name": "Bài 3: Lớn lên bạn làm gì?",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Đọc đúng, rõ ràng một bài thơ; thông qua việc đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức về vần; thuộc lòng một số khổ thơ và cảm nhận đ…",
-              "requirement": "Đọc đúng, rõ ràng một bài thơ; thông qua việc đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức về vần; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Đọc đúng, rõ ràng một bài thơ; thông qua việc đọc đúng, rõ ràng một bài thơ; hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vần với nhau, củng cố kiến thức về vần; thuộc lòng một số khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vần và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi thông qua hoạt động trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi thông qua hoạt động trao đổi vể nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1552,14 +1774,17 @@
           "name": "Bài 4: Ruộng bậc thang ở sa pa",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng rõ ràng một VB thông tin ngắn và đơn giản, có yếu tố miêu tả; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan…",
-              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng rõ ràng một VB thông tin ngắn và đơn giản, có yếu tố miêu tả; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng rõ ràng một VB thông tin ngắn và đơn giản, có yếu tố miêu tả; hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi về nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1567,20 +1792,25 @@
           "name": "Bài 5: Nhớ ơn",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua :"
+              "name": "Phát triển kĩ năng đọc thông qua :",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Đọc đúng, rõ ràng rõ ràng bài thơ;"
+              "name": "+ Đọc đúng, rõ ràng rõ ràng bài thơ;",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Hiểu nghĩa các từ cày ruộng, vun gốc, mò, sang đò, trồng trọt. Hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vần; thuộc lòng một khổ thơ và cảm nhận được vẻ đẹp của…",
-              "requirement": "+ Hiểu nghĩa các từ cày ruộng, vun gốc, mò, sang đò, trồng trọt. Hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vần; thuộc lòng một khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vẩn và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "requirement": "+ Hiểu nghĩa các từ cày ruộng, vun gốc, mò, sang đò, trồng trọt. Hiểu và trả lời đúng các câu hỏi có liên quan đến nội dung bài thơ; nhận biết một số tiếng cùng vẩn với nhau, củng cố kiến thức về vần; thuộc lòng một khổ thơ và cảm nhận được vẻ đẹp của bài thơ qua vẩn và hình ảnh thơ; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của bài thơ và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua hoạt động trao đổi về nội dung của bài thơ và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1588,22 +1818,28 @@
           "name": "Bài 6: Du lịch biển Việt Nam",
           "knowledge": [
             {
-              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:"
+              "name": "Góp phần hình thành cho HS năng lực ngôn ngữ cho HS thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua:"
+              "name": "Phát triển kĩ năng đọc thông qua:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Đọc đúng, rõ ràng một VB thông tin ngắn và đơn giản;"
+              "name": "+ Đọc đúng, rõ ràng một VB thông tin ngắn và đơn giản;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+Hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát."
+              "name": "+Hiểu và trả lời đúng các câu hỏi có liên quan đến VB; quan sát, nhận biết được các chi tiết trong tranh và suy luận từ tranh được quan sát.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn."
+              "name": "Phát triển kĩ năng viết thông qua hoạt động viết lại đúng câu trả lời cho câu hỏi trong VB đọc; hoàn thiện câu dựa vào những từ ngữ cho sẵn và viết lại đúng câu đã hoàn thiện; nghe viết một đoạn ngắn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh."
+              "name": "Phát triển kĩ năng nói và nghe thông qua trao đổi vê nội dung của VB và nội dung được thể hiện trong tranh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1611,7 +1847,8 @@
           "name": "Ôn tập - 162",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 162."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập - 162.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1624,7 +1861,8 @@
           "name": "Bài 1: Ôn tập",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Ôn tập."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Ôn tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1632,7 +1870,8 @@
           "name": "Bài 2: Ôn tập",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Ôn tập."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Ôn tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1640,7 +1879,8 @@
           "name": "Bài 3: Ôn tập",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Ôn tập."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Ôn tập.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

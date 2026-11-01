@@ -11,7 +11,8 @@
           "name": "Unit 1: Food for Life",
           "knowledge": [
             {
-              "name": "Unit 1: Food for Life"
+              "name": "Unit 1: Food for Life",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -24,7 +25,8 @@
           "name": "Unit 2: Express yourself",
           "knowledge": [
             {
-              "name": "Unit 2: Express yourself"
+              "name": "Unit 2: Express yourself",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -37,7 +39,8 @@
           "name": "Unit 3: Cities",
           "knowledge": [
             {
-              "name": "Unit 3: Cities"
+              "name": "Unit 3: Cities",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -50,7 +53,8 @@
           "name": "Unit 4: The body",
           "knowledge": [
             {
-              "name": "Unit 4: The body"
+              "name": "Unit 4: The body",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -63,7 +67,8 @@
           "name": "Unit 5: Challenges",
           "knowledge": [
             {
-              "name": "Unit 5: Challenges"
+              "name": "Unit 5: Challenges",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -76,7 +81,8 @@
           "name": "Unit 6: Transitions",
           "knowledge": [
             {
-              "name": "Unit 6: Transitions"
+              "name": "Unit 6: Transitions",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -89,7 +95,8 @@
           "name": "Unit 7: Things that matter",
           "knowledge": [
             {
-              "name": "Unit 7: Things that matter"
+              "name": "Unit 7: Things that matter",
+              "cognitiveLevel": null
             }
           ]
         }

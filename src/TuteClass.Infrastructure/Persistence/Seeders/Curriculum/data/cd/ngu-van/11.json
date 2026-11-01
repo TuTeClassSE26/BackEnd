@@ -11,16 +11,20 @@
           "name": "Kiến thức ngữ văn trang 11",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) và đặc điểm của thơ để đọc hiểu các bài thơ."
+              "name": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) và đặc điểm của thơ để đọc hiểu các bài thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả và các biện pháp nghệ thuật được sử dụng trong bài thơ."
+              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả và các biện pháp nghệ thuật được sử dụng trong bài thơ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Cảm nhận được vẻ đẹp tâm hồn và niềm khát khao hạnh phúc của người phụ nữ trong tình yêu."
+              "name": "Cảm nhận được vẻ đẹp tâm hồn và niềm khát khao hạnh phúc của người phụ nữ trong tình yêu.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -28,16 +32,20 @@
           "name": "Sóng",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) và đặc điểm của thơ để đọc hiểu các bài thơ."
+              "name": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) và đặc điểm của thơ để đọc hiểu các bài thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả và các biện pháp nghệ thuật được sử dụng trong bài thơ."
+              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả và các biện pháp nghệ thuật được sử dụng trong bài thơ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Cảm nhận được vẻ đẹp tâm hồn và niềm khát khao hạnh phúc của người phụ nữ trong tình yêu."
+              "name": "Cảm nhận được vẻ đẹp tâm hồn và niềm khát khao hạnh phúc của người phụ nữ trong tình yêu.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -45,17 +53,21 @@
           "name": "Lời tiễn dặn",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) và đặc điểm của truyện thơ dân gian, truyện thơ Nôm (cốt tr…",
-              "requirement": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) và đặc điểm của truyện thơ dân gian, truyện thơ Nôm (cốt truyện, nhân vật, người kể chuyện, độc thoại nội tâm, bút pháp, ngôn ngữ,…) để đọc hiểu các bài thơ và đọc trích truyện thơ."
+              "requirement": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) và đặc điểm của truyện thơ dân gian, truyện thơ Nôm (cốt truyện, nhân vật, người kể chuyện, độc thoại nội tâm, bút pháp, ngôn ngữ,…) để đọc hiểu các bài thơ và đọc trích truyện thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cảm thông với nỗi đau khổ của chàng trai, cô gái Thái trong truyện."
+              "name": "Cảm thông với nỗi đau khổ của chàng trai, cô gái Thái trong truyện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thấy được đặc điểm nghệ thuật của truyện thơ dân tộc Thái thể hiện qua đoạn trích: sự kết hợp giữa yếu tố tự sự và trữ tình, cách diễn tả tâm trạng nhân vật."
+              "name": "Thấy được đặc điểm nghệ thuật của truyện thơ dân tộc Thái thể hiện qua đoạn trích: sự kết hợp giữa yếu tố tự sự và trữ tình, cách diễn tả tâm trạng nhân vật.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -63,16 +75,20 @@
           "name": "Tôi yêu em",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) để đọc hiểu bài thơ."
+              "name": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) để đọc hiểu bài thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cảm nhận được vẻ đẹp trong sáng của một tâm hồn Nga, một tâm hồn thơ."
+              "name": "Cảm nhận được vẻ đẹp trong sáng của một tâm hồn Nga, một tâm hồn thơ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm được đặc sắc nghệ thuật thơ cổ điển của Pu-skin: giản dị, tinh tế mà hàm súc."
+              "name": "Nắm được đặc sắc nghệ thuật thơ cổ điển của Pu-skin: giản dị, tinh tế mà hàm súc.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -80,16 +96,20 @@
           "name": "Nỗi niềm tương tư",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) để đọc hiểu bài truyện thơ."
+              "name": "HS nhận biết, vận dụng những hiểu biết về thơ trữ tình (giá trị thẩm mĩ của một số yếu tố như ngôn từ, hình thức bài thơ thể hiện trong văn bản; ý nghĩa, tác dụng của yếu tố tự sự trong thơ,…) để đọc hiểu bài truyện thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cảm nhận được tâm trạng tương tư của chàng trai về cô gái."
+              "name": "Cảm nhận được tâm trạng tương tư của chàng trai về cô gái.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận ra vẻ đẹp bài thơ thông qua nội dung, nghệ thuật của bài."
+              "name": "Nhận ra vẻ đẹp bài thơ thông qua nội dung, nghệ thuật của bài.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -97,40 +117,52 @@
           "name": "Thực hành tiếng Việt trang 24",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             },
             {
-              "name": "Về chúng tôi"
+              "name": "Về chúng tôi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -138,40 +170,52 @@
           "name": "Viết bài nghị luận xã hội về một tư tưởng, đạo lí",
           "knowledge": [
             {
-              "name": "Nguyễn Du – Cuộc đời và sự nghiệp"
+              "name": "Nguyễn Du – Cuộc đời và sự nghiệp",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -179,40 +223,52 @@
           "name": "Trình bày ý kiến đánh giá, bình luận về một tư tưởng, đạo lí",
           "knowledge": [
             {
-              "name": "Nguyễn Du – Cuộc đời và sự nghiệp"
+              "name": "Nguyễn Du – Cuộc đời và sự nghiệp",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trao duyên"
+              "name": "Trao duyên",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -220,40 +276,52 @@
           "name": "Tự đánh giá: Hôm qua tát nước đầu đình",
           "knowledge": [
             {
-              "name": "Nguyễn Du – Cuộc đời và sự nghiệp"
+              "name": "Nguyễn Du – Cuộc đời và sự nghiệp",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trao duyên"
+              "name": "Trao duyên",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc Tiểu Thanh kí"
+              "name": "Đọc Tiểu Thanh kí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -261,40 +329,52 @@
           "name": "Hướng dẫn tự học trang 34",
           "knowledge": [
             {
-              "name": "Nguyễn Du – Cuộc đời và sự nghiệp"
+              "name": "Nguyễn Du – Cuộc đời và sự nghiệp",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trao duyên"
+              "name": "Trao duyên",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc Tiểu Thanh kí"
+              "name": "Đọc Tiểu Thanh kí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Anh hùng tiếng đã gọi rằng"
+              "name": "Anh hùng tiếng đã gọi rằng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -307,7 +387,8 @@
           "name": "Kiến thức ngữ văn trang 35",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 35."
+              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 35.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -315,13 +396,16 @@
           "name": "Nguyễn Du – Cuộc đời và sự nghiệp",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết, vận dụng những hiểu biết về bối cảnh lịch sử, tác giả, truyện thơ Nôm, thể loại thơ Đường luật để đọc hiểu những đoạn trích tiêu biểu trong Truyện Kiều, thơ chữ Hán của Nguyễn Du."
+              "name": "HS nhận biết, vận dụng những hiểu biết về bối cảnh lịch sử, tác giả, truyện thơ Nôm, thể loại thơ Đường luật để đọc hiểu những đoạn trích tiêu biểu trong Truyện Kiều, thơ chữ Hán của Nguyễn Du.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được vẻ đẹp tâm hồn, tài năng cùng những đóng góp to lớn của đại thi hào đối với sự phát triển của văn học dân tộc."
+              "name": "Hiểu được vẻ đẹp tâm hồn, tài năng cùng những đóng góp to lớn của đại thi hào đối với sự phát triển của văn học dân tộc.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -329,16 +413,20 @@
           "name": "Trao duyên",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết, vận dụng những hiểu biết về bối cảnh lịch sử, tác giả, truyện thơ Nôm, thể loại thơ Đường luật để đọc hiểu những đoạn trích tiêu biểu trong Truyện Kiều, thơ chữ Hán của Nguyễn Du."
+              "name": "HS nhận biết, vận dụng những hiểu biết về bối cảnh lịch sử, tác giả, truyện thơ Nôm, thể loại thơ Đường luật để đọc hiểu những đoạn trích tiêu biểu trong Truyện Kiều, thơ chữ Hán của Nguyễn Du.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được vẻ đẹp tâm hồn, tài năng cùng những đóng góp to lớn của đại thi hào đối với sự phát triển của văn học dân tộc."
+              "name": "Hiểu được vẻ đẹp tâm hồn, tài năng cùng những đóng góp to lớn của đại thi hào đối với sự phát triển của văn học dân tộc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả tâm lí nhân vật, độc thoại nội tâm và các biện pháp nghệ thuật được sử dụng trong bài thơ."
+              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả tâm lí nhân vật, độc thoại nội tâm và các biện pháp nghệ thuật được sử dụng trong bài thơ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -346,16 +434,20 @@
           "name": "Đọc Tiểu Thanh kí",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết, vận dụng những hiểu biết về bối cảnh lịch sử, tác giả, truyện thơ Nôm, thể loại thơ Đường luật để đọc thơ chữ Hán của Nguyễn Du."
+              "name": "HS nhận biết, vận dụng những hiểu biết về bối cảnh lịch sử, tác giả, truyện thơ Nôm, thể loại thơ Đường luật để đọc thơ chữ Hán của Nguyễn Du.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được Nguyễn Du đã mở rộng nội dung của chủ nghĩa nhân đạo trong văn học trung đại : quan tâm đến thân phận những người làm ra giá trị văn hóa tinh thần bị đối xử bất công."
+              "name": "Hiểu được Nguyễn Du đã mở rộng nội dung của chủ nghĩa nhân đạo trong văn học trung đại : quan tâm đến thân phận những người làm ra giá trị văn hóa tinh thần bị đối xử bất công.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả tâm lí nhân vật, độc thoại nội tâm và các biện pháp nghệ thuật được sử dụng trong bài thơ."
+              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả tâm lí nhân vật, độc thoại nội tâm và các biện pháp nghệ thuật được sử dụng trong bài thơ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -363,16 +455,20 @@
           "name": "Anh hùng tiếng đã gọi rằng",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết, vận dụng những hiểu biết về bối cảnh lịch sử, tác giả, truyện thơ Nôm, thể loại thơ Đường luật để đọc hiểu những đoạn trích tiêu biểu trong Truyện Kiều, thơ chữ Hán của Nguyễn Du."
+              "name": "HS nhận biết, vận dụng những hiểu biết về bối cảnh lịch sử, tác giả, truyện thơ Nôm, thể loại thơ Đường luật để đọc hiểu những đoạn trích tiêu biểu trong Truyện Kiều, thơ chữ Hán của Nguyễn Du.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được vẻ đẹp tâm hồn, tài năng cùng những đóng góp to lớn của đại thi hào đối với sự phát triển của văn học dân tộc."
+              "name": "Hiểu được vẻ đẹp tâm hồn, tài năng cùng những đóng góp to lớn của đại thi hào đối với sự phát triển của văn học dân tộc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả tâm lí nhân vật, độc thoại nội tâm và các biện pháp nghệ thuật được sử dụng trong bài thơ."
+              "name": "Hiểu được những nét đặc sắc trong nghệ thuật miêu tả tâm lí nhân vật, độc thoại nội tâm và các biện pháp nghệ thuật được sử dụng trong bài thơ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -380,40 +476,52 @@
           "name": "Thực hành tiếng Việt trang 52",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             },
             {
-              "name": "Về chúng tôi"
+              "name": "Về chúng tôi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -421,40 +529,52 @@
           "name": "Viết bài nghị luận về một tác phẩm nghệ thuật",
           "knowledge": [
             {
-              "name": "Chí Phèo"
+              "name": "Chí Phèo",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -462,40 +582,52 @@
           "name": "Giới thiệu một tác phẩm nghệ thuật",
           "knowledge": [
             {
-              "name": "Chí Phèo"
+              "name": "Chí Phèo",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chữ người tử tù"
+              "name": "Chữ người tử tù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -503,40 +635,52 @@
           "name": "Tự đánh giá: Thề nguyền",
           "knowledge": [
             {
-              "name": "Chí Phèo"
+              "name": "Chí Phèo",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chữ người tử tù"
+              "name": "Chữ người tử tù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tấm lòng người mẹ"
+              "name": "Tấm lòng người mẹ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -544,40 +688,52 @@
           "name": "Hướng dẫn tự học trang 63",
           "knowledge": [
             {
-              "name": "Chí Phèo"
+              "name": "Chí Phèo",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chữ người tử tù"
+              "name": "Chữ người tử tù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tấm lòng người mẹ"
+              "name": "Tấm lòng người mẹ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 91"
+              "name": "Thực hành tiếng Việt trang 91",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -590,7 +746,8 @@
           "name": "Kiến thức ngữ văn trang 64",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 64."
+              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 64.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -598,17 +755,21 @@
           "name": "Chí Phèo",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "HS nhận biết, phân tích và đánh giá được một số yếu tố về nội dung (đề tài, chủ đề chính và chủ đề phụ, tư tưởng, các giá trị văn hóa, triết lí nhân sinh,…) và hình thức (câu chuyện, sự kiện, nhân vật, chi tiết quan trọng, không gian, thời gian, người…",
-              "requirement": "HS nhận biết, phân tích và đánh giá được một số yếu tố về nội dung (đề tài, chủ đề chính và chủ đề phụ, tư tưởng, các giá trị văn hóa, triết lí nhân sinh,…) và hình thức (câu chuyện, sự kiện, nhân vật, chi tiết quan trọng, không gian, thời gian, người kể chuyện toàn tri, sự thay đổi điểm nhìn) của văn bản truyện."
+              "requirement": "HS nhận biết, phân tích và đánh giá được một số yếu tố về nội dung (đề tài, chủ đề chính và chủ đề phụ, tư tưởng, các giá trị văn hóa, triết lí nhân sinh,…) và hình thức (câu chuyện, sự kiện, nhân vật, chi tiết quan trọng, không gian, thời gian, người kể chuyện toàn tri, sự thay đổi điểm nhìn) của văn bản truyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS hiểu và phân tích được các nhận vật trong truyện. Qua đó hiểu được giá trị hiện thực và giá trị nhân đạo sâu sắc mới mẻ của tác phẩm."
+              "name": "HS hiểu và phân tích được các nhận vật trong truyện. Qua đó hiểu được giá trị hiện thực và giá trị nhân đạo sâu sắc mới mẻ của tác phẩm.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nắm vững giá trị nghệ thuật của tác phẩm: Nghệ thuật xây dựng nhân vật điển hình trong hòan cảnh điển hình."
+              "name": "Nắm vững giá trị nghệ thuật của tác phẩm: Nghệ thuật xây dựng nhân vật điển hình trong hòan cảnh điển hình.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -616,16 +777,20 @@
           "name": "Chữ người tử tù",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nắm được phong cách nghệ thuật độc đáo của tác giả Nguyễn Tuân: Tài hoa, uyên bác, trí tuệ."
+              "name": "HS nắm được phong cách nghệ thuật độc đáo của tác giả Nguyễn Tuân: Tài hoa, uyên bác, trí tuệ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cảm nhận được vẻ đẹp của hình tượng Huấn Cao. Đồng thời hiểu và phân tích được nghệ thuật của thiên truyện qua cách xây dựng nhân vật."
+              "name": "Cảm nhận được vẻ đẹp của hình tượng Huấn Cao. Đồng thời hiểu và phân tích được nghệ thuật của thiên truyện qua cách xây dựng nhân vật.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Rèn luyện ý thức biết yêu quý cái đẹp và văn hoá cổ truyền dân tộc - một vẻ đẹp còn vang bóng"
+              "name": "Rèn luyện ý thức biết yêu quý cái đẹp và văn hoá cổ truyền dân tộc - một vẻ đẹp còn vang bóng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -633,14 +798,17 @@
           "name": "Tấm lòng người mẹ",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "HS nhận biết, phân tích và đánh giá được một số yếu tố về nội dung (đề tài, chủ đề chính và chủ đề phụ, tư tưởng, các giá trị văn hóa, triết lí nhân sinh,…) và hình thức (câu chuyện, sự kiện, nhân vật, chi tiết quan trọng, không gian, thời gian, người…",
-              "requirement": "HS nhận biết, phân tích và đánh giá được một số yếu tố về nội dung (đề tài, chủ đề chính và chủ đề phụ, tư tưởng, các giá trị văn hóa, triết lí nhân sinh,…) và hình thức (câu chuyện, sự kiện, nhân vật, chi tiết quan trọng, không gian, thời gian, người kể chuyện toàn tri, sự thay đổi điểm nhìn) của văn bản truyện."
+              "requirement": "HS nhận biết, phân tích và đánh giá được một số yếu tố về nội dung (đề tài, chủ đề chính và chủ đề phụ, tư tưởng, các giá trị văn hóa, triết lí nhân sinh,…) và hình thức (câu chuyện, sự kiện, nhân vật, chi tiết quan trọng, không gian, thời gian, người kể chuyện toàn tri, sự thay đổi điểm nhìn) của văn bản truyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS hiểu và phân tích được nhận vật trong truyện. Qua đó hiểu được giá trị hiện thực và giá trị nhân đạo sâu sắc mới mẻ của tác phẩm."
+              "name": "HS hiểu và phân tích được nhận vật trong truyện. Qua đó hiểu được giá trị hiện thực và giá trị nhân đạo sâu sắc mới mẻ của tác phẩm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -648,40 +816,52 @@
           "name": "Thực hành tiếng Việt trang 91",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             },
             {
-              "name": "Về chúng tôi"
+              "name": "Về chúng tôi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -689,40 +869,52 @@
           "name": "Viết bài nghị luận về một vấn đề đặt ra trong tác phẩm văn học",
           "knowledge": [
             {
-              "name": "Phải coi luật pháp như khí trời để thở"
+              "name": "Phải coi luật pháp như khí trời để thở",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -730,40 +922,52 @@
           "name": "Thảo luận về một vấn đề xã hội đặt ra trong tác phẩm văn học",
           "knowledge": [
             {
-              "name": "Phải coi luật pháp như khí trời để thở"
+              "name": "Phải coi luật pháp như khí trời để thở",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạ Quang Bửu – người thầy thông thái"
+              "name": "Tạ Quang Bửu – người thầy thông thái",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -771,40 +975,52 @@
           "name": "Tự đánh giá: Kép Tư Bền",
           "knowledge": [
             {
-              "name": "Phải coi luật pháp như khí trời để thở"
+              "name": "Phải coi luật pháp như khí trời để thở",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạ Quang Bửu – người thầy thông thái"
+              "name": "Tạ Quang Bửu – người thầy thông thái",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tiếng Việt lớp trẻ bây giờ"
+              "name": "Tiếng Việt lớp trẻ bây giờ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -812,40 +1028,52 @@
           "name": "Hướng dẫn tự học trang 101",
           "knowledge": [
             {
-              "name": "Phải coi luật pháp như khí trời để thở"
+              "name": "Phải coi luật pháp như khí trời để thở",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạ Quang Bửu – người thầy thông thái"
+              "name": "Tạ Quang Bửu – người thầy thông thái",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tiếng Việt lớp trẻ bây giờ"
+              "name": "Tiếng Việt lớp trẻ bây giờ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 116"
+              "name": "Thực hành tiếng Việt trang 116",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -858,7 +1086,8 @@
           "name": "Kiến thức ngữ văn trang 102",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 102."
+              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 102.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -866,13 +1095,16 @@
           "name": "Phải coi luật pháp như khí trời để thở",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết, phân tích và đánh giá được một số yếu tố: Đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả, nhận biết được quan điểm, thái độ của người viết..."
+              "name": "HS nhận biết, phân tích và đánh giá được một số yếu tố: Đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả, nhận biết được quan điểm, thái độ của người viết...",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS nhận biết và phân tích được các yếu tố hình: Bố cục, mạch lạc của văn bản, cách trình bày dữ liệu, thông tin của người viết."
+              "name": "HS nhận biết và phân tích được các yếu tố hình: Bố cục, mạch lạc của văn bản, cách trình bày dữ liệu, thông tin của người viết.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -880,16 +1112,20 @@
           "name": "Tạ Quang Bửu – người thầy thông thái",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS thấy được sự thông thái, uyên bác của giáo sư Tạ Quang Bửu."
+              "name": "HS thấy được sự thông thái, uyên bác của giáo sư Tạ Quang Bửu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS thể hiện thái độ trân trọng, ngưỡng mộ của tác giả trước sự tài năng, uyên bác của giáo sư Tạ Quang Bửu."
+              "name": "HS thể hiện thái độ trân trọng, ngưỡng mộ của tác giả trước sự tài năng, uyên bác của giáo sư Tạ Quang Bửu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết được nội dung và nghệ thuật của các văn bản thông tin."
+              "name": "Biết được nội dung và nghệ thuật của các văn bản thông tin.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -897,10 +1133,12 @@
           "name": "Tiếng Việt lớp trẻ bây giờ",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Học sinh nắm được các nội dung chính của văn bản: Hiện thực sử dụng tiếng Việt của phần nhiều lớp trẻ Việt Nam bây giờ, giải pháp để khắc phục những hạn chế trong việc sử dụng tiếng Việt đó."
+              "name": "Học sinh nắm được các nội dung chính của văn bản: Hiện thực sử dụng tiếng Việt của phần nhiều lớp trẻ Việt Nam bây giờ, giải pháp để khắc phục những hạn chế trong việc sử dụng tiếng Việt đó.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -908,19 +1146,24 @@
           "name": "Thực hành tiếng Việt trang 116",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết, phân tích và sửa được các lỗi về thành phần câu."
+              "name": "Nhận biết, phân tích và sửa được các lỗi về thành phần câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc và nhận biết các lỗi về thành phần câu trong một câu văn/ đoạn văn bản."
+              "name": "Đọc và nhận biết các lỗi về thành phần câu trong một câu văn/ đoạn văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích và đưa ra cách sửa lỗi cho phù hợp."
+              "name": "Phân tích và đưa ra cách sửa lỗi cho phù hợp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết câu văn, đoạn văn đảm bảo quy tắc ngữ pháp tiếng Việt."
+              "name": "Viết câu văn, đoạn văn đảm bảo quy tắc ngữ pháp tiếng Việt.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -928,16 +1171,20 @@
           "name": "Viết bài thuyết minh tổng hợp",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được khái niệm bài thuyết minh tổng hợp; chỉ ra được các yếu tố miêu tả, tự sự, biểu cảm, nghị luận được lồng ghép trong bài thuyết minh tổng hợp."
+              "name": "Nhận biết được khái niệm bài thuyết minh tổng hợp; chỉ ra được các yếu tố miêu tả, tự sự, biểu cảm, nghị luận được lồng ghép trong bài thuyết minh tổng hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được bốn bước để thực hành viết bài thuyết minh tổng hợp."
+              "name": "Xác định được bốn bước để thực hành viết bài thuyết minh tổng hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích, đánh giá và rút ra cách viết kiểu bài thuyết minh tổng hợp."
+              "name": "Phân tích, đánh giá và rút ra cách viết kiểu bài thuyết minh tổng hợp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -945,16 +1192,20 @@
           "name": "Nghe bài thuyết minh tổng hợp",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được khái niệm bài thuyết minh tổng hợp; chỉ ra được các yếu tố miêu tả, tự sự, biểu cảm, nghị luận được lồng ghép trong bài thuyết minh tổng hợp."
+              "name": "Nhận biết được khái niệm bài thuyết minh tổng hợp; chỉ ra được các yếu tố miêu tả, tự sự, biểu cảm, nghị luận được lồng ghép trong bài thuyết minh tổng hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được bốn bước để thực hành viết bài thuyết minh tổng hợp."
+              "name": "Xác định được bốn bước để thực hành viết bài thuyết minh tổng hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích, đánh giá và rút ra cách viết kiểu bài thuyết minh tổng hợp."
+              "name": "Phân tích, đánh giá và rút ra cách viết kiểu bài thuyết minh tổng hợp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -962,7 +1213,8 @@
           "name": "Tự đánh giá: Sông nước trong tiếng miền Nam",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Sông nước trong tiếng miền Nam."
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Sông nước trong tiếng miền Nam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -970,7 +1222,8 @@
           "name": "Hướng dẫn tự học trang 125",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 125."
+              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 125.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -978,13 +1231,16 @@
           "name": "Đọc hiểu văn bản trang 126",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì I, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học."
+              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì I, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì."
+              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -992,13 +1248,16 @@
           "name": "Viết trang 126",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì I, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học."
+              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì I, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì."
+              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1006,13 +1265,16 @@
           "name": "Nói và nghe trang 127",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì I, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học."
+              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì I, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì."
+              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1025,7 +1287,8 @@
           "name": "Kiến thức ngữ văn trang 3",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 3."
+              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 3.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1033,20 +1296,25 @@
           "name": "Trái tim Đan-kô",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "Phân tích và đánh giá được một số yếu tố hình thức (chi tiết tiêu biểu, sự kết nối giữa lời người kể chuyện và lời nhân vật) và nội dung (đề tài, chủ đề, tư tưởng, triết lí nhân sinh)…) của truyện ngắn hiện đại. Nêu được ý nghĩa tác động của văn bản vă…",
-              "requirement": "Phân tích và đánh giá được một số yếu tố hình thức (chi tiết tiêu biểu, sự kết nối giữa lời người kể chuyện và lời nhân vật) và nội dung (đề tài, chủ đề, tư tưởng, triết lí nhân sinh)…) của truyện ngắn hiện đại. Nêu được ý nghĩa tác động của văn bản văn học trong việc làm thay đổi suy nghĩ, tình cảm, cách nhìn và cách đánh giá của cá nhân đối với văn học và cuộc sống."
+              "requirement": "Phân tích và đánh giá được một số yếu tố hình thức (chi tiết tiêu biểu, sự kết nối giữa lời người kể chuyện và lời nhân vật) và nội dung (đề tài, chủ đề, tư tưởng, triết lí nhân sinh)…) của truyện ngắn hiện đại. Nêu được ý nghĩa tác động của văn bản văn học trong việc làm thay đổi suy nghĩ, tình cảm, cách nhìn và cách đánh giá của cá nhân đối với văn học và cuộc sống.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nhận diện và phân tích được tác dụng của một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường trong khi nói và viết từ đó có ý thức và bước đầu biết vận dụng quy tắc ngôn ngữ một cách hiệu quả, sáng tạo."
+              "name": "Nhận diện và phân tích được tác dụng của một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường trong khi nói và viết từ đó có ý thức và bước đầu biết vận dụng quy tắc ngôn ngữ một cách hiệu quả, sáng tạo.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết viết bài văn nghị luận và thuyết trình, giới thiệu một tác phẩm truyện theo lựa chọn cá nhân."
+              "name": "Biết viết bài văn nghị luận và thuyết trình, giới thiệu một tác phẩm truyện theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết giữ gìn, phát huy các giá trị văn hóa tốt đẹp; tin tưởng vào phẩm chất trong sáng, cao thượng, tình yêu và lòng can đảm của con người."
+              "name": "Biết giữ gìn, phát huy các giá trị văn hóa tốt đẹp; tin tưởng vào phẩm chất trong sáng, cao thượng, tình yêu và lòng can đảm của con người.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1054,19 +1322,23 @@
           "name": "Một người Hà Nội",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "HS nhận biết được một số yếu tố (cốt truyện, không gian, thời gian, ngôi kể, có những nhân vật nào, nhân vật nào là nhân vật chính, nhân vật phụ; mối quan hệ giữa các nhân vật trong truyện, các nhân vật ấy được khắc hoạ từ những phương diện nào (ngoại…",
-              "requirement": "HS nhận biết được một số yếu tố (cốt truyện, không gian, thời gian, ngôi kể, có những nhân vật nào, nhân vật nào là nhân vật chính, nhân vật phụ; mối quan hệ giữa các nhân vật trong truyện, các nhân vật ấy được khắc hoạ từ những phương diện nào (ngoại hình, hành động, lời nói, ý nghĩ,…)) trong truyện ngắn."
+              "requirement": "HS nhận biết được một số yếu tố (cốt truyện, không gian, thời gian, ngôi kể, có những nhân vật nào, nhân vật nào là nhân vật chính, nhân vật phụ; mối quan hệ giữa các nhân vật trong truyện, các nhân vật ấy được khắc hoạ từ những phương diện nào (ngoại hình, hành động, lời nói, ý nghĩ,…)) trong truyện ngắn.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "HS phân tích được các yếu tố (cốt truyện, không gian, thời gian, ngôi kể, nhân vật,…) được thể hiện trong truyện; phân tích và đánh giá được một số phương diện nội dung và hình thức của văn bản truyện: Đề tài, chủ đề tư tưởng, thông điệp, nghệ thuật đặ…",
-              "requirement": "HS phân tích được các yếu tố (cốt truyện, không gian, thời gian, ngôi kể, nhân vật,…) được thể hiện trong truyện; phân tích và đánh giá được một số phương diện nội dung và hình thức của văn bản truyện: Đề tài, chủ đề tư tưởng, thông điệp, nghệ thuật đặc sắc…"
+              "requirement": "HS phân tích được các yếu tố (cốt truyện, không gian, thời gian, ngôi kể, nhân vật,…) được thể hiện trong truyện; phân tích và đánh giá được một số phương diện nội dung và hình thức của văn bản truyện: Đề tài, chủ đề tư tưởng, thông điệp, nghệ thuật đặc sắc…",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
               "name": "Phân biệt được truyện ngắn và tiểu thuyết, lời người kể chuyện và lời nhân vật, lời người kể chuyện gắn với ngôi kể và điểm nhìn. Vận dụng được những hiểu biết về nội dung và hình thức của truyện “ Một người Hà Nội ” vào việc đọc, viết, nói và nghe có…",
-              "requirement": "Phân biệt được truyện ngắn và tiểu thuyết, lời người kể chuyện và lời nhân vật, lời người kể chuyện gắn với ngôi kể và điểm nhìn. Vận dụng được những hiểu biết về nội dung và hình thức của truyện “ Một người Hà Nội ” vào việc đọc, viết, nói và nghe có hiệu quả."
+              "requirement": "Phân biệt được truyện ngắn và tiểu thuyết, lời người kể chuyện và lời nhân vật, lời người kể chuyện gắn với ngôi kể và điểm nhìn. Vận dụng được những hiểu biết về nội dung và hình thức của truyện “ Một người Hà Nội ” vào việc đọc, viết, nói và nghe có hiệu quả.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1074,20 +1346,25 @@
           "name": "Tầng hai",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt"
+              "name": "1. Về mức độ/yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
               "name": "Phân tích và đánh giá được một số yếu tố hình thức (chi tiết tiêu biểu, sự kết nối giữa lời người kể chuyện và lời nhân vật) và nội dung (đề tài, chủ đề, tư tưởng,triết lí nhân sinh)…) của truyện ngắn hiện đại. Nêu được ý nghĩa tác động của văn bản văn…",
-              "requirement": "Phân tích và đánh giá được một số yếu tố hình thức (chi tiết tiêu biểu, sự kết nối giữa lời người kể chuyện và lời nhân vật) và nội dung (đề tài, chủ đề, tư tưởng,triết lí nhân sinh)…) của truyện ngắn hiện đại. Nêu được ý nghĩa tác động của văn bản văn học trong việc làm thay đổi suy nghĩ, tình cảm, cách nhìn và cách đánh giá của cá nhân đối với văn học và cuộc sống."
+              "requirement": "Phân tích và đánh giá được một số yếu tố hình thức (chi tiết tiêu biểu, sự kết nối giữa lời người kể chuyện và lời nhân vật) và nội dung (đề tài, chủ đề, tư tưởng,triết lí nhân sinh)…) của truyện ngắn hiện đại. Nêu được ý nghĩa tác động của văn bản văn học trong việc làm thay đổi suy nghĩ, tình cảm, cách nhìn và cách đánh giá của cá nhân đối với văn học và cuộc sống.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nhận diện và phân tích được tác dụng của một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường trong khi nói và viết từ đó có ý thức và bước đầu biết vận dụng quy tắc ngôn ngữ một cách hiệu quả, sáng tạo."
+              "name": "Nhận diện và phân tích được tác dụng của một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường trong khi nói và viết từ đó có ý thức và bước đầu biết vận dụng quy tắc ngôn ngữ một cách hiệu quả, sáng tạo.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết viết bài văn nghị luận và thuyết trình, giới thiệu một tác phẩm truyện theo lựa chọn cá nhân."
+              "name": "Biết viết bài văn nghị luận và thuyết trình, giới thiệu một tác phẩm truyện theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết giữ gìn, phát huy các giá trị văn hóa tốt đẹp; tin tưởng vào phẩm chất trong sáng, cao thượng, tình yêu và lòng can đảm của con người."
+              "name": "Biết giữ gìn, phát huy các giá trị văn hóa tốt đẹp; tin tưởng vào phẩm chất trong sáng, cao thượng, tình yêu và lòng can đảm của con người.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1095,10 +1372,12 @@
           "name": "Thực hành tiếng Việt trang 23",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu và nhận diện được các hiện tượng phá vỡ những quy tắc thông thường khi nói và viết trong tiếng Việt."
+              "name": "Hiểu và nhận diện được các hiện tượng phá vỡ những quy tắc thông thường khi nói và viết trong tiếng Việt.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1106,13 +1385,16 @@
           "name": "Viết bài văn nghị luận về một tác phẩm truyện",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS xác định được các bước viết một bài văn nghị luận về một tác phẩm truyện: Chuẩn bị, tìm ý và lập dàn ý, viết, kiểm tra và chỉnh sửa."
+              "name": "HS xác định được các bước viết một bài văn nghị luận về một tác phẩm truyện: Chuẩn bị, tìm ý và lập dàn ý, viết, kiểm tra và chỉnh sửa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được văn bản nghị luận phân tích, đánh giá toàn bộ một tác phẩm truyện; một trích đoạn; một nhân vật; một khía cạnh thuộc về nội dung hoặc nghệ thuật của truyện."
+              "name": "HS viết được văn bản nghị luận phân tích, đánh giá toàn bộ một tác phẩm truyện; một trích đoạn; một nhân vật; một khía cạnh thuộc về nội dung hoặc nghệ thuật của truyện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1120,10 +1402,12 @@
           "name": "Giới thiệu một tác phẩm truyện",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và vận dụng được các kiến thức sau trong khi đọc, viết, nói và nghe, thực hành tiếng Việt để giới thiệu một tác phẩm truyện."
+              "name": "Nhận biết và vận dụng được các kiến thức sau trong khi đọc, viết, nói và nghe, thực hành tiếng Việt để giới thiệu một tác phẩm truyện.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1131,10 +1415,12 @@
           "name": "Tự đánh giá: Nắng đẹp miền quê ngoại",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và vận dụng được các kiến thức sau trong khi đọc, viết, nói và nghe, thực hành tiếng Việt để giới thiệu một tác phẩm truyện."
+              "name": "Nhận biết và vận dụng được các kiến thức sau trong khi đọc, viết, nói và nghe, thực hành tiếng Việt để giới thiệu một tác phẩm truyện.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1142,7 +1428,8 @@
           "name": "Hướng dẫn tự học trang 35",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 35."
+              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 35.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1155,7 +1442,8 @@
           "name": "Kiến thức ngữ văn trang 36",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 36."
+              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 36.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1163,10 +1451,12 @@
           "name": "Đây mùa thu tới",
           "knowledge": [
             {
-              "name": "Một số thông tin về tác giả và tác phẩm của Xuân Diệu."
+              "name": "Một số thông tin về tác giả và tác phẩm của Xuân Diệu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng trong thơ. Phân tích, đánh giá được giá trị thẩm mĩ của các yếu tố hình thức trong thơ trữ tình: Ngôn từ, cách tổ chức câu thơ, cách xây dựng hình ảnh thơ, tứ thơ…"
+              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng trong thơ. Phân tích, đánh giá được giá trị thẩm mĩ của các yếu tố hình thức trong thơ trữ tình: Ngôn từ, cách tổ chức câu thơ, cách xây dựng hình ảnh thơ, tứ thơ…",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1174,10 +1464,12 @@
           "name": "Sông Đáy",
           "knowledge": [
             {
-              "name": "Một số thông tin về tác giả Nguyễn Quang Thiều và tác phẩm sông Đáy ."
+              "name": "Một số thông tin về tác giả Nguyễn Quang Thiều và tác phẩm sông Đáy .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng trong thơ. Phân tích, đánh giá được giá trị thẩm mĩ của các yếu tố hình thức trong thơ trữ tình: Ngôn từ, cách tổ chức câu thơ, cách xây dựng hình ảnh thơ, tứ thơ…"
+              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng trong thơ. Phân tích, đánh giá được giá trị thẩm mĩ của các yếu tố hình thức trong thơ trữ tình: Ngôn từ, cách tổ chức câu thơ, cách xây dựng hình ảnh thơ, tứ thơ…",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1185,16 +1477,20 @@
           "name": "Đây thôn Vĩ Dạ",
           "knowledge": [
             {
-              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng trong thơ; giá trị thẩm mĩ của các yếu tố cấu tứ, ngôn từ, tình cảm, cảm xúc chủ đạo của người viết"
+              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng trong thơ; giá trị thẩm mĩ của các yếu tố cấu tứ, ngôn từ, tình cảm, cảm xúc chủ đạo của người viết",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích đánh giá được giá trị thẩm mĩ của các yếu tố hình thức (nhân vật trữ tình, hình ảnh, từ ngữ…) và nội dung (cảm hứng chủ đạo, chủ đề…) trong bài thơ Đây thôn Vĩ Dạ"
+              "name": "Phân tích đánh giá được giá trị thẩm mĩ của các yếu tố hình thức (nhân vật trữ tình, hình ảnh, từ ngữ…) và nội dung (cảm hứng chủ đạo, chủ đề…) trong bài thơ Đây thôn Vĩ Dạ",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Liên hệ với bản thân để rút ra được thông điệp có ý nghĩa."
+              "name": "Liên hệ với bản thân để rút ra được thông điệp có ý nghĩa.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết cách đọc hiểu các văn bản khác cùng thể loại."
+              "name": "Biết cách đọc hiểu các văn bản khác cùng thể loại.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1202,13 +1498,16 @@
           "name": "Tình ca ban mai",
           "knowledge": [
             {
-              "name": "Nhận ra một số thông tin về tác giả Chế Lan Viên."
+              "name": "Nhận ra một số thông tin về tác giả Chế Lan Viên.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng cho tình yêu, hạnh phúc được sử dụng trong bài thơ: Tình em như chiều đi, trưa ở, mai về, lộc biếc, hạt vàng, ban mai, hoa em."
+              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng cho tình yêu, hạnh phúc được sử dụng trong bài thơ: Tình em như chiều đi, trưa ở, mai về, lộc biếc, hạt vàng, ban mai, hoa em.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và phân tích được giá trị thẩm mĩ của cấu trúc các dòng thơ tương xứng, các biện pháp tu từ, hình ảnh thơ; cảm hứng chủ đạo về một tình yêu trong sáng, đẩy sức sống, niềm tin và hi vọng."
+              "name": "Nhận biết và phân tích được giá trị thẩm mĩ của cấu trúc các dòng thơ tương xứng, các biện pháp tu từ, hình ảnh thơ; cảm hứng chủ đạo về một tình yêu trong sáng, đẩy sức sống, niềm tin và hi vọng.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1216,10 +1515,12 @@
           "name": "Thực hành tiếng Việt trang 44",
           "knowledge": [
             {
-              "name": "Nhận diện được các biện pháp tu từ xuất hiện trong văn bản qua các ngữ cảnh cụ thể."
+              "name": "Nhận diện được các biện pháp tu từ xuất hiện trong văn bản qua các ngữ cảnh cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được tác dụng của các biện pháp tu từ trong văn bản/ngôn bản."
+              "name": "Phân tích được tác dụng của các biện pháp tu từ trong văn bản/ngôn bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1227,13 +1528,16 @@
           "name": "Viết bài văn nghị luận về một tác phẩm thơ",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS xác định được các bước viết một bài văn nghị luận về một tác phẩm thơ: Chuẩn bị, tìm ý và lập dàn ý, viết, kiểm tra và chỉnh sửa."
+              "name": "HS xác định được các bước viết một bài văn nghị luận về một tác phẩm thơ: Chuẩn bị, tìm ý và lập dàn ý, viết, kiểm tra và chỉnh sửa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được văn bản nghị luận phân tích, đánh giá toàn bộ một tác phẩm thơ; một trích đoạn; một nhân vật; một khía cạnh thuộc về nội dung hoặc nghệ thuật của thơ."
+              "name": "HS viết được văn bản nghị luận phân tích, đánh giá toàn bộ một tác phẩm thơ; một trích đoạn; một nhân vật; một khía cạnh thuộc về nội dung hoặc nghệ thuật của thơ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1241,13 +1545,16 @@
           "name": "Giới thiệu một tác phẩm thơ",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS biết cách lựa chọn một tác phẩm thơ xứng đáng để được bình luận."
+              "name": "HS biết cách lựa chọn một tác phẩm thơ xứng đáng để được bình luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "HS nắm được những yêu cầu cơ bản của việc trình bày ý kiến đánh giá, bình luận về một tác phẩm thơ."
+              "name": "HS nắm được những yêu cầu cơ bản của việc trình bày ý kiến đánh giá, bình luận về một tác phẩm thơ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1255,13 +1562,16 @@
           "name": "Tự đánh giá: Tràng giang",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS biết cách lựa chọn một tác phẩm thơ xứng đáng để được bình luận."
+              "name": "HS biết cách lựa chọn một tác phẩm thơ xứng đáng để được bình luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "HS nắm được những yêu cầu cơ bản của việc trình bày ý kiến đánh giá, bình luận về một tác phẩm thơ."
+              "name": "HS nắm được những yêu cầu cơ bản của việc trình bày ý kiến đánh giá, bình luận về một tác phẩm thơ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1269,7 +1579,8 @@
           "name": "Hướng dẫn tự học trang 53",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 53."
+              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 53.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1282,7 +1593,8 @@
           "name": "Kiến thức ngữ văn trang 54",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 54."
+              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 54.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1290,14 +1602,17 @@
           "name": "Thương nhớ mùa xuân",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "Nhận biết và phân tích được sự kết hợp giữa tự sự và trữ tình trong tuỳ bút, tản văn, giữa hư cấu và phi hư cấu trong truyện kí; đánh giá được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết qua văn bản; phát hiện được giá trị văn hoá, triết lí nhân…",
-              "requirement": "Nhận biết và phân tích được sự kết hợp giữa tự sự và trữ tình trong tuỳ bút, tản văn, giữa hư cấu và phi hư cấu trong truyện kí; đánh giá được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết qua văn bản; phát hiện được giá trị văn hoá, triết lí nhân sinh từ văn bản."
+              "requirement": "Nhận biết và phân tích được sự kết hợp giữa tự sự và trữ tình trong tuỳ bút, tản văn, giữa hư cấu và phi hư cấu trong truyện kí; đánh giá được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết qua văn bản; phát hiện được giá trị văn hoá, triết lí nhân sinh từ văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Yêu quý phong cảnh thiên nhiên, đất nước, con người Việt Nam, trân trọng những giá trị văn hoá, nhân văn đậm đà bản sắc dân tộc."
+              "name": "Yêu quý phong cảnh thiên nhiên, đất nước, con người Việt Nam, trân trọng những giá trị văn hoá, nhân văn đậm đà bản sắc dân tộc.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1305,13 +1620,16 @@
           "name": "Vào chùa gặp lại",
           "knowledge": [
             {
-              "name": "Hiểu về đặc trưng thể loại đặc trưng truyện kí là một thể loại giao thoa giữa văn xuôi có cốt truyện - mang đặc điểm của truyện (có yếu tố hư cấu), vừa mang đặc điểm của kí (phi hư cấu) và in đậm dấu ấn cá nhân của người viết;"
+              "name": "Hiểu về đặc trưng thể loại đặc trưng truyện kí là một thể loại giao thoa giữa văn xuôi có cốt truyện - mang đặc điểm của truyện (có yếu tố hư cấu), vừa mang đặc điểm của kí (phi hư cấu) và in đậm dấu ấn cá nhân của người viết;",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân tích, đánh giá được nội dung của văn bản: Vẻ đẹp của hình tượng người phụ nữ thời hậu chiến dù phải chịu nhiều mất mát, hi sinh trong cuộc kháng chiến chống Mĩ nhưng họ vẫn giữ được những phẩm chất tốt đẹp của người phụ nữ Việt Nam."
+              "name": "Phân tích, đánh giá được nội dung của văn bản: Vẻ đẹp của hình tượng người phụ nữ thời hậu chiến dù phải chịu nhiều mất mát, hi sinh trong cuộc kháng chiến chống Mĩ nhưng họ vẫn giữ được những phẩm chất tốt đẹp của người phụ nữ Việt Nam.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Phân tích, đánh giá được nghệ thuật của văn bản: Sự kết hợp giữa yếu tố hư cấu và yếu tố phi hư cấu, ngôn ngữ đặc sắc, đậm chất thơ, văn phong giàu cảm xúc."
+              "name": "Phân tích, đánh giá được nghệ thuật của văn bản: Sự kết hợp giữa yếu tố hư cấu và yếu tố phi hư cấu, ngôn ngữ đặc sắc, đậm chất thơ, văn phong giàu cảm xúc.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -1319,13 +1637,16 @@
           "name": "Ai đã đặt tên cho dòng sông?",
           "knowledge": [
             {
-              "name": "Hiểu về đặc trưng thể loại tuỳ bút, một thể loại rất giàu chất trữ tình và in đậm dấu ấn cá nhân của người viết;"
+              "name": "Hiểu về đặc trưng thể loại tuỳ bút, một thể loại rất giàu chất trữ tình và in đậm dấu ấn cá nhân của người viết;",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân tích, đánh giá được nội dung của văn bản: Bài kí đậm chất tuỳ bút, vừa thể hiện vẻ đẹp độc đáo của sông Hương. Tác phẩm thể hiện tình yêu tha thiết, niềm tự hào mà nhà văn dành cho dòng sông quê hương, cho xứ Huế thân yêu và cũng là cho đất nước."
+              "name": "Phân tích, đánh giá được nội dung của văn bản: Bài kí đậm chất tuỳ bút, vừa thể hiện vẻ đẹp độc đáo của sông Hương. Tác phẩm thể hiện tình yêu tha thiết, niềm tự hào mà nhà văn dành cho dòng sông quê hương, cho xứ Huế thân yêu và cũng là cho đất nước.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Phân tích, đánh giá được nghệ thuật của văn bản: Sự kết hợp giữa yếu tố tự sự và yếu tố trữ tình, ngôn ngữ đặc sắc, đậm chất thơ, cái tôi trữ tình của tác giả ..."
+              "name": "Phân tích, đánh giá được nghệ thuật của văn bản: Sự kết hợp giữa yếu tố tự sự và yếu tố trữ tình, ngôn ngữ đặc sắc, đậm chất thơ, cái tôi trữ tình của tác giả ...",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -1333,13 +1654,16 @@
           "name": "Thực hành tiếng Việt trang 75",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết cách giải thích nghĩa của từ trong văn bản."
+              "name": "Biết cách giải thích nghĩa của từ trong văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được tài liệu tham khảo trong một báo cáo nghiên cứu."
+              "name": "Trình bày được tài liệu tham khảo trong một báo cáo nghiên cứu.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1347,13 +1671,16 @@
           "name": "Viết báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
           "knowledge": [
             {
-              "name": "Nhân diện được kiểu bài viết báo cáo kết quả nghiên cứu một vấn đề tự nhiên hoặc xã hội."
+              "name": "Nhân diện được kiểu bài viết báo cáo kết quả nghiên cứu một vấn đề tự nhiên hoặc xã hội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được tài liệu tham khảo trong một báo cáo nghiên cứu."
+              "name": "Trình bày được tài liệu tham khảo trong một báo cáo nghiên cứu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết được báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội."
+              "name": "Viết được báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1361,16 +1688,20 @@
           "name": "Trình bày báo cáo kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
           "knowledge": [
             {
-              "name": "Giúp học sinh:"
+              "name": "Giúp học sinh:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu cách trình bày được báo cáo kết quả nghiên cứu một vấn đề tự nhiên, xã hội"
+              "name": "Hiểu cách trình bày được báo cáo kết quả nghiên cứu một vấn đề tự nhiên, xã hội",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm bắt nội dung thuyết trình và quan điểm của người nói, nêu được nhận xét đánh giá và nội dung cách thức thuyết trình, biết đặt câu hỏi về những điều cần làm rõ"
+              "name": "Nắm bắt nội dung thuyết trình và quan điểm của người nói, nêu được nhận xét đánh giá và nội dung cách thức thuyết trình, biết đặt câu hỏi về những điều cần làm rõ",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết thảo luận về một vấn đề trong đời sống phù hợp với lứa tuổi, tranh luận một cách có hiệu quả và có văn hóa."
+              "name": "Biết thảo luận về một vấn đề trong đời sống phù hợp với lứa tuổi, tranh luận một cách có hiệu quả và có văn hóa.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1378,16 +1709,20 @@
           "name": "Tự đánh giá: Bánh mì Sài Gòn",
           "knowledge": [
             {
-              "name": "Giúp học sinh:"
+              "name": "Giúp học sinh:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu cách trình bày được báo cáo kết quả nghiên cứu một vấn đề tự nhiên, xã hội"
+              "name": "Hiểu cách trình bày được báo cáo kết quả nghiên cứu một vấn đề tự nhiên, xã hội",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm bắt nội dung thuyết trình và quan điểm của người nói, nêu được nhận xét đánh giá và nội dung cách thức thuyết trình, biết đặt câu hỏi về những điều cần làm rõ"
+              "name": "Nắm bắt nội dung thuyết trình và quan điểm của người nói, nêu được nhận xét đánh giá và nội dung cách thức thuyết trình, biết đặt câu hỏi về những điều cần làm rõ",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết thảo luận về một vấn đề trong đời sống phù hợp với lứa tuổi, tranh luận một cách có hiệu quả và có văn hóa."
+              "name": "Biết thảo luận về một vấn đề trong đời sống phù hợp với lứa tuổi, tranh luận một cách có hiệu quả và có văn hóa.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1395,7 +1730,8 @@
           "name": "Hướng dẫn tự học trang 86",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 86."
+              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 86.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1408,7 +1744,8 @@
           "name": "Kiến thức ngữ văn trang 87",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 87."
+              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 87.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1416,13 +1753,16 @@
           "name": "Vĩnh biệt Cửu Trùng Đài",
           "knowledge": [
             {
-              "name": "Kiến thức văn học: Nắm được đặc trưng thể loại bi kịch trong sự so sánh với hài kịch, đặc biệt nhận diện được 2 kiểu xung đột trong bi kịch:"
+              "name": "Kiến thức văn học: Nắm được đặc trưng thể loại bi kịch trong sự so sánh với hài kịch, đặc biệt nhận diện được 2 kiểu xung đột trong bi kịch:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Kiểu xung đột thứ nhất: Xung đột giữa khát vọng đẹp đẽ của nhân vật và tình trạng không thể thực hiện được trong thực tiễn"
+              "name": "+ Kiểu xung đột thứ nhất: Xung đột giữa khát vọng đẹp đẽ của nhân vật và tình trạng không thể thực hiện được trong thực tiễn",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Kiểu xung đột thứ hai: Xung đột nằm ngay trong mâu thuẫn nội tại của nhân vật bi kịch."
+              "name": "+ Kiểu xung đột thứ hai: Xung đột nằm ngay trong mâu thuẫn nội tại của nhân vật bi kịch.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1430,25 +1770,32 @@
           "name": "Thề nguyền và vĩnh biệt",
           "knowledge": [
             {
-              "name": "1. Về yêu cầu cần đạt"
+              "name": "1. Về yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nắm được những nét khái quát về tác giả, tác phẩm."
+              "name": "Nắm được những nét khái quát về tác giả, tác phẩm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được tình yêu cao đẹp, bất chấp thù hận giữa hai dòng họ của Rô-mê-ô và Giu-li-ét."
+              "name": "Hiểu được tình yêu cao đẹp, bất chấp thù hận giữa hai dòng họ của Rô-mê-ô và Giu-li-ét.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được đặc sắc của thiên tài Sếch-xpia: Miêu tả tâm trạng qua ngôn ngữ độc thoại và đối thoại."
+              "name": "Hiểu được đặc sắc của thiên tài Sếch-xpia: Miêu tả tâm trạng qua ngôn ngữ độc thoại và đối thoại.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thấy được diễn biến tâm trạng nhân vật qua ngôn ngữ đối thoại và độc thoại. Từ đó hiểu được xung đột giữa khát vọng tình cảm cá nhân và hận thù dai dẳng giữa hai dòng họ; quyết tâm của hai người hướng tới hạnh phúc."
+              "name": "Thấy được diễn biến tâm trạng nhân vật qua ngôn ngữ đối thoại và độc thoại. Từ đó hiểu được xung đột giữa khát vọng tình cảm cá nhân và hận thù dai dẳng giữa hai dòng họ; quyết tâm của hai người hướng tới hạnh phúc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Cảm nhận được sức mạnh của tình yêu chân chính, tình người cao đẹp là động lực giúp con người vượt qua mọi định kiến, hận thù."
+              "name": "Cảm nhận được sức mạnh của tình yêu chân chính, tình người cao đẹp là động lực giúp con người vượt qua mọi định kiến, hận thù.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Rèn luyện kĩ năng phân tích xung đột kịch, ngôn ngữ kịch, hành động kịch…"
+              "name": "Rèn luyện kĩ năng phân tích xung đột kịch, ngôn ngữ kịch, hành động kịch…",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1456,19 +1803,24 @@
           "name": "Tôi muốn được là tôi toàn vẹn",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu được bi kịch của con người khi phải sống nhờ, trái tự nhiên khiến tâm hồn thanh cao bị tha hoá bởi thể xác thô lỗ, phàm tục."
+              "name": "Hiểu được bi kịch của con người khi phải sống nhờ, trái tự nhiên khiến tâm hồn thanh cao bị tha hoá bởi thể xác thô lỗ, phàm tục.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Cảm nhận được vẻ đẹp tâm hồn của người lao động trong cuộc đấu tranh chống lại sự giả tạo và dung tục."
+              "name": "Cảm nhận được vẻ đẹp tâm hồn của người lao động trong cuộc đấu tranh chống lại sự giả tạo và dung tục.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thấy được kịch Lưu Quang Vũ đặc sắc trên nhiều phương diện."
+              "name": "Thấy được kịch Lưu Quang Vũ đặc sắc trên nhiều phương diện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung vở kịch."
+              "name": "Nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung vở kịch.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1476,10 +1828,12 @@
           "name": "Thực hành tiếng Việt trang 110",
           "knowledge": [
             {
-              "name": "HS nhận diện được những đặc điểm của ngôn ngữ nói trong các văn bản kịch, truyện và nghị luận."
+              "name": "HS nhận diện được những đặc điểm của ngôn ngữ nói trong các văn bản kịch, truyện và nghị luận.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS nhận diện được những đặc điểm của ngôn ngữ ngôn ngữ viết trong các dạng thức văn bản thông tin, nghiên cứu văn học…"
+              "name": "HS nhận diện được những đặc điểm của ngôn ngữ ngôn ngữ viết trong các dạng thức văn bản thông tin, nghiên cứu văn học…",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1487,16 +1841,20 @@
           "name": "Viết bài văn nghị luận về một tác phẩm kịch",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giới thiệu được những thông tin khái quát về tác phẩm, tác giả."
+              "name": "Giới thiệu được những thông tin khái quát về tác phẩm, tác giả.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được nhận xét khái quát về giá trị tác phẩm: Đặc sắc nội dung (chủ đề, tư tưởng, thông điệp…) và nghệ thuật (xung đột, sự phân chia các lớp kịch, sự vận động của hành động kịch và xung đột kịch, lời thoại của các nhân vật…)"
+              "name": "Nêu được nhận xét khái quát về giá trị tác phẩm: Đặc sắc nội dung (chủ đề, tư tưởng, thông điệp…) và nghệ thuật (xung đột, sự phân chia các lớp kịch, sự vận động của hành động kịch và xung đột kịch, lời thoại của các nhân vật…)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chỉ ra sự tác động của chủ đề tác phẩm, nhân vật, thông điệp đối với bản thân."
+              "name": "Chỉ ra sự tác động của chủ đề tác phẩm, nhân vật, thông điệp đối với bản thân.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1504,13 +1862,16 @@
           "name": "Giới thiệu một tác phẩm kịch",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS biết cách thuyết trình, giới thiệu một tác phẩm nghệ thuật tự chọn thuộc thể loại kịch."
+              "name": "HS biết cách thuyết trình, giới thiệu một tác phẩm nghệ thuật tự chọn thuộc thể loại kịch.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết cách nói và nghe phù hợp: người nói thể hiện được khả năng trình diễn một bài tự thuật."
+              "name": "Biết cách nói và nghe phù hợp: người nói thể hiện được khả năng trình diễn một bài tự thuật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1518,13 +1879,16 @@
           "name": "Tự đánh giá: Trương Chi",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:"
+              "name": "1. Về mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS biết cách thuyết trình, giới thiệu một tác phẩm nghệ thuật tự chọn thuộc thể loại kịch."
+              "name": "HS biết cách thuyết trình, giới thiệu một tác phẩm nghệ thuật tự chọn thuộc thể loại kịch.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết cách nói và nghe phù hợp: Người nói thể hiện được khả năng trình diễn một bài tự thuật."
+              "name": "Biết cách nói và nghe phù hợp: Người nói thể hiện được khả năng trình diễn một bài tự thuật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1532,7 +1896,8 @@
           "name": "Hướng dẫn tự học trang 121",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 121."
+              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 121.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1545,7 +1910,8 @@
           "name": "Kiến thức ngữ văn trang 122",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 122."
+              "name": "Ôn tập và vận dụng nội dung: Kiến thức ngữ văn trang 122.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1553,13 +1919,16 @@
           "name": "Tôi có một giấc mơ",
           "knowledge": [
             {
-              "name": "Nắm được kiến thức nền về văn nghị luận: Khái niệm, các yếu tố cơ bản của văn nghị luận."
+              "name": "Nắm được kiến thức nền về văn nghị luận: Khái niệm, các yếu tố cơ bản của văn nghị luận.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được bối cảnh lịch sử văn hoá xã hội và ý nghĩa của việc phân tích bối cảnh lịch sử, văn hoá xã hội khi đọc hiểu VB."
+              "name": "Nắm được bối cảnh lịch sử văn hoá xã hội và ý nghĩa của việc phân tích bối cảnh lịch sử, văn hoá xã hội khi đọc hiểu VB.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trên cơ sở đó, đọc hiểu, khám bá nét đặc sắc về nội dung và nghệ thuật của văn bản."
+              "name": "Trên cơ sở đó, đọc hiểu, khám bá nét đặc sắc về nội dung và nghệ thuật của văn bản.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1567,13 +1936,16 @@
           "name": "Một thời đại trong thi ca",
           "knowledge": [
             {
-              "name": "Củng cố kiến thức chung về văn nghị luận, đồng thời mở rộng hiểu biết về nghị luận văn học."
+              "name": "Củng cố kiến thức chung về văn nghị luận, đồng thời mở rộng hiểu biết về nghị luận văn học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bài nghị luận về một trào lưu văn học, cụ thể là phong trào Thơ mới lãng mạn 1932 – 1945 giúp HS có cái nhìn tổng quan và kiến thức ngữ văn mở rộng về một phong trào thơ ca với những tên tuổi tác giả, tác phẩm tiêu biểu của nền văn học dân tộc."
+              "name": "Bài nghị luận về một trào lưu văn học, cụ thể là phong trào Thơ mới lãng mạn 1932 – 1945 giúp HS có cái nhìn tổng quan và kiến thức ngữ văn mở rộng về một phong trào thơ ca với những tên tuổi tác giả, tác phẩm tiêu biểu của nền văn học dân tộc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS hiểu được quan niệm của Hoài Thanh về tinh thần thơ mới trong ý nghĩa văn chương và xã hội, hiểu biết về bút pháp phê bình của Hoài Thanh."
+              "name": "HS hiểu được quan niệm của Hoài Thanh về tinh thần thơ mới trong ý nghĩa văn chương và xã hội, hiểu biết về bút pháp phê bình của Hoài Thanh.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1581,13 +1953,16 @@
           "name": "Lại đọc Chữ người tử tù của Nguyễn Tuân",
           "knowledge": [
             {
-              "name": "Nhận biết các luận đề, luận điểm, luận cứ,... và vận dụng được các kiến về văn bản nghị luận để khai thác văn bản"
+              "name": "Nhận biết các luận đề, luận điểm, luận cứ,... và vận dụng được các kiến về văn bản nghị luận để khai thác văn bản",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm văn học"
+              "name": "Viết bài văn nghị luận phân tích, đánh giá một tác phẩm văn học",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giới thiệu, đánh giá vẻ đẹp của tác phẩm văn học"
+              "name": "Giới thiệu, đánh giá vẻ đẹp của tác phẩm văn học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1595,10 +1970,12 @@
           "name": "Thực hành tiếng Việt trang 136",
           "knowledge": [
             {
-              "name": "HS nhận biết được các biểu hiện của lỗi ngữ pháp (cụ thể ở đây là lỗi về thành phần câu) và cách sửa từng loại lỗi."
+              "name": "HS nhận biết được các biểu hiện của lỗi ngữ pháp (cụ thể ở đây là lỗi về thành phần câu) và cách sửa từng loại lỗi.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS nhận biết được lỗi về thành phần câu trong các phát ngôn hay trong văn bản của mình khi thực hành nói và viết; biết các khắc phục tình trạng mắc lỗi ngữ pháp trong tạo lập văn bản."
+              "name": "HS nhận biết được lỗi về thành phần câu trong các phát ngôn hay trong văn bản của mình khi thực hành nói và viết; biết các khắc phục tình trạng mắc lỗi ngữ pháp trong tạo lập văn bản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1606,10 +1983,12 @@
           "name": "Viết bài văn nghị luận về một hiện tượng đời sống",
           "knowledge": [
             {
-              "name": "Viết được một văn bản nghị luận về một hiện tượng đời sống."
+              "name": "Viết được một văn bản nghị luận về một hiện tượng đời sống.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày, bày tỏ quan điểm bằng hệ thống luận điểm, lí lẽ được tổ chức mạch lạc, chặt chẽ, các bằng chứng có sức thuyết phục."
+              "name": "Trình bày, bày tỏ quan điểm bằng hệ thống luận điểm, lí lẽ được tổ chức mạch lạc, chặt chẽ, các bằng chứng có sức thuyết phục.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1617,13 +1996,16 @@
           "name": "Trình bày ý kiến đánh giá, bình luận về một hiện tượng đời sống",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS biết cách thuyết trình, trình bày ý kiến đánh giá, bình luận về một hiện tượng đời sống"
+              "name": "HS biết cách thuyết trình, trình bày ý kiến đánh giá, bình luận về một hiện tượng đời sống",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết cách nói và nghe phù hợp: Người nói thể hiện được khả năng trình diễn một bài tự thuật."
+              "name": "Biết cách nói và nghe phù hợp: Người nói thể hiện được khả năng trình diễn một bài tự thuật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1631,13 +2013,16 @@
           "name": "Tự đánh giá: Thế hệ trẻ cần có quyết tâm lớn và phải biết hành động",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS biết cách thuyết trình, trình bày ý kiến đánh giá, bình luận về một hiện tượng đời sống"
+              "name": "HS biết cách thuyết trình, trình bày ý kiến đánh giá, bình luận về một hiện tượng đời sống",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết cách nói và nghe phù hợp: Người nói thể hiện được khả năng trình diễn một bài tự thuật."
+              "name": "Biết cách nói và nghe phù hợp: Người nói thể hiện được khả năng trình diễn một bài tự thuật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1645,7 +2030,8 @@
           "name": "Hướng dẫn tự học trang 146",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 146."
+              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 146.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1653,13 +2039,16 @@
           "name": "Đọc hiểu văn bản trang 147",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì II, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học."
+              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì II, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì."
+              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1667,13 +2056,16 @@
           "name": "Viết trang 148",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì II, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học."
+              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì II, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì."
+              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1681,13 +2073,16 @@
           "name": "Nói và nghe trang 148",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì II, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học."
+              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì II, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì."
+              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1695,13 +2090,16 @@
           "name": "Tiếng Việt trang 148",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:"
+              "name": "1. Về mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì II, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học."
+              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì II, gồm kĩ năng đọc hiểu, viết, nói và nghe các đơn vị kiến thức tiếng Việt, văn học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì."
+              "name": "HS nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập giúp em tự đánh giá kết quả học tập cuối kì.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

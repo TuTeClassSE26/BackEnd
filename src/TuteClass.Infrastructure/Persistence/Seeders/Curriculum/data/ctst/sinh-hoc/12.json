@@ -11,41 +11,53 @@
           "name": "Bài 1: Gene và cơ chế truyền thông tin di truyền",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực Sinh học"
+              "name": "1.1. Năng lực Sinh học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Dựa vào cấu trúc hóa học của phân tử DNA, trình bày được chức năng của DNA. Nêu được ý nghĩa của các kết cặp đặc hiệu A – T và G – C."
+              "name": "Dựa vào cấu trúc hóa học của phân tử DNA, trình bày được chức năng của DNA. Nêu được ý nghĩa của các kết cặp đặc hiệu A – T và G – C.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được cơ chế tái bản của DNA là một quá trình tự sao thông tin di truyền từ tế bào mẹ sang tế bào con hay từ thế hệ này sang thế hệ sau."
+              "name": "Phân tích được cơ chế tái bản của DNA là một quá trình tự sao thông tin di truyền từ tế bào mẹ sang tế bào con hay từ thế hệ này sang thế hệ sau.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được khái niệm và cấu trúc của gene. Phân biệt được các loại gene dựa vào cấu trúc và chức năng."
+              "name": "Nêu được khái niệm và cấu trúc của gene. Phân biệt được các loại gene dựa vào cấu trúc và chức năng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân biệt được các loại RNA. Phân tích được bản chất phiên mã thông tin di truyền là cơ chế tổng hợp RNA dựa trên DNA. Nêu được khái niệm phiên mã ngược và ý nghĩa."
+              "name": "Phân biệt được các loại RNA. Phân tích được bản chất phiên mã thông tin di truyền là cơ chế tổng hợp RNA dựa trên DNA. Nêu được khái niệm phiên mã ngược và ý nghĩa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được khái niệm và các đặc điểm của mã di truyền."
+              "name": "Nêu được khái niệm và các đặc điểm của mã di truyền.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được cơ chế tổng hợp protein từ bản sao là RNA có bản chất là quá trình dịch mã."
+              "name": "Trình bày được cơ chế tổng hợp protein từ bản sao là RNA có bản chất là quá trình dịch mã.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vẽ và giải thích được sơ đồ liên kết ba quá trình thể hiện cơ chế di truyền ở cấp độ phân tử là quá trình truyền đạt thông tin di truyền."
+              "name": "Vẽ và giải thích được sơ đồ liên kết ba quá trình thể hiện cơ chế di truyền ở cấp độ phân tử là quá trình truyền đạt thông tin di truyền.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "1.2. Năng lực chung"
+              "name": "1.2. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
               "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu để tìm hiểu về gene và cơ chế truyền thông tin di truyền. Nhận ra và điều chỉnh những hạn chế của bản thân, chủ động tìm kiếm sự hỗ trợ của người khác khi gặp…",
-              "requirement": "Năng lực tự chủ và tự học : Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu để tìm hiểu về gene và cơ chế truyền thông tin di truyền. Nhận ra và điều chỉnh những hạn chế của bản thân, chủ động tìm kiếm sự hỗ trợ của người khác khi gặp khó khăn trong học tập."
+              "requirement": "Năng lực tự chủ và tự học : Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu để tìm hiểu về gene và cơ chế truyền thông tin di truyền. Nhận ra và điều chỉnh những hạn chế của bản thân, chủ động tìm kiếm sự hỗ trợ của người khác khi gặp khó khăn trong học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác : Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về tái bản DNA, phiên mã và dịch mã."
+              "name": "Năng lực giao tiếp và hợp tác : Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về tái bản DNA, phiên mã và dịch mã.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -53,25 +65,32 @@
           "name": "Bài 2: Thực hành: Tách chiết DNA",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực Sinh học"
+              "name": "1.1. Năng lực Sinh học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Củng cố được kiến thức về DNA."
+              "name": "Củng cố được kiến thức về DNA.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tách chiết được DNA."
+              "name": "Tách chiết được DNA.",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực chung"
+              "name": "1.2. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành làm các thí nghiệm tách chiết DNA. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của bản thân trong quá trình thực hành."
+              "name": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành làm các thí nghiệm tách chiết DNA. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của bản thân trong quá trình thực hành.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác : Hiểu rõ nhiệm vụ khi hợp tác nhóm, thực hiện đúng nhiệm vụ được phân công trong thực hành; biết xác định được những công việc có thể hoàn thành tốt nhất bằng hợp tác nhóm."
+              "name": "Năng lực giao tiếp và hợp tác : Hiểu rõ nhiệm vụ khi hợp tác nhóm, thực hiện đúng nhiệm vụ được phân công trong thực hành; biết xác định được những công việc có thể hoàn thành tốt nhất bằng hợp tác nhóm.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -79,33 +98,42 @@
           "name": "Bài 3: Điều hoà biểu hiện gene",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực Sinh học"
+              "name": "1.1. Năng lực Sinh học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được thí nghiệm operon lactose (lac) của E.coli."
+              "name": "Trình bày được thí nghiệm operon lactose (lac) của E.coli.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân tích được ý nghĩa của điều hòa biểu hiện gene trong tế bào và trong quá trình phát triển cá thể."
+              "name": "Phân tích được ý nghĩa của điều hòa biểu hiện gene trong tế bào và trong quá trình phát triển cá thể.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được ứng dụng của điều hòa biểu hiện gene."
+              "name": "Nêu được ứng dụng của điều hòa biểu hiện gene.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "1.2. Năng lực chung"
+              "name": "1.2. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
               "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tích cực thực hiện những công việc của bản thân trong học tập. Lưu trữ thông tin chọn lọc bằng ghi chú tóm tắt, các từ khóa; lựa chọn được nguồn tài liệu học tập phù hợp khi tìm hiểu về điều hòa biểu hiện…",
-              "requirement": "Năng lực tự chủ và tự học : Chủ động đọc sách, tích cực thực hiện những công việc của bản thân trong học tập. Lưu trữ thông tin chọn lọc bằng ghi chú tóm tắt, các từ khóa; lựa chọn được nguồn tài liệu học tập phù hợp khi tìm hiểu về điều hòa biểu hiện gene."
+              "requirement": "Năng lực tự chủ và tự học : Chủ động đọc sách, tích cực thực hiện những công việc của bản thân trong học tập. Lưu trữ thông tin chọn lọc bằng ghi chú tóm tắt, các từ khóa; lựa chọn được nguồn tài liệu học tập phù hợp khi tìm hiểu về điều hòa biểu hiện gene.",
+              "cognitiveLevel": null
             },
             {
               "name": "Năng lực giao tiếp và hợp tác : Biết lắng nghe và có phản hồi tích cực trong giao tiếp, chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ. Sử dụng ngôn ngữ khoa học kết hợp với hình ảnh để trình bày thông tin, ý tưởng khi thảo luận về cấu trúc v…",
-              "requirement": "Năng lực giao tiếp và hợp tác : Biết lắng nghe và có phản hồi tích cực trong giao tiếp, chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ. Sử dụng ngôn ngữ khoa học kết hợp với hình ảnh để trình bày thông tin, ý tưởng khi thảo luận về cấu trúc và cơ chế điều hòa biểu hiện gene của operon lac."
+              "requirement": "Năng lực giao tiếp và hợp tác : Biết lắng nghe và có phản hồi tích cực trong giao tiếp, chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ. Sử dụng ngôn ngữ khoa học kết hợp với hình ảnh để trình bày thông tin, ý tưởng khi thảo luận về cấu trúc và cơ chế điều hòa biểu hiện gene của operon lac.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Đặt được câu hỏi khác nhau về các vấn đề tìm hiểu trong bài học. Vận dụng kiến thức về điều hòa biểu hiện gene để giải thích các câu hỏi thực tiễn."
+              "name": "Giải quyết vấn đề và sáng tạo: Đặt được câu hỏi khác nhau về các vấn đề tìm hiểu trong bài học. Vận dụng kiến thức về điều hòa biểu hiện gene để giải thích các câu hỏi thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -113,7 +141,8 @@
           "name": "Bài 4: Hệ gene, đột biến gene và công nghệ gene",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Hệ gene, đột biến gene và công nghệ gene."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Hệ gene, đột biến gene và công nghệ gene.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -121,7 +150,8 @@
           "name": "Bài 5: Nhiễm sắc thể và đột biến nhiễm sắc thể",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 5: Nhiễm sắc thể và đột biến nhiễm sắc thể."
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Nhiễm sắc thể và đột biến nhiễm sắc thể.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -129,7 +159,8 @@
           "name": "Bài 6: Thực hành: Quan sát đột biến nhiễm sắc thể; Tìm hiểu tác hại gây đột biến của một số chất độc",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 6: Thực hành: Quan sát đột biến nhiễm sắc thể; Tìm hiểu tác hại gây đột biến của một số chất độc."
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Thực hành: Quan sát đột biến nhiễm sắc thể; Tìm hiểu tác hại gây đột biến của một số chất độc.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -137,7 +168,8 @@
           "name": "Bài 7: Di truyền học Mendel và mở rộng học thuyết Mendel",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 7: Di truyền học Mendel và mở rộng học thuyết Mendel."
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Di truyền học Mendel và mở rộng học thuyết Mendel.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -145,7 +177,8 @@
           "name": "Bài 8: Các quy luật di truyền của Morgan và di truyền giới tính",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 8: Các quy luật di truyền của Morgan và di truyền giới tính."
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Các quy luật di truyền của Morgan và di truyền giới tính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -153,7 +186,8 @@
           "name": "Bài 9: Di truyền gene ngoài nhân",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 9: Di truyền gene ngoài nhân."
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Di truyền gene ngoài nhân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -161,7 +195,8 @@
           "name": "Ôn tập Chương 1",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 1."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 1.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -174,7 +209,8 @@
           "name": "Bài 10: Mối quan hệ giữa kiểu gene - kiểu hình - môi trường",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 10: Mối quan hệ giữa kiểu gene - kiểu hình - môi trường."
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Mối quan hệ giữa kiểu gene - kiểu hình - môi trường.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -182,7 +218,8 @@
           "name": "Bài 11: Thực hành: Thí nghiệm về thường biển ở cây trồng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11: Thực hành: Thí nghiệm về thường biển ở cây trồng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Thực hành: Thí nghiệm về thường biển ở cây trồng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -190,7 +227,8 @@
           "name": "Bài 12: Thành tựu chọn, tạo giống bằng phương pháp lai hữu tính",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 12: Thành tựu chọn, tạo giống bằng phương pháp lai hữu tính."
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Thành tựu chọn, tạo giống bằng phương pháp lai hữu tính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -198,7 +236,8 @@
           "name": "Ôn tập Chương 2",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 2."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 2.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -211,7 +250,8 @@
           "name": "Bài 13: Di truyền quần thể",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 13: Di truyền quần thể."
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Di truyền quần thể.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -219,7 +259,8 @@
           "name": "Bài 14: Di truyền học người",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 14: Di truyền học người."
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Di truyền học người.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -227,7 +268,8 @@
           "name": "Ôn tập Chương 3",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 3."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 3.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -240,7 +282,8 @@
           "name": "Bài 15: Các bằng chứng tiến hoá",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 15: Các bằng chứng tiến hoá."
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Các bằng chứng tiến hoá.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -248,7 +291,8 @@
           "name": "Bài 16: Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 16: Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài."
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -256,7 +300,8 @@
           "name": "Bài 17: Thuyết tiến hoá tổng hợp hiện đại",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 17: Thuyết tiến hoá tổng hợp hiện đại."
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Thuyết tiến hoá tổng hợp hiện đại.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -264,7 +309,8 @@
           "name": "Ôn tập Chương 4",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 4."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 4.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -277,7 +323,8 @@
           "name": "Bài 18: Sự phát sinh sự sống",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 18: Sự phát sinh sự sống."
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Sự phát sinh sự sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -285,7 +332,8 @@
           "name": "Bài 19: Sự phát triển sự sống",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 19: Sự phát triển sự sống."
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Sự phát triển sự sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -293,7 +341,8 @@
           "name": "Ôn tập Chương 5",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 5."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 5.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -306,7 +355,8 @@
           "name": "Bài 20: Môi trường và các nhân tố sinh thái",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 20: Môi trường và các nhân tố sinh thái."
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Môi trường và các nhân tố sinh thái.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -314,7 +364,8 @@
           "name": "Bài 21: Quần thể sinh vật",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 21: Quần thể sinh vật."
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Quần thể sinh vật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -322,7 +373,8 @@
           "name": "Bài 22: Thực hành: Xác định một số đặc trưng cơ bản của quần thể sinh vật",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 22: Thực hành: Xác định một số đặc trưng cơ bản của quần thể sinh vật."
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Thực hành: Xác định một số đặc trưng cơ bản của quần thể sinh vật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -330,7 +382,8 @@
           "name": "Ôn tập Chương 6",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 6."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 6.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -343,7 +396,8 @@
           "name": "Bài 23: Quần xã sinh vật",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 23: Quần xã sinh vật."
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Quần xã sinh vật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -351,7 +405,8 @@
           "name": "Bài 24: Thực hành: Tìm hiểu một số đặc trưng cơ bản của quần xã sinh vật trong tự nhiên",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 24: Thực hành: Tìm hiểu một số đặc trưng cơ bản của quần xã sinh vật trong tự nhiên."
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Thực hành: Tìm hiểu một số đặc trưng cơ bản của quần xã sinh vật trong tự nhiên.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -359,7 +414,8 @@
           "name": "Bài 25: Hệ sinh thái",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 25: Hệ sinh thái."
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Hệ sinh thái.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -367,7 +423,8 @@
           "name": "Bài 26: Thực hành: Thiết kế hệ sinh thái",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 26: Thực hành: Thiết kế hệ sinh thái."
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Thực hành: Thiết kế hệ sinh thái.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -375,7 +432,8 @@
           "name": "Ôn tập Chương 7",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 7."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 7.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -388,7 +446,8 @@
           "name": "Bài 27: Sinh thái học phục hồi và bảo tồn",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 27: Sinh thái học phục hồi và bảo tồn."
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Sinh thái học phục hồi và bảo tồn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -396,7 +455,8 @@
           "name": "Bài 28: Phát triển bền vững",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 28: Phát triển bền vững."
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Phát triển bền vững.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -404,7 +464,8 @@
           "name": "Ôn tập Chương 8",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 8."
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 8.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

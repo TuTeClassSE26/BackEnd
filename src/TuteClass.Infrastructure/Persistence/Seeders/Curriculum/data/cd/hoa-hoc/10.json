@@ -11,13 +11,16 @@
           "name": "Bài 2: Các thành phần của nguyên tử",
           "knowledge": [
             {
-              "name": "Trình bày được thành phần của nguyên tử."
+              "name": "Trình bày được thành phần của nguyên tử.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "So sánh được khối lượng của electron với proton và với neutron."
+              "name": "So sánh được khối lượng của electron với proton và với neutron.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "So sánh được kích thước của hạt nhân với kích thước nguyên tử."
+              "name": "So sánh được kích thước của hạt nhân với kích thước nguyên tử.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -25,13 +28,16 @@
           "name": "Bài 3: Nguyên tố hóa học",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm về nguyên tố hóa học, số hiệu nguyên tử, số khối và kí hiệu nguyên tử."
+              "name": "Trình bày được khái niệm về nguyên tố hóa học, số hiệu nguyên tử, số khối và kí hiệu nguyên tử.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát biểu được khái niệm đồng vị, nguyên tử khối."
+              "name": "Phát biểu được khái niệm đồng vị, nguyên tử khối.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được nguyên tử khối trung bình (theo amu) dựa vào khối lượng nguyên tử và phần trăm số nguyên tử của các đồng vị theo phổ khối lượng được cung cấp."
+              "name": "Tính được nguyên tử khối trung bình (theo amu) dựa vào khối lượng nguyên tử và phần trăm số nguyên tử của các đồng vị theo phổ khối lượng được cung cấp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -39,10 +45,12 @@
           "name": "Bài 4: Mô hình nguyên tử và orbital nguyên tử",
           "knowledge": [
             {
-              "name": "Trình bày và so sánh được mô hình nguyên tử theo Rutherford - Bohr và mô hình hiện đại."
+              "name": "Trình bày và so sánh được mô hình nguyên tử theo Rutherford - Bohr và mô hình hiện đại.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được khái niệm về orbital nguyên tử (AO), mô tả được hình dạng của AO (s, p), số lượng electron trong một AO."
+              "name": "Nêu được khái niệm về orbital nguyên tử (AO), mô tả được hình dạng của AO (s, p), số lượng electron trong một AO.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -50,13 +58,16 @@
           "name": "Bài 5: Lớp, phân lớp và cấu hình electron",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm lớp, phân lớp electron và mối quan hệ về số lượng phân lớp trong một lớp. Liên hệ được về số lượng AO trong một phân lớp, trong một lớp."
+              "name": "Trình bày được khái niệm lớp, phân lớp electron và mối quan hệ về số lượng phân lớp trong một lớp. Liên hệ được về số lượng AO trong một phân lớp, trong một lớp.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết được cấu hình electron nguyên tử theo lớp, phân lớp electron và theo ô orbital khi biết số hiệu nguyên tử Z của 20 nguyên tố đầu tiên trong bảng tuần hoàn."
+              "name": "Viết được cấu hình electron nguyên tử theo lớp, phân lớp electron và theo ô orbital khi biết số hiệu nguyên tử Z của 20 nguyên tố đầu tiên trong bảng tuần hoàn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Dựa vào đặc điểm cấu hình electron lớp ngoài cùng của nguyên tử, dự đoán được tính chất hóa học cơ bản (kim loại hay phi kim) của nguyên tố tương ứng."
+              "name": "Dựa vào đặc điểm cấu hình electron lớp ngoài cùng của nguyên tử, dự đoán được tính chất hóa học cơ bản (kim loại hay phi kim) của nguyên tố tương ứng.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -69,16 +80,20 @@
           "name": "Bài 6: Cấu tạo của bảng tuần hoàn các nguyên tố hóa học",
           "knowledge": [
             {
-              "name": "Nêu được lịch sử phát minh định luật tuần hoàn và bảng tuần hoàn các nguyên tố hóa học."
+              "name": "Nêu được lịch sử phát minh định luật tuần hoàn và bảng tuần hoàn các nguyên tố hóa học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được cấu tạo của bảng tuần hoàn các nguyên tố hóa học và nêu được khái niệm liên quan: ô, chu kì, nhóm."
+              "name": "Mô tả được cấu tạo của bảng tuần hoàn các nguyên tố hóa học và nêu được khái niệm liên quan: ô, chu kì, nhóm.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được nguyên tắc sắp xếp của bảng tuần hoàn các nguyên tố hóa học (dựa theo cấu hình electron)."
+              "name": "Nêu được nguyên tắc sắp xếp của bảng tuần hoàn các nguyên tố hóa học (dựa theo cấu hình electron).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân loại được nguyên tố hóa học (dựa theo cấu hình electron: nguyên tố s, p, d, f; dựa theo tính chất hoá học: kim loại, phi kim, khí hiếm)."
+              "name": "Phân loại được nguyên tố hóa học (dựa theo cấu hình electron: nguyên tố s, p, d, f; dựa theo tính chất hoá học: kim loại, phi kim, khí hiếm).",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -86,13 +101,16 @@
           "name": "Bài 7: Xu hướng biến đổi một số tính chất của đơn chất, biến đổi thành phần và tính chất của hợp chất trong một chu kì và trong một nhóm",
           "knowledge": [
             {
-              "name": "Giải thích được xu hướng biến đổi bán kính nguyên tử trong một chu kì, trong một nhóm (các nguyên tố nhóm A)."
+              "name": "Giải thích được xu hướng biến đổi bán kính nguyên tử trong một chu kì, trong một nhóm (các nguyên tố nhóm A).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận xét và giải thích được xu hướng biến đổi độ âm điện và tính kim loại, phi kim của nguyên tử các nguyên tố trong một chu kì, trong một nhóm (nhóm A)."
+              "name": "Nhận xét và giải thích được xu hướng biến đổi độ âm điện và tính kim loại, phi kim của nguyên tử các nguyên tố trong một chu kì, trong một nhóm (nhóm A).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận xét được xu hướng biến đổi thành phần và tính acid, tính base của các oxide và các hydroxide theo chu kì. Viết được phương trình hóa học minh họa."
+              "name": "Nhận xét được xu hướng biến đổi thành phần và tính acid, tính base của các oxide và các hydroxide theo chu kì. Viết được phương trình hóa học minh họa.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -100,10 +118,12 @@
           "name": "Bài 8: Định luật tuần hoàn và ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
           "knowledge": [
             {
-              "name": "Phát biểu được định luật tuần hoàn các nguyên tố hóa học."
+              "name": "Phát biểu được định luật tuần hoàn các nguyên tố hóa học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được ý nghĩa của bảng tuần hoàn các nguyên tố hóa học: Mối liên hệ giữa vị trí (trong bảng tuần hoàn các nguyên tố hóa học) với tính chất và ngược lại."
+              "name": "Trình bày được ý nghĩa của bảng tuần hoàn các nguyên tố hóa học: Mối liên hệ giữa vị trí (trong bảng tuần hoàn các nguyên tố hóa học) với tính chất và ngược lại.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -116,10 +136,12 @@
           "name": "Bài 9: Quy tắc octet",
           "knowledge": [
             {
-              "name": "Trình bày được quy tắc octet với các nguyên tố nhóm A."
+              "name": "Trình bày được quy tắc octet với các nguyên tố nhóm A.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng được quy tắc octet trong quá trình hình thành liên kết hóa học ở các nguyên tố nhóm A."
+              "name": "Vận dụng được quy tắc octet trong quá trình hình thành liên kết hóa học ở các nguyên tố nhóm A.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -127,13 +149,16 @@
           "name": "Bài 10: Liên kết ion",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm và sự hình thành liên kết ion (nêu một số ví dụ điển hình tuân theo quy tắc octet)."
+              "name": "Trình bày được khái niệm và sự hình thành liên kết ion (nêu một số ví dụ điển hình tuân theo quy tắc octet).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được cấu tạo tinh thể NaCl. Giải thích được vì sao các hợp chất ion thường ở trạng thái rắn trong điều kiện thường (dạng tinh thể ion)."
+              "name": "Nêu được cấu tạo tinh thể NaCl. Giải thích được vì sao các hợp chất ion thường ở trạng thái rắn trong điều kiện thường (dạng tinh thể ion).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Lắp được mô hình tinh thể NaCl (theo mô hình có sẵn)."
+              "name": "Lắp được mô hình tinh thể NaCl (theo mô hình có sẵn).",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -141,25 +166,32 @@
           "name": "Bài 11: Liên kết cộng hóa trị",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm và lấy được ví dụ về liên kết cộng hóa trị (liên kết đơn, đôi, ba) khi áp dụng quy tắc octet."
+              "name": "Trình bày được khái niệm và lấy được ví dụ về liên kết cộng hóa trị (liên kết đơn, đôi, ba) khi áp dụng quy tắc octet.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết được công thức Lewis của một số chất đơn giản."
+              "name": "Viết được công thức Lewis của một số chất đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được khái niệm liên kết cho - nhận."
+              "name": "Trình bày được khái niệm liên kết cho - nhận.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phân biệt được các loại liên kết (liên kết cộng hoá trị không phân cực, phân cực, liên kết ion) dựa theo độ âm điện."
+              "name": "Phân biệt được các loại liên kết (liên kết cộng hoá trị không phân cực, phân cực, liên kết ion) dựa theo độ âm điện.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được sự hình thành liên kết σ và liên kết π qua sự xen phủ AO."
+              "name": "Giải thích được sự hình thành liên kết σ và liên kết π qua sự xen phủ AO.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được khái niệm năng lượng liên kết (cộng hóa trị)."
+              "name": "Trình bày được khái niệm năng lượng liên kết (cộng hóa trị).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Lắp được mô hình phân tử một số chất."
+              "name": "Lắp được mô hình phân tử một số chất.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -167,13 +199,16 @@
           "name": "Bài 12: Liên kết hydrogen và tương tác Van Der Waals",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm liên kết hydrogen. Vận dụng để giải thích được sự xuất hiện liên kết hydrogen (với nguyên tố có độ âm điện lớn: N, O, F)."
+              "name": "Trình bày được khái niệm liên kết hydrogen. Vận dụng để giải thích được sự xuất hiện liên kết hydrogen (với nguyên tố có độ âm điện lớn: N, O, F).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được vai trò, ảnh hưởng của liên kết hydrogen tới tính chất vật lí của H 2 O."
+              "name": "Nêu được vai trò, ảnh hưởng của liên kết hydrogen tới tính chất vật lí của H 2 O.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được khái niệm về tương tác (liên kết) van der Waals và ảnh hưởng của tương tác này tới nhiệt độ nóng chảy, nhiệt độ sôi của các chất."
+              "name": "Nêu được khái niệm về tương tác (liên kết) van der Waals và ảnh hưởng của tương tác này tới nhiệt độ nóng chảy, nhiệt độ sôi của các chất.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -186,16 +221,20 @@
           "name": "Bài 13: Phản ứng oxi hóa – khử",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm và xác định được số oxi hóa của nguyên tử các nguyên tố trong hợp chất."
+              "name": "Nêu được khái niệm và xác định được số oxi hóa của nguyên tử các nguyên tố trong hợp chất.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được khái niệm về phản ứng oxi hóa - khử và ý nghĩa của phản ứng oxi hóa - khử."
+              "name": "Nêu được khái niệm về phản ứng oxi hóa - khử và ý nghĩa của phản ứng oxi hóa - khử.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được một số phản ứng oxi hóa - khử quan trọng gắn liền với cuộc sống."
+              "name": "Mô tả được một số phản ứng oxi hóa - khử quan trọng gắn liền với cuộc sống.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Cân bằng được phản ứng oxi hóa - khử bằng phương pháp thăng bằng electron."
+              "name": "Cân bằng được phản ứng oxi hóa - khử bằng phương pháp thăng bằng electron.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -208,10 +247,12 @@
           "name": "Bài 14: Phản ứng hóa học và enthalpy",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm phản ứng tỏa nhiệt, thu nhiệt; điều kiện chuẩn (áp suất 1 bar và thường chọn nhiệt độ 25 o C hay 298K)."
+              "name": "Trình bày được khái niệm phản ứng tỏa nhiệt, thu nhiệt; điều kiện chuẩn (áp suất 1 bar và thường chọn nhiệt độ 25 o C hay 298K).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được khái niệm enthalpy tạo thành (nhiệt tạo thành) ∆ H 298 0 và biến thiên enthalpy (nhiệt phản ứng) ∆ H 298 0 của phản ứng hóa học."
+              "name": "Trình bày được khái niệm enthalpy tạo thành (nhiệt tạo thành) ∆ H 298 0 và biến thiên enthalpy (nhiệt phản ứng) ∆ H 298 0 của phản ứng hóa học.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -219,10 +260,12 @@
           "name": "Bài 15: Ý nghĩa và cách tính biến thiên enthalpy phản ứng hóa học",
           "knowledge": [
             {
-              "name": "Nêu được ý nghĩa của dấu và giá trị ∆ r H 298 0"
+              "name": "Nêu được ý nghĩa của dấu và giá trị ∆ r H 298 0",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được ∆ r H 298 0 của một phản ứng hóa học."
+              "name": "Tính được ∆ r H 298 0 của một phản ứng hóa học.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -235,22 +278,28 @@
           "name": "Bài 16: Tốc độ phản ứng hóa học",
           "knowledge": [
             {
-              "name": "Trình bày được khái niệm tốc độ phản ứng hóa học và cách tính tốc độ trung bình của phản ứng."
+              "name": "Trình bày được khái niệm tốc độ phản ứng hóa học và cách tính tốc độ trung bình của phản ứng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết được biểu thức tốc độ phản ứng theo hằng số tốc độ phản ứng và nồng độ. Từ đó, nêu được ý nghĩa hằng số tốc độ phản ứng."
+              "name": "Viết được biểu thức tốc độ phản ứng theo hằng số tốc độ phản ứng và nồng độ. Từ đó, nêu được ý nghĩa hằng số tốc độ phản ứng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được một số thí nghiệm nghiên cứu các yếu tố ảnh hưởng tới tốc độ phản ứng (nồng độ, áp suất, diện tích bề mặt, nhiệt độ, chất xúc tác)."
+              "name": "Thực hiện được một số thí nghiệm nghiên cứu các yếu tố ảnh hưởng tới tốc độ phản ứng (nồng độ, áp suất, diện tích bề mặt, nhiệt độ, chất xúc tác).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được các yếu tố ảnh hưởng tới tốc độ phản ứng như: nồng độ, áp suất, diện tích bề mặt, nhiệt độ, chất xúc tác."
+              "name": "Giải thích được các yếu tố ảnh hưởng tới tốc độ phản ứng như: nồng độ, áp suất, diện tích bề mặt, nhiệt độ, chất xúc tác.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ý nghĩa của hệ số nhiệt độ Van't Hoff (γ)."
+              "name": "Nêu được ý nghĩa của hệ số nhiệt độ Van't Hoff (γ).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được kiến thức tốc độ phản ứng hóa học vào việc giải thích một số vấn đề trong cuộc sống và sản xuất."
+              "name": "Vận dụng được kiến thức tốc độ phản ứng hóa học vào việc giải thích một số vấn đề trong cuộc sống và sản xuất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -263,28 +312,36 @@
           "name": "Bài 17: Nguyên tố và đơn chất halogen",
           "knowledge": [
             {
-              "name": "Phát biểu được trạng thái tự nhiên của các nguyên tố halogen."
+              "name": "Phát biểu được trạng thái tự nhiên của các nguyên tố halogen.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được trạng thái, màu sắc, nhiệt độ nóng chảy, nhiệt độ sôi của các đơn chất halogen."
+              "name": "Mô tả được trạng thái, màu sắc, nhiệt độ nóng chảy, nhiệt độ sôi của các đơn chất halogen.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được sự biến đổi nhiệt độ nóng chảy, nhiệt độ sôi của các đơn chất halogen dựa vào tương tác van der Waals."
+              "name": "Giải thích được sự biến đổi nhiệt độ nóng chảy, nhiệt độ sôi của các đơn chất halogen dựa vào tương tác van der Waals.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được xu hướng nhận thêm 1 electron (từ kim loại), hoặc dùng chung electron (với phi kim) để tạo hợp chất ion, hoặc hợp chất cộng hóa trị dựa theo cấu hình electron."
+              "name": "Trình bày được xu hướng nhận thêm 1 electron (từ kim loại), hoặc dùng chung electron (với phi kim) để tạo hợp chất ion, hoặc hợp chất cộng hóa trị dựa theo cấu hình electron.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thực hiện được (hoặc quan sát video) thí nghiệm chứng minh được xu hướng giảm dần tính oxi hóa của các halogen thông qua một số phản ứng: Thay thế halogen trong dung dịch muối bởi một halogen khác; Halogen tác dụng với hydrogen và với nước."
+              "name": "Thực hiện được (hoặc quan sát video) thí nghiệm chứng minh được xu hướng giảm dần tính oxi hóa của các halogen thông qua một số phản ứng: Thay thế halogen trong dung dịch muối bởi một halogen khác; Halogen tác dụng với hydrogen và với nước.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được xu hướng phản ứng của các đơn chất halogen với hydrogen theo khả năng hoạt động của halogen và năng lượng liên kết H–X (điều kiện phản ứng, hiện tượng phản ứng và hỗn hợp chất có trong bình phản ứng)."
+              "name": "Giải thích được xu hướng phản ứng của các đơn chất halogen với hydrogen theo khả năng hoạt động của halogen và năng lượng liên kết H–X (điều kiện phản ứng, hiện tượng phản ứng và hỗn hợp chất có trong bình phản ứng).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết được phương trình hóa học của phản ứng tự oxi hóa - khử của chlorine trong phản ứng với dung dịch sodium hydroxide ở nhiệt độ thường và khi đun nóng; ứng dụng của phản ứng này trong sản xuất chất tẩy rửa."
+              "name": "Viết được phương trình hóa học của phản ứng tự oxi hóa - khử của chlorine trong phản ứng với dung dịch sodium hydroxide ở nhiệt độ thường và khi đun nóng; ứng dụng của phản ứng này trong sản xuất chất tẩy rửa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được (hoặc quan sát video) một số thí nghiệm chứng minh tính oxi hóa mạnh của các halogen và so sánh tính oxi hóa giữa chúng."
+              "name": "Thực hiện được (hoặc quan sát video) một số thí nghiệm chứng minh tính oxi hóa mạnh của các halogen và so sánh tính oxi hóa giữa chúng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -292,19 +349,24 @@
           "name": "Bài 18: Hydrogen halide và hydrohalic acid",
           "knowledge": [
             {
-              "name": "Nhận xét (từ bảng dữ liệu về nhiệt độ sôi) và giải thích được xu hướng biến đổi nhiệt độ sôi của các hydrogen halide từ HCl tới HI dựa vào tương tác van der Waals. Giải thích được sự bất thường về nhiệt độ sôi của HF so với các HX khác."
+              "name": "Nhận xét (từ bảng dữ liệu về nhiệt độ sôi) và giải thích được xu hướng biến đổi nhiệt độ sôi của các hydrogen halide từ HCl tới HI dựa vào tương tác van der Waals. Giải thích được sự bất thường về nhiệt độ sôi của HF so với các HX khác.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được xu hướng biến đổi tính acid của dãy hydrohalic acid."
+              "name": "Trình bày được xu hướng biến đổi tính acid của dãy hydrohalic acid.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thực hiện được thí nghiệm phân biệt các ion F - , Cl - , Br - , I - bằng cách cho dung dịch silver nitrate vào dung dịch muối của chúng."
+              "name": "Thực hiện được thí nghiệm phân biệt các ion F - , Cl - , Br - , I - bằng cách cho dung dịch silver nitrate vào dung dịch muối của chúng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được tính khử của các ion halide (Cl - , Br - , I - ) thông qua phản ứng với chất oxi hóa là sunfuric acid đặc."
+              "name": "Trình bày được tính khử của các ion halide (Cl - , Br - , I - ) thông qua phản ứng với chất oxi hóa là sunfuric acid đặc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ứng dụng của một số hydrogen halide."
+              "name": "Nêu được ứng dụng của một số hydrogen halide.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

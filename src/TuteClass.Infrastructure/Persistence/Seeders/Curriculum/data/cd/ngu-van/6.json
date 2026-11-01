@@ -11,7 +11,8 @@
           "name": "Nội dung sách Ngữ văn 6",
           "knowledge": [
             {
-              "name": "Nội dung sách Ngữ văn 6"
+              "name": "Nội dung sách Ngữ văn 6",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Cấu trúc của sách Ngữ văn 6",
           "knowledge": [
             {
-              "name": "Cấu trúc của sách Ngữ văn 6"
+              "name": "Cấu trúc của sách Ngữ văn 6",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -32,7 +34,8 @@
           "name": "Kiến thức ngữ văn",
           "knowledge": [
             {
-              "name": "Kiến thức ngữ văn"
+              "name": "Kiến thức ngữ văn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -40,7 +43,8 @@
           "name": "Thánh Gióng",
           "knowledge": [
             {
-              "name": "Thánh Gióng"
+              "name": "Thánh Gióng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -48,7 +52,8 @@
           "name": "Thạch Sanh",
           "knowledge": [
             {
-              "name": "Thạch Sanh"
+              "name": "Thạch Sanh",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -56,7 +61,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -64,7 +70,8 @@
           "name": "Thực hành đọc hiểu: Sự tích Hồ Gươm",
           "knowledge": [
             {
-              "name": "Thực hành đọc hiểu: Sự tích Hồ Gươm"
+              "name": "Thực hành đọc hiểu: Sự tích Hồ Gươm",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -72,7 +79,8 @@
           "name": "Viết bài văn kể lại một truyện truyền thuyết hoặc cổ tích",
           "knowledge": [
             {
-              "name": "Viết bài văn kể lại một truyện truyền thuyết hoặc cổ tích"
+              "name": "Viết bài văn kể lại một truyện truyền thuyết hoặc cổ tích",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -80,7 +88,8 @@
           "name": "Kể lại một truyện truyền thuyết hoặc cổ tích",
           "knowledge": [
             {
-              "name": "Kể lại một truyện truyền thuyết hoặc cổ tích"
+              "name": "Kể lại một truyện truyền thuyết hoặc cổ tích",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -88,7 +97,8 @@
           "name": "Tự đánh giá: Em bé thông minh",
           "knowledge": [
             {
-              "name": "Tự đánh giá: Em bé thông minh"
+              "name": "Tự đánh giá: Em bé thông minh",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -101,7 +111,8 @@
           "name": "Kiến thức ngữ văn",
           "knowledge": [
             {
-              "name": "Kiến thức ngữ văn"
+              "name": "Kiến thức ngữ văn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -109,7 +120,8 @@
           "name": "À ơi tay mẹ",
           "knowledge": [
             {
-              "name": "À ơi tay mẹ"
+              "name": "À ơi tay mẹ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -117,7 +129,8 @@
           "name": "Về thăm mẹ",
           "knowledge": [
             {
-              "name": "Về thăm mẹ"
+              "name": "Về thăm mẹ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -125,7 +138,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -133,7 +147,8 @@
           "name": "Thực hành đọc hiểu: Ca dao Việt Nam",
           "knowledge": [
             {
-              "name": "Thực hành đọc hiểu: Ca dao Việt Nam"
+              "name": "Thực hành đọc hiểu: Ca dao Việt Nam",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -141,7 +156,8 @@
           "name": "Tập làm thơ lục bát",
           "knowledge": [
             {
-              "name": "Tập làm thơ lục bát"
+              "name": "Tập làm thơ lục bát",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -149,7 +165,8 @@
           "name": "Kể lại một trải nghiệm đáng nhớ",
           "knowledge": [
             {
-              "name": "Kể lại một trải nghiệm đáng nhớ"
+              "name": "Kể lại một trải nghiệm đáng nhớ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -157,7 +174,8 @@
           "name": "Tự đánh giá: Những điều bố yêu",
           "knowledge": [
             {
-              "name": "Tự đánh giá: Những điều bố yêu"
+              "name": "Tự đánh giá: Những điều bố yêu",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -170,7 +188,8 @@
           "name": "Kiến thức ngữ văn",
           "knowledge": [
             {
-              "name": "Kiến thức ngữ văn"
+              "name": "Kiến thức ngữ văn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -178,7 +197,8 @@
           "name": "Trong lòng mẹ",
           "knowledge": [
             {
-              "name": "Trong lòng mẹ"
+              "name": "Trong lòng mẹ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -186,7 +206,8 @@
           "name": "Đồng Tháp Mười mùa nước nổi",
           "knowledge": [
             {
-              "name": "Đồng Tháp Mười mùa nước nổi"
+              "name": "Đồng Tháp Mười mùa nước nổi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -194,7 +215,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -202,7 +224,8 @@
           "name": "Thực hành đọc hiểu: Thời thơ ấu của Hon-đa",
           "knowledge": [
             {
-              "name": "Thực hành đọc hiểu: Thời thơ ấu của Hon-đa"
+              "name": "Thực hành đọc hiểu: Thời thơ ấu của Hon-đa",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -210,7 +233,8 @@
           "name": "Viết bài văn kể về một kỉ niệm của bản thân",
           "knowledge": [
             {
-              "name": "Viết bài văn kể về một kỉ niệm của bản thân"
+              "name": "Viết bài văn kể về một kỉ niệm của bản thân",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -218,7 +242,8 @@
           "name": "Kể lại một kỉ niệm của bản thân",
           "knowledge": [
             {
-              "name": "Kể lại một kỉ niệm của bản thân"
+              "name": "Kể lại một kỉ niệm của bản thân",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -226,7 +251,8 @@
           "name": "Tự đánh giá: Thẳm sâu Hồng Ngài",
           "knowledge": [
             {
-              "name": "Tự đánh giá: Thẳm sâu Hồng Ngài"
+              "name": "Tự đánh giá: Thẳm sâu Hồng Ngài",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -239,7 +265,8 @@
           "name": "Kiến thức ngữ văn",
           "knowledge": [
             {
-              "name": "Kiến thức ngữ văn"
+              "name": "Kiến thức ngữ văn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -247,7 +274,8 @@
           "name": "Nguyên Hồng – nhà văn của những người cùng khổ",
           "knowledge": [
             {
-              "name": "Nguyên Hồng – nhà văn của những người cùng khổ"
+              "name": "Nguyên Hồng – nhà văn của những người cùng khổ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -255,7 +283,8 @@
           "name": "Vẻ đẹp của một bài ca dao",
           "knowledge": [
             {
-              "name": "Vẻ đẹp của một bài ca dao"
+              "name": "Vẻ đẹp của một bài ca dao",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -263,7 +292,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -271,7 +301,8 @@
           "name": "Thực hành đọc hiểu: Thánh Gióng – tượng đài vĩnh cửu của lòng yêu nước",
           "knowledge": [
             {
-              "name": "Thực hành đọc hiểu: Thánh Gióng – tượng đài vĩnh cửu của lòng yêu nước"
+              "name": "Thực hành đọc hiểu: Thánh Gióng – tượng đài vĩnh cửu của lòng yêu nước",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -279,7 +310,8 @@
           "name": "Viết đoạn văn nêu cảm nghĩ về bài thơ lục bát",
           "knowledge": [
             {
-              "name": "Viết đoạn văn nêu cảm nghĩ về bài thơ lục bát"
+              "name": "Viết đoạn văn nêu cảm nghĩ về bài thơ lục bát",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -287,7 +319,8 @@
           "name": "Trình bày ý kiến về một vấn đề",
           "knowledge": [
             {
-              "name": "Trình bày ý kiến về một vấn đề"
+              "name": "Trình bày ý kiến về một vấn đề",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -295,7 +328,8 @@
           "name": "Tự đánh giá: Con cò trong ca dao",
           "knowledge": [
             {
-              "name": "Tự đánh giá: Con cò trong ca dao"
+              "name": "Tự đánh giá: Con cò trong ca dao",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -308,7 +342,8 @@
           "name": "Kiến thức ngữ văn",
           "knowledge": [
             {
-              "name": "Kiến thức ngữ văn"
+              "name": "Kiến thức ngữ văn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -316,7 +351,8 @@
           "name": "Hồ Chí Minh và Tuyên ngôn Độc lập",
           "knowledge": [
             {
-              "name": "Hồ Chí Minh và Tuyên ngôn Độc lập"
+              "name": "Hồ Chí Minh và Tuyên ngôn Độc lập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -324,7 +360,8 @@
           "name": "Diễn biến Chiến dịch Điện Biên Phủ",
           "knowledge": [
             {
-              "name": "Diễn biến Chiến dịch Điện Biên Phủ"
+              "name": "Diễn biến Chiến dịch Điện Biên Phủ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -332,7 +369,8 @@
           "name": "Thực hành tiếng Việt",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt"
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -340,7 +378,8 @@
           "name": "Thực hành đọc hiểu: Giờ Trái Đất",
           "knowledge": [
             {
-              "name": "Thực hành đọc hiểu: Giờ Trái Đất"
+              "name": "Thực hành đọc hiểu: Giờ Trái Đất",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -348,7 +387,8 @@
           "name": "Viết bài văn thuyết minh thuật lại một sự kiện",
           "knowledge": [
             {
-              "name": "Viết bài văn thuyết minh thuật lại một sự kiện"
+              "name": "Viết bài văn thuyết minh thuật lại một sự kiện",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -356,7 +396,8 @@
           "name": "Trao đổi, thảo luận về ý nghĩa của một sự kiện lịch sử",
           "knowledge": [
             {
-              "name": "Trao đổi, thảo luận về ý nghĩa của một sự kiện lịch sử"
+              "name": "Trao đổi, thảo luận về ý nghĩa của một sự kiện lịch sử",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -364,7 +405,8 @@
           "name": "Ôn tập cuối học kì I",
           "knowledge": [
             {
-              "name": "Ôn tập cuối học kì I"
+              "name": "Ôn tập cuối học kì I",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -377,7 +419,8 @@
           "name": "Bài học đường đời đầu tiên",
           "knowledge": [
             {
-              "name": "Bài học đường đời đầu tiên"
+              "name": "Bài học đường đời đầu tiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -385,7 +428,8 @@
           "name": "Ông lão đánh cá và con cá vàng",
           "knowledge": [
             {
-              "name": "Ông lão đánh cá và con cá vàng"
+              "name": "Ông lão đánh cá và con cá vàng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -393,7 +437,8 @@
           "name": "Thực hành tiếng Việt: Cô bé bán diêm",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt: Cô bé bán diêm"
+              "name": "Thực hành tiếng Việt: Cô bé bán diêm",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -401,7 +446,8 @@
           "name": "Viết bài văn kể lại một trải nghiệm đáng nhớ",
           "knowledge": [
             {
-              "name": "Viết bài văn kể lại một trải nghiệm đáng nhớ"
+              "name": "Viết bài văn kể lại một trải nghiệm đáng nhớ",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -414,7 +460,8 @@
           "name": "Đêm nay Bác không ngủ",
           "knowledge": [
             {
-              "name": "Đêm nay Bác không ngủ"
+              "name": "Đêm nay Bác không ngủ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -422,7 +469,8 @@
           "name": "Lượm",
           "knowledge": [
             {
-              "name": "Lượm"
+              "name": "Lượm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -430,7 +478,8 @@
           "name": "Thực hành tiếng Việt: Gấu con chân vòng kiềng",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt: Gấu con chân vòng kiềng"
+              "name": "Thực hành tiếng Việt: Gấu con chân vòng kiềng",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -438,7 +487,8 @@
           "name": "Viết đoạn văn ghi lại cảm nghĩ về bài thơ có yếu tố tự sự, miêu tả",
           "knowledge": [
             {
-              "name": "Viết đoạn văn ghi lại cảm nghĩ về bài thơ có yếu tố tự sự, miêu tả"
+              "name": "Viết đoạn văn ghi lại cảm nghĩ về bài thơ có yếu tố tự sự, miêu tả",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -451,7 +501,8 @@
           "name": "Vì sao chúng ta phải đối xử thân thiện với động vật?",
           "knowledge": [
             {
-              "name": "Vì sao chúng ta phải đối xử thân thiện với động vật?"
+              "name": "Vì sao chúng ta phải đối xử thân thiện với động vật?",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -459,7 +510,8 @@
           "name": "Khan hiếm nước ngọt",
           "knowledge": [
             {
-              "name": "Khan hiếm nước ngọt"
+              "name": "Khan hiếm nước ngọt",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -467,7 +519,8 @@
           "name": "Thực hành tiếng Việt: Tại sao nên có vật nuôi trong nhà?",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt: Tại sao nên có vật nuôi trong nhà?"
+              "name": "Thực hành tiếng Việt: Tại sao nên có vật nuôi trong nhà?",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -475,7 +528,8 @@
           "name": "Viết bài văn trình bày ý kiến về một hiện tượng đời sống",
           "knowledge": [
             {
-              "name": "Viết bài văn trình bày ý kiến về một hiện tượng đời sống"
+              "name": "Viết bài văn trình bày ý kiến về một hiện tượng đời sống",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -488,7 +542,8 @@
           "name": "Bức tranh của em gái tôi",
           "knowledge": [
             {
-              "name": "Bức tranh của em gái tôi"
+              "name": "Bức tranh của em gái tôi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -496,7 +551,8 @@
           "name": "Điều không tính trước",
           "knowledge": [
             {
-              "name": "Điều không tính trước"
+              "name": "Điều không tính trước",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -504,7 +560,8 @@
           "name": "Thực hành tiếng Việt: Chích bông ơi!",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt: Chích bông ơi!"
+              "name": "Thực hành tiếng Việt: Chích bông ơi!",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -512,7 +569,8 @@
           "name": "Viết bài văn tả cảnh sinh hoạt",
           "knowledge": [
             {
-              "name": "Viết bài văn tả cảnh sinh hoạt"
+              "name": "Viết bài văn tả cảnh sinh hoạt",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -525,7 +583,8 @@
           "name": "Phạm Tuyên và ca khúc mừng chiến thắng",
           "knowledge": [
             {
-              "name": "Phạm Tuyên và ca khúc mừng chiến thắng"
+              "name": "Phạm Tuyên và ca khúc mừng chiến thắng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -533,7 +592,8 @@
           "name": "Điều gì giúp bóng đá Việt Nam chiến thắng?",
           "knowledge": [
             {
-              "name": "Điều gì giúp bóng đá Việt Nam chiến thắng?"
+              "name": "Điều gì giúp bóng đá Việt Nam chiến thắng?",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -541,7 +601,8 @@
           "name": "Thực hành tiếng Việt: Những phát minh tình cờ và bất ngờ",
           "knowledge": [
             {
-              "name": "Thực hành tiếng Việt: Những phát minh tình cờ và bất ngờ"
+              "name": "Thực hành tiếng Việt: Những phát minh tình cờ và bất ngờ",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -549,7 +610,8 @@
           "name": "Tóm tắt văn bản thông tin",
           "knowledge": [
             {
-              "name": "Tóm tắt văn bản thông tin"
+              "name": "Tóm tắt văn bản thông tin",
+              "cognitiveLevel": "Understand"
             }
           ]
         }

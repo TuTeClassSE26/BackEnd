@@ -11,25 +11,32 @@
           "name": "Bài 1: Ngày gặp lại",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Ngày gặp lại”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Ngày gặp lại”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể."
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật."
+              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: Trải nghiệm mùa hè của bạn nhỏ nào cũng đều rất thú vị và đáng nhớ, dù các bạn nhỏ chỉ ở nhà oặc được đi đến những nơi xa, dù ở thành phố hay nông thôn."
+              "name": "Hiểu nội dung bài: Trải nghiệm mùa hè của bạn nhỏ nào cũng đều rất thú vị và đáng nhớ, dù các bạn nhỏ chỉ ở nhà oặc được đi đến những nơi xa, dù ở thành phố hay nông thôn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói được những điều đáng nhớ trong kì nghỉ hè của mình."
+              "name": "Nói được những điều đáng nhớ trong kì nghỉ hè của mình.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -37,22 +44,28 @@
           "name": "Bài 2: Về thăm quê",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng rõ ràng bài thơ “Về thăm quê”."
+              "name": "Học sinh đọc đúng rõ ràng bài thơ “Về thăm quê”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ."
+              "name": "Biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu thể hiện cảm xúc qua giọng đọc."
+              "name": "Bước đầu thể hiện cảm xúc qua giọng đọc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: Nhận biết được tình cảm, suy nghĩ của bạn nhỏ khi nghỉ hè được về quê thăm bà, nhận biết được những tình cảm của bà – cháu thông qua từ ngữ, hình ảnh miêu tả cử chỉ, hành động, lời nói của nhân vật."
+              "name": "Hiểu nội dung bài: Nhận biết được tình cảm, suy nghĩ của bạn nhỏ khi nghỉ hè được về quê thăm bà, nhận biết được những tình cảm của bà – cháu thông qua từ ngữ, hình ảnh miêu tả cử chỉ, hành động, lời nói của nhân vật.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết đúng chữ viết hoa A, Ă, Â cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoa A, Ă, Â."
+              "name": "Viết đúng chữ viết hoa A, Ă, Â cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoa A, Ă, Â.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -65,16 +78,20 @@
           "name": "Bài 3: Cánh rừng trong nắng",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Cánh rừng trong nắng”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Cánh rừng trong nắng”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể."
+              "name": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Các bạn nhỏ vẽ những cảnh vật đẹp và thú vị trong cánh rừng già hoang vắng. Qua bài đọc, cảm nhận được thiên nhiê n quanh ta thật đáng yêu, đáng mến."
+              "name": "Hiểu nội dung bài: Các bạn nhỏ vẽ những cảnh vật đẹp và thú vị trong cánh rừng già hoang vắng. Qua bài đọc, cảm nhận được thiên nhiê n quanh ta thật đáng yêu, đáng mến.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -82,16 +99,20 @@
           "name": "Bài 4: Lần đầu ra biển",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ, câu , đoạn, cả câu chuyện Lần đầu ra biển"
+              "name": "Đọc đúng từ ngữ, câu , đoạn, cả câu chuyện Lần đầu ra biển",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết đọc diễn cảm đoạn văn bộc lộ cảm xúc, đọc lời của nhân vật trong câu chuyện với ngữ điệu phù hợp."
+              "name": "Bước đầu biết đọc diễn cảm đoạn văn bộc lộ cảm xúc, đọc lời của nhân vật trong câu chuyện với ngữ điệu phù hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung câu ch uyện; nhận biết được cảm xúc của nh ân vật trước những sự vật mới lạ, người bạn mới gặp. Hiểu được điểu tác giả muốn nói qua câu chuyện: Mỗi chuyến đi chơi, tham quan giúp ta có thêm hiểu biết vể thiên nhiên và con người."
+              "name": "Hiểu nội dung câu ch uyện; nhận biết được cảm xúc của nh ân vật trước những sự vật mới lạ, người bạn mới gặp. Hiểu được điểu tác giả muốn nói qua câu chuyện: Mỗi chuyến đi chơi, tham quan giúp ta có thêm hiểu biết vể thiên nhiên và con người.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển kĩ năng đọc thông tin qua hình ảnh"
+              "name": "Phát triển kĩ năng đọc thông tin qua hình ảnh",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -104,22 +125,28 @@
           "name": "Bài 5: Nhật kí tập bơi",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Nhật kí tập bơi”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Nhật kí tập bơi”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể ghi trong nhật kí."
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể ghi trong nhật kí.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm và lời nói của nhân vật."
+              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm và lời nói của nhân vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: Khi tập luyện để làm bất cứ điều gì, ta không được nản chí và cần cố gắng hết mình, chắc chắn ta sẽ thành công."
+              "name": "Hiểu nội dung bài: Khi tập luyện để làm bất cứ điều gì, ta không được nản chí và cần cố gắng hết mình, chắc chắn ta sẽ thành công.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói được các nội dung hoạt động và cảm xúc về một buổi luyện tập"
+              "name": "Nói được các nội dung hoạt động và cảm xúc về một buổi luyện tập",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -127,22 +154,28 @@
           "name": "Bài 6: Tập nấu ăn",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ bài đọc “Tập nấu ăn”"
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ bài đọc “Tập nấu ăn”",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thay đổi giọng đọc ở đoạn 1 và các đoạn còn lại"
+              "name": "Bước đầu biết thay đổi giọng đọc ở đoạn 1 và các đoạn còn lại",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được trình tự các sự việc gắn với nội dung từng đoạn"
+              "name": "Nhận biết được trình tự các sự việc gắn với nội dung từng đoạn",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung văn bản: Bạn nhỏ kể lại việc mình học nấu ăn trong hè và giới thiệu công thức một món ăn - món trứng đúc thịt"
+              "name": "Hiểu nội dung văn bản: Bạn nhỏ kể lại việc mình học nấu ăn trong hè và giới thiệu công thức một món ăn - món trứng đúc thịt",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết cách tìm đọc thêm các sách dạy nấu ăn."
+              "name": "Biết cách tìm đọc thêm các sách dạy nấu ăn.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển kĩ năng đọc thông tin qua hình ảnh"
+              "name": "Phát triển kĩ năng đọc thông tin qua hình ảnh",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -155,31 +188,40 @@
           "name": "Bài 7: Mùa hè lấp lánh",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ câu và toàn bộ bài thơ Mùa hè lấp lánh."
+              "name": "Đọc đúng từ ngữ câu và toàn bộ bài thơ Mùa hè lấp lánh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được vần trong bài thơ."
+              "name": "Nhận biết được vần trong bài thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện cảm xúc qua giọng đọng đọc vui vẻ,thiết tha."
+              "name": "Bước đầu biết thể hiện cảm xúc qua giọng đọng đọc vui vẻ,thiết tha.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu điều tác giả muốn nói qua bài thơ: “Bài thơ thể hiện vẻ đẹp của mùa hè với ông mặt trời thức dậy sớm hơn, ánh nắng dường như chứa chan hơn, cỏ cây tươi thắm hơn; bài thơ cũng thể hiện sự hồn nhiên, vui sướng của bạn nhỏ khi mùa hè đến.”"
+              "name": "Hiểu điều tác giả muốn nói qua bài thơ: “Bài thơ thể hiện vẻ đẹp của mùa hè với ông mặt trời thức dậy sớm hơn, ánh nắng dường như chứa chan hơn, cỏ cây tươi thắm hơn; bài thơ cũng thể hiện sự hồn nhiên, vui sướng của bạn nhỏ khi mùa hè đến.”",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể lại câu chuyện Chó đốm con và mặt trời."
+              "name": "Kể lại câu chuyện Chó đốm con và mặt trời.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu được một quy luật đơn giản về địa lí:Mặt trời lặn ở đằng đông, mọc ở đằng tây."
+              "name": "Hiểu được một quy luật đơn giản về địa lí:Mặt trời lặn ở đằng đông, mọc ở đằng tây.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết chia sẻ với người thân suy nghĩ của mình về câu chuyện Chó đốm con và mặt trời."
+              "name": "Biết chia sẻ với người thân suy nghĩ của mình về câu chuyện Chó đốm con và mặt trời.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hỏi thêm được những thông tin về mặt trời mọc và lặn."
+              "name": "Hỏi thêm được những thông tin về mặt trời mọc và lặn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -187,20 +229,25 @@
           "name": "Bài 8: Tạm biệt mùa hè",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng tù ngữ, câu, đoạn và toàn bộ bài đọc Tạm biệt mùa hè"
+              "name": "Học sinh đọc đúng tù ngữ, câu, đoạn và toàn bộ bài đọc Tạm biệt mùa hè",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "( bài đọc này thuộc thể loại tự sự, có giọng đọc tâm tình, nhẹ nhàng)."
+              "name": "( bài đọc này thuộc thể loại tự sự, có giọng đọc tâm tình, nhẹ nhàng).",
+              "cognitiveLevel": null
             },
             {
               "name": "Nhận biết được nội dung bài bài đọc: Tạm biệt mùa hè là dòng suy nghĩ của cô bé Diệu vào đêm trước ngày khai giảng. Diệu nhớ lại những việc mà mình đã làm trong suốt mùa hè vừa qua – một mùa hè không rực rỡ, sôi động mà thiết tha, lắng đọng, nhiều xúc…",
-              "requirement": "Nhận biết được nội dung bài bài đọc: Tạm biệt mùa hè là dòng suy nghĩ của cô bé Diệu vào đêm trước ngày khai giảng. Diệu nhớ lại những việc mà mình đã làm trong suốt mùa hè vừa qua – một mùa hè không rực rỡ, sôi động mà thiết tha, lắng đọng, nhiều xúc cảm."
+              "requirement": "Nhận biết được nội dung bài bài đọc: Tạm biệt mùa hè là dòng suy nghĩ của cô bé Diệu vào đêm trước ngày khai giảng. Diệu nhớ lại những việc mà mình đã làm trong suốt mùa hè vừa qua – một mùa hè không rực rỡ, sôi động mà thiết tha, lắng đọng, nhiều xúc cảm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc và nắm được những điểm nổi bật trong văn bản HS tự tìm đọc, biết ghi phiếu đọc sách."
+              "name": "Đọc và nắm được những điểm nổi bật trong văn bản HS tự tìm đọc, biết ghi phiếu đọc sách.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -213,23 +260,29 @@
           "name": "Bài: Lời giải toán đặc biệt",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Lời giải toán đặc biệt”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Lời giải toán đặc biệt”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện cảm xúc qua giọng đọc: giọng kể, có nhấn nhá, tạo sự hấp dẫn cho câu chuyện"
+              "name": "Bước đầu biết thể hiện cảm xúc qua giọng đọc: giọng kể, có nhấn nhá, tạo sự hấp dẫn cho câu chuyện",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Hiểu nội dung bài: Câu chuyện kể về một buổi thi toán của Vích-to Huy-gô: Huy-gô đã làm bài rất chậm, khiến thầy giáo vô cùng lo lắng. Nhưng cuối cùng, thầy phát hiện ra Huy-gô đã giải toán bằng thơ. Câu chuyện cho thấy tài năng văn chương của Vích-to…",
-              "requirement": "Hiểu nội dung bài: Câu chuyện kể về một buổi thi toán của Vích-to Huy-gô: Huy-gô đã làm bài rất chậm, khiến thầy giáo vô cùng lo lắng. Nhưng cuối cùng, thầy phát hiện ra Huy-gô đã giải toán bằng thơ. Câu chuyện cho thấy tài năng văn chương của Vích-to Huy-gô từ khi còn rất nhỏ"
+              "requirement": "Hiểu nội dung bài: Câu chuyện kể về một buổi thi toán của Vích-to Huy-gô: Huy-gô đã làm bài rất chậm, khiến thầy giáo vô cùng lo lắng. Nhưng cuối cùng, thầy phát hiện ra Huy-gô đã giải toán bằng thơ. Câu chuyện cho thấy tài năng văn chương của Vích-to Huy-gô từ khi còn rất nhỏ",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nghe và kể lại được câu chuyện Đôi viên tương lai"
+              "name": "Nghe và kể lại được câu chuyện Đôi viên tương lai",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Có thêm hiểu biết về đại văn hào nước Pháp Vich-to Huy-gô"
+              "name": "Có thêm hiểu biết về đại văn hào nước Pháp Vich-to Huy-gô",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phat triển năng lực ngôn ngữ"
+              "name": "Phat triển năng lực ngôn ngữ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -237,25 +290,32 @@
           "name": "Bài: Tập làm văn",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Bài tập làm văn"
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Bài tập làm văn",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện cảm xúc, tâm trạng của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện cảm xúc, tâm trạng của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể. Hiểu suy nghĩ, cảm xúc của nhân vật, nêu được đặc điểm của các nhân vật trong chuyện dựa vào hành động, việc làm của nhân vật"
+              "name": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể. Hiểu suy nghĩ, cảm xúc của nhân vật, nêu được đặc điểm của các nhân vật trong chuyện dựa vào hành động, việc làm của nhân vật",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung văn bản: nói phải đi đôi với làm"
+              "name": "Hiểu nội dung văn bản: nói phải đi đôi với làm",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết cách tìm đọc và trao đổi về cách tìm được câu chuyện, bài văn, bài thơ,... về nhà trường, viết được phiếu đọc sách trong phần Đọc mở rộng"
+              "name": "Biết cách tìm đọc và trao đổi về cách tìm được câu chuyện, bài văn, bài thơ,... về nhà trường, viết được phiếu đọc sách trong phần Đọc mở rộng",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Hình thành và phát triển phẩm chất thật thà, ngay thẳng trong học tập và trong cuộc sống; có trách nhiệm đối với lời nói của mình; có ý thức lao động và có trách nhiệm với công việc gia đình"
+              "name": "Hình thành và phát triển phẩm chất thật thà, ngay thẳng trong học tập và trong cuộc sống; có trách nhiệm đối với lời nói của mình; có ý thức lao động và có trách nhiệm với công việc gia đình",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển ngôn ngữ"
+              "name": "Phát triển ngôn ngữ",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -268,19 +328,24 @@
           "name": "Bài 13: Bàn tay cô giáo",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, khổ thơ và toàn bộ bài thơ “Bàn tay cô giáo”.Biết cách ngắt nhịp trong mỗi câu thơ , biết cách ngắt nghỉ hơi sau mỗi dòng thơ. Bước đầu biết đọc diễn cảm."
+              "name": "Học sinh đọc đúng từ ngữ, khổ thơ và toàn bộ bài thơ “Bàn tay cô giáo”.Biết cách ngắt nhịp trong mỗi câu thơ , biết cách ngắt nghỉ hơi sau mỗi dòng thơ. Bước đầu biết đọc diễn cảm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu nhận biết được trình tự các sự việc gắn với các hoạt động của cô giáo trong bài thơ. Nhận biết được các hình ảnh được gợi ra từ ngữ gợi tả của bài thơ"
+              "name": "Bước đầu nhận biết được trình tự các sự việc gắn với các hoạt động của cô giáo trong bài thơ. Nhận biết được các hình ảnh được gợi ra từ ngữ gợi tả của bài thơ",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Bài thơ ca ngợi sự khéo léo của cô giáo khi dạy học sinh làm thủ công và thể hiện tình cảm yêu thương, quý trọng cô giáo của các bạn học sinh"
+              "name": "Hiểu nội dung bài: Bài thơ ca ngợi sự khéo léo của cô giáo khi dạy học sinh làm thủ công và thể hiện tình cảm yêu thương, quý trọng cô giáo của các bạn học sinh",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói được ý kiến cá nhân và lắng nghe người khác nói về một giờ học thú vị"
+              "name": "Nói được ý kiến cá nhân và lắng nghe người khác nói về một giờ học thú vị",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -288,25 +353,32 @@
           "name": "Bài 14: Cuộc họp của chữ viết",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Cuộc họp của chữ viết”.Biết đọclời thoại theo nhân vật."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Cuộc họp của chữ viết”.Biết đọclời thoại theo nhân vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể."
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật."
+              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: Khi viết việc sử dụng đúng dấu câu nói riêng và đúng chính tả , từ ngữ , ngữ pháp nói chung là rất quan trọng, vì người viết đúng thì người đọc mới hiểu đúng."
+              "name": "Hiểu nội dung bài: Khi viết việc sử dụng đúng dấu câu nói riêng và đúng chính tả , từ ngữ , ngữ pháp nói chung là rất quan trọng, vì người viết đúng thì người đọc mới hiểu đúng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tìm đọc được câu đố về đồ dùng học tập hoặc đồ vật ở trong lớp."
+              "name": "Tìm đọc được câu đố về đồ dùng học tập hoặc đồ vật ở trong lớp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -319,22 +391,28 @@
           "name": "Bài 15: Thư viện",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Thư viện ."
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Thư viện .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu thể hiện ngữ điệu khi đọc lời nói của nhân vật trong câu chuyện, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu thể hiện ngữ điệu khi đọc lời nói của nhân vật trong câu chuyện, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được các nhân vật, hành động, việc làm, cảm xúc của nhân vật."
+              "name": "Nhận biết được các nhân vật, hành động, việc làm, cảm xúc của nhân vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu điều tác giả muốn truyền tải qua câu chuyện: Thư viện với những chiếc giá đầy ắp sách luôn là một nơi đến tuyệt vời đối với các bạn học sinh."
+              "name": "Hiểu điều tác giả muốn truyền tải qua câu chuyện: Thư viện với những chiếc giá đầy ắp sách luôn là một nơi đến tuyệt vời đối với các bạn học sinh.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể được câu chuyện Mặt trời mọc đằng … tây!"
+              "name": "Kể được câu chuyện Mặt trời mọc đằng … tây!",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -342,17 +420,21 @@
           "name": "Bài 16: Ngày em vào đội",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng và rõ ràng bài thơ Ngày em vào Đội; biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ; bước đầu biết thể hiện cảm xúc của học sinh trong ngay vào Đội TNTP Hồ Chí Minh qua giọng đọc."
+              "name": "Học sinh đọc đúng và rõ ràng bài thơ Ngày em vào Đội; biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ; bước đầu biết thể hiện cảm xúc của học sinh trong ngay vào Đội TNTP Hồ Chí Minh qua giọng đọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "dựa vào từ ngữ, hình ảnh thơ và tranh ảnh minh họa, nhận biết được niềm vui, nỗi xúc động, sự đồng cảm của người chị trước tim em của mình được vào Đội. Bằng lời trò chuyện với người em, bài thơ nói lên cảm xúc của các bạn nhỏ trước sự kiện quan trọng…",
-              "requirement": "dựa vào từ ngữ, hình ảnh thơ và tranh ảnh minh họa, nhận biết được niềm vui, nỗi xúc động, sự đồng cảm của người chị trước tim em của mình được vào Đội. Bằng lời trò chuyện với người em, bài thơ nói lên cảm xúc của các bạn nhỏ trước sự kiện quan trọng ở lứa tuổi thiếu niên, nhi đồng."
+              "requirement": "dựa vào từ ngữ, hình ảnh thơ và tranh ảnh minh họa, nhận biết được niềm vui, nỗi xúc động, sự đồng cảm của người chị trước tim em của mình được vào Đội. Bằng lời trò chuyện với người em, bài thơ nói lên cảm xúc của các bạn nhỏ trước sự kiện quan trọng ở lứa tuổi thiếu niên, nhi đồng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc câu mở rộng ( các câu đố về đồ dụng học tập hoặc đồ vật ở trường), ghi phiếu đọc sách, chia sẻ với các bạn về câu đố mà em tìm được."
+              "name": "Đọc câu mở rộng ( các câu đố về đồ dụng học tập hoặc đồ vật ở trường), ghi phiếu đọc sách, chia sẻ với các bạn về câu đố mà em tìm được.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -365,7 +447,8 @@
           "name": "Tuần 9",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tuần 9."
+              "name": "Ôn tập và vận dụng nội dung: Tuần 9.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -378,19 +461,24 @@
           "name": "Bài 17: Ngưỡng cửa",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng và rõ ràng bài thơ Ngưỡng cửa; biết nghỉ ngơi ở chỗ ngắt nhịp thơ và giữa cá dòng thơ; bước đầu biết thể hiện cảm xúc của bạn nhỏ (nhân vật xưng “tôi” trong bài thơ ) qua giọng đọc."
+              "name": "Học sinh đọc đúng và rõ ràng bài thơ Ngưỡng cửa; biết nghỉ ngơi ở chỗ ngắt nhịp thơ và giữa cá dòng thơ; bước đầu biết thể hiện cảm xúc của bạn nhỏ (nhân vật xưng “tôi” trong bài thơ ) qua giọng đọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Dựa vào từ ngữ, hình ảnh thơ và tranh minh họa, nhận biết những kỉ niệm của bạn nhỏ gắn bó với ngưởng cửa, với những người thân yêu từ thuở ấu thơ đến lúc khôn lớn."
+              "name": "Dựa vào từ ngữ, hình ảnh thơ và tranh minh họa, nhận biết những kỉ niệm của bạn nhỏ gắn bó với ngưởng cửa, với những người thân yêu từ thuở ấu thơ đến lúc khôn lớn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe hiểu nội dung câu chuyện Sự tích nhà sàn , kể lại được từng đoạn câu chuyện theo tranh ( không bắt buộc kể đúng nguyên văn câu chuyện trong bài đọc)."
+              "name": "Nghe hiểu nội dung câu chuyện Sự tích nhà sàn , kể lại được từng đoạn câu chuyện theo tranh ( không bắt buộc kể đúng nguyên văn câu chuyện trong bài đọc).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hình thành và phát triển tình cảm yêu quý ngôi nhà của mình, những đồ vật thân quen trong ngôi nhà và những người thân trong gia đình. Biết chia sẻ với người thân về nội dung câu chuyện hoặc đọc cho người thân nghe bài thơ nói về mái ấm gia đình."
+              "name": "Hình thành và phát triển tình cảm yêu quý ngôi nhà của mình, những đồ vật thân quen trong ngôi nhà và những người thân trong gia đình. Biết chia sẻ với người thân về nội dung câu chuyện hoặc đọc cho người thân nghe bài thơ nói về mái ấm gia đình.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -399,16 +487,20 @@
           "knowledge": [
             {
               "name": "Đọc đúng, rõ ràng văn bản truyện Món quà đặc biệt. Bước đầu làm quen với văn bản đa phương thức, biết đọc phân biệt nội dung của câu chuyện và nội dung trong tấm thiệp; đọc diễn cảm đạon văn bộc lộ cảm xúc, biết nhấn vào từ ngữ thể hiện cảm xúc của nhậ…",
-              "requirement": "Đọc đúng, rõ ràng văn bản truyện Món quà đặc biệt. Bước đầu làm quen với văn bản đa phương thức, biết đọc phân biệt nội dung của câu chuyện và nội dung trong tấm thiệp; đọc diễn cảm đạon văn bộc lộ cảm xúc, biết nhấn vào từ ngữ thể hiện cảm xúc của nhận vật như băn khoăn, đăm chiêu, hồi hộp, ngạc nhiên...; đọc lời của nhân vật trong câu chuyện với ngữ điệu phù hợp."
+              "requirement": "Đọc đúng, rõ ràng văn bản truyện Món quà đặc biệt. Bước đầu làm quen với văn bản đa phương thức, biết đọc phân biệt nội dung của câu chuyện và nội dung trong tấm thiệp; đọc diễn cảm đạon văn bộc lộ cảm xúc, biết nhấn vào từ ngữ thể hiện cảm xúc của nhận vật như băn khoăn, đăm chiêu, hồi hộp, ngạc nhiên...; đọc lời của nhân vật trong câu chuyện với ngữ điệu phù hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung câu chuyện: nhận biết được tình cảm của con cái dành cho cha mẹ và ngược lại. Hiểu được điều tác giả muốn nói qua câu chuyện: Tình cảm yêu thương của những người than trong gia đình là rất quý giá."
+              "name": "Hiểu nội dung câu chuyện: nhận biết được tình cảm của con cái dành cho cha mẹ và ngược lại. Hiểu được điều tác giả muốn nói qua câu chuyện: Tình cảm yêu thương của những người than trong gia đình là rất quý giá.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tìm được từ chỉ đặc điểm trong đoan thơ. Nhận biết được câu khiến ( nêu được dấu hiệu nhận biết); đặt được câu khiến trong cá tình huống khác nhau."
+              "name": "Tìm được từ chỉ đặc điểm trong đoan thơ. Nhận biết được câu khiến ( nêu được dấu hiệu nhận biết); đặt được câu khiến trong cá tình huống khác nhau.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -421,22 +513,28 @@
           "name": "Bài 19: Khi cả nhà bé tí",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng và rõ ràng bài thơ “Khi cả nhà bé tí”, biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ."
+              "name": "Học sinh đọc đúng và rõ ràng bài thơ “Khi cả nhà bé tí”, biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện cảm xúc qua giọng đọc."
+              "name": "Bước đầu biết thể hiện cảm xúc qua giọng đọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được tình cảm, suy nghĩ ngộ nghĩnh của bạn nhỏ về ông bà, bố mẹ khi còn bé."
+              "name": "Nhận biết được tình cảm, suy nghĩ ngộ nghĩnh của bạn nhỏ về ông bà, bố mẹ khi còn bé.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được tình cảm của bạn nhỏ với người thân trong gia đình thông qua từ ngữ, hình ảnh miêu tả cử chỉ, hành động, lời nói, suy nghĩ của nhân vật."
+              "name": "Hiểu được tình cảm của bạn nhỏ với người thân trong gia đình thông qua từ ngữ, hình ảnh miêu tả cử chỉ, hành động, lời nói, suy nghĩ của nhân vật.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể về những việc em thích làm cùng với người thân."
+              "name": "Kể về những việc em thích làm cùng với người thân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -444,19 +542,24 @@
           "name": "Bài 20: Trò chuyện cùng mẹ",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài đọc “Trò chuyện cùng mẹ”."
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài đọc “Trò chuyện cùng mẹ”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc diễn cảm đoạn văn bộc lộ cảm xúc, đọc lời kể của các nhân vật với ngữ điệu phù hợp."
+              "name": "Đọc diễn cảm đoạn văn bộc lộ cảm xúc, đọc lời kể của các nhân vật với ngữ điệu phù hợp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung văn bản đọc: Câu chuyện kể về việc làm yêu thích là đọc sách và trò chuyện của ba mẹ con bạn Thư trước giờ đi ngủ. Qua đó, cảm nhận được tình cảm yêu thương, những buổi tối vui vẻ, dầm ấm của gia đình Thư."
+              "name": "Hiểu nội dung văn bản đọc: Câu chuyện kể về việc làm yêu thích là đọc sách và trò chuyện của ba mẹ con bạn Thư trước giờ đi ngủ. Qua đó, cảm nhận được tình cảm yêu thương, những buổi tối vui vẻ, dầm ấm của gia đình Thư.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc được bài về tình cảm của người thân trong gia đình và viết những thông tin về bài đọc vào phiếu đọc sách theo mẫu; chia sẻ về nhân vật yêu thích nhất trong bài đã đọc."
+              "name": "Đọc được bài về tình cảm của người thân trong gia đình và viết những thông tin về bài đọc vào phiếu đọc sách theo mẫu; chia sẻ về nhân vật yêu thích nhất trong bài đã đọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -469,17 +572,21 @@
           "name": "Bài 21: Tia nắng bé nhỏ",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Tia nắng bé nhỏ. Bước đầu nhận biết được tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Tia nắng bé nhỏ. Bước đầu nhận biết được tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian cụ thể. Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm và lời nói của nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Khi chúng ta biết yêu thương và quan tâm đế…",
-              "requirement": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian cụ thể. Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm và lời nói của nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Khi chúng ta biết yêu thương và quan tâm đến những người thân trong gia đình, thì người thân của chúng ta sẽ rất vui và hạnh phúc."
+              "requirement": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian cụ thể. Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm và lời nói của nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Khi chúng ta biết yêu thương và quan tâm đến những người thân trong gia đình, thì người thân của chúng ta sẽ rất vui và hạnh phúc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Dựa vào tranh minh hoạ, kể lại được câu chuyện Tia nắng bé nhỏ."
+              "name": "Dựa vào tranh minh hoạ, kể lại được câu chuyện Tia nắng bé nhỏ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -487,23 +594,29 @@
           "name": "Bài 22: Để cháu nắm tay ông",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài đọc Để cháu nắm tay ông . Bước đầu biết thay đổi giọng đọc cho phù hợp với nhân vật, từ lời người dẫn truyện đến giọng của người ông và người cháu."
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài đọc Để cháu nắm tay ông . Bước đầu biết thay đổi giọng đọc cho phù hợp với nhân vật, từ lời người dẫn truyện đến giọng của người ông và người cháu.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được nội dung và những chi tiết quan trọng trong câu chuyện: Trong một lần đi du lịch cùng ông ngoại, cô bé Dương bỗng nhận ra người ông thân yêu của mình đã già yếu, và trong lòng Dương, một tình cảm yêu thương vô bờ bến cũng trào dâng. Từ t…",
-              "requirement": "Nhận biết được nội dung và những chi tiết quan trọng trong câu chuyện: Trong một lần đi du lịch cùng ông ngoại, cô bé Dương bỗng nhận ra người ông thân yêu của mình đã già yếu, và trong lòng Dương, một tình cảm yêu thương vô bờ bến cũng trào dâng. Từ tình yêu ấy, Dương muốn mình sẽ là người chăm sóc và bảo vệ ông."
+              "requirement": "Nhận biết được nội dung và những chi tiết quan trọng trong câu chuyện: Trong một lần đi du lịch cùng ông ngoại, cô bé Dương bỗng nhận ra người ông thân yêu của mình đã già yếu, và trong lòng Dương, một tình cảm yêu thương vô bờ bến cũng trào dâng. Từ tình yêu ấy, Dương muốn mình sẽ là người chăm sóc và bảo vệ ông.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc thêm được một số văn bản về tình cảm giữa những người thân trong gia đình. Cũng có thể đọc bài Ông ngoại (Nguyễn Việt Bắc) có trong SGK. Hiểu được tinh thần chung của các bài đọc đó."
+              "name": "Đọc thêm được một số văn bản về tình cảm giữa những người thân trong gia đình. Cũng có thể đọc bài Ông ngoại (Nguyễn Việt Bắc) có trong SGK. Hiểu được tinh thần chung của các bài đọc đó.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết đúng chữ viết hoa I, K cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoa I, K."
+              "name": "Viết đúng chữ viết hoa I, K cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoa I, K.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc mở rộng theo yêu cầu."
+              "name": "Đọc mở rộng theo yêu cầu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -516,25 +629,32 @@
           "name": "Bài 23: Tôi yêu em tôi",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ bài thơ “Tôi yêu em tôi”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ bài thơ “Tôi yêu em tôi”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi giữa các dòng thơ; giọng đọc thể hiện cảm xúc của bạn nhỏ đối với em gái của mình."
+              "name": "Biết nghỉ hơi giữa các dòng thơ; giọng đọc thể hiện cảm xúc của bạn nhỏ đối với em gái của mình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS cảm nhận được vẻ đáng yêu của cô em gái qua cảm nhận của nhân vật “ Tôi” và tình cảm yêu quý nhau của hai em."
+              "name": "HS cảm nhận được vẻ đáng yêu của cô em gái qua cảm nhận của nhân vật “ Tôi” và tình cảm yêu quý nhau của hai em.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được nội dung bài thơ thể hiện tình cảm anh chị em trong nhà rất cảm động. Tình cảm anh chị em ruột thịt làm cho cuộc sống thêm đẹp, thêm vui."
+              "name": "Hiểu được nội dung bài thơ thể hiện tình cảm anh chị em trong nhà rất cảm động. Tình cảm anh chị em ruột thịt làm cho cuộc sống thêm đẹp, thêm vui.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu nội dung, ý nghĩa của các câu tục ngữ nói về mối quan hệ anh chị em trong nhà; biết kể những việc đã làm cùng anh, chị, em và nêu cảm nghĩ khi làm việc cùng anh, chị, em."
+              "name": "Hiểu nội dung, ý nghĩa của các câu tục ngữ nói về mối quan hệ anh chị em trong nhà; biết kể những việc đã làm cùng anh, chị, em và nêu cảm nghĩ khi làm việc cùng anh, chị, em.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói rõ ràng, tập trung vào mục đích nói và đề tài được nói tới."
+              "name": "Nói rõ ràng, tập trung vào mục đích nói và đề tài được nói tới.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ: có thái độ tự tin và có thói quen nhìn vào người nghe."
+              "name": "Phát triển năng lực ngôn ngữ: có thái độ tự tin và có thói quen nhìn vào người nghe.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -542,19 +662,24 @@
           "name": "Bài 24: Bạn nhỏ trong nhà",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng rõ ràng bài “Bạn nhỏ trong nhà”."
+              "name": "Học sinh đọc đúng rõ ràng bài “Bạn nhỏ trong nhà”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc diễn cảm câu, đoạn văn bộc lộ cảm xúc; đọc nhấn giọng ở những từ ngữ gợi tả."
+              "name": "Biết đọc diễn cảm câu, đoạn văn bộc lộ cảm xúc; đọc nhấn giọng ở những từ ngữ gợi tả.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Vật nuôi trong nhà là những người bạn của chúng ta. Tình cảm thân thiết, gắn bó giữa bạn nhỏ và chú chó Cúp. Qua đó khuyên các em biết yêu quý vật nuôi trong nhà."
+              "name": "Hiểu nội dung bài: Vật nuôi trong nhà là những người bạn của chúng ta. Tình cảm thân thiết, gắn bó giữa bạn nhỏ và chú chó Cúp. Qua đó khuyên các em biết yêu quý vật nuôi trong nhà.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc mở rộng vốn từ về những người bạn trong nhà. Viết được những thông tin về bài đọc vào phiếu đọc theo mẫu, chia sẻ về nội dung và chi tiết thú vị, cảm động."
+              "name": "Đọc mở rộng vốn từ về những người bạn trong nhà. Viết được những thông tin về bài đọc vào phiếu đọc theo mẫu, chia sẻ về nội dung và chi tiết thú vị, cảm động.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -567,25 +692,32 @@
           "name": "Bài 25: Những bậc đá chạm mây",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Những bậc đá chạm mây”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Những bậc đá chạm mây”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi ở chỗ có dấu câu, biết nhấn giọng ở những từ ngữ nói về những khó khăn gian khổ, những từ ngữ thể hiện sự cảm xúc, quyết tâm của nhân vật."
+              "name": "Biết nghỉ hơi ở chỗ có dấu câu, biết nhấn giọng ở những từ ngữ nói về những khó khăn gian khổ, những từ ngữ thể hiện sự cảm xúc, quyết tâm của nhân vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể."
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật."
+              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: Trong cuộc sống, có những người rất đáng trân trọng vì họ biết sống vì cộng đồng."
+              "name": "Hiểu nội dung bài: Trong cuộc sống, có những người rất đáng trân trọng vì họ biết sống vì cộng đồng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể lại được từng câu chuyện “Những bậc đá chạm mây” dựa theo tranh và lời gợi ý."
+              "name": "Kể lại được từng câu chuyện “Những bậc đá chạm mây” dựa theo tranh và lời gợi ý.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -593,28 +725,36 @@
           "name": "Bài 26: Đi tìm mặt trời",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Đi tìm mặt trời”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Đi tìm mặt trời”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi ở chỗ có dấu câu, biết nhấn giọng."
+              "name": "Biết nghỉ hơi ở chỗ có dấu câu, biết nhấn giọng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các sự việc gắn với thời gian, địa điểm cụ thể"
+              "name": "Nhận biết được các sự việc gắn với thời gian, địa điểm cụ thể",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể."
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật."
+              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: Trong cuộc sống, có những người rất đáng trân trọng vì họ biết sống vì cộng đồng."
+              "name": "Hiểu nội dung bài: Trong cuộc sống, có những người rất đáng trân trọng vì họ biết sống vì cộng đồng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết đúng chữ hoa L cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoa L."
+              "name": "Viết đúng chữ hoa L cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoa L.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -627,25 +767,32 @@
           "name": "Bài 27: Những chiếc áo ấm",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Những chiếc áo ấm”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Những chiếc áo ấm”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện ngữ điệu khi đọc lời nói của nhân vật trong câu chuyện, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện ngữ điệu khi đọc lời nói của nhân vật trong câu chuyện, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các nhân vật, hành động, việc làm, sự đóng góp phù hợp với khả năng của mỗi nhân vật vào công việc chung"
+              "name": "Nhận biết được các nhân vật, hành động, việc làm, sự đóng góp phù hợp với khả năng của mỗi nhân vật vào công việc chung",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu điều tác giả muốn nói qua các câu chuyện."
+              "name": "Hiểu điều tác giả muốn nói qua các câu chuyện.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu nội dung bài: Nếu tất cả chung sức, chung lòng sẽ làm được những việc lớn lao mà sức một người không thể làm được"
+              "name": "Hiểu nội dung bài: Nếu tất cả chung sức, chung lòng sẽ làm được những việc lớn lao mà sức một người không thể làm được",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói rõ ràng đóng góp ý kiến đúng với yêu cầu, biết đặt câu hỏi với bạn để hiểu đúng ý kiến của bạn"
+              "name": "Nói rõ ràng đóng góp ý kiến đúng với yêu cầu, biết đặt câu hỏi với bạn để hiểu đúng ý kiến của bạn",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -653,19 +800,24 @@
           "name": "Bài 28: Con đường của bé",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ bài thơ “Con đường của bé”bằng giọng vui vẻ, hồn nhiên của bạn nhỏ trong bài thơ khi khám phá ra được nghề nghiệp của những người xung quanh."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ bài thơ “Con đường của bé”bằng giọng vui vẻ, hồn nhiên của bạn nhỏ trong bài thơ khi khám phá ra được nghề nghiệp của những người xung quanh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ."
+              "name": "Biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu thể hiện cảm xúc qua giọng đọc."
+              "name": "Bước đầu thể hiện cảm xúc qua giọng đọc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: bài thơ viết về nghề nghiệp của chú phi công, chú hải quan, bác lái tàu hỏa, nghề của bố ( nghề xây dựng), của mẹ ( nghề nông) và việc làm hằng ngày của bé ( đi học )."
+              "name": "Hiểu nội dung bài: bài thơ viết về nghề nghiệp của chú phi công, chú hải quan, bác lái tàu hỏa, nghề của bố ( nghề xây dựng), của mẹ ( nghề nông) và việc làm hằng ngày của bé ( đi học ).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -678,22 +830,28 @@
           "name": "Bài 29: Ngôi nhà trong có",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Ngôi nhà trong cỏ”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Ngôi nhà trong cỏ”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật qua tình tiết trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật qua tình tiết trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể."
+              "name": "Nhận biết được các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật."
+              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Những người hàng xóm là những người bạn tốt của chúng ta. Chúng ta có thể học hỏi nhiều điều từ họ,đồng thời cùng họ làm những công việc chung để cuộc sống tốt đẹp hơn."
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Những người hàng xóm là những người bạn tốt của chúng ta. Chúng ta có thể học hỏi nhiều điều từ họ,đồng thời cùng họ làm những công việc chung để cuộc sống tốt đẹp hơn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -701,23 +859,29 @@
           "name": "Bài 30: Những ngọn hải đăng",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bài Những ngọn hải đăng"
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bài Những ngọn hải đăng",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi ở."
+              "name": "Biết nghỉ hơi ở.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu thể hiện cảm xúc qua giọng đọc."
+              "name": "Bước đầu thể hiện cảm xúc qua giọng đọc.",
+              "cognitiveLevel": null
             },
             {
               "name": "Hiểu nội dung bài: Cảm nhận được những khó khăn vất vả và tinh thần lao động quên mình của những người canh giữ hải đăng; nhận biết được những thông tin đáng chú ý trong bài đọc. Tìm nững ý chính của từng đoạntrong bài, nhận biết cách sắp xếp thông tin…",
-              "requirement": "Hiểu nội dung bài: Cảm nhận được những khó khăn vất vả và tinh thần lao động quên mình của những người canh giữ hải đăng; nhận biết được những thông tin đáng chú ý trong bài đọc. Tìm nững ý chính của từng đoạntrong bài, nhận biết cách sắp xếp thông tin trong văn bản"
+              "requirement": "Hiểu nội dung bài: Cảm nhận được những khó khăn vất vả và tinh thần lao động quên mình của những người canh giữ hải đăng; nhận biết được những thông tin đáng chú ý trong bài đọc. Tìm nững ý chính của từng đoạntrong bài, nhận biết cách sắp xếp thông tin trong văn bản",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết đúng chữ viết hoa M, N cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoaM,N."
+              "name": "Viết đúng chữ viết hoa M, N cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoaM,N.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -730,20 +894,25 @@
           "name": "Bài 31: Người làm đò chơi",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Người làm đồ chơi. Bước đầu tiên biết đọc VB với giọng đọc thể hiện được tâm trạng, cảm xúc của nhân vật, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Người làm đồ chơi. Bước đầu tiên biết đọc VB với giọng đọc thể hiện được tâm trạng, cảm xúc của nhân vật, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể. Hiểu suy nghĩ, cảm xúc của nhận vật, nêu được đặc điểm của các nhân vật trong câu chuyện dựa vào hành động, việc làm của nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Bác Nh…",
-              "requirement": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể. Hiểu suy nghĩ, cảm xúc của nhận vật, nêu được đặc điểm của các nhân vật trong câu chuyện dựa vào hành động, việc làm của nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Bác Nhân, người chuyện làm đồ chơi cho trẻ em, là một người đáng trân trọng vì bác yêu nghề, yêu các bạn nhỏ. Những người như bác Nhân sẽ góp phần giữ gìn văn hóa dân tộc thông qua việc giữ gìn một loại đồ chơi dan gian cho tre em – tò he. Câu chuyện còn nói về tấm lòng đáng trân trọng nhất của một bạn nhỏ; tìm mọi cách để làm cho người mình yêu quý được vui vẻ và hạnh phúc."
+              "requirement": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể. Hiểu suy nghĩ, cảm xúc của nhận vật, nêu được đặc điểm của các nhân vật trong câu chuyện dựa vào hành động, việc làm của nhân vật. Hiểu điều tác giả muốn nói qua câu chuyện: Bác Nhân, người chuyện làm đồ chơi cho trẻ em, là một người đáng trân trọng vì bác yêu nghề, yêu các bạn nhỏ. Những người như bác Nhân sẽ góp phần giữ gìn văn hóa dân tộc thông qua việc giữ gìn một loại đồ chơi dan gian cho tre em – tò he. Câu chuyện còn nói về tấm lòng đáng trân trọng nhất của một bạn nhỏ; tìm mọi cách để làm cho người mình yêu quý được vui vẻ và hạnh phúc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Kể lại được câu chuyện Người làm đồ chơi."
+              "name": "Kể lại được câu chuyện Người làm đồ chơi.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu và có tình cảm trân trọng với nghề nặn tò he cũng như những nghề nghiệp khác nhau trong cuộc sống, biết quan tâm tới những người xung quanh."
+              "name": "Hiểu và có tình cảm trân trọng với nghề nặn tò he cũng như những nghề nghiệp khác nhau trong cuộc sống, biết quan tâm tới những người xung quanh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -751,28 +920,36 @@
           "name": "Bài 32: Cây bút thần",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng rõ ràng câu chuyện “Cây bút thần”."
+              "name": "Học sinh đọc đúng rõ ràng câu chuyện “Cây bút thần”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết thể hiện ngữ điệu khi đọc lời nói của nhân vật trong câu chuyện. Biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Biết thể hiện ngữ điệu khi đọc lời nói của nhân vật trong câu chuyện. Biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết kết hợp đọc chữ và xem tranh để hiểu các tình tiết, sự việc câu chuyện. Nêu được nhận về nhân vật dựa vào hành động, việc làm của nhân vật."
+              "name": "Biết kết hợp đọc chữ và xem tranh để hiểu các tình tiết, sự việc câu chuyện. Nêu được nhận về nhân vật dựa vào hành động, việc làm của nhân vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chia sẻ với bạn nội dung bài đọc mở rộng( viết về những người làm việc thàm lặng, có ích cho xã hội). Biết ghi chép nhưng thông tin cơ bản về bài học."
+              "name": "Chia sẻ với bạn nội dung bài đọc mở rộng( viết về những người làm việc thàm lặng, có ích cho xã hội). Biết ghi chép nhưng thông tin cơ bản về bài học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mở rộng vốn từ về thành thị và nông thôn, nhận biết các sự vật được so sánh trong câu văn. Biết đặt câu có hình ảnh so sánh."
+              "name": "Mở rộng vốn từ về thành thị và nông thôn, nhận biết các sự vật được so sánh trong câu văn. Biết đặt câu có hình ảnh so sánh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được bức thư theo hướng dẫn"
+              "name": "Viết được bức thư theo hướng dẫn",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết bày tỏ sự cảm mến với những người có hành động cao đẹp, sẵn sàng giúp đỡ người có hoàn cảnh khó khăn."
+              "name": "Biết bày tỏ sự cảm mến với những người có hành động cao đẹp, sẵn sàng giúp đỡ người có hoàn cảnh khó khăn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -785,25 +962,32 @@
           "name": "Ôn tập và đánh giá cuối học kì I",
           "knowledge": [
             {
-              "name": "Đọc đúng từ, câu, đoạn, bài theo yêu cầu."
+              "name": "Đọc đúng từ, câu, đoạn, bài theo yêu cầu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết đọc diễn cảm các bài văn miêu tả, câu chuyện, bài thơ với ngữ điệu phù hợp."
+              "name": "Bước đầu biết đọc diễn cảm các bài văn miêu tả, câu chuyện, bài thơ với ngữ điệu phù hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tốc độ đọc khoảng 70-80 tiếng/phút. Biết nghỉ hơi ở chõ có dấu câu hoặc chỗ ngắt nhịp thơ."
+              "name": "Tốc độ đọc khoảng 70-80 tiếng/phút. Biết nghỉ hơi ở chõ có dấu câu hoặc chỗ ngắt nhịp thơ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài đọc (nhận biết được chi tiết và nội dung chính, nội dung hàm ẩn của văn bản và những suy luận đơn giản), tìm được ý chính của từng đoạn văn, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý."
+              "name": "Hiểu nội dung bài đọc (nhận biết được chi tiết và nội dung chính, nội dung hàm ẩn của văn bản và những suy luận đơn giản), tìm được ý chính của từng đoạn văn, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được các từ ngữ miêu tả điệu bộ, hành động của nhân vật, nhận biết đc các trình tự của sự việc dựa vào hướng dẫn hoặc gợi ý."
+              "name": "Nhận biết được các từ ngữ miêu tả điệu bộ, hành động của nhân vật, nhận biết đc các trình tự của sự việc dựa vào hướng dẫn hoặc gợi ý.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Miêu tả, nhận xét được về hình dáng, điệu bộ, hành động của nhân vật qua hình ảnh, tranh minh họa."
+              "name": "Miêu tả, nhận xét được về hình dáng, điệu bộ, hành động của nhân vật qua hình ảnh, tranh minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -816,19 +1000,24 @@
           "name": "Bài 1: Bầu trời",
           "knowledge": [
             {
-              "name": "Đọc đúng, rõ ràng bài “Bầu trời” , ngữ liệu phù hợp với cảnh thiên nhiên sinh động; biết ngắt, nghỉ hơi sau dấu câu."
+              "name": "Đọc đúng, rõ ràng bài “Bầu trời” , ngữ liệu phù hợp với cảnh thiên nhiên sinh động; biết ngắt, nghỉ hơi sau dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số thông tin về bầu trời: những sự vật có trên bầu trời, màu sắc, tầm quan trọng của bầu trời đối với muôn vật."
+              "name": "Nhận biết được một số thông tin về bầu trời: những sự vật có trên bầu trời, màu sắc, tầm quan trọng của bầu trời đối với muôn vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Bài văn nói về vẻ đẹp và vai trò của bầu trời đối với cuộc sống của muôn loài trên Trái Đất."
+              "name": "Hiểu nội dung bài: Bài văn nói về vẻ đẹp và vai trò của bầu trời đối với cuộc sống của muôn loài trên Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói được những hiểu biết, cảm nhận của bản thân về bầu trời."
+              "name": "Nói được những hiểu biết, cảm nhận của bản thân về bầu trời.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học."
+              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -836,19 +1025,24 @@
           "name": "Bài 2: Mưa",
           "knowledge": [
             {
-              "name": "Đọc đúng, rõ ràng bài thơ Mưa, ngữ điệu phù hợp với cảnh thiên nhiên sinh động. Bước đầu biết đọc diễn cảm bài thơ, biết nghỉ hơi sau mỗi dòng hơ, đoạn thơ."
+              "name": "Đọc đúng, rõ ràng bài thơ Mưa, ngữ điệu phù hợp với cảnh thiên nhiên sinh động. Bước đầu biết đọc diễn cảm bài thơ, biết nghỉ hơi sau mỗi dòng hơ, đoạn thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số hình ảnh thơ về thế giới tự nhiên như: mặt trời, cây lá, sấm chớp,…; về con người: cảnh gia đình bình dị, ấm áp. Hiểu được nội dung bài thơ dựa vào các chi tiết hình ảnh."
+              "name": "Nhận biết được một số hình ảnh thơ về thế giới tự nhiên như: mặt trời, cây lá, sấm chớp,…; về con người: cảnh gia đình bình dị, ấm áp. Hiểu được nội dung bài thơ dựa vào các chi tiết hình ảnh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được nội dung bài: Tả cảnh trời mưa và khung cảnh sinh hoạt ấm cúng của gia đình trong cơn mưa thể hiện tình yêu thiên nhiên, yêu cuộc sống gia đình của tác giả."
+              "name": "Hiểu được nội dung bài: Tả cảnh trời mưa và khung cảnh sinh hoạt ấm cúng của gia đình trong cơn mưa thể hiện tình yêu thiên nhiên, yêu cuộc sống gia đình của tác giả.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Ôn lại chữ hoa O, Ô, Ơ cỡ nhỏ, thông qua viết ứng dụng (tên riêng và câu)."
+              "name": "Ôn lại chữ hoa O, Ô, Ơ cỡ nhỏ, thông qua viết ứng dụng (tên riêng và câu).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học (có khả năng quan sát các sự vật xung quanh); có tình yêu với thiên nhiên."
+              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học (có khả năng quan sát các sự vật xung quanh); có tình yêu với thiên nhiên.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -861,19 +1055,24 @@
           "name": "Bài 3: Cóc kiện trời",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng, rõ ràng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Cóc kiện trời”, ngữ điệu phù hợp với lời nói của mỗi nhân vật; biết nghỉ hơi sau mỗi dấu câu."
+              "name": "Học sinh đọc đúng, rõ ràng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Cóc kiện trời”, ngữ điệu phù hợp với lời nói của mỗi nhân vật; biết nghỉ hơi sau mỗi dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các sự việc diễn ra trong câu chuyện. Hiểu được đặc điểm của nhân vật dựa vào hành động, lời nói."
+              "name": "Nhận biết được các sự việc diễn ra trong câu chuyện. Hiểu được đặc điểm của nhân vật dựa vào hành động, lời nói.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Giải thích vì sao hễ cóc nghiến răng thì trời đổ mưa."
+              "name": "Hiểu nội dung bài: Giải thích vì sao hễ cóc nghiến răng thì trời đổ mưa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Dựa vào tranh minh họa kể lại được câu chuyện Cóc kiện trời."
+              "name": "Dựa vào tranh minh họa kể lại được câu chuyện Cóc kiện trời.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -881,22 +1080,28 @@
           "name": "Bài 4: Những cái tên đáng yêu",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng rõ ràng câu chuyện “Những cái tên đáng yêu”; ngữ điệu phù hợp với lời nói của mỗi nhân vật."
+              "name": "Học sinh đọc đúng rõ ràng câu chuyện “Những cái tên đáng yêu”; ngữ điệu phù hợp với lời nói của mỗi nhân vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi sau mỗi câu."
+              "name": "Biết nghỉ hơi sau mỗi câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được trình tự các sự việc, hành động gắn với thời gian, địa điểm, nhân vật cụ thể; biết nhận xét về hình dáng, cử chỉ, điệu bộ của nhân vật."
+              "name": "Nhận biết được trình tự các sự việc, hành động gắn với thời gian, địa điểm, nhân vật cụ thể; biết nhận xét về hình dáng, cử chỉ, điệu bộ của nhân vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Mỗi sự vật đều có thể được mọi người gọi bằng những cái tên khác nhau, tùy theo cách cảm nhận riêng của từng người."
+              "name": "Hiểu nội dung bài: Mỗi sự vật đều có thể được mọi người gọi bằng những cái tên khác nhau, tùy theo cách cảm nhận riêng của từng người.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc mở rộng theo yêu cầu về hiện tượng tự nhiên và viết phiếu đọc sách theo mẫu."
+              "name": "Đọc mở rộng theo yêu cầu về hiện tượng tự nhiên và viết phiếu đọc sách theo mẫu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -909,25 +1114,32 @@
           "name": "Bài 5: Ngày hội rừng xanh",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ bài thơ “Ngày hội rừng xanh”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ bài thơ “Ngày hội rừng xanh”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được những sự vật nào đã tham gia vào ngày hội."
+              "name": "Nhận biết được những sự vật nào đã tham gia vào ngày hội.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được sự vui nhộn của ngày hội rừng xanh."
+              "name": "Hiểu được sự vui nhộn của ngày hội rừng xanh.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu điều tác giả muốn nói qua bài thơ: Thiên nhiên xung quanh chúng ta là một thế giới vô cùng kì thú và hấp dẫn."
+              "name": "Hiểu điều tác giả muốn nói qua bài thơ: Thiên nhiên xung quanh chúng ta là một thế giới vô cùng kì thú và hấp dẫn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói được những hiểu biết về rừng ( Qua phim ảnh, sách, báo)"
+              "name": "Nói được những hiểu biết về rừng ( Qua phim ảnh, sách, báo)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -935,25 +1147,32 @@
           "name": "Bài 6: Cây gạo",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản “Cây gạo”."
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản “Cây gạo”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện ngữ điệu khi đọc bài văn miêu tả, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện ngữ điệu khi đọc bài văn miêu tả, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Nhận biết được vẻ đẹp rực rỡ của cây gạo, không khí tưng bừng trên cây gạo khi mùa xuân về; vẻ đẹp trầm tư của cây gạo khi hết màu hoa."
+              "name": "Hiểu nội dung bài: Nhận biết được vẻ đẹp rực rỡ của cây gạo, không khí tưng bừng trên cây gạo khi mùa xuân về; vẻ đẹp trầm tư của cây gạo khi hết màu hoa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được suy nghĩ , cảm xúc, sự gắn bó của tác giả với cây gạo ở những thời điểm khác nhau."
+              "name": "Hiểu được suy nghĩ , cảm xúc, sự gắn bó của tác giả với cây gạo ở những thời điểm khác nhau.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu nội dung bài: Hiểu được điều tác giả muốn nói qua văn bản: Cây gạo là biểu tượng đẹp của làng quê."
+              "name": "Hiểu nội dung bài: Hiểu được điều tác giả muốn nói qua văn bản: Cây gạo là biểu tượng đẹp của làng quê.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Ôn lại chữ viết hoa P,Q thông qua viết ứng dụng."
+              "name": "Ôn lại chữ viết hoa P,Q thông qua viết ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -966,22 +1185,28 @@
           "name": "Bài 7: Mặt trời xanh của tôi",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Mặt trời xanh của tôi”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Mặt trời xanh của tôi”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được vẻ đẹp của cây cọ, lá cọ, hoa cọ. Hiểu được vẻ đẹp của rừng cọ qua cảm nhận của tác giả bằng các giác quan khác nhau. Hiểu được điều tác giả muốn nói qua bài thơ: Mỗi loài cây xung quanh chúng ta, có một vẻ đẹp riêng, sức hấp dẫn riêng."
+              "name": "Nhận biết được vẻ đẹp của cây cọ, lá cọ, hoa cọ. Hiểu được vẻ đẹp của rừng cọ qua cảm nhận của tác giả bằng các giác quan khác nhau. Hiểu được điều tác giả muốn nói qua bài thơ: Mỗi loài cây xung quanh chúng ta, có một vẻ đẹp riêng, sức hấp dẫn riêng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe hiểu câu chuyện: “Sự tích hoa mào gà”, kể lại được từng đoạn câu chuyện dựa vào tranh ( không bắt buộc kể đúng nguyên văn theo lời giáo viên kể)."
+              "name": "Nghe hiểu câu chuyện: “Sự tích hoa mào gà”, kể lại được từng đoạn câu chuyện dựa vào tranh ( không bắt buộc kể đúng nguyên văn theo lời giáo viên kể).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bồi dưỡng tình yêu cây cối, sự hứng thú của học sinh khi khám phá thế giới cây cối đa dạng và phong phú."
+              "name": "Bồi dưỡng tình yêu cây cối, sự hứng thú của học sinh khi khám phá thế giới cây cối đa dạng và phong phú.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -989,19 +1214,24 @@
           "name": "Bài 8: Bầy voi rừng trường sơn",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng các âm dễ lẫn do ảnh hưởng của phát âm địa phương, đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản Bầy voi rừng Trường Sơn . Bước đầu biết nhấn giọng các từ ngữ gợi tả, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Học sinh đọc đúng các âm dễ lẫn do ảnh hưởng của phát âm địa phương, đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản Bầy voi rừng Trường Sơn . Bước đầu biết nhấn giọng các từ ngữ gợi tả, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được bài văn nói về bầy voi rừng Trường Sơn. Hiểu biết về môi trường sống, những hoạt động thường ngày, đặc điểm của loài voi."
+              "name": "Nhận biết được bài văn nói về bầy voi rừng Trường Sơn. Hiểu biết về môi trường sống, những hoạt động thường ngày, đặc điểm của loài voi.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc mở rộng theo yêu cầu (tự tìm được câu chuyện, bài thơ, bài văn,... nói về cây cối. Muông thú, biết ghi chép các thông tin chính của bài đọc vào phiếu đọc sách. Chia sẻ với các bạn những thông tin trong bài đã đọc)"
+              "name": "Đọc mở rộng theo yêu cầu (tự tìm được câu chuyện, bài thơ, bài văn,... nói về cây cối. Muông thú, biết ghi chép các thông tin chính của bài đọc vào phiếu đọc sách. Chia sẻ với các bạn những thông tin trong bài đã đọc)",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Hiểu biết về thế giới thiên nhiên, từ đó biết yêu quý, bảo về các laoif thú, bảo vệ môi trường sống của chúng. Chia sẻ với người thân những hiểu biết về thế giới thiên nhiên."
+              "name": "Hiểu biết về thế giới thiên nhiên, từ đó biết yêu quý, bảo về các laoif thú, bảo vệ môi trường sống của chúng. Chia sẻ với người thân những hiểu biết về thế giới thiên nhiên.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1014,16 +1244,20 @@
           "name": "Bài 1: Lời kêu gọi toàn dân tập thể dục",
           "knowledge": [
             {
-              "name": "Đọc đúng, rõ ràng bài Lời kêu gọi toàn dân tập thể dục."
+              "name": "Đọc đúng, rõ ràng bài Lời kêu gọi toàn dân tập thể dục.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được nội dung văn bản; hiểu được điều tác giả muốn nói qua VB; muốn xây dựng được đất nước giàu mạnh thì mỗi người dân cần phải mạnh khỏe. Tập thể dục là cách nâng cao sức khỏe."
+              "name": "Hiểu được nội dung văn bản; hiểu được điều tác giả muốn nói qua VB; muốn xây dựng được đất nước giàu mạnh thì mỗi người dân cần phải mạnh khỏe. Tập thể dục là cách nâng cao sức khỏe.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hình thành phẩm chất biết giao tiếp phù hợp với ngữ cảnh."
+              "name": "Hình thành phẩm chất biết giao tiếp phù hợp với ngữ cảnh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1031,20 +1265,25 @@
           "name": "Bài 2: Quả hồng của thỏ con",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Quả hồng của thỏ con. Bước đầu biết thể hiện tâm trạng, cảm xúc của các nhân vật (thỏ con và đàn chim) trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Quả hồng của thỏ con. Bước đầu biết thể hiện tâm trạng, cảm xúc của các nhân vật (thỏ con và đàn chim) trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được trình tự các sự việc; suy nghĩ và hành động của từng nhân vật cụ thể. Hiểu được tình cảm yêu thương chân thành mà các nhân vật đã dành cho nhau. Hiểu bài học được gửi gắm qua câu chuyện: Nếu dành yêu thương, dành điều tốt đẹp cho người k…",
-              "requirement": "Nhận biết được trình tự các sự việc; suy nghĩ và hành động của từng nhân vật cụ thể. Hiểu được tình cảm yêu thương chân thành mà các nhân vật đã dành cho nhau. Hiểu bài học được gửi gắm qua câu chuyện: Nếu dành yêu thương, dành điều tốt đẹp cho người khác, chúng ta cũng sẽ nhận lại được yêu thương cùng những điều tốt đẹp"
+              "requirement": "Nhận biết được trình tự các sự việc; suy nghĩ và hành động của từng nhân vật cụ thể. Hiểu được tình cảm yêu thương chân thành mà các nhân vật đã dành cho nhau. Hiểu bài học được gửi gắm qua câu chuyện: Nếu dành yêu thương, dành điều tốt đẹp cho người khác, chúng ta cũng sẽ nhận lại được yêu thương cùng những điều tốt đẹp",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Từ câu chuyện Quả hồng của thỏ con, phát triển phẩm chất nhân ái: biết làm những việc tốt, biết yêu thương, giúp đỡ người khác."
+              "name": "Từ câu chuyện Quả hồng của thỏ con, phát triển phẩm chất nhân ái: biết làm những việc tốt, biết yêu thương, giúp đỡ người khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn chữ viết hoa R, S ( thông qua viết tên riêng- Ghềnh Ráng và câu ứng dụng – Về thăm Bình Định quê ta/ Không quên Ghềnh Ráng, Tiên Sa hữu tình.)."
+              "name": "Ôn chữ viết hoa R, S ( thông qua viết tên riêng- Ghềnh Ráng và câu ứng dụng – Về thăm Bình Định quê ta/ Không quên Ghềnh Ráng, Tiên Sa hữu tình.).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1057,25 +1296,32 @@
           "name": "Bài 11: Chuyện bên cửa sổ",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Chuyện bên cửa sổ”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Chuyện bên cửa sổ”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết đọc đúng lời nhân vật, nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết đọc đúng lời nhân vật, nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được trình tự các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể."
+              "name": "Nhận biết được trình tự các sự việc xảy ra trong câu chuyện gắn với thời gian, địa điểm cụ thể.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu việc làm suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật."
+              "name": "Hiểu việc làm suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: Hiểu điều tác giả muốn nói qua câu chuyện: Nếu bạn yêu quý thiên nhiên thì thiên nhiên cũng sẽ yêu quý bạn."
+              "name": "Hiểu nội dung bài: Hiểu điều tác giả muốn nói qua câu chuyện: Nếu bạn yêu quý thiên nhiên thì thiên nhiên cũng sẽ yêu quý bạn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói được những điều đáng nhớ về cách ứng xử đối với thiên nhiên, đối với loài vật."
+              "name": "Nói được những điều đáng nhớ về cách ứng xử đối với thiên nhiên, đối với loài vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1083,23 +1329,29 @@
           "name": "Bài 12: Tay trái và tay phải",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu đoạn và và toàn bộ câu chuện “ Tay trái và tay phải”."
+              "name": "Học sinh đọc đúng từ ngữ, câu đoạn và và toàn bộ câu chuện “ Tay trái và tay phải”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu thể hiện tâm trạng, cảm xúc của nhân vật (tay phải) trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu thể hiện tâm trạng, cảm xúc của nhân vật (tay phải) trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được cảm nghĩ và hành động của nhân vật qua từ ngữ, câu trong bài đọc"
+              "name": "Nhận biết được cảm nghĩ và hành động của nhân vật qua từ ngữ, câu trong bài đọc",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Hiểu được nội dung hàm ẩn của văn bản: Nói về sự gắn bó giữa tay trái với tay phải là để nói về sự gắn bó giữa người với người. Hiểu được điều tác giả muốn nói qua câu chuyện: Trong mọi công việc, chúng ta cần hợp tác với nhau để cùng tạo nên kết quả t…",
-              "requirement": "Hiểu được nội dung hàm ẩn của văn bản: Nói về sự gắn bó giữa tay trái với tay phải là để nói về sự gắn bó giữa người với người. Hiểu được điều tác giả muốn nói qua câu chuyện: Trong mọi công việc, chúng ta cần hợp tác với nhau để cùng tạo nên kết quả tốt đẹp."
+              "requirement": "Hiểu được nội dung hàm ẩn của văn bản: Nói về sự gắn bó giữa tay trái với tay phải là để nói về sự gắn bó giữa người với người. Hiểu được điều tác giả muốn nói qua câu chuyện: Trong mọi công việc, chúng ta cần hợp tác với nhau để cùng tạo nên kết quả tốt đẹp.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc mở rộng theo yêu cầu (đọc câu chuyện, bài thơ về một việc làm tốt và viết vào phiếu đọc sách theo mẫu)"
+              "name": "Đọc mở rộng theo yêu cầu (đọc câu chuyện, bài thơ về một việc làm tốt và viết vào phiếu đọc sách theo mẫu)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1112,25 +1364,32 @@
           "name": "Bài 13: Mèo đi câu cá",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ khó, biết đọc bài thơ Mèo đi câu cá của Thái Hoàng Linh( ngắt nghỉ, nhấn giọng phù hợp)"
+              "name": "Học sinh đọc đúng từ khó, biết đọc bài thơ Mèo đi câu cá của Thái Hoàng Linh( ngắt nghỉ, nhấn giọng phù hợp)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được diễn biến sự việc cùng suy nghĩ của các nhân vật trong bài thơ tự sự Mèo đi câu cá."
+              "name": "Nắm được diễn biến sự việc cùng suy nghĩ của các nhân vật trong bài thơ tự sự Mèo đi câu cá.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu điều tác giả muốn nói qua câu chuyện anh em mèo trắng đi câu."
+              "name": "Hiểu điều tác giả muốn nói qua câu chuyện anh em mèo trắng đi câu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu nội dung bài: Trong hoạt động tập thể, chúng ta phải tích cực tham gia, không được dựa dẫm vào người khác. Chỉ như thế, công việc mới có kết quả tốt đẹp."
+              "name": "Hiểu nội dung bài: Trong hoạt động tập thể, chúng ta phải tích cực tham gia, không được dựa dẫm vào người khác. Chỉ như thế, công việc mới có kết quả tốt đẹp.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói và nghe theo chủ điểm Cùng vui làm việc, tìm ra những điểm lưu ý khi muốn làm việc nhóm hiệu quả."
+              "name": "Nói và nghe theo chủ điểm Cùng vui làm việc, tìm ra những điểm lưu ý khi muốn làm việc nhóm hiệu quả.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kể với người thân về một việc cùng làm với các bạn và cảm thấy rất vui"
+              "name": "Kể với người thân về một việc cùng làm với các bạn và cảm thấy rất vui",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1138,37 +1397,48 @@
           "name": "Bài 14: Học nghề",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng các âm dễ lẫn do ảnh hưởng của phát âm địa phương"
+              "name": "Học sinh đọc đúng các âm dễ lẫn do ảnh hưởng của phát âm địa phương",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc đưng từ ngữ, câu, đoạn và toàn bộ câu chuyện Học nghề."
+              "name": "Đọc đưng từ ngữ, câu, đoạn và toàn bộ câu chuyện Học nghề.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc biết thay đổi giọng đọc trong lời nói của các nhân vật"
+              "name": "Bước đầu thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc biết thay đổi giọng đọc trong lời nói của các nhân vật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật, nêu được ước mơ của nhân vật những việc cần làm để thực hiện ước mơ đó."
+              "name": "Hiểu suy nghĩ, cảm xúc của nhân vật, nêu được ước mơ của nhân vật những việc cần làm để thực hiện ước mơ đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Để thực hiện ước mơ của mình cần làm tốt những việc nhỏ nhất."
+              "name": "Hiểu nội dung bài: Để thực hiện ước mơ của mình cần làm tốt những việc nhỏ nhất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tự tìm được câu chuyện, bài văn, bài thơ,.. về một người yêu nghề, say mê với công việc hoặc một bài học về cách ứng xử với những người xung quanh."
+              "name": "Tự tìm được câu chuyện, bài văn, bài thơ,.. về một người yêu nghề, say mê với công việc hoặc một bài học về cách ứng xử với những người xung quanh.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn lại chữ viết hoa T, U, Ư thông qua viết ứng dụng ( tên riêng và câu)"
+              "name": "Ôn lại chữ viết hoa T, U, Ư thông qua viết ứng dụng ( tên riêng và câu)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu để học nghề, giỏi nghề mình đã lựa chọn thì cần phải làm những gì."
+              "name": "Hiểu để học nghề, giỏi nghề mình đã lựa chọn thì cần phải làm những gì.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chia sẻ với người thân những ước mơ, mong muốn của mình sau này được làm nghề gì."
+              "name": "Chia sẻ với người thân những ước mơ, mong muốn của mình sau này được làm nghề gì.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1181,22 +1451,28 @@
           "name": "Bài 15: Ngày như thế nào là đẹp?",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Ngày như thế nào là đẹp?”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Ngày như thế nào là đẹp?”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết đọc lời đối thoại của các nhân vật phù hợp với ngữ điệu, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết đọc lời đối thoại của các nhân vật phù hợp với ngữ điệu, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được những suy nghĩ khác nhau của châu chấu, giun đất, kiến về ngày đẹp là ngày như thế nào."
+              "name": "Nhận biết được những suy nghĩ khác nhau của châu chấu, giun đất, kiến về ngày đẹp là ngày như thế nào.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được ý nghĩa câu chuyện dựa vào nội dung và tranh min h hạ câu chuyện: Ngày đẹp là ngày mỗi người làm được nhiều việc tốt."
+              "name": "Hiểu được ý nghĩa câu chuyện dựa vào nội dung và tranh min h hạ câu chuyện: Ngày đẹp là ngày mỗi người làm được nhiều việc tốt.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể lại được từng đoạn của câu chuyện Ngày như thế nào là đẹp?"
+              "name": "Kể lại được từng đoạn của câu chuyện Ngày như thế nào là đẹp?",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1204,22 +1480,28 @@
           "name": "Bài 16: A lô, tớ đây",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng rõ ràng câu chuyện “A lô, tớ đây”."
+              "name": "Học sinh đọc đúng rõ ràng câu chuyện “A lô, tớ đây”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết ngắt nghỉ đúng dấu câu."
+              "name": "Biết ngắt nghỉ đúng dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu phân biệt được lời của các nhân vật và lời người kể chuyện."
+              "name": "Bước đầu phân biệt được lời của các nhân vật và lời người kể chuyện.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu nội dung bài và những điều tác giả muốn nói qua bài đọc: Trong giao tiếp cần chú ý cách nói năng sao cho phù hợp, không làm ảnh hưởng đến những người xung quanh."
+              "name": "Hiểu nội dung bài và những điều tác giả muốn nói qua bài đọc: Trong giao tiếp cần chú ý cách nói năng sao cho phù hợp, không làm ảnh hưởng đến những người xung quanh.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc mở rộng theo yêu cầu(đọc câu chuyện, bài văn, bài thơ...về bài học ứng xử, cách giao tiếp với những người xung quanh)"
+              "name": "Đọc mở rộng theo yêu cầu(đọc câu chuyện, bài văn, bài thơ...về bài học ứng xử, cách giao tiếp với những người xung quanh)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1232,19 +1514,24 @@
           "name": "Ôn tập giữa học kì II",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng các từ,câu, đọc to rõ ràng câu chuyện, bài thơ, bài văn đã học ( từ tuần 19 đến tuần 26), tốc độ đọc khoảng 70-80 tiếng trong 1 phút."
+              "name": "Học sinh đọc đúng các từ,câu, đọc to rõ ràng câu chuyện, bài thơ, bài văn đã học ( từ tuần 19 đến tuần 26), tốc độ đọc khoảng 70-80 tiếng trong 1 phút.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc diễn cảm lời của nhân vật trong bài học; biết nghỉ hơi ở chỗ có dấu câu họặc chỗ ngắt nhịp thơ."
+              "name": "Biết đọc diễn cảm lời của nhân vật trong bài học; biết nghỉ hơi ở chỗ có dấu câu họặc chỗ ngắt nhịp thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc theo ngữ điệu phù hợp với vai được phân trong những đoạn đối thoại có hai hoặc ba nhân vật. Thuộc được 1 số đoạn thơ đã học."
+              "name": "Biết đọc theo ngữ điệu phù hợp với vai được phân trong những đoạn đối thoại có hai hoặc ba nhân vật. Thuộc được 1 số đoạn thơ đã học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài đọc. Biết bày tỏ suy nghĩ, tình cảm về nhân vật trong tác phẩm."
+              "name": "Hiểu nội dung bài đọc. Biết bày tỏ suy nghĩ, tình cảm về nhân vật trong tác phẩm.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1257,22 +1544,28 @@
           "name": "Bài 17: Đất nước là gì",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng và rõ ràng bài thơ Đất nước là gì? ( Huỳnh Mai Liên)."
+              "name": "Học sinh đọc đúng và rõ ràng bài thơ Đất nước là gì? ( Huỳnh Mai Liên).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ."
+              "name": "Biết nghỉ hơi ở chỗ ngắt nhịp thơ và giữa các dòng thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu thể hiện cảm xúc của bạn nhỏ ( nhân vật xưng “ con”trong bài thơ) qua giọng đọc."
+              "name": "Bước đầu thể hiện cảm xúc của bạn nhỏ ( nhân vật xưng “ con”trong bài thơ) qua giọng đọc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Dựa vào từ ngữ, hình ảnh thơ và tranh ảnh minh họa, hiểu được ý nghĩa hàm ẩn của câu thơ, khổ thơ, bài thơ với những suy luận đơn giản. Hiểu điều tác giả muốn nói qua bài thơ."
+              "name": "Dựa vào từ ngữ, hình ảnh thơ và tranh ảnh minh họa, hiểu được ý nghĩa hàm ẩn của câu thơ, khổ thơ, bài thơ với những suy luận đơn giản. Hiểu điều tác giả muốn nói qua bài thơ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói được những hiểu biết và cảm nghĩ của bản thân về cảnh đẹp đất nước Việt Nam dựa vào gợi ý và tranh ảnh. Nói rõ ràng, tập trung vào mục đích nói tới; có thái độ tự tin và có thói quen nhìn vào người nghe khi nói."
+              "name": "Nói được những hiểu biết và cảm nghĩ của bản thân về cảnh đẹp đất nước Việt Nam dựa vào gợi ý và tranh ảnh. Nói rõ ràng, tập trung vào mục đích nói tới; có thái độ tự tin và có thói quen nhìn vào người nghe khi nói.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1280,16 +1573,20 @@
           "name": "Bài 18: Núi quê tôi",
           "knowledge": [
             {
-              "name": "Đọc đúng các âm dễ lẫn do ảnh hưởng của phát âm địa phương, đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Núi quê tôi. Bước đầu biết nhấn giọng các từ ngữ gợi tả, gợi cảm, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Đọc đúng các âm dễ lẫn do ảnh hưởng của phát âm địa phương, đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Núi quê tôi. Bước đầu biết nhấn giọng các từ ngữ gợi tả, gợi cảm, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết về phong cảnh của một vùng quê với vẻ đẹp của ngọn núi được tô điểm bởi nhiều màu xanh của sự vật. Cảm nhận được tình yêu quê hương của tác giả qua cách miêu tả ngọn núi quê hương."
+              "name": "Nhận biết về phong cảnh của một vùng quê với vẻ đẹp của ngọn núi được tô điểm bởi nhiều màu xanh của sự vật. Cảm nhận được tình yêu quê hương của tác giả qua cách miêu tả ngọn núi quê hương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tự tìm được câu chuyện, bài văn, bài thơ,...về quê hương, đất nước."
+              "name": "Tự tìm được câu chuyện, bài văn, bài thơ,...về quê hương, đất nước.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1302,28 +1599,36 @@
           "name": "Bài 19: Sông Hương",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ câu, đoạn và toàn bộ văn bản Sông Hương ."
+              "name": "Học sinh đọc đúng từ câu, đoạn và toàn bộ văn bản Sông Hương .",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện ngữ điệu khi đọc bài văn miêu tả, biết nghỉ hơi ở chỗ có dấu câu"
+              "name": "Bước đầu biết thể hiện ngữ điệu khi đọc bài văn miêu tả, biết nghỉ hơi ở chỗ có dấu câu",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được vẻ đẹp của bức tranh phong cảnh sông Hương ở cái nhìn bao quát và từng thời điểm khác nhau ( ban ngày, ban đêm, mùa hè và các mùa trong năm)."
+              "name": "Nhận biết được vẻ đẹp của bức tranh phong cảnh sông Hương ở cái nhìn bao quát và từng thời điểm khác nhau ( ban ngày, ban đêm, mùa hè và các mùa trong năm).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu suy nghĩ, cảm xúc, sự gắn bó của tác giả với sông Hương ở những thời điểm khác nhau."
+              "name": "Hiểu suy nghĩ, cảm xúc, sự gắn bó của tác giả với sông Hương ở những thời điểm khác nhau.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: Sông Hương là một “đặc ân của thiên nhiên dành cho Huế”, tô điểm thêm vẻ đẹp của xứ Huế."
+              "name": "Hiểu nội dung bài: Sông Hương là một “đặc ân của thiên nhiên dành cho Huế”, tô điểm thêm vẻ đẹp của xứ Huế.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết được những từ ngữ tả màu sắc, những câu văn có sử dụng biện pháp so sánh được tác giả sử dụng để tả sông Hương."
+              "name": "Nhận biết được những từ ngữ tả màu sắc, những câu văn có sử dụng biện pháp so sánh được tác giả sử dụng để tả sông Hương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nghe kể câu chuyện Sơn Tinh , Thủy Tinh; kể lại được từng đoạn câu chuyện dựa vào tranh và câu hỏi gợi ý ( không bắt buộc kể đúng nguyên văn câu chuyện theo lời kể của GV)"
+              "name": "Nghe kể câu chuyện Sơn Tinh , Thủy Tinh; kể lại được từng đoạn câu chuyện dựa vào tranh và câu hỏi gợi ý ( không bắt buộc kể đúng nguyên văn câu chuyện theo lời kể của GV)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bồi dưỡng tình yêu đối với quê hương, đất nước."
+              "name": "Bồi dưỡng tình yêu đối với quê hương, đất nước.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1331,25 +1636,32 @@
           "name": "Bài 20: Tiếng nước mình",
           "knowledge": [
             {
-              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài thơ Tiếng nước mình."
+              "name": "Đọc đúng từ ngữ, câu, đoạn và toàn bộ bài thơ Tiếng nước mình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu thể hiện tâm trạng, cảm xúc qua giọng đọc"
+              "name": "Bước đầu thể hiện tâm trạng, cảm xúc qua giọng đọc",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được những dấu thanh trong tiếng Việt. Hiểu được dấu thanh là đặc trưng riêng của tiếng Việt."
+              "name": "Nhận biết được những dấu thanh trong tiếng Việt. Hiểu được dấu thanh là đặc trưng riêng của tiếng Việt.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Hiểu điều tác giả muốn nói qua bài thơ( tình yêu của tác giả với dấu thanh nói riêng, tiếng Việt nói chung cũng chính là tình yêu của tác giả đối với đất nước, quê hương."
+              "name": "Hiểu nội dung bài: Hiểu điều tác giả muốn nói qua bài thơ( tình yêu của tác giả với dấu thanh nói riêng, tiếng Việt nói chung cũng chính là tình yêu của tác giả đối với đất nước, quê hương.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc mở rộng theo yêu cầu( và viết vào phiếu đọc sách một số thông tin: tên sách, tác giả, nhân vật, cảnh vật, sự việc được nói đến,...)"
+              "name": "Đọc mở rộng theo yêu cầu( và viết vào phiếu đọc sách một số thông tin: tên sách, tác giả, nhân vật, cảnh vật, sự việc được nói đến,...)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bồi dưỡng tình yêu đối với tiếng Việt, tình yêu đối với quê hương, đất nước."
+              "name": "Bồi dưỡng tình yêu đối với tiếng Việt, tình yêu đối với quê hương, đất nước.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1362,19 +1674,24 @@
           "name": "Bài 21: Nhà rồng",
           "knowledge": [
             {
-              "name": "Đọc đúng các âm dễ lẫn do ảnh hưởng của phát âm địa phương, đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Nhà rông. Bước đầu biết nhấn giọng các từ ngữ gợi tả,gợi cảm, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Đọc đúng các âm dễ lẫn do ảnh hưởng của phát âm địa phương, đọc đúng từ ngữ, câu, đoạn và toàn bộ bài Nhà rông. Bước đầu biết nhấn giọng các từ ngữ gợi tả,gợi cảm, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được vẻ đẹp độc đáo của Nhà rông ở Tây Nguyên. Hiểu biết về tình cảm của người dân Tây Nguyên với mái nhà rông thân thương."
+              "name": "Nhận biết được vẻ đẹp độc đáo của Nhà rông ở Tây Nguyên. Hiểu biết về tình cảm của người dân Tây Nguyên với mái nhà rông thân thương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Chia sẻ những trải nghiệm, suy nghĩ, cảm nghĩ, cảm xúc có liên quan đến văn bản đọc. Giới thiệu về quê hương của mình với thái độ tự tin, biết kết hợp cử chỉ, điệu bộ thích hợp."
+              "name": "Chia sẻ những trải nghiệm, suy nghĩ, cảm nghĩ, cảm xúc có liên quan đến văn bản đọc. Giới thiệu về quê hương của mình với thái độ tự tin, biết kết hợp cử chỉ, điệu bộ thích hợp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu biết về quê hương, có tình cảm gắn bó, yêu quê hương."
+              "name": "Hiểu biết về quê hương, có tình cảm gắn bó, yêu quê hương.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1382,23 +1699,29 @@
           "name": "Bài 22: Sự tích ông Đùng, bà Đùng",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Sự tích ông Đùng, bà Đùng.Biết đọc diễn cảm lời của người kể chuyện phù hợp với ngữ điệu, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện Sự tích ông Đùng, bà Đùng.Biết đọc diễn cảm lời của người kể chuyện phù hợp với ngữ điệu, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được những việc ông Đùng, bà Đùng đã làm giúp dân. Hiểu suy nghĩ, tình cảm của tác giả với ông Đùng, bà Đùng là những người có công lao lớn đối với đất nước trong việc chinh phục thiên nhiên. Hiểu điều tác giả muốn nói qua văn bản giải thích…",
-              "requirement": "Nhận biết được những việc ông Đùng, bà Đùng đã làm giúp dân. Hiểu suy nghĩ, tình cảm của tác giả với ông Đùng, bà Đùng là những người có công lao lớn đối với đất nước trong việc chinh phục thiên nhiên. Hiểu điều tác giả muốn nói qua văn bản giải thích tại sao dòng sông Đà ngoằn ngoèo và có nhiều ghềnh thác."
+              "requirement": "Nhận biết được những việc ông Đùng, bà Đùng đã làm giúp dân. Hiểu suy nghĩ, tình cảm của tác giả với ông Đùng, bà Đùng là những người có công lao lớn đối với đất nước trong việc chinh phục thiên nhiên. Hiểu điều tác giả muốn nói qua văn bản giải thích tại sao dòng sông Đà ngoằn ngoèo và có nhiều ghềnh thác.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu thể hiện cảm xúc qua giọng đọc."
+              "name": "Bước đầu thể hiện cảm xúc qua giọng đọc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ôn chữ viết hoa Y thông qua viết ứng dụng(tên riêng Nam Yết và câu: Đảo Nam Yết thuộc quần đảo Trường Sa của Việt Nam). Viết 2-3 câu nêu lí do yêu thích nhân vật trong câu chuyện đã đọc, đã nghe."
+              "name": "Ôn chữ viết hoa Y thông qua viết ứng dụng(tên riêng Nam Yết và câu: Đảo Nam Yết thuộc quần đảo Trường Sa của Việt Nam). Viết 2-3 câu nêu lí do yêu thích nhân vật trong câu chuyện đã đọc, đã nghe.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bồi dưỡng tình yêu với quê hương, đất nước, giáo dục lòng biết ơn những người có công với đất nước trong lịch sử."
+              "name": "Bồi dưỡng tình yêu với quê hương, đất nước, giáo dục lòng biết ơn những người có công với đất nước trong lịch sử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1411,25 +1734,32 @@
           "name": "Bài 23: Hai Bà Trưng",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Hai Bà Trưng”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Hai Bà Trưng”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện; cảm xúc của người dẫn truyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện; cảm xúc của người dẫn truyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các hành động thể hiện tài năng, chí hướng của Hai Bà Trưng."
+              "name": "Nhận biết được các hành động thể hiện tài năng, chí hướng của Hai Bà Trưng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Ca ngợi lòng yêu nước, tinh thần bất khuất chống giặc xâm lược của Hai Bà Trưng và nhân dân ta."
+              "name": "Hiểu nội dung bài: Ca ngợi lòng yêu nước, tinh thần bất khuất chống giặc xâm lược của Hai Bà Trưng và nhân dân ta.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể lại được toàn bộ câu chuyện “Hai Bà Trưng” theo tranh gợi ý. Biết kể cho người thân nghe về một nhân vật lịch sử có công với đất nước."
+              "name": "Kể lại được toàn bộ câu chuyện “Hai Bà Trưng” theo tranh gợi ý. Biết kể cho người thân nghe về một nhân vật lịch sử có công với đất nước.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nâng cao lòng yêu nước, niềm tự hào về truyền thống dân tộc, tăng cường tinh thần hợp tác trong hoạt động nhóm."
+              "name": "Nâng cao lòng yêu nước, niềm tự hào về truyền thống dân tộc, tăng cường tinh thần hợp tác trong hoạt động nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1437,23 +1767,29 @@
           "name": "Bài 24: Cùng bác qua suối",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Vùng Bác qua suối”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Vùng Bác qua suối”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện cảm xúc của các nhân vật (Bác Hồ, anh chiến sĩ) trong câu chuyện qua giọng đọc."
+              "name": "Bước đầu biết thể hiện cảm xúc của các nhân vật (Bác Hồ, anh chiến sĩ) trong câu chuyện qua giọng đọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi ở những chỗ có dấu câu."
+              "name": "Biết nghỉ hơi ở những chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Hiểu nội dung bài: Nhận biết được các chi tiết, sự việc, hành động, lời nói gắn với các nhân vật cụ thể. Hiểu được ý nghĩa của mỗi cử chỉ, việc làm của Bác. Hiểu điều tác giả muốn nói qua câu chuyện: Câu chuyện ca ngợi Bác – một con người có nhiều phẩm…",
-              "requirement": "Hiểu nội dung bài: Nhận biết được các chi tiết, sự việc, hành động, lời nói gắn với các nhân vật cụ thể. Hiểu được ý nghĩa của mỗi cử chỉ, việc làm của Bác. Hiểu điều tác giả muốn nói qua câu chuyện: Câu chuyện ca ngợi Bác – một con người có nhiều phẩm chất tốt đẹp: yêu thương, gần gũi mọi người, cẩn thận trong công việc, luôn quan tâm, lo lắng cho người khác, ..."
+              "requirement": "Hiểu nội dung bài: Nhận biết được các chi tiết, sự việc, hành động, lời nói gắn với các nhân vật cụ thể. Hiểu được ý nghĩa của mỗi cử chỉ, việc làm của Bác. Hiểu điều tác giả muốn nói qua câu chuyện: Câu chuyện ca ngợi Bác – một con người có nhiều phẩm chất tốt đẹp: yêu thương, gần gũi mọi người, cẩn thận trong công việc, luôn quan tâm, lo lắng cho người khác, ...",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc mở rộng theo yêu cầu (Đọc và kể với bạn câu chuyện về một vị thần trong kho tàng truyện cổ Việt Nam hoặc về người có công với đất nước)."
+              "name": "Đọc mở rộng theo yêu cầu (Đọc và kể với bạn câu chuyện về một vị thần trong kho tàng truyện cổ Việt Nam hoặc về người có công với đất nước).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1466,19 +1802,24 @@
           "name": "Bài 25: Ngọn lửa Ô-lim-pích",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản “Ngọn lửa Ô-lim-pích”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ văn bản “Ngọn lửa Ô-lim-pích”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Bước đầu biết thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được những thông tin về Đại hội thể thao Ô-lim-pích (thời gian, địa điểm tổ chức, các môn thể thao trong Đại hội,...) và ý nghĩa của ngọn lửa Ô-lim-pích."
+              "name": "Nhận biết được những thông tin về Đại hội thể thao Ô-lim-pích (thời gian, địa điểm tổ chức, các môn thể thao trong Đại hội,...) và ý nghĩa của ngọn lửa Ô-lim-pích.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Thể thao có khả năng kết nối con người trên thế giới với nhau, đem lại không khí hoà bình, hữu nghị trên thế giới,..."
+              "name": "Hiểu nội dung bài: Thể thao có khả năng kết nối con người trên thế giới với nhau, đem lại không khí hoà bình, hữu nghị trên thế giới,...",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1486,16 +1827,20 @@
           "name": "Bài 26: Rô-bốt ở quanh ta",
           "knowledge": [
             {
-              "name": "HS Đọc đúng, rõ ràng VB thông tin Rô-bốt ở quanh ta."
+              "name": "HS Đọc đúng, rõ ràng VB thông tin Rô-bốt ở quanh ta.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được những thông tin quan trọng được nêu trong VB: sự xuất hiện lần đầu tiên của rô-bốt, vai trò của rô-bốt trong cuộc sống, tương lai của rô-bốt,..."
+              "name": "Hiểu được những thông tin quan trọng được nêu trong VB: sự xuất hiện lần đầu tiên của rô-bốt, vai trò của rô-bốt trong cuộc sống, tương lai của rô-bốt,...",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1508,22 +1853,28 @@
           "name": "Bài 27: Thư của ông trái đất gữi các bạn nhỏ",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng , rõ ràng bài Thư của ông Trái Đất gửi các bạn nhỏ"
+              "name": "Học sinh đọc đúng , rõ ràng bài Thư của ông Trái Đất gửi các bạn nhỏ",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết thể hiện ngữ điệu phù hợp với cảm xúc của nhân vật ông Trái Đất. Biết nghỉ hơi ở chỗ có dấu câu"
+              "name": "Bước đầu biết thể hiện ngữ điệu phù hợp với cảm xúc của nhân vật ông Trái Đất. Biết nghỉ hơi ở chỗ có dấu câu",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số thông tin về Trái Đất"
+              "name": "Nhận biết được một số thông tin về Trái Đất",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tìm được ý chính của mỗi đoạn"
+              "name": "Tìm được ý chính của mỗi đoạn",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Hiểu nội dung bài: Hãy chung tay giữ gìn, bảo vệ Trái Đất."
+              "name": "Hiểu nội dung bài: Hãy chung tay giữ gìn, bảo vệ Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hình thành và phát triển phẩm chất có trách nhiệm với môi trường sống"
+              "name": "Hình thành và phát triển phẩm chất có trách nhiệm với môi trường sống",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1531,25 +1882,32 @@
           "name": "Bài 28: Những điều nhỏ tớ làm cho trái đất",
           "knowledge": [
             {
-              "name": "Đọc đúng, rõ ràng văn bản Những điều nhỏ tớ làm cho Trái Đất"
+              "name": "Đọc đúng, rõ ràng văn bản Những điều nhỏ tớ làm cho Trái Đất",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Bảo vệ môi trường là nhiệm vụ của mỗi HS. Việc làm đó được thể hiện cụ thể qua mỗi việc làm thường ngày của các bạn nhỏ."
+              "name": "Hiểu nội dung bài: Bảo vệ môi trường là nhiệm vụ của mỗi HS. Việc làm đó được thể hiện cụ thể qua mỗi việc làm thường ngày của các bạn nhỏ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Đọc mở rộng: Chia sẻ được với các bạn nội dung bài học mở rộng( vẽ đồ vật thông minh giúp con người trong công việc)"
+              "name": "Đọc mở rộng: Chia sẻ được với các bạn nội dung bài học mở rộng( vẽ đồ vật thông minh giúp con người trong công việc)",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết ghi chép những thông tin cơ bản vào phiếu đọc sách"
+              "name": "Biết ghi chép những thông tin cơ bản vào phiếu đọc sách",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hình thành và phát triển phẩm chất công dân: trách nhiệm với công việc được giao."
+              "name": "Hình thành và phát triển phẩm chất công dân: trách nhiệm với công việc được giao.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bồi dưỡng tình yêu đối với tiếng Việt, tình yêu đối với quê hương, đất nước."
+              "name": "Bồi dưỡng tình yêu đối với tiếng Việt, tình yêu đối với quê hương, đất nước.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1562,25 +1920,32 @@
           "name": "Bài 29: Bác sĩ Y-Éc-Xanh",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Bác sĩ Y- éc- xanh”."
+              "name": "Học sinh đọc đúng từ ngữ, câu, đoạn và toàn bộ câu chuyện “Bác sĩ Y- éc- xanh”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc lời đối thoại của các nhân vật phù hợp với ngữ điệu, biết nghỉ hơi ở chỗ có dấu câu."
+              "name": "Biết đọc lời đối thoại của các nhân vật phù hợp với ngữ điệu, biết nghỉ hơi ở chỗ có dấu câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết thêm một số thông tin về bác sĩ Y-éc-xanh (quốc tịch, nghề nghiệp, nơi làm việc, phẩm chất tốt đẹp,...)"
+              "name": "Biết thêm một số thông tin về bác sĩ Y-éc-xanh (quốc tịch, nghề nghiệp, nơi làm việc, phẩm chất tốt đẹp,...)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được ý nghĩa câu chuyện dựa vào nội dung và tranh minh họa câu chuyện: Vì trách nhiệm, bổn phận với ngôi nhà chung Trái Đất, bác sĩ Y-éc-xanh đã phải xa gia đình, Tổ quốc của mình đến giúp đỡ nhân dân Việt Nam."
+              "name": "Hiểu được ý nghĩa câu chuyện dựa vào nội dung và tranh minh họa câu chuyện: Vì trách nhiệm, bổn phận với ngôi nhà chung Trái Đất, bác sĩ Y-éc-xanh đã phải xa gia đình, Tổ quốc của mình đến giúp đỡ nhân dân Việt Nam.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nói và nghe về người nổi tiếng."
+              "name": "Nói và nghe về người nổi tiếng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thành ý thức về bổn phận, trách nhiệm của người công dân toàn cầu trong ngôi nhà chung Trái Đất."
+              "name": "Hình thành ý thức về bổn phận, trách nhiệm của người công dân toàn cầu trong ngôi nhà chung Trái Đất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1588,28 +1953,36 @@
           "name": "Bài 30: Một mái nhà chung",
           "knowledge": [
             {
-              "name": "Học sinh đọc đúng rõ ràng bài thơ “Một mái nhà chung”."
+              "name": "Học sinh đọc đúng rõ ràng bài thơ “Một mái nhà chung”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Ngữ điệu phù hợp với cảnh thiên nhiên sinh động."
+              "name": "Ngữ điệu phù hợp với cảnh thiên nhiên sinh động.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết nghỉ hơi sau mỗi dòng thơ, đoạn thơ."
+              "name": "Biết nghỉ hơi sau mỗi dòng thơ, đoạn thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Bước đầu biết đọc diễn cảm bài thơ."
+              "name": "Bước đầu biết đọc diễn cảm bài thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: Mọi vật đều có mái nhà riêng nhưng đều sống chung dưới bầu trời. Vì thế hãy bảo vệ và giữ gìn mái nhà chung đó."
+              "name": "Hiểu nội dung bài: Mọi vật đều có mái nhà riêng nhưng đều sống chung dưới bầu trời. Vì thế hãy bảo vệ và giữ gìn mái nhà chung đó.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Ôn lại chữ viếu hoa M,N,V kiểu 2 qua viết ứng dụng."
+              "name": "Ôn lại chữ viếu hoa M,N,V kiểu 2 qua viết ứng dụng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thành và phát triển năng lực văn học (có khả năng quan sát các sự vật xung quanh); có tình yêu với thiên nhiên đất nước."
+              "name": "Hình thành và phát triển năng lực văn học (có khả năng quan sát các sự vật xung quanh); có tình yêu với thiên nhiên đất nước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển năng lực ngôn ngữ."
+              "name": "Phát triển năng lực ngôn ngữ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1622,7 +1995,8 @@
           "name": "Tuần 35",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tuần 35."
+              "name": "Ôn tập và vận dụng nội dung: Tuần 35.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

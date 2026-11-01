@@ -11,22 +11,28 @@
           "name": "Tri thức ngữ văn trang 9",
           "knowledge": [
             {
-              "name": "1. Mức độ yêu cầu cần đạt"
+              "name": "1. Mức độ yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được một số yếu tố của truyện nói chung và tùy bút, tản văn nói riêng như: yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học…"
+              "name": "Nhận biết và phân tích được một số yếu tố của truyện nói chung và tùy bút, tản văn nói riêng như: yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học…",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích và đánh giá được yếu tố tự sự và yếu tố trữ tình của văn bản; phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản."
+              "name": "Phân tích và đánh giá được yếu tố tự sự và yếu tố trữ tình của văn bản; phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Viết được một văn bản thuyết minh có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận."
+              "name": "Viết được một văn bản thuyết minh có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết được bài văn giới thiệu được một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân."
+              "name": "Viết được bài văn giới thiệu được một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Yêu thiên nhiên và bảo vệ vẻ đẹp tự nhiên của thiên nhiên: sông nước, núi rừng…"
+              "name": "Yêu thiên nhiên và bảo vệ vẻ đẹp tự nhiên của thiên nhiên: sông nước, núi rừng…",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -34,22 +40,28 @@
           "name": "Ai đã đặt tên cho dòng sông",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học… trong văn bản."
+              "name": "Nhận biết và phân tích được yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học… trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản."
+              "name": "Nhận biết và phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được đặc trưng của thể loại bút kí và đặc sắc nghệ thuật của bài kí."
+              "name": "Xác định và phân tích được đặc trưng của thể loại bút kí và đặc sắc nghệ thuật của bài kí.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích, bình luận về cá tính sắc nét trong sự thể hiện vẻ đẹp của dòng sông ở hai tác phẩm của Nguyễn Tuân và Hoàng Phủ Ngọc Tường."
+              "name": "Phân tích, bình luận về cá tính sắc nét trong sự thể hiện vẻ đẹp của dòng sông ở hai tác phẩm của Nguyễn Tuân và Hoàng Phủ Ngọc Tường.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tự nhận thức về tấm lòng trân trọng trước những giá trị văn hóa của đất nước, qua đó rút ra bài học về sự gắn bó của mỗi cá nhân với quê hương đất nước."
+              "name": "Tự nhận thức về tấm lòng trân trọng trước những giá trị văn hóa của đất nước, qua đó rút ra bài học về sự gắn bó của mỗi cá nhân với quê hương đất nước.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -57,19 +69,24 @@
           "name": "Cõi lá",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được thể loại văn bản."
+              "name": "Xác định được thể loại văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và phân tích được yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học… trong văn bản."
+              "name": "Nhận biết và phân tích được yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học… trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản."
+              "name": "Nhận biết và phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được đặc trưng của thể loại bút kí và đặc sắc nghệ thuật của bài kí."
+              "name": "Xác định và phân tích được đặc trưng của thể loại bút kí và đặc sắc nghệ thuật của bài kí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -77,16 +94,20 @@
           "name": "Chiều xuân",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện được thể loại văn bản."
+              "name": "Nhận diện được thể loại văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và phân tích được yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học… trong văn bản."
+              "name": "Nhận biết và phân tích được yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học… trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản."
+              "name": "Nhận biết và phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -94,13 +115,16 @@
           "name": "Thực hành tiếng Việt trang 20",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định và phân tích được nghĩa của từ."
+              "name": "Xác định và phân tích được nghĩa của từ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được nghĩa của từ cần giải thích."
+              "name": "Giải thích được nghĩa của từ cần giải thích.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -108,19 +132,24 @@
           "name": "Trăng sáng trên đầm sen",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được thể loại văn bản."
+              "name": "Xác định được thể loại văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và phân tích được yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học… trong văn bản."
+              "name": "Nhận biết và phân tích được yếu tố trữ tình, yếu tố tự sự, ngôn ngữ văn học… trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản."
+              "name": "Nhận biết và phân tích được cái tôi của tác giả và ngôn ngữ được sử dụng trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được đặc trưng của thể loại bút kí và đặc sắc nghệ thuật của bài kí."
+              "name": "Xác định và phân tích được đặc trưng của thể loại bút kí và đặc sắc nghệ thuật của bài kí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -128,16 +157,20 @@
           "name": "Viết văn bản thuyết minh có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;"
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân"
+              "name": "Xác định được các yêu cầu đối với bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân."
+              "name": "HS viết được bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -145,13 +178,16 @@
           "name": "Giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nắm bắt được nội dung thuyết minh và quan điểm của người nói."
+              "name": "HS nắm bắt được nội dung thuyết minh và quan điểm của người nói.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS đặt được câu hỏi về bài văn thuyết minh."
+              "name": "HS đặt được câu hỏi về bài văn thuyết minh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -159,13 +195,16 @@
           "name": "Nắm bắt nội dung thuyết trình và quan điểm của người nói; nhận xét, đánh giá, đặt câu hỏi về bài thuyết trình",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nắm bắt được nội dung thuyết minh và quan điểm của người nói."
+              "name": "HS nắm bắt được nội dung thuyết minh và quan điểm của người nói.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS đặt được câu hỏi về bài văn thuyết minh."
+              "name": "HS đặt được câu hỏi về bài văn thuyết minh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -173,10 +212,12 @@
           "name": "Ôn tập trang 35",
           "knowledge": [
             {
-              "name": "Kiến thức về tùy bút và tản văn."
+              "name": "Kiến thức về tùy bút và tản văn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kiến thức về cách giải thích nghĩa của từ."
+              "name": "Kiến thức về cách giải thích nghĩa của từ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -189,28 +230,36 @@
           "name": "Tri thức ngữ văn trang 36",
           "knowledge": [
             {
-              "name": "1. Mức độ yêu cầu cần đạt"
+              "name": "1. Mức độ yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản nghị luận."
+              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản nghị luận.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản nghị luận."
+              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản nghị luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản nghị luận."
+              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản nghị luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được nhan đề của văn bản nghị luận."
+              "name": "Xác định và phân tích được nhan đề của văn bản nghị luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và giải thích được nghĩa của từ."
+              "name": "Xác định và giải thích được nghĩa của từ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết được bài văn nghị luận về một vấn đề xã hội."
+              "name": "Viết được bài văn nghị luận về một vấn đề xã hội.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Chuẩn bị được hành trang và xác định được mục tiêu phấn đấu cho tương lai."
+              "name": "Chuẩn bị được hành trang và xác định được mục tiêu phấn đấu cho tương lai.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -218,16 +267,20 @@
           "name": "Một cây bút và một quyển sách có thể thay đổi thế giới",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản Một cây bút và một quyển sách có thể thay đổi thế giới."
+              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản Một cây bút và một quyển sách có thể thay đổi thế giới.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản Một cây bút và một quyển sách có thể thay đổi thế giới."
+              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản Một cây bút và một quyển sách có thể thay đổi thế giới.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản Một cây bút và một quyển sách có thể thay đổi thế giới."
+              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản Một cây bút và một quyển sách có thể thay đổi thế giới.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -235,16 +288,20 @@
           "name": "Người trẻ và những hành trang vào thế kỉ XXI",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản Người trẻ và những hành trang vào thế kỉ XXI."
+              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản Người trẻ và những hành trang vào thế kỉ XXI.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản Người trẻ và những hành trang vào thế kỉ XXI."
+              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản Người trẻ và những hành trang vào thế kỉ XXI.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản Người trẻ và những hành trang vào thế kỉ XXI."
+              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản Người trẻ và những hành trang vào thế kỉ XXI.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -252,16 +309,20 @@
           "name": "Công nghệ AI của hiện tại và tương lai",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản Công nghệ AI của hiện tại và tương lai."
+              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản Công nghệ AI của hiện tại và tương lai.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản Công nghệ AI của hiện tại và tương lai."
+              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản Công nghệ AI của hiện tại và tương lai.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản Công nghệ AI của hiện tại và tương lai."
+              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản Công nghệ AI của hiện tại và tương lai.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -269,13 +330,16 @@
           "name": "Thực hành tiếng Việt trang 45",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định và phân tích được nghĩa của từ."
+              "name": "Xác định và phân tích được nghĩa của từ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được nghĩa của từ cần giải thích."
+              "name": "Giải thích được nghĩa của từ cần giải thích.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -283,16 +347,20 @@
           "name": "Hình tượng con người chinh phục thế giới trong “Ông già và biển cả”",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản Hình tượng con người chinh phục thế giới trong “Ông già và biển cả”."
+              "name": "Nhận diện và phân tích được lí lẽ, bằng chứng trong văn bản Hình tượng con người chinh phục thế giới trong “Ông già và biển cả”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản Hình tượng con người chinh phục thế giới trong “Ông già và biển cả”."
+              "name": "Xác định và phân tích được tính thuyết phục của lí lẽ, bằng chứng trong văn bản Hình tượng con người chinh phục thế giới trong “Ông già và biển cả”.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản Hình tượng con người chinh phục thế giới trong “Ông già và biển cả”."
+              "name": "Xác định và phân tích được yếu tố thuyết minh, miêu tả, tự sự trong văn bản Hình tượng con người chinh phục thế giới trong “Ông già và biển cả”.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -300,13 +368,16 @@
           "name": "Viết văn bản nghị luận về một vấn đề xã hội",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;"
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được bài văn nghị luận về một vấn đề xã hội."
+              "name": "HS viết được bài văn nghị luận về một vấn đề xã hội.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -314,16 +385,20 @@
           "name": "Trình bày ý kiến đánh giá, bình luận về một vấn đề xã hội",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;"
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân"
+              "name": "Xác định được các yêu cầu đối với bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân."
+              "name": "HS viết được bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -331,10 +406,12 @@
           "name": "Ôn tập trang 55",
           "knowledge": [
             {
-              "name": "Kiến thức về văn bản nghị luận."
+              "name": "Kiến thức về văn bản nghị luận.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kiến thức về cách giải thích nghĩa của từ."
+              "name": "Kiến thức về cách giải thích nghĩa của từ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -347,25 +424,32 @@
           "name": "Tri thức ngữ văn trang 56",
           "knowledge": [
             {
-              "name": "1. Mức độ yêu cầu cần đạt"
+              "name": "1. Mức độ yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được truyện thơ dân gian (cốt truyện. nhân vật, ngôn ngữ…)"
+              "name": "Nhận diện và phân tích được truyện thơ dân gian (cốt truyện. nhân vật, ngôn ngữ…)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận diện và phân tích được truyện thơ Nôm (cốt truyện, nhân vật, ngôn ngữ…)"
+              "name": "Nhận diện và phân tích được truyện thơ Nôm (cốt truyện, nhân vật, ngôn ngữ…)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được đặc điểm cơ bản của ngôn ngữ nói."
+              "name": "Xác định và phân tích được đặc điểm cơ bản của ngôn ngữ nói.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết được bài văn nghị luận về một tác phẩm văn học (truyện thơ) hoặc một tác phẩm nghệ thuật (bài hát)."
+              "name": "Viết được bài văn nghị luận về một tác phẩm văn học (truyện thơ) hoặc một tác phẩm nghệ thuật (bài hát).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giới thiệu được một truyện thơ hoặc một bài hát theo lựa chọn cá nhân."
+              "name": "Giới thiệu được một truyện thơ hoặc một bài hát theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết yêu thương và trân trọng tình cả và sự đoàn tụ gia đình."
+              "name": "Biết yêu thương và trân trọng tình cả và sự đoàn tụ gia đình.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -373,25 +457,32 @@
           "name": "Lời tiễn dặn",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được cốt truyện trong văn bản Lời tiễn dặn."
+              "name": "Nhận diện và phân tích được cốt truyện trong văn bản Lời tiễn dặn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được nhân vật chính trong văn bản."
+              "name": "Xác định và phân tích được nhân vật chính trong văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được ngôn ngữ trong truyện thơ."
+              "name": "Xác định được ngôn ngữ trong truyện thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được nỗi xót thương của chàng trai và niềm đau khổ tuyệt vọng của cô gái."
+              "name": "Phân tích được nỗi xót thương của chàng trai và niềm đau khổ tuyệt vọng của cô gái.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích được khát vọng hạnh phúc, tình yêu chung thủy của chàng trai, cô gái."
+              "name": "Phân tích được khát vọng hạnh phúc, tình yêu chung thủy của chàng trai, cô gái.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được sự kết hợp giữa tự sự và trữ tình, cách thể hiện tâm trạng nhân vật."
+              "name": "Xác định và phân tích được sự kết hợp giữa tự sự và trữ tình, cách thể hiện tâm trạng nhân vật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -399,22 +490,28 @@
           "name": "Tú Uyên gặp Giáng Kiều",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được cốt truyện trong văn bản Tú Uyên gặp Giáng Kiều"
+              "name": "Nhận diện và phân tích được cốt truyện trong văn bản Tú Uyên gặp Giáng Kiều",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được nhân vật chính trong văn bản."
+              "name": "Xác định và phân tích được nhân vật chính trong văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được ngôn ngữ trong truyện thơ."
+              "name": "Xác định được ngôn ngữ trong truyện thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được nỗi xót thương và niềm đau khổ tuyệt vọng của cô gái khi chồng mình trở nên nghiện rượu."
+              "name": "Phân tích được nỗi xót thương và niềm đau khổ tuyệt vọng của cô gái khi chồng mình trở nên nghiện rượu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được sự kết hợp giữa tự sự và trữ tình, cách thể hiện tâm trạng nhân vật."
+              "name": "Xác định và phân tích được sự kết hợp giữa tự sự và trữ tình, cách thể hiện tâm trạng nhân vật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -422,22 +519,28 @@
           "name": "Người ngồi đợi trước hiên nhà",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được cốt truyện trong văn bản Người ngồi đợi trước hiên nhà."
+              "name": "Nhận diện và phân tích được cốt truyện trong văn bản Người ngồi đợi trước hiên nhà.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được nhân vật chính trong văn bản."
+              "name": "Xác định và phân tích được nhân vật chính trong văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được ngôn ngữ trong truyện thơ."
+              "name": "Xác định được ngôn ngữ trong truyện thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được tình yêu son sắc, thủy chung của dì Bảy đối với chồng của mình khi đi tập kết."
+              "name": "Phân tích được tình yêu son sắc, thủy chung của dì Bảy đối với chồng của mình khi đi tập kết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được sự kết hợp giữa tự sự và trữ tình, cách thể hiện tâm trạng nhân vật."
+              "name": "Xác định và phân tích được sự kết hợp giữa tự sự và trữ tình, cách thể hiện tâm trạng nhân vật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -445,10 +548,12 @@
           "name": "Thực hành tiếng Việt trang 70",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định và phân tích được đặc điểm của ngôn ngữ nói sử dụng trong văn bản."
+              "name": "Xác định và phân tích được đặc điểm của ngôn ngữ nói sử dụng trong văn bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -456,25 +561,32 @@
           "name": "Thị Kính nuôi con cho Thị Mầu",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được cốt truyện trong văn bản Thị Kính nuôi con cho Thị Mầu."
+              "name": "Nhận diện và phân tích được cốt truyện trong văn bản Thị Kính nuôi con cho Thị Mầu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được nhân vật chính trong văn bản."
+              "name": "Xác định và phân tích được nhân vật chính trong văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được ngôn ngữ trong truyện thơ."
+              "name": "Xác định được ngôn ngữ trong truyện thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được tấm lòng nhân hậu, biết nhẫn nhịn và chịu đựng của Thị Kính."
+              "name": "Phân tích được tấm lòng nhân hậu, biết nhẫn nhịn và chịu đựng của Thị Kính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích được những khó khăn, thử thách và những bất công của cuộc đời đối với Thị Kính."
+              "name": "Phân tích được những khó khăn, thử thách và những bất công của cuộc đời đối với Thị Kính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được sự kết hợp giữa tự sự và trữ tình, cách thể hiện tâm trạng nhân vật."
+              "name": "Xác định và phân tích được sự kết hợp giữa tự sự và trữ tình, cách thể hiện tâm trạng nhân vật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -482,13 +594,16 @@
           "name": "Viết văn bản nghị luận về một tác phẩm văn học (truyện thơ) hoặc một tác phẩm nghệ thuật (bài hát)",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;"
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được bài văn nghị luận về một vấn đề xã hội."
+              "name": "HS viết được bài văn nghị luận về một vấn đề xã hội.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -496,16 +611,20 @@
           "name": "Giới thiệu một truyện thơ hoặc một bài hát theo lựa chọn cá nhân",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;"
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân"
+              "name": "Xác định được các yêu cầu đối với bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân."
+              "name": "HS viết được bài văn giới thiệu một tác phẩm văn học hoặc một tác phẩm nghệ thuật theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -513,10 +632,12 @@
           "name": "Ôn tập trang 82",
           "knowledge": [
             {
-              "name": "Kiến thức về truyện thơ"
+              "name": "Kiến thức về truyện thơ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kiến thức về đặc điểm của ngôn ngữ nói."
+              "name": "Kiến thức về đặc điểm của ngôn ngữ nói.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -529,24 +650,30 @@
           "name": "Tri thức ngữ văn trang 83",
           "knowledge": [
             {
-              "name": "1. Mức độ yêu cầu cần đạt"
+              "name": "1. Mức độ yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Phân tích và đánh giá được tác dụng của các yếu tố hình thức (bao gồm phương tiện giao tiếp phi ngôn ngữ) để làm tăng hiệu quả biểu đạt của văn bản thông tin."
+              "name": "+ Phân tích và đánh giá được tác dụng của các yếu tố hình thức (bao gồm phương tiện giao tiếp phi ngôn ngữ) để làm tăng hiệu quả biểu đạt của văn bản thông tin.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "+ Nhận biết được bố cục mạch lạc của văn bản, cách trình bày dữ liệu, thông tin của người viết và đánh giá hiệu quả của chúng."
+              "name": "+ Nhận biết được bố cục mạch lạc của văn bản, cách trình bày dữ liệu, thông tin của người viết và đánh giá hiệu quả của chúng.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Biết suy luận và phân tích mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của văn bản; phân tích và đánh giá được đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả; nhận biết được thái độ và qu…",
-              "requirement": "+ Biết suy luận và phân tích mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của văn bản; phân tích và đánh giá được đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả; nhận biết được thái độ và quan điểm của người viết; thể hiện được thái độ đồng ý hay không đồng ý với nội dung của văn bản hay quan điểm của người viết và giải thích lí do."
+              "requirement": "+ Biết suy luận và phân tích mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của văn bản; phân tích và đánh giá được đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả; nhận biết được thái độ và quan điểm của người viết; thể hiện được thái độ đồng ý hay không đồng ý với nội dung của văn bản hay quan điểm của người viết và giải thích lí do.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
               "name": "+ Viết được báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội; biết sử dụng các thao tác cơ bản của việc nghiên cứu; biết trích dẫn, cước chú, lập danh mục tài liệu tham khảo và sử dụng các phương tiện hỗ trợ phù hợp; biết trình bày báo cáo về một…",
-              "requirement": "+ Viết được báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội; biết sử dụng các thao tác cơ bản của việc nghiên cứu; biết trích dẫn, cước chú, lập danh mục tài liệu tham khảo và sử dụng các phương tiện hỗ trợ phù hợp; biết trình bày báo cáo về một vấn đề xã hội/tự nhiên."
+              "requirement": "+ Viết được báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội; biết sử dụng các thao tác cơ bản của việc nghiên cứu; biết trích dẫn, cước chú, lập danh mục tài liệu tham khảo và sử dụng các phương tiện hỗ trợ phù hợp; biết trình bày báo cáo về một vấn đề xã hội/tự nhiên.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Trình bày được báo cáo kết quả nghiên cứu về một vấn đề quan tâm; biết sử dụng kết hợp phương tiện ngôn ngữ với phương tiện phi ngôn ngữ để nội dung trình bày được rõ ràng và hấp dẫn."
+              "name": "+ Trình bày được báo cáo kết quả nghiên cứu về một vấn đề quan tâm; biết sử dụng kết hợp phương tiện ngôn ngữ với phương tiện phi ngôn ngữ để nội dung trình bày được rõ ràng và hấp dẫn.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -554,17 +681,21 @@
           "name": "Sơn Đoòng – thế giới chỉ có một",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Phân tích và đánh giá được tác dụng của các yếu tố hình thức (bao gồm phương tiện giao tiếp phi ngôn ngữ) để làm tăng hiệu quả biểu đạt của văn bản thông tin."
+              "name": "+ Phân tích và đánh giá được tác dụng của các yếu tố hình thức (bao gồm phương tiện giao tiếp phi ngôn ngữ) để làm tăng hiệu quả biểu đạt của văn bản thông tin.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "+ Nhận biết được bố cục mạch lạc của văn bản, cách trình bày dữ liệu, thông tin của người viết và đánh giá hiệu quả của chúng."
+              "name": "+ Nhận biết được bố cục mạch lạc của văn bản, cách trình bày dữ liệu, thông tin của người viết và đánh giá hiệu quả của chúng.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Biết suy luận và phân tích mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của văn bản; phân tích và đánh giá được đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả; nhận biết được thái độ và qu…",
-              "requirement": "+ Biết suy luận và phân tích mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của văn bản; phân tích và đánh giá được đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả; nhận biết được thái độ và quan điểm của người viết; thể hiện được thái độ đồng ý hay không đồng ý với nội dung của văn bản hay quan điểm của người viết và giải thích lí do."
+              "requirement": "+ Biết suy luận và phân tích mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của văn bản; phân tích và đánh giá được đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả; nhận biết được thái độ và quan điểm của người viết; thể hiện được thái độ đồng ý hay không đồng ý với nội dung của văn bản hay quan điểm của người viết và giải thích lí do.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -572,20 +703,25 @@
           "name": "Đồ gốm gia dụng của người Việt",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định và phân tích được nhan đề, mục đích và thái độ của người viết văn bản."
+              "name": "Xác định và phân tích được nhan đề, mục đích và thái độ của người viết văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích và đánh giá được tác dụng của yếu tố hình thức (bao gồm phương tiện giao tiếp phi ngôn ngữ) để làm tăng hiệu quả biểu đạt của VB thông tin qua văn bản Đồ gốm gia dụng của người Việt."
+              "name": "Phân tích và đánh giá được tác dụng của yếu tố hình thức (bao gồm phương tiện giao tiếp phi ngôn ngữ) để làm tăng hiệu quả biểu đạt của VB thông tin qua văn bản Đồ gốm gia dụng của người Việt.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nhận biết được bố cục, mạch lạc của VB, cách trình bày dữ liệu, thông tin của người viết và đánh giá của chúng qua văn bản Đồ gốm gia dụng của người Việt."
+              "name": "Nhận biết được bố cục, mạch lạc của VB, cách trình bày dữ liệu, thông tin của người viết và đánh giá của chúng qua văn bản Đồ gốm gia dụng của người Việt.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Biết suy luận và phân tích mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của VB; phân tích và đánh giá được để tài, thông tin cơ bản của VB, cách đặt nhan đề của tác giả; nhận biết được thái độ và quan điểm của…",
-              "requirement": "Biết suy luận và phân tích mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của VB; phân tích và đánh giá được để tài, thông tin cơ bản của VB, cách đặt nhan đề của tác giả; nhận biết được thái độ và quan điểm của người viết; thể hiện được thái độ đồng ý hay không đồng ý với nội dung của VB hay quan điểm của người viết và giải thích lí do qua văn bản Đồ gốm gia dụng của người Việt."
+              "requirement": "Biết suy luận và phân tích mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của VB; phân tích và đánh giá được để tài, thông tin cơ bản của VB, cách đặt nhan đề của tác giả; nhận biết được thái độ và quan điểm của người viết; thể hiện được thái độ đồng ý hay không đồng ý với nội dung của VB hay quan điểm của người viết và giải thích lí do qua văn bản Đồ gốm gia dụng của người Việt.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -593,22 +729,28 @@
           "name": "Chân quê",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được thái độ, quan điểm của tác giả."
+              "name": "Nhận biết được thái độ, quan điểm của tác giả.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích và đánh giá được đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả."
+              "name": "Phân tích và đánh giá được đề tài, thông tin cơ bản của văn bản, cách đặt nhan đề của tác giả.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Thể hiện thái độ đồng tình hoặc không đồng tình với nội dung của văn bản/ quan điểm của người viết và nêu lí do."
+              "name": "Thể hiện thái độ đồng tình hoặc không đồng tình với nội dung của văn bản/ quan điểm của người viết và nêu lí do.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được một số yếu tố về mặt nội dung và hình thức của văn bản Chân quê."
+              "name": "Nhận biết và phân tích được một số yếu tố về mặt nội dung và hình thức của văn bản Chân quê.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của VB Chân quê."
+              "name": "Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của VB Chân quê.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -616,13 +758,16 @@
           "name": "Thực hành tiếng Việt trang 95",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và hiểu được cách trích dẫn tài liệu tham khảo."
+              "name": "Nhận biết và hiểu được cách trích dẫn tài liệu tham khảo.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và sử dụng được phương tiện phi ngôn ngữ."
+              "name": "Nhận biết và sử dụng được phương tiện phi ngôn ngữ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -630,22 +775,28 @@
           "name": "Cung đường của kí ức, hiện tại và tương lai",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được bố cục, mạch lạc của VB, cách trình bày dữ liệu, thông tin của người viết và đánh giá hiệu quả của chúng"
+              "name": "Nhận biết được bố cục, mạch lạc của VB, cách trình bày dữ liệu, thông tin của người viết và đánh giá hiệu quả của chúng",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích và đánh giá được tác dụng của các yếu tố hình thức (bao gồm phương tiện giao tiếp phi ngôn ngữ) để làm tăng hiệu quả biểu đạt của VB thông tin."
+              "name": "Phân tích và đánh giá được tác dụng của các yếu tố hình thức (bao gồm phương tiện giao tiếp phi ngôn ngữ) để làm tăng hiệu quả biểu đạt của VB thông tin.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nhận diện và phân tích được mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của VB."
+              "name": "Nhận diện và phân tích được mối liên hệ giữa các chi tiết và vai trò của chúng trong việc thể hiện thông tin chính của VB.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích và đánh giá được đề tài, thông tin cơ bản của VB, cách đặt nhan đề của tác giả."
+              "name": "Phân tích và đánh giá được đề tài, thông tin cơ bản của VB, cách đặt nhan đề của tác giả.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nhận diệnđược thái độ và quan điểm của người viết và thể hiện được thái độ đồng ý hay không đồng ý với nội dung của VB hay quan điểm của người viết và giải thích lí do."
+              "name": "Nhận diệnđược thái độ và quan điểm của người viết và thể hiện được thái độ đồng ý hay không đồng ý với nội dung của VB hay quan điểm của người viết và giải thích lí do.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -653,19 +804,24 @@
           "name": "Viết báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện được kiểu bài viết báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội."
+              "name": "Nhận diện được kiểu bài viết báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận diện và phân tích được phương pháp thực hiện kiểu bài viết bài báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội."
+              "name": "Nhận diện và phân tích được phương pháp thực hiện kiểu bài viết bài báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được bài báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội"
+              "name": "Viết được bài báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đánh giá được kết quả bài viết báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội"
+              "name": "Đánh giá được kết quả bài viết báo cáo nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -673,16 +829,20 @@
           "name": "Trình bày kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;"
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài văn trình bày kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội"
+              "name": "Xác định được các yêu cầu đối với bài văn trình bày kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được bài văn trình bày kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội ."
+              "name": "HS viết được bài văn trình bày kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội .",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -690,13 +850,16 @@
           "name": "Ôn tập trang 109",
           "knowledge": [
             {
-              "name": "Trình bày các kiến thức về văn bản thông tin và tóm tắt các văn bản thông tin đã học"
+              "name": "Trình bày các kiến thức về văn bản thông tin và tóm tắt các văn bản thông tin đã học",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định và phân tích được bài học kinh nghiệm về việc đọc hiểu các phương tiện phi ngôn ngữ trong văn bản thông tin, rút ra (những) điểm cần chú ý khi tạo lập văn bản có sử dụng các phương tiện ấy."
+              "name": "Xác định và phân tích được bài học kinh nghiệm về việc đọc hiểu các phương tiện phi ngôn ngữ trong văn bản thông tin, rút ra (những) điểm cần chú ý khi tạo lập văn bản có sử dụng các phương tiện ấy.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày các lưu ý khi viết báo cáo nghiên cứu và trình bày kết quả báo cáo nghiên cứu về vấn đề tự nhiên và xã hội"
+              "name": "Trình bày các lưu ý khi viết báo cáo nghiên cứu và trình bày kết quả báo cáo nghiên cứu về vấn đề tự nhiên và xã hội",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -709,28 +872,36 @@
           "name": "Tri thức ngữ văn trang 111",
           "knowledge": [
             {
-              "name": "1. Mức độ yêu cầu cần đạt"
+              "name": "1. Mức độ yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Nhận biết và phân tích được một số yếu tố của bi kịch như: X ung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc."
+              "name": "+ Nhận biết và phân tích được một số yếu tố của bi kịch như: X ung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản kịch."
+              "name": "+ Phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản kịch.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của tác phẩm; phân biệt chủ đề chính, chủ đề phụ trong một văn bản có nhiều chủ đề."
+              "name": "+ Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của tác phẩm; phân biệt chủ đề chính, chủ đề phụ trong một văn bản có nhiều chủ đề.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "+ Phân tích được những đặc điểm cơ bản của ngôn ngữ viết."
+              "name": "+ Phân tích được những đặc điểm cơ bản của ngôn ngữ viết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Học sinh thực hành bài tập về những đặc điểm của ngôn ngữ viết."
+              "name": "+ Học sinh thực hành bài tập về những đặc điểm của ngôn ngữ viết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Học sinh vận dụng hiểu và sử dụng đúng, hay đặc điểm của ngôn ngữ viết."
+              "name": "+ Học sinh vận dụng hiểu và sử dụng đúng, hay đặc điểm của ngôn ngữ viết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Học sinh vận dụng hoàn thành bài tập đặc điểm của ngôn ngữ viết."
+              "name": "+ Học sinh vận dụng hoàn thành bài tập đặc điểm của ngôn ngữ viết.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -738,16 +909,20 @@
           "name": "Vĩnh biệt cửu trùng đài",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được một số yếu tố của bi kịch như: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc, chủ đề."
+              "name": "Nhận biết và phân tích được một số yếu tố của bi kịch như: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc, chủ đề.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản kịch."
+              "name": "Phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản kịch.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của tác phẩm; phân biệt chủ đề chính, chủ đề phụ trong một văn bản có nhiều chủ đề."
+              "name": "Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của tác phẩm; phân biệt chủ đề chính, chủ đề phụ trong một văn bản có nhiều chủ đề.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -755,16 +930,20 @@
           "name": "Sống hay không sống – Đó là vấn đề",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Nhận biết và phân tích được một số yếu tố của bi kịch như: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc."
+              "name": "+ Nhận biết và phân tích được một số yếu tố của bi kịch như: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản kịch."
+              "name": "+ Phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản kịch.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của tác phẩm; phân biệt chủ đề chính, chủ đề phụ trong một văn bản có nhiều chủ đề."
+              "name": "+ Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của tác phẩm; phân biệt chủ đề chính, chủ đề phụ trong một văn bản có nhiều chủ đề.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -772,16 +951,20 @@
           "name": "Chí khí anh hùng",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân tích và đánh giá được giá trị thẩm mỹ của một số yếu tố trong thơ như từ ngữ, hình ảnh, vần nhịp đối, chủ thể trữ tình."
+              "name": "Phân tích và đánh giá được giá trị thẩm mỹ của một số yếu tố trong thơ như từ ngữ, hình ảnh, vần nhịp đối, chủ thể trữ tình.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Phân tích và đánh giá được tình cảm, cảm xúc, cảm hứng chủ đạo mà người viết thể hiện qua văn bản"
+              "name": "Phân tích và đánh giá được tình cảm, cảm xúc, cảm hứng chủ đạo mà người viết thể hiện qua văn bản",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nêu được ý nghĩa hay tác động của tác phẩm văn học đối với quan niệm, cách nhìn, cách nghĩ và tình cảm của người đọc, thể hiện được cảm xúc và sự đánh giá của cá nhân về tác phẩm."
+              "name": "Nêu được ý nghĩa hay tác động của tác phẩm văn học đối với quan niệm, cách nhìn, cách nghĩ và tình cảm của người đọc, thể hiện được cảm xúc và sự đánh giá của cá nhân về tác phẩm.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -789,16 +972,20 @@
           "name": "Thực hành tiếng Việt trang 127",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân tích được những đặc điểm cơ bản của ngôn ngữ viết."
+              "name": "Phân tích được những đặc điểm cơ bản của ngôn ngữ viết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành bài tập về những đặc điểm của ngôn ngữ viết."
+              "name": "Thực hành bài tập về những đặc điểm của ngôn ngữ viết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng hiểu và sử dụng đúng, hay đặc điểm của ngôn ngữ viết"
+              "name": "Vận dụng hiểu và sử dụng đúng, hay đặc điểm của ngôn ngữ viết",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -806,16 +993,20 @@
           "name": "Âm mưu và tình yêu",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được một số yếu tố của kịch như: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc."
+              "name": "Nhận biết và phân tích được một số yếu tố của kịch như: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản kịch."
+              "name": "Phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản kịch.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của tác phẩm; phân biệt chủ đề chính, chủ đề phụ trong một văm bản có nhiều chủ đề."
+              "name": "Phân tích và đánh giá được chủ đề, tư tưởng, thông điệp mà tác giả muốn gửi đến người đọc thông qua hình thức nghệ thuật của tác phẩm; phân biệt chủ đề chính, chủ đề phụ trong một văm bản có nhiều chủ đề.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -823,19 +1014,24 @@
           "name": "Viết văn bản nghị luận về một tác phẩm văn học (kịch bản văn học) hoặc tác phẩm nghệ thuật (bộ phim)",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện được kiểu bài viết văn bản nghị luận về một tác phẩm văn học (kịch bản văn học) hoặc tác phẩm nghệ thuật (bộ phim)"
+              "name": "Nhận diện được kiểu bài viết văn bản nghị luận về một tác phẩm văn học (kịch bản văn học) hoặc tác phẩm nghệ thuật (bộ phim)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận diện và phân tích được phương pháp thực hiện kiểu bài viết bài viết văn bản nghị luận về một tác phẩm văn học (kịch bản văn học) hoặc tác phẩm nghệ thuật (bộ phim)"
+              "name": "Nhận diện và phân tích được phương pháp thực hiện kiểu bài viết bài viết văn bản nghị luận về một tác phẩm văn học (kịch bản văn học) hoặc tác phẩm nghệ thuật (bộ phim)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết văn bản nghị luận về một tác phẩm văn học (kịch bản văn học) hoặc tác phẩm nghệ thuật (bộ phim)"
+              "name": "Viết văn bản nghị luận về một tác phẩm văn học (kịch bản văn học) hoặc tác phẩm nghệ thuật (bộ phim)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đánh giá được kết quả bài viết văn bản nghị luận về một tác phẩm văn học (kịch bản văn học) hoặc tác phẩm nghệ thuật (bộ phim)"
+              "name": "Đánh giá được kết quả bài viết văn bản nghị luận về một tác phẩm văn học (kịch bản văn học) hoặc tác phẩm nghệ thuật (bộ phim)",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -843,16 +1039,20 @@
           "name": "Giới thiệu một kịch bản văn học hoặc một bộ phim theo lựa chọn cá nhân",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;"
+              "name": "HS nhận diện và viết được bài thơ đảm bảo các bước: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài văn giới thiệu một kịch bản văn học hoặc một bộ phim theo lựa chọn cá nhân."
+              "name": "Xác định được các yêu cầu đối với bài văn giới thiệu một kịch bản văn học hoặc một bộ phim theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được bài văn giới thiệu một kịch bản văn học hoặc một bộ phim theo lựa chọn cá nhân."
+              "name": "HS viết được bài văn giới thiệu một kịch bản văn học hoặc một bộ phim theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -860,16 +1060,20 @@
           "name": "Ôn tập trang 140",
           "knowledge": [
             {
-              "name": "Nhận diện và trình bày được các yếu tố của bi kịch: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc."
+              "name": "Nhận diện và trình bày được các yếu tố của bi kịch: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được những đặc điểm cơ bản của ngôn ngữ viết và những lưu ý khi sử dụng ngôn ngữ viết."
+              "name": "Xác định và phân tích được những đặc điểm cơ bản của ngôn ngữ viết và những lưu ý khi sử dụng ngôn ngữ viết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được các lưu ý khi viết một văn bản nghị luận giới thiệu một kịch bản văn học hoặc một bộ phim."
+              "name": "Trình bày được các lưu ý khi viết một văn bản nghị luận giới thiệu một kịch bản văn học hoặc một bộ phim.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chia sẻ được ý nghĩa của lẽ sống đối với mỗi người."
+              "name": "Chia sẻ được ý nghĩa của lẽ sống đối với mỗi người.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -882,23 +1086,29 @@
           "name": "Tri thức ngữ văn trang 5",
           "knowledge": [
             {
-              "name": "1. Mức độ yêu cầu cần đạt"
+              "name": "1. Mức độ yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Những hiểu biết cơ bản về thể loại truyện ngắn hiện đại: Không gian, thời gian, câu chuyện, nhân vật, người kể chuyện ngôi thứ 3 & 1, sự thay đổi điểm nhìn, sự nối kết giữa lời người kể chuyện, lời nhân vật…"
+              "name": "Những hiểu biết cơ bản về thể loại truyện ngắn hiện đại: Không gian, thời gian, câu chuyện, nhân vật, người kể chuyện ngôi thứ 3 & 1, sự thay đổi điểm nhìn, sự nối kết giữa lời người kể chuyện, lời nhân vật…",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu được đặc điểm, tác dụng của 1 số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường."
+              "name": "Hiểu được đặc điểm, tác dụng của 1 số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường.",
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu được yêu cầu cơ bản về cách viết bài văn nghị luận về một vấn đề xã hội: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng; sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thíc…",
-              "requirement": "Hiểu được yêu cầu cơ bản về cách viết bài văn nghị luận về một vấn đề xã hội: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng; sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ."
+              "requirement": "Hiểu được yêu cầu cơ bản về cách viết bài văn nghị luận về một vấn đề xã hội: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng; sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được những yêu cầu cơ bản về việc trình bày quan điểm cá nhân về một vấn đề sinh thái – xã hội."
+              "name": "Hiểu được những yêu cầu cơ bản về việc trình bày quan điểm cá nhân về một vấn đề sinh thái – xã hội.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được những yêu cầu cơ bản của việc lắng nghe một bài thuyết trình về một vấn đề sinh thái – xã hội."
+              "name": "Hiểu được những yêu cầu cơ bản của việc lắng nghe một bài thuyết trình về một vấn đề sinh thái – xã hội.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -906,14 +1116,17 @@
           "name": "Chiều sương",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Một số yếu tố trong văn bản truyện ngắn hiện đại như: Không gian, thời gian, câu chuyện, nhân vật, người kể chuyện ngôi thứ ba và người kể chuyện ngôi thứ nhất, sự thay đổi điểm nhìn, sự kết nối giữa lời người kể chuyện, lời nhân vật."
+              "name": "Một số yếu tố trong văn bản truyện ngắn hiện đại như: Không gian, thời gian, câu chuyện, nhân vật, người kể chuyện ngôi thứ ba và người kể chuyện ngôi thứ nhất, sự thay đổi điểm nhìn, sự kết nối giữa lời người kể chuyện, lời nhân vật.",
+              "cognitiveLevel": null
             },
             {
               "name": "Phân tích được ý nghĩa hay tác động của văn bản văn học trong việc làm thay đổi suy nghĩ, tình cảm, cách nhìn và cách thưởng thức, đánh giá của cá nhân đối với văn học và cuộc sống; so sánh được hai văn bản văn học viết cùng đề tài ở các giai đoạn khác…",
-              "requirement": "Phân tích được ý nghĩa hay tác động của văn bản văn học trong việc làm thay đổi suy nghĩ, tình cảm, cách nhìn và cách thưởng thức, đánh giá của cá nhân đối với văn học và cuộc sống; so sánh được hai văn bản văn học viết cùng đề tài ở các giai đoạn khác nhau; liên tưởng, mở rộng vấn đề để hiểu sâu hơn văn bản được học"
+              "requirement": "Phân tích được ý nghĩa hay tác động của văn bản văn học trong việc làm thay đổi suy nghĩ, tình cảm, cách nhìn và cách thưởng thức, đánh giá của cá nhân đối với văn học và cuộc sống; so sánh được hai văn bản văn học viết cùng đề tài ở các giai đoạn khác nhau; liên tưởng, mở rộng vấn đề để hiểu sâu hơn văn bản được học",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -921,13 +1134,16 @@
           "name": "Muối của rừng",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được đặc trưng của thể loại truyện ngắn như: Nhân vật, điểm nhìn, người kể chuyện, ngôi kể, thông điệp của văn bản..."
+              "name": "Nhận biết và phân tích được đặc trưng của thể loại truyện ngắn như: Nhân vật, điểm nhìn, người kể chuyện, ngôi kể, thông điệp của văn bản...",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được ý nghĩa hay tác động của văn bản văn học; so sánh được hai văn bản, liên tưởng mở rộng vấn đề để hiểu hơn về văn bản."
+              "name": "Phân tích được ý nghĩa hay tác động của văn bản văn học; so sánh được hai văn bản, liên tưởng mở rộng vấn đề để hiểu hơn về văn bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -935,16 +1151,20 @@
           "name": "Tảo phát Bạch Đế thành",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và liệt kê được các hình ảnh, chi tiết tiêu biểu làm nên nét riêng của bức tranh phong cảnh."
+              "name": "Nhận diện và liệt kê được các hình ảnh, chi tiết tiêu biểu làm nên nét riêng của bức tranh phong cảnh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích tác dụng của nhịp điệu bài thơ trong việc thể hiện vẻ đẹp đặc trưng của bức tranh thiên nhiên được miêu tả trong bài thơ."
+              "name": "Xác định và phân tích tác dụng của nhịp điệu bài thơ trong việc thể hiện vẻ đẹp đặc trưng của bức tranh thiên nhiên được miêu tả trong bài thơ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được chủ đề, cảm hứng chủ đạo của bài thơ."
+              "name": "Xác định và phân tích được chủ đề, cảm hứng chủ đạo của bài thơ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -952,13 +1172,16 @@
           "name": "Thực hành tiếng Việt trang 23",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được tính đặc thù của ngôn ngữ văn học và ý nghĩa của sự sáng tạo trong tác phẩm văn học ở phương tiện ngôn ngữ."
+              "name": "Nhận diện và phân tích được tính đặc thù của ngôn ngữ văn học và ý nghĩa của sự sáng tạo trong tác phẩm văn học ở phương tiện ngôn ngữ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được đặc điểm của một số hình thức phá vỡ quy tắc ngôn ngữ thông thường trong sáng tác văn học và hiệu quả thẩm mỹ mà các hình thức đó đưa lại."
+              "name": "Xác định và phân tích được đặc điểm của một số hình thức phá vỡ quy tắc ngôn ngữ thông thường trong sáng tác văn học và hiệu quả thẩm mỹ mà các hình thức đó đưa lại.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -966,13 +1189,16 @@
           "name": "Kiến và người",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được đặc trưng của thể loại truyện ngắn như: Nhân vật, điểm nhìn, người kể chuyện, ngôi kể, thông điệp của văn bản..."
+              "name": "Nhận biết và phân tích được đặc trưng của thể loại truyện ngắn như: Nhân vật, điểm nhìn, người kể chuyện, ngôi kể, thông điệp của văn bản...",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được nội dung và thông điệp của văn bản Kiến và người gửi đến độc giả."
+              "name": "Nhận biết được nội dung và thông điệp của văn bản Kiến và người gửi đến độc giả.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -980,14 +1206,17 @@
           "name": "Viết văn bản nghị luận về một vấn đề xã hội trong tác phẩm văn học",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "Viết được văn bản nghị luận về một vấn đề xã hội trong tác phẩm văn học: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp…",
-              "requirement": "Viết được văn bản nghị luận về một vấn đề xã hội trong tác phẩm văn học: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ."
+              "requirement": "Viết được văn bản nghị luận về một vấn đề xã hội trong tác phẩm văn học: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết trình bày về một vấn đề sinh thái – xã hội."
+              "name": "Biết trình bày về một vấn đề sinh thái – xã hội.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -995,16 +1224,20 @@
           "name": "Trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và viết được bài Trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học đảm bảo các bước: chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;"
+              "name": "HS nhận diện và viết được bài Trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học đảm bảo các bước: chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài văn trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học"
+              "name": "Xác định được các yêu cầu đối với bài văn trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được bài văn trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học."
+              "name": "HS viết được bài văn trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1012,16 +1245,20 @@
           "name": "Ôn tập trang 32",
           "knowledge": [
             {
-              "name": "Nhận diện và trình bày được các yếu tố của bi kịch: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc."
+              "name": "Nhận diện và trình bày được các yếu tố của bi kịch: Xung đột, hành động, lời thoại, nhân vật, cốt truyện, hiệu ứng thanh lọc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được những đặc điểm cơ bản của ngôn ngữ viết và những lưu ý khi sử dụng ngôn ngữ viết."
+              "name": "Xác định và phân tích được những đặc điểm cơ bản của ngôn ngữ viết và những lưu ý khi sử dụng ngôn ngữ viết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được các lưu ý khi viết một văn bản nghị luận giới thiệu một kịch bản văn học hoặc một bộ phim."
+              "name": "Trình bày được các lưu ý khi viết một văn bản nghị luận giới thiệu một kịch bản văn học hoặc một bộ phim.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chia sẻ được ý nghĩa của lẽ sống đối với mỗi người."
+              "name": "Chia sẻ được ý nghĩa của lẽ sống đối với mỗi người.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1029,7 +1266,8 @@
           "name": "Bài 7: Những điều trông thấy",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 7: Những điều trông thấy."
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Những điều trông thấy.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1037,22 +1275,28 @@
           "name": "Tri thức ngữ văn trang 33",
           "knowledge": [
             {
-              "name": "1. Mức độ yêu cầu cần đạt"
+              "name": "1. Mức độ yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và xác định được các thông tin cơ bản về tác giả Nguyễn Du và tác phẩm Truyện Kiều."
+              "name": "Nhận diện và xác định được các thông tin cơ bản về tác giả Nguyễn Du và tác phẩm Truyện Kiều.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được bút pháp miêu tả nội tâm trong truyện thơ Nôm và Truyện Kiều."
+              "name": "Xác định và phân tích được bút pháp miêu tả nội tâm trong truyện thơ Nôm và Truyện Kiều.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được điểm nhìn trong truyện thơ."
+              "name": "Xác định được điểm nhìn trong truyện thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được nhân vật, đối thoại và độc thoại nội tâm trong truyện thơ."
+              "name": "Xác định và phân tích được nhân vật, đối thoại và độc thoại nội tâm trong truyện thơ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được đặc điểm và tác dụng của biện pháp tu từ đối."
+              "name": "Xác định và phân tích được đặc điểm và tác dụng của biện pháp tu từ đối.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1060,16 +1304,20 @@
           "name": "Trao duyên",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định và phân tích được tâm trạng đầy mâu thuẫn, bế tắc, đau đớn của Thúy Kiều trong đêm trao duyên cho Thúy Vân, nhờ Vân trả nghĩa cho Kim Trọng"
+              "name": "Xác định và phân tích được tâm trạng đầy mâu thuẫn, bế tắc, đau đớn của Thúy Kiều trong đêm trao duyên cho Thúy Vân, nhờ Vân trả nghĩa cho Kim Trọng",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận diện và phân tích được nghệ thuật miêu tả thế giới nội tâm nhân vật: Độc thoại nội tâm, phân tích tâm lí, sự kết hợp nhuần nhuyễn giữa ngôn ngữ bac học, ngôn ngữ bình dân."
+              "name": "Nhận diện và phân tích được nghệ thuật miêu tả thế giới nội tâm nhân vật: Độc thoại nội tâm, phân tích tâm lí, sự kết hợp nhuần nhuyễn giữa ngôn ngữ bac học, ngôn ngữ bình dân.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận diện và phân tích được tấm lòng nhân đạo sâu sắc của Nguyễn Du với con người, đặc biệt là những người tài hoa bạc mệnh như Kiều."
+              "name": "Nhận diện và phân tích được tấm lòng nhân đạo sâu sắc của Nguyễn Du với con người, đặc biệt là những người tài hoa bạc mệnh như Kiều.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1077,16 +1325,20 @@
           "name": "Độc “Tiểu thanh kí”",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được những hiểu biết về tác giả Nguyễn Du để đọc hiểu văn bản Độc “Tiểu Thanh kí”."
+              "name": "Vận dụng được những hiểu biết về tác giả Nguyễn Du để đọc hiểu văn bản Độc “Tiểu Thanh kí”.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận xét và phân tích được một số chi tiết quan trọng trong việc thể hiện nội dung văn bản: Chủ thể trữ tình, tình cảm, cảm xúc, cảm hứng chủ đạo."
+              "name": "Nhận xét và phân tích được một số chi tiết quan trọng trong việc thể hiện nội dung văn bản: Chủ thể trữ tình, tình cảm, cảm xúc, cảm hứng chủ đạo.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "So sánh được hai văn bản văn học viết cùng đề tài ở các giai đoạn khác nhau"
+              "name": "So sánh được hai văn bản văn học viết cùng đề tài ở các giai đoạn khác nhau",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1094,16 +1346,20 @@
           "name": "Kính gửi Cụ Nguyễn Du",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được những thông tin cơ bản về tác giả Nguyễn Du và các tác phẩm của ông."
+              "name": "Nhận diện và phân tích được những thông tin cơ bản về tác giả Nguyễn Du và các tác phẩm của ông.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cảm nhận được sự cảm thông, hết sức trân trọng, vô cùng biết ơn của Tố Hữu đối với đại thi hào dân tộc, sâu xa hơn là đối với những giá trị tốt đẹp mà cha ông ta đã để lại cho thế hệ con cháu."
+              "name": "Cảm nhận được sự cảm thông, hết sức trân trọng, vô cùng biết ơn của Tố Hữu đối với đại thi hào dân tộc, sâu xa hơn là đối với những giá trị tốt đẹp mà cha ông ta đã để lại cho thế hệ con cháu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết tính dân tộc và màu sắc cổ điển của đoạn thơ ở các phương diện: Thể thơ, giọng điệu thơ, hình ảnh và ngôn ngữ thơ, chủ thể trữ tình, chủ đề."
+              "name": "Nhận biết tính dân tộc và màu sắc cổ điển của đoạn thơ ở các phương diện: Thể thơ, giọng điệu thơ, hình ảnh và ngôn ngữ thơ, chủ thể trữ tình, chủ đề.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1111,25 +1367,32 @@
           "name": "Thực hành tiếng Việt trang 45",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhắc lại được định nghĩa của biện pháp tu từ đối (đã học ở Bài 1)"
+              "name": "Nhắc lại được định nghĩa của biện pháp tu từ đối (đã học ở Bài 1)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được đặc điểm của biện pháp tu từ đối"
+              "name": "Trình bày được đặc điểm của biện pháp tu từ đối",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định được những trường hợp thường sử dụng biện pháp tu từ đối"
+              "name": "Xác định được những trường hợp thường sử dụng biện pháp tu từ đối",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được tác dụng của biện pháp tu từ đối"
+              "name": "Nêu được tác dụng của biện pháp tu từ đối",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "So sánh được biện pháp tu từ đối trong các trường hợp cụ thể"
+              "name": "So sánh được biện pháp tu từ đối trong các trường hợp cụ thể",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Viết được đoạn văn có sử dụng biện pháp tu từ đối"
+              "name": "Viết được đoạn văn có sử dụng biện pháp tu từ đối",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1137,19 +1400,24 @@
           "name": "Thuý Kiều hầu rượu Hoạn Thư –Thúc Sinh",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được những hiểu biết về tác giả Nguyễn Du để đọc hiểu văn bản Thúy Kiều hầu rượu Hoạn Thư – Thúc Sinh."
+              "name": "Vận dụng được những hiểu biết về tác giả Nguyễn Du để đọc hiểu văn bản Thúy Kiều hầu rượu Hoạn Thư – Thúc Sinh.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận biết và phân tích được một số yếu tố của văn bản Thúy Kiều hầu rượu Hoạn Thư – Thúc Sinh : Cốt truyện, nhân vật, người kể chuyện, độc thoại nội tâm…"
+              "name": "Nhận biết và phân tích được một số yếu tố của văn bản Thúy Kiều hầu rượu Hoạn Thư – Thúc Sinh : Cốt truyện, nhân vật, người kể chuyện, độc thoại nội tâm…",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận xét được những chi tiết quan trọng trong văn bản Thúy Kiều hầu rượu Hoạn Thư – Thúc Sinh."
+              "name": "Nhận xét được những chi tiết quan trọng trong văn bản Thúy Kiều hầu rượu Hoạn Thư – Thúc Sinh.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "So sánh, liên hệ, mở rộng để hiểu thêm về văn bản văn học Thúy Kiều hầu rượu Hoạn Thư – Thúc Sinh."
+              "name": "So sánh, liên hệ, mở rộng để hiểu thêm về văn bản văn học Thúy Kiều hầu rượu Hoạn Thư – Thúc Sinh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1157,14 +1425,17 @@
           "name": "Viết văn bản nghị luận về một vấn đề xã hội trong tác phẩm nghệ thuật hoặc tác phẩm văn học",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "Viết được văn bản nghị luận về một vấn đề xã hội trong tác phẩm văn học: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp…",
-              "requirement": "Viết được văn bản nghị luận về một vấn đề xã hội trong tác phẩm văn học: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ."
+              "requirement": "Viết được văn bản nghị luận về một vấn đề xã hội trong tác phẩm văn học: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết trình bày về một vấn đề sinh thái – xã hội."
+              "name": "Biết trình bày về một vấn đề sinh thái – xã hội.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1172,16 +1443,20 @@
           "name": "Trình bày ý kiến về một vấn đề xã hội trong tác phẩm nghệ thuật hoặc tác phẩm văn học",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và viết được bài trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học đảm bảo các bước: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;"
+              "name": "HS nhận diện và viết được bài trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học đảm bảo các bước: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài văn trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học"
+              "name": "Xác định được các yêu cầu đối với bài văn trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS viết được bài văn trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học."
+              "name": "HS viết được bài văn trình bày ý kiến về một vấn đề xã hội trong tác phẩm văn học.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1189,19 +1464,24 @@
           "name": "Ôn tập trang 58",
           "knowledge": [
             {
-              "name": "Nhận diện và xác định được các thông tin cơ bản về tác giả Nguyễn Du và tác phẩm Truyện Kiều."
+              "name": "Nhận diện và xác định được các thông tin cơ bản về tác giả Nguyễn Du và tác phẩm Truyện Kiều.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được bút pháp miêu tả nội tâm trong truyện thơ Nôm và Truyện Kiều."
+              "name": "Xác định và phân tích được bút pháp miêu tả nội tâm trong truyện thơ Nôm và Truyện Kiều.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được điểm nhìn trong truyện thơ."
+              "name": "Xác định được điểm nhìn trong truyện thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được nhân vật, đối thoại và độc thoại nội tâm trong truyện thơ."
+              "name": "Xác định và phân tích được nhân vật, đối thoại và độc thoại nội tâm trong truyện thơ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định và phân tích được đặc điểm và tác dụng của biện pháp tu từ đối."
+              "name": "Xác định và phân tích được đặc điểm và tác dụng của biện pháp tu từ đối.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1209,7 +1489,8 @@
           "name": "Bài 8: Cái tôi – Thế giới độc đáo",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 8: Cái tôi – Thế giới độc đáo."
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Cái tôi – Thế giới độc đáo.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1217,25 +1498,32 @@
           "name": "Tri thức ngữ văn trang 59",
           "knowledge": [
             {
-              "name": "1. Mức độ yêu cầu cần đạt"
+              "name": "1. Mức độ yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được vai trò của yếu tố tượng trưng trong thơ."
+              "name": "Nhận diện và phân tích được vai trò của yếu tố tượng trưng trong thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đánh giá được giá trị thẩm mĩ của một số yếu tố trong thơ như: Ngôn từ, cấu tứ, hình thức bài thơ thể hiện trong văn bản."
+              "name": "Đánh giá được giá trị thẩm mĩ của một số yếu tố trong thơ như: Ngôn từ, cấu tứ, hình thức bài thơ thể hiện trong văn bản.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nhận biết và phân tích được đặc điểm và tác dụng của biện pháp tu từ lặp cấu trúc."
+              "name": "Nhận biết và phân tích được đặc điểm và tác dụng của biện pháp tu từ lặp cấu trúc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được văn bản nghị luận về một tác phẩm văn học (thơ) hoặc một tác phẩm nghệ thuật (bức tranh, pho tượng); nêu và nhận xét về nội dung, một số nét nghệ thuật đặc sắc."
+              "name": "Viết được văn bản nghị luận về một tác phẩm văn học (thơ) hoặc một tác phẩm nghệ thuật (bức tranh, pho tượng); nêu và nhận xét về nội dung, một số nét nghệ thuật đặc sắc.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giới thiệu được một tác phẩm nghệ thuật theo lựa chọn cá nhân."
+              "name": "Giới thiệu được một tác phẩm nghệ thuật theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm bắt được nội dung thuyết trình và quan điểm của người nói; nêu được nhận xét, đánh giá về nội dung và cách thức thuyết trình; biết đặt câu hỏi về những điểm cần làm rõ."
+              "name": "Nắm bắt được nội dung thuyết trình và quan điểm của người nói; nêu được nhận xét, đánh giá về nội dung và cách thức thuyết trình; biết đặt câu hỏi về những điểm cần làm rõ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1243,19 +1531,24 @@
           "name": "Nguyệt cầm",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tìm hiểu được các thông tin cơ bản của tác giả Xuân Diệu và tác phẩm Nguyệt cầm."
+              "name": "Tìm hiểu được các thông tin cơ bản của tác giả Xuân Diệu và tác phẩm Nguyệt cầm.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định và phân tích được các đặc điểm nghệ thuật độc đáo được tác giả sử dụng trong văn bản Nguyệt cầm."
+              "name": "Xác định và phân tích được các đặc điểm nghệ thuật độc đáo được tác giả sử dụng trong văn bản Nguyệt cầm.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận diện và phân tích được yếu tố tượng trưng trong văn bản."
+              "name": "Nhận diện và phân tích được yếu tố tượng trưng trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được hình thức và cấu tứ trong thơ trữ tình."
+              "name": "Xác định và phân tích được hình thức và cấu tứ trong thơ trữ tình.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1263,19 +1556,24 @@
           "name": "Thời gian",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng trong trong thơ. Đánh giá được giá trị thẩm mĩ của một số yếu tố trong thơ như ngôn từ, cấu tứ, hình thức bài thơ thể hiện trong văn bản."
+              "name": "Nhận biết và phân tích được vai trò của yếu tố tượng trưng trong trong thơ. Đánh giá được giá trị thẩm mĩ của một số yếu tố trong thơ như ngôn từ, cấu tứ, hình thức bài thơ thể hiện trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích và đánh giá được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản: Phát hiện được các giá trị văn hóa, triết lí nhân sinh từ văn bản."
+              "name": "Phân tích và đánh giá được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản: Phát hiện được các giá trị văn hóa, triết lí nhân sinh từ văn bản.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nhận biết và phân tích được một số đặc điểm cơ bản của ngôn ngữ văn học. Phân tích được tính đa nghĩa của ngôn từ trong tác phẩm văn học."
+              "name": "Nhận biết và phân tích được một số đặc điểm cơ bản của ngôn ngữ văn học. Phân tích được tính đa nghĩa của ngôn từ trong tác phẩm văn học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "So sánh được hai văn bản văn học viết cùng đề tài ở hai giai đoạn khác nhau: Liên tưởng mở rộng vấn đề để hiểu sâu hơn văn bản được học."
+              "name": "So sánh được hai văn bản văn học viết cùng đề tài ở hai giai đoạn khác nhau: Liên tưởng mở rộng vấn đề để hiểu sâu hơn văn bản được học.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1283,16 +1581,20 @@
           "name": "Ét-Va Mun-Chơ (Edvard Munch) và tiếng thét",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của văn bản"
+              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của văn bản",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được nội dung bao quát và ý nghĩa của văn bản"
+              "name": "Hiểu được nội dung bao quát và ý nghĩa của văn bản",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát hiện được các giá trị văn hoá, thẩm mĩ từ văn bản."
+              "name": "Phát hiện được các giá trị văn hoá, thẩm mĩ từ văn bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1300,22 +1602,28 @@
           "name": "Thực hành tiếng Việt trang 65",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhắc lại được định nghĩa của biện pháp tu từ lặp cấu trúc."
+              "name": "Nhắc lại được định nghĩa của biện pháp tu từ lặp cấu trúc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được đặc điểm của biện pháp tu từ lặp cấu trúc."
+              "name": "Trình bày được đặc điểm của biện pháp tu từ lặp cấu trúc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định được những trường hợp thường sử dụng biện pháp tu từ lặp cấu trúc."
+              "name": "Xác định được những trường hợp thường sử dụng biện pháp tu từ lặp cấu trúc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được tác dụng của biện pháp tu từ lặp cấu trúc."
+              "name": "Nêu được tác dụng của biện pháp tu từ lặp cấu trúc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được đoạn văn có sử dụng biện pháp tu từ lặp cấu trúc."
+              "name": "Viết được đoạn văn có sử dụng biện pháp tu từ lặp cấu trúc.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1323,16 +1631,20 @@
           "name": "Gai",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của văn bản"
+              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của văn bản",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được nội dung bao quát và ý nghĩa của văn bản"
+              "name": "Hiểu được nội dung bao quát và ý nghĩa của văn bản",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát hiện được các giá trị văn hoá, thẩm mĩ từ văn bản."
+              "name": "Phát hiện được các giá trị văn hoá, thẩm mĩ từ văn bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1340,14 +1652,17 @@
           "name": "Viết văn bản nghị luận về một tác phẩm văn học (Bài thơ) hoặc tác phẩm nghệ thuật (Bức tranh, pho tượng)",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "Viết được văn bản nghị luận về một tác phẩm văn học (Bài thơ) hoặc tác phẩm nghệ thuật (Bức tranh, pho tượng): Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và…",
-              "requirement": "Viết được văn bản nghị luận về một tác phẩm văn học (Bài thơ) hoặc tác phẩm nghệ thuật (Bức tranh, pho tượng): Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ."
+              "requirement": "Viết được văn bản nghị luận về một tác phẩm văn học (Bài thơ) hoặc tác phẩm nghệ thuật (Bức tranh, pho tượng): Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết trình bày về một vấn đề về một tác phẩm văn học (Bài thơ) hoặc tác phẩm nghệ thuật (Bức tranh, pho tượng)"
+              "name": "Biết trình bày về một vấn đề về một tác phẩm văn học (Bài thơ) hoặc tác phẩm nghệ thuật (Bức tranh, pho tượng)",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1355,16 +1670,20 @@
           "name": "Giới thiệu về một bài thơ hoặc một bức tranh/ pho tượng theo lựa chọn cá nhân",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận diện và giới thiệu được về một bài thơ hoặc một bức tranh/pho tượng theo lựa chọn cá nhân: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;"
+              "name": "HS nhận diện và giới thiệu được về một bài thơ hoặc một bức tranh/pho tượng theo lựa chọn cá nhân: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài giới thiệu về một bài thơ hoặc một bức tranh/pho tượng theo lựa chọn cá nhân"
+              "name": "Xác định được các yêu cầu đối với bài giới thiệu về một bài thơ hoặc một bức tranh/pho tượng theo lựa chọn cá nhân",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS nói được bài văn giới thiệu về một bài thơ hoặc một bức tranh/pho tượng theo lựa chọn cá nhân"
+              "name": "HS nói được bài văn giới thiệu về một bài thơ hoặc một bức tranh/pho tượng theo lựa chọn cá nhân",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1372,16 +1691,20 @@
           "name": "Nghe và phản hồi về bài giới thiệu một tác phẩm văn học hoặc tác phẩm nghệ thuật",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nghe và phản hồi về bài giới thiệu một tác phẩm văn học hoặc tác phẩm nghệ thuật: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;"
+              "name": "HS nghe và phản hồi về bài giới thiệu một tác phẩm văn học hoặc tác phẩm nghệ thuật: Chuẩn bị trước khi nói (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; nói, rút kinh nghiệm;",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài Nghe và phản hồi về bài giới thiệu một tác phẩm văn học hoặc tác phẩm nghệ thuật"
+              "name": "Xác định được các yêu cầu đối với bài Nghe và phản hồi về bài giới thiệu một tác phẩm văn học hoặc tác phẩm nghệ thuật",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS nói Nghe và phản hồi về bài giới thiệu một tác phẩm văn học hoặc tác phẩm nghệ thuật theo lựa chọn cá nhân"
+              "name": "HS nói Nghe và phản hồi về bài giới thiệu một tác phẩm văn học hoặc tác phẩm nghệ thuật theo lựa chọn cá nhân",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1389,22 +1712,28 @@
           "name": "Ôn tập trang 76",
           "knowledge": [
             {
-              "name": "Nhận diện và phân tích được vai trò của yếu tố tượng trưng trong thơ."
+              "name": "Nhận diện và phân tích được vai trò của yếu tố tượng trưng trong thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đánh giá được giá trị thẩm mĩ của một số yếu tố trong thơ như: Ngôn từ, cấu tứ, hình thức bài thơ thể hiện trong văn bản."
+              "name": "Đánh giá được giá trị thẩm mĩ của một số yếu tố trong thơ như: Ngôn từ, cấu tứ, hình thức bài thơ thể hiện trong văn bản.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nhận biết và phân tích được đặc điểm và tác dụng của biện pháp tu từ lặp cấu trúc."
+              "name": "Nhận biết và phân tích được đặc điểm và tác dụng của biện pháp tu từ lặp cấu trúc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được văn bản nghị luận về một tác phẩm văn học (thơ) hoặc một tác phẩm nghệ thuật (bức tranh, pho tượng); nêu và nhận xét về nội dung, một số nét nghệ thuật đặc sắc."
+              "name": "Viết được văn bản nghị luận về một tác phẩm văn học (thơ) hoặc một tác phẩm nghệ thuật (bức tranh, pho tượng); nêu và nhận xét về nội dung, một số nét nghệ thuật đặc sắc.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giới thiệu được một tác phẩm nghệ thuật theo lựa chọn cá nhân."
+              "name": "Giới thiệu được một tác phẩm nghệ thuật theo lựa chọn cá nhân.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm bắt được nội dung thuyết trình và quan điểm của người nói; nêu được nhận xét, đánh giá về nội dung và cách thức thuyết trình; biết đặt câu hỏi về những điểm cần làm rõ."
+              "name": "Nắm bắt được nội dung thuyết trình và quan điểm của người nói; nêu được nhận xét, đánh giá về nội dung và cách thức thuyết trình; biết đặt câu hỏi về những điểm cần làm rõ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1412,7 +1741,8 @@
           "name": "Bài 9: Những chân trời kí ức (truyện - truyện kí)",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 9: Những chân trời kí ức (truyện - truyện kí)."
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Những chân trời kí ức (truyện - truyện kí).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1420,22 +1750,28 @@
           "name": "Tri thức ngữ văn trang 77",
           "knowledge": [
             {
-              "name": "1. Mức độ yêu cầu cần đạt"
+              "name": "1. Mức độ yêu cầu cần đạt",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và phân tích được sự kết hợp giữa hư cấu và phi hư cấu trong truyện kí."
+              "name": "Nhận diện và phân tích được sự kết hợp giữa hư cấu và phi hư cấu trong truyện kí.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận diện và phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản."
+              "name": "Nhận diện và phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và sửa được một số kiểu lỗi về thành phần câu."
+              "name": "Nhận biết và sửa được một số kiểu lỗi về thành phần câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được bài thuyết minh có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận."
+              "name": "Viết được bài thuyết minh có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết thảo luận, tranh luận một cách có hiệu quả và có văn hóa về một vấn đề trong đời sống phù hợp với lứa tuổi."
+              "name": "Biết thảo luận, tranh luận một cách có hiệu quả và có văn hóa về một vấn đề trong đời sống phù hợp với lứa tuổi.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1443,17 +1779,21 @@
           "name": "Ngôi nhà tranh của cụ Phan Bội Châu ở Bến Ngự",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tìm hiểu được các thông tin cơ bản của tác giả Nguyễn Vỹ và tác phẩm Ngôi nhà tranh của cụ Phan Bội Châu ở bến Ngự."
+              "name": "Tìm hiểu được các thông tin cơ bản của tác giả Nguyễn Vỹ và tác phẩm Ngôi nhà tranh của cụ Phan Bội Châu ở bến Ngự.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết và phân tích được sự kết hợp giữa hư cấu và phi hư cấu của truyện kí trong văn bản."
+              "name": "Nhận biết và phân tích được sự kết hợp giữa hư cấu và phi hư cấu của truyện kí trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Phân tích được các chi tiết tiêu biểu đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của văb bản; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản “Ngôi nhà tranh của cụ Phan Bội Châu ở B…",
-              "requirement": "Phân tích được các chi tiết tiêu biểu đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của văb bản; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản “Ngôi nhà tranh của cụ Phan Bội Châu ở Bến Ngự”"
+              "requirement": "Phân tích được các chi tiết tiêu biểu đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của văb bản; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản “Ngôi nhà tranh của cụ Phan Bội Châu ở Bến Ngự”",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1461,16 +1801,20 @@
           "name": "Tôi đã học tập như thế nào?",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện và xác định được những thông tin cơ bản về tác giả M. Go-rơ-ki và văn bản Tôi đã học tập như thế nào?"
+              "name": "Nhận diện và xác định được những thông tin cơ bản về tác giả M. Go-rơ-ki và văn bản Tôi đã học tập như thế nào?",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận diện và phân tích được tầm quan trọng của việc tự học, việc đọc sách."
+              "name": "Nhận diện và phân tích được tầm quan trọng của việc tự học, việc đọc sách.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận thức rõ ràng và sâu sắc về vai trò và giá trị của việc đọc sách đối với sự thay đổi trong nhận thức, suy nghĩ mỗi người."
+              "name": "Nhận thức rõ ràng và sâu sắc về vai trò và giá trị của việc đọc sách đối với sự thay đổi trong nhận thức, suy nghĩ mỗi người.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1478,19 +1822,24 @@
           "name": "Nhớ con sông quê hương",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của văn bản"
+              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của văn bản",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được nội dung bao quát và ý nghĩa của văn bản"
+              "name": "Hiểu được nội dung bao quát và ý nghĩa của văn bản",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát hiện được các giá trị văn hoá, thẩm mĩ từ văn bản."
+              "name": "Phát hiện được các giá trị văn hoá, thẩm mĩ từ văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Liên hệ, kết nối với VB “Ngôi nhà tranh của cụ Phan Bội Châu ở bến Ngự” và “ Tôi đã học tập như thế nào?” để hiểu hơn về chủ điểm Những chân trời kí ức."
+              "name": "Liên hệ, kết nối với VB “Ngôi nhà tranh của cụ Phan Bội Châu ở bến Ngự” và “ Tôi đã học tập như thế nào?” để hiểu hơn về chủ điểm Những chân trời kí ức.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1498,16 +1847,20 @@
           "name": "Thực hành tiếng Việt trang 92",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhắc lại được định nghĩa của lỗi về thành phần câu và cách sửa."
+              "name": "Nhắc lại được định nghĩa của lỗi về thành phần câu và cách sửa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sửa được một số kiểu lỗi về thành phần câu."
+              "name": "Sửa được một số kiểu lỗi về thành phần câu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Viết được đoạn văn có sử dụng cách sửa lỗi về thành phần câu."
+              "name": "Viết được đoạn văn có sử dụng cách sửa lỗi về thành phần câu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1515,19 +1868,24 @@
           "name": "Xà bông “con vịt”",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của văn bản."
+              "name": "Nhận biết và bước đầu nhận xét được một số nét độc đáo của văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận diện và phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật,... trong văn bản."
+              "name": "Nhận diện và phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật,... trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định và phân tích được sự kết hợp giữa hư cấu và phi hư cấu trong văn bản truyện kí."
+              "name": "Xác định và phân tích được sự kết hợp giữa hư cấu và phi hư cấu trong văn bản truyện kí.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản."
+              "name": "Nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1535,14 +1893,17 @@
           "name": "Viết văn bản thuyết minh (về một đối tượng) có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
               "name": "Viết được văn bản thuyết minh (về một đối tượng) có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử…",
-              "requirement": "Viết được văn bản thuyết minh (về một đối tượng) có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ."
+              "requirement": "Viết được văn bản thuyết minh (về một đối tượng) có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận: Trình bày rõ quan điểm và hệ thống các luận điểm; cấu trúc chặt chẽ, có mở đầu và kết thúc gây ấn tượng, sử dụng các lí lẽ và bằng chứng thuyết phục, chính xác, tin cậy, thích hợp, đầy đủ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết viết một văn bản thuyết minh (về một đối tượng) có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận."
+              "name": "Biết viết một văn bản thuyết minh (về một đối tượng) có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1550,13 +1911,16 @@
           "name": "Thảo luận, tranh luận về một vấn đề trong đời sống",
           "knowledge": [
             {
-              "name": "1. Mức độ/yêu cầu cần đạt:"
+              "name": "1. Mức độ/yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS thảo luận, tranh luận được về một vấn đề trong đời sống."
+              "name": "HS thảo luận, tranh luận được về một vấn đề trong đời sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được các yêu cầu đối với bài thảo luận, tranh luận về một vấn đề trong đời sống."
+              "name": "Xác định được các yêu cầu đối với bài thảo luận, tranh luận về một vấn đề trong đời sống.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1564,19 +1928,24 @@
           "name": "Ôn tập trang 103",
           "knowledge": [
             {
-              "name": "Nhận diện và phân tích được sự kết hợp giữa hư cấu và phi hư cấu trong truyện kí."
+              "name": "Nhận diện và phân tích được sự kết hợp giữa hư cấu và phi hư cấu trong truyện kí.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận diện và phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản."
+              "name": "Nhận diện và phân tích được các chi tiết tiêu biểu, đề tài, câu chuyện, sự kiện, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của tác phẩm; nhận xét được những chi tiết quan trọng trong việc thể hiện nội dung văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và sửa được một số kiểu lỗi về thành phần câu."
+              "name": "Nhận biết và sửa được một số kiểu lỗi về thành phần câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được bài thuyết minh có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận."
+              "name": "Viết được bài thuyết minh có lồng ghép một hay nhiều yếu tố như miêu tả, tự sự, biểu cảm, nghị luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết thảo luận, tranh luận một cách có hiệu quả và có văn hóa về một vấn đề trong đời sống phù hợp với lứa tuổi."
+              "name": "Biết thảo luận, tranh luận một cách có hiệu quả và có văn hóa về một vấn đề trong đời sống phù hợp với lứa tuổi.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

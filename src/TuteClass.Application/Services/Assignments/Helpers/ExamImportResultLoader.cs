@@ -221,7 +221,12 @@ public static class ExamImportResultLoader
                     ImageUrl: null,
                     SourceBlockIds: aiMetadata.SourceBlockIds,
                     PageNumber: pageNumber,
-                    Rubric: corr.Rubric ?? pq.Rubric));
+                    Rubric: corr.Rubric ?? pq.Rubric,
+                    CurriculumNodeId: MergedNode(corr, pq),
+                    CognitiveLevel: MergedLevel(corr, pq),
+                    TagSource: MergedSource(corr, pq),
+                    TagConfidence: MergedConfidence(corr, pq),
+                    TagConfirmed: MergedConfirmed(corr, pq)));
             }
             else
             {
@@ -251,7 +256,12 @@ public static class ExamImportResultLoader
                     ImageUrl: null,
                     SourceBlockIds: aiMetadata.SourceBlockIds,
                     PageNumber: pageNumber,
-                    Rubric: pq.Rubric));
+                    Rubric: pq.Rubric,
+                    CurriculumNodeId: pq.CurriculumNodeId,
+                    CognitiveLevel: pq.CognitiveLevel,
+                    TagSource: pq.TagSource,
+                    TagConfidence: pq.TagConfidence,
+                    TagConfirmed: pq.TagConfirmed));
             }
         }
 
@@ -270,6 +280,27 @@ public static class ExamImportResultLoader
 
         return result.OrderBy(q => q.OrderIndex).ToList();
     }
+
+    private static bool CorrectionHasTags(ExamImportQuestionCorrection correction) =>
+        correction.CurriculumNodeId is not null
+        || correction.CognitiveLevel is not null
+        || correction.TagSource is not null
+        || correction.TagConfirmed;
+
+    private static Guid? MergedNode(ExamImportQuestionCorrection correction, ExamImportParsedQuestion parsed) =>
+        CorrectionHasTags(correction) ? correction.CurriculumNodeId : parsed.CurriculumNodeId;
+
+    private static string? MergedLevel(ExamImportQuestionCorrection correction, ExamImportParsedQuestion parsed) =>
+        CorrectionHasTags(correction) ? correction.CognitiveLevel?.ToString() : parsed.CognitiveLevel;
+
+    private static string? MergedSource(ExamImportQuestionCorrection correction, ExamImportParsedQuestion parsed) =>
+        CorrectionHasTags(correction) ? correction.TagSource?.ToString() : parsed.TagSource;
+
+    private static decimal? MergedConfidence(ExamImportQuestionCorrection correction, ExamImportParsedQuestion parsed) =>
+        CorrectionHasTags(correction) ? correction.TagConfidence : parsed.TagConfidence;
+
+    private static bool MergedConfirmed(ExamImportQuestionCorrection correction, ExamImportParsedQuestion parsed) =>
+        CorrectionHasTags(correction) ? correction.TagConfirmed : parsed.TagConfirmed;
 
     public static async Task<List<ExamImportReviewQuestionDto>> EnrichQuestionImageUrlsAsync(
         Guid jobId,
@@ -608,6 +639,7 @@ public static class ExamImportResultLoader
                 CreatedAt = now,
                 CreatedByUserId = createdByUserId
             });
+            QuestionTagFields.CopySuggestion(corrections[^1], question);
         }
 
         return corrections;

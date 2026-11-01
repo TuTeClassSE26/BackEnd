@@ -11,19 +11,24 @@
           "name": "Bài 1: Mở đầu về cân bằng hoá học",
           "knowledge": [
             {
-              "name": "1) Năng lực chung"
+              "name": "1) Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục."
+              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp."
+              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/ nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập."
+              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/ nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Nhận thức được vấn đề, suy nghĩ tìm ra được cách giải quyết vấn đề và giải quyết được vấn đề."
+              "name": "Năng lực giải quyết vấn đề và sáng tạo : Nhận thức được vấn đề, suy nghĩ tìm ra được cách giải quyết vấn đề và giải quyết được vấn đề.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -31,19 +36,24 @@
           "name": "Bài 2: Sự điện li trong dung dịch nước. Thuyết Br∅nsted – Lowry về acid - base",
           "knowledge": [
             {
-              "name": "1) Năng lực chung"
+              "name": "1) Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục."
+              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp."
+              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/ nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập."
+              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/ nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Nhận thức được vấn đề, suy nghĩ tìm ra được cách giải quyết vấn đề và giải quyết được vấn đề."
+              "name": "Năng lực giải quyết vấn đề và sáng tạo : Nhận thức được vấn đề, suy nghĩ tìm ra được cách giải quyết vấn đề và giải quyết được vấn đề.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -51,19 +61,24 @@
           "name": "Bài 3: pH của dung dịch. Chuẩn độ acid – base",
           "knowledge": [
             {
-              "name": "1) Năng lực chung"
+              "name": "1) Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục."
+              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp."
+              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/ nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập."
+              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/ nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Nhận thức được vấn đề, suy nghĩ tìm ra được cách giải quyết vấn đề và giải quyết được vấn đề."
+              "name": "Năng lực giải quyết vấn đề và sáng tạo : Nhận thức được vấn đề, suy nghĩ tìm ra được cách giải quyết vấn đề và giải quyết được vấn đề.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -76,19 +91,24 @@
           "name": "Bài 4: Đơn chất nitrogen",
           "knowledge": [
             {
-              "name": "Phát biểu được trạng thái tự nhiên của nguyên tố nitrogen."
+              "name": "Phát biểu được trạng thái tự nhiên của nguyên tố nitrogen.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được tính trơ của đơn chất nitrogen ở nhiệt độ thường thông qua liên kết và giá trị năng lượng liên kết."
+              "name": "Giải thích được tính trơ của đơn chất nitrogen ở nhiệt độ thường thông qua liên kết và giá trị năng lượng liên kết.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được sự hoạt động của đơn chất nitrogen ở nhiệt độ cao đối với hydrogen, oxygen."
+              "name": "Trình bày được sự hoạt động của đơn chất nitrogen ở nhiệt độ cao đối với hydrogen, oxygen.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Liên hệ được quá trình tạo và cung cấp nitrate cho đất từ nước mưa."
+              "name": "Liên hệ được quá trình tạo và cung cấp nitrate cho đất từ nước mưa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được các ứng dụng của đơn chất nitrogen khí và lỏng trong sản xuất, trong hoạt động nghiên cứu"
+              "name": "Giải thích được các ứng dụng của đơn chất nitrogen khí và lỏng trong sản xuất, trong hoạt động nghiên cứu",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -96,31 +116,40 @@
           "name": "Bài 5: Một số hợp chất quan trọng của nitrogen",
           "knowledge": [
             {
-              "name": "Mô tả được công thức Lewis và dạng hình học của phân tử ammonia."
+              "name": "Mô tả được công thức Lewis và dạng hình học của phân tử ammonia.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Dựa vào đặc điểm cấu tạo của phân tử ammonia, giải thích được tính chất vật lý (tính tan), tính chất hóa học (tính base, tính khử). Viết được phương trình hóa học minh họa."
+              "name": "Dựa vào đặc điểm cấu tạo của phân tử ammonia, giải thích được tính chất vật lý (tính tan), tính chất hóa học (tính base, tính khử). Viết được phương trình hóa học minh họa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được kiến thức về cân bằng hóa học, tốc độ phản ứng, biến thiên enthalpy cho phản ứng tổng hợp ammonia từ nitrogen và hydrogen trong quá trình Haber."
+              "name": "Vận dụng được kiến thức về cân bằng hóa học, tốc độ phản ứng, biến thiên enthalpy cho phản ứng tổng hợp ammonia từ nitrogen và hydrogen trong quá trình Haber.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được các tính chất cơ bản của muối ammonium (dễ tan và phân li, chuyển hóa thành ammonia trong kiềm, dễ bị nhiệt phân) và nhận biết được ion ammonium trong dung dịch."
+              "name": "Trình bày được các tính chất cơ bản của muối ammonium (dễ tan và phân li, chuyển hóa thành ammonia trong kiềm, dễ bị nhiệt phân) và nhận biết được ion ammonium trong dung dịch.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được ứng dụng của ammonia (chất làm lạnh; sản xuất phân bón như: đạm, ammophos; sản xuất axit nitric acid; làm dung môi, ...) của ammonium nitrate và một số muối ammonium tan trong phân đạm, phân ammophos,..."
+              "name": "Trình bày được ứng dụng của ammonia (chất làm lạnh; sản xuất phân bón như: đạm, ammophos; sản xuất axit nitric acid; làm dung môi, ...) của ammonium nitrate và một số muối ammonium tan trong phân đạm, phân ammophos,...",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thực hiện được (hoặc quan sát video) thí nghiệm nhận biết ion amonium trong phân đạm chứa ion ammonium."
+              "name": "Thực hiện được (hoặc quan sát video) thí nghiệm nhận biết ion amonium trong phân đạm chứa ion ammonium.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích được nguồn gốc của các oxide của nitrogen trong không khí và nguyên nhân gây ra hiện tượng mưa acid."
+              "name": "Phân tích được nguồn gốc của các oxide của nitrogen trong không khí và nguyên nhân gây ra hiện tượng mưa acid.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được cấu tạo của phân tử HNO 3 , tính acid, tính oxi hóa mạnh trong một số ứng dụng thực tiễn quan trọng của nitric acid."
+              "name": "Nêu được cấu tạo của phân tử HNO 3 , tính acid, tính oxi hóa mạnh trong một số ứng dụng thực tiễn quan trọng của nitric acid.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được nguyên nhân, hệ quả của hiện tượng phú dưỡng (eutrophication)."
+              "name": "Giải thích được nguyên nhân, hệ quả của hiện tượng phú dưỡng (eutrophication).",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -128,19 +157,24 @@
           "name": "Bài 6: Sulfur và sulfur dioxide",
           "knowledge": [
             {
-              "name": "Nêu được các trạng thái tự nhiên của nguyên tố sulfur (lưu huỳnh)."
+              "name": "Nêu được các trạng thái tự nhiên của nguyên tố sulfur (lưu huỳnh).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được cấu tạo, tính chất vật lí, hóa học cơ bản và ứng dụng của sulfur đơn chất."
+              "name": "Trình bày được cấu tạo, tính chất vật lí, hóa học cơ bản và ứng dụng của sulfur đơn chất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thực hiện được thí nghiệm chứng minh sulfur đơn chất vừa có tính oxi hóa (tác dụng với kim loại), vừa có tính khử (tác dụng với oxygen)."
+              "name": "Thực hiện được thí nghiệm chứng minh sulfur đơn chất vừa có tính oxi hóa (tác dụng với kim loại), vừa có tính khử (tác dụng với oxygen).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được tính oxi hóa (tác dụng với hydrogen sulfide) và tính khử (tác dụng với nitrogen dioxide, xúc tác nitrogen oxide) và ứng dụng của sulfur dioxide (khả năng tẩy màu, diệt nấm mốc…..) ."
+              "name": "Trình bày được tính oxi hóa (tác dụng với hydrogen sulfide) và tính khử (tác dụng với nitrogen dioxide, xúc tác nitrogen oxide) và ứng dụng của sulfur dioxide (khả năng tẩy màu, diệt nấm mốc…..) .",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được sự hình thành sulfur dioxide do tác động của con người, tự nhiên, tác hại của sulfur dioxide và một số biện pháp giảm thiểu lượng sulfur dioxide thải vào không khí."
+              "name": "Trình bày được sự hình thành sulfur dioxide do tác động của con người, tự nhiên, tác hại của sulfur dioxide và một số biện pháp giảm thiểu lượng sulfur dioxide thải vào không khí.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -148,16 +182,20 @@
           "name": "Bài 7: Sulfuric acid và muối sulfate",
           "knowledge": [
             {
-              "name": "Tính chất vật lí của H 2 SO 4 , cách bảo quản, sử dụng và nguyên tắc xử lý sơ bộ khi bỏng acid."
+              "name": "Tính chất vật lí của H 2 SO 4 , cách bảo quản, sử dụng và nguyên tắc xử lý sơ bộ khi bỏng acid.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cấu tạo phân tử H 2 SO 4 , tính chất vật lý, tính chất hóa học cơ bản, ứng dụng của dung dịch sulfuric acid loãng, dung dịch sulfuric acid đặc và những lưu ý khi sử dụng acid."
+              "name": "Cấu tạo phân tử H 2 SO 4 , tính chất vật lý, tính chất hóa học cơ bản, ứng dụng của dung dịch sulfuric acid loãng, dung dịch sulfuric acid đặc và những lưu ý khi sử dụng acid.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được tính chất hoá học của acid H 2 SO 4 loãng và đặc (tính acid và tính oxi hóa mạnh)."
+              "name": "Giải thích được tính chất hoá học của acid H 2 SO 4 loãng và đặc (tính acid và tính oxi hóa mạnh).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ứng dụng của một số muối sulfate quan trọng: barium sulfate, ammonium sulfate, calcium sulfate, magnesium sulfate..."
+              "name": "Nêu được ứng dụng của một số muối sulfate quan trọng: barium sulfate, ammonium sulfate, calcium sulfate, magnesium sulfate...",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -170,16 +208,20 @@
           "name": "Bài 8: Hợp chất hữu cơ và hoá học hữu cơ",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm hợp chất hữu cơ và hoá học hữu cơ; đặc điểm chung của các hợp chất hữu cơ:"
+              "name": "Nêu được khái niệm hợp chất hữu cơ và hoá học hữu cơ; đặc điểm chung của các hợp chất hữu cơ:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân loại được hợp chất hữu cơ (hydrocarbon và dẫn xuất)."
+              "name": "Phân loại được hợp chất hữu cơ (hydrocarbon và dẫn xuất).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được khái niệm nhóm chức và một số loại nhóm chức cơ bản."
+              "name": "Nêu được khái niệm nhóm chức và một số loại nhóm chức cơ bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng được bảng tín hiệu phổ hồng ngoại (IR) để xác định một số nhóm chức cơ bản."
+              "name": "Sử dụng được bảng tín hiệu phổ hồng ngoại (IR) để xác định một số nhóm chức cơ bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -187,13 +229,16 @@
           "name": "Bài 9: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
           "knowledge": [
             {
-              "name": "Trình bày được nguyên tắc và cách thức tiến hành các phương pháp tách biệt và tinh chế hợp chất hữu cơ: chưng cất, chiết, kết tinh và sơ lược về sắc kí cột."
+              "name": "Trình bày được nguyên tắc và cách thức tiến hành các phương pháp tách biệt và tinh chế hợp chất hữu cơ: chưng cất, chiết, kết tinh và sơ lược về sắc kí cột.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thực hiện được các thí nghiệm về chưng cất thường, chiết."
+              "name": "Thực hiện được các thí nghiệm về chưng cất thường, chiết.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được các phương pháp: chưng cất thường, chiết, kết tinh để tách biệt và tinh chế một số hợp chất hữu cơ trong cuộc sống."
+              "name": "Vận dụng được các phương pháp: chưng cất thường, chiết, kết tinh để tách biệt và tinh chế một số hợp chất hữu cơ trong cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -201,13 +246,16 @@
           "name": "Bài 10: Công thức phân tử hợp chất hữu cơ",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm về công thức phân tử (CTPT) hợp chất hữu cơ (HCHC)."
+              "name": "Nêu được khái niệm về công thức phân tử (CTPT) hợp chất hữu cơ (HCHC).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng được kết quả phổ khối lượng (MS) để xác định phân tử khối của HCHC."
+              "name": "Sử dụng được kết quả phổ khối lượng (MS) để xác định phân tử khối của HCHC.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Lập được CTPT HCHC từ dữ liệu phân tích nguyên tố và phân tử khối."
+              "name": "Lập được CTPT HCHC từ dữ liệu phân tích nguyên tố và phân tử khối.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -215,19 +263,24 @@
           "name": "Bài 11: Cấu tạo hoá học của hợp chất hữu cơ",
           "knowledge": [
             {
-              "name": "Trình bày được nội dung thuyết cấu tạo hóa học trong hóa học hữu cơ."
+              "name": "Trình bày được nội dung thuyết cấu tạo hóa học trong hóa học hữu cơ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được hiện tượng đồng phân trong hóa học hữu cơ."
+              "name": "Giải thích được hiện tượng đồng phân trong hóa học hữu cơ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được khái niệm chất đồng đẳng và dãy đồng đẳng trong hóa học hữu cơ."
+              "name": "Nêu được khái niệm chất đồng đẳng và dãy đồng đẳng trong hóa học hữu cơ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Viết được công thức cấu tạp của một số hợp chất hữu cơ đơn giản (công thức cấu tạo đầy đủ, công thức cấu tạo thu gọn)."
+              "name": "Viết được công thức cấu tạp của một số hợp chất hữu cơ đơn giản (công thức cấu tạo đầy đủ, công thức cấu tạo thu gọn).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được chấy đồng đẳng và chất đồng phân dựa vào công thức cấu tạo cụ thể của các hợp chất hữu cơ."
+              "name": "Xác định được chấy đồng đẳng và chất đồng phân dựa vào công thức cấu tạo cụ thể của các hợp chất hữu cơ.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -240,40 +293,52 @@
           "name": "Bài 12: Alkane",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung:"
+              "name": "Năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: Kĩ năng tìm kiếm thông tin trong SGK, quan sát hình ảnh về alkane để hoàn thành nhiệm vụ."
+              "name": "Năng lực tự chủ và tự học: Kĩ năng tìm kiếm thông tin trong SGK, quan sát hình ảnh về alkane để hoàn thành nhiệm vụ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác: Làm việc nhóm để lập kế hoạch làm việc, hoàn thành nhiệm vụ và đánh giá sản phẩm học tập."
+              "name": "Năng lực giao tiếp và hợp tác: Làm việc nhóm để lập kế hoạch làm việc, hoàn thành nhiệm vụ và đánh giá sản phẩm học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất các phương án giải quyết ô nhiễm môi trường do đốt cháy nhiên liệu và đề xuất các nhiên liệu sạch thay thế xăng dầu."
+              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất các phương án giải quyết ô nhiễm môi trường do đốt cháy nhiên liệu và đề xuất các nhiên liệu sạch thay thế xăng dầu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực hóa học:"
+              "name": "Năng lực hóa học:",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Nhận thức hoá học:"
+              "name": "a. Nhận thức hoá học:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được khái niệm về alkane, nguồn alkane trong tự nhiên, công thức chung của alkane."
+              "name": "Nêu được khái niệm về alkane, nguồn alkane trong tự nhiên, công thức chung của alkane.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được quy tắc đọc tên alkane theo danh pháp thay thế. Áp dụng quy tắc đọc tên này đọc tên một số alkane từ C 1 đến C 10 mạch không phân nhánh và một số alkane mạch nhánh không quá C 5 ."
+              "name": "Trình bày được quy tắc đọc tên alkane theo danh pháp thay thế. Áp dụng quy tắc đọc tên này đọc tên một số alkane từ C 1 đến C 10 mạch không phân nhánh và một số alkane mạch nhánh không quá C 5 .",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được tính chất vật lí của một số alkane."
+              "name": "Trình bày được tính chất vật lí của một số alkane.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được đặc điểm về liên kết hóa học trong phân tử alkane, hình dạng phân tử của methane, ethane."
+              "name": "Trình bày được đặc điểm về liên kết hóa học trong phân tử alkane, hình dạng phân tử của methane, ethane.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được một số tính chất hóa học của alkane: phản ứng thế, cracking, reforming, phản ứng oxi hóa hoàn toàn và oxi hóa không hoàn toàn."
+              "name": "Trình bày được một số tính chất hóa học của alkane: phản ứng thế, cracking, reforming, phản ứng oxi hóa hoàn toàn và oxi hóa không hoàn toàn.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -281,27 +346,34 @@
           "name": "Bài 13: Hydrocarbon không no",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm về alkene và alkyne, công thức chung của alkene, đặc điểm liên kết và hình dang phân tử của ethylene và acethylene."
+              "name": "Nêu được khái niệm về alkene và alkyne, công thức chung của alkene, đặc điểm liên kết và hình dang phân tử của ethylene và acethylene.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Gọi được tên một số alkene và alkyne đơn giản ( C 2 – C 5 ), tên thông thường một vài alkene, alkyne thường gặp."
+              "name": "Gọi được tên một số alkene và alkyne đơn giản ( C 2 – C 5 ), tên thông thường một vài alkene, alkyne thường gặp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được khái niệm và xác định được đồng phân hình học (cis và trans) trong một số trường hợp đơn giản."
+              "name": "Nêu được khái niệm và xác định được đồng phân hình học (cis và trans) trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được đặc điểm tính chất vật lí (nhiệt độ nóng chảy, nhiệt độ sôi, tỉ khối, khả năng hòa tan trong nước) của một số alkene, alkyne."
+              "name": "Nêu được đặc điểm tính chất vật lí (nhiệt độ nóng chảy, nhiệt độ sôi, tỉ khối, khả năng hòa tan trong nước) của một số alkene, alkyne.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Trình được các tính chất hóa học của alkene, alkyne: phản ứng cộng hydrogen, cộng halogen (bromine); cộng hydrogen halide (HBr) và cộng nước; quy tắc Markovnikov; phản ứng trùng hợp của alkene; phản ứng alk – 1 – yne với dung dịch AgNO 3 trong NH 3 ; p…",
-              "requirement": "Trình được các tính chất hóa học của alkene, alkyne: phản ứng cộng hydrogen, cộng halogen (bromine); cộng hydrogen halide (HBr) và cộng nước; quy tắc Markovnikov; phản ứng trùng hợp của alkene; phản ứng alk – 1 – yne với dung dịch AgNO 3 trong NH 3 ; phản ứng oxi hóa (làm mất màu thuốc tím của alkene, phản ứng cháy của alkene, alkyne)."
+              "requirement": "Trình được các tính chất hóa học của alkene, alkyne: phản ứng cộng hydrogen, cộng halogen (bromine); cộng hydrogen halide (HBr) và cộng nước; quy tắc Markovnikov; phản ứng trùng hợp của alkene; phản ứng alk – 1 – yne với dung dịch AgNO 3 trong NH 3 ; phản ứng oxi hóa (làm mất màu thuốc tím của alkene, phản ứng cháy của alkene, alkyne).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được thí nghiệm điều chế và thử tính chất của ethylene, acethylene (phản ứng cháy, phản ứng với nước bromine, phản ứng làm mất màu thuốc tím); mô tả các hiện tượng thí nghiệm và giải thích được các tính chất hóa học của alkene, alkyne."
+              "name": "Thực hiện được thí nghiệm điều chế và thử tính chất của ethylene, acethylene (phản ứng cháy, phản ứng với nước bromine, phản ứng làm mất màu thuốc tím); mô tả các hiện tượng thí nghiệm và giải thích được các tính chất hóa học của alkene, alkyne.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được các ứng dụng của alkene, acethylene; phương pháp điều chế alkene, alkyne trong phòng thí nghiệm (phản ứng đehydrate hóa alcohol điều chế alkene, từ calcium carbide điều chế acethylene) và trong công nghiệp (phản ứng cracking điều chế alk…",
-              "requirement": "Trình bày được các ứng dụng của alkene, acethylene; phương pháp điều chế alkene, alkyne trong phòng thí nghiệm (phản ứng đehydrate hóa alcohol điều chế alkene, từ calcium carbide điều chế acethylene) và trong công nghiệp (phản ứng cracking điều chế alkene, điều chế acethylene từ methane)."
+              "requirement": "Trình bày được các ứng dụng của alkene, acethylene; phương pháp điều chế alkene, alkyne trong phòng thí nghiệm (phản ứng đehydrate hóa alcohol điều chế alkene, từ calcium carbide điều chế acethylene) và trong công nghiệp (phản ứng cracking điều chế alkene, điều chế acethylene từ methane).",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -309,19 +381,24 @@
           "name": "Bài 14: Arene (Hydrocarbon thơm)",
           "knowledge": [
             {
-              "name": "Trình bày được:"
+              "name": "Trình bày được:",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Khái niệm về arene."
+              "name": "Khái niệm về arene.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Viết được công thức và gọi tên của một số arene (benzene, toluene, xylene, styrene, naphthalene)."
+              "name": "Viết được công thức và gọi tên của một số arene (benzene, toluene, xylene, styrene, naphthalene).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đặc điểm về tính chất vật lí, trạng thái tự nhiên của 1 số arene, đặc điểm liên kết và hình dạng phân tử của benzene."
+              "name": "Đặc điểm về tính chất vật lí, trạng thái tự nhiên của 1 số arene, đặc điểm liên kết và hình dạng phân tử của benzene.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính chất hóa học đặc trưng, phương pháp điều chế trong công nghiệp và các ứng dụng của arene."
+              "name": "Tính chất hóa học đặc trưng, phương pháp điều chế trong công nghiệp và các ứng dụng của arene.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -334,23 +411,29 @@
           "name": "Bài 15: Dẫn xuất halogen",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm dẫn xuất halogen."
+              "name": "Nêu được khái niệm dẫn xuất halogen.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được công thức cấu tạo, gọi được tên theo danh pháp thay thế (C1 – C5) và danh pháp thường của một vài dẫn xuất halogen thường gặp."
+              "name": "Viết được công thức cấu tạo, gọi được tên theo danh pháp thay thế (C1 – C5) và danh pháp thường của một vài dẫn xuất halogen thường gặp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được đặc điểm về tính chất vật lí của một số dẫn xuất halogen."
+              "name": "Nêu được đặc điểm về tính chất vật lí của một số dẫn xuất halogen.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được tính chất hoá học cơ bản của dẫn xuất halogen: Phản ứng thế nguyên tử halogen (với OH – ); Phản ứng tách hydrogen halide theo quy tắc Zaisev."
+              "name": "Trình bày được tính chất hoá học cơ bản của dẫn xuất halogen: Phản ứng thế nguyên tử halogen (với OH – ); Phản ứng tách hydrogen halide theo quy tắc Zaisev.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thực hiện được (hoặc quan sát video) thí nghiệm thuỷ phân ethyl bromide (hoặc ethyl chloride); mô tả được các hiện tượng thí nghiệm, giải thích được tính chất hoá học của dẫn xuất halogen."
+              "name": "Thực hiện được (hoặc quan sát video) thí nghiệm thuỷ phân ethyl bromide (hoặc ethyl chloride); mô tả được các hiện tượng thí nghiệm, giải thích được tính chất hoá học của dẫn xuất halogen.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được ứng dụng của các dẫn xuất halogen; tác hại của việc sử dụng các hợp chất chlorofluorocarbon (CFC) trong công nghệ làm lạnh. Đưa ra được cách ứng xử thích hợp đối với việc lạm dụng các dẫn xuất halogen trong đời sống và sản xuất (thuốc tr…",
-              "requirement": "Trình bày được ứng dụng của các dẫn xuất halogen; tác hại của việc sử dụng các hợp chất chlorofluorocarbon (CFC) trong công nghệ làm lạnh. Đưa ra được cách ứng xử thích hợp đối với việc lạm dụng các dẫn xuất halogen trong đời sống và sản xuất (thuốc trừ sâu, thuốc diệt cỏ, chất kích thích tăng trưởng thực vật...)."
+              "requirement": "Trình bày được ứng dụng của các dẫn xuất halogen; tác hại của việc sử dụng các hợp chất chlorofluorocarbon (CFC) trong công nghệ làm lạnh. Đưa ra được cách ứng xử thích hợp đối với việc lạm dụng các dẫn xuất halogen trong đời sống và sản xuất (thuốc trừ sâu, thuốc diệt cỏ, chất kích thích tăng trưởng thực vật...).",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -358,26 +441,33 @@
           "name": "Bài 16: Alcohol",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm alcohol; công thức tổng quát của alcohol no, đơn chức, mạch hở; khái niệm về alcohol; đặc điểm liên kết và hình thành dạng phân tử của methanol, ethanol."
+              "name": "Nêu được khái niệm alcohol; công thức tổng quát của alcohol no, đơn chức, mạch hở; khái niệm về alcohol; đặc điểm liên kết và hình thành dạng phân tử của methanol, ethanol.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được công thức cấu tạo, gọi được tên theo danh pháp thay thế của một số alcohol đơn giản (C 1 – C 5 ) tên thông thường của một vài alcohol thường gặp."
+              "name": "Viết được công thức cấu tạo, gọi được tên theo danh pháp thay thế của một số alcohol đơn giản (C 1 – C 5 ) tên thông thường của một vài alcohol thường gặp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được: Tính chất vật lí của alcohol (trạng thái, xu hướng biến đổi về nhiệt độ sôi, độ tan trong nước), giải thích được ảnh hưởng của liên kết hydrogen đến nhiệt độ sôi và khả năng hòa tan trong nước của alcohol."
+              "name": "Trình bày được: Tính chất vật lí của alcohol (trạng thái, xu hướng biến đổi về nhiệt độ sôi, độ tan trong nước), giải thích được ảnh hưởng của liên kết hydrogen đến nhiệt độ sôi và khả năng hòa tan trong nước của alcohol.",
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trình bày được:Tính chất hóa học của alcohol; phản ứng thế nguyên tử H của nhóm – OH ( phản ứng chung riêng của R – OH, phản ứng riêng của polyacohol); phản ứng tạo thành aldehyde hoặc ether; phản ứng oxi hóa alcohol bậc một, bậc hai thành aldehyde, ke…",
-              "requirement": "Trình bày được:Tính chất hóa học của alcohol; phản ứng thế nguyên tử H của nhóm – OH ( phản ứng chung riêng của R – OH, phản ứng riêng của polyacohol); phản ứng tạo thành aldehyde hoặc ether; phản ứng oxi hóa alcohol bậc một, bậc hai thành aldehyde, keton bằng CuO; phản ứng đốt cháy."
+              "requirement": "Trình bày được:Tính chất hóa học của alcohol; phản ứng thế nguyên tử H của nhóm – OH ( phản ứng chung riêng của R – OH, phản ứng riêng của polyacohol); phản ứng tạo thành aldehyde hoặc ether; phản ứng oxi hóa alcohol bậc một, bậc hai thành aldehyde, keton bằng CuO; phản ứng đốt cháy.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Thực hiện được thí nghiệm đốt ethanol, glycerol tác dụng với copper (II) hydroxide; mô tả các hiện tượng thí nghiệm và giải thích được tính chất hóa học của alcohol."
+              "name": "Thực hiện được thí nghiệm đốt ethanol, glycerol tác dụng với copper (II) hydroxide; mô tả các hiện tượng thí nghiệm và giải thích được tính chất hóa học của alcohol.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được: Ứng dụng của alcohol, tác hại của việc lạm dụng rượu bia và đồ uống có cồn; cách ứng xử của cá nhân với việc bảo vệ sức khỏe bản thân, gia đình và cộng đồng."
+              "name": "Trình bày được: Ứng dụng của alcohol, tác hại của việc lạm dụng rượu bia và đồ uống có cồn; cách ứng xử của cá nhân với việc bảo vệ sức khỏe bản thân, gia đình và cộng đồng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được: Phương pháp điều chế ethanol bằng phương pháp hydrate hóa ethylene, lên men tinh bột; điều chế glycerol từ propylene."
+              "name": "Trình bày được: Phương pháp điều chế ethanol bằng phương pháp hydrate hóa ethylene, lên men tinh bột; điều chế glycerol từ propylene.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -385,20 +475,25 @@
           "name": "Bài 17: Phenol",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm về phenol, tên gọi, công thức cấu tạo của một số phenol đơn giản, đặc điểm cấu tạo và hình dạng phân tử của phenol."
+              "name": "Nêu được khái niệm về phenol, tên gọi, công thức cấu tạo của một số phenol đơn giản, đặc điểm cấu tạo và hình dạng phân tử của phenol.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được tính chất vật lí của phenol."
+              "name": "Nêu được tính chất vật lí của phenol.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được tính chất hoá học cơ bản của phenol: phản ứng thế H ở nhóm -OH, phản ứng thế ở vòng thơm."
+              "name": "Trình bày được tính chất hoá học cơ bản của phenol: phản ứng thế H ở nhóm -OH, phản ứng thế ở vòng thơm.",
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Thực hiện được (hoặc quan sát video, hoặc qua mô tả) thí nghiệm của phenol với sodium hydroxide, sodium carbonate, với nước bromine, với HNO 3 trong dung dịch H 2 SO 4 đặc; mô tả được hiện tượng các thí nghiệm; giải thích được tính chất hoá học của phe…",
-              "requirement": "Thực hiện được (hoặc quan sát video, hoặc qua mô tả) thí nghiệm của phenol với sodium hydroxide, sodium carbonate, với nước bromine, với HNO 3 trong dung dịch H 2 SO 4 đặc; mô tả được hiện tượng các thí nghiệm; giải thích được tính chất hoá học của phenol."
+              "requirement": "Thực hiện được (hoặc quan sát video, hoặc qua mô tả) thí nghiệm của phenol với sodium hydroxide, sodium carbonate, với nước bromine, với HNO 3 trong dung dịch H 2 SO 4 đặc; mô tả được hiện tượng các thí nghiệm; giải thích được tính chất hoá học của phenol.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được ứng dụng của phenol và phương pháp điều chế phenol (từ cumene và từ nhựa than đá)."
+              "name": "Trình bày được ứng dụng của phenol và phương pháp điều chế phenol (từ cumene và từ nhựa than đá).",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -411,22 +506,28 @@
           "name": "Bài 18: Hợp chất carbonyl",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm hợp chất carbnyl (aldehyde và ketone)."
+              "name": "Nêu được khái niệm hợp chất carbnyl (aldehyde và ketone).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Gọi được tên theo danh pháp thay thế của một số hợp chất carbonyl đơn giản (C 1 đến C 5 ); tên thông thường của một vài hợp chất carbonyl thường gặp."
+              "name": "Gọi được tên theo danh pháp thay thế của một số hợp chất carbonyl đơn giản (C 1 đến C 5 ); tên thông thường của một vài hợp chất carbonyl thường gặp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mô tả được đặc điểm liên kết của nhóm chức carbonyl, hình dạng phân tử của methanal, ethanal."
+              "name": "Mô tả được đặc điểm liên kết của nhóm chức carbonyl, hình dạng phân tử của methanal, ethanal.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được đặc điểm về tính chất vật lí (trạng thái, nhiệt độ sôi, tính tan) của hợp chất carbonyl."
+              "name": "Nêu được đặc điểm về tính chất vật lí (trạng thái, nhiệt độ sôi, tính tan) của hợp chất carbonyl.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được tính chất hóa học của aldehyde và ketone: phản ứng khử (với NaBH 4 hoặc LiAlH 4 ); phản ứng oxi hóa aldehyde (với nước bromine, thuốc thử tollens, Cu(OH) 2 /OH - ); phản ứng cộng vào nhóm carbonyl (với HCN); phản ứng tạo iodoform."
+              "name": "Trình bày được tính chất hóa học của aldehyde và ketone: phản ứng khử (với NaBH 4 hoặc LiAlH 4 ); phản ứng oxi hóa aldehyde (với nước bromine, thuốc thử tollens, Cu(OH) 2 /OH - ); phản ứng cộng vào nhóm carbonyl (với HCN); phản ứng tạo iodoform.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được ứng dụng của các hợp chất carbonyl và phương pháp điều chế acetaldehyde bằng cách oxi hóa ethylene, điều chế acetone từ cumene."
+              "name": "Trình bày được ứng dụng của các hợp chất carbonyl và phương pháp điều chế acetaldehyde bằng cách oxi hóa ethylene, điều chế acetone từ cumene.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -434,19 +535,24 @@
           "name": "Bài 19: Carboxylic acid",
           "knowledge": [
             {
-              "name": "Trình bày được:"
+              "name": "Trình bày được:",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm được các khái niệm, định nghĩa, phân loại và gọi tên của carboxylic acid."
+              "name": "Nắm được các khái niệm, định nghĩa, phân loại và gọi tên của carboxylic acid.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được mối liên quan giữa cấu trúc của nhóm carboxyl và liên kết hidrogen ở carboxylic acid với tính chất vật lý chung của chúng."
+              "name": "Hiểu được mối liên quan giữa cấu trúc của nhóm carboxyl và liên kết hidrogen ở carboxylic acid với tính chất vật lý chung của chúng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được đặc điểm cấu tạo của acid, từ đó hiểu được các tính chất hóa học cơ bản của acid trên cơ sở acetic acid."
+              "name": "Giải thích được đặc điểm cấu tạo của acid, từ đó hiểu được các tính chất hóa học cơ bản của acid trên cơ sở acetic acid.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm được phương pháp điều chế, ứng dụng của carboxylic acid."
+              "name": "Nắm được phương pháp điều chế, ứng dụng của carboxylic acid.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

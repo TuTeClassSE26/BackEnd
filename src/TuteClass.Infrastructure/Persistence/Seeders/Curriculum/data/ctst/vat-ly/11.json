@@ -11,13 +11,16 @@
           "name": "Bài 1: Mô tả dao động",
           "knowledge": [
             {
-              "name": "Thí nghiệm đơn giản về dao động, một số ví dụ đơn giản về dao động tự do."
+              "name": "Thí nghiệm đơn giản về dao động, một số ví dụ đơn giản về dao động tự do.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Định nghĩa biên độ, chu kì, tần số, tần số góc, độ lệch pha."
+              "name": "Định nghĩa biên độ, chu kì, tần số, tần số góc, độ lệch pha.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mô tả dao động điều hoà."
+              "name": "Mô tả dao động điều hoà.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -25,7 +28,8 @@
           "name": "Bài 2: Phương trình dao động điều hoà",
           "knowledge": [
             {
-              "name": "Sử dụng đồ thị, phân tích và thực hiện phép tính cần thiết để xác định được: độ dịch chuyển, vận tốc và gia tốc trong dao động điều hòa."
+              "name": "Sử dụng đồ thị, phân tích và thực hiện phép tính cần thiết để xác định được: độ dịch chuyển, vận tốc và gia tốc trong dao động điều hòa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -33,10 +37,12 @@
           "name": "Bài 3: Năng lượng trong dao động điều hoà",
           "knowledge": [
             {
-              "name": "Mô tả và phát biểu được định nghĩa động năng, thế năng và cơ năng trong dao động điều hòa."
+              "name": "Mô tả và phát biểu được định nghĩa động năng, thế năng và cơ năng trong dao động điều hòa.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng đồ thị, phân tích và thực hiện phép tính cần thiết để mô tả được sự chuyển hóa động năng và thế năng trong dao động điều hòa."
+              "name": "Sử dụng đồ thị, phân tích và thực hiện phép tính cần thiết để mô tả được sự chuyển hóa động năng và thế năng trong dao động điều hòa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -44,10 +50,12 @@
           "name": "Bài 4: Dao động tắt dần và hiện tượng cộng hưởng",
           "knowledge": [
             {
-              "name": "Nêu được ví dụ thực tế về dao động tắt dần, dao động cưỡng bức và hiện tượng cộng hưởng."
+              "name": "Nêu được ví dụ thực tế về dao động tắt dần, dao động cưỡng bức và hiện tượng cộng hưởng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thảo luận, đánh giá được lợi ích và tác hại của hiện tượng cộng hưởng trong một số trường hợp cụ thể."
+              "name": "Thảo luận, đánh giá được lợi ích và tác hại của hiện tượng cộng hưởng trong một số trường hợp cụ thể.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -60,13 +68,16 @@
           "name": "Bài 5: Sóng và sự truyền sóng",
           "knowledge": [
             {
-              "name": "Nêu được ví dụ thực tế chứng tỏ sóng truyền năng lượng."
+              "name": "Nêu được ví dụ thực tế chứng tỏ sóng truyền năng lượng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Quan sát hình ảnh, thảo luận để so sánh được sóng dọc và sóng ngang."
+              "name": "Quan sát hình ảnh, thảo luận để so sánh được sóng dọc và sóng ngang.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng mô hình sóng giải thích được một số tính chất đơn giản của âm thanh và ánh sáng."
+              "name": "Sử dụng mô hình sóng giải thích được một số tính chất đơn giản của âm thanh và ánh sáng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -74,13 +85,16 @@
           "name": "Bài 6: Các đặc trưng vật lí của sóng",
           "knowledge": [
             {
-              "name": "Từ đồ thị độ dịch chuyển – khoảng cách (tạo ra bằng thí nghiệm, hoặc hình vẽ cho trước), mô tả được sóng qua các khái niệm bước sóng, biên độ, tần số, tốc độ và cường độ sóng."
+              "name": "Từ đồ thị độ dịch chuyển – khoảng cách (tạo ra bằng thí nghiệm, hoặc hình vẽ cho trước), mô tả được sóng qua các khái niệm bước sóng, biên độ, tần số, tốc độ và cường độ sóng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Từ định nghĩa của vận tốc, tần số và bước sóng, rút ra được biểu thức ν = λ f ."
+              "name": "Từ định nghĩa của vận tốc, tần số và bước sóng, rút ra được biểu thức ν = λ f .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện thí nghiệm (hoặc sử dụng tài liệu đa phương tiện), thảo luận để nêu được mối liên hệ các đại lượng đặc trưng của sóng với các đại lượng đặc trưng cho dao động của phần tử môi trường."
+              "name": "Thực hiện thí nghiệm (hoặc sử dụng tài liệu đa phương tiện), thảo luận để nêu được mối liên hệ các đại lượng đặc trưng của sóng với các đại lượng đặc trưng cho dao động của phần tử môi trường.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -88,10 +102,12 @@
           "name": "Bài 7: Sóng điện từ",
           "knowledge": [
             {
-              "name": "Nêu được trong chân không, tất cả các sóng điện từ đều truyền với cùng tốc độ."
+              "name": "Nêu được trong chân không, tất cả các sóng điện từ đều truyền với cùng tốc độ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Liệt kê được bậc độ lớn bước sóng của các bức xạ chủ yếu trong thang sóng điện từ."
+              "name": "Liệt kê được bậc độ lớn bước sóng của các bức xạ chủ yếu trong thang sóng điện từ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -99,13 +115,16 @@
           "name": "Bài 8: Giao thoa sóng",
           "knowledge": [
             {
-              "name": "Thực hiện (hoặc mô tả) được thí nghiệm chứng minh sự giao thoa hai sóng kết hợp bằng dụng cụ thực hành sử dụng sóng nước (hoặc sóng ánh sáng)."
+              "name": "Thực hiện (hoặc mô tả) được thí nghiệm chứng minh sự giao thoa hai sóng kết hợp bằng dụng cụ thực hành sử dụng sóng nước (hoặc sóng ánh sáng).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích, đánh giá kết quả thu được từ thí nghiệm, nêu được các điều kiện cần thiết để quan sát được hệ vân giao thoa."
+              "name": "Phân tích, đánh giá kết quả thu được từ thí nghiệm, nêu được các điều kiện cần thiết để quan sát được hệ vân giao thoa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được biểu thức i = λ D a cho giao thoa ánh sáng qua hai khe hẹp."
+              "name": "Vận dụng được biểu thức i = λ D a cho giao thoa ánh sáng qua hai khe hẹp.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -113,16 +132,20 @@
           "name": "Bài 9: Sóng dừng",
           "knowledge": [
             {
-              "name": "Tiến hành thí nghiệm tạo sóng dừng và giải thích được sự hình thành sóng dừng."
+              "name": "Tiến hành thí nghiệm tạo sóng dừng và giải thích được sự hình thành sóng dừng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng hình ảnh (tạo ra bằng thí nghiệm, hoặc hình vẽ cho trước), xác định được nút và bụng của sóng dừng."
+              "name": "Sử dụng hình ảnh (tạo ra bằng thí nghiệm, hoặc hình vẽ cho trước), xác định được nút và bụng của sóng dừng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng các cách biểu diễn đại số và đồ thị để phân tích, xác định được vị trí nút và bụng của sóng dừng."
+              "name": "Sử dụng các cách biểu diễn đại số và đồ thị để phân tích, xác định được vị trí nút và bụng của sóng dừng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Lập luận để rút ra điều kiện hình thành sóng dừng trên dây trong hai trường hợp: dây có hai đầu cố định và dây có một đầu cố định, một đầu tự do."
+              "name": "Lập luận để rút ra điều kiện hình thành sóng dừng trên dây trong hai trường hợp: dây có hai đầu cố định và dây có một đầu cố định, một đầu tự do.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -130,19 +153,24 @@
           "name": "Bài 10: Thực hành đo tần số của sóng âm và tốc độ truyền âm",
           "knowledge": [
             {
-              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, đo được tần số của sóng âm bằng dao động kí hoặc dụng cụ thực hành."
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, đo được tần số của sóng âm bằng dao động kí hoặc dụng cụ thực hành.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, đo được tốc độ truyền âm bằng dụng cụ thực hành."
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, đo được tốc độ truyền âm bằng dụng cụ thực hành.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Lắp ráp được dụng cụ thí nghiệm để đo được tần số của sóng âm và tốc độ truyền âm."
+              "name": "Lắp ráp được dụng cụ thí nghiệm để đo được tần số của sóng âm và tốc độ truyền âm.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tiến hành thí nghiệm nhanh, chính xác."
+              "name": "Tiến hành thí nghiệm nhanh, chính xác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được sai số của phép đo."
+              "name": "Xác định được sai số của phép đo.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -155,13 +183,16 @@
           "name": "Bài 11: Định luật Coulomb về tương tác tĩnh điện",
           "knowledge": [
             {
-              "name": "Thực hiện thí nghiệm hoặc bằng ví dụ thực tế, mô tả được sự hút (hoặc đẩy) của một điện tích vào một điện tích khác."
+              "name": "Thực hiện thí nghiệm hoặc bằng ví dụ thực tế, mô tả được sự hút (hoặc đẩy) của một điện tích vào một điện tích khác.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát biểu được định luật Coulomb và nêu được đơn vị đo điện tích."
+              "name": "Phát biểu được định luật Coulomb và nêu được đơn vị đo điện tích.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng biểu thức của định luật Coulomb để tính và mô tả được lực tương tác giữa hai điện tích điểm đặt trong chân không (hoặc trong không khí)."
+              "name": "Sử dụng biểu thức của định luật Coulomb để tính và mô tả được lực tương tác giữa hai điện tích điểm đặt trong chân không (hoặc trong không khí).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -169,22 +200,28 @@
           "name": "Bài 12: Điện trường",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm điện trường là trường lực được tạo ra bởi điện tích, là dạng vật chất tồn tại quanh điện tích và truyền tương tác giữa các điện tích."
+              "name": "Nêu được khái niệm điện trường là trường lực được tạo ra bởi điện tích, là dạng vật chất tồn tại quanh điện tích và truyền tương tác giữa các điện tích.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được ý nghĩa của cường độ điện trường và định nghĩa được cường độ điện trường tại một điểm được đo bằng tỉ số giữa lực tác dụng lên một điện tích dương đặt tại điểm đó và độ lớn của điện tích đó."
+              "name": "Nêu được ý nghĩa của cường độ điện trường và định nghĩa được cường độ điện trường tại một điểm được đo bằng tỉ số giữa lực tác dụng lên một điện tích dương đặt tại điểm đó và độ lớn của điện tích đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng biểu thức E = Q 4 πε 0 r 2 , tính và mô tả được cường độ điện trường do một điện tích điểm Q đặt trong chân không hoặc trong không khí gây ra tại một điểm cách nó một khoảng r."
+              "name": "Sử dụng biểu thức E = Q 4 πε 0 r 2 , tính và mô tả được cường độ điện trường do một điện tích điểm Q đặt trong chân không hoặc trong không khí gây ra tại một điểm cách nó một khoảng r.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mô tả được đặc điểm của điện trường đều."
+              "name": "Mô tả được đặc điểm của điện trường đều.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng được công thức cường độ điện trường gây ra bởi điện tích điểm."
+              "name": "Vận dụng được công thức cường độ điện trường gây ra bởi điện tích điểm.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Dùng dụng cụ tạo ra (hoặc vẽ) được điện phổ trong một số trường hợp đơn giản."
+              "name": "Dùng dụng cụ tạo ra (hoặc vẽ) được điện phổ trong một số trường hợp đơn giản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -192,16 +229,20 @@
           "name": "Bài 13: Điện thế và thế năng điện",
           "knowledge": [
             {
-              "name": "Nêu được khái niệm thế năng điện của một điện tích q và điện thế tại một điểm trong điện trường."
+              "name": "Nêu được khái niệm thế năng điện của một điện tích q và điện thế tại một điểm trong điện trường.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng biểu thức E = U d , tính được cường độ của điện trường đều giữa hai bản phẳng nhiễm điện đặt song song, xác định được lực tác dụng lên điện tích đặt trong điện trường đều."
+              "name": "Sử dụng biểu thức E = U d , tính được cường độ của điện trường đều giữa hai bản phẳng nhiễm điện đặt song song, xác định được lực tác dụng lên điện tích đặt trong điện trường đều.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mô tả được tác dụng của điện trường đều lên chuyển động của điện tích bay vào điện trường đều theo phương vuông góc với đường sức và nêu được ví dụ về ứng dụng của hiện tượng này."
+              "name": "Mô tả được tác dụng của điện trường đều lên chuyển động của điện tích bay vào điện trường đều theo phương vuông góc với đường sức và nêu được ví dụ về ứng dụng của hiện tượng này.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng được mối liên hệ thế năng điện với điện thế: V = A q ; mối liên hệ cường độ điện trường với điện thế."
+              "name": "Vận dụng được mối liên hệ thế năng điện với điện thế: V = A q ; mối liên hệ cường độ điện trường với điện thế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -209,10 +250,12 @@
           "name": "Bài 14: Tụ điện",
           "knowledge": [
             {
-              "name": "Định nghĩa được điện dung và đơn vị đo điện dung (fara)."
+              "name": "Định nghĩa được điện dung và đơn vị đo điện dung (fara).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được công thức điện dung của bộ tụ điện ghép nối tiếp, ghép song song."
+              "name": "Vận dụng được công thức điện dung của bộ tụ điện ghép nối tiếp, ghép song song.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -220,10 +263,12 @@
           "name": "Bài 15: Năng lượng và ứng dụng của tụ điện",
           "knowledge": [
             {
-              "name": "Thảo luận để xây dựng được biểu thức tính năng lượng tụ điện."
+              "name": "Thảo luận để xây dựng được biểu thức tính năng lượng tụ điện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Lựa chọn và sử dụng thông tin để xây dựng được báo cáo tìm hiểu một số ứng dụng của tụ điện trong cuộc sống."
+              "name": "Lựa chọn và sử dụng thông tin để xây dựng được báo cáo tìm hiểu một số ứng dụng của tụ điện trong cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -236,16 +281,20 @@
           "name": "Bài 16: Dòng điện. Cường độ dòng điện",
           "knowledge": [
             {
-              "name": "Làm thí nghiệm để biết được mối quan hệ giữa cường độ dòng điện và tác dụng mạnh, yếu của dòng điện."
+              "name": "Làm thí nghiệm để biết được mối quan hệ giữa cường độ dòng điện và tác dụng mạnh, yếu của dòng điện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu được ý nghĩa của công thức tính cường độ dòng điện và ý nghĩa của đơn vị điện lượng."
+              "name": "Hiểu được ý nghĩa của công thức tính cường độ dòng điện và ý nghĩa của đơn vị điện lượng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được mối liên hệ giữa cường độ dòng điện với mật độ và vận tốc của các hạt mang điện."
+              "name": "Hiểu được mối liên hệ giữa cường độ dòng điện với mật độ và vận tốc của các hạt mang điện.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Làm được các bài tập đơn giản liên quan đến các kiến thức được học trong bài."
+              "name": "Làm được các bài tập đơn giản liên quan đến các kiến thức được học trong bài.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -253,19 +302,24 @@
           "name": "Bài 17: Điện trở. Định luật Ohm",
           "knowledge": [
             {
-              "name": "Biết được đặc trưng của điện trở đối với vật dẫn, giải thích được lí do vật dẫn kim loại có điện trở và viết được công thức tính điện trở, ảnh hưởng của nhiệt độ đến điện trở."
+              "name": "Biết được đặc trưng của điện trở đối với vật dẫn, giải thích được lí do vật dẫn kim loại có điện trở và viết được công thức tính điện trở, ảnh hưởng của nhiệt độ đến điện trở.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu và phát biểu chính xác định luật Ohm, vận dụng tính các đại lượng liên quan."
+              "name": "Hiểu và phát biểu chính xác định luật Ohm, vận dụng tính các đại lượng liên quan.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân biệt được điện trở và điện trở suất. Hiểu và áp dụng được công thức tính điện trở suất phụ thuộc nhiệt độ gần đúng theo hàm bậc nhất:"
+              "name": "Phân biệt được điện trở và điện trở suất. Hiểu và áp dụng được công thức tính điện trở suất phụ thuộc nhiệt độ gần đúng theo hàm bậc nhất:",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "ρ = ρ 0 [ 1 + α ( t – t 0 ) ] ."
+              "name": "ρ = ρ 0 [ 1 + α ( t – t 0 ) ] .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Làm được các bài tập đơn giản liên quan đến các kiến thức được học trong bài."
+              "name": "Làm được các bài tập đơn giản liên quan đến các kiến thức được học trong bài.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -273,13 +327,16 @@
           "name": "Bài 18: Nguồn điện",
           "knowledge": [
             {
-              "name": "Hiểu được nguồn điện là gì, đại lượng nào đặc trưng cho khả năng thực hiện công của nguồn điện."
+              "name": "Hiểu được nguồn điện là gì, đại lượng nào đặc trưng cho khả năng thực hiện công của nguồn điện.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được mối liên hệ giữa suất điện động và hiệu điện thế giữa hai cực của nguồn điện."
+              "name": "Hiểu được mối liên hệ giữa suất điện động và hiệu điện thế giữa hai cực của nguồn điện.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng giải quyết được một số bài toán về mạch điện."
+              "name": "Vận dụng giải quyết được một số bài toán về mạch điện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -287,10 +344,12 @@
           "name": "Bài 19: Năng lượng điện. Công suất điện",
           "knowledge": [
             {
-              "name": "Nêu được năng lượng điện tiêu thụ của đoạn mạch được đo bằng công của lực điện thực hiện khi dịch chuyển các điện tích; Công suất tiêu thụ năng lượng điện của một đoạn mạch là năng lượng điện mà đoạn mạch tiêu thụ trong một đơn vị thời gian."
+              "name": "Nêu được năng lượng điện tiêu thụ của đoạn mạch được đo bằng công của lực điện thực hiện khi dịch chuyển các điện tích; Công suất tiêu thụ năng lượng điện của một đoạn mạch là năng lượng điện mà đoạn mạch tiêu thụ trong một đơn vị thời gian.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được năng lượng điện và công suất tiêu thụ năng lượng điện."
+              "name": "Tính được năng lượng điện và công suất tiêu thụ năng lượng điện.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -298,16 +357,20 @@
           "name": "Bài 20: Thực hành xác định suất điện động và điện trở trong của pin",
           "knowledge": [
             {
-              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án đo suất điện động và điện trở trong của nguồn điện một chiều (pin điện hóa hoặc acquy)."
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án đo suất điện động và điện trở trong của nguồn điện một chiều (pin điện hóa hoặc acquy).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Lắp ráp được dụng cụ thí nghiệm để đo suất điện động và điện trở trong của nguồn điện một chiều (pin điện hóa hoặc acquy)."
+              "name": "Lắp ráp được dụng cụ thí nghiệm để đo suất điện động và điện trở trong của nguồn điện một chiều (pin điện hóa hoặc acquy).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tiến hành thí nghiệm nhanh, chính xác."
+              "name": "Tiến hành thí nghiệm nhanh, chính xác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ước lượng được sai số của phép đo."
+              "name": "Ước lượng được sai số của phép đo.",
+              "cognitiveLevel": null
             }
           ]
         }

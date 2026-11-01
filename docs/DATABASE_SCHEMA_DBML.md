@@ -661,6 +661,11 @@ Table AssignmentQuestions [headercolor: #475569] {
   OrderIndex integer [not null]
   QuestionType varchar(30) [not null]
   Score numeric(5,2) [not null]
+  CurriculumNodeId uuid
+  CognitiveLevel varchar(20)
+  TagSource varchar(20)
+  TagConfidence numeric(4,3)
+  TagConfirmed boolean [not null, default: false]
   CreatedAt timestamptz [not null]
   DeletedAt timestamptz
   DeletedByUserId uuid
@@ -669,6 +674,7 @@ Table AssignmentQuestions [headercolor: #475569] {
 
   indexes {
     (AssignmentId, OrderIndex) [name: 'IX_AssignmentQuestions_AssignmentId_OrderIndex']
+    CurriculumNodeId [name: 'IX_AssignmentQuestions_CurriculumNodeId']
   }
 }
 
@@ -1245,6 +1251,9 @@ Table ExamImportJobs [headercolor: #475569] {
   ResultBucket varchar(100)
   ResultKey varchar(500)
   Status varchar(30) [not null]
+  TextbookSeriesId uuid
+  QuestionPlanJson text
+  TaggingWarning varchar(500)
   CreatedAt timestamptz [not null]
   CreatedByUserId uuid
   DeletedAt timestamptz
@@ -1261,6 +1270,7 @@ Table ExamImportJobs [headercolor: #475569] {
     (SubjectId, TeacherId)
     TeacherId [name: 'IX_ExamImportJobs_TeacherId']
     (TeacherId, CreatedAt) [name: 'IX_ExamImportJobs_TeacherId_CreatedAt']
+    TextbookSeriesId [name: 'IX_ExamImportJobs_TextbookSeriesId']
   }
 }
 
@@ -1274,6 +1284,11 @@ Table ExamImportQuestionCorrections [headercolor: #475569] {
   QuestionId uuid [not null]
   QuestionType varchar(30) [not null]
   Score numeric(5,2) [not null]
+  CurriculumNodeId uuid
+  CognitiveLevel varchar(20)
+  TagSource varchar(20)
+  TagConfidence numeric(4,3)
+  TagConfirmed boolean [not null, default: false]
   CreatedAt timestamptz [not null]
   CreatedByUserId uuid
   DeletedAt timestamptz
@@ -1284,6 +1299,7 @@ Table ExamImportQuestionCorrections [headercolor: #475569] {
 
   indexes {
     (JobId, QuestionId) [name: 'IX_ExamImportQuestionCorrections_JobId_QuestionId', unique]
+    CurriculumNodeId [name: 'IX_ExamImportQuestionCorrections_CurriculumNodeId']
   }
 }
 

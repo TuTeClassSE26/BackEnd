@@ -11,10 +11,12 @@
           "name": "Bài 1: Phần cứng và phần mềm máy tính",
           "knowledge": [
             {
-              "name": "+ Kể được tên một số thiết bị phần cứng và phần mềm đã biết."
+              "name": "+ Kể được tên một số thiết bị phần cứng và phần mềm đã biết.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nêu được sơ lược về vai trò của phần cứng, phần mềm và mối quan hệ phụ thuộc lẫn nhau."
+              "name": "+ Nêu được sơ lược về vai trò của phần cứng, phần mềm và mối quan hệ phụ thuộc lẫn nhau.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -22,10 +24,12 @@
           "name": "Bài 2: Gõ bàn phím đúng cách",
           "knowledge": [
             {
-              "name": "+ Giải thích được lợi ích của việc gõ phím đúng cách."
+              "name": "+ Giải thích được lợi ích của việc gõ phím đúng cách.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Biết vị trí đặt các ngón tay khi gõ hàng số và thực hiện được thao tác gõ đúng cách."
+              "name": "+ Biết vị trí đặt các ngón tay khi gõ hàng số và thực hiện được thao tác gõ đúng cách.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -38,7 +42,8 @@
           "name": "Bài 3: Thông tin trên trang web",
           "knowledge": [
             {
-              "name": "+ Nhận biết và phân biệt được các loại thông tin chính trên trang web: văn bản, hình ảnh, âm thanh và siêu liên kết."
+              "name": "+ Nhận biết và phân biệt được các loại thông tin chính trên trang web: văn bản, hình ảnh, âm thanh và siêu liên kết.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -51,10 +56,12 @@
           "name": "Bài 4: Tìm kiếm và trao đổi thông tin",
           "knowledge": [
             {
-              "name": "+ Xác định được chủ đề (từ khoá) của thông tin cần tìm."
+              "name": "+ Xác định được chủ đề (từ khoá) của thông tin cần tìm.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Biết cách dùng máy tìm kiếm để tìm thông tin theo từ khoá."
+              "name": "+ Biết cách dùng máy tìm kiếm để tìm thông tin theo từ khoá.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -62,10 +69,12 @@
           "name": "Bài 5: Thao tác với tệp và thư mục",
           "knowledge": [
             {
-              "name": "+ Thực hiện được các thao tác cơ bản với thư mục và tệp: tạo và xoá thư mục, xoá tệp, di chuyển một thư mục hay một tệp vào trong thư mục khác, sao chép thư mục và tệp, đổi tên tệp."
+              "name": "+ Thực hiện được các thao tác cơ bản với thư mục và tệp: tạo và xoá thư mục, xoá tệp, di chuyển một thư mục hay một tệp vào trong thư mục khác, sao chép thư mục và tệp, đổi tên tệp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Nêu được tác hại khi thao tác nhầm, từ đó có ý thức cẩn thận khi thực hiện các thao tác nêu trên."
+              "name": "+ Nêu được tác hại khi thao tác nhầm, từ đó có ý thức cẩn thận khi thực hiện các thao tác nêu trên.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -78,10 +87,12 @@
           "name": "Bài 6: Sử dụng phần mềm khi được phép",
           "knowledge": [
             {
-              "name": "+ Nêu được một vài ví dụ cụ thể về phần mềm miễn phí và phần mềm không miễn phí."
+              "name": "+ Nêu được một vài ví dụ cụ thể về phần mềm miễn phí và phần mềm không miễn phí.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Biết rằng chỉ được sử dụng phần mềm khi được phép."
+              "name": "+ Biết rằng chỉ được sử dụng phần mềm khi được phép.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -94,10 +105,12 @@
           "name": "Bài 7: Tạo bài trình chiếu",
           "knowledge": [
             {
-              "name": "+ Thực hiện được thành thạo việc khởi động và thoát khỏi phần mềm trình chiếu."
+              "name": "+ Thực hiện được thành thạo việc khởi động và thoát khỏi phần mềm trình chiếu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Tạo được tệp trình chiếu đơn giản bằng tiếng Việt có chữ hoa, chữ thường và có ảnh."
+              "name": "+ Tạo được tệp trình chiếu đơn giản bằng tiếng Việt có chữ hoa, chữ thường và có ảnh.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -105,10 +118,12 @@
           "name": "Bài 8: Định dạng văn bản trên trang chiếu",
           "knowledge": [
             {
-              "name": "+ Định dạng được các kiểu chữ, màu chữ, cỡ chữ cho văn bản trên trang chiếu."
+              "name": "+ Định dạng được các kiểu chữ, màu chữ, cỡ chữ cho văn bản trên trang chiếu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tạo được tệp trình chiếu có sử dụng công cụ gạch đầu dòng."
+              "name": "+ Tạo được tệp trình chiếu có sử dụng công cụ gạch đầu dòng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -116,7 +131,8 @@
           "name": "Bài 9: Hiệu ứng chuyển trang",
           "knowledge": [
             {
-              "name": "+ Sử dụng được một vài hiệu ứng chuyển trang đơn giản."
+              "name": "+ Sử dụng được một vài hiệu ứng chuyển trang đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -124,13 +140,16 @@
           "name": "Bài 10: Phần mềm soạn thảo văn bản",
           "knowledge": [
             {
-              "name": "+ Nhận biết được biểu tượng và khởi động được phần mềm soạn thảo văn bản."
+              "name": "+ Nhận biết được biểu tượng và khởi động được phần mềm soạn thảo văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Soạn thảo được văn bản tiếng Việt có chữ hoa, có dấu."
+              "name": "+ Soạn thảo được văn bản tiếng Việt có chữ hoa, có dấu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Chỉnh sửa văn bản với các thao tác chọn, xoá."
+              "name": "+ Chỉnh sửa văn bản với các thao tác chọn, xoá.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -138,13 +157,16 @@
           "name": "Bài 11: Chỉnh sửa văn bản",
           "knowledge": [
             {
-              "name": "+ Mở được tệp có sẵn, lưu được tệp với tên khác."
+              "name": "+ Mở được tệp có sẵn, lưu được tệp với tên khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Chỉnh sửa được văn bản với các thao tác sao chép, di chuyển một phần văn bản."
+              "name": "+ Chỉnh sửa được văn bản với các thao tác sao chép, di chuyển một phần văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Đưa được hình ảnh vào văn bản."
+              "name": "+ Đưa được hình ảnh vào văn bản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -152,10 +174,12 @@
           "name": "Bài 12A: Thực hành đa phương tiện",
           "knowledge": [
             {
-              "name": "+ Nêu được ví dụ minh hoạ việc sử dụng phần mềm máy tính hoặc video giúp biết thêm những thông tin sinh động về lịch sử, văn hoá."
+              "name": "+ Nêu được ví dụ minh hoạ việc sử dụng phần mềm máy tính hoặc video giúp biết thêm những thông tin sinh động về lịch sử, văn hoá.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Kể lại được điều quan sát và biết thêm qua sử dụng công cụ đa phương tiện."
+              "name": "+ Kể lại được điều quan sát và biết thêm qua sử dụng công cụ đa phương tiện.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -163,10 +187,12 @@
           "name": "Bài 12B: Phần mềm luyện gõ bàn phím",
           "knowledge": [
             {
-              "name": "+ Làm quen với giao diện của phần mềm luyện gõ và tập gõ được theo yêu cầu thấp nhất. Gõ được chữ hoa, các dấu và các số."
+              "name": "+ Làm quen với giao diện của phần mềm luyện gõ và tập gõ được theo yêu cầu thấp nhất. Gõ được chữ hoa, các dấu và các số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Nhận thấy được phần mềm có thể giúp tập gõ đúng cách, có thể chọn được bài tập phù hợp bằng hệ thống bảng chọn và các thông báo."
+              "name": "+ Nhận thấy được phần mềm có thể giúp tập gõ đúng cách, có thể chọn được bài tập phù hợp bằng hệ thống bảng chọn và các thông báo.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -179,7 +205,8 @@
           "name": "Bài 13: Chơi với máy tính",
           "knowledge": [
             {
-              "name": "+ Nhận ra được chương trình máy tính qua các trò chơi."
+              "name": "+ Nhận ra được chương trình máy tính qua các trò chơi.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -187,7 +214,8 @@
           "name": "Bài 14: Khám phá môi trường lập trình trực quan",
           "knowledge": [
             {
-              "name": "+ Nhận biết được nhóm lệnh và các lệnh thuộc nhóm lệnh."
+              "name": "+ Nhận biết được nhóm lệnh và các lệnh thuộc nhóm lệnh.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -195,7 +223,8 @@
           "name": "Bài 15: Tạo chương trình máy tính để diễn tả ý tưởng",
           "knowledge": [
             {
-              "name": "+ Nêu được ví dụ cụ thể về sử dụng chương trình máy tính để diễn tả ý tưởng, câu chuyện theo từng bước."
+              "name": "+ Nêu được ví dụ cụ thể về sử dụng chương trình máy tính để diễn tả ý tưởng, câu chuyện theo từng bước.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -203,7 +232,8 @@
           "name": "Bài 16: Chương trình của em",
           "knowledge": [
             {
-              "name": "+ Tạo được chương trình đơn giản."
+              "name": "+ Tạo được chương trình đơn giản.",
+              "cognitiveLevel": null
             }
           ]
         }

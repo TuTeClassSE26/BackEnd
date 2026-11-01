@@ -11,7 +11,8 @@
           "name": "Bài 1: Thông tin và dữ liệu",
           "knowledge": [
             {
-              "name": "Bài 1: Thông tin và dữ liệu"
+              "name": "Bài 1: Thông tin và dữ liệu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: Xử lí thông tin",
           "knowledge": [
             {
-              "name": "Bài 2: Xử lí thông tin"
+              "name": "Bài 2: Xử lí thông tin",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Bài 3: Lưu trữ thông tin trong máy tính",
           "knowledge": [
             {
-              "name": "Bài 3: Lưu trữ thông tin trong máy tính"
+              "name": "Bài 3: Lưu trữ thông tin trong máy tính",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -40,7 +43,8 @@
           "name": "Bài 4: Mạng máy tính",
           "knowledge": [
             {
-              "name": "Bài 4: Mạng máy tính"
+              "name": "Bài 4: Mạng máy tính",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -48,7 +52,8 @@
           "name": "Bài 5: Internet",
           "knowledge": [
             {
-              "name": "Bài 5: Internet"
+              "name": "Bài 5: Internet",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -61,7 +66,8 @@
           "name": "Bài 6: Mạng thông tin toàn cầu",
           "knowledge": [
             {
-              "name": "Bài 6: Mạng thông tin toàn cầu"
+              "name": "Bài 6: Mạng thông tin toàn cầu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -69,7 +75,8 @@
           "name": "Bài 7: Máy tìm kiếm thông tin",
           "knowledge": [
             {
-              "name": "Bài 7: Máy tìm kiếm thông tin"
+              "name": "Bài 7: Máy tìm kiếm thông tin",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -77,7 +84,8 @@
           "name": "Bài 8: Thư điện tử",
           "knowledge": [
             {
-              "name": "Bài 8: Thư điện tử"
+              "name": "Bài 8: Thư điện tử",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -90,7 +98,8 @@
           "name": "Bài 9: Sử dụng Internet an toàn",
           "knowledge": [
             {
-              "name": "Bài 9: Sử dụng Internet an toàn"
+              "name": "Bài 9: Sử dụng Internet an toàn",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -103,7 +112,8 @@
           "name": "Bài 10: Định dạng và in văn bản",
           "knowledge": [
             {
-              "name": "Bài 10: Định dạng và in văn bản"
+              "name": "Bài 10: Định dạng và in văn bản",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -111,7 +121,8 @@
           "name": "Bài 11: Trình bày thông tin ở dạng bảng và công cụ tìm kiếm, thay thế",
           "knowledge": [
             {
-              "name": "Bài 11: Trình bày thông tin ở dạng bảng và công cụ tìm kiếm, thay thế"
+              "name": "Bài 11: Trình bày thông tin ở dạng bảng và công cụ tìm kiếm, thay thế",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -119,7 +130,8 @@
           "name": "Bài 12: Thực hành tổng hợp",
           "knowledge": [
             {
-              "name": "Bài 12: Thực hành tổng hợp"
+              "name": "Bài 12: Thực hành tổng hợp",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -127,7 +139,8 @@
           "name": "Bài 13: Sơ đồ tư duy",
           "knowledge": [
             {
-              "name": "Bài 13: Sơ đồ tư duy"
+              "name": "Bài 13: Sơ đồ tư duy",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -140,7 +153,8 @@
           "name": "Bài 14: Bài toán và thuật toán",
           "knowledge": [
             {
-              "name": "Bài 14: Bài toán và thuật toán"
+              "name": "Bài 14: Bài toán và thuật toán",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -148,7 +162,8 @@
           "name": "Bài 15: Cấu trúc rẽ nhánh",
           "knowledge": [
             {
-              "name": "Bài 15: Cấu trúc rẽ nhánh"
+              "name": "Bài 15: Cấu trúc rẽ nhánh",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -156,7 +171,8 @@
           "name": "Bài 16: Cấu trúc lặp",
           "knowledge": [
             {
-              "name": "Bài 16: Cấu trúc lặp"
+              "name": "Bài 16: Cấu trúc lặp",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -169,7 +185,8 @@
           "name": "Bảng giải thích thuật ngữ",
           "knowledge": [
             {
-              "name": "Bảng giải thích thuật ngữ"
+              "name": "Bảng giải thích thuật ngữ",
+              "cognitiveLevel": null
             }
           ]
         }

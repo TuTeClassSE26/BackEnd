@@ -11,7 +11,8 @@
           "name": "Unit 1: Which one is Justin?",
           "knowledge": [
             {
-              "name": "Unit 1: Which one is Justin?"
+              "name": "Unit 1: Which one is Justin?",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -24,7 +25,8 @@
           "name": "Unit 2: I'd like to be a pilot",
           "knowledge": [
             {
-              "name": "Unit 2: I'd like to be a pilot"
+              "name": "Unit 2: I'd like to be a pilot",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -37,7 +39,8 @@
           "name": "Unit 3: Please don't feed the monkeys",
           "knowledge": [
             {
-              "name": "Unit 3: Please don't feed the monkeys"
+              "name": "Unit 3: Please don't feed the monkeys",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -50,7 +53,8 @@
           "name": "Unit 4: How do sloths move?",
           "knowledge": [
             {
-              "name": "Unit 4: How do sloths move?"
+              "name": "Unit 4: How do sloths move?",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -63,7 +67,8 @@
           "name": "Unit 5: I'm meeting friends later",
           "knowledge": [
             {
-              "name": "Unit 5: I'm meeting friends later"
+              "name": "Unit 5: I'm meeting friends later",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -76,7 +81,8 @@
           "name": "Unit 6: What will Earth be like in the future?",
           "knowledge": [
             {
-              "name": "Unit 6: What will Earth be like in the future?"
+              "name": "Unit 6: What will Earth be like in the future?",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -89,7 +95,8 @@
           "name": "Review Game 1",
           "knowledge": [
             {
-              "name": "Review Game 1"
+              "name": "Review Game 1",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -102,7 +109,8 @@
           "name": "Unit 7: When did it happen?",
           "knowledge": [
             {
-              "name": "Unit 7: When did it happen?"
+              "name": "Unit 7: When did it happen?",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -115,7 +123,8 @@
           "name": "Unit 8: Have you ever been to a festival?",
           "knowledge": [
             {
-              "name": "Unit 8: Have you ever been to a festival?"
+              "name": "Unit 8: Have you ever been to a festival?",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -128,7 +137,8 @@
           "name": "Unit 9: Phones used to be much bigger",
           "knowledge": [
             {
-              "name": "Unit 9: Phones used to be much bigger"
+              "name": "Unit 9: Phones used to be much bigger",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -141,7 +151,8 @@
           "name": "Unit 10: They've found a fossil",
           "knowledge": [
             {
-              "name": "Unit 10: They've found a fossil"
+              "name": "Unit 10: They've found a fossil",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -154,7 +165,8 @@
           "name": "Unit 11: Buy one, get one free!",
           "knowledge": [
             {
-              "name": "Unit 11: Buy one, get one free!"
+              "name": "Unit 11: Buy one, get one free!",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -167,7 +179,8 @@
           "name": "Unit 12: Which is the biggest planet?",
           "knowledge": [
             {
-              "name": "Unit 12: Which is the biggest planet?"
+              "name": "Unit 12: Which is the biggest planet?",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -180,7 +193,8 @@
           "name": "Review Game 2",
           "knowledge": [
             {
-              "name": "Review Game 2"
+              "name": "Review Game 2",
+              "cognitiveLevel": null
             }
           ]
         }

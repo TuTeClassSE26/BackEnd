@@ -17,6 +17,7 @@ public class CurriculumNodeConfiguration : IEntityTypeConfiguration<CurriculumNo
         builder.Property(node => node.Code).HasMaxLength(80).IsRequired();
         builder.Property(node => node.Name).HasMaxLength(255).IsRequired();
         builder.Property(node => node.Requirement).HasMaxLength(2000);
+        builder.Property(node => node.RequirementLevel).HasMaxLength(20);
         builder.Property(node => node.ProgramLabel).HasMaxLength(100);
 
         builder.HasIndex(node => node.Code)

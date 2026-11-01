@@ -1,4 +1,5 @@
 using TuteClass.Application.Common.Exceptions;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Assignments.Helpers;
 
@@ -12,7 +13,12 @@ public sealed record AssignmentMatrixRow(
     int Essay,
     string? RequirementText = null);
 
-public sealed record AssignmentQuestionSlot(string Topic, string QuestionType, string Difficulty);
+public sealed record AssignmentQuestionSlot(
+    string Topic,
+    string QuestionType,
+    string Difficulty,
+    Guid KnowledgeNodeId,
+    CognitiveLevel CognitiveLevel);
 
 public sealed record AssignmentMatrixPlan(
     int McqCount,
@@ -102,12 +108,17 @@ public static class AssignmentMatrixPlanner
             var types = Repeat("mcq", row.Mcq)
                 .Concat(Repeat("true_false", row.TrueFalse))
                 .Concat(Repeat("essay", row.Essay));
-            var levels = Repeat("easy", row.Recognize)
-                .Concat(Repeat("medium", row.Understand))
-                .Concat(Repeat("hard", row.Apply));
+            var levels = RepeatLevel(CognitiveLevel.Recognize, row.Recognize)
+                .Concat(RepeatLevel(CognitiveLevel.Understand, row.Understand))
+                .Concat(RepeatLevel(CognitiveLevel.Apply, row.Apply));
             foreach (var pair in types.Zip(levels))
             {
-                slots.Add(new AssignmentQuestionSlot(topic, pair.First, pair.Second));
+                slots.Add(new AssignmentQuestionSlot(
+                    topic,
+                    pair.First,
+                    QuestionTagPlan.ToDifficulty(pair.Second),
+                    row.KnowledgeNodeId,
+                    pair.Second));
             }
         }
 
@@ -134,4 +145,7 @@ public static class AssignmentMatrixPlanner
     }
 
     private static IEnumerable<string> Repeat(string value, int count) => Enumerable.Repeat(value, count);
+
+    private static IEnumerable<CognitiveLevel> RepeatLevel(CognitiveLevel value, int count) =>
+        Enumerable.Repeat(value, count);
 }

@@ -11,16 +11,20 @@
           "name": "Bài 4: Dân cư, hoạt động sản xuất và một số nét văn hóa ở vùng Trung du và miền núi Bắc Bộ",
           "knowledge": [
             {
-              "name": "Kể được tên một số dân tộc sinh sống ở vùng Trung du và miền núi Bắc Bộ."
+              "name": "Kể được tên một số dân tộc sinh sống ở vùng Trung du và miền núi Bắc Bộ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận xét được một cách đơn giản sự phân bố dân cư ở vùng Trung du và miền núi Bắc Bộ thông qua lược đồ phân bố dân cư."
+              "name": "Nhận xét được một cách đơn giản sự phân bố dân cư ở vùng Trung du và miền núi Bắc Bộ thông qua lược đồ phân bố dân cư.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được một số cách thức khai thác tự nhiên ở vùng Trung du và miền núi Bắc Bộ."
+              "name": "Nêu được một số cách thức khai thác tự nhiên ở vùng Trung du và miền núi Bắc Bộ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được một số nét văn hóa của các dân tộc ở vùng Trung du và miền núi Bắc Bộ (chợ phiên vùng cao, lễ hội Tồng Ngồng, múa Xòe Thái)."
+              "name": "Mô tả được một số nét văn hóa của các dân tộc ở vùng Trung du và miền núi Bắc Bộ (chợ phiên vùng cao, lễ hội Tồng Ngồng, múa Xòe Thái).",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -33,19 +37,24 @@
           "name": "Bài 7: Dân cư, hoạt động sản xuất và một số nét văn hóa ở vùng Đồng bằng Bắc Bộ",
           "knowledge": [
             {
-              "name": "Kể được tên một số dân tộc ở vùng Đồng bằng Bắc Bộ."
+              "name": "Kể được tên một số dân tộc ở vùng Đồng bằng Bắc Bộ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận xét và giải thích được ở mức độ đơn giản sự phân bố dân cư ở vùng Đồng bằng Bắc Bộ thông qua bản đồ hoặc lược đồ phân bố dân cư."
+              "name": "Nhận xét và giải thích được ở mức độ đơn giản sự phân bố dân cư ở vùng Đồng bằng Bắc Bộ thông qua bản đồ hoặc lược đồ phân bố dân cư.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được một số hoạt động sản xuất truyền thống ở Đồng bằng Bắc Bộ."
+              "name": "Mô tả được một số hoạt động sản xuất truyền thống ở Đồng bằng Bắc Bộ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được một hệ thống đê và nêu được vai trò của đê điều trong trị thủy."
+              "name": "Mô tả được một hệ thống đê và nêu được vai trò của đê điều trong trị thủy.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được một số nét văn hóa ở làng quê vùng Đồng bằng Bắc Bộ."
+              "name": "Mô tả được một số nét văn hóa ở làng quê vùng Đồng bằng Bắc Bộ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -58,19 +67,24 @@
           "name": "Bài 12: Dân cư, hoạt động sản xuất và một số nét văn hóa ở vùng Duyên hải miền Trung",
           "knowledge": [
             {
-              "name": "Kể được tên một số vật dụng chủ yếu có liên quan đến đời sống của người dân ở vùng Duyên hải miền Trung."
+              "name": "Kể được tên một số vật dụng chủ yếu có liên quan đến đời sống của người dân ở vùng Duyên hải miền Trung.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Kể tên một số bãi biển, cảng biển của vùng Duyên hải miền Trung."
+              "name": "Kể tên một số bãi biển, cảng biển của vùng Duyên hải miền Trung.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được một số hoạt động kinh tế biển ở vùng Duyên hải miền Trung (làm muối, đánh bắt, nuôi trồng hải sản, du lịch biển, giao thông đường biển...)."
+              "name": "Nêu được một số hoạt động kinh tế biển ở vùng Duyên hải miền Trung (làm muối, đánh bắt, nuôi trồng hải sản, du lịch biển, giao thông đường biển...).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được di sản thế giới ở vùng Duyên hải miền trung trên bản đồ hoặc lược đồ."
+              "name": "Xác định được di sản thế giới ở vùng Duyên hải miền trung trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được số điểm nổi bật về văn hóa của vùng Duyên hải miền Trung, có sử dụng tư liệu tranh ảnh (tranh ảnh, câu chuyện...)"
+              "name": "Trình bày được số điểm nổi bật về văn hóa của vùng Duyên hải miền Trung, có sử dụng tư liệu tranh ảnh (tranh ảnh, câu chuyện...)",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -83,19 +97,24 @@
           "name": "Bài 16: Dân cư, hoạt động sản xuất và một số nét văn hóa ở vùng Tây Nguyên",
           "knowledge": [
             {
-              "name": "Kể được tên một số dân tộc ở vùng Tây Nguyên."
+              "name": "Kể được tên một số dân tộc ở vùng Tây Nguyên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng lược đồ phân bố dân cư hoặc bảng số liệu, so sánh được sự phân bố dân cư ở vùng Tây Nguyên với các vùng khác."
+              "name": "Sử dụng lược đồ phân bố dân cư hoặc bảng số liệu, so sánh được sự phân bố dân cư ở vùng Tây Nguyên với các vùng khác.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được một số hoạt động kinh tế chủ yếu ở vùng Tây Nguyên."
+              "name": "Trình bày được một số hoạt động kinh tế chủ yếu ở vùng Tây Nguyên.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được một số nét văn hóa ở làng quê vùng Tây Nguyên."
+              "name": "Mô tả được một số nét văn hóa ở làng quê vùng Tây Nguyên.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Tây Nguyên, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử."
+              "name": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Tây Nguyên, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -108,19 +127,24 @@
           "name": "Bài 19: Dân cư, hoạt động sản xuất và một số nét văn hóa ở vùng Nam Bộ",
           "knowledge": [
             {
-              "name": "Kể được tên một số dân tộc vùng Nam Bộ."
+              "name": "Kể được tên một số dân tộc vùng Nam Bộ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được trên bản đồ hoặc lược đồ vùng Nam Bộ sự phân bố một số ngành công nghiệp, cây trồng, vật nuôi"
+              "name": "Xác định được trên bản đồ hoặc lược đồ vùng Nam Bộ sự phân bố một số ngành công nghiệp, cây trồng, vật nuôi",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trình bày được một số hoạt động sản xuất của người dân ở vùng Nam Bộ."
+              "name": "Trình bày được một số hoạt động sản xuất của người dân ở vùng Nam Bộ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được sự chung sống hài hòa với thiên nhiên của người dân thông qua một số nét văn hóa tiêu biểu."
+              "name": "Mô tả được sự chung sống hài hòa với thiên nhiên của người dân thông qua một số nét văn hóa tiêu biểu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu đươc truyền thống đấu tranh yêu nước và cách mạng của đồng bào Nam Bộ, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử vè một số nhân vật tiêu biểu của Nam Bộ."
+              "name": "Nêu đươc truyền thống đấu tranh yêu nước và cách mạng của đồng bào Nam Bộ, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử vè một số nhân vật tiêu biểu của Nam Bộ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

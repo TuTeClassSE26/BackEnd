@@ -11,7 +11,8 @@
           "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
           "knowledge": [
             {
-              "name": "Bài 1: Giới thiệu về khoa học tự nhiên"
+              "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
           "knowledge": [
             {
-              "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên"
+              "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học",
           "knowledge": [
             {
-              "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học"
+              "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -40,7 +43,8 @@
           "name": "Bài 4: Đo chiều dài",
           "knowledge": [
             {
-              "name": "Bài 4: Đo chiều dài"
+              "name": "Bài 4: Đo chiều dài",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -48,7 +52,8 @@
           "name": "Bài 5: Đo khối lượng",
           "knowledge": [
             {
-              "name": "Bài 5: Đo khối lượng"
+              "name": "Bài 5: Đo khối lượng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -56,7 +61,8 @@
           "name": "Bài 6: Đo thời gian",
           "knowledge": [
             {
-              "name": "Bài 6: Đo thời gian"
+              "name": "Bài 6: Đo thời gian",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -64,7 +70,8 @@
           "name": "Bài 7: Thang nhiệt độ Celsius. Đo nhiệt độ",
           "knowledge": [
             {
-              "name": "Bài 7: Thang nhiệt độ Celsius. Đo nhiệt độ"
+              "name": "Bài 7: Thang nhiệt độ Celsius. Đo nhiệt độ",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -72,7 +79,8 @@
           "name": "Ôn tập chủ đề 1",
           "knowledge": [
             {
-              "name": "Ôn tập chủ đề 1"
+              "name": "Ôn tập chủ đề 1",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -85,7 +93,8 @@
           "name": "Bài 35: Lực và biểu diễn lực",
           "knowledge": [
             {
-              "name": "Bài 35: Lực và biểu diễn lực"
+              "name": "Bài 35: Lực và biểu diễn lực",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -93,7 +102,8 @@
           "name": "Bài 36: Tác dụng của lực",
           "knowledge": [
             {
-              "name": "Bài 36: Tác dụng của lực"
+              "name": "Bài 36: Tác dụng của lực",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -101,7 +111,8 @@
           "name": "Bài 37: Lực hấp dẫn và trọng lượng",
           "knowledge": [
             {
-              "name": "Bài 37: Lực hấp dẫn và trọng lượng"
+              "name": "Bài 37: Lực hấp dẫn và trọng lượng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -109,7 +120,8 @@
           "name": "Bài 38: Lực tiếp xúc và lực không tiếp xúc",
           "knowledge": [
             {
-              "name": "Bài 38: Lực tiếp xúc và lực không tiếp xúc"
+              "name": "Bài 38: Lực tiếp xúc và lực không tiếp xúc",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -117,7 +129,8 @@
           "name": "Bài 39: Biến dạng của lò xo. Phép đo lực",
           "knowledge": [
             {
-              "name": "Bài 39: Biến dạng của lò xo. Phép đo lực"
+              "name": "Bài 39: Biến dạng của lò xo. Phép đo lực",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -125,7 +138,8 @@
           "name": "Bài 40: Lực ma sát",
           "knowledge": [
             {
-              "name": "Bài 40: Lực ma sát"
+              "name": "Bài 40: Lực ma sát",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -133,7 +147,8 @@
           "name": "Ôn tập chủ đề 9",
           "knowledge": [
             {
-              "name": "Ôn tập chủ đề 9"
+              "name": "Ôn tập chủ đề 9",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -146,7 +161,8 @@
           "name": "Bài 41: Năng lượng",
           "knowledge": [
             {
-              "name": "Bài 41: Năng lượng"
+              "name": "Bài 41: Năng lượng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -154,7 +170,8 @@
           "name": "Bài 42: Bảo toàn năng lượng và sử dụng năng lượng",
           "knowledge": [
             {
-              "name": "Bài 42: Bảo toàn năng lượng và sử dụng năng lượng"
+              "name": "Bài 42: Bảo toàn năng lượng và sử dụng năng lượng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -162,7 +179,8 @@
           "name": "Ôn tập chủ đề 10",
           "knowledge": [
             {
-              "name": "Ôn tập chủ đề 10"
+              "name": "Ôn tập chủ đề 10",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -175,7 +193,8 @@
           "name": "Bài 43: Chuyển động nhìn thấy của Mặt Trời",
           "knowledge": [
             {
-              "name": "Bài 43: Chuyển động nhìn thấy của Mặt Trời"
+              "name": "Bài 43: Chuyển động nhìn thấy của Mặt Trời",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -183,7 +202,8 @@
           "name": "Bài 44: Chuyển động nhìn thấy của Mặt Trăng",
           "knowledge": [
             {
-              "name": "Bài 44: Chuyển động nhìn thấy của Mặt Trăng"
+              "name": "Bài 44: Chuyển động nhìn thấy của Mặt Trăng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -191,7 +211,8 @@
           "name": "Bài 45: Hệ Mặt Trời và Ngân Hà",
           "knowledge": [
             {
-              "name": "Bài 45: Hệ Mặt Trời và Ngân Hà"
+              "name": "Bài 45: Hệ Mặt Trời và Ngân Hà",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -199,7 +220,8 @@
           "name": "Ôn tập chủ đề 11",
           "knowledge": [
             {
-              "name": "Ôn tập chủ đề 11"
+              "name": "Ôn tập chủ đề 11",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

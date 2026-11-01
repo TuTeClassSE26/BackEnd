@@ -11,10 +11,12 @@
           "name": "Bài 1: Hệ thống kinh vĩ tuyến. Tọa độ địa lí của một địa điểm trên bản đồ",
           "knowledge": [
             {
-              "name": "Xác định được trên bản đồ và trên quả Địa Cầu: kinh tuyến gốc, xích đạo, các bán cầu."
+              "name": "Xác định được trên bản đồ và trên quả Địa Cầu: kinh tuyến gốc, xích đạo, các bán cầu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Ghi được tọa độ địa lí của một địa điểm trên bản đồ."
+              "name": "Ghi được tọa độ địa lí của một địa điểm trên bản đồ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -22,13 +24,16 @@
           "name": "Bài 2: Các yếu tố cơ bản của bản đồ",
           "knowledge": [
             {
-              "name": "Biết được một số lưới kinh, vĩ tuyến trên bản đồ thế giới."
+              "name": "Biết được một số lưới kinh, vĩ tuyến trên bản đồ thế giới.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết đọc các kí hiệu bản đồ và chú giải của bản đồ hành chính, bản đồ địa hình."
+              "name": "Biết đọc các kí hiệu bản đồ và chú giải của bản đồ hành chính, bản đồ địa hình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết xác định phương hướng trên bản đồ và tính khoảng cách thực tế giữa hai điểm trên bản đồ theo tỉ lệ bản đồ."
+              "name": "Biết xác định phương hướng trên bản đồ và tính khoảng cách thực tế giữa hai điểm trên bản đồ theo tỉ lệ bản đồ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -36,10 +41,12 @@
           "name": "Bài 3: Lược đồ trí nhớ",
           "knowledge": [
             {
-              "name": "Biết được thế nào là lược đồ trí nhớ."
+              "name": "Biết được thế nào là lược đồ trí nhớ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cách vẽ lược đồ trí nhớ đường đi"
+              "name": "Cách vẽ lược đồ trí nhớ đường đi",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -47,10 +54,12 @@
           "name": "Bài 4: Thực hành: Đọc bản đồ. Xác định vị trí của đối tượng địa lí trên bản đồ. Tìm đường đi trên bản đồ",
           "knowledge": [
             {
-              "name": "Biết đọc được bản đồ, xác định được vị trí của đối tượng địa lí trên bản đồ."
+              "name": "Biết đọc được bản đồ, xác định được vị trí của đối tượng địa lí trên bản đồ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết tìm đường đi trên bản đồ."
+              "name": "Biết tìm đường đi trên bản đồ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -63,28 +72,36 @@
           "name": "Bài 5: Trái Đất trong hệ Mặt Trời. Hình dạng và kích thước của Trái Đất",
           "knowledge": [
             {
-              "name": "Yêu cầu cần đạt:"
+              "name": "Yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được vị trí của Trái Đất trong hệ Mặt Trời: vị trí, tương quan với các hành tỉnh khác,..."
+              "name": "Xác định được vị trí của Trái Đất trong hệ Mặt Trời: vị trí, tương quan với các hành tỉnh khác,...",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được hình dạng, kích thước của Trái Đất."
+              "name": "Mô tả được hình dạng, kích thước của Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hình thành và phát triển năng lực tự chủ và tự học, tự tìm tòi kiến thức thông qua các hoạt động học tập."
+              "name": "Hình thành và phát triển năng lực tự chủ và tự học, tự tìm tòi kiến thức thông qua các hoạt động học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Dần hình thành năng lực giao tiếp và hợp tác thông qua hoạt động nhóm."
+              "name": "Dần hình thành năng lực giao tiếp và hợp tác thông qua hoạt động nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tìm hiểu địa lí: nhận thức thế giới theo quan điểm không gian: biết xác định vị trí của Trái Đất trong hệ Mặt Trời; mô tả được hình dạng và kích thước của Trái Đất."
+              "name": "Năng lực tìm hiểu địa lí: nhận thức thế giới theo quan điểm không gian: biết xác định vị trí của Trái Đất trong hệ Mặt Trời; mô tả được hình dạng và kích thước của Trái Đất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng các công cụ: hình vẽ, tranh ảnh, video clip từ góc nhìn địa lí."
+              "name": "Sử dụng các công cụ: hình vẽ, tranh ảnh, video clip từ góc nhìn địa lí.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -92,13 +109,16 @@
           "name": "Bài 6: Chuyển động tự quay quanh trục của Trái Đất và các hệ quả địa lí",
           "knowledge": [
             {
-              "name": "Mô tả được chuyển động tự quay quanh trục của Trái Đất."
+              "name": "Mô tả được chuyển động tự quay quanh trục của Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày hiện tượng ngày đêm luân phiên nhau và mô tả được sự lệch hướng chuyển động của vật thể theo chiều kinh tuyến."
+              "name": "Trình bày hiện tượng ngày đêm luân phiên nhau và mô tả được sự lệch hướng chuyển động của vật thể theo chiều kinh tuyến.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết giờ địa phương/giờ khu vực, so sánh được giờ của hai địa điểm trên Trái Đất."
+              "name": "Nhận biết giờ địa phương/giờ khu vực, so sánh được giờ của hai địa điểm trên Trái Đất.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -106,34 +126,44 @@
           "name": "Bài 7: Chuyển động của Trái Đất quanh Mặt Trời và các hệ quả địa lí",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập."
+              "name": "Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ làm việc theo nhóm."
+              "name": "Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ làm việc theo nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực địa lí"
+              "name": "Năng lực địa lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tìm hiểu địa lí:"
+              "name": "Năng lực tìm hiểu địa lí:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Mô tả được đặc điểm của chuyển động của TĐ quanh MT."
+              "name": "+ Mô tả được đặc điểm của chuyển động của TĐ quanh MT.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Trình bày được hiện tượng ngày đêm dài ngắn khác nhau theo mùa."
+              "name": "+ Trình bày được hiện tượng ngày đêm dài ngắn khác nhau theo mùa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí: Biết dùng quả Địa Cầu và mô hình hoặc hình vẽ TĐ chuyển động quanh MT để trình bày đặc điểm và hệ quả chuyển động của TĐ quanh MT."
+              "name": "Năng lực nhận thức khoa học địa lí: Biết dùng quả Địa Cầu và mô hình hoặc hình vẽ TĐ chuyển động quanh MT để trình bày đặc điểm và hệ quả chuyển động của TĐ quanh MT.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học: Biết cách thích ứng với thời tiết của từng mùa ở các nửa cầu, liên hệ thực tế Việt Nam."
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Biết cách thích ứng với thời tiết của từng mùa ở các nửa cầu, liên hệ thực tế Việt Nam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -141,25 +171,32 @@
           "name": "Bài 8: Xác định phương hướng ngoài thực địa",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: chủ động tích cực thực hiện nhiệm vụ học tập."
+              "name": "Năng lực tự chủ và tự học: chủ động tích cực thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác: chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm."
+              "name": "Năng lực giao tiếp và hợp tác: chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực Địa Lí"
+              "name": "Năng lực Địa Lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết cách xác định phương hướng dựa vào la bàn hoặc quan sát các hiện tượng tự nhiên."
+              "name": "Biết cách xác định phương hướng dựa vào la bàn hoặc quan sát các hiện tượng tự nhiên.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết quan sát và sử dụng các hiện tượng thiên nhiên phục vụ cho cuộc sống hằng ngày"
+              "name": "Biết quan sát và sử dụng các hiện tượng thiên nhiên phục vụ cho cuộc sống hằng ngày",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -172,7 +209,8 @@
           "name": "Bài 9: Cấu tạo của Trái Đất. Các mảng kiến tạo. Núi lửa và động đất",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 9: Cấu tạo của Trái Đất. Các mảng kiến tạo. Núi lửa và động đất."
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Cấu tạo của Trái Đất. Các mảng kiến tạo. Núi lửa và động đất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -180,37 +218,48 @@
           "name": "Bài 10: Quá trình nội sinh và ngoại sinh. Hiện tượng tạo núi",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập."
+              "name": "Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm."
+              "name": "Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực Địa Lí"
+              "name": "Năng lực Địa Lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức khoa học địa lí: qua thông tin, hình ảnh, sơ đồ...."
+              "name": "Nhận thức khoa học địa lí: qua thông tin, hình ảnh, sơ đồ....",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tìm hiểu địa lí: Nhận biết một số dạng địa hình do quá trình nội sinh, ngoại sinh tạo thành qua"
+              "name": "Tìm hiểu địa lí: Nhận biết một số dạng địa hình do quá trình nội sinh, ngoại sinh tạo thành qua",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "hình ảnh."
+              "name": "hình ảnh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích các hiện tượng và quá trình địa lí tự nhiên: mô tả được quá trình nội sinh và quá trình ngoại sinh; phân tích được mối quan hệ giữa quá trình nội sinh, ngoại sinh với hiện tượng tạo núi."
+              "name": "Giải thích các hiện tượng và quá trình địa lí tự nhiên: mô tả được quá trình nội sinh và quá trình ngoại sinh; phân tích được mối quan hệ giữa quá trình nội sinh, ngoại sinh với hiện tượng tạo núi.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng công cụ địa lí: khai thác tài liệu văn bản, hình ảnh, sơ đồ mô phỏng hiện tượng tạo núi."
+              "name": "Sử dụng công cụ địa lí: khai thác tài liệu văn bản, hình ảnh, sơ đồ mô phỏng hiện tượng tạo núi.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học: cập nhật thông tin, liên hệ thực tế; thực hiện chủ đề học tập khám phá từ thực tiễn."
+              "name": "Vận dụng kiến thức, kĩ năng đã học: cập nhật thông tin, liên hệ thực tế; thực hiện chủ đề học tập khám phá từ thực tiễn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -218,7 +267,8 @@
           "name": "Bài 11: Các dạng địa hình chính. Khoáng sản",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11: Các dạng địa hình chính. Khoáng sản."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Các dạng địa hình chính. Khoáng sản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -226,16 +276,20 @@
           "name": "Bài 12: Thực hành: Đọc lược đồ địa hình tỉ lệ lớn và lát cắt địa hình đơn giản",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung: Hình thành và phát triển năng lực tự chủ và tự học, giao tiếp và hợp tác thông qua các hoạt động học tập."
+              "name": "Năng lực chung: Hình thành và phát triển năng lực tự chủ và tự học, giao tiếp và hợp tác thông qua các hoạt động học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực riêng:"
+              "name": "Năng lực riêng:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng công cụ địa lí: Biết đọc lược đồ địa hình tỉ lệ lớn và lát cắt địa hình đơn giản."
+              "name": "Sử dụng công cụ địa lí: Biết đọc lược đồ địa hình tỉ lệ lớn và lát cắt địa hình đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -248,22 +302,28 @@
           "name": "Bài 13: Khí quyển của Trái Đất. Các khối khí. Khí áp và gió",
           "knowledge": [
             {
-              "name": "Hiểu đuợc vai trò của oxy, hơi nước và khí cacbonic trong khí quyển."
+              "name": "Hiểu đuợc vai trò của oxy, hơi nước và khí cacbonic trong khí quyển.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được các tầng khí quyển, đặc điểm chính của tầng đối lưu và tầng bình lưu."
+              "name": "Mô tả được các tầng khí quyển, đặc điểm chính của tầng đối lưu và tầng bình lưu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Kể được tên và nêu được đặc điểm về nhiệt độ, độ ẩm của một sổ khối khí."
+              "name": "Kể được tên và nêu được đặc điểm về nhiệt độ, độ ẩm của một sổ khối khí.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được sự phân bố các đai khí áp và các loại gió thổi thường xuyên trên Trái Đất."
+              "name": "Trình bày được sự phân bố các đai khí áp và các loại gió thổi thường xuyên trên Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết cách sử dụng khi áp kế."
+              "name": "Biết cách sử dụng khi áp kế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Có ý thức bảo vệ bầu khí quyển và lớp ô-dôn"
+              "name": "Có ý thức bảo vệ bầu khí quyển và lớp ô-dôn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -271,19 +331,24 @@
           "name": "Bài 14: Nhiệt độ và mưa. Thời tiết và khí hậu",
           "knowledge": [
             {
-              "name": "Trình bày được sự thay đổi nhiệt độ bề mặt Trái Đất theo vĩ độ."
+              "name": "Trình bày được sự thay đổi nhiệt độ bề mặt Trái Đất theo vĩ độ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được hiện tượng hình thành mây và mưa."
+              "name": "Mô tả được hiện tượng hình thành mây và mưa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết sử dụng nhiệt kế và ẩm kế."
+              "name": "Biết sử dụng nhiệt kế và ẩm kế.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân biệt thời tiết và khí hậu."
+              "name": "Phân biệt thời tiết và khí hậu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được khái quát đặc điểm của một đới khí hậu."
+              "name": "Trình bày được khái quát đặc điểm của một đới khí hậu.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -291,7 +356,8 @@
           "name": "Bài 15: Biến đổi khí hậu và ứng phó với biến đổi khí hậu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 15: Biến đổi khí hậu và ứng phó với biến đổi khí hậu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Biến đổi khí hậu và ứng phó với biến đổi khí hậu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -299,7 +365,8 @@
           "name": "Bài 16: Thực hành: Đọc lược đồ khí hậu và biểu đồ nhiệt độ - lượng mưa",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 16: Thực hành: Đọc lược đồ khí hậu và biểu đồ nhiệt độ - lượng mưa."
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Thực hành: Đọc lược đồ khí hậu và biểu đồ nhiệt độ - lượng mưa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -312,7 +379,8 @@
           "name": "Bài 17: Các thành phần chủ yếu của thủy quyển. Tuần hoàn nước trên Trái Đất",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 17: Các thành phần chủ yếu của thủy quyển. Tuần hoàn nước trên Trái Đất."
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Các thành phần chủ yếu của thủy quyển. Tuần hoàn nước trên Trái Đất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -320,19 +388,24 @@
           "name": "Bài 18: Sông. Nước ngầm và băng hà",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung: nhận thức được thế giới theo quan điểm không gian, mô tả được đặc điểm của sông, chế độ nước sông, nước ngầm và băng hà. Trình bày được cách thức mà con người khai thác, sử dụng và bảo vệ nguồn tài nguyên nước sông, hồ."
+              "name": "Năng lực chung: nhận thức được thế giới theo quan điểm không gian, mô tả được đặc điểm của sông, chế độ nước sông, nước ngầm và băng hà. Trình bày được cách thức mà con người khai thác, sử dụng và bảo vệ nguồn tài nguyên nước sông, hồ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tìm hiểu địa lí: khai thác tài liệu văn bản, hình ảnh, bản đồ, sơ đồ."
+              "name": "Năng lực tìm hiểu địa lí: khai thác tài liệu văn bản, hình ảnh, bản đồ, sơ đồ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học: Biết liên hệ thực tế để giải thích các hiện tượng, các vấn đề liên quan đến bài học; Liên hệ với Việt Nam nếu có"
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Biết liên hệ thực tế để giải thích các hiện tượng, các vấn đề liên quan đến bài học; Liên hệ với Việt Nam nếu có",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí: Phân tích mối liên hệ giữa các yếu tố tự nhiên"
+              "name": "Năng lực nhận thức khoa học địa lí: Phân tích mối liên hệ giữa các yếu tố tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -340,32 +413,41 @@
           "name": "Bài 19: Biển và đại dương. Một số đặc điểm của môi trường biển",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập."
+              "name": "+ Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm."
+              "name": "+ Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tìm hiểu Địa lí"
+              "name": "Năng lực tìm hiểu Địa lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Vận dụng kiến thức, kĩ năng đã học: Biết liên hệ thực tế để giải thích các hiện tượng, các vấn đề liên quan đến bài học; Liên hệ với vùng biển Việt Nam."
+              "name": "+ Vận dụng kiến thức, kĩ năng đã học: Biết liên hệ thực tế để giải thích các hiện tượng, các vấn đề liên quan đến bài học; Liên hệ với vùng biển Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Năng lực nhận thức khoa học địa lí: Phân tích sự khác biệt về nhiệt độ và độ muối giữa các vùng biển nhiệt đới và vùng biển ôn đới."
+              "name": "+ Năng lực nhận thức khoa học địa lí: Phân tích sự khác biệt về nhiệt độ và độ muối giữa các vùng biển nhiệt đới và vùng biển ôn đới.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Sử dụng bản đồ “Tự nhiên trên thế giới” để kể tên một số biển lớn và đại dương trên thế giới."
+              "name": "+ Sử dụng bản đồ “Tự nhiên trên thế giới” để kể tên một số biển lớn và đại dương trên thế giới.",
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Nhận thức thế giới theo quan điểm không gian: biết xác định vị trí, phạm vi của các đại dương trên lược đồ thế giới; mô tả được đặc điểm của nhiệt độ và độ muối; mô tả được một số hiện tượng địa lí trên Trái Đất: sóng, thủy triều, dòng biển qua hình…",
-              "requirement": "+ Nhận thức thế giới theo quan điểm không gian: biết xác định vị trí, phạm vi của các đại dương trên lược đồ thế giới; mô tả được đặc điểm của nhiệt độ và độ muối; mô tả được một số hiện tượng địa lí trên Trái Đất: sóng, thủy triều, dòng biển qua hình ảnh, văn bản, lược đồ."
+              "requirement": "+ Nhận thức thế giới theo quan điểm không gian: biết xác định vị trí, phạm vi của các đại dương trên lược đồ thế giới; mô tả được đặc điểm của nhiệt độ và độ muối; mô tả được một số hiện tượng địa lí trên Trái Đất: sóng, thủy triều, dòng biển qua hình ảnh, văn bản, lược đồ.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -373,19 +455,24 @@
           "name": "Bài 20: Thực hành: Xác định trên lược đồ các đại dương thế giới",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập."
+              "name": "+ Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm."
+              "name": "+ Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tìm hiểu Địa lí: Nhận thức thế giới theo quan điểm không gian: biết xác định vị trí của các đại dương trên lược đồ thế giới."
+              "name": "Năng lực tìm hiểu Địa lí: Nhận thức thế giới theo quan điểm không gian: biết xác định vị trí của các đại dương trên lược đồ thế giới.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -398,7 +485,8 @@
           "name": "Bài 21: Lớp đất trên Trái Đất",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 21: Lớp đất trên Trái Đất."
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Lớp đất trên Trái Đất.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -406,13 +494,16 @@
           "name": "Bài 22: Sự đa dạng của thế giới sinh vật. Các đới thiên nhiên trên Trái Đất. Rừng nhiệt đới",
           "knowledge": [
             {
-              "name": "Nêu được ví dụ về sự đa dạng của thế giới sinh vật trên lục địa và ở biển, đại dương."
+              "name": "Nêu được ví dụ về sự đa dạng của thế giới sinh vật trên lục địa và ở biển, đại dương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Xác định được trên bản đồ, lược đồ sự phân bố các đới thiên nhiên trên TĐ."
+              "name": "Xác định được trên bản đồ, lược đồ sự phân bố các đới thiên nhiên trên TĐ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được đặc điểm của rừng nhiệt đới."
+              "name": "Trình bày được đặc điểm của rừng nhiệt đới.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -420,7 +511,8 @@
           "name": "Bài 23: Thực hành: Tìm hiểu lớp phủ thực vật ở địa phương",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 23: Thực hành: Tìm hiểu lớp phủ thực vật ở địa phương."
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Thực hành: Tìm hiểu lớp phủ thực vật ở địa phương.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -433,28 +525,36 @@
           "name": "Bài 24: Dân số thế giới. Sự phân bố dân cư thế giới. Các thành phố lớn trên thế giới",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập."
+              "name": "Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm."
+              "name": "Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực Địa Lí"
+              "name": "Năng lực Địa Lí",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mô tả sự phân hóa về thời gian và không gian của dân cư trên TG, giải thích được sự phân hóa đó."
+              "name": "Mô tả sự phân hóa về thời gian và không gian của dân cư trên TG, giải thích được sự phân hóa đó.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tính toán và xử lí số liệu để rút ra nhận xét."
+              "name": "Tính toán và xử lí số liệu để rút ra nhận xét.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết đọc biểu đồ quy mô dân số, lược đồ phân bố dân cư Thế giới."
+              "name": "Biết đọc biểu đồ quy mô dân số, lược đồ phân bố dân cư Thế giới.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -462,31 +562,40 @@
           "name": "Bài 25: Con người và thiên nhiên",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được các tác động của thiên nhiên lên hoạt động sản xuất và sinh hoạt của con người."
+              "name": "Trình bày được các tác động của thiên nhiên lên hoạt động sản xuất và sinh hoạt của con người.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được những tác động chủ yếu của con người tới thiên nhiên Trái Đất."
+              "name": "Trình bày được những tác động chủ yếu của con người tới thiên nhiên Trái Đất.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ý nghĩa của việc bảo vệ tự nhiên và khai thác thông minh và các tài nguyên vì sự phát triển bền vững. Liên hệ thực tế địa phương."
+              "name": "Nêu được ý nghĩa của việc bảo vệ tự nhiên và khai thác thông minh và các tài nguyên vì sự phát triển bền vững. Liên hệ thực tế địa phương.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập."
+              "name": "Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm."
+              "name": "Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tìm hiểu Địa lí: biết khai thác internet phục vụ môn học."
+              "name": "Năng lực tìm hiểu Địa lí: biết khai thác internet phục vụ môn học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học: Biết liên hệ thực tế để giải thích các hiện tượng, các vấn đề liên quan đến bài học; Liên hệ với Việt Nam (nếu có)."
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Biết liên hệ thực tế để giải thích các hiện tượng, các vấn đề liên quan đến bài học; Liên hệ với Việt Nam (nếu có).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí: Phân tích mối liên hệ giữa các yếu tố tự nhiên."
+              "name": "Năng lực nhận thức khoa học địa lí: Phân tích mối liên hệ giữa các yếu tố tự nhiên.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -494,7 +603,8 @@
           "name": "Bài 26: Thực hành: Tìm hiểu tác động của con người lên môi trường tự nhiên trong sản xuất",
           "knowledge": [
             {
-              "name": "Biết cách tìm hiểu môi trường tự nhiên qua tài liệu và tham quan địa phương."
+              "name": "Biết cách tìm hiểu môi trường tự nhiên qua tài liệu và tham quan địa phương.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

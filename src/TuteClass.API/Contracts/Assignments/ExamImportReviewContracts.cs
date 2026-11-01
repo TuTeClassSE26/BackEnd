@@ -13,7 +13,8 @@ public sealed record ExamImportReviewResponse(
     IReadOnlyList<ExamImportReviewQuestionResponse> Questions,
     IReadOnlyList<ExamImportReviewIssueResponse> ReviewIssues,
     int? DurationMinutes = null,
-    IReadOnlyDictionary<string, string>? FigureUrls = null, Guid? ReviewVersion = null);
+    IReadOnlyDictionary<string, string>? FigureUrls = null, Guid? ReviewVersion = null,
+    Guid? TextbookSeriesId = null);
 
 public sealed record ExamImportReviewQuestionResponse(
     Guid QuestionId,
@@ -31,7 +32,17 @@ public sealed record ExamImportReviewQuestionResponse(
     IReadOnlyList<Guid>? SourceBlockIds = null,
     int? PageNumber = null,
     string? Rubric = null, int? QuestionVersion = null, string? QuestionSnapshotHash = null,
-    TuteClass.Application.Services.Assignments.Models.QuestionVisualDto? Visual = null);
+    TuteClass.Application.Services.Assignments.Models.QuestionVisualDto? Visual = null,
+    Guid? CurriculumNodeId = null,
+    Guid? ChapterNodeId = null,
+    string? ChapterName = null,
+    Guid? LessonNodeId = null,
+    string? LessonName = null,
+    string? KnowledgeName = null,
+    string? CognitiveLevel = null,
+    string? TagSource = null,
+    decimal? TagConfidence = null,
+    bool TagConfirmed = false);
 
 public sealed record ExamImportReviewChoiceResponse(
     Guid OptionId,
@@ -55,7 +66,11 @@ public sealed record UpdateExamImportQuestionRequest(
     IReadOnlyList<UpdateExamImportChoiceRequest> Choices,
     string? Rubric = null,
     int? ExpectedQuestionVersion = null,
-    string? ExpectedSnapshotHash = null);
+    string? ExpectedSnapshotHash = null,
+    bool UpdateTags = false,
+    Guid? CurriculumNodeId = null,
+    string? CognitiveLevel = null,
+    bool TagConfirmed = false);
 
 public sealed record UpdateExamImportChoiceRequest(
     Guid? OptionId,

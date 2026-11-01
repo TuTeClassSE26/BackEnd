@@ -11,19 +11,24 @@
           "name": "Bài 1: Thiết bị vào và thiết bị ra",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết và nhận ra được các thiết bị vào – ra có nhiều loại, hình dạng khác nhau."
+              "name": "Biết và nhận ra được các thiết bị vào – ra có nhiều loại, hình dạng khác nhau.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được chức năng của mỗi loại thiết bị vào – ra trong thu thập, lưu trữ, xử lí và truyền thông tin."
+              "name": "Biết được chức năng của mỗi loại thiết bị vào – ra trong thu thập, lưu trữ, xử lí và truyền thông tin.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện đúng các thao tác với các thiết bị thông dụng của máy tính."
+              "name": "Thực hiện đúng các thao tác với các thiết bị thông dụng của máy tính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được ví dụ về thao tác không đúng cách sẽ gây ra lỗi cho máy tính."
+              "name": "Nêu được ví dụ về thao tác không đúng cách sẽ gây ra lỗi cho máy tính.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -31,16 +36,20 @@
           "name": "Bài 2: Hệ điều hành và phần mềm ứng dụng",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được sơ lược về chức năng điều khiển và quản lí của hệ điều hành, qua đó phân biệt được hệ điều hành với phần mềm ứng dụng."
+              "name": "Giải thích được sơ lược về chức năng điều khiển và quản lí của hệ điều hành, qua đó phân biệt được hệ điều hành với phần mềm ứng dụng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được tên một số phần mềm ứng dụng đã sử dụng."
+              "name": "Nêu được tên một số phần mềm ứng dụng đã sử dụng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết tệp chương trình cũng là dữ liệu, được lưu trữ trong máy tính."
+              "name": "Biết tệp chương trình cũng là dữ liệu, được lưu trữ trong máy tính.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -48,7 +57,8 @@
           "name": "Bài 3: Thực hành thao tác với tệp và thư mục",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -56,13 +66,16 @@
           "name": "Bài 4: Phân loại tệp và bảo vệ dữ liệu trong máy tính",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được phần mở rộng của tên tệp cho biết tệp thuộc loại nào, nêu được ví dụ minh họa."
+              "name": "Giải thích được phần mở rộng của tên tệp cho biết tệp thuộc loại nào, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ví dụ về biện pháp bảo vệ dữ liệu như sao lưu, phòng chống virus."
+              "name": "Nêu được ví dụ về biện pháp bảo vệ dữ liệu như sao lưu, phòng chống virus.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -75,19 +88,24 @@
           "name": "Bài 5: Mạng xã hội",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được một số chức năng cơ bản của mạng xã hội. Nhận biết được một số website là mạng xã hội."
+              "name": "Nêu được một số chức năng cơ bản của mạng xã hội. Nhận biết được một số website là mạng xã hội.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được tên của một kênh trao đổi thông tin thông dụng trên Internet và loại thông tin trao đổi trên kênh đó."
+              "name": "Nêu được tên của một kênh trao đổi thông tin thông dụng trên Internet và loại thông tin trao đổi trên kênh đó.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng được một số chức năng cơ bản của mạng xã hội để giao lưu và chia sẻ thông tin."
+              "name": "Sử dụng được một số chức năng cơ bản của mạng xã hội để giao lưu và chia sẻ thông tin.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được ví dụ cụ thể về hậu quả của việc sử dụng thông tin vào mục đích sai trái."
+              "name": "Nêu được ví dụ cụ thể về hậu quả của việc sử dụng thông tin vào mục đích sai trái.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -100,22 +118,28 @@
           "name": "Bài 6: Văn hóa ứng xử qua phương tiện truyền thông số",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được giao tiếp qua mạng một cách lịch sự, có văn hóa."
+              "name": "Thực hiện được giao tiếp qua mạng một cách lịch sự, có văn hóa.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được cách ứng xử hợp lí khi gặp thông tin xấu, không phù hợp lứa tuổi."
+              "name": "Nêu được cách ứng xử hợp lí khi gặp thông tin xấu, không phù hợp lứa tuổi.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết tìm đến sự giúp đỡ, tư vấn của người lớn đáng tin cậy khi gặp mâu thuẫn, xung đột, bị bắt nạt trên mạng."
+              "name": "Biết tìm đến sự giúp đỡ, tư vấn của người lớn đáng tin cậy khi gặp mâu thuẫn, xung đột, bị bắt nạt trên mạng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được một số ví dụ về truy cập thông tin không hợp lệ."
+              "name": "Nêu được một số ví dụ về truy cập thông tin không hợp lệ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được tác hại của bệnh nghiện Internet, từ đó có ý thức phòng tránh."
+              "name": "Biết được tác hại của bệnh nghiện Internet, từ đó có ý thức phòng tránh.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -128,28 +152,36 @@
           "name": "Bài 7: Phần mềm bảng tính",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết được nhu cầu sử dụng bảng tính trong đời sống và trong học tập."
+              "name": "Biết được nhu cầu sử dụng bảng tính trong đời sống và trong học tập.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được các thành phần cơ bản của màn hình bảng tính, trang tính."
+              "name": "Nhận biết được các thành phần cơ bản của màn hình bảng tính, trang tính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được hàng, cột, ô tính; hiểu được khái niệm địa chỉ ô tính."
+              "name": "Nhận biết được hàng, cột, ô tính; hiểu được khái niệm địa chỉ ô tính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được việc di chuyển trên trang tính và nhập dữ liệu vào trang tính."
+              "name": "Thực hiện được việc di chuyển trên trang tính và nhập dữ liệu vào trang tính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nhận được một số kiểu dữ liệu khác nhau vào ô tính."
+              "name": "Nhận được một số kiểu dữ liệu khác nhau vào ô tính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được một số kiểu dữ liệu."
+              "name": "Trình bày được một số kiểu dữ liệu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng được công thức để tính toán."
+              "name": "Sử dụng được công thức để tính toán.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -157,22 +189,28 @@
           "name": "Bài 8: Sử dụng địa chỉ ô tính trong công thức",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được địa chỉ trong công thức."
+              "name": "Sử dụng được địa chỉ trong công thức.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được khả năng điều khiển tính toán tự động trên dữ liệu."
+              "name": "Giải thích được khả năng điều khiển tính toán tự động trên dữ liệu.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu được sự thay đổi của địa chỉ ô tính khi sao chép công thức."
+              "name": "Hiểu được sự thay đổi của địa chỉ ô tính khi sao chép công thức.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tạo được bảng tính đơn giản có số liệu tính toán bằng công thức."
+              "name": "Tạo được bảng tính đơn giản có số liệu tính toán bằng công thức.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được bảng tính điện tử để giải quyết công việc cụ thể đơn giản."
+              "name": "Sử dụng được bảng tính điện tử để giải quyết công việc cụ thể đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -180,13 +218,16 @@
           "name": "Bài 9: Định dạng trang tính, chèn thêm và xóa hàng, cột",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được các thao tác chọn phông chữ, căn chỉnh dữ liệu trong ô tính, thay đổi độ rộng cột, chiều cao hàng."
+              "name": "Thực hiện được các thao tác chọn phông chữ, căn chỉnh dữ liệu trong ô tính, thay đổi độ rộng cột, chiều cao hàng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện được các thao tác chèn thêm và xóa hàng, cột"
+              "name": "Thực hiện được các thao tác chèn thêm và xóa hàng, cột",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -194,13 +235,16 @@
           "name": "Bài 10: Sử dụng hàm để tính toán",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được một số hàm đơn giản như SUM, AVERAGE, MAX, MIN, COUNT."
+              "name": "Sử dụng được một số hàm đơn giản như SUM, AVERAGE, MAX, MIN, COUNT.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được bảng tính điện tử để giải quyết công việc cụ thể đơn giản."
+              "name": "Sử dụng được bảng tính điện tử để giải quyết công việc cụ thể đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -208,16 +252,20 @@
           "name": "Bài 11: Tạo bài trình chiếu",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo được bài trình chiếu có tiêu đề, cấu trúc phân cấp."
+              "name": "Tạo được bài trình chiếu có tiêu đề, cấu trúc phân cấp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sao chép được dữ liệu từ tệp văn bản sang trang trình chiếu."
+              "name": "Sao chép được dữ liệu từ tệp văn bản sang trang trình chiếu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết sử dụng các định dạng văn bản hợp lí cho trang trình chiếu."
+              "name": "Biết sử dụng các định dạng văn bản hợp lí cho trang trình chiếu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -225,13 +273,16 @@
           "name": "Bài 12: Sử dụng ảnh minh họa, hiệu ứng động trong bài trình chiếu",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được ảnh minh họa, hiệu ứng động một cách hợp lí cho bài trình chiếu."
+              "name": "Sử dụng được ảnh minh họa, hiệu ứng động một cách hợp lí cho bài trình chiếu.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được một số chức năng cơ bản của phần mềm trình chiếu."
+              "name": "Nêu được một số chức năng cơ bản của phần mềm trình chiếu.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -244,19 +295,24 @@
           "name": "Bài 13: Thuật toán tìm kiếm",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được thuật toán tìm kiếm tuần tự, thuật toán tìm kiếm nhị phân."
+              "name": "Giải thích được thuật toán tìm kiếm tuần tự, thuật toán tìm kiếm nhị phân.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biểu diễn và mô phỏng được hoạt động của thuật toán tìm kiếm trên bộ dữ liệu vào có kích thước nhỏ."
+              "name": "Biểu diễn và mô phỏng được hoạt động của thuật toán tìm kiếm trên bộ dữ liệu vào có kích thước nhỏ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được mối liên quan giữa sắp xếp và tìm kiếm, nêu được ví dụ minh họa."
+              "name": "Giải thích được mối liên quan giữa sắp xếp và tìm kiếm, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn."
+              "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -264,16 +320,20 @@
           "name": "Bài 14: Thuật toán sắp xếp",
           "knowledge": [
             {
-              "name": "1. Mục tiêu"
+              "name": "1. Mục tiêu",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được thuật toán sắp xếp nổi bọt, thuật toán sắp xếp chọn."
+              "name": "Giải thích được thuật toán sắp xếp nổi bọt, thuật toán sắp xếp chọn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biểu diễn và mô phỏng được thuật toán sắp xếp trên bộ dữ liệu vào có kích thước nhỏ."
+              "name": "Biểu diễn và mô phỏng được thuật toán sắp xếp trên bộ dữ liệu vào có kích thước nhỏ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn."
+              "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

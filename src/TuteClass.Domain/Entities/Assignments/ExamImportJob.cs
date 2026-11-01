@@ -61,6 +61,14 @@ public class ExamImportJob : AuditableEntity
     /// </summary>
     public Guid? AssignmentId { get; set; }
 
+    public Guid? TextbookSeriesId { get; set; }
+
+    /// <summary>Kế hoạch slot của đề AI: sequence, knowledgeNodeId, cognitiveLevel.</summary>
+    public string? QuestionPlanJson { get; set; }
+
+    /// <summary>Cảnh báo cả đề khi không gắn được thẻ cho đề tải lên.</summary>
+    public string? TaggingWarning { get; set; }
+
     public TeacherProfile Teacher { get; set; } = null!;
 
     public Subject Subject { get; set; } = null!;

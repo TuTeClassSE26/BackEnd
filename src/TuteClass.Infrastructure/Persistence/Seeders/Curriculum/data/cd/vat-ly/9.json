@@ -11,13 +11,16 @@
           "name": "Bài 1: Công và công suất",
           "knowledge": [
             {
-              "name": "Phân tích ví dụ cụ thể để rút ra được công có giá trị bằng lực nhân với quãng đường dịch chuyển theo hướng của lực, công suất là tốc độ thực hiện công."
+              "name": "Phân tích ví dụ cụ thể để rút ra được công có giá trị bằng lực nhân với quãng đường dịch chuyển theo hướng của lực, công suất là tốc độ thực hiện công.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Liệt kê được một số đơn vị thường dùng đo công và công suất."
+              "name": "Liệt kê được một số đơn vị thường dùng đo công và công suất.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tính được công và công suất trong một số trường hợp đơn giản."
+              "name": "Tính được công và công suất trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -25,16 +28,20 @@
           "name": "Bài 2: Cơ năng",
           "knowledge": [
             {
-              "name": "Viết được biểu thức tính động năng của vật."
+              "name": "Viết được biểu thức tính động năng của vật.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Viết được biểu thức tính thế năng của vật ở gần mặt đất."
+              "name": "Viết được biểu thức tính thế năng của vật ở gần mặt đất.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được cơ năng là tổng động năng và thế năng của vật."
+              "name": "Nêu được cơ năng là tổng động năng và thế năng của vật.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng khái niệm cơ năng phân tích được sự chuyển hóa năng lượng trong một số trường hợp đơn giản."
+              "name": "Vận dụng khái niệm cơ năng phân tích được sự chuyển hóa năng lượng trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -42,10 +49,12 @@
           "name": "Bài tập Chủ đề 1",
           "knowledge": [
             {
-              "name": "Hệ thống hóa được các kiến thức cơ bản về năng lượng cơ học: công và công suất, động năng, thế năng, cơ năng."
+              "name": "Hệ thống hóa được các kiến thức cơ bản về năng lượng cơ học: công và công suất, động năng, thế năng, cơ năng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được các trường hợp trong đời sống gắn liền với năng lượng cơ học."
+              "name": "Giải thích được các trường hợp trong đời sống gắn liền với năng lượng cơ học.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -58,22 +67,28 @@
           "name": "Bài 3: Khúc xạ ánh sáng và phản xạ toàn phần",
           "knowledge": [
             {
-              "name": "Thực hiện được thí nghiệm chứng tỏ được khi truyền từ môi trường này sang môi trường khác, tia sáng có thể bị khúc xạ (bị lệch khỏi phương truyền ban đầu)."
+              "name": "Thực hiện được thí nghiệm chứng tỏ được khi truyền từ môi trường này sang môi trường khác, tia sáng có thể bị khúc xạ (bị lệch khỏi phương truyền ban đầu).",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được chiết suất có giá trị bằng tỉ số tốc độ ánh sáng trong không khí (hoặc chân không) với tốc độ ánh sáng trong môi trường."
+              "name": "Nêu được chiết suất có giá trị bằng tỉ số tốc độ ánh sáng trong không khí (hoặc chân không) với tốc độ ánh sáng trong môi trường.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện được thí nghiệm để rút ra và phát biểu được định luật khúc xạ ánh sáng."
+              "name": "Thực hiện được thí nghiệm để rút ra và phát biểu được định luật khúc xạ ánh sáng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng được biểu thức n = sin i sin r trong một số trường hợp đơn giản."
+              "name": "Vận dụng được biểu thức n = sin i sin r trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện thí nghiệm để rút ra được điều kiện xảy ra phản xạ toàn phần và xác định được góc tới hạn."
+              "name": "Thực hiện thí nghiệm để rút ra được điều kiện xảy ra phản xạ toàn phần và xác định được góc tới hạn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức về sự khúc xạ ánh sáng để giải quyết một số hiện tượng đơn giản thường gặp trong thực tế."
+              "name": "Vận dụng kiến thức về sự khúc xạ ánh sáng để giải quyết một số hiện tượng đơn giản thường gặp trong thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -81,22 +96,28 @@
           "name": "Bài 4: Hiện tượng tán sắc ánh sáng. Màu sắc ánh sáng",
           "knowledge": [
             {
-              "name": "Vẽ được sơ đồ đường truyền của tia sáng qua lăng kính."
+              "name": "Vẽ được sơ đồ đường truyền của tia sáng qua lăng kính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện thí nghiệm với lăng kính tạo được quang phổ của ánh sáng trắng qua lăng kính."
+              "name": "Thực hiện thí nghiệm với lăng kính tạo được quang phổ của ánh sáng trắng qua lăng kính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải thích được một cách định tính sự tán sắc ánh sáng mặt trời qua lăng kính."
+              "name": "Giải thích được một cách định tính sự tán sắc ánh sáng mặt trời qua lăng kính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Từ kết quả thí nghiệm truyền ánh sáng qua lăng kính, nêu được khái niệm về ánh sáng màu."
+              "name": "Từ kết quả thí nghiệm truyền ánh sáng qua lăng kính, nêu được khái niệm về ánh sáng màu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được màu sắc của một vật được nhìn thấy phụ thuộc vào màu sắc của ánh sáng bị vật đó hấp thụ và phản xạ."
+              "name": "Nêu được màu sắc của một vật được nhìn thấy phụ thuộc vào màu sắc của ánh sáng bị vật đó hấp thụ và phản xạ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng kiến thức về sự truyền ánh sáng, màu sắc ánh sáng, giải thích được một số hiện tượng đơn giản thường gặp trong thực tế."
+              "name": "Vận dụng kiến thức về sự truyền ánh sáng, màu sắc ánh sáng, giải thích được một số hiện tượng đơn giản thường gặp trong thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -104,13 +125,16 @@
           "name": "Bài 5: Sự khúc xạ ánh sáng qua thấu kính",
           "knowledge": [
             {
-              "name": "Giải thích được nguyên lí hoạt động của thấu kính bằng việc sử dụng sự khúc xạ của một số các lăng kính nhỏ."
+              "name": "Giải thích được nguyên lí hoạt động của thấu kính bằng việc sử dụng sự khúc xạ của một số các lăng kính nhỏ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được các khái niệm: quang tâm, trục chính, tiêu điểm chính và tiêu cự của thấu kính."
+              "name": "Nêu được các khái niệm: quang tâm, trục chính, tiêu điểm chính và tiêu cự của thấu kính.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tiến hành thí nghiệm rút ra được đường đi một số tia sáng qua thấu kính (tia qua quang tâm, tia song song quang trục chính)."
+              "name": "Tiến hành thí nghiệm rút ra được đường đi một số tia sáng qua thấu kính (tia qua quang tâm, tia song song quang trục chính).",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -118,19 +142,24 @@
           "name": "Bài 6: Sự tạo ảnh qua thấu kính. Kính lúp",
           "knowledge": [
             {
-              "name": "Vẽ được ảnh qua thấu kính."
+              "name": "Vẽ được ảnh qua thấu kính.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hiện thí nghiệm khẳng định được: Ảnh thật là ảnh hứng được trên màn; ảnh ảo là ảnh không hứng được trên màn."
+              "name": "Thực hiện thí nghiệm khẳng định được: Ảnh thật là ảnh hứng được trên màn; ảnh ảo là ảnh không hứng được trên màn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vẽ được sơ đồ tỉ lệ để giải các bài tập đơn giản về thấu kính hội tụ."
+              "name": "Vẽ được sơ đồ tỉ lệ để giải các bài tập đơn giản về thấu kính hội tụ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đo được tiêu cự của thấu kính hội tụ bằng dụng cụ thực hành."
+              "name": "Đo được tiêu cự của thấu kính hội tụ bằng dụng cụ thực hành.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Mô tả được cấu tạo và sử dụng được kính lúp."
+              "name": "Mô tả được cấu tạo và sử dụng được kính lúp.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -138,10 +167,12 @@
           "name": "Bài tập Chủ đề 2",
           "knowledge": [
             {
-              "name": "Hệ thống hóa được các kiến thức cơ bản về chủ đề ánh sáng: khúc xạ ánh sáng, tán sắc ánh sáng, màu sắc ánh sáng, sự khúc xạ ánh sáng qua thấu kính, sự tạo ảnh qua thấu kính, kính lúp."
+              "name": "Hệ thống hóa được các kiến thức cơ bản về chủ đề ánh sáng: khúc xạ ánh sáng, tán sắc ánh sáng, màu sắc ánh sáng, sự khúc xạ ánh sáng qua thấu kính, sự tạo ảnh qua thấu kính, kính lúp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải thích được các trường hợp trong đời sống gắn liền với chủ đề ánh sáng"
+              "name": "Giải thích được các trường hợp trong đời sống gắn liền với chủ đề ánh sáng",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -154,16 +185,20 @@
           "name": "Bài 7: Định luật Ohm. Điện trở",
           "knowledge": [
             {
-              "name": "Thực hiện thí nghiệm đơn giản để nêu được điện trở có tác dụng cản trở dòng điện trong mạch."
+              "name": "Thực hiện thí nghiệm đơn giản để nêu được điện trở có tác dụng cản trở dòng điện trong mạch.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thực hiện thí nghiệm để xây dựng được định luật Ohm: cường độ dòng điện đi qua một đoạn dây dẫn tỉ lệ thuận với hiệu điện thế giữa hai đầu đoạn dây và tỉ lệ nghịch với điện trở của nó."
+              "name": "Thực hiện thí nghiệm để xây dựng được định luật Ohm: cường độ dòng điện đi qua một đoạn dây dẫn tỉ lệ thuận với hiệu điện thế giữa hai đầu đoạn dây và tỉ lệ nghịch với điện trở của nó.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được (không yêu cầu thành lập): Công thức tính điện trở của một đoạn dây dẫn (theo độ dài, tiết diện, điện trở suất)."
+              "name": "Nêu được (không yêu cầu thành lập): Công thức tính điện trở của một đoạn dây dẫn (theo độ dài, tiết diện, điện trở suất).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng công thức đã cho để tính được điện trở của một đoạn dây dẫn."
+              "name": "Sử dụng công thức đã cho để tính được điện trở của một đoạn dây dẫn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -171,40 +206,52 @@
           "name": "Bài 8: Đoạn mạch nối tiếp",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực chung:"
+              "name": "1.1. Năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để hiểu về đoạn mạch nối tiếp và cách đo cường độ dòng điện."
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để hiểu về đoạn mạch nối tiếp và cách đo cường độ dòng điện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nă ng lực giao tiếp và hợp tác: Thảo luận nhóm để tìm ra các bước đo cường độ dòng điện trong đoạn mạch nối tiếp."
+              "name": "Nă ng lực giao tiếp và hợp tác: Thảo luận nhóm để tìm ra các bước đo cường độ dòng điện trong đoạn mạch nối tiếp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năn g lực giải quyết vấn đề và sáng tạo : Giải quyết vấn đề trong việc xác định cường độ dòng điện và điện trở tương đương của đoạn mạch nối tiếp."
+              "name": "Năn g lực giải quyết vấn đề và sáng tạo : Giải quyết vấn đề trong việc xác định cường độ dòng điện và điện trở tương đương của đoạn mạch nối tiếp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực đặc thù:"
+              "name": "1.2. Năng lực đặc thù:",
+              "cognitiveLevel": null
             },
             {
-              "name": "N ăng lực nhận biết KHTN:"
+              "name": "N ăng lực nhận biết KHTN:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Lắp được mạch điện và đo được giá trị cường độ dòng điện trong một đoạn mạch điện mắc nối tiếp."
+              "name": "+ Lắp được mạch điện và đo được giá trị cường độ dòng điện trong một đoạn mạch điện mắc nối tiếp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Thực hiện thí nghiệm để rút ra được: Trong đoạn mạch điện mắc nối tiếp, cường độ dòng điện là như nhau tại mọi điểm."
+              "name": "+ Thực hiện thí nghiệm để rút ra được: Trong đoạn mạch điện mắc nối tiếp, cường độ dòng điện là như nhau tại mọi điểm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Nêu được ý nghĩa của cường độ dòng điện trong đoạn mạch nối tiếp."
+              "name": "+ Nêu được ý nghĩa của cường độ dòng điện trong đoạn mạch nối tiếp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Tính được cường độ dòng điện và điện trở tương đương của đoạn mạch nối tiếp trong các trường hợp đơn giản."
+              "name": "+ Tính được cường độ dòng điện và điện trở tương đương của đoạn mạch nối tiếp trong các trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "+ Liệt kê và sử dụng các công thức tính điện trở tương đương của đoạn mạch nối tiếp."
+              "name": "+ Liệt kê và sử dụng các công thức tính điện trở tương đương của đoạn mạch nối tiếp.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -212,29 +259,37 @@
           "name": "Bài 9: Đoạn mạch song song",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu dụng cụ đo và thao tác thực hiện thí nghiệm đoạn mạch mắc song song."
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu dụng cụ đo và thao tác thực hiện thí nghiệm đoạn mạch mắc song song.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập, thảo luận rút ra kết luận."
+              "name": "Năng lực giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập, thảo luận rút ra kết luận.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến đoạn mạch mắc song song."
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến đoạn mạch mắc song song.",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực đặc thù:"
+              "name": "1.2. Năng lực đặc thù:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận biết KHTN: Nhận biếttrong đoạn mạch điện mắc song song, tổng cường độ dòng điện trong các nhánh bằng cường độ dòng điện chạy trong mạch chính."
+              "name": "Năng lực nhận biết KHTN: Nhận biếttrong đoạn mạch điện mắc song song, tổng cường độ dòng điện trong các nhánh bằng cường độ dòng điện chạy trong mạch chính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tìm hiểu tự nhiên: Đề xuất, kiểm tra, dự đoán, thực hiện thí nghiệm để rút ra kết luận trong đoạn mạch điện mắc song song, tổng cường độ dòng điện trong các nhánh bằng cường độ dòng điện chạy trong mạch chính ."
+              "name": "Năng lực tìm hiểu tự nhiên: Đề xuất, kiểm tra, dự đoán, thực hiện thí nghiệm để rút ra kết luận trong đoạn mạch điện mắc song song, tổng cường độ dòng điện trong các nhánh bằng cường độ dòng điện chạy trong mạch chính .",
+              "cognitiveLevel": null
             },
             {
               "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về cường độ dòng điện và điện trở tương đương trong đoạn mạch điện mắc song song. Tính được cường độ dòng điện và điện trở tương đương của đoạn mạch điện một chiều song song trong một số trường hợp…",
-              "requirement": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về cường độ dòng điện và điện trở tương đương trong đoạn mạch điện mắc song song. Tính được cường độ dòng điện và điện trở tương đương của đoạn mạch điện một chiều song song trong một số trường hợp đơn giản."
+              "requirement": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về cường độ dòng điện và điện trở tương đương trong đoạn mạch điện mắc song song. Tính được cường độ dòng điện và điện trở tương đương của đoạn mạch điện một chiều song song trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -242,28 +297,36 @@
           "name": "Bài 10: Năng lượng của dòng điện và công suất điện",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ học tập, phát triển khả năng tư duy độc lập của học tập của HS."
+              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ học tập, phát triển khả năng tư duy độc lập của học tập của HS.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẽ ý tưởng của nội dung học tập."
+              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẽ ý tưởng của nội dung học tập.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến năng lượng điện và công suất điện."
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến năng lượng điện và công suất điện.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "1.2. Năng lực đặc thù:"
+              "name": "1.2. Năng lực đặc thù:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực nhận biết KHTN: Hiểu được dòng điện có năng lượng, công suất điện, công suất định mức của của dụng cụ điện."
+              "name": "Năng lực nhận biết KHTN: Hiểu được dòng điện có năng lượng, công suất điện, công suất định mức của của dụng cụ điện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tìm hiểu tự nhiên: Thảo luận, phân tích thông tin, hình ảnh để hiểu rõ dòng điện có năng lượng, công suất điện."
+              "name": "Năng lực tìm hiểu tự nhiên: Thảo luận, phân tích thông tin, hình ảnh để hiểu rõ dòng điện có năng lượng, công suất điện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về năng lượng của dòng điện, công suất, tính được năng lượng của dòng điện và công suất điện trong mốt số trường hợp đơn giản."
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về năng lượng của dòng điện, công suất, tính được năng lượng của dòng điện và công suất điện trong mốt số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -271,10 +334,12 @@
           "name": "Bài tập Chủ đề 3",
           "knowledge": [
             {
-              "name": "Ôn tập, hệ thống hóa các kiến thức cơ bản trong chủ đề 3 Điện."
+              "name": "Ôn tập, hệ thống hóa các kiến thức cơ bản trong chủ đề 3 Điện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng kiến thức để trả lời các câu hỏi và bài tập liên quan."
+              "name": "Vận dụng kiến thức để trả lời các câu hỏi và bài tập liên quan.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -287,31 +352,40 @@
           "name": "Bài 11: Cảm ứng điện từ. Nguyên tắc tạo ra dòng điện xoay chiều",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực chung:"
+              "name": "1.1. Năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: Tìm hiểu thông tin, đọc sách giáo khoa, quan sát thí nghiệm để tìm hiểu vấn đề về sự xuất hiện dòng điện cảm ứng, dòng điện xoay chiều."
+              "name": "Năng lực tự chủ và tự học: Tìm hiểu thông tin, đọc sách giáo khoa, quan sát thí nghiệm để tìm hiểu vấn đề về sự xuất hiện dòng điện cảm ứng, dòng điện xoay chiều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giáo tiếp và hợp tác: Thảo luận nhóm để thiết kế thí nghiệm, thực hiện thí nghiệm, hợp tác giải quyết vấn đề về về sự xuất hiện dòng điện cảm ứng, dòng điện xoay chiều."
+              "name": "Năng lực giáo tiếp và hợp tác: Thảo luận nhóm để thiết kế thí nghiệm, thực hiện thí nghiệm, hợp tác giải quyết vấn đề về về sự xuất hiện dòng điện cảm ứng, dòng điện xoay chiều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Giải quyết vấn đề về về sự xuất hiện dòng điện cảm ứng, dòng điện xoay chiều."
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Giải quyết vấn đề về về sự xuất hiện dòng điện cảm ứng, dòng điện xoay chiều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực đặc thù:"
+              "name": "1.2. Năng lực đặc thù:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện thí nghiệm để rút ra được: Khi số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín biến thiên thì trong cuộn dây đó xuất hiện dòng điện cảm ứng."
+              "name": "Thực hiện thí nghiệm để rút ra được: Khi số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín biến thiên thì trong cuộn dây đó xuất hiện dòng điện cảm ứng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện thí nghiệm để nêu được nguyên tắc tạo ra dòng điện xoay chiều (dòng điện luân phiên đổi chiều)."
+              "name": "Thực hiện thí nghiệm để nêu được nguyên tắc tạo ra dòng điện xoay chiều (dòng điện luân phiên đổi chiều).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được điều kiện xuất hiện dòng điều kiện dòng điện cảm ứng để giải thích vào chuẩn đoán những dự đoán những trường hợp cụ thể, trong đó xuất hiện hay không xuất hiện dòng điện cảm ứng."
+              "name": "Vận dụng được điều kiện xuất hiện dòng điều kiện dòng điện cảm ứng để giải thích vào chuẩn đoán những dự đoán những trường hợp cụ thể, trong đó xuất hiện hay không xuất hiện dòng điện cảm ứng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -319,10 +393,12 @@
           "name": "Bài 12: Tác dụng của dòng điện xoay chiều",
           "knowledge": [
             {
-              "name": "Nêu được các tác dụng của dòng điện xoay chiều."
+              "name": "Nêu được các tác dụng của dòng điện xoay chiều.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Lấy được ví dụ chứng tỏ dòng điện xoay chiều có tác dụng nhiệt, phát sáng, tác dụng từ, tác dụng sinh lí."
+              "name": "Lấy được ví dụ chứng tỏ dòng điện xoay chiều có tác dụng nhiệt, phát sáng, tác dụng từ, tác dụng sinh lí.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -330,13 +406,16 @@
           "name": "Bài tập Chủ đề 4",
           "knowledge": [
             {
-              "name": "Khắc sâu kiến thức về dòng điện cảm ứng và hiện tượng cảm ứng điện từ."
+              "name": "Khắc sâu kiến thức về dòng điện cảm ứng và hiện tượng cảm ứng điện từ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Khắc sâu các kiến thức về dòng điện xoay chiều: định nghĩa, cách tạo ra dòng điện xoay chiều, các tác dụng của dòng điện xoay chiều."
+              "name": "Khắc sâu các kiến thức về dòng điện xoay chiều: định nghĩa, cách tạo ra dòng điện xoay chiều, các tác dụng của dòng điện xoay chiều.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng các kiến thức đã học để giải được các bài tập đơn giản."
+              "name": "Vận dụng các kiến thức đã học để giải được các bài tập đơn giản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -349,32 +428,41 @@
           "name": "Bài 13: Sử dụng năng lượng",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực chung:"
+              "name": "1.1. Năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Tự học có hướng dẫn của GV để tìm hiểu về vòng năng lượng trên Trái Đất."
+              "name": "Tự chủ và tự học: Tự học có hướng dẫn của GV để tìm hiểu về vòng năng lượng trên Trái Đất.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Tổ chức hoạt động nhóm hiệu quả; Sử dụng ngôn ngữ khoa học để diễn đạt về sự truyền năng lượng giữa các vật và sự chuyển hoá năng lượng giữa các dạng."
+              "name": "Giao tiếp và hợp tác: Tổ chức hoạt động nhóm hiệu quả; Sử dụng ngôn ngữ khoa học để diễn đạt về sự truyền năng lượng giữa các vật và sự chuyển hoá năng lượng giữa các dạng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Dự đoán và đưa ra các kết luận về nguồn gốc và đặc điểm của năng lượng hoá thạch; Vận dụng được các kinh nghiệm và hiểu biết trong cuộc sống hằng ngày để nêu ra các biện pháp tiết kiệm năng lượng."
+              "name": "Giải quyết vấn đề và sáng tạo: Dự đoán và đưa ra các kết luận về nguồn gốc và đặc điểm của năng lượng hoá thạch; Vận dụng được các kinh nghiệm và hiểu biết trong cuộc sống hằng ngày để nêu ra các biện pháp tiết kiệm năng lượng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "1.2. Năng lực đặc thù:"
+              "name": "1.2. Năng lực đặc thù:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức khoa học tự nhiên: Nêu được vòng năng lượng trên Trái Đất ví dụ như: Vòng tuần hoàn của nước, vòng tuần hoàn của Carbon"
+              "name": "Nhận thức khoa học tự nhiên: Nêu được vòng năng lượng trên Trái Đất ví dụ như: Vòng tuần hoàn của nước, vòng tuần hoàn của Carbon",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tìm hiểu tự nhiên: Nêu được các tác hại khi đốt cháy nhiên liệu hoá thạch như: sinh ra các chất độc hại, phát thải khí nhà kính quá mức làm trái đất nóng lên, gây biến đổi khí hậu."
+              "name": "Tìm hiểu tự nhiên: Nêu được các tác hại khi đốt cháy nhiên liệu hoá thạch như: sinh ra các chất độc hại, phát thải khí nhà kính quá mức làm trái đất nóng lên, gây biến đổi khí hậu.",
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học: Lấy được ví dụ chứng tỏ việc đốt cháy nhiên liệu hoá thạch có thể gây ô nhiễm môi trường. Lấy được ví dụ chứng tỏ năng lượng có thể chuyển từ dạng này sang dạng khác, từ vật này sang vật khác; nhận biết được phần năn…",
-              "requirement": "Vận dụng kiến thức, kĩ năng đã học: Lấy được ví dụ chứng tỏ việc đốt cháy nhiên liệu hoá thạch có thể gây ô nhiễm môi trường. Lấy được ví dụ chứng tỏ năng lượng có thể chuyển từ dạng này sang dạng khác, từ vật này sang vật khác; nhận biết được phần năng lượng nào là có ích, phần năng lượng nào là hao phí trong các trường hợp sử dụng năng lượng; đề xuất được biện pháp để tiết kiệm năng lượng trong các hoạt động hằng ngày."
+              "requirement": "Vận dụng kiến thức, kĩ năng đã học: Lấy được ví dụ chứng tỏ việc đốt cháy nhiên liệu hoá thạch có thể gây ô nhiễm môi trường. Lấy được ví dụ chứng tỏ năng lượng có thể chuyển từ dạng này sang dạng khác, từ vật này sang vật khác; nhận biết được phần năng lượng nào là có ích, phần năng lượng nào là hao phí trong các trường hợp sử dụng năng lượng; đề xuất được biện pháp để tiết kiệm năng lượng trong các hoạt động hằng ngày.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -382,13 +470,16 @@
           "name": "Bài 14: Năng lượng tái tạo",
           "knowledge": [
             {
-              "name": "Biết năng lượng tái tạo là năng lượng đến từ các nguồn năng lượng có sẵn trong thiên nhiên, liên tục được bổ sung thông qua các quá trình tự nhiên."
+              "name": "Biết năng lượng tái tạo là năng lượng đến từ các nguồn năng lượng có sẵn trong thiên nhiên, liên tục được bổ sung thông qua các quá trình tự nhiên.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được sơ lược ưu điểm và nhược điểm của một số dạng năng lượng tái tạo."
+              "name": "Nêu được sơ lược ưu điểm và nhược điểm của một số dạng năng lượng tái tạo.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thảo luận để nêu được một số biện pháp sử dụng tiết kiệm, hiệu quả năng lượng bảo vệ môi trường."
+              "name": "Thảo luận để nêu được một số biện pháp sử dụng tiết kiệm, hiệu quả năng lượng bảo vệ môi trường.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -396,31 +487,40 @@
           "name": "Bài tập Chủ đề 5",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực chung:"
+              "name": "1.1. Năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập chủ đề 5: Năng lượng với cuộc sống."
+              "name": "Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập chủ đề 5: Năng lượng với cuộc sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về nội dung năng lượng với cuộc sống."
+              "name": "Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về nội dung năng lượng với cuộc sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí, vận dụng các kiến thức đã học thực hiện mô hình “máy sấy nông sản dùng năng lượng mặt trời”."
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí, vận dụng các kiến thức đã học thực hiện mô hình “máy sấy nông sản dùng năng lượng mặt trời”.",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "1.2. Năng lực đặc thù:"
+              "name": "1.2. Năng lực đặc thù:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận thức khoa học tự nhiên: Hệ thống hoá được kiến thức trọng tâm của chủ đề năng lượng với cuộc sống."
+              "name": "Nhận thức khoa học tự nhiên: Hệ thống hoá được kiến thức trọng tâm của chủ đề năng lượng với cuộc sống.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Tìm hiểu tự nhiên : Sử dụng dữ liệu khoa học về chủ đề năng lượng với cuộc sống."
+              "name": "Tìm hiểu tự nhiên : Sử dụng dữ liệu khoa học về chủ đề năng lượng với cuộc sống.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức tổng hợp và các kĩ năng cơ bản về năng lượng tái tạo vào việc giải các bài tập ôn tập, ứng dụng trong cuộc sống."
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức tổng hợp và các kĩ năng cơ bản về năng lượng tái tạo vào việc giải các bài tập ôn tập, ứng dụng trong cuộc sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

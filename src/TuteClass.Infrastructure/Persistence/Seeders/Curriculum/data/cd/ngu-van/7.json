@@ -11,34 +11,44 @@
           "name": "Kiến thức ngữ văn trang 13, 14",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1]."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2]."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3]."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được ấn tượng chung về văn bản “Người đàn ông cô độc giữa rừng” [4]."
+              "name": "Nêu được ấn tượng chung về văn bản “Người đàn ông cô độc giữa rừng” [4].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức (bối cảnh, nhân vật, ngôi kể và sự thay đổi ngôi kể, ngôn ngữ vùng miền, …) và nội dung (đề tài, chủ đề, ý nghĩa,…) của văn bản “Người đàn ông cô độc giữa rừng” [5]."
+              "name": "Nhận biết được một số yếu tố hình thức (bối cảnh, nhân vật, ngôi kể và sự thay đổi ngôi kể, ngôn ngữ vùng miền, …) và nội dung (đề tài, chủ đề, ý nghĩa,…) của văn bản “Người đàn ông cô độc giữa rừng” [5].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được từ ngữ địa phương, đặc sắc ngôn ngữ vùng miền trong các văn bản đã học được thể hiện trong văn bản “Người đàn ông cô độc giữa rừng” [6]."
+              "name": "Nhận biết được từ ngữ địa phương, đặc sắc ngôn ngữ vùng miền trong các văn bản đã học được thể hiện trong văn bản “Người đàn ông cô độc giữa rừng” [6].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Người đàn ông cô độc giữa rừng” [7]."
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Người đàn ông cô độc giữa rừng” [7].",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -46,34 +56,44 @@
           "name": "Người đàn ông cô độc giữa rừng",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1]."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2]."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3]."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được ấn tượng chung về văn bản “Người đàn ông cô độc giữa rừng” [4]."
+              "name": "Nêu được ấn tượng chung về văn bản “Người đàn ông cô độc giữa rừng” [4].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức (bối cảnh, nhân vật, ngôi kể và sự thay đổi ngôi kể, ngôn ngữ vùng miền, …) và nội dung (đề tài, chủ đề, ý nghĩa,…) của văn bản “Người đàn ông cô độc giữa rừng” [5]."
+              "name": "Nhận biết được một số yếu tố hình thức (bối cảnh, nhân vật, ngôi kể và sự thay đổi ngôi kể, ngôn ngữ vùng miền, …) và nội dung (đề tài, chủ đề, ý nghĩa,…) của văn bản “Người đàn ông cô độc giữa rừng” [5].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được từ ngữ địa phương, đặc sắc ngôn ngữ vùng miền trong các văn bản đã học được thể hiện trong văn bản “Người đàn ông cô độc giữa rừng”[6]."
+              "name": "Nhận biết được từ ngữ địa phương, đặc sắc ngôn ngữ vùng miền trong các văn bản đã học được thể hiện trong văn bản “Người đàn ông cô độc giữa rừng”[6].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Người đàn ông cô độc giữa rừng”[7]."
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Người đàn ông cô độc giữa rừng”[7].",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -81,31 +101,40 @@
           "name": "Buổi học cuối cùng",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm"
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà"
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản"
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được ấn tượng chung về văn bản “ Buổi học cuối cùng”"
+              "name": "Nêu được ấn tượng chung về văn bản “ Buổi học cuối cùng”",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức (bối cảnh, nhân vật, ngôi kể và sự thay đổi ngôi kể, ngôn ngữ vùng miền, …) và nội dung (đề tài, chủ đề, ý nghĩa,…) của văn bản"
+              "name": "Nhận biết được một số yếu tố hình thức (bối cảnh, nhân vật, ngôi kể và sự thay đổi ngôi kể, ngôn ngữ vùng miền, …) và nội dung (đề tài, chủ đề, ý nghĩa,…) của văn bản",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản"
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -113,7 +142,8 @@
           "name": "Thực hành tiếng Việt trang 26",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 26."
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 26.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -121,13 +151,16 @@
           "name": "Dọc đường xứ Nghệ",
           "knowledge": [
             {
-              "name": "+ Tri thức về thể loại tiểu thuyết lịch sử ( bối cảnh, đề tài, nhân vật, các sự kiện…); nội dung, ý nghĩa và một số chi tiết nghệ thuật tiêu biểu trong văn bản."
+              "name": "+ Tri thức về thể loại tiểu thuyết lịch sử ( bối cảnh, đề tài, nhân vật, các sự kiện…); nội dung, ý nghĩa và một số chi tiết nghệ thuật tiêu biểu trong văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Bối cảnh xã hội Việt Nam những năm đầu thế kỉ XX và gia cảnh thuở nhỏ của Bác Hồ."
+              "name": "+ Bối cảnh xã hội Việt Nam những năm đầu thế kỉ XX và gia cảnh thuở nhỏ của Bác Hồ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Tấm lòng của nhà văn đối với lãnh tụ và đất nước."
+              "name": "+ Tấm lòng của nhà văn đối với lãnh tụ và đất nước.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -135,16 +168,20 @@
           "name": "Viết bài văn kể lại một sự việc có thật liên quan đến nhân vật hoặc sự kiện lịch sử",
           "knowledge": [
             {
-              "name": "Xác định đối tượng biểu cảm."
+              "name": "Xác định đối tượng biểu cảm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các bước chuẩn bị trước khi viết bài văn biểu cảm về một con người hoặc sự việc."
+              "name": "Các bước chuẩn bị trước khi viết bài văn biểu cảm về một con người hoặc sự việc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Viết bài văn biểu cảm về một con người hoặc sự việc."
+              "name": "Viết bài văn biểu cảm về một con người hoặc sự việc.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày cảm xúc, tình cảm về một con người hoặc sự việc."
+              "name": "Trình bày cảm xúc, tình cảm về một con người hoặc sự việc.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -152,40 +189,52 @@
           "name": "Trình bày ý kiến về một vấn đề trong đời sống",
           "knowledge": [
             {
-              "name": "Mẹ (Đỗ Trung Lai)"
+              "name": "Mẹ (Đỗ Trung Lai)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ông đồ (Vũ Đình Liên)"
+              "name": "Ông đồ (Vũ Đình Liên)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -193,40 +242,52 @@
           "name": "Tự đánh giá: Bố của Xi-mông",
           "knowledge": [
             {
-              "name": "Mẹ (Đỗ Trung Lai)"
+              "name": "Mẹ (Đỗ Trung Lai)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ông đồ (Vũ Đình Liên)"
+              "name": "Ông đồ (Vũ Đình Liên)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng việt trang 48"
+              "name": "Thực hành tiếng việt trang 48",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -234,40 +295,52 @@
           "name": "Hướng dẫn tự học trang 42",
           "knowledge": [
             {
-              "name": "Mẹ (Đỗ Trung Lai)"
+              "name": "Mẹ (Đỗ Trung Lai)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ông đồ (Vũ Đình Liên)"
+              "name": "Ông đồ (Vũ Đình Liên)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng việt trang 48"
+              "name": "Thực hành tiếng việt trang 48",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành đọc hiểu: Tiếng gà trưa (Xuân Quỳnh)"
+              "name": "Thực hành đọc hiểu: Tiếng gà trưa (Xuân Quỳnh)",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -280,13 +353,16 @@
           "name": "Kiến thức ngữ văn trang 43",
           "knowledge": [
             {
-              "name": "Nhận biết chủ đề của bài học"
+              "name": "Nhận biết chủ đề của bài học",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giới thiệu thể thơ bốn chữ, năm chữ"
+              "name": "Giới thiệu thể thơ bốn chữ, năm chữ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện được thể thơ, phân tích được cách ngắt nhịp, gieo vần, biết cách đọc thơ bốn chữ, năm chữ."
+              "name": "Nhận diện được thể thơ, phân tích được cách ngắt nhịp, gieo vần, biết cách đọc thơ bốn chữ, năm chữ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -294,16 +370,20 @@
           "name": "Mẹ (Đỗ Trung Lai)",
           "knowledge": [
             {
-              "name": "Vài nét chung về nhà thơ Đỗ Trung Lai."
+              "name": "Vài nét chung về nhà thơ Đỗ Trung Lai.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Một số yếu tố hình thức (về vần, nhịp, dòng và khổ thơ), nội dung (đề tài, chủ đề, cảm xúc, ý nghĩa,…) của bài thơ bốn chữ."
+              "name": "Một số yếu tố hình thức (về vần, nhịp, dòng và khổ thơ), nội dung (đề tài, chủ đề, cảm xúc, ý nghĩa,…) của bài thơ bốn chữ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nội dung bài thơ : thể hiện sự vất vả của người mẹ, tình yêu thương chân thành của người con dành cho mẹ và sự đau đớn, buồn tủi khi quỹ thời gian của mẹ không còn nhiều, dường như ngày con xa mẹ đang đến gần."
+              "name": "Nội dung bài thơ : thể hiện sự vất vả của người mẹ, tình yêu thương chân thành của người con dành cho mẹ và sự đau đớn, buồn tủi khi quỹ thời gian của mẹ không còn nhiều, dường như ngày con xa mẹ đang đến gần.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đặc điểm, tác dụng của biện pháp tu từ ẩn dụ."
+              "name": "Đặc điểm, tác dụng của biện pháp tu từ ẩn dụ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -311,28 +391,36 @@
           "name": "Ông đồ (Vũ Đình Liên)",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà.- Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà.- Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được tác phẩm thơ lãng mạn."
+              "name": "Nhận biết được tác phẩm thơ lãng mạn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Đọc diễn cảm tác phẩm thơ hiện đại viết theo bút pháp lãng mạn ."
+              "name": "Đọc diễn cảm tác phẩm thơ hiện đại viết theo bút pháp lãng mạn .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phân tích được những chi tiết nghệ thuật tiêu biểu trong tác phẩm."
+              "name": "Phân tích được những chi tiết nghệ thuật tiêu biểu trong tác phẩm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -340,7 +428,8 @@
           "name": "Thực hành tiếng việt trang 48",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng việt trang 48."
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng việt trang 48.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -348,13 +437,16 @@
           "name": "Thực hành đọc hiểu: Tiếng gà trưa (Xuân Quỳnh)",
           "knowledge": [
             {
-              "name": "Biết về tác giả Xuân Quỳnh."
+              "name": "Biết về tác giả Xuân Quỳnh.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Cơ sở của lòng yêu nước, sức mạnh của người cuộc sống trong cuộc kháng chiến chống Mĩ: những kỉ niệm tuổi thơ trong sáng, sâu nặng tình nghĩa."
+              "name": "Cơ sở của lòng yêu nước, sức mạnh của người cuộc sống trong cuộc kháng chiến chống Mĩ: những kỉ niệm tuổi thơ trong sáng, sâu nặng tình nghĩa.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nắm được nghệ thuật sử dụng điệp từ, điệp ngữ điệp câu trong bài thơ."
+              "name": "Nắm được nghệ thuật sử dụng điệp từ, điệp ngữ điệp câu trong bài thơ.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -362,40 +454,52 @@
           "name": "Viết tập làm thơ bốn chữ, năm chữ",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -403,40 +507,52 @@
           "name": "Viết đoạn văn ghi lại cảm xúc sau khi đọc một bài thơ bốn chữ, năm chữ",
           "knowledge": [
             {
-              "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)"
+              "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -444,22 +560,28 @@
           "name": "Nói và nghe: Trao đổi về một vấn đề",
           "knowledge": [
             {
-              "name": "Trao đổi về một vấn đề trong tác phẩm văn học"
+              "name": "Trao đổi về một vấn đề trong tác phẩm văn học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Xác định được thể thơ 4 chữ, 5 chữ."
+              "name": "Xác định được thể thơ 4 chữ, 5 chữ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "2, Về năng lực:"
+              "name": "2, Về năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết lập ý và trình bày một vấn đề bằng lời văn nói của bản thân"
+              "name": "Biết lập ý và trình bày một vấn đề bằng lời văn nói của bản thân",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết kết hợp ngôn ngữ nói với điệu bộ, cử chỉ, nét mặt (ngôn ngữ hình thể)"
+              "name": "Biết kết hợp ngôn ngữ nói với điệu bộ, cử chỉ, nét mặt (ngôn ngữ hình thể)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách nói và nghe phù hợp với nội dung bài trình bày."
+              "name": "Biết cách nói và nghe phù hợp với nội dung bài trình bày.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -467,40 +589,52 @@
           "name": "Tự đánh giá: Một mình trong mưa",
           "knowledge": [
             {
-              "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)"
+              "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chất làm gỉ (Rây Brét-bơ-ry)"
+              "name": "Chất làm gỉ (Rây Brét-bơ-ry)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng việt trang 69"
+              "name": "Thực hành tiếng việt trang 69",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -508,40 +642,52 @@
           "name": "Hướng dẫn tự học 57",
           "knowledge": [
             {
-              "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)"
+              "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chất làm gỉ (Rây Brét-bơ-ry)"
+              "name": "Chất làm gỉ (Rây Brét-bơ-ry)",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng việt trang 69"
+              "name": "Thực hành tiếng việt trang 69",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành đọc hiểu: Nhật trình Sol 6 (Trích tiểu thuyết Người về từ Sao Hỏa)"
+              "name": "Thực hành đọc hiểu: Nhật trình Sol 6 (Trích tiểu thuyết Người về từ Sao Hỏa)",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -554,16 +700,20 @@
           "name": "Kiến thức ngữ văn trang 58, 59",
           "knowledge": [
             {
-              "name": "Nhận biết chủ đề của bài học"
+              "name": "Nhận biết chủ đề của bài học",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giới thiệu thể loại truyện khoa học viễn tưởng"
+              "name": "Giới thiệu thể loại truyện khoa học viễn tưởng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện được ngôi kể, nhân vật, không gian, thời gian trong truyện"
+              "name": "Nhận diện được ngôi kể, nhân vật, không gian, thời gian trong truyện",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được khái niệm về số từ, phó từ, biết xác định số từ phó từ trong ngữ cảnh cụ thể."
+              "name": "Nắm được khái niệm về số từ, phó từ, biết xác định số từ phó từ trong ngữ cảnh cụ thể.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -571,34 +721,44 @@
           "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)",
           "knowledge": [
             {
-              "name": "1. Về năng lực:"
+              "name": "1. Về năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "a. Năng lực chung"
+              "name": "a. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "b. Năng lực đặc thù"
+              "name": "b. Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết cách đọc hiểu một văn bản khoa học viễn tưởng."
+              "name": "Biết cách đọc hiểu một văn bản khoa học viễn tưởng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được ngôi kể trong văn bản."
+              "name": "Xác định được ngôi kể trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được đề tài, sự kiện,tình huống và nhân vật, bối cảnh truyện."
+              "name": "Phân tích được đề tài, sự kiện,tình huống và nhân vật, bối cảnh truyện.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết trình bày suy nghĩ, cảm nhận của bản thân về giá trị nội dung và nghệ thuật của văn bản."
+              "name": "Biết trình bày suy nghĩ, cảm nhận của bản thân về giá trị nội dung và nghệ thuật của văn bản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -606,19 +766,24 @@
           "name": "Chất làm gỉ (Rây Brét-bơ-ry)",
           "knowledge": [
             {
-              "name": "1. Về năng lực:"
+              "name": "1. Về năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết cách đọc hiểu một văn bản khoa học viễn tưởng."
+              "name": "Biết cách đọc hiểu một văn bản khoa học viễn tưởng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Xác định được ngôi kể trong văn bản."
+              "name": "Xác định được ngôi kể trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích được đề tài, sự kiện,tình huống và nhân vật, bối cảnh truyện."
+              "name": "Phân tích được đề tài, sự kiện,tình huống và nhân vật, bối cảnh truyện.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết trình bày suy nghĩ, cảm nhận của bản thân về giá trị nội dung và nghệ thuật của văn bản."
+              "name": "Biết trình bày suy nghĩ, cảm nhận của bản thân về giá trị nội dung và nghệ thuật của văn bản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -626,28 +791,36 @@
           "name": "Thực hành tiếng việt trang 69",
           "knowledge": [
             {
-              "name": "1. Về năng lực:"
+              "name": "1. Về năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc suy ngẫm và chuẩn bị bài ở nhà."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc suy ngẫm và chuẩn bị bài ở nhà.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động vận dụng kiến thức đã học vào giao tiếp."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động vận dụng kiến thức đã học vào giao tiếp.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù:"
+              "name": "Năng lực đặc thù:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận diện được số từ, phó từ trong câu."
+              "name": "Nhận diện được số từ, phó từ trong câu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết vận dụng số từ và phó từ trong đọc, viết, nói và nghe."
+              "name": "Biết vận dụng số từ và phó từ trong đọc, viết, nói và nghe.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -655,40 +828,52 @@
           "name": "Thực hành đọc hiểu: Nhật trình Sol 6 (Trích tiểu thuyết Người về từ Sao Hỏa)",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -696,40 +881,52 @@
           "name": "Viết bài văn biểu cảm về một con người hoặc sự việc",
           "knowledge": [
             {
-              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”"
+              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -737,40 +934,52 @@
           "name": "Nói và nghe: Thảo luận nhóm về một vấn đề",
           "knowledge": [
             {
-              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”"
+              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vẻ đẹp của bài thơ Tiếng gà trưa"
+              "name": "Vẻ đẹp của bài thơ Tiếng gà trưa",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -778,40 +987,52 @@
           "name": "Tự đánh giá: Một trăm dặm dưới mặt đất",
           "knowledge": [
             {
-              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”"
+              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vẻ đẹp của bài thơ Tiếng gà trưa"
+              "name": "Vẻ đẹp của bài thơ Tiếng gà trưa",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 90"
+              "name": "Thực hành tiếng Việt trang 90",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -819,40 +1040,52 @@
           "name": "Hướng dẫn tự học trang 82",
           "knowledge": [
             {
-              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”"
+              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vẻ đẹp của bài thơ Tiếng gà trưa"
+              "name": "Vẻ đẹp của bài thơ Tiếng gà trưa",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 90"
+              "name": "Thực hành tiếng Việt trang 90",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành đọc hiểu: Sức hấp dẫn của tác phẩm \"Hai vạn dặm dưới đáy biển\""
+              "name": "Thực hành đọc hiểu: Sức hấp dẫn của tác phẩm \"Hai vạn dặm dưới đáy biển\"",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -865,13 +1098,16 @@
           "name": "Kiến thức ngữ văn trang 83",
           "knowledge": [
             {
-              "name": "Nhận biết chủ đề của bài học"
+              "name": "Nhận biết chủ đề của bài học",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được đặc điểm hình thức của văn bản nghị luận văn học, mối quan hệ giữa đặc điểm với mục đích của bài nghị luận."
+              "name": "Nhận biết được đặc điểm hình thức của văn bản nghị luận văn học, mối quan hệ giữa đặc điểm với mục đích của bài nghị luận.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng kiến thức, kĩ năng mở rộng thành phần chính của câu bằng cụm chủ vị vào đọc hiểu, viết, nói và nghe có hiệu quả."
+              "name": "Vận dụng kiến thức, kĩ năng mở rộng thành phần chính của câu bằng cụm chủ vị vào đọc hiểu, viết, nói và nghe có hiệu quả.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -879,7 +1115,8 @@
           "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Thiên nhiên và con người trong truyện “Đất rừng phương Nam”."
+              "name": "Ôn tập và vận dụng nội dung: Thiên nhiên và con người trong truyện “Đất rừng phương Nam”.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -887,7 +1124,8 @@
           "name": "Vẻ đẹp của bài thơ Tiếng gà trưa",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Vẻ đẹp của bài thơ Tiếng gà trưa."
+              "name": "Ôn tập và vận dụng nội dung: Vẻ đẹp của bài thơ Tiếng gà trưa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -895,34 +1133,44 @@
           "name": "Thực hành tiếng Việt trang 90",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm ."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được các cách thực hiện mở rộng thành phần chính của câu (chủ ngữ, vị ngữ)"
+              "name": "Nhận biết được các cách thực hiện mở rộng thành phần chính của câu (chủ ngữ, vị ngữ)",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Dùng cụm chủ vị bổ sung cho từ làm chủ ngữ"
+              "name": "+ Dùng cụm chủ vị bổ sung cho từ làm chủ ngữ",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Dùng cụm chủ vị trực tiếp cấu tạo chủ ngữ"
+              "name": "+ Dùng cụm chủ vị trực tiếp cấu tạo chủ ngữ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Rèn luyện được kĩ năng nói, viết, đặt câu có mở rộng thành phần chính của câu bằng cụm chủ vị"
+              "name": "Rèn luyện được kĩ năng nói, viết, đặt câu có mở rộng thành phần chính của câu bằng cụm chủ vị",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -930,40 +1178,52 @@
           "name": "Thực hành đọc hiểu: Sức hấp dẫn của tác phẩm \"Hai vạn dặm dưới đáy biển\"",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -971,40 +1231,52 @@
           "name": "Viết bài văn phân tích đặc điểm nhân vật",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1012,40 +1284,52 @@
           "name": "Nói và nghe: Thảo luận nhóm về một vấn đề",
           "knowledge": [
             {
-              "name": "Hội thi thổi cơm"
+              "name": "Hội thi thổi cơm",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1053,40 +1337,52 @@
           "name": "Tự đánh giá: Về bài thơ Ông đồ của Vũ Đình Liên",
           "knowledge": [
             {
-              "name": "Hội thi thổi cơm"
+              "name": "Hội thi thổi cơm",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 108, 109"
+              "name": "Thực hành tiếng Việt trang 108, 109",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1094,40 +1390,52 @@
           "name": "Hướng dẫn tự học trang 101",
           "knowledge": [
             {
-              "name": "Hội thi thổi cơm"
+              "name": "Hội thi thổi cơm",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 108, 109"
+              "name": "Thực hành tiếng Việt trang 108, 109",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành đọc hiểu: Những nét đặc sắc trên “đất vật” Bắc Giang"
+              "name": "Thực hành đọc hiểu: Những nét đặc sắc trên “đất vật” Bắc Giang",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1140,13 +1448,16 @@
           "name": "Kiến thức ngữ văn trang 102",
           "knowledge": [
             {
-              "name": "Đặc điểm văn bản giới thiệu một quy tắc hay luật lệ trong trò chơi hay hoạt động;"
+              "name": "Đặc điểm văn bản giới thiệu một quy tắc hay luật lệ trong trò chơi hay hoạt động;",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mối quan hệ giữa đặc điểm văn bản với mục đích của nó; vai trò các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+              "name": "Mối quan hệ giữa đặc điểm văn bản với mục đích của nó; vai trò các chi tiết trong việc thể hiện thông tin cơ bản của văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức (đặc điểm, cách triển khai,...), nội dung (đề tài, chủ đề, ý nghĩa....) của văn bản giới thiệu quy tắc luật lệ của một hoạt động hay trò chơi."
+              "name": "Nhận biết được một số yếu tố hình thức (đặc điểm, cách triển khai,...), nội dung (đề tài, chủ đề, ý nghĩa....) của văn bản giới thiệu quy tắc luật lệ của một hoạt động hay trò chơi.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1154,13 +1465,16 @@
           "name": "Ca Huế",
           "knowledge": [
             {
-              "name": "Đặc điểm văn bản giới thiệu một quy tắc hay luật lệ trong trò chơi hay hoạt động;"
+              "name": "Đặc điểm văn bản giới thiệu một quy tắc hay luật lệ trong trò chơi hay hoạt động;",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mối quan hệ giữa đặc điểm văn bản với mục đích của nó; vai trò các chi tiết trong việc thể hiện thông tin cơ bản của văn bản."
+              "name": "Mối quan hệ giữa đặc điểm văn bản với mục đích của nó; vai trò các chi tiết trong việc thể hiện thông tin cơ bản của văn bản.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức (đặc điểm, cách triển khai,...), nội dung (đề tài, chủ đề, ý nghĩa....) của văn bản giới thiệu quy tắc luật lệ của một hoạt động hay trò chơi."
+              "name": "Nhận biết được một số yếu tố hình thức (đặc điểm, cách triển khai,...), nội dung (đề tài, chủ đề, ý nghĩa....) của văn bản giới thiệu quy tắc luật lệ của một hoạt động hay trò chơi.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1168,31 +1482,40 @@
           "name": "Hội thi thổi cơm",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1]."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2]."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3]."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức (cách trình bày, cách triển khai thông tin,...), nội dung (đế tài, chủ đề, ý nghĩa,...) của văn bản giới thiệu quy tắc, luật lệ của một hoạt động hay trò chơi. [4]."
+              "name": "Nhận biết được một số yếu tố hình thức (cách trình bày, cách triển khai thông tin,...), nội dung (đế tài, chủ đề, ý nghĩa,...) của văn bản giới thiệu quy tắc, luật lệ của một hoạt động hay trò chơi. [4].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được quy tắc, luật lệ của Hội thi thổi cơm ở một số địa phương, thấy được sự phong phú đa dạng trong cách tổ chức hội thi thổi cơm [5]."
+              "name": "Biết được quy tắc, luật lệ của Hội thi thổi cơm ở một số địa phương, thấy được sự phong phú đa dạng trong cách tổ chức hội thi thổi cơm [5].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết giới thiệu, thuyết minh, giải thích quy tắc, luật lệ của một hoạt động hay trò chơi cả trong viết, nói và nghe. [6]."
+              "name": "Biết giới thiệu, thuyết minh, giải thích quy tắc, luật lệ của một hoạt động hay trò chơi cả trong viết, nói và nghe. [6].",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1200,10 +1523,12 @@
           "name": "Thực hành tiếng Việt trang 108, 109",
           "knowledge": [
             {
-              "name": "+ Tri thức được kiến thức về mở rộng trạng ngữ."
+              "name": "+ Tri thức được kiến thức về mở rộng trạng ngữ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Các trường hợp mở rộng trạng ngữ."
+              "name": "+ Các trường hợp mở rộng trạng ngữ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1211,10 +1536,12 @@
           "name": "Thực hành đọc hiểu: Những nét đặc sắc trên “đất vật” Bắc Giang",
           "knowledge": [
             {
-              "name": "Nhận biết được một số yếu tố hình thức (đặc điểm, cách triển khai…), nội dung (đề tài, chủ đề, ý nghĩa…) của văn bản giới thiệu quy tắc, luật lệ của một hoạt động hay trò chơi."
+              "name": "Nhận biết được một số yếu tố hình thức (đặc điểm, cách triển khai…), nội dung (đề tài, chủ đề, ý nghĩa…) của văn bản giới thiệu quy tắc, luật lệ của một hoạt động hay trò chơi.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu ý nghĩa của hoạt động đó."
+              "name": "Hiểu ý nghĩa của hoạt động đó.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1222,7 +1549,8 @@
           "name": "Viết bài văn thuyết minh về quy tắc luật lệ trong một hoạt động hay trò chơi",
           "knowledge": [
             {
-              "name": "Nắm được mục đích, yêu cầu và bước đầu biết viết bài văn thuyết minh về quy tắc, luật lệ trong một hoạt động hay trò chơi"
+              "name": "Nắm được mục đích, yêu cầu và bước đầu biết viết bài văn thuyết minh về quy tắc, luật lệ trong một hoạt động hay trò chơi",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1230,10 +1558,12 @@
           "name": "Nói và nghe: Giải thích quy tắc, luật lệ của một hoạt động hay trò chơi",
           "knowledge": [
             {
-              "name": "Thuyết minh về hoạt động hay trò chơi. Giải thích quy tắc, luật lệ của một hoạt động hay trò chơi mà các thành viên tham gia cần tuân thủ."
+              "name": "Thuyết minh về hoạt động hay trò chơi. Giải thích quy tắc, luật lệ của một hoạt động hay trò chơi mà các thành viên tham gia cần tuân thủ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS có kiến thức về hoạt động hay trò chơi gắn với cuộc sống thực tiễn."
+              "name": "HS có kiến thức về hoạt động hay trò chơi gắn với cuộc sống thực tiễn.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1241,40 +1571,52 @@
           "name": "Tự đánh giá: Trò chơi dân gian của người Khmer Nam Bộ",
           "knowledge": [
             {
-              "name": "Ếch ngồi đáy giếng"
+              "name": "Ếch ngồi đáy giếng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đẽo cày giữa đường"
+              "name": "Đẽo cày giữa đường",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1282,40 +1624,52 @@
           "name": "Hướng dẫn tự học trang 118",
           "knowledge": [
             {
-              "name": "Ếch ngồi đáy giếng"
+              "name": "Ếch ngồi đáy giếng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đẽo cày giữa đường"
+              "name": "Đẽo cày giữa đường",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tục ngữ về thiên nhiên, lao động và con người, xã hội"
+              "name": "Tục ngữ về thiên nhiên, lao động và con người, xã hội",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1323,10 +1677,12 @@
           "name": "Ôn tập và tự đánh giá cuối học kì 1",
           "knowledge": [
             {
-              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì I, gồm kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn học."
+              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì I, gồm kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập, giúp HS tự đánh giá kết quả học tập cuối kì I."
+              "name": "Nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập, giúp HS tự đánh giá kết quả học tập cuối kì I.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -1339,25 +1695,32 @@
           "name": "Kiến thức ngữ văn trang 3, 4",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức (chi tiết, cốt truyện, nhân vật, vần, nhịp, hình ảnh, ...); nội dung (đề tài, chủ đề, ý nghĩa, bài học, ... của truyện ngụ ngôn."
+              "name": "Nhận biết được một số yếu tố hình thức (chi tiết, cốt truyện, nhân vật, vần, nhịp, hình ảnh, ...); nội dung (đề tài, chủ đề, ý nghĩa, bài học, ... của truyện ngụ ngôn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1365,25 +1728,32 @@
           "name": "Ếch ngồi đáy giếng",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức (chi tiết, cốt truyện, nhân vật, vần, nhịp, hình ảnh, ...); nội dung (đề tài, chủ đề, ý nghĩa, bài học, ... của truyện ngụ ngôn."
+              "name": "Nhận biết được một số yếu tố hình thức (chi tiết, cốt truyện, nhân vật, vần, nhịp, hình ảnh, ...); nội dung (đề tài, chủ đề, ý nghĩa, bài học, ... của truyện ngụ ngôn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1391,7 +1761,8 @@
           "name": "Đẽo cày giữa đường",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Đẽo cày giữa đường."
+              "name": "Ôn tập và vận dụng nội dung: Đẽo cày giữa đường.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1399,13 +1770,16 @@
           "name": "Tục ngữ về thiên nhiên, lao động và con người, xã hội",
           "knowledge": [
             {
-              "name": "Khái niệm tục ngữ."
+              "name": "Khái niệm tục ngữ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nội dung tư tưởng, ý nghĩa triết lí và hình thức nghệ thuật của những câu tục ngữ trong bài học."
+              "name": "Nội dung tư tưởng, ý nghĩa triết lí và hình thức nghệ thuật của những câu tục ngữ trong bài học.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sưu tầm một số câu tục ngữ về con người, xã hội."
+              "name": "Sưu tầm một số câu tục ngữ về con người, xã hội.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1413,7 +1787,8 @@
           "name": "Thực hành tiếng việt trang 9, 10",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng việt trang 9, 10."
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng việt trang 9, 10.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1421,16 +1796,20 @@
           "name": "Bụng và Răng Miệng, Tay, Chân",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức và nội dung của truyện ngụ ngôn"
+              "name": "Nhận biết được một số yếu tố hình thức và nội dung của truyện ngụ ngôn",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "2 . Về phẩm chất :"
+              "name": "2 . Về phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Có quan niệm sống đúng đắn và ứng xử nhân văn; khiêm tốn và ham học hỏi; tự tin, dám chịu trách nhiệm"
+              "name": "Có quan niệm sống đúng đắn và ứng xử nhân văn; khiêm tốn và ham học hỏi; tự tin, dám chịu trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1438,19 +1817,24 @@
           "name": "Thực hành đọc hiểu: Tục ngữ về thiên nhiên, lao động và con người, xã hội",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được một số yếu tố hình thức và nội dung của tục ngữ"
+              "name": "Nhận biết được một số yếu tố hình thức và nội dung của tục ngữ",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết vận dụng tục ngữ trong đời sống"
+              "name": "Biết vận dụng tục ngữ trong đời sống",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "2 . Về phẩm chất :"
+              "name": "2 . Về phẩm chất :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Có quan niệm sống đúng đắn và ứng xử nhân văn; khiêm tốn và ham học hỏi; tự tin, dám chịu trách nhiệm"
+              "name": "Có quan niệm sống đúng đắn và ứng xử nhân văn; khiêm tốn và ham học hỏi; tự tin, dám chịu trách nhiệm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1458,10 +1842,12 @@
           "name": "Viết bài văn phân tích đặc điểm nhân vật",
           "knowledge": [
             {
-              "name": "Nhận diện được kiểu bài nghị luận phân tích đặc điểm nhân vật trong tác phẩm văn học."
+              "name": "Nhận diện được kiểu bài nghị luận phân tích đặc điểm nhân vật trong tác phẩm văn học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm được các bước viết bài văn phân tích đặc điểm nhân vật trong tác phẩm văn học."
+              "name": "Nắm được các bước viết bài văn phân tích đặc điểm nhân vật trong tác phẩm văn học.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1469,7 +1855,8 @@
           "name": "Nói và nghe: Kể lại một truyện ngụ ngôn",
           "knowledge": [
             {
-              "name": "HS nhận biết được yêu cầu, mục đích của bài nói và nghe: Kể lại một truyện ngụ ngôn"
+              "name": "HS nhận biết được yêu cầu, mục đích của bài nói và nghe: Kể lại một truyện ngụ ngôn",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1477,40 +1864,52 @@
           "name": "Tự đánh giá: Thầy bói xem voi",
           "knowledge": [
             {
-              "name": "Những cánh buồm"
+              "name": "Những cánh buồm",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mây và sóng"
+              "name": "Mây và sóng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1518,40 +1917,52 @@
           "name": "Tự đánh giá: Tục ngữ",
           "knowledge": [
             {
-              "name": "Những cánh buồm"
+              "name": "Những cánh buồm",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mây và sóng"
+              "name": "Mây và sóng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng việt trang 26"
+              "name": "Thực hành tiếng việt trang 26",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1559,40 +1970,52 @@
           "name": "Hướng dẫn tự học trang 20",
           "knowledge": [
             {
-              "name": "Những cánh buồm"
+              "name": "Những cánh buồm",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mây và sóng"
+              "name": "Mây và sóng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng việt trang 26"
+              "name": "Thực hành tiếng việt trang 26",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành đọc hiểu: Mẹ và quả"
+              "name": "Thực hành đọc hiểu: Mẹ và quả",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1605,37 +2028,48 @@
           "name": "Kiến thức ngữ văn trang 21, 22",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1]."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2]."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3]."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được ấn tượng chung về văn bản “Những cánh buồm” [4]."
+              "name": "Nêu được ấn tượng chung về văn bản “Những cánh buồm” [4].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được nét độc đáo về hình thức (từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ,...) và nội dung (đề tài, chủ đề, tình cảm, cảm xúc,...) của bài thơ [5]."
+              "name": "Nhận biết được nét độc đáo về hình thức (từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ,...) và nội dung (đề tài, chủ đề, tình cảm, cảm xúc,...) của bài thơ [5].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và nêu được tác dụng của một số biện pháp tu từ có trong văn bản; công dụng của dấu chấm lửng; ngữ cảnh và nghĩa của từ trong ngữ cảnh. [6]."
+              "name": "Nhận biết và nêu được tác dụng của một số biện pháp tu từ có trong văn bản; công dụng của dấu chấm lửng; ngữ cảnh và nghĩa của từ trong ngữ cảnh. [6].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Những cánh buồm” [7]."
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Những cánh buồm” [7].",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Suy ngẫm về ước mơ của bản thân và những việc làm để thực hiện ước mơ [8]."
+              "name": "Suy ngẫm về ước mơ của bản thân và những việc làm để thực hiện ước mơ [8].",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1643,37 +2077,48 @@
           "name": "Những cánh buồm",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1]."
+              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2]."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà [2].",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3]."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nêu được ấn tượng chung về văn bản “Những cánh buồm” [4]."
+              "name": "Nêu được ấn tượng chung về văn bản “Những cánh buồm” [4].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được nét độc đáo về hình thức (từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ,...) và nội dung (đề tài, chủ đề, tình cảm, cảm xúc,...) của bài thơ [5]."
+              "name": "Nhận biết được nét độc đáo về hình thức (từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ,...) và nội dung (đề tài, chủ đề, tình cảm, cảm xúc,...) của bài thơ [5].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và nêu được tác dụng của một số biện pháp tu từ có trong văn bản; công dụng của dấu chấm lửng; ngữ cảnh và nghĩa của từ trong ngữ cảnh. [6]."
+              "name": "Nhận biết và nêu được tác dụng của một số biện pháp tu từ có trong văn bản; công dụng của dấu chấm lửng; ngữ cảnh và nghĩa của từ trong ngữ cảnh. [6].",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Những cánh buồm” [7]."
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Những cánh buồm” [7].",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Suy ngẫm về ước mơ của bản thân và những việc làm để thực hiện ước mơ [8]."
+              "name": "Suy ngẫm về ước mơ của bản thân và những việc làm để thực hiện ước mơ [8].",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1681,40 +2126,52 @@
           "name": "Mây và sóng",
           "knowledge": [
             {
-              "name": "1. Về năng lực"
+              "name": "1. Về năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực chung"
+              "name": "Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giao tiếp và hợp tác trong làm việc nhómvà trình bày sản phẩm nhóm."
+              "name": "Giao tiếp và hợp tác trong làm việc nhómvà trình bày sản phẩm nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà."
+              "name": "Phát triển khả năng tự chủ, tự học qua việc đọc và hoàn thiện phiếu học tập ở nhà.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản."
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực đặc thù"
+              "name": "Năng lực đặc thù",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cảm nhận tình yêu thương của nhà thơ dành cho trẻ em, tình mẫu tử thiêng liêng"
+              "name": "Cảm nhận tình yêu thương của nhà thơ dành cho trẻ em, tình mẫu tử thiêng liêng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được đặc điểm một bài thơ văn xuôi: không quy định số lượng tiếng trong một dòng thơ, số dòng trong bài, cũng như không yêu cầu có vần, nhịp."
+              "name": "Nhận biết được đặc điểm một bài thơ văn xuôi: không quy định số lượng tiếng trong một dòng thơ, số dòng trong bài, cũng như không yêu cầu có vần, nhịp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và bước đầu nhận xét được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, biện pháp tu từ."
+              "name": "Nhận biết và bước đầu nhận xét được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và nêu được tác dụng của yếu tố tự sự và miêu tả trong thơ."
+              "name": "Nhận biết và nêu được tác dụng của yếu tố tự sự và miêu tả trong thơ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được đoạn văn cảm nhận về bài thơ hoặc một vấn đề trong bài thơ."
+              "name": "Viết được đoạn văn cảm nhận về bài thơ hoặc một vấn đề trong bài thơ.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "3 . Phẩm chất"
+              "name": "3 . Phẩm chất",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1722,13 +2179,16 @@
           "name": "Thực hành tiếng việt trang 26",
           "knowledge": [
             {
-              "name": "Khái niệm và các yếu tố của ngữ cảnh trong hoạt động giao tiếp."
+              "name": "Khái niệm và các yếu tố của ngữ cảnh trong hoạt động giao tiếp.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vai trò của ngữ cảnh đối với việc xác định nghĩa của từ ngữ."
+              "name": "Vai trò của ngữ cảnh đối với việc xác định nghĩa của từ ngữ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Công dụng của dấu chấm lửng"
+              "name": "Công dụng của dấu chấm lửng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1736,40 +2196,52 @@
           "name": "Thực hành đọc hiểu: Mẹ và quả",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1777,40 +2249,52 @@
           "name": "Viết đoạn văn ghi lại cảm xúc",
           "knowledge": [
             {
-              "name": "Tinh thần yêu nước của nhân dân ta"
+              "name": "Tinh thần yêu nước của nhân dân ta",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1818,40 +2302,52 @@
           "name": "Nói và nghe: Trao đổi về một vấn đề",
           "knowledge": [
             {
-              "name": "Tinh thần yêu nước của nhân dân ta"
+              "name": "Tinh thần yêu nước của nhân dân ta",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đức tính giản dị của Bác Hồ"
+              "name": "Đức tính giản dị của Bác Hồ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1859,40 +2355,52 @@
           "name": "Tự đánh giá: Rồi ngày mai con đi",
           "knowledge": [
             {
-              "name": "Tinh thần yêu nước của nhân dân ta"
+              "name": "Tinh thần yêu nước của nhân dân ta",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đức tính giản dị của Bác Hồ"
+              "name": "Đức tính giản dị của Bác Hồ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng việt trang 42"
+              "name": "Thực hành tiếng việt trang 42",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1900,40 +2408,52 @@
           "name": "Hướng dẫn tự học trang 35",
           "knowledge": [
             {
-              "name": "Tinh thần yêu nước của nhân dân ta"
+              "name": "Tinh thần yêu nước của nhân dân ta",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đức tính giản dị của Bác Hồ"
+              "name": "Đức tính giản dị của Bác Hồ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng việt trang 42"
+              "name": "Thực hành tiếng việt trang 42",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành đọc hiểu: Tượng đài vĩ đại nhất"
+              "name": "Thực hành đọc hiểu: Tượng đài vĩ đại nhất",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -1946,10 +2466,12 @@
           "name": "Kiến thức ngữ văn trang 36, 37",
           "knowledge": [
             {
-              "name": "Nhận biết được đặc điểm của văn bản nghị luận xã hội: mục đích và nội dung chính; ý kiến, lí lẽ, bằng chứng và mối quan hệ của chúng."
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận xã hội: mục đích và nội dung chính; ý kiến, lí lẽ, bằng chứng và mối quan hệ của chúng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được kiến thức về liên kết, mạch lạc của văn bản vào đọc hiểu, viết, nói và nghe có hiệu quả."
+              "name": "Vận dụng được kiến thức về liên kết, mạch lạc của văn bản vào đọc hiểu, viết, nói và nghe có hiệu quả.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1957,14 +2479,17 @@
           "name": "Tinh thần yêu nước của nhân dân ta",
           "knowledge": [
             {
-              "name": "Nhận biết được đặc điểm của văn nghị luận xã hội; Mục đích và nội dung chính; ý kiến, lí lẽ bằng chứng và mối quan hệ của chúng."
+              "name": "Nhận biết được đặc điểm của văn nghị luận xã hội; Mục đích và nội dung chính; ý kiến, lí lẽ bằng chứng và mối quan hệ của chúng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Văn nghị luận xã hội được viết ra nhằm thuyết phục người đọc, người nghe về một tư tưởng, quan điểm nào đó, hướng tới giải quyết những vấn đề đặt ra trong đời sống."
+              "name": "+ Văn nghị luận xã hội được viết ra nhằm thuyết phục người đọc, người nghe về một tư tưởng, quan điểm nào đó, hướng tới giải quyết những vấn đề đặt ra trong đời sống.",
+              "cognitiveLevel": null
             },
             {
               "name": "+ Để khẳng định lòng yêu nước của nhân dân ta là một truyền thống lâu đời, quí báu của dân tộc, Chủ tịch Hồ Chí Minh đã triển khai nội dung bằng các lí lẽ và dẫn chứng cụ thể từ các cuộc đấu tranh chống ngoại xâm trước đây đến cuộc chiến chống thực dân…",
-              "requirement": "+ Để khẳng định lòng yêu nước của nhân dân ta là một truyền thống lâu đời, quí báu của dân tộc, Chủ tịch Hồ Chí Minh đã triển khai nội dung bằng các lí lẽ và dẫn chứng cụ thể từ các cuộc đấu tranh chống ngoại xâm trước đây đến cuộc chiến chống thực dân Pháp với những biểu hiện yêu nước ở mọi lứa tuổi, mọi tầng lớp nhân dân, mọi vùng miền … Những lí lẽ và dẫn chứng xác đáng ấy đã thuyết phục người đọc, người nghe một cách thấm thía và sâu sắc."
+              "requirement": "+ Để khẳng định lòng yêu nước của nhân dân ta là một truyền thống lâu đời, quí báu của dân tộc, Chủ tịch Hồ Chí Minh đã triển khai nội dung bằng các lí lẽ và dẫn chứng cụ thể từ các cuộc đấu tranh chống ngoại xâm trước đây đến cuộc chiến chống thực dân Pháp với những biểu hiện yêu nước ở mọi lứa tuổi, mọi tầng lớp nhân dân, mọi vùng miền … Những lí lẽ và dẫn chứng xác đáng ấy đã thuyết phục người đọc, người nghe một cách thấm thía và sâu sắc.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -1972,7 +2497,8 @@
           "name": "Đức tính giản dị của Bác Hồ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Đức tính giản dị của Bác Hồ."
+              "name": "Ôn tập và vận dụng nội dung: Đức tính giản dị của Bác Hồ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1980,28 +2506,36 @@
           "name": "Thực hành tiếng việt trang 42",
           "knowledge": [
             {
-              "name": "1. Năng lực:"
+              "name": "1. Năng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực riêng."
+              "name": "Năng lực riêng.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhận biết được các khái niệm liên kết và mạch lạc trong văn bản."
+              "name": "Nhận biết được các khái niệm liên kết và mạch lạc trong văn bản.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Vận dụng được kiến thức về liên kết, mạch lạc của văn bản trong đọc, viết, nói và nghe."
+              "name": "Vận dụng được kiến thức về liên kết, mạch lạc của văn bản trong đọc, viết, nói và nghe.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Năng lực chung :"
+              "name": "Năng lực chung :",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Phát triển năng lực tự học và tự chủ thông qua tìm kiếm tư liệu"
+              "name": "+ Phát triển năng lực tự học và tự chủ thông qua tìm kiếm tư liệu",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực giải quyết vấn đề và sáng tạo thông qua tìm kiếm thông tin, giải quyết các nhiệm vụ học tập"
+              "name": "+ Năng lực giải quyết vấn đề và sáng tạo thông qua tìm kiếm thông tin, giải quyết các nhiệm vụ học tập",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Năng lực giao tiếp và hợp tác thông qua chia sẻ, làm việc nhóm"
+              "name": "+ Năng lực giao tiếp và hợp tác thông qua chia sẻ, làm việc nhóm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2009,40 +2543,52 @@
           "name": "Thực hành đọc hiểu: Tượng đài vĩ đại nhất",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2050,40 +2596,52 @@
           "name": "Viết bài văn nghị luận về một vấn đề trong đời sống",
           "knowledge": [
             {
-              "name": "Cây tre Việt Nam"
+              "name": "Cây tre Việt Nam",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2091,37 +2649,48 @@
           "name": "Nói và nghe: Thảo luận nhóm về một vấn đề trong đời sống",
           "knowledge": [
             {
-              "name": "HS nắm vững những yêu cầu khi trình bày ý kiến về một vấn đề bằng ngôn ngữ nói (nêu lên những suy nghĩ, nhận xét, đưa ra lí lẽ và những bằng chứng cụ thể để làm sáng tỏ cho ý kiến của mình.)"
+              "name": "HS nắm vững những yêu cầu khi trình bày ý kiến về một vấn đề bằng ngôn ngữ nói (nêu lên những suy nghĩ, nhận xét, đưa ra lí lẽ và những bằng chứng cụ thể để làm sáng tỏ cho ý kiến của mình.)",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Củng cố kiến thức về các vấn đề có liên quan đến nội dung nói."
+              "name": "Củng cố kiến thức về các vấn đề có liên quan đến nội dung nói.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biếttìm ý, lập dàn ý, cách trình bày ý kiến về một vấn đề xã hội (hoặc văn học), để thông qua đó tập nói năng một cách mạnh dạn, tự nhiên, trôi chảy."
+              "name": "Biếttìm ý, lập dàn ý, cách trình bày ý kiến về một vấn đề xã hội (hoặc văn học), để thông qua đó tập nói năng một cách mạnh dạn, tự nhiên, trôi chảy.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nắm bắt được những thông tin bài nói của các bạn, có thể đưa ra được những nhận xét, góp ý cho bạn."
+              "name": "Nắm bắt được những thông tin bài nói của các bạn, có thể đưa ra được những nhận xét, góp ý cho bạn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "2 . Năng lực"
+              "name": "2 . Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác."
+              "name": "Năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo, năng lực giao tiếp và hợp tác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực sử dụng ngôn ngữ: tạo điều kiện để HS thể hiện tư tưởng của mình một cách trung thực nhất, tự nhiên nhất. Tôn trọng những ý kiến, cách nhìn nhận, quan điểm của cá nhân người học về các vấn đề được đặt ra."
+              "name": "Năng lực sử dụng ngôn ngữ: tạo điều kiện để HS thể hiện tư tưởng của mình một cách trung thực nhất, tự nhiên nhất. Tôn trọng những ý kiến, cách nhìn nhận, quan điểm của cá nhân người học về các vấn đề được đặt ra.",
+              "cognitiveLevel": null
             },
             {
-              "name": "3 . Phẩm chất"
+              "name": "3 . Phẩm chất",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhân ái: Qua tiết luyện nói và nghe, HS biết đoàn kết, nhận xét đánh giá theo hướng khích lệ, động viên."
+              "name": "Nhân ái: Qua tiết luyện nói và nghe, HS biết đoàn kết, nhận xét đánh giá theo hướng khích lệ, động viên.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Chăm học, chăm làm: HS có ý thức vận dụng bài học vào các tình huống, hoàn cảnh thực tế đời sống của bản thân."
+              "name": "Chăm học, chăm làm: HS có ý thức vận dụng bài học vào các tình huống, hoàn cảnh thực tế đời sống của bản thân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trách nhiệm: Trong việc chuẩn bị nội dung tiết nói và nghe một cách tích cực và trách nhiệm với hành vi của bản thân trong cuộc sống."
+              "name": "Trách nhiệm: Trong việc chuẩn bị nội dung tiết nói và nghe một cách tích cực và trách nhiệm với hành vi của bản thân trong cuộc sống.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2129,40 +2698,52 @@
           "name": "Tự đánh giá: Sự giàu đẹp của Tiếng Việt",
           "knowledge": [
             {
-              "name": "Cây tre Việt Nam"
+              "name": "Cây tre Việt Nam",
+              "cognitiveLevel": null
             },
             {
-              "name": "Người ngồi đợi trước hiên nhà"
+              "name": "Người ngồi đợi trước hiên nhà",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 62"
+              "name": "Thực hành tiếng Việt trang 62",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2170,40 +2751,52 @@
           "name": "Hướng dẫn tự học trang 52",
           "knowledge": [
             {
-              "name": "Cây tre Việt Nam"
+              "name": "Cây tre Việt Nam",
+              "cognitiveLevel": null
             },
             {
-              "name": "Người ngồi đợi trước hiên nhà"
+              "name": "Người ngồi đợi trước hiên nhà",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 62"
+              "name": "Thực hành tiếng Việt trang 62",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành đọc hiểu: Trưa tha hương"
+              "name": "Thực hành đọc hiểu: Trưa tha hương",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -2216,19 +2809,24 @@
           "name": "Kiến thức ngữ văn trang 53",
           "knowledge": [
             {
-              "name": "Nhận biết được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ…), nội dung (đề tài, chủ đề và ý nghĩa) của tùy bút và tản văn."
+              "name": "Nhận biết được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ…), nội dung (đề tài, chủ đề và ý nghĩa) của tùy bút và tản văn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Sử dụng đúng một số yếu tố Hán Việt thông dụng."
+              "name": "Sử dụng đúng một số yếu tố Hán Việt thông dụng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết viết bài văn biểu cảm về một con người hoặc sự việc."
+              "name": "Biết viết bài văn biểu cảm về một con người hoặc sự việc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết trao đổi, thảo luận về một vấn đề."
+              "name": "Biết trao đổi, thảo luận về một vấn đề.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Yêu quý, trân trọng truyền thống, cảnh vật và con người của quê hương, đất nước."
+              "name": "Yêu quý, trân trọng truyền thống, cảnh vật và con người của quê hương, đất nước.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2237,13 +2835,16 @@
           "knowledge": [
             {
               "name": "Nắm được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,...) và nội dung (đề tài, chủ đề, ý nghĩa,...) của văn bản văn bản “Cây tre Việt Nam”,của tuỳ bút và tản văn; kết hợp ôn lại các đặc điểm của tác phẩm kí nói chung như: ngôi kể, tính…",
-              "requirement": "Nắm được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,...) và nội dung (đề tài, chủ đề, ý nghĩa,...) của văn bản văn bản “Cây tre Việt Nam”,của tuỳ bút và tản văn; kết hợp ôn lại các đặc điểm của tác phẩm kí nói chung như: ngôi kể, tính xác thực của sự việc được kể, hình thức ghi chép,..."
+              "requirement": "Nắm được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,...) và nội dung (đề tài, chủ đề, ý nghĩa,...) của văn bản văn bản “Cây tre Việt Nam”,của tuỳ bút và tản văn; kết hợp ôn lại các đặc điểm của tác phẩm kí nói chung như: ngôi kể, tính xác thực của sự việc được kể, hình thức ghi chép,...",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết và phân tích được ý nghĩa của các sự việc, chi tiết được chọn lọc ghi chép trong đoạn trích; nêu được mối quan hệ giữa các sự việc, chi tiết với suy nghĩ, cảm xúc của tác giả trong văn bản “Cây tre Việt Nam”."
+              "name": "Nhận biết và phân tích được ý nghĩa của các sự việc, chi tiết được chọn lọc ghi chép trong đoạn trích; nêu được mối quan hệ giữa các sự việc, chi tiết với suy nghĩ, cảm xúc của tác giả trong văn bản “Cây tre Việt Nam”.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Cây tre Việt Nam”."
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Cây tre Việt Nam”.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2252,10 +2853,12 @@
           "knowledge": [
             {
               "name": "HS nhận biết được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,…), nội dung (đề tài, chủ đề và ý nghĩa) của tản văn; kết hợp ôn lại các đặc điểm của các tác phẩm kí nói chung như: ngôi kể, tính xác thực của sự việc được kể, hình thức ghi…",
-              "requirement": "HS nhận biết được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,…), nội dung (đề tài, chủ đề và ý nghĩa) của tản văn; kết hợp ôn lại các đặc điểm của các tác phẩm kí nói chung như: ngôi kể, tính xác thực của sự việc được kể, hình thức ghi chép."
+              "requirement": "HS nhận biết được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,…), nội dung (đề tài, chủ đề và ý nghĩa) của tản văn; kết hợp ôn lại các đặc điểm của các tác phẩm kí nói chung như: ngôi kể, tính xác thực của sự việc được kể, hình thức ghi chép.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS phân tích được ý nghĩa của các sự việc, chi tiết được chọn lọc ghi chép trong đoạn trích; nêu được mối quan hệ giữa các sự việc, chi tiết với suy nghĩ, cảm xúc của tác giả."
+              "name": "HS phân tích được ý nghĩa của các sự việc, chi tiết được chọn lọc ghi chép trong đoạn trích; nêu được mối quan hệ giữa các sự việc, chi tiết với suy nghĩ, cảm xúc của tác giả.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2263,10 +2866,12 @@
           "name": "Thực hành tiếng Việt trang 62",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:"
+              "name": "1. Mức độ/ yêu cầu cần đạt:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng được những hiểu biết về từ Hán Việt thông dụng vào đọc, viết, nói và nghe."
+              "name": "Vận dụng được những hiểu biết về từ Hán Việt thông dụng vào đọc, viết, nói và nghe.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2274,40 +2879,52 @@
           "name": "Thực hành đọc hiểu: Trưa tha hương",
           "knowledge": [
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Liên hệ Bản quyền"
+              "name": "Liên hệ Bản quyền",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2315,40 +2932,52 @@
           "name": "Viết bài văn biểu cảm về con người hoặc sự việc",
           "knowledge": [
             {
-              "name": "Ghe xuồng Nam Bộ"
+              "name": "Ghe xuồng Nam Bộ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách đổi trả khóa học"
+              "name": "Chính sách đổi trả khóa học",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách hủy khóa học"
+              "name": "Chính sách hủy khóa học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2356,40 +2985,52 @@
           "name": "Nói và nghe: Trao đổi về một vấn đề",
           "knowledge": [
             {
-              "name": "HS phân biệt được văn viết với văn nói chú ý đến các yếu tố phi ngôn ngữ (phong cách, giọng điệu, cử chỉ, nét mặt, ánh mắt…)."
+              "name": "HS phân biệt được văn viết với văn nói chú ý đến các yếu tố phi ngôn ngữ (phong cách, giọng điệu, cử chỉ, nét mặt, ánh mắt…).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Biết lựa chọn vấn đề cần thảo luận."
+              "name": "Biết lựa chọn vấn đề cần thảo luận.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tìm hiểu thu thập thông tin về vấn đề cần thảo luận."
+              "name": "Tìm hiểu thu thập thông tin về vấn đề cần thảo luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Biết cách nói và nghe phù hợp với đặc trưng của kiểu bài văn nghị luận."
+              "name": "Biết cách nói và nghe phù hợp với đặc trưng của kiểu bài văn nghị luận.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "2 . Về n ăng lực:"
+              "name": "2 . Về n ăng lực:",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS nhận biết được yêu cầu mục đích của bài nói; tiếp tục rèn luyện và phát triển kĩ năng nói và nghe trao đổi ý kiến về một vấn đề."
+              "name": "HS nhận biết được yêu cầu mục đích của bài nói; tiếp tục rèn luyện và phát triển kĩ năng nói và nghe trao đổi ý kiến về một vấn đề.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS có khả năng nắm bắt được thông tin bài nói của người khác."
+              "name": "HS có khả năng nắm bắt được thông tin bài nói của người khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "HS biết trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt."
+              "name": "HS biết trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "HS tự tin trình bày sản phẩm trước tập thể lớp, biết kết hợp ngôn ngữ nói với điệu bộ, cử chỉ, nét mặt (ngôn ngữ hình thể)."
+              "name": "HS tự tin trình bày sản phẩm trước tập thể lớp, biết kết hợp ngôn ngữ nói với điệu bộ, cử chỉ, nét mặt (ngôn ngữ hình thể).",
+              "cognitiveLevel": null
             },
             {
-              "name": "3 . Về p hẩm chất:"
+              "name": "3 . Về p hẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chăm chỉ : HS có ý thức vận dụng bài học vào các tình huống, hoàn cảnh thực tế đời sống của bản thân."
+              "name": "Chăm chỉ : HS có ý thức vận dụng bài học vào các tình huống, hoàn cảnh thực tế đời sống của bản thân.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Trách nhiệm: Làm chủ được bản thân trong quá trình học tập, có ý thức vận dụng kiến thức vào giao tiếp và tạo lập văn bản."
+              "name": "Trách nhiệm: Làm chủ được bản thân trong quá trình học tập, có ý thức vận dụng kiến thức vào giao tiếp và tạo lập văn bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2397,40 +3038,52 @@
           "name": "Tự đánh giá: Tiếng chim trong thành phố",
           "knowledge": [
             {
-              "name": "Ghe xuồng Nam Bộ"
+              "name": "Ghe xuồng Nam Bộ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng kiểm soát phương tiện giao thông"
+              "name": "Tổng kiểm soát phương tiện giao thông",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 82"
+              "name": "Thực hành tiếng Việt trang 82",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hình thức thanh toán"
+              "name": "Hình thức thanh toán",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2438,40 +3091,52 @@
           "name": "Hướng dẫn tự học trang 74",
           "knowledge": [
             {
-              "name": "Ghe xuồng Nam Bộ"
+              "name": "Ghe xuồng Nam Bộ",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng kiểm soát phương tiện giao thông"
+              "name": "Tổng kiểm soát phương tiện giao thông",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hành tiếng Việt trang 82"
+              "name": "Thực hành tiếng Việt trang 82",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành đọc hiểu: Phương tiện vận chuyển của các dân tộc thiểu số Việt Nam ngày xưa"
+              "name": "Thực hành đọc hiểu: Phương tiện vận chuyển của các dân tộc thiểu số Việt Nam ngày xưa",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/"
+              "name": "Bộ giáo án, bài giảng powerpoint, đề thi file word có đáp án 2026 tại https://tailieugiaovien.com.vn/",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hỗ trợ zalo: VietJack Official"
+              "name": "Hỗ trợ zalo: VietJack Official",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85"
+              "name": "Tổng đài hỗ trợ đăng ký: 084 283 45 85",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free"
+              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
+              "cognitiveLevel": null
             },
             {
-              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn."
+              "name": "Loạt bài Giáo án Văn 7 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Văn 7 chuẩn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK"
+              "name": "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ GIÁO DỤC VIETJACK",
+              "cognitiveLevel": null
             },
             {
-              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội."
+              "name": "Số giấy chứng nhận đăng ký kinh doanh: 0108307822, ngày cấp: 04/06/2018, nơi cấp: Sở Kế hoạch và Đầu tư thành phố Hà Nội.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chính sách bảo mật"
+              "name": "Chính sách bảo mật",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -2484,13 +3149,16 @@
           "name": "Kiến thức ngữ văn trang 75",
           "knowledge": [
             {
-              "name": "Hệ thống kiến thức về văn bản thông tin, làm cơ sở để đọc hiểu các văn bản cùng thể loại."
+              "name": "Hệ thống kiến thức về văn bản thông tin, làm cơ sở để đọc hiểu các văn bản cùng thể loại.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm được các đặc điểm của phương tiện giao thông đặc trưng của vùng sông nước Nam Bộ."
+              "name": "Nắm được các đặc điểm của phương tiện giao thông đặc trưng của vùng sông nước Nam Bộ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được ý nghĩa và giá trị của đối tượng được đề cập trong văn bản thông tin."
+              "name": "Hiểu được ý nghĩa và giá trị của đối tượng được đề cập trong văn bản thông tin.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2498,13 +3166,16 @@
           "name": "Ghe xuồng Nam Bộ",
           "knowledge": [
             {
-              "name": "Hệ thống kiến thức về văn bản thông tin, làm cơ sở để đọc hiểu các văn bản cùng thể loại."
+              "name": "Hệ thống kiến thức về văn bản thông tin, làm cơ sở để đọc hiểu các văn bản cùng thể loại.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm được các đặc điểm của phương tiện giao thông đặc trưng của vùng sông nước Nam Bộ."
+              "name": "Nắm được các đặc điểm của phương tiện giao thông đặc trưng của vùng sông nước Nam Bộ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu được ý nghĩa và giá trị của đối tượng được đề cập trong văn bản thông tin."
+              "name": "Hiểu được ý nghĩa và giá trị của đối tượng được đề cập trong văn bản thông tin.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2512,13 +3183,16 @@
           "name": "Tổng kiểm soát phương tiện giao thông",
           "knowledge": [
             {
-              "name": "Học sinh biết được tình hình giao thông và các vi phạm của người tham gia giao thông ở nước ta trong thời gian gần đây."
+              "name": "Học sinh biết được tình hình giao thông và các vi phạm của người tham gia giao thông ở nước ta trong thời gian gần đây.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nguyên nhân của các vi phạm và bài học rút ra khi tham gia giao thông."
+              "name": "Hiểu nguyên nhân của các vi phạm và bài học rút ra khi tham gia giao thông.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết được cách thể hiện văn bản thông tin dưới dạng đồ họa thông tin: cách trình bày, lựa chọn hình ảnh, sa pô; cách đọc một đồ họa thông tin."
+              "name": "Biết được cách thể hiện văn bản thông tin dưới dạng đồ họa thông tin: cách trình bày, lựa chọn hình ảnh, sa pô; cách đọc một đồ họa thông tin.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -2526,16 +3200,20 @@
           "name": "Thực hành tiếng Việt trang 82",
           "knowledge": [
             {
-              "name": "Học sinh biết được:"
+              "name": "Học sinh biết được:",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Khái niệm của thuật ngữ."
+              "name": "Khái niệm của thuật ngữ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Những đặc điểm của thuật ngữ."
+              "name": "Những đặc điểm của thuật ngữ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ý nghĩa của thuật ngữ trong từ điển."
+              "name": "Ý nghĩa của thuật ngữ trong từ điển.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2543,13 +3221,16 @@
           "name": "Thực hành đọc hiểu: Phương tiện vận chuyển của các dân tộc thiểu số Việt Nam ngày xưa",
           "knowledge": [
             {
-              "name": "Học sinh biết được các phương tiện vận chuyển của các dân tộc thiểu số Việt Nam ngày xưa. Khám phá thêm các phương tiện vận chuyển được các dân tộc thiểu số Việt Nam sử dụng trong cuộc sống ngày nay."
+              "name": "Học sinh biết được các phương tiện vận chuyển của các dân tộc thiểu số Việt Nam ngày xưa. Khám phá thêm các phương tiện vận chuyển được các dân tộc thiểu số Việt Nam sử dụng trong cuộc sống ngày nay.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được các dân tộc thiểu số trên đất nước ta."
+              "name": "Biết được các dân tộc thiểu số trên đất nước ta.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết cách thể hiện văn bản thông tin dưới dạng một sơ đồ tư duy."
+              "name": "Biết cách thể hiện văn bản thông tin dưới dạng một sơ đồ tư duy.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2557,7 +3238,8 @@
           "name": "Tóm tắt văn bản theo yêu cầu khác nhau về độ dài",
           "knowledge": [
             {
-              "name": "Nắm được mục đích, yêu cầu và cách thức tóm tắt văn bản theo yêu cầu khác nhau về độ dài."
+              "name": "Nắm được mục đích, yêu cầu và cách thức tóm tắt văn bản theo yêu cầu khác nhau về độ dài.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -2565,13 +3247,16 @@
           "name": "Viết bản tường trình",
           "knowledge": [
             {
-              "name": "Học sinh nhận biết về đặc điểm, cách làm văn bản tường trình."
+              "name": "Học sinh nhận biết về đặc điểm, cách làm văn bản tường trình.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hệ thống kiến thức về văn bản tường trình"
+              "name": "Hệ thống kiến thức về văn bản tường trình",
+              "cognitiveLevel": null
             },
             {
-              "name": "Mục đích và quy cách làm một văn bản tường trình"
+              "name": "Mục đích và quy cách làm một văn bản tường trình",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -2579,13 +3264,16 @@
           "name": "Nói và nghe: Nghe và tóm tắt ý chính của bài nói",
           "knowledge": [
             {
-              "name": "Học sinh biết được tình hình giao thông và các vi phạm của người tham gia giao thông ở nước ta trong thời gian gần đây."
+              "name": "Học sinh biết được tình hình giao thông và các vi phạm của người tham gia giao thông ở nước ta trong thời gian gần đây.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nguyên nhân của các vi phạm và bài học rút ra khi tham gia giao thông."
+              "name": "Hiểu nguyên nhân của các vi phạm và bài học rút ra khi tham gia giao thông.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết được cách thể hiện văn bản thông tin dưới dạng đồ họa thông tin: cách trình bày, lựa chọn hình ảnh, sa pô; cách đọc một đồ họa thông tin."
+              "name": "Biết được cách thể hiện văn bản thông tin dưới dạng đồ họa thông tin: cách trình bày, lựa chọn hình ảnh, sa pô; cách đọc một đồ họa thông tin.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -2593,7 +3281,8 @@
           "name": "Tự đánh giá: Một số phương tiện giao thông của tương lai",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Một số phương tiện giao thông của tương lai."
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Một số phương tiện giao thông của tương lai.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2601,7 +3290,8 @@
           "name": "Hướng dẫn tự học trang 94",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 94."
+              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 94.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

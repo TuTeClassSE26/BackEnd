@@ -11,7 +11,8 @@
           "name": "Bài 1: Tôi là học sinh lớp 2",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Tôi là học sinh lớp 2."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Tôi là học sinh lớp 2.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: Ngày hôm qua đâu rồi?",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Ngày hôm qua đâu rồi?."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Ngày hôm qua đâu rồi?.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -32,7 +34,8 @@
           "name": "Bài 3: Niềm vui của Bi và Bống",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Niềm vui của Bi và Bống."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Niềm vui của Bi và Bống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -40,7 +43,8 @@
           "name": "Bài 4: Làm việc thật là vui",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Làm việc thật là vui."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Làm việc thật là vui.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -53,7 +57,8 @@
           "name": "Bài 5: Em có xinh không ?",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 5: Em có xinh không ?."
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Em có xinh không ?.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -61,7 +66,8 @@
           "name": "Bài 6: Một giờ học",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 6: Một giờ học."
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Một giờ học.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -74,22 +80,28 @@
           "name": "Bài 7: Cây xấu hổ",
           "knowledge": [
             {
-              "name": "Kiến thức, kĩ năng"
+              "name": "Kiến thức, kĩ năng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc đúng các tiếng trong bài. Biết cách đọc đúng lời người kể chuyện trong bài Cây xấu hổ với ngữ điệu phù hợp."
+              "name": "Đọc đúng các tiếng trong bài. Biết cách đọc đúng lời người kể chuyện trong bài Cây xấu hổ với ngữ điệu phù hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: nhận biết được đặc điểm của cây xấu hổ qua bài đọc và tranh minh hoạ, nhận biết được các nhân vật, sự việc và các diễn biến trong câu chuyện"
+              "name": "Hiểu nội dung bài: nhận biết được đặc điểm của cây xấu hổ qua bài đọc và tranh minh hoạ, nhận biết được các nhân vật, sự việc và các diễn biến trong câu chuyện",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển năng lực và phẩm chất"
+              "name": "Phát triển năng lực và phẩm chất",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giúp hình thành và phát triển năng lực văn học: nhận biết các nhân vật, sự việc và diễn biến trong chuyện."
+              "name": "Giúp hình thành và phát triển năng lực văn học: nhận biết các nhân vật, sự việc và diễn biến trong chuyện.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Có tinh thần hợp tác làm việc nhóm, có sự tự tin vào chính mình."
+              "name": "Có tinh thần hợp tác làm việc nhóm, có sự tự tin vào chính mình.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -97,22 +109,28 @@
           "name": "Bài 8: Cầu thủ dự bị",
           "knowledge": [
             {
-              "name": "Kiến thức, kĩ năng"
+              "name": "Kiến thức, kĩ năng",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc đúng rõ ràng câu chuyện Cầu thủ dự bị. Phân biệt lời người kể chuyện với lời của các nhân vật"
+              "name": "Đọc đúng rõ ràng câu chuyện Cầu thủ dự bị. Phân biệt lời người kể chuyện với lời của các nhân vật",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trả lời được các câu hỏi của bài."
+              "name": "Trả lời được các câu hỏi của bài.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu nội dung bài: Nhờ kiên trì tập luyện gấu con từ chỗ đá bóng chưa giỏi chỉ được làm cầu thủ dự bị, đã đá bóng giỏi và trở thành cầu thủ chính thức"
+              "name": "Hiểu nội dung bài: Nhờ kiên trì tập luyện gấu con từ chỗ đá bóng chưa giỏi chỉ được làm cầu thủ dự bị, đã đá bóng giỏi và trở thành cầu thủ chính thức",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển năng lực và phẩm chất"
+              "name": "Phát triển năng lực và phẩm chất",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giúp hình thành và phát triển năng lực văn học: phát triển vốn từ chỉ sự vật(dụng cụ thể thao) tên gọi các trò chơi dân gian, đặt câu nêu hoạt động."
+              "name": "Giúp hình thành và phát triển năng lực văn học: phát triển vốn từ chỉ sự vật(dụng cụ thể thao) tên gọi các trò chơi dân gian, đặt câu nêu hoạt động.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -125,7 +143,8 @@
           "name": "Bài 9: Cô giáo lớp em",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 9: Cô giáo lớp em."
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Cô giáo lớp em.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -133,7 +152,8 @@
           "name": "Bài 10: Thới khóa biểu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 10: Thới khóa biểu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Thới khóa biểu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -146,7 +166,8 @@
           "name": "Bài 11: Cái trống trường em",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11: Cái trống trường em."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Cái trống trường em.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -154,7 +175,8 @@
           "name": "Bài 12: Danh sách học sinh",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 12: Danh sách học sinh."
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Danh sách học sinh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -167,7 +189,8 @@
           "name": "Bài 13: Yêu lắm trường ơi !",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 13: Yêu lắm trường ơi !."
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Yêu lắm trường ơi !.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -175,7 +198,8 @@
           "name": "Bài 14: Em học vẽ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 14: Em học vẽ."
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Em học vẽ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -188,7 +212,8 @@
           "name": "Bài 15: Cuốn sách của em",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 15: Cuốn sách của em."
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Cuốn sách của em.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -196,7 +221,8 @@
           "name": "Bài 16: Khi trang sách mở ra",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 16: Khi trang sách mở ra."
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Khi trang sách mở ra.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -209,7 +235,8 @@
           "name": "Tuần 9",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tuần 9."
+              "name": "Ôn tập và vận dụng nội dung: Tuần 9.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -222,7 +249,8 @@
           "name": "Bài 17: Gọi bạn",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 17: Gọi bạn."
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Gọi bạn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -230,7 +258,8 @@
           "name": "Bài 18: Tớ nhớ cậu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 18: Tớ nhớ cậu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Tớ nhớ cậu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -243,7 +272,8 @@
           "name": "Bài 19: Chữ A và những người bạn",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 19: Chữ A và những người bạn."
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Chữ A và những người bạn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -251,7 +281,8 @@
           "name": "Bài 20: Nhím nâu và kết bạn",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 20: Nhím nâu và kết bạn."
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Nhím nâu và kết bạn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -264,7 +295,8 @@
           "name": "Bài 21: Thả diều",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 21: Thả diều."
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Thả diều.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -272,7 +304,8 @@
           "name": "Bài 22: Tớ là lê-gô",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 22: Tớ là lê-gô."
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Tớ là lê-gô.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -285,22 +318,28 @@
           "name": "Bài 23: Rồng rắn lên mây",
           "knowledge": [
             {
-              "name": "Kiến thức, kĩ năng:"
+              "name": "Kiến thức, kĩ năng:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng Rồng rắn lên mây, tốc độ đọc khoảng 50 – 55 tiếng/ phút."
+              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng Rồng rắn lên mây, tốc độ đọc khoảng 50 – 55 tiếng/ phút.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu cách chơi trò chơi Rồng rắn lên mây."
+              "name": "Hiểu cách chơi trò chơi Rồng rắn lên mây.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phát triển phẩm chất và năng lực chung:"
+              "name": "Phát triển phẩm chất và năng lực chung:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Có tinh thần hợp tác; khả năng làm việc nhóm."
+              "name": "Có tinh thần hợp tác; khả năng làm việc nhóm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ý thức tập thể trách nhiệm cao (thông qua trò chơi Rồng rắn lên mây)."
+              "name": "Ý thức tập thể trách nhiệm cao (thông qua trò chơi Rồng rắn lên mây).",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -308,22 +347,28 @@
           "name": "Bài 24: Nặn đồ chơi",
           "knowledge": [
             {
-              "name": "Kiến thức, kĩ năng:"
+              "name": "Kiến thức, kĩ năng:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Đọc đúng các tiếng trong bài. Đọc rõ ràng bài thơ, biết cách ngắt nghỉ, nhấn giọng phù hợp."
+              "name": "Đọc đúng các tiếng trong bài. Đọc rõ ràng bài thơ, biết cách ngắt nghỉ, nhấn giọng phù hợp.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Hiểu nội dung bài: (Về một trò chơi quen thuộc của trẻ thơ: nặn đồ chơi)"
+              "name": "Hiểu nội dung bài: (Về một trò chơi quen thuộc của trẻ thơ: nặn đồ chơi)",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Phát triển năng lực và phẩm chất:"
+              "name": "Phát triển năng lực và phẩm chất:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giúp hình thành và phát triển năng lực sử dụng ngôn ngữ trong việc kể, tả về đặc điểm của các đồ chơi quen thuộc, gần gũi ở xung quanh."
+              "name": "Giúp hình thành và phát triển năng lực sử dụng ngôn ngữ trong việc kể, tả về đặc điểm của các đồ chơi quen thuộc, gần gũi ở xung quanh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Biết chia sẻ khi chơi, biết quan tâm đến người khác bằng những hành động đơn giản."
+              "name": "Biết chia sẻ khi chơi, biết quan tâm đến người khác bằng những hành động đơn giản.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -336,7 +381,8 @@
           "name": "Bài 25: Sự tích hoa tỉ muội",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 25: Sự tích hoa tỉ muội."
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Sự tích hoa tỉ muội.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -344,7 +390,8 @@
           "name": "Bài 26: Em mang về yêu thương",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 26: Em mang về yêu thương."
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Em mang về yêu thương.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -357,7 +404,8 @@
           "name": "Bài 27: Mẹ",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 27: Mẹ."
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Mẹ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -365,7 +413,8 @@
           "name": "Bài 28: Trò chơi của bố",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 28: Trò chơi của bố."
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Trò chơi của bố.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -378,7 +427,8 @@
           "name": "Bài 29: Cánh cửa nhớ bà",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 29: Cánh cửa nhớ bà."
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Cánh cửa nhớ bà.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -386,7 +436,8 @@
           "name": "Bài 30: Thương ông",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 30: Thương ông."
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Thương ông.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -399,7 +450,8 @@
           "name": "Bài 31: Ánh sáng của yêu thương",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 31: Ánh sáng của yêu thương."
+              "name": "Ôn tập và vận dụng nội dung: Bài 31: Ánh sáng của yêu thương.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -407,7 +459,8 @@
           "name": "Bài 32: Chơi chong chóng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 32: Chơi chong chóng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 32: Chơi chong chóng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -420,7 +473,8 @@
           "name": "Tuần 18",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tuần 18."
+              "name": "Ôn tập và vận dụng nội dung: Tuần 18.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -433,7 +487,8 @@
           "name": "Bài 1: Chuyện bốn mùa",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Chuyện bốn mùa."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Chuyện bốn mùa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -441,7 +496,8 @@
           "name": "Bài 2: Mùa nước nổi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Mùa nước nổi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Mùa nước nổi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -454,7 +510,8 @@
           "name": "Bài 3: Họa mi hót",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Họa mi hót."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Họa mi hót.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -462,7 +519,8 @@
           "name": "Bài 4: Tết đến rồi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Tết đến rồi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Tết đến rồi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -475,7 +533,8 @@
           "name": "Bài 5: Giọt nước và biển lớn",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 5: Giọt nước và biển lớn."
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Giọt nước và biển lớn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -483,7 +542,8 @@
           "name": "Bài 6: Mùa vàng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 6: Mùa vàng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Mùa vàng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -496,7 +556,8 @@
           "name": "Bài 7: Hạt thóc",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 7: Hạt thóc."
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Hạt thóc.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -504,7 +565,8 @@
           "name": "Bài 8: Lũy tre",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 8: Lũy tre."
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Lũy tre.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -517,7 +579,8 @@
           "name": "Bài 9: Vè chim",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 9: Vè chim."
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Vè chim.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -525,7 +588,8 @@
           "name": "Bài 10: Khủng long",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 10: Khủng long."
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Khủng long.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -538,7 +602,8 @@
           "name": "Bài 11: Sự tích cây thì là",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 11: Sự tích cây thì là."
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Sự tích cây thì là.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -546,7 +611,8 @@
           "name": "Bài 12: Bờ tre đón khách",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 12: Bờ tre đón khách."
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Bờ tre đón khách.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -559,7 +625,8 @@
           "name": "Bài 13: Tiếng chổi tre",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 13: Tiếng chổi tre."
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Tiếng chổi tre.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -567,7 +634,8 @@
           "name": "Bài 14: Cỏ non cười rồi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 14: Cỏ non cười rồi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Cỏ non cười rồi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -580,7 +648,8 @@
           "name": "Bài 15: Những con sao biển",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 15: Những con sao biển."
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Những con sao biển.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -588,7 +657,8 @@
           "name": "Bài 16: Tạm biệt cánh cam",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 16: Tạm biệt cánh cam."
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Tạm biệt cánh cam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -601,7 +671,8 @@
           "name": "Tuần 27",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tuần 27."
+              "name": "Ôn tập và vận dụng nội dung: Tuần 27.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -614,7 +685,8 @@
           "name": "Bài 17: Những cách chào độc đáo",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 17: Những cách chào độc đáo."
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Những cách chào độc đáo.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -622,7 +694,8 @@
           "name": "Bài 18: Thư viện biết đi",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 18: Thư viện biết đi."
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Thư viện biết đi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -635,7 +708,8 @@
           "name": "Bài 19: Cảm ơn anh hà mã",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 19: Cảm ơn anh hà mã."
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Cảm ơn anh hà mã.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -643,7 +717,8 @@
           "name": "Bài 20: Từ chối bồ cấu đi in-tơ-nét",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 20: Từ chối bồ cấu đi in-tơ-nét."
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Từ chối bồ cấu đi in-tơ-nét.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -656,7 +731,8 @@
           "name": "Bài 21: Mai An tiêm",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 21: Mai An tiêm."
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Mai An tiêm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -664,7 +740,8 @@
           "name": "Bài 22: Thư gửi bố ngoài đảo",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 22: Thư gửi bố ngoài đảo."
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Thư gửi bố ngoài đảo.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -677,7 +754,8 @@
           "name": "Bài 23: Bóp nát quả cam",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 23: Bóp nát quả cam."
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Bóp nát quả cam.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -685,7 +763,8 @@
           "name": "Bài 24: Chiếc rễ đa tròn",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 24: Chiếc rễ đa tròn."
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Chiếc rễ đa tròn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -698,7 +777,8 @@
           "name": "Bài 25: Đất nước chúng mình",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 25: Đất nước chúng mình."
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Đất nước chúng mình.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -706,7 +786,8 @@
           "name": "Bài 26: Tên các miền đất nước",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 26: Tên các miền đất nước."
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Tên các miền đất nước.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -719,7 +800,8 @@
           "name": "Bài 27: Chuyện quả cầu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 27: Chuyện quả cầu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Chuyện quả cầu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -727,7 +809,8 @@
           "name": "Bài 28: Khám phá đáy biển ở Trường Sa",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 28: Khám phá đáy biển ở Trường Sa."
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Khám phá đáy biển ở Trường Sa.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -740,7 +823,8 @@
           "name": "Bài 29: Hồ Gươm",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 29: Hồ Gươm."
+              "name": "Ôn tập và vận dụng nội dung: Bài 29: Hồ Gươm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -748,7 +832,8 @@
           "name": "Bài 30: Cánh đồng quê em",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 30: Cánh đồng quê em."
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Cánh đồng quê em.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -761,7 +846,8 @@
           "name": "Tuần 35",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Tuần 35."
+              "name": "Ôn tập và vận dụng nội dung: Tuần 35.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

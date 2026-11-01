@@ -204,6 +204,8 @@ public sealed partial class AssignmentService
                     existingQuestion.Rubric = mq.Rubric;
                 }
 
+                QuestionTagFields.ApplyOfficial(existingQuestion, mq);
+
                 if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {
                     var choiceOptionIds = mq.Choices.Select(c => c.OptionId).Where(id => id != Guid.Empty).ToHashSet();
@@ -255,6 +257,7 @@ public sealed partial class AssignmentService
                     OrderIndex = mq.OrderIndex,
                     Rubric = mq.Rubric,
                 };
+                QuestionTagFields.ApplyOfficial(newQuestion, mq);
 
                 if (AssignmentQuestionTypes.StoresOptions(mq.QuestionType))
                 {

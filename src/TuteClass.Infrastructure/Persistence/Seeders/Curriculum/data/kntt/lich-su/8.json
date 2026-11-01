@@ -11,13 +11,16 @@
           "name": "Bài 1: Cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ",
           "knowledge": [
             {
-              "name": "+ Địa điểm diễn ra cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ."
+              "name": "+ Địa điểm diễn ra cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Những nét chung về nguyên nhân kết quả ý nghĩa tính chất của cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ."
+              "name": "+ Những nét chung về nguyên nhân kết quả ý nghĩa tính chất của cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Đặc điểm chính của cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mĩ."
+              "name": "+ Đặc điểm chính của cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mĩ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -25,16 +28,20 @@
           "name": "Bài 2: Cách mạng tư sản Pháp cuối thế kỉ XVIII",
           "knowledge": [
             {
-              "name": "Trình bày được những nét chung về nguyên nhân, kết quả của cách mạng tư sản Pháp."
+              "name": "Trình bày được những nét chung về nguyên nhân, kết quả của cách mạng tư sản Pháp.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được tính chất và ý nghĩa của Cách mạng tư sản Pháp"
+              "name": "Trình bày được tính chất và ý nghĩa của Cách mạng tư sản Pháp",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Xác định được trên bản đồ thế giới địa điểm diễn ra cuộc cách mạng tư sản Pháp"
+              "name": "Xác định được trên bản đồ thế giới địa điểm diễn ra cuộc cách mạng tư sản Pháp",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được một số đặc điểm chính của cuộc cách mạng tư sản Pháp."
+              "name": "Nêu được một số đặc điểm chính của cuộc cách mạng tư sản Pháp.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -42,10 +49,12 @@
           "name": "Bài 3: Cách mạng công nghiệp",
           "knowledge": [
             {
-              "name": "Trình bày được những thành tựu tiêu biểu của Cách mạng công nghiệp"
+              "name": "Trình bày được những thành tựu tiêu biểu của Cách mạng công nghiệp",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được những tác động quan trọng của cách mạng công nghiệp đối với sản xuất và đời sống xã hội."
+              "name": "Nêu được những tác động quan trọng của cách mạng công nghiệp đối với sản xuất và đời sống xã hội.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -58,13 +67,16 @@
           "name": "Bài 4: Đông nam á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX",
           "knowledge": [
             {
-              "name": "Trình bày được những nét chính về quá trình xâm nhập của thực dân phương Tây vào các nước Đông Nam Á."
+              "name": "Trình bày được những nét chính về quá trình xâm nhập của thực dân phương Tây vào các nước Đông Nam Á.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được những nét nổi bật về tình hình chính trị, kinh tế, văn hóa, xã hội ở các nước Đông Nam Á dưới ách đô hộ của thực dân phương Tây."
+              "name": "Nêu được những nét nổi bật về tình hình chính trị, kinh tế, văn hóa, xã hội ở các nước Đông Nam Á dưới ách đô hộ của thực dân phương Tây.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được những nét cơ bản của cuộc đấu tranh ở các nước Đông Nam Á chống ách đô hộ của thực dân phương Tây."
+              "name": "Mô tả được những nét cơ bản của cuộc đấu tranh ở các nước Đông Nam Á chống ách đô hộ của thực dân phương Tây.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -77,13 +89,16 @@
           "name": "Bài 5: Cuộc xung đột nam - bắc triều và trịnh - nguyễn",
           "knowledge": [
             {
-              "name": "Nêu được những nét chính về sự ra đời của Vương triều Mạc."
+              "name": "Nêu được những nét chính về sự ra đời của Vương triều Mạc.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được nguyên nhân bùng nổ xung đột Nam –Bắc triều, Trịnh – Nguyễn."
+              "name": "Giải thích được nguyên nhân bùng nổ xung đột Nam –Bắc triều, Trịnh – Nguyễn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được hệ quả của xung đột Nam –Bắc triều, Trịnh – Nguyễn."
+              "name": "Nêu được hệ quả của xung đột Nam –Bắc triều, Trịnh – Nguyễn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -91,10 +106,12 @@
           "name": "Bài 6: Công cuộc khai phá vùng đất phía nam từ thế kỉ xvi đến thế kỉ XVIII",
           "knowledge": [
             {
-              "name": "Trình bày được khái quát công cuộc khai phá vùng đất phía Nam trong các thế kỉ XVI – XVIII."
+              "name": "Trình bày được khái quát công cuộc khai phá vùng đất phía Nam trong các thế kỉ XVI – XVIII.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả và nêu được ý nghĩa của quá trình thực thi chủ quyền đối với quần đảo Hoàng Sa và quần đảo Trường Sa của chúa Nguyễn."
+              "name": "Mô tả và nêu được ý nghĩa của quá trình thực thi chủ quyền đối với quần đảo Hoàng Sa và quần đảo Trường Sa của chúa Nguyễn.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -102,40 +119,52 @@
           "name": "Bài 7: Khởi nghĩa nông dân ở đàng ngoài thế kỉ XVIII",
           "knowledge": [
             {
-              "name": "1. Năng lực"
+              "name": "1. Năng lực",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.1. Năng lực chung"
+              "name": "1.1. Năng lực chung",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện bài học này sẽ góp phần hình thành và phát triển một số thành tố năng lực của học sinh như sau:"
+              "name": "Thực hiện bài học này sẽ góp phần hình thành và phát triển một số thành tố năng lực của học sinh như sau:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc SGK, quan sát tranh ảnh để tìm hiểu về các cuộc khởi nghĩa nông dân Đàng Ngoài thế kỉ XVIII"
+              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc SGK, quan sát tranh ảnh để tìm hiểu về các cuộc khởi nghĩa nông dân Đàng Ngoài thế kỉ XVIII",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để hoàn thành phiếu học tập"
+              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để hoàn thành phiếu học tập",
+              "cognitiveLevel": null
             },
             {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất giải pháp và đánh giá các giải pháp của bạn"
+              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất giải pháp và đánh giá các giải pháp của bạn",
+              "cognitiveLevel": null
             },
             {
-              "name": "1.2. Năng lực lịch sử"
+              "name": "1.2. Năng lực lịch sử",
+              "cognitiveLevel": null
             },
             {
-              "name": "Bước đầu rèn luyện các năng lực lịch sử: tìm hiểu LS; nhận thức và tư duy LS; vận dụng bài học lịch sử vào thực tiễn. Cụ thể:"
+              "name": "Bước đầu rèn luyện các năng lực lịch sử: tìm hiểu LS; nhận thức và tư duy LS; vận dụng bài học lịch sử vào thực tiễn. Cụ thể:",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Đọc và chỉ ra được thông tin quan trọng trên lược đồ."
+              "name": "Đọc và chỉ ra được thông tin quan trọng trên lược đồ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Khai thác và sử dụng được thông tin của một số tư liệu lịch sử trong bài học dưới sự hướng dẫn của giáo viên."
+              "name": "Khai thác và sử dụng được thông tin của một số tư liệu lịch sử trong bài học dưới sự hướng dẫn của giáo viên.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nêu được một số nét chính (bối cảnh lịch sử, diễn biến, kết quả và ý nghĩa) của phong trào nông dân ở Đàng Ngoài thế kỉ XVIII."
+              "name": "Nêu được một số nét chính (bối cảnh lịch sử, diễn biến, kết quả và ý nghĩa) của phong trào nông dân ở Đàng Ngoài thế kỉ XVIII.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được tác động của phong trào nông dân ở Đàng Ngoài đối với xã hội Đại Việt thế kỉ XVIII."
+              "name": "Nêu được tác động của phong trào nông dân ở Đàng Ngoài đối với xã hội Đại Việt thế kỉ XVIII.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -143,16 +172,20 @@
           "name": "Bài 8: Phong trào Tây Sơn",
           "knowledge": [
             {
-              "name": "+Trình bày được nét chính về nguyên nhân bùng nổ khởi nghĩa Tây Sơn."
+              "name": "+Trình bày được nét chính về nguyên nhân bùng nổ khởi nghĩa Tây Sơn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Mô tả được một số thắng lợi tiêu biểu của phong trào Tây Sơn: lật đổ chính quyền chúa Nguyễn, chúa Trịnh – vua Lê; đánh bại quân Xiêm xâm lược 1785 và đại phá quân Thanh xâm lược 1789…"
+              "name": "+ Mô tả được một số thắng lợi tiêu biểu của phong trào Tây Sơn: lật đổ chính quyền chúa Nguyễn, chúa Trịnh – vua Lê; đánh bại quân Xiêm xâm lược 1785 và đại phá quân Thanh xâm lược 1789…",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Nêu được nguyên nhân thắng lợi, ý nghĩa lịch sử của phong trào Tây Sơn."
+              "name": "+ Nêu được nguyên nhân thắng lợi, ý nghĩa lịch sử của phong trào Tây Sơn.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Đánh giá được vai trò của Nguyễn Huệ - Quang Trung trong phong trào Tây Sơn."
+              "name": "+ Đánh giá được vai trò của Nguyễn Huệ - Quang Trung trong phong trào Tây Sơn.",
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         },
@@ -160,10 +193,12 @@
           "name": "Bài 9: Tình hình kinh tế, văn hoá, tôn giáo trong các thế kỉ XVI - XVIII",
           "knowledge": [
             {
-              "name": "Nêu được những nét chính về tình hình kinh tế."
+              "name": "Nêu được những nét chính về tình hình kinh tế.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả và nhận xét được những nét chính về sự chuyển biến văn hoá và tôn giáo ở Đại Việt trong các thế kỉ XVI – XVIII."
+              "name": "Mô tả và nhận xét được những nét chính về sự chuyển biến văn hoá và tôn giáo ở Đại Việt trong các thế kỉ XVI – XVIII.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -176,16 +211,20 @@
           "name": "Bài 10: Sự hình thành chủ nghĩa đế quốc ở các nước Âu - Mỹ (cuối thế kỉ XIX - đầu thế kỉ XX)",
           "knowledge": [
             {
-              "name": "+Mô tả được những nét chính về quá trình hình thành của chủ nghĩa đế quốc"
+              "name": "+Mô tả được những nét chính về quá trình hình thành của chủ nghĩa đế quốc",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Nhận biết được những chuyển biến lớn về kinh tế, chính sách đối nội, đối ngoại của các đế quốc Anh, Pháp, Đức, Mỹ từ cuối thế kỉ XIX đến đầu thế kỉ XX."
+              "name": "+ Nhận biết được những chuyển biến lớn về kinh tế, chính sách đối nội, đối ngoại của các đế quốc Anh, Pháp, Đức, Mỹ từ cuối thế kỉ XIX đến đầu thế kỉ XX.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "+ Giải thích được đặc điểm của chủ nghĩa đế quốc Anh, Pháp, Đức, Mỹ thông qua các dẫn chứng cụ thể."
+              "name": "+ Giải thích được đặc điểm của chủ nghĩa đế quốc Anh, Pháp, Đức, Mỹ thông qua các dẫn chứng cụ thể.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "+ Nhận xét được vị trí kinh tế của các nước trong nền sản xuất công nghiệp cuối XIX- đầu XX."
+              "name": "+ Nhận xét được vị trí kinh tế của các nước trong nền sản xuất công nghiệp cuối XIX- đầu XX.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -193,16 +232,20 @@
           "name": "Bài 11: Phong trào công nhân từ cuối thế kỉ XVIII đến đầu thế kỉ XX và sự ra đời của chủ nghĩa xã hội khoa học",
           "knowledge": [
             {
-              "name": "Nêu được sự ra đời của giai cấp công nhân"
+              "name": "Nêu được sự ra đời của giai cấp công nhân",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được một số hoạt động chính của C. Mac, Ph.Angghen và sự ra đời của chủ nghĩa xã hội khoa học."
+              "name": "Trình bày được một số hoạt động chính của C. Mac, Ph.Angghen và sự ra đời của chủ nghĩa xã hội khoa học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được những nét chính về Công xã Pa- ri (1871) và ý nghĩa lịch sử của việc thành lập nhà nước kiểu mới – nhà nước của giai cấp vô sản đầu tiên trên thế giới."
+              "name": "Trình bày được những nét chính về Công xã Pa- ri (1871) và ý nghĩa lịch sử của việc thành lập nhà nước kiểu mới – nhà nước của giai cấp vô sản đầu tiên trên thế giới.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được một số hoạt động tiêu biểu của phong trào cộng sản và công nhân quốc tế cuối thế kỉ XIX – đầu thế kỉ XX ( phong trào công nhân, sự ra đời và hoạt động của các đảng và các tổ chức cộng sản, …)"
+              "name": "Mô tả được một số hoạt động tiêu biểu của phong trào cộng sản và công nhân quốc tế cuối thế kỉ XIX – đầu thế kỉ XX ( phong trào công nhân, sự ra đời và hoạt động của các đảng và các tổ chức cộng sản, …)",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -210,13 +253,16 @@
           "name": "Bài 12: Chiến tranh thế giới thứ nhất (1914 - 1918) và cách mạng tháng mười Nga năm 1917",
           "knowledge": [
             {
-              "name": "Nêu được nguyên nhân bùng nổ chiến tranh thế giới thứ nhất"
+              "name": "Nêu được nguyên nhân bùng nổ chiến tranh thế giới thứ nhất",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Phân tích, đánh giá được hậu quả và tác động của chiến tranh thế giới thứ nhất (1914 – 1918) đối với lịch sử nhân loại"
+              "name": "Phân tích, đánh giá được hậu quả và tác động của chiến tranh thế giới thứ nhất (1914 – 1918) đối với lịch sử nhân loại",
+              "cognitiveLevel": "ApplyHigh"
             },
             {
-              "name": "Nêu được một số nét chính (nguyên nhân, diễn biến, tác động và ý nghĩa lịch sử) của cách mạng tháng Mười Nga năm 1917"
+              "name": "Nêu được một số nét chính (nguyên nhân, diễn biến, tác động và ý nghĩa lịch sử) của cách mạng tháng Mười Nga năm 1917",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -229,16 +275,20 @@
           "name": "Bài 14: Trung Quốc và Nhật Bản từ nửa sau thế kỉ XIX đến đầu thế kỉ XX",
           "knowledge": [
             {
-              "name": "Mô tả được quá trình xâm lược Trung Quốc của các nước đế quốc."
+              "name": "Mô tả được quá trình xâm lược Trung Quốc của các nước đế quốc.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được sơ lược về cách mạng Tân Hợi, nhận biết được nguyên nhân thắng lợi và nêu được ý nghĩa của cách mạng Tân Hợi."
+              "name": "Trình bày được sơ lược về cách mạng Tân Hợi, nhận biết được nguyên nhân thắng lợi và nêu được ý nghĩa của cách mạng Tân Hợi.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được những nội dung chính, ý nghĩa lịch sử của cuộc Duy tân Minh Trị"
+              "name": "Nêu được những nội dung chính, ý nghĩa lịch sử của cuộc Duy tân Minh Trị",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được những biểu hiện của sự hình thành chủ nghĩa đế quốc ở Nhật Bản vào cuối thế kỉ XIX - đầu thế kỉ XX."
+              "name": "Trình bày được những biểu hiện của sự hình thành chủ nghĩa đế quốc ở Nhật Bản vào cuối thế kỉ XIX - đầu thế kỉ XX.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -246,10 +296,12 @@
           "name": "Bài 15: Ấn độ và Đông Nam Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX",
           "knowledge": [
             {
-              "name": "Trình bày được tình hình chính trị, kinh tế, xã hội Ấn Độ nửa sau thế kỉ XIX."
+              "name": "Trình bày được tình hình chính trị, kinh tế, xã hội Ấn Độ nửa sau thế kỉ XIX.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được một số sự kiện về phong trào giải phóng dân tộc ở Đông Nam Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX."
+              "name": "Nêu được một số sự kiện về phong trào giải phóng dân tộc ở Đông Nam Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -262,13 +314,16 @@
           "name": "Bài 16: Việt Nam dưới thời Nguyễn (nửa đầu thế kỉ XIX)",
           "knowledge": [
             {
-              "name": "HS mô tả được sự ra đời của nhà Nguyễn."
+              "name": "HS mô tả được sự ra đời của nhà Nguyễn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được những nét chính về tình hình chính trị; sự phát triển kinh tế, văn hóa, xã hội thời Nguyễn."
+              "name": "Trình bày được những nét chính về tình hình chính trị; sự phát triển kinh tế, văn hóa, xã hội thời Nguyễn.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Mô tả được quá trình thực thi chủ quyền đối với quần đảo Hoàng Sa và Trường sa của các vua Nguyễn."
+              "name": "Mô tả được quá trình thực thi chủ quyền đối với quần đảo Hoàng Sa và Trường sa của các vua Nguyễn.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -276,10 +331,12 @@
           "name": "Bài 17: Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884",
           "knowledge": [
             {
-              "name": "Nêu được quá trình Thực dân Pháp xâm lược Việt Nam và cuộc kháng chiến chống thực dân Pháp xâm lược của nhân dân Việt Nam ( 1858-1884)."
+              "name": "Nêu được quá trình Thực dân Pháp xâm lược Việt Nam và cuộc kháng chiến chống thực dân Pháp xâm lược của nhân dân Việt Nam ( 1858-1884).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nhận biết được nguyên nhân, một số nội dung chính trong các đề nghị cải cách của các quan lại, sĩ phu yêu nước."
+              "name": "Nhận biết được nguyên nhân, một số nội dung chính trong các đề nghị cải cách của các quan lại, sĩ phu yêu nước.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -287,13 +344,16 @@
           "name": "Bài 18: Phong trào chống Pháp trong những năm 1885 - 1896",
           "knowledge": [
             {
-              "name": "Trình bày sự bùng nổ của phong trào Cần Vương. Rút ra nhận xét về phong trào Cần vương chống Pháp cuối thế kỉ XIX."
+              "name": "Trình bày sự bùng nổ của phong trào Cần Vương. Rút ra nhận xét về phong trào Cần vương chống Pháp cuối thế kỉ XIX.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày trên lược đồ những nét chính các cuộc khởi nghĩa tiêu biểu trong phong trào Cần vương."
+              "name": "Trình bày trên lược đồ những nét chính các cuộc khởi nghĩa tiêu biểu trong phong trào Cần vương.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vẽ trục thời gian và trình bày diễn biến của cuộc khởi nghĩa nông dân Yên Thế."
+              "name": "Vẽ trục thời gian và trình bày diễn biến của cuộc khởi nghĩa nông dân Yên Thế.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -301,10 +361,12 @@
           "name": "Bài 19: Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917",
           "knowledge": [
             {
-              "name": "Nêu được tác động của cuộc khai thác thuộc địa lần thứ nhất của người Pháp đối với xã hội Việt Nam"
+              "name": "Nêu được tác động của cuộc khai thác thuộc địa lần thứ nhất của người Pháp đối với xã hội Việt Nam",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giới thiệu được những nét chính về hoạt động yêu nước của Phan Bội Châu, Phan Châu Chinh, Nguyễn Tất Thành."
+              "name": "Giới thiệu được những nét chính về hoạt động yêu nước của Phan Bội Châu, Phan Châu Chinh, Nguyễn Tất Thành.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -317,7 +379,8 @@
           "name": "Chủ đề chung Lịch Sử & Địa Lí 8 Kết nối tri thức",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 8 Kết nối tri thức."
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 8 Kết nối tri thức.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -330,13 +393,16 @@
           "name": "Chủ đề chung 1: Văn minh châu thổ sông Hồng và sông Cửu Long",
           "knowledge": [
             {
-              "name": "Sau chủ đề giúp học sinh:"
+              "name": "Sau chủ đề giúp học sinh:",
+              "cognitiveLevel": null
             },
             {
-              "name": "Trình bày được quá trình hình thành và phát triển châu thổ; mô tả được chế độ nước của các dòng sông chính."
+              "name": "Trình bày được quá trình hình thành và phát triển châu thổ; mô tả được chế độ nước của các dòng sông chính.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long."
+              "name": "Trình bày được quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long.",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -349,19 +415,24 @@
           "name": "Chủ đề chung 2: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
           "knowledge": [
             {
-              "name": "Xác định được vị trí, phạm vi của vùng biển và hải đảo Việt Nam (theo luật biển Việt Nam)."
+              "name": "Xác định được vị trí, phạm vi của vùng biển và hải đảo Việt Nam (theo luật biển Việt Nam).",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được những nét về môi trường, tài nguyên thiên nhiên; phân tích được những thuận lợi và khó khăn đối với phát triển kinh tế và bảo vệ chủ quyền, các quyền và lợi ích của việt nam ở Biển Đông."
+              "name": "Trình bày được những nét về môi trường, tài nguyên thiên nhiên; phân tích được những thuận lợi và khó khăn đối với phát triển kinh tế và bảo vệ chủ quyền, các quyền và lợi ích của việt nam ở Biển Đông.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được quà trình xác lập chủ quyền biển đảo của Việt Nam trong lịch sử."
+              "name": "Trình bày được quà trình xác lập chủ quyền biển đảo của Việt Nam trong lịch sử.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Sử dụng các công cụ học tập địa lí, lịch sử như: bản đồ, biểu đồ, hình ảnh để hình thành kiến thức về vị trí, phạm vi vùng biển và hải đảo Việt Nam."
+              "name": "Sử dụng các công cụ học tập địa lí, lịch sử như: bản đồ, biểu đồ, hình ảnh để hình thành kiến thức về vị trí, phạm vi vùng biển và hải đảo Việt Nam.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Có ý thức bảo vệ môi trường biển đảo và bảo vệ chủ quyền của việt nam trên vùng biển đảo."
+              "name": "Có ý thức bảo vệ môi trường biển đảo và bảo vệ chủ quyền của việt nam trên vùng biển đảo.",
+              "cognitiveLevel": null
             }
           ]
         }

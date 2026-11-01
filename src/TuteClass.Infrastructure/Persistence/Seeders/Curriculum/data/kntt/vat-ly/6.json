@@ -11,7 +11,8 @@
           "name": "Bài 1: Giới thiệu về Khoa học tự nhiên",
           "knowledge": [
             {
-              "name": "Bài 1: Giới thiệu về Khoa học tự nhiên"
+              "name": "Bài 1: Giới thiệu về Khoa học tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: An toàn trong phòng thực hành",
           "knowledge": [
             {
-              "name": "Bài 2: An toàn trong phòng thực hành"
+              "name": "Bài 2: An toàn trong phòng thực hành",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Bài 5: Đo chiều dài",
           "knowledge": [
             {
-              "name": "Bài 5: Đo chiều dài"
+              "name": "Bài 5: Đo chiều dài",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -35,7 +38,8 @@
           "name": "Bài 6: Đo khối lượng",
           "knowledge": [
             {
-              "name": "Bài 6: Đo khối lượng"
+              "name": "Bài 6: Đo khối lượng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -43,7 +47,8 @@
           "name": "Bài 7: Đo thời gian",
           "knowledge": [
             {
-              "name": "Bài 7: Đo thời gian"
+              "name": "Bài 7: Đo thời gian",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -51,7 +56,8 @@
           "name": "Bài 8: Đo nhiệt độ",
           "knowledge": [
             {
-              "name": "Bài 8: Đo nhiệt độ"
+              "name": "Bài 8: Đo nhiệt độ",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -64,7 +70,8 @@
           "name": "Bài 40: Lực là gì?",
           "knowledge": [
             {
-              "name": "Bài 40: Lực là gì?"
+              "name": "Bài 40: Lực là gì?",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -72,7 +79,8 @@
           "name": "Bài 41: Biểu diễn lực",
           "knowledge": [
             {
-              "name": "Bài 41: Biểu diễn lực"
+              "name": "Bài 41: Biểu diễn lực",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -80,7 +88,8 @@
           "name": "Bài 42: Biến dạng của lò xo",
           "knowledge": [
             {
-              "name": "Bài 42: Biến dạng của lò xo"
+              "name": "Bài 42: Biến dạng của lò xo",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -88,7 +97,8 @@
           "name": "Bài 43: Trọng lượng, lực hấp dẫn",
           "knowledge": [
             {
-              "name": "Bài 43: Trọng lượng, lực hấp dẫn"
+              "name": "Bài 43: Trọng lượng, lực hấp dẫn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -96,7 +106,8 @@
           "name": "Bài 44: Lực ma sát",
           "knowledge": [
             {
-              "name": "Bài 44: Lực ma sát"
+              "name": "Bài 44: Lực ma sát",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -104,7 +115,8 @@
           "name": "Bài 45: Lực cản của nước",
           "knowledge": [
             {
-              "name": "Bài 45: Lực cản của nước"
+              "name": "Bài 45: Lực cản của nước",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -117,7 +129,8 @@
           "name": "Bài 46: Năng lượng và sự truyền năng lượng",
           "knowledge": [
             {
-              "name": "Bài 46: Năng lượng và sự truyền năng lượng"
+              "name": "Bài 46: Năng lượng và sự truyền năng lượng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -125,7 +138,8 @@
           "name": "Bài 47: Một số dạng năng lượng",
           "knowledge": [
             {
-              "name": "Bài 47: Một số dạng năng lượng"
+              "name": "Bài 47: Một số dạng năng lượng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -133,7 +147,8 @@
           "name": "Bài 48: Sự chuyển hoá năng lượng",
           "knowledge": [
             {
-              "name": "Bài 48: Sự chuyển hoá năng lượng"
+              "name": "Bài 48: Sự chuyển hoá năng lượng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -141,7 +156,8 @@
           "name": "Bài 49: Năng lượng hao phí",
           "knowledge": [
             {
-              "name": "Bài 49: Năng lượng hao phí"
+              "name": "Bài 49: Năng lượng hao phí",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -149,7 +165,8 @@
           "name": "Bài 50: Năng lượng tái tạo",
           "knowledge": [
             {
-              "name": "Bài 50: Năng lượng tái tạo"
+              "name": "Bài 50: Năng lượng tái tạo",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -157,7 +174,8 @@
           "name": "Bài 51: Tiết kiệm năng lượng",
           "knowledge": [
             {
-              "name": "Bài 51: Tiết kiệm năng lượng"
+              "name": "Bài 51: Tiết kiệm năng lượng",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -170,7 +188,8 @@
           "name": "Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể",
           "knowledge": [
             {
-              "name": "Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể"
+              "name": "Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -178,7 +197,8 @@
           "name": "Bài 53: Mặt Trăng",
           "knowledge": [
             {
-              "name": "Bài 53: Mặt Trăng"
+              "name": "Bài 53: Mặt Trăng",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -186,7 +206,8 @@
           "name": "Bài 54: Hệ Mặt Trời",
           "knowledge": [
             {
-              "name": "Bài 54: Hệ Mặt Trời"
+              "name": "Bài 54: Hệ Mặt Trời",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -194,7 +215,8 @@
           "name": "Bài 55: Ngân Hà",
           "knowledge": [
             {
-              "name": "Bài 55: Ngân Hà"
+              "name": "Bài 55: Ngân Hà",
+              "cognitiveLevel": null
             }
           ]
         }

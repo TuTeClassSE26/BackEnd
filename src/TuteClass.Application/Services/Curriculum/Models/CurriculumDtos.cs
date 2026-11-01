@@ -24,7 +24,8 @@ public sealed record CurriculumKnowledgeDto(
     Guid NodeId,
     string Name,
     string? Requirement,
-    int SortOrder);
+    int SortOrder,
+    string? RequirementLevel = null);
 
 public sealed record ResolvedCurriculumTopic(Guid NodeId, string Text);
 

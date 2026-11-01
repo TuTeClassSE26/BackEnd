@@ -55,7 +55,7 @@ public sealed partial class AssignmentService
             cancellationToken);
     }
 
-    public Task HandleCompletedEventAsync(
+    public async Task HandleCompletedEventAsync(
         ExamImportCompletedEvent evt,
         CancellationToken cancellationToken = default)
     {
@@ -72,7 +72,9 @@ public sealed partial class AssignmentService
             throw new ExamImportEventContractException("AI completed event contains invalid artifact references or status.");
         }
 
-        return ProcessEventAtomicallyAsync(
+        var taggedJson = await TryBuildTaggedResultJsonAsync(evt, cancellationToken);
+
+        await ProcessEventAtomicallyAsync(
             evt.EventId,
             evt.JobId,
             evt.DocumentId,
@@ -84,6 +86,7 @@ public sealed partial class AssignmentService
                     return false;
                 }
 
+                await SaveTaggedResultOrWarnAsync(job, taggedJson, ct);
                 await PersistNormalizedScoreCorrectionsAsync(job, ct);
                 return true;
             },

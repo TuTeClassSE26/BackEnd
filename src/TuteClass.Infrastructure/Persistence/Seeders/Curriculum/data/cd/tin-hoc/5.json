@@ -11,7 +11,8 @@
           "name": "Bài 1: Lợi ích của máy tính",
           "knowledge": [
             {
-              "name": "Nêu được ví dụ máy tính giúp em giải trí, học tập, tìm, trao đổi thông tin và hợp tác với bạn bè."
+              "name": "Nêu được ví dụ máy tính giúp em giải trí, học tập, tìm, trao đổi thông tin và hợp tác với bạn bè.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: Thực hành tạo sản phẩm số",
           "knowledge": [
             {
-              "name": "Tạo được sản phẩm số theo ý tưởng của bản thân."
+              "name": "Tạo được sản phẩm số theo ý tưởng của bản thân.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Bài 3: Lợi ích của việc sử dụng máy tính thành thạo",
           "knowledge": [
             {
-              "name": "Thể hiện được mong muốn biết sử dụng máy tính thành thạo để làm được nhiều việc hơn."
+              "name": "Thể hiện được mong muốn biết sử dụng máy tính thành thạo để làm được nhiều việc hơn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -40,7 +43,8 @@
           "name": "Bài 1: Tìm thông tin trên website",
           "knowledge": [
             {
-              "name": "Tìm được trên website cho trước những thông tin phù hợp và có ích cho nhiệm vụ đặt ra."
+              "name": "Tìm được trên website cho trước những thông tin phù hợp và có ích cho nhiệm vụ đặt ra.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -48,7 +52,8 @@
           "name": "Bài 2: Hợp tác, tìm kiếm và chia sẻ thông tin",
           "knowledge": [
             {
-              "name": "Hợp tác, tìm kiếm và chia sẻ được thông tin với các bạn trong nhóm để hoàn thành nhiệm vụ học tập được giao với sự trợ giúp của máy tính."
+              "name": "Hợp tác, tìm kiếm và chia sẻ được thông tin với các bạn trong nhóm để hoàn thành nhiệm vụ học tập được giao với sự trợ giúp của máy tính.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -61,7 +66,8 @@
           "name": "Bài 1: Thu thập và tìm kiếm thông tin trong giải quyết vấn đề",
           "knowledge": [
             {
-              "name": "Giải thích được sự cần thiết, tầm quan trọng của việc thu thập và tìm kiếm thông tin trong giải quyết vấn đề."
+              "name": "Giải thích được sự cần thiết, tầm quan trọng của việc thu thập và tìm kiếm thông tin trong giải quyết vấn đề.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -69,10 +75,12 @@
           "name": "Bài 2: Thực hành tìm kiếm và chọn thông tin trong giải quyết vấn đề",
           "knowledge": [
             {
-              "name": "Tìm kiếm và chọn được thông tin phù hợp với vấn đề cần giải quyết."
+              "name": "Tìm kiếm và chọn được thông tin phù hợp với vấn đề cần giải quyết.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hợp tác được với người khác để giải quyết vấn đề cụ thể."
+              "name": "Hợp tác được với người khác để giải quyết vấn đề cụ thể.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -80,10 +88,12 @@
           "name": "Bài 1: Thực hành tạo cây thư mục",
           "knowledge": [
             {
-              "name": "Tổ chức lưu trữ được các tệp, thư mục bằng cấu trúc cây hợp lí."
+              "name": "Tổ chức lưu trữ được các tệp, thư mục bằng cấu trúc cây hợp lí.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện được việc tạo các thư mục từ cấu trúc cây."
+              "name": "Thực hiện được việc tạo các thư mục từ cấu trúc cây.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -91,10 +101,12 @@
           "name": "Bài 2: Tìm kiếm tệp và thư mục",
           "knowledge": [
             {
-              "name": "Sử dụng được công cụ tìm kiếm trên máy tính để tìm tệp và thư mục."
+              "name": "Sử dụng được công cụ tìm kiếm trên máy tính để tìm tệp và thư mục.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Lựa chọn được kiểu bố cục hiển thị để xem các tệp và thư mục."
+              "name": "Lựa chọn được kiểu bố cục hiển thị để xem các tệp và thư mục.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -107,16 +119,20 @@
           "name": "Bài học: Tôn trọng quyền tác giả khi sử dụng nội dung thông tin",
           "knowledge": [
             {
-              "name": "Giải thích được một số khái niệm liên quan đến bản quyền nội dung thông tin."
+              "name": "Giải thích được một số khái niệm liên quan đến bản quyền nội dung thông tin.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận biết và giải thích được sơ lược một số vấn đề đạo đức và tính hợp lệ của việc truy cập nội dung, việc bảo mật thông tin."
+              "name": "Nhận biết và giải thích được sơ lược một số vấn đề đạo đức và tính hợp lệ của việc truy cập nội dung, việc bảo mật thông tin.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Thể hiện được sự tôn trọng tính riêng tư và bản quyền nội dung thông tin."
+              "name": "Thể hiện được sự tôn trọng tính riêng tư và bản quyền nội dung thông tin.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thể hiện được sự không đồng tình với hiện tượng sai trái, gian dối trong học tập và đời sống."
+              "name": "Thể hiện được sự không đồng tình với hiện tượng sai trái, gian dối trong học tập và đời sống.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -129,7 +145,8 @@
           "name": "Bài 1: Thực hành chọn và sao chép khối văn bản",
           "knowledge": [
             {
-              "name": "Thực hiện thành thạo các thao tác chọn và sao chép khối văn bản."
+              "name": "Thực hiện thành thạo các thao tác chọn và sao chép khối văn bản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -137,7 +154,8 @@
           "name": "Bài 2: Thực hành xóa và di chuyển khối văn bản",
           "knowledge": [
             {
-              "name": "Thực hiện thành thạo các thao tác chọn, xóa và di chuyển khối văn bản."
+              "name": "Thực hiện thành thạo các thao tác chọn, xóa và di chuyển khối văn bản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -145,7 +163,8 @@
           "name": "Bài 3: Thực hành chèn ảnh vào văn bản",
           "knowledge": [
             {
-              "name": "Thực hiện thành thạo các thao tác chèn ảnh vào văn bản."
+              "name": "Thực hiện thành thạo các thao tác chèn ảnh vào văn bản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -153,7 +172,8 @@
           "name": "Bài 4: Định dạng kí tự",
           "knowledge": [
             {
-              "name": "Thực hiện được thao tác định dạng kí tự để trình bày văn bản đẹp hơn: chọn phông, kiểu, cỡ (kích thước) và màu sắc cho chữ."
+              "name": "Thực hiện được thao tác định dạng kí tự để trình bày văn bản đẹp hơn: chọn phông, kiểu, cỡ (kích thước) và màu sắc cho chữ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -161,10 +181,12 @@
           "name": "Bài 5: Thực hành tổng hợp soạn thảo văn bản",
           "knowledge": [
             {
-              "name": "Thực hành sử dụng định dạng kí tự và chèn ảnh để trình bày văn bản."
+              "name": "Thực hành sử dụng định dạng kí tự và chèn ảnh để trình bày văn bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành sử dụng các thao tác với khối văn bản để chỉnh sửa văn bản."
+              "name": "Thực hành sử dụng các thao tác với khối văn bản để chỉnh sửa văn bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -172,10 +194,12 @@
           "name": "Bài 1: Làm quen với phần mềm Paint",
           "knowledge": [
             {
-              "name": "Tìm hiểu phần mềm Paint ."
+              "name": "Tìm hiểu phần mềm Paint .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng công cụ vẽ, hình khối và bảng màu"
+              "name": "Sử dụng công cụ vẽ, hình khối và bảng màu",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -183,7 +207,8 @@
           "name": "Bài 2: Thực hành vẽ tranh trên phần mềm Paint",
           "knowledge": [
             {
-              "name": "Thực hành vẽ tranh trên phần mềm Paint."
+              "name": "Thực hành vẽ tranh trên phần mềm Paint.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -191,10 +216,12 @@
           "name": "Bài 1: Sử dụng website YouTube Kids",
           "knowledge": [
             {
-              "name": "Tìm hiểu website youtube kids ."
+              "name": "Tìm hiểu website youtube kids .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Khám phá một số chức năng điều khiển video trên youtube kids."
+              "name": "Khám phá một số chức năng điều khiển video trên youtube kids.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -202,7 +229,8 @@
           "name": "Bài 2: Tạo sản phẩm thủ công theo video trên YouTube Kids",
           "knowledge": [
             {
-              "name": "Thực hành sử dụng YouTube Kids để tìm kiếm, chọn video và làm sản phẩm thủ công theo hướng dẫn."
+              "name": "Thực hành sử dụng YouTube Kids để tìm kiếm, chọn video và làm sản phẩm thủ công theo hướng dẫn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -215,10 +243,12 @@
           "name": "Bài 1: Nhóm lệnh bút vẽ",
           "knowledge": [
             {
-              "name": "Thêm nhóm lệnh Bút vẽ vào vùng Thư viện lệnh."
+              "name": "Thêm nhóm lệnh Bút vẽ vào vùng Thư viện lệnh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo chương trình đơn giản có sử dụng nhóm lệnh Bút vẽ."
+              "name": "Tạo chương trình đơn giản có sử dụng nhóm lệnh Bút vẽ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -226,7 +256,8 @@
           "name": "Bài 2: Thực hành tạo chương trình về hình đơn giản",
           "knowledge": [
             {
-              "name": "Thực hành tạo chương trình vẽ hình vuông, hàng cây."
+              "name": "Thực hành tạo chương trình vẽ hình vuông, hàng cây.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -234,10 +265,12 @@
           "name": "Bài 3: Trang phục của nhân vật",
           "knowledge": [
             {
-              "name": "Nêu cách thay đổi hình ảnh cho các nhân vật."
+              "name": "Nêu cách thay đổi hình ảnh cho các nhân vật.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo chương trình đơn giản thể hiện hoạt hình từ sự thay đổi hình ảnh nhân vật."
+              "name": "Tạo chương trình đơn giản thể hiện hoạt hình từ sự thay đổi hình ảnh nhân vật.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -245,7 +278,8 @@
           "name": "Bài 4: Thực hành tạo chương trình hoạt hình cho nhân vật",
           "knowledge": [
             {
-              "name": "Thực hành tạo chương trình hoạt hình từ sự thay đổi hình ảnh nhân vật."
+              "name": "Thực hành tạo chương trình hoạt hình từ sự thay đổi hình ảnh nhân vật.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -253,13 +287,16 @@
           "name": "Bài 5: Cấu trúc tuần tự",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+              "name": "Trong bài học này, HS sẽ tìm hiểu :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ví dụ cụ thể mô tả cấu trúc tuần tự."
+              "name": "Ví dụ cụ thể mô tả cấu trúc tuần tự.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chương trình đơn giản sử dụng cấu trúc tuần tự."
+              "name": "Chương trình đơn giản sử dụng cấu trúc tuần tự.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -267,13 +304,16 @@
           "name": "Bài 6: Cấu trúc lặp với số lần biết trước",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+              "name": "Trong bài học này, HS sẽ tìm hiểu :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cấu trúc lặp với số lần biết trước."
+              "name": "Cấu trúc lặp với số lần biết trước.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Lệnh lặp với số lần biết trước."
+              "name": "Lệnh lặp với số lần biết trước.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -281,16 +321,20 @@
           "name": "Bài 7: Cấu trúc lập có điều kiện",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+              "name": "Trong bài học này, HS sẽ tìm hiểu :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cấu trúc lặp có điều kiện."
+              "name": "Cấu trúc lặp có điều kiện.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các biểu thức điều kiện trong nhóm lệnh cảm biến."
+              "name": "Các biểu thức điều kiện trong nhóm lệnh cảm biến.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Lệnh lặp có điều kiện."
+              "name": "Lệnh lặp có điều kiện.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -298,13 +342,16 @@
           "name": "Bài 8: Cấu trúc lập liên tục",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+              "name": "Trong bài học này, HS sẽ tìm hiểu :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cấu trúc lặp liên tục."
+              "name": "Cấu trúc lặp liên tục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Lệnh lặp liên tục."
+              "name": "Lệnh lặp liên tục.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -312,13 +359,16 @@
           "name": "Bài 9: Biến và cách dùng biến",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+              "name": "Trong bài học này, HS sẽ tìm hiểu :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cách dùng biến có sẵn."
+              "name": "Cách dùng biến có sẵn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo biến của người dùng."
+              "name": "Tạo biến của người dùng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -326,13 +376,16 @@
           "name": "Bài 10: Các phép toán số học cơ bản và phép kết hợp",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+              "name": "Trong bài học này, HS sẽ tìm hiểu :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các phép toán số học cơ bản trong Scratch."
+              "name": "Các phép toán số học cơ bản trong Scratch.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Phép kết hợp."
+              "name": "Phép kết hợp.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -340,10 +393,12 @@
           "name": "Bài 11: Các phép so sánh",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+              "name": "Trong bài học này, HS sẽ tìm hiểu :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các phép so sánh, phép lấy số ngẫu nhiên trong Scratch."
+              "name": "Các phép so sánh, phép lấy số ngẫu nhiên trong Scratch.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -351,13 +406,16 @@
           "name": "Bài 12: Cấu trúc rẽ nhánh",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+              "name": "Trong bài học này, HS sẽ tìm hiểu :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Cấu trúc rẽ nhánh."
+              "name": "Cấu trúc rẽ nhánh.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Lệnh rẽ nhánh khuyết và lệnh rẽ nhánh đủ."
+              "name": "Lệnh rẽ nhánh khuyết và lệnh rẽ nhánh đủ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -365,13 +423,16 @@
           "name": "Bài 13: Chạy thử, phát hiện và sửa lỗi chương trình",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :"
+              "name": "Trong bài học này, HS sẽ tìm hiểu :",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chạy thử và phát hiện lỗi của chương trình."
+              "name": "Chạy thử và phát hiện lỗi của chương trình.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sửa lỗi của chương trình."
+              "name": "Sửa lỗi của chương trình.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -379,10 +440,12 @@
           "name": "Bài 14: Thực hành viết kịch bản và tạo chương trình",
           "knowledge": [
             {
-              "name": "Thực hành viết kịch bản."
+              "name": "Thực hành viết kịch bản.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Thực hành tạo chương trình theo kịch bản."
+              "name": "Thực hành tạo chương trình theo kịch bản.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

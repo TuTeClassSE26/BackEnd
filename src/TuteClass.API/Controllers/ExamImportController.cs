@@ -38,7 +38,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             request.ExamName,
             request.SubjectId,
             request.GradeId,
-            request.SessionId);
+            request.SessionId,
+            request.TextbookSeriesId);
 
         var result = await assignmentService.UploadExamImportAsync(input, cancellationToken);
 
@@ -194,7 +195,17 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ImageUrl: q.ImageUrl,
             SourceBlockIds: q.SourceBlockIds,
             PageNumber: q.PageNumber,
-            Rubric: q.Rubric, QuestionVersion: q.QuestionVersion, QuestionSnapshotHash: q.QuestionSnapshotHash, Visual: q.Visual)).ToList();
+            Rubric: q.Rubric, QuestionVersion: q.QuestionVersion, QuestionSnapshotHash: q.QuestionSnapshotHash, Visual: q.Visual,
+            CurriculumNodeId: q.CurriculumNodeId,
+            ChapterNodeId: q.ChapterNodeId,
+            ChapterName: q.ChapterName,
+            LessonNodeId: q.LessonNodeId,
+            LessonName: q.LessonName,
+            KnowledgeName: q.KnowledgeName,
+            CognitiveLevel: q.CognitiveLevel,
+            TagSource: q.TagSource,
+            TagConfidence: q.TagConfidence,
+            TagConfirmed: q.TagConfirmed)).ToList();
 
         var globalIssues = review.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
             Code: i.Code,
@@ -214,7 +225,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             Questions: questions,
             ReviewIssues: globalIssues,
             DurationMinutes: review.DurationMinutes,
-            FigureUrls: review.FigureUrls, ReviewVersion: review.ReviewVersion));
+            FigureUrls: review.FigureUrls, ReviewVersion: review.ReviewVersion,
+            TextbookSeriesId: review.TextbookSeriesId));
     }
 
     [HttpPost("{jobId:guid}/figures")]
@@ -275,7 +287,11 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
                 Label: c.Label)).ToList(),
             Rubric: request.Rubric,
             ExpectedQuestionVersion: request.ExpectedQuestionVersion,
-            ExpectedSnapshotHash: request.ExpectedSnapshotHash);
+            ExpectedSnapshotHash: request.ExpectedSnapshotHash,
+            UpdateTags: request.UpdateTags,
+            CurriculumNodeId: request.CurriculumNodeId,
+            CognitiveLevel: request.CognitiveLevel,
+            TagConfirmed: request.TagConfirmed);
 
         var updated = await assignmentService.UpdateQuestionAsync(jobId, questionId, input, cancellationToken);
 
@@ -303,7 +319,17 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ImageUrl: updated.ImageUrl,
             SourceBlockIds: updated.SourceBlockIds,
             PageNumber: updated.PageNumber,
-            Rubric: updated.Rubric, QuestionVersion: updated.QuestionVersion, QuestionSnapshotHash: updated.QuestionSnapshotHash, Visual: updated.Visual));
+            Rubric: updated.Rubric, QuestionVersion: updated.QuestionVersion, QuestionSnapshotHash: updated.QuestionSnapshotHash, Visual: updated.Visual,
+            CurriculumNodeId: updated.CurriculumNodeId,
+            ChapterNodeId: updated.ChapterNodeId,
+            ChapterName: updated.ChapterName,
+            LessonNodeId: updated.LessonNodeId,
+            LessonName: updated.LessonName,
+            KnowledgeName: updated.KnowledgeName,
+            CognitiveLevel: updated.CognitiveLevel,
+            TagSource: updated.TagSource,
+            TagConfidence: updated.TagConfidence,
+            TagConfirmed: updated.TagConfirmed));
     }
 
     [HttpPut("{jobId:guid}/question-scores")]
@@ -514,5 +540,15 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ImageUrl: updated.ImageUrl,
             SourceBlockIds: updated.SourceBlockIds,
             PageNumber: updated.PageNumber,
-            Rubric: updated.Rubric, QuestionVersion: updated.QuestionVersion, QuestionSnapshotHash: updated.QuestionSnapshotHash, Visual: updated.Visual);
+            Rubric: updated.Rubric, QuestionVersion: updated.QuestionVersion, QuestionSnapshotHash: updated.QuestionSnapshotHash, Visual: updated.Visual,
+            CurriculumNodeId: updated.CurriculumNodeId,
+            ChapterNodeId: updated.ChapterNodeId,
+            ChapterName: updated.ChapterName,
+            LessonNodeId: updated.LessonNodeId,
+            LessonName: updated.LessonName,
+            KnowledgeName: updated.KnowledgeName,
+            CognitiveLevel: updated.CognitiveLevel,
+            TagSource: updated.TagSource,
+            TagConfidence: updated.TagConfidence,
+            TagConfirmed: updated.TagConfirmed);
 }

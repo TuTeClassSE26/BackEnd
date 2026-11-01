@@ -11,7 +11,8 @@
           "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
           "knowledge": [
             {
-              "name": "Bài 1: Giới thiệu về khoa học tự nhiên"
+              "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -19,7 +20,8 @@
           "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
           "knowledge": [
             {
-              "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên"
+              "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -27,7 +29,8 @@
           "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học",
           "knowledge": [
             {
-              "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học"
+              "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -40,7 +43,8 @@
           "name": "Bài 17: Tế bào",
           "knowledge": [
             {
-              "name": "Bài 17: Tế bào"
+              "name": "Bài 17: Tế bào",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -48,7 +52,8 @@
           "name": "Bài 18: Thực hành quan sát tế bào sinh vật",
           "knowledge": [
             {
-              "name": "Bài 18: Thực hành quan sát tế bào sinh vật"
+              "name": "Bài 18: Thực hành quan sát tế bào sinh vật",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -56,7 +61,8 @@
           "name": "Ôn tập chủ đề 6",
           "knowledge": [
             {
-              "name": "Ôn tập chủ đề 6"
+              "name": "Ôn tập chủ đề 6",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -69,7 +75,8 @@
           "name": "Bài 19: Cơ thể đơn bào và cơ thể đa bào",
           "knowledge": [
             {
-              "name": "Bài 19: Cơ thể đơn bào và cơ thể đa bào"
+              "name": "Bài 19: Cơ thể đơn bào và cơ thể đa bào",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -77,7 +84,8 @@
           "name": "Bài 20: Các cấp độ tổ chức trong cơ thể đa bào",
           "knowledge": [
             {
-              "name": "Bài 20: Các cấp độ tổ chức trong cơ thể đa bào"
+              "name": "Bài 20: Các cấp độ tổ chức trong cơ thể đa bào",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -85,7 +93,8 @@
           "name": "Bài 21: Thực hành quan sát sinh vật",
           "knowledge": [
             {
-              "name": "Bài 21: Thực hành quan sát sinh vật"
+              "name": "Bài 21: Thực hành quan sát sinh vật",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -93,7 +102,8 @@
           "name": "Ôn tập chủ đề 7",
           "knowledge": [
             {
-              "name": "Ôn tập chủ đề 7"
+              "name": "Ôn tập chủ đề 7",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -106,7 +116,8 @@
           "name": "Bài 22: Phân loại thế giới sống",
           "knowledge": [
             {
-              "name": "Bài 22: Phân loại thế giới sống"
+              "name": "Bài 22: Phân loại thế giới sống",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -114,7 +125,8 @@
           "name": "Bài 23: Thực hành xây dựng khoá lưỡng phân",
           "knowledge": [
             {
-              "name": "Bài 23: Thực hành xây dựng khoá lưỡng phân"
+              "name": "Bài 23: Thực hành xây dựng khoá lưỡng phân",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -122,7 +134,8 @@
           "name": "Bài 24: Virus",
           "knowledge": [
             {
-              "name": "Bài 24: Virus"
+              "name": "Bài 24: Virus",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -130,7 +143,8 @@
           "name": "Bài 25: Vi khuẩn",
           "knowledge": [
             {
-              "name": "Bài 25: Vi khuẩn"
+              "name": "Bài 25: Vi khuẩn",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -138,7 +152,8 @@
           "name": "Bài 26: Thực hành quan sát vi khuẩn. Tìm hiểu các bước làm sữa chua",
           "knowledge": [
             {
-              "name": "Bài 26: Thực hành quan sát vi khuẩn. Tìm hiểu các bước làm sữa chua"
+              "name": "Bài 26: Thực hành quan sát vi khuẩn. Tìm hiểu các bước làm sữa chua",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -146,7 +161,8 @@
           "name": "Bài 27: Nguyên sinh vật",
           "knowledge": [
             {
-              "name": "Bài 27: Nguyên sinh vật"
+              "name": "Bài 27: Nguyên sinh vật",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -154,7 +170,8 @@
           "name": "Bài 28: Nấm",
           "knowledge": [
             {
-              "name": "Bài 28: Nấm"
+              "name": "Bài 28: Nấm",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -162,7 +179,8 @@
           "name": "Bài 29: Thực vật",
           "knowledge": [
             {
-              "name": "Bài 29: Thực vật"
+              "name": "Bài 29: Thực vật",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -170,7 +188,8 @@
           "name": "Bài 30: Thực hành phân loại thực vật",
           "knowledge": [
             {
-              "name": "Bài 30: Thực hành phân loại thực vật"
+              "name": "Bài 30: Thực hành phân loại thực vật",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -178,7 +197,8 @@
           "name": "Bài 31: Động vật",
           "knowledge": [
             {
-              "name": "Bài 31: Động vật"
+              "name": "Bài 31: Động vật",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -186,7 +206,8 @@
           "name": "Bài 32: Thực hành quan sát và phân loại động vật ngoài thiên nhiên",
           "knowledge": [
             {
-              "name": "Bài 32: Thực hành quan sát và phân loại động vật ngoài thiên nhiên"
+              "name": "Bài 32: Thực hành quan sát và phân loại động vật ngoài thiên nhiên",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -194,7 +215,8 @@
           "name": "Bài 33: Đa dạng sinh học",
           "knowledge": [
             {
-              "name": "Bài 33: Đa dạng sinh học"
+              "name": "Bài 33: Đa dạng sinh học",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -202,7 +224,8 @@
           "name": "Bài 34: Tìm hiểu sinh vật ngoài thiên nhiên",
           "knowledge": [
             {
-              "name": "Bài 34: Tìm hiểu sinh vật ngoài thiên nhiên"
+              "name": "Bài 34: Tìm hiểu sinh vật ngoài thiên nhiên",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -210,7 +233,8 @@
           "name": "Ôn tập chủ đề 8",
           "knowledge": [
             {
-              "name": "Ôn tập chủ đề 8"
+              "name": "Ôn tập chủ đề 8",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

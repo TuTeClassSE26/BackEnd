@@ -11,13 +11,16 @@
           "name": "Bài 1: Giới thiệu về trí tuệ nhân tạo",
           "knowledge": [
             {
-              "name": "Giải thích được sơ lược về khái niệm Trí tuệ nhân tạo (AI)."
+              "name": "Giải thích được sơ lược về khái niệm Trí tuệ nhân tạo (AI).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được ví dụ để thấy một hệ thống AI có tri thức, có khả năng suy luận và khả năng học,…"
+              "name": "Nêu được ví dụ để thấy một hệ thống AI có tri thức, có khả năng suy luận và khả năng học,…",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Biết được một số lĩnh vực nghiên cứu của AI."
+              "name": "Biết được một số lĩnh vực nghiên cứu của AI.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -25,13 +28,16 @@
           "name": "Bài 2: Giới thiệu về trí tuệ nhân tạo (tiếp theo)",
           "knowledge": [
             {
-              "name": "Chỉ ra được một số lĩnh vực của khoa học công nghệ, đời sống đã và đang phát triển mạnh mẽ dựa trên những thành tựu to lớn của AI."
+              "name": "Chỉ ra được một số lĩnh vực của khoa học công nghệ, đời sống đã và đang phát triển mạnh mẽ dựa trên những thành tựu to lớn của AI.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được ví dụ minh hoạ cho một số ứng dụng điển hình của AI như: Điều khiển tự động, chẩn đoán bệnh, nhận dạng chữ viết tay, nhận dạng tiếng nói và khuôn mặt, trợ lí ảo,…"
+              "name": "Nêu được ví dụ minh hoạ cho một số ứng dụng điển hình của AI như: Điều khiển tự động, chẩn đoán bệnh, nhận dạng chữ viết tay, nhận dạng tiếng nói và khuôn mặt, trợ lí ảo,…",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được cảnh báo về sự phát triển của AI trong tương lai."
+              "name": "Nêu được cảnh báo về sự phát triển của AI trong tương lai.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -44,7 +50,8 @@
           "name": "Bài 1: Cơ sở mạng máy tính",
           "knowledge": [
             {
-              "name": "Nêu được chức năng chính của một số thiết bị mạng thông dụng: Access Point, Switch, Modem, Router."
+              "name": "Nêu được chức năng chính của một số thiết bị mạng thông dụng: Access Point, Switch, Modem, Router.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -52,7 +59,8 @@
           "name": "Bài 2: Các giao thức mạng",
           "knowledge": [
             {
-              "name": "Mô tả sơ lược được vai trò và chức năng của giao thức mạng nói chung và giao thức TCP/IP nói riêng."
+              "name": "Mô tả sơ lược được vai trò và chức năng của giao thức mạng nói chung và giao thức TCP/IP nói riêng.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -60,13 +68,16 @@
           "name": "Bài 3: Thực hành thiết lập kết nối và sử dụng mạng",
           "knowledge": [
             {
-              "name": "Kết nối được máy tính với các thiết bị Access Point, Switch."
+              "name": "Kết nối được máy tính với các thiết bị Access Point, Switch.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Kết nối được thiết bị di động vào mạng máy tính."
+              "name": "Kết nối được thiết bị di động vào mạng máy tính.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được các chức năng mạng của hệ điều hành chia sẻ tài nguyên."
+              "name": "Sử dụng được các chức năng mạng của hệ điều hành chia sẻ tài nguyên.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -79,10 +90,12 @@
           "name": "Giữ gìn tính nhân văn trong thế giới ảo",
           "knowledge": [
             {
-              "name": "Phân tích được ưu và nhược điểm về giao tiếp trong thế giới ảo qua các ví dụ cụ thể."
+              "name": "Phân tích được ưu và nhược điểm về giao tiếp trong thế giới ảo qua các ví dụ cụ thể.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Phân tích được tính nhân văn trong ứng xử ở một số tình huống tham gia thế giới ảo."
+              "name": "Phân tích được tính nhân văn trong ứng xử ở một số tình huống tham gia thế giới ảo.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -95,13 +108,16 @@
           "name": "Bài 1: Làm quen với ngôn ngữ đánh dấu siêu văn bản",
           "knowledge": [
             {
-              "name": "Nhận biết được một số khái niệm chính của ngôn ngữ đánh dấu siêu văn bản: phần tử, thẻ mở, thẻ đóng."
+              "name": "Nhận biết được một số khái niệm chính của ngôn ngữ đánh dấu siêu văn bản: phần tử, thẻ mở, thẻ đóng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Trình bày được cấu trúc của văn bản HTML."
+              "name": "Trình bày được cấu trúc của văn bản HTML.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tạo được một trang web đơn giản bằng ngôn ngữ đánh dấu siêu văn bản."
+              "name": "Tạo được một trang web đơn giản bằng ngôn ngữ đánh dấu siêu văn bản.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -109,13 +125,16 @@
           "name": "Bài 2: Định dạng văn bản và tạo siêu liên kết",
           "knowledge": [
             {
-              "name": "Trình bày được cách tạo nội dung trang web theo đoạn văn bản và cách tạo tiêu đề mục."
+              "name": "Trình bày được cách tạo nội dung trang web theo đoạn văn bản và cách tạo tiêu đề mục.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Liệt kê được một số cách làm nổi bật văn bản trên trình duyệt web."
+              "name": "Liệt kê được một số cách làm nổi bật văn bản trên trình duyệt web.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được cách tạo siêu liên kết."
+              "name": "Mô tả được cách tạo siêu liên kết.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -123,13 +142,16 @@
           "name": "Bài 3: Thực hành định dạng văn bản và tạo siêu liên kết",
           "knowledge": [
             {
-              "name": "Tạo được trang web đơn giản với các đoạn văn bản và các tiêu đề mục."
+              "name": "Tạo được trang web đơn giản với các đoạn văn bản và các tiêu đề mục.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Làm nổi bật được nội dung văn bản trên màn hình trình duyệt web."
+              "name": "Làm nổi bật được nội dung văn bản trên màn hình trình duyệt web.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tạo được siêu liên kết."
+              "name": "Tạo được siêu liên kết.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -137,10 +159,12 @@
           "name": "Bài 4: Trình bày nội dung theo dạng danh sách, bảng biểu",
           "knowledge": [
             {
-              "name": "Trình bày được nội dung dạng danh sách trên trang web."
+              "name": "Trình bày được nội dung dạng danh sách trên trang web.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tạo được bảng biểu trên trang web."
+              "name": "Tạo được bảng biểu trên trang web.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -148,10 +172,12 @@
           "name": "Bài 5: Chèn hình ảnh, âm thanh, video và sử dụng khung",
           "knowledge": [
             {
-              "name": "Chèn được hình ảnh, tệp âm thanh, video vào trang web."
+              "name": "Chèn được hình ảnh, tệp âm thanh, video vào trang web.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nhúng được nội dung trang web khác vào trang web."
+              "name": "Nhúng được nội dung trang web khác vào trang web.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -159,13 +185,16 @@
           "name": "Bài 6: Tạo biểu mẫu",
           "knowledge": [
             {
-              "name": "Phát biểu được khái niệm biểu mẫu."
+              "name": "Phát biểu được khái niệm biểu mẫu.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được một số điều khiển hỗ trợ nhập dữ liệu trên trang web."
+              "name": "Mô tả được một số điều khiển hỗ trợ nhập dữ liệu trên trang web.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nêu được một số lưu ý trong thiết kế biểu mẫu."
+              "name": "Nêu được một số lưu ý trong thiết kế biểu mẫu.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -173,13 +202,16 @@
           "name": "Bài 7: Thực hành tạo biểu mẫu",
           "knowledge": [
             {
-              "name": "Tạo được biểu mẫu trên trang web."
+              "name": "Tạo được biểu mẫu trên trang web.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thêm được các điều kiện thông dụng vào biểu mẫu."
+              "name": "Thêm được các điều kiện thông dụng vào biểu mẫu.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thiết kế được biểu mẫu phù hợp với yêu cầu nhập dữ liệu."
+              "name": "Thiết kế được biểu mẫu phù hợp với yêu cầu nhập dữ liệu.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -187,13 +219,16 @@
           "name": "Bài 8: Làm quen với CSS",
           "knowledge": [
             {
-              "name": "Nêu được mục đích sử dụng CSS."
+              "name": "Nêu được mục đích sử dụng CSS.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được bộ chọn phần tử và cách áp dụng CSS."
+              "name": "Mô tả được bộ chọn phần tử và cách áp dụng CSS.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được một số thuộc tính định dạng CSS."
+              "name": "Trình bày được một số thuộc tính định dạng CSS.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -201,13 +236,16 @@
           "name": "Bài 9: Thực hành định dạng một số thuộc tính CSS",
           "knowledge": [
             {
-              "name": "Khai báo được bộ chọn phần tử."
+              "name": "Khai báo được bộ chọn phần tử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Sử dụng được internal CSS, external CSS."
+              "name": "Sử dụng được internal CSS, external CSS.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được một số thuộc tính CSS."
+              "name": "Sử dụng được một số thuộc tính CSS.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -215,7 +253,8 @@
           "name": "Bài 10: Bộ chọn lớp, bộ chọn định danh",
           "knowledge": [
             {
-              "name": "Sử dụng được bộ chọn lớp, bộ chọn định danh."
+              "name": "Sử dụng được bộ chọn lớp, bộ chọn định danh.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -223,13 +262,16 @@
           "name": "Bài 11: Mô hình hộp, bố cục trang web",
           "knowledge": [
             {
-              "name": "Mô tả được mô hình hộp trong trình bày phần tử HTML."
+              "name": "Mô tả được mô hình hộp trong trình bày phần tử HTML.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Trình bày được cách hiển thị phần tử theo khối, theo dòng."
+              "name": "Trình bày được cách hiển thị phần tử theo khối, theo dòng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nhận diện được các thành phần cơ bản trong bố cục trang web."
+              "name": "Nhận diện được các thành phần cơ bản trong bố cục trang web.",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -237,10 +279,12 @@
           "name": "Bài 12: Dự án nhỏ: Tạo trang web báo tường",
           "knowledge": [
             {
-              "name": "Sử dụng được các phần tử HTML để tạo trang web."
+              "name": "Sử dụng được các phần tử HTML để tạo trang web.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Sử dụng được bảng định dạng CSS để tạo trang web đa dạng và sinh động."
+              "name": "Sử dụng được bảng định dạng CSS để tạo trang web đa dạng và sinh động.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -253,10 +297,12 @@
           "name": "Bài 1: Giới thiệu nhóm nghề Dịch vụ và Quản trị trong ngành Công nghệ thông tin",
           "knowledge": [
             {
-              "name": "Trình bày được thông tin hướng nghiệp nhóm nghề Dịch vụ và Quản trị: Sửa chữa và bảo trì máy tính, quản trị mạng, quản trị và bảo trì hệ thống, bảo mật hệ thống thông tin."
+              "name": "Trình bày được thông tin hướng nghiệp nhóm nghề Dịch vụ và Quản trị: Sửa chữa và bảo trì máy tính, quản trị mạng, quản trị và bảo trì hệ thống, bảo mật hệ thống thông tin.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tự tìm kiếm và khai thác được thông tin hướng nghiệp về một số nghề trong nhóm nghề Dịch vụ và Quản trị ngành Công nghệ thông tin."
+              "name": "Tự tìm kiếm và khai thác được thông tin hướng nghiệp về một số nghề trong nhóm nghề Dịch vụ và Quản trị ngành Công nghệ thông tin.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -264,13 +310,16 @@
           "name": "Bài 2: Một số nghề khác trong ngành Công nghệ thông tin và một số nghề ứng dụng công nghệ thông tin",
           "knowledge": [
             {
-              "name": "Nêu được tên một số nghề trong ngành Công nghiệp phần mềm hoặc trong chuyển đổi số."
+              "name": "Nêu được tên một số nghề trong ngành Công nghiệp phần mềm hoặc trong chuyển đổi số.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nêu được tên một số nghề ứng dụng công nghệ thông tin trong ngành Truyền thông đa phương tiện hoặc các lĩnh vực khác."
+              "name": "Nêu được tên một số nghề ứng dụng công nghệ thông tin trong ngành Truyền thông đa phương tiện hoặc các lĩnh vực khác.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Giải thích được vai trò và công việc của những nghề này."
+              "name": "Giải thích được vai trò và công việc của những nghề này.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -278,13 +327,16 @@
           "name": "Bài 3: Dự án nhỏ: Tìm hiểu thông tin tuyển sinh và hướng nghiệp về lĩnh vực đào tạo “Máy tính và Công nghệ thông tin” ở Việt Nam",
           "knowledge": [
             {
-              "name": "Tìm hiểu và trình bày được thông tin tuyển sinh và hướng nghiệp một số ngành đào tạo thuộc lĩnh vực đào tạo Máy tính và Công nghệ thông tin."
+              "name": "Tìm hiểu và trình bày được thông tin tuyển sinh và hướng nghiệp một số ngành đào tạo thuộc lĩnh vực đào tạo Máy tính và Công nghệ thông tin.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Tìm hiểu và trình bày được vai trò và công việc của chuyên viên công nghệ thông tin trong một số ngành nghề có nhiều ứng dụng công nghệ thông tin."
+              "name": "Tìm hiểu và trình bày được vai trò và công việc của chuyên viên công nghệ thông tin trong một số ngành nghề có nhiều ứng dụng công nghệ thông tin.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi ý kiến về những thông tin trên."
+              "name": "Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi ý kiến về những thông tin trên.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -297,7 +349,8 @@
           "name": "Bài 1: Môi trường truyền dẫn",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Môi trường truyền dẫn."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Môi trường truyền dẫn.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -305,7 +358,8 @@
           "name": "Bài 2: Thiết bị mạng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thiết bị mạng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thiết bị mạng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -313,7 +367,8 @@
           "name": "Bài 3: Thiết kế mạng LAN",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Thiết kế mạng LAN."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Thiết kế mạng LAN.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -321,7 +376,8 @@
           "name": "Bài 4: Thực hành về nhận diện thiết bị mạng và thiết kế mạng LAN (Bài tập nhóm)",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thực hành về nhận diện thiết bị mạng và thiết kế mạng LAN (Bài tập nhóm)."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thực hành về nhận diện thiết bị mạng và thiết kế mạng LAN (Bài tập nhóm).",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -334,7 +390,8 @@
           "name": "F CS1 : Giới thiệu học máy và khoa học dữ liệu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: F CS1 : Giới thiệu học máy và khoa học dữ liệu."
+              "name": "Ôn tập và vận dụng nội dung: F CS1 : Giới thiệu học máy và khoa học dữ liệu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -342,7 +399,8 @@
           "name": "Bài 1: Giới thiệu về học máy",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Giới thiệu về học máy."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Giới thiệu về học máy.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -350,7 +408,8 @@
           "name": "Bài 2: Giới thiệu về khoa học dữ liệu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Giới thiệu về khoa học dữ liệu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Giới thiệu về khoa học dữ liệu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -358,7 +417,8 @@
           "name": "Bài 3: Giới thiệu về khoa học dữ liệu (Tiếp theo)",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Giới thiệu về khoa học dữ liệu (Tiếp theo)."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Giới thiệu về khoa học dữ liệu (Tiếp theo).",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -366,7 +426,8 @@
           "name": "Bài 4: Thực hành phân tích dữ liệu",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thực hành phân tích dữ liệu."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thực hành phân tích dữ liệu.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -374,7 +435,8 @@
           "name": "F CS2 : Mô phỏng trong giải quyết vấn đề",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: F CS2 : Mô phỏng trong giải quyết vấn đề."
+              "name": "Ôn tập và vận dụng nội dung: F CS2 : Mô phỏng trong giải quyết vấn đề.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -382,7 +444,8 @@
           "name": "Bài 1: Mô phỏng được sử dụng trong nhiều lĩnh vực",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Mô phỏng được sử dụng trong nhiều lĩnh vực."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Mô phỏng được sử dụng trong nhiều lĩnh vực.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -390,7 +453,8 @@
           "name": "Bài 2: Thực hành về mô phỏng",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thực hành về mô phỏng."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thực hành về mô phỏng.",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -403,10 +467,12 @@
           "name": "Bài 1: Thực hành kết nối máy tính với ti vi thông minh",
           "knowledge": [
             {
-              "name": "Kết nối được máy tính với ti vi thông minh qua kết nối không dây ."
+              "name": "Kết nối được máy tính với ti vi thông minh qua kết nối không dây .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Thực hiện truyền các tệp âm thanh, hình ảnh và video giữa máy tính và ti vi thông minh phù hợp với nhu cầu sử dụng và đạt hiệu quả tốt ."
+              "name": "Thực hiện truyền các tệp âm thanh, hình ảnh và video giữa máy tính và ti vi thông minh phù hợp với nhu cầu sử dụng và đạt hiệu quả tốt .",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -414,10 +480,12 @@
           "name": "Bài 2: Thực hành theo nhóm: Kết nối các thiết bị không dây cho ứng dụng",
           "knowledge": [
             {
-              "name": "Kết nối được một số thiết bị thông minh ."
+              "name": "Kết nối được một số thiết bị thông minh .",
+              "cognitiveLevel": null
             },
             {
-              "name": "Khai thác được các tính năng của các thiết bị đó ."
+              "name": "Khai thác được các tính năng của các thiết bị đó .",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -430,7 +498,8 @@
           "name": "Bài 1: Giới thiệu phần mềm tạo website",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 1: Giới thiệu phần mềm tạo website."
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Giới thiệu phần mềm tạo website.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -438,7 +507,8 @@
           "name": "Bài 2: Tạo website bằng phần mềm",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 2: Tạo website bằng phần mềm."
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Tạo website bằng phần mềm.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -446,7 +516,8 @@
           "name": "Bài 3: Tạo thanh điều hướng cho trang web",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 3: Tạo thanh điều hướng cho trang web."
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Tạo thanh điều hướng cho trang web.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -454,7 +525,8 @@
           "name": "Bài 4: Tạo nội dung văn bản cho trang web",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 4: Tạo nội dung văn bản cho trang web."
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Tạo nội dung văn bản cho trang web.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -462,7 +534,8 @@
           "name": "Bài 5: Tạo nội dung hình ảnh cho trang web",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 5: Tạo nội dung hình ảnh cho trang web."
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Tạo nội dung hình ảnh cho trang web.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -470,7 +543,8 @@
           "name": "Bài 6: Tạo biểu mẫu cho trang web và xuất bản website",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 6: Tạo biểu mẫu cho trang web và xuất bản website."
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Tạo biểu mẫu cho trang web và xuất bản website.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -478,7 +552,8 @@
           "name": "Bài 7: Tạo sản phẩm theo nhóm (Bài tập nhóm)",
           "knowledge": [
             {
-              "name": "Ôn tập và vận dụng nội dung: Bài 7: Tạo sản phẩm theo nhóm (Bài tập nhóm)."
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Tạo sản phẩm theo nhóm (Bài tập nhóm).",
+              "cognitiveLevel": "Apply"
             }
           ]
         }

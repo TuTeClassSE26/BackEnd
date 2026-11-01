@@ -24,6 +24,9 @@ public class CurriculumNode : SoftDeletableEntity
 
     public string? Requirement { get; set; }
 
+    /// <summary>Mức độ của yêu cầu cần đạt: Recognize, Understand, Apply, ApplyHigh. Null khi câu không phải yêu cầu cần đạt.</summary>
+    public string? RequirementLevel { get; set; }
+
     /// <summary>Tên chương trình gốc khi môn bị gộp theo cấp, ví dụ Tiếng Việt hoặc Khoa học tự nhiên.</summary>
     public string? ProgramLabel { get; set; }
 

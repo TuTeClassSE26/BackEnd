@@ -11,7 +11,8 @@
           "name": "Unit 1: Where we live",
           "knowledge": [
             {
-              "name": "Unit 1: Where we live"
+              "name": "Unit 1: Where we live",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -24,7 +25,8 @@
           "name": "Unit 2: The mind's eye",
           "knowledge": [
             {
-              "name": "Unit 2: The mind's eye"
+              "name": "Unit 2: The mind's eye",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -37,7 +39,8 @@
           "name": "Unit 3: Changing planet",
           "knowledge": [
             {
-              "name": "Unit 3: Changing planet"
+              "name": "Unit 3: Changing planet",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -50,7 +53,8 @@
           "name": "Unit 4: The good life",
           "knowledge": [
             {
-              "name": "Unit 4: The good life"
+              "name": "Unit 4: The good life",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -63,7 +67,8 @@
           "name": "Unit 5: Survival",
           "knowledge": [
             {
-              "name": "Unit 5: Survival"
+              "name": "Unit 5: Survival",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -76,7 +81,8 @@
           "name": "Unit 6: Art matters",
           "knowledge": [
             {
-              "name": "Unit 6: Art matters"
+              "name": "Unit 6: Art matters",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -89,7 +95,8 @@
           "name": "Unit 7: Getting around",
           "knowledge": [
             {
-              "name": "Unit 7: Getting around"
+              "name": "Unit 7: Getting around",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -102,7 +109,8 @@
           "name": "Unit 8: Competition",
           "knowledge": [
             {
-              "name": "Unit 8: Competition"
+              "name": "Unit 8: Competition",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -115,7 +123,8 @@
           "name": "Unit 9: Danger",
           "knowledge": [
             {
-              "name": "Unit 9: Danger"
+              "name": "Unit 9: Danger",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -128,7 +137,8 @@
           "name": "Unit 10: Mysteries",
           "knowledge": [
             {
-              "name": "Unit 10: Mysteries"
+              "name": "Unit 10: Mysteries",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -141,7 +151,8 @@
           "name": "Unit 11: Learning",
           "knowledge": [
             {
-              "name": "Unit 11: Learning"
+              "name": "Unit 11: Learning",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -154,7 +165,8 @@
           "name": "Unit 12: Innovation",
           "knowledge": [
             {
-              "name": "Unit 12: Innovation"
+              "name": "Unit 12: Innovation",
+              "cognitiveLevel": null
             }
           ]
         }

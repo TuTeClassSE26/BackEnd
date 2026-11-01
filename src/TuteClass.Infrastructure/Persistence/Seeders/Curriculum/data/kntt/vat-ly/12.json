@@ -11,19 +11,24 @@
           "name": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
           "knowledge": [
             {
-              "name": "Hiểu được mô hình động học phân tử về cấu tạo chất:"
+              "name": "Hiểu được mô hình động học phân tử về cấu tạo chất:",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Các chất được cấu tạo từ các hạt riêng biệt là phân tử."
+              "name": "Các chất được cấu tạo từ các hạt riêng biệt là phân tử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các phân tử chuyển động không ngừng. Nhiệt độ của vật càng cao thì tốc độ trung bình của các phân tử càng lớn."
+              "name": "Các phân tử chuyển động không ngừng. Nhiệt độ của vật càng cao thì tốc độ trung bình của các phân tử càng lớn.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Giữa các phân tử có lực liên kết phân tử."
+              "name": "Giữa các phân tử có lực liên kết phân tử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Các chất có thể chuyển từ thể này sang thể khác."
+              "name": "Các chất có thể chuyển từ thể này sang thể khác.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -31,34 +36,44 @@
           "name": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
           "knowledge": [
             {
-              "name": "Phát biểu được định nghĩa nội năng trong nhiệt động lực học."
+              "name": "Phát biểu được định nghĩa nội năng trong nhiệt động lực học.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Tổng động năng và thế năng của các phân tử cấu tạo nên vật được gọi là nội năng của vật. Nội năng được kí hiệu bằng chữ U và có đơn vị là jun (J)."
+              "name": "Tổng động năng và thế năng của các phân tử cấu tạo nên vật được gọi là nội năng của vật. Nội năng được kí hiệu bằng chữ U và có đơn vị là jun (J).",
+              "cognitiveLevel": null
             },
             {
-              "name": "Chứng minh được nội năng của một vật phụ thuộc vào nhiệt độ và thể tích."
+              "name": "Chứng minh được nội năng của một vật phụ thuộc vào nhiệt độ và thể tích.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Có thể làm thay đổi nội năng của vật bằng cách: Thực hiện công, truyền nhiệt."
+              "name": "Có thể làm thay đổi nội năng của vật bằng cách: Thực hiện công, truyền nhiệt.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Định luật I của nhiệt động lực học: Độ biến thiên nội năng của vật bằng tổng công vànhiệt lượng vật nhận được: ΔU = A + Q."
+              "name": "Định luật I của nhiệt động lực học: Độ biến thiên nội năng của vật bằng tổng công vànhiệt lượng vật nhận được: ΔU = A + Q.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Quy ước về dấu của A và Q:"
+              "name": "Quy ước về dấu của A và Q:",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Q > 0: Vật nhận nhiệt lượng từ vật khác."
+              "name": "+ Q > 0: Vật nhận nhiệt lượng từ vật khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ Q < 0: Vật truyền nhiệt lượng cho vật khác."
+              "name": "+ Q < 0: Vật truyền nhiệt lượng cho vật khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ A > 0: Vật nhận công từ vật khác."
+              "name": "+ A > 0: Vật nhận công từ vật khác.",
+              "cognitiveLevel": null
             },
             {
-              "name": "+ A < 0: Vật thực hiện công lên vật khác."
+              "name": "+ A < 0: Vật thực hiện công lên vật khác.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -66,13 +81,16 @@
           "name": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
           "knowledge": [
             {
-              "name": "Hiểu và trình bày được khái niệm nhiệt độ, các thang nhiệt độ và nguyên lý hoạt động của nhiệt kế."
+              "name": "Hiểu và trình bày được khái niệm nhiệt độ, các thang nhiệt độ và nguyên lý hoạt động của nhiệt kế.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được sự truyền năng lượng nhiệt."
+              "name": "Giải thích được sự truyền năng lượng nhiệt.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm vững cách quy đổi giữa các thang nhiệt độ."
+              "name": "Nắm vững cách quy đổi giữa các thang nhiệt độ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -80,13 +98,16 @@
           "name": "Bài 4: Nhiệt dung riêng",
           "knowledge": [
             {
-              "name": "Hiểu và trình bày được khái niệm nhiệt dung riêng và đơn vị đo."
+              "name": "Hiểu và trình bày được khái niệm nhiệt dung riêng và đơn vị đo.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được ý nghĩa của nhiệt dung riêng trong các hiện tượng nhiệt học."
+              "name": "Giải thích được ý nghĩa của nhiệt dung riêng trong các hiện tượng nhiệt học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng công thức tính nhiệt lượng trong các bài toán thực tế."
+              "name": "Vận dụng công thức tính nhiệt lượng trong các bài toán thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -94,13 +115,16 @@
           "name": "Bài 5: Nhiệt nóng chảy riêng",
           "knowledge": [
             {
-              "name": "Hiểu và trình bày được khái niệm nhiệt nóng chảy riêng và đơn vị đo."
+              "name": "Hiểu và trình bày được khái niệm nhiệt nóng chảy riêng và đơn vị đo.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được ý nghĩa của nhiệt nóng chảy riêng trong các hiện tượng nhiệt học."
+              "name": "Giải thích được ý nghĩa của nhiệt nóng chảy riêng trong các hiện tượng nhiệt học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng công thức tính nhiệt lượng trong quá trình nóng chảy."
+              "name": "Vận dụng công thức tính nhiệt lượng trong quá trình nóng chảy.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -108,13 +132,16 @@
           "name": "Bài 6: Nhiệt hoá hơi riêng",
           "knowledge": [
             {
-              "name": "Hiểu và trình bày được khái niệm nhiệt hóa hơi riêng và đơn vị đo."
+              "name": "Hiểu và trình bày được khái niệm nhiệt hóa hơi riêng và đơn vị đo.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được ý nghĩa của nhiệt hóa hơi riêng trong các hiện tượng nhiệt học."
+              "name": "Giải thích được ý nghĩa của nhiệt hóa hơi riêng trong các hiện tượng nhiệt học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng công thức tính nhiệt lượng trong quá trình hóa hơi."
+              "name": "Vận dụng công thức tính nhiệt lượng trong quá trình hóa hơi.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -122,10 +149,12 @@
           "name": "Bài 7: Bài tập về vật lí nhiệt",
           "knowledge": [
             {
-              "name": "Vận dụng được kiến thức về vật lý nhiệt vào giải bài tập."
+              "name": "Vận dụng được kiến thức về vật lý nhiệt vào giải bài tập.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nắm vững các khái niệm và công thức liên quan đến nhiệt học."
+              "name": "Nắm vững các khái niệm và công thức liên quan đến nhiệt học.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -138,13 +167,16 @@
           "name": "Bài 8: Mô hình động học phân tử chất khí",
           "knowledge": [
             {
-              "name": "Hiểu và trình bày được khái niệm mô hình động học phân tử của chất khí."
+              "name": "Hiểu và trình bày được khái niệm mô hình động học phân tử của chất khí.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Giải thích được ý nghĩa của mô hình động học phân tử trong các hiện tượng khí học."
+              "name": "Giải thích được ý nghĩa của mô hình động học phân tử trong các hiện tượng khí học.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng công thức để tính các đại lượng liên quan."
+              "name": "Vận dụng công thức để tính các đại lượng liên quan.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -152,13 +184,16 @@
           "name": "Bài 9: Định luật Boyle",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được định luật Boyle."
+              "name": "Hiểu và phát biểu được định luật Boyle.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được các quá trình biến đổi trạng thái của khí lý tưởng theo định luật Boyle."
+              "name": "Mô tả được các quá trình biến đổi trạng thái của khí lý tưởng theo định luật Boyle.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng định luật Boyle để giải các bài tập liên quan."
+              "name": "Vận dụng định luật Boyle để giải các bài tập liên quan.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -166,13 +201,16 @@
           "name": "Bài 10: Định luật Charles",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được định luật Charles."
+              "name": "Hiểu và phát biểu được định luật Charles.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được các quá trình biến đổi trạng thái của khí lý tưởng theo định luật Charles."
+              "name": "Mô tả được các quá trình biến đổi trạng thái của khí lý tưởng theo định luật Charles.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng định luật Charles để giải các bài tập liên quan."
+              "name": "Vận dụng định luật Charles để giải các bài tập liên quan.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -180,13 +218,16 @@
           "name": "Bài 11: Phương trình trạng thái của khí lí tưởng",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được phương trình trạng thái của khí lý tưởng."
+              "name": "Hiểu và phát biểu được phương trình trạng thái của khí lý tưởng.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được các quá trình biến đổi trạng thái của khí lý tưởng theo phương trình trạng thái."
+              "name": "Mô tả được các quá trình biến đổi trạng thái của khí lý tưởng theo phương trình trạng thái.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng phương trình trạng thái để giải các bài tập liên quan."
+              "name": "Vận dụng phương trình trạng thái để giải các bài tập liên quan.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -194,16 +235,20 @@
           "name": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được mô hình động học phân tử của khí."
+              "name": "Hiểu và phát biểu được mô hình động học phân tử của khí.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được cách thức áp suất của khí được tạo ra từ các va chạm của phân tử khí với thành bình."
+              "name": "Mô tả được cách thức áp suất của khí được tạo ra từ các va chạm của phân tử khí với thành bình.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Hiểu mối quan hệ giữa động năng phân tử và nhiệt độ."
+              "name": "Hiểu mối quan hệ giữa động năng phân tử và nhiệt độ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Vận dụng kiến thức để giải các bài tập liên quan."
+              "name": "Vận dụng kiến thức để giải các bài tập liên quan.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -211,10 +256,12 @@
           "name": "Bài 13: Bài tập về khí lí tưởng",
           "knowledge": [
             {
-              "name": "Hiểu và vận dụng được các định luật và phương trình trạng thái của khí lý tưởng."
+              "name": "Hiểu và vận dụng được các định luật và phương trình trạng thái của khí lý tưởng.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Giải các bài tập liên quan đến định luật Boyle, định luật Charles và phương trình trạng thái của khí lý tưởng."
+              "name": "Giải các bài tập liên quan đến định luật Boyle, định luật Charles và phương trình trạng thái của khí lý tưởng.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -227,13 +274,16 @@
           "name": "Bài 14: Từ trường",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được khái niệm từ trường."
+              "name": "Hiểu và phát biểu được khái niệm từ trường.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được tính chất, đặc trưng của từ trường và cách biểu diễn đường sức từ."
+              "name": "Mô tả được tính chất, đặc trưng của từ trường và cách biểu diễn đường sức từ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng kiến thức để giải thích các ứng dụng của từ trường trong thực tế."
+              "name": "Vận dụng kiến thức để giải thích các ứng dụng của từ trường trong thực tế.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -241,13 +291,16 @@
           "name": "Bài 15: Lực từ tác dụng lên dây dẫn mang dòng điện. Cảm ứng từ",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được khái niệm lực từ tác dụng lên dây dẫn mang dòng điện và cảm ứng từ."
+              "name": "Hiểu và phát biểu được khái niệm lực từ tác dụng lên dây dẫn mang dòng điện và cảm ứng từ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được phương, chiều và độ lớn của lực từ tác dụng lên dây dẫn mang dòng điện trong từ trường đều."
+              "name": "Mô tả được phương, chiều và độ lớn của lực từ tác dụng lên dây dẫn mang dòng điện trong từ trường đều.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng kiến thức để giải thích các hiện tượng và bài tập liên quan đến lực từ và cảm ứng từ."
+              "name": "Vận dụng kiến thức để giải thích các hiện tượng và bài tập liên quan đến lực từ và cảm ứng từ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -255,13 +308,16 @@
           "name": "Bài 16: Từ thông. Hiện tượng cảm ứng điện từ",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được khái niệm từ thông."
+              "name": "Hiểu và phát biểu được khái niệm từ thông.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được hiện tượng cảm ứng điện từ và nguyên lý hoạt động."
+              "name": "Mô tả được hiện tượng cảm ứng điện từ và nguyên lý hoạt động.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng kiến thức để giải thích các hiện tượng và bài tập liên quan đến từ thông và hiện tượng cảm ứng điện từ."
+              "name": "Vận dụng kiến thức để giải thích các hiện tượng và bài tập liên quan đến từ thông và hiện tượng cảm ứng điện từ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -269,16 +325,20 @@
           "name": "Bài 17: Máy phát điện xoay chiều",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được nguyên tắc tạo ra dòng điện xoay chiều."
+              "name": "Hiểu và phát biểu được nguyên tắc tạo ra dòng điện xoay chiều.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được các đại lượng đặc trưng của dòng điện xoay chiều (cường độ và điện áp)."
+              "name": "Mô tả được các đại lượng đặc trưng của dòng điện xoay chiều (cường độ và điện áp).",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vẽ và phân tích được đồ thị biểu diễn suất điện động, điện áp và cường độ dòng điện theo thời gian."
+              "name": "Vẽ và phân tích được đồ thị biểu diễn suất điện động, điện áp và cường độ dòng điện theo thời gian.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Vận dụng kiến thức để giải thích các ứng dụng và quy tắc an toàn khi sử dụng dòng điện xoay chiều."
+              "name": "Vận dụng kiến thức để giải thích các ứng dụng và quy tắc an toàn khi sử dụng dòng điện xoay chiều.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -286,13 +346,16 @@
           "name": "Bài 18: Ứng dụng hiện tượng cảm ứng điện từ",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được khái niệm từ thông và hiện tượng cảm ứng điện từ."
+              "name": "Hiểu và phát biểu được khái niệm từ thông và hiện tượng cảm ứng điện từ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được phương trình tính từ thông và suất điện động cảm ứng."
+              "name": "Mô tả được phương trình tính từ thông và suất điện động cảm ứng.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng kiến thức để giải thích các hiện tượng và bài tập liên quan đến từ thông và hiện tượng cảm ứng điện từ."
+              "name": "Vận dụng kiến thức để giải thích các hiện tượng và bài tập liên quan đến từ thông và hiện tượng cảm ứng điện từ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -300,13 +363,16 @@
           "name": "Bài 19: Điện từ trường. Mô hình sóng điện từ",
           "knowledge": [
             {
-              "name": "Hiểu và phát biểu được khái niệm điện từ trường và mô hình sóng điện từ."
+              "name": "Hiểu và phát biểu được khái niệm điện từ trường và mô hình sóng điện từ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Mô tả được sự tạo thành và lan truyền của sóng điện từ."
+              "name": "Mô tả được sự tạo thành và lan truyền của sóng điện từ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Vận dụng kiến thức để giải thích các hiện tượng và bài tập liên quan đến sóng điện từ."
+              "name": "Vận dụng kiến thức để giải thích các hiện tượng và bài tập liên quan đến sóng điện từ.",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -314,10 +380,12 @@
           "name": "Bài 20: Bài tập về từ trường",
           "knowledge": [
             {
-              "name": "Hiểu và vận dụng các khái niệm về từ trường vào giải quyết các bài tập."
+              "name": "Hiểu và vận dụng các khái niệm về từ trường vào giải quyết các bài tập.",
+              "cognitiveLevel": "Apply"
             },
             {
-              "name": "Nắm vững cách tính lực từ tác dụng lên đoạn dây dẫn thẳng mang dòng điện, chiều dòng điện cảm ứng trong khung dây, và tính toán liên quan đến từ thông, suất điện động cảm ứng."
+              "name": "Nắm vững cách tính lực từ tác dụng lên đoạn dây dẫn thẳng mang dòng điện, chiều dòng điện cảm ứng trong khung dây, và tính toán liên quan đến từ thông, suất điện động cảm ứng.",
+              "cognitiveLevel": null
             }
           ]
         }
@@ -330,13 +398,16 @@
           "name": "Bài 21: Cấu trúc hạt nhân",
           "knowledge": [
             {
-              "name": "Hiểu và nắm vững thí nghiệm tán xạ hạt alpha và mô hình hành tinh nguyên tử của Rutherford."
+              "name": "Hiểu và nắm vững thí nghiệm tán xạ hạt alpha và mô hình hành tinh nguyên tử của Rutherford.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Nắm vững cấu tạo hạt nhân, đồng vị, nguyên tử và hạt nhân nguyên tử."
+              "name": "Nắm vững cấu tạo hạt nhân, đồng vị, nguyên tử và hạt nhân nguyên tử.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Tính toán số hạt nhân nguyên tử, số neutron, số proton có trong một lượng chất hạt nhân."
+              "name": "Tính toán số hạt nhân nguyên tử, số neutron, số proton có trong một lượng chất hạt nhân.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -344,13 +415,16 @@
           "name": "Bài 22: Phản ứng hạt nhân và năng lượng liên kết",
           "knowledge": [
             {
-              "name": "Hiểu được khái niệm phản ứng hạt nhân và các loại phản ứng hạt nhân."
+              "name": "Hiểu được khái niệm phản ứng hạt nhân và các loại phản ứng hạt nhân.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm vững cách tính độ hụt khối, năng lượng liên kết và năng lượng liên kết riêng của hạt nhân."
+              "name": "Nắm vững cách tính độ hụt khối, năng lượng liên kết và năng lượng liên kết riêng của hạt nhân.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu được ý nghĩa và ứng dụng của năng lượng liên kết trong các phản ứng hạt nhân."
+              "name": "Hiểu được ý nghĩa và ứng dụng của năng lượng liên kết trong các phản ứng hạt nhân.",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -358,13 +432,16 @@
           "name": "Bài 23: Hiện tượng phóng xạ",
           "knowledge": [
             {
-              "name": "Hiểu được khái niệm và các loại phóng xạ."
+              "name": "Hiểu được khái niệm và các loại phóng xạ.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm vững định luật phóng xạ và các công thức tính liên quan."
+              "name": "Nắm vững định luật phóng xạ và các công thức tính liên quan.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu ứng dụng của phóng xạ trong thực tiễn và các biện pháp an toàn phóng xạ."
+              "name": "Hiểu ứng dụng của phóng xạ trong thực tiễn và các biện pháp an toàn phóng xạ.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -372,13 +449,16 @@
           "name": "Bài 24: Công nghiệp hạt nhân",
           "knowledge": [
             {
-              "name": "Hiểu được nguyên lý hoạt động của nhà máy điện hạt nhân."
+              "name": "Hiểu được nguyên lý hoạt động của nhà máy điện hạt nhân.",
+              "cognitiveLevel": "Understand"
             },
             {
-              "name": "Nắm vững các ứng dụng của năng lượng hạt nhân trong y học, khảo cổ học, công nghệ sinh học, và bảo quản thực phẩm."
+              "name": "Nắm vững các ứng dụng của năng lượng hạt nhân trong y học, khảo cổ học, công nghệ sinh học, và bảo quản thực phẩm.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Hiểu ứng dụng của năng lượng hạt nhân trong công nghiệp, nông nghiệp, năng lượng vũ trụ và tàu ngầm."
+              "name": "Hiểu ứng dụng của năng lượng hạt nhân trong công nghiệp, nông nghiệp, năng lượng vũ trụ và tàu ngầm.",
+              "cognitiveLevel": null
             }
           ]
         },
@@ -386,13 +466,16 @@
           "name": "Bài 25: Bài tập về vật lí hạt nhân",
           "knowledge": [
             {
-              "name": "Củng cố và vận dụng kiến thức về hạt nhân và phóng xạ."
+              "name": "Củng cố và vận dụng kiến thức về hạt nhân và phóng xạ.",
+              "cognitiveLevel": "Recognize"
             },
             {
-              "name": "Nắm vững các bài toán liên quan đến năng lượng hạt nhân và định luật phóng xạ."
+              "name": "Nắm vững các bài toán liên quan đến năng lượng hạt nhân và định luật phóng xạ.",
+              "cognitiveLevel": null
             },
             {
-              "name": "Ứng dụng kiến thức về vật lí hạt nhân vào thực tiễn."
+              "name": "Ứng dụng kiến thức về vật lí hạt nhân vào thực tiễn.",
+              "cognitiveLevel": null
             }
           ]
         }

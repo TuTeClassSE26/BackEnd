@@ -8,4 +8,5 @@ public sealed record UploadExamImportInput(
     string ExamName,
     Guid SubjectId,
     string GradeId,
-    Guid SessionId);
+    Guid SessionId,
+    Guid TextbookSeriesId = default);
