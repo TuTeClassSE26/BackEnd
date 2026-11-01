@@ -87,6 +87,7 @@ Content-Type: multipart/form-data
 | `subjectId` | `string` (UUID) | **Có** | ID của môn học (phải khớp với môn học của lớp/buổi học đã chọn). |
 | `gradeId` | `string` | **Có** | Mã khối lớp (ví dụ: `"Grade10"`, `"Grade11"`, `"Grade12"`, `"University"`). |
 | `sessionId` | `string` (UUID) | **Có** | ID của buổi học (`SessionId`) thuộc lớp do chính giáo viên này phụ trách. |
+| `textbookSeriesId` | `string` (UUID) | **Có** | Bộ sách dùng để gắn chương, bài và yêu cầu cần đạt. Phải thuộc môn và khối đã chọn. Thiếu hoặc không khớp trả `400 INVALID_TEXTBOOK_SERIES`. |
 
 #### Response `200 OK`
 ```json
@@ -296,6 +297,7 @@ Content-Type: application/json
 > - `content`: Bắt buộc, không được để trống.
 > - `score`: Tùy chọn, nếu truyền phải $> 0$ và $\le 999.99$.
 > - `choices`: Bắt buộc, phải có **ít nhất 2 phương án**. Phải có **đúng 1 phương án có `isCorrect: true`** (MCQ đơn). `optionId` nếu là phương án mới thêm vào thì có thể bỏ qua hoặc truyền `null` (Backend sẽ tự sinh GUID).
+> - Thẻ kiến thức chỉ đổi khi `updateTags` là `true`. Xem mục 3.7.
 
 #### Response `200 OK`
 Trả về câu hỏi đã được cập nhật (`ExamImportReviewQuestionResponse`).
@@ -383,6 +385,79 @@ Content-Type: application/json
 - `400 Bad Request`: `INVALID_STATE_TRANSITION` (nếu chưa Verify), `SESSION_NOT_FOUND`.
 - `403 Forbidden`: Giáo viên không sở hữu lớp học liên kết với buổi học.
 - `409 Conflict`: `PUBLISH_CONFLICT`, `IMPORT_ALREADY_PUBLISHED`.
+
+Khi publish, chỉ thẻ đã xác nhận (`tagConfirmed = true`, có nút kiến thức và mức độ hợp lệ) được chép sang `AssignmentQuestions`. Thẻ chưa xác nhận không chặn publish; câu đó được lưu không có thẻ.
+
+---
+
+### 3.7. Gắn thẻ kiến thức và mức độ (2026-11-01)
+
+Mỗi câu review có thể gắn một nút kiến thức trong cây chương trình và một mức độ tư duy.
+
+| Trường | Ý nghĩa |
+| :--- | :--- |
+| `curriculumNodeId` | Nút kiến thức. Chương và bài suy ra từ cây cha. |
+| `chapterNodeId`, `chapterName`, `lessonNodeId`, `lessonName`, `knowledgeName` | Tên hiển thị, chỉ có trên response review. |
+| `cognitiveLevel` | `Recognize` (nhận biết), `Understand` (thông hiểu), `Apply` (vận dụng). |
+| `tagSource` | `Matrix` (đề AI sinh theo ma trận), `AiSuggested` (gợi ý sau khi bóc đề), `Teacher` (giáo viên chọn). |
+| `tagConfidence` | Độ tin cậy 0–1, làm tròn 3 chữ số. Chỉ giữ khi nguồn là `AiSuggested`. |
+| `tagConfirmed` | `true` khi ma trận đã chốt, giáo viên đã chọn, hoặc gợi ý AI có confidence ≥ 0,7. |
+
+`GET /api/exam-imports/{jobId}/review` trả các trường này trên từng câu và `textbookSeriesId` trên job. Nếu gắn thẻ thất bại, `reviewIssues` có mã `taggingFailed`. Gợi ý dưới ngưỡng 0,7 thêm issue `tagNeedsConfirmation` trên câu. Ma trận và độ khó AI lệch nhau thêm issue `difficultyMismatch`; mức độ giữ theo ma trận.
+
+Sửa thẻ bằng cùng `PATCH` câu hỏi, kèm:
+
+```json
+{
+  "updateTags": true,
+  "curriculumNodeId": "11111111-1111-1111-1111-111111111111",
+  "cognitiveLevel": "Apply",
+  "tagConfirmed": true
+}
+```
+
+`updateTags: false` hoặc bỏ qua thì giữ thẻ cũ. Nút không thuộc bộ sách của đề, hoặc mức độ không parse được, trả `400` với `INVALID_TEXTBOOK_SERIES` hoặc `INVALID_COGNITIVE_LEVEL`. Giáo viên chọn xong thì `tagSource` thành `Teacher` và `tagConfirmed` thành `true`.
+
+Cây chương trình, role Teacher:
+
+```http
+GET /api/curriculum/series?subjectId={uuid}&gradeId=Grade10
+GET /api/curriculum/tree?subjectId={uuid}&gradeId=Grade10&textbookSeriesId={uuid}
+```
+
+Nút kiến thức trong cây có `requirement` và `requirementLevel` (`Recognize`, `Understand`, `Apply`, `ApplyHigh`). `ApplyHigh` là mức của yêu cầu cần đạt trong sách, không phải giá trị `cognitiveLevel` của câu.
+
+Sinh đề theo ma trận:
+
+```http
+POST /api/exam-imports/ai-generate
+Content-Type: application/json
+```
+
+```json
+{
+  "examName": "Đề ôn chương 4",
+  "subjectId": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "gradeId": "Grade10",
+  "sessionId": "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e",
+  "textbookSeriesId": "c3d4e5f6-a7b8-9c0d-1e2f-3a4b5c6d7e8f",
+  "totalScore": 10,
+  "matrix": [
+    {
+      "knowledgeNodeId": "11111111-1111-1111-1111-111111111111",
+      "recognize": 1,
+      "understand": 0,
+      "apply": 1,
+      "mcq": 1,
+      "trueFalse": 1,
+      "essay": 0,
+      "requirementText": "Tính được tích của vectơ với một số"
+    }
+  ]
+}
+```
+
+Mỗi ô ma trận thành một câu đã xác nhận, `tagSource = Matrix`. Response giống upload: `jobId`, trạng thái và tiến trình.
 
 ---
 
@@ -1160,7 +1235,9 @@ export const StudentExamService = {
 
 | Màn hình (FE Screen) | API Endpoint | HTTP Method | Request Body / Params | Response DTO |
 | :--- | :--- | :---: | :--- | :--- |
-| **Teacher: Upload Form** | `/api/exam-imports` | `POST` | `FormData` (`file`, `examName`, `subjectId`, `gradeId`, `sessionId`) | `ExamImportUploadResponse` |
+| **Teacher: Upload Form** | `/api/exam-imports` | `POST` | `FormData` (`file`, `examName`, `subjectId`, `gradeId`, `sessionId`, `textbookSeriesId`) | `ExamImportUploadResponse` |
+| **Teacher: Curriculum** | `/api/curriculum/series`, `/api/curriculum/tree` | `GET` | Query: `subjectId`, `gradeId`, và `textbookSeriesId` với tree | Danh sách bộ sách hoặc cây chương / bài / yêu cầu |
+| **Teacher: AI generate** | `/api/exam-imports/ai-generate` | `POST` | Body: tên đề, môn, khối, buổi, bộ sách, ma trận, tổng điểm | `ExamImportAiGenerateResponse` |
 | **Teacher: Processing Modal** | `/api/exam-imports/{jobId}` | `GET` | Path: `jobId` | `ExamImportJobStatusResponse` |
 | **Teacher: Review & Edit** | `/api/exam-imports/{jobId}/review` | `GET` | Path: `jobId` | `ExamImportReviewResponse` |
 | **Teacher: Review & Edit** | `/api/exam-imports/{jobId}/questions/{questionId}` | `PATCH` | Body: `UpdateExamImportQuestionRequest` | `ExamImportReviewQuestionResponse` |

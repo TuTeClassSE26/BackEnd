@@ -26,6 +26,7 @@ Infrastructure/Persistence/Seeders/
   ServicePlanSeeder.cs    # Catalog Free / Monthly / Yearly, insert-only
   TeacherSubscriptionSeeder.cs # Gói Tháng còn hiệu lực cho teacher demo
   SubjectSeeder.cs
+  CurriculumSeeder.cs     # Cây chương trình theo bộ sách, gồm RequirementLevel
   UserSeeder.cs
   ClassSeeder.cs
   ClassWorkspaceSeeder.cs
@@ -51,7 +52,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.10.14.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.10.16.1`** (đổi khi sửa data seed).
 
 ---
 
@@ -96,6 +97,7 @@ Trước `TeacherProfiles`: xóa `TeacherSubscriptions`, rồi `SubscriptionPaym
 | 25 | `ServicePlanSeeder` | Chèn catalog Free/Monthly/Yearly nếu chưa có; giữ giá và trạng thái admin |
 | 30 | `UserSeeder` | User demo + profile + TeacherSubjects |
 | 32 | `TeacherSubscriptionSeeder` | Gói Tháng đã thanh toán, còn hiệu lực, cho `teacher@tuteclass.local` |
+| 35 | `CurriculumSeeder` | Cây chương / bài / yêu cầu cần đạt theo bộ sách. Cập nhật nút đã có, kể cả `RequirementLevel` (`Recognize`, `Understand`, `Apply`, `ApplyHigh`) |
 | 40 | `ClassSeeder` | Lớp demo + ClassStudents |
 | 45 | `ClassWorkspaceSeeder` | ClassNotes + ClassTodos (Overview) |
 | 50 | `ScheduleSeeder` | SchedulePatterns + ClassSessions + Lessons + Attendance demo |

@@ -634,6 +634,52 @@ class ExamImportParsedResult(BaseModel):
 
 ---
 
+## Gắn thẻ câu hỏi sau khi bóc đề (HTTP, 2026-11-01)
+
+Backend không đưa bước này vào RabbitMQ. Sau `ExamImportCompletedEvent`, nếu job có `textbookSeriesId`, backend đọc `result.json`, lấy cây chương trình của môn, khối và bộ sách đó, rồi gọi AI Services bằng HTTP cùng `AiService:BaseUrl`.
+
+```http
+POST /api/v1/question-tagging/tag
+Content-Type: application/json
+```
+
+```json
+{
+  "catalog": [
+    {
+      "knowledgeNodeId": "11111111-1111-1111-1111-111111111111",
+      "chapterName": "Chương 4: Vectơ",
+      "lessonName": "Bài 9: Tích của một vectơ với một số",
+      "knowledgeName": "Tích của một vectơ với một số",
+      "requirement": "Tính được tích của vectơ với một số"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "c3d4e5f6-a7b8-9c0d-1e2f-3a4b5c6d7e8f",
+      "stem": "Nội dung câu, tối đa 1500 ký tự do backend cắt trước khi gửi"
+    }
+  ]
+}
+```
+
+```json
+{
+  "tags": [
+    {
+      "questionId": "c3d4e5f6-a7b8-9c0d-1e2f-3a4b5c6d7e8f",
+      "knowledgeNodeId": "11111111-1111-1111-1111-111111111111",
+      "cognitiveLevel": "Apply",
+      "confidence": 0.82
+    }
+  ]
+}
+```
+
+`cognitiveLevel` nhận `Recognize`, `Understand`, `Apply`, hoặc các alias `easy` / `medium` / `hard`. `knowledgeNodeId` phải nằm trong catalog. Backend làm tròn confidence về 3 chữ số và tự xác nhận khi confidence ≥ 0,7. Dưới ngưỡng vẫn lưu gợi ý và đánh dấu câu cần giáo viên xác nhận. HTTP lỗi, timeout hoặc JSON hỏng không làm fail job import: backend ghi cảnh báo và giáo viên chọn thẻ tay. Đề sinh từ ma trận không gọi endpoint này; thẻ lấy từ ma trận đã lưu trên job.
+
+---
+
 ## 7. Checklist kiểm tra tích hợp (Integration Checklist)
 
 Trước khi bàn giao module AI, team AI-Services cần đảm bảo:

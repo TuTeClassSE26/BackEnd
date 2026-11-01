@@ -157,3 +157,10 @@ Tuition compliance update (2026-10-12): date and settings preview inputs have Ap
 - API/Contracts/Assignments/StemVisualRequests.cs maps HTTP requests to Application inputs.
 - Each of the four visual entities has its own EF configuration under Infrastructure/Persistence/Configurations/Assignments/.
 - Object storage uses IObjectStorageService and its Infrastructure implementation; the Application service has no EF dependency.
+
+### Thẻ kiến thức câu hỏi
+
+- `AssignmentService.QuestionTags.cs` gọi `IQuestionTagger` sau khi import xong và gắn tên chương, bài khi mở review.
+- `Helpers/QuestionTagApplicator.cs`, `QuestionTagFields.cs`, `QuestionTagPlan.cs` áp gợi ý, ngưỡng xác nhận 0,7 và kế hoạch ma trận.
+- `QuestionTaggingAiClient` gọi HTTP `POST /api/v1/question-tagging/tag`.
+- `CurriculumController` phục vụ `GET /api/curriculum/series` và `GET /api/curriculum/tree`. `CurriculumSeeder` nạp `RequirementLevel` trên nút kiến thức.

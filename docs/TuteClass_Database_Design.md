@@ -1257,6 +1257,11 @@ Câu hỏi thuộc một `Assignment` (đặc biệt khi `IsExam = true`; bài t
 | TeacherReferenceJson | text null | Nguồn lời giải giáo viên và phiên bản: text/tệp gốc, job OCR, kết quả nhận diện, trạng thái duyệt và approvedSolution; lưu riêng với Rubric. Cập nhật bằng compare-and-swap để loại kết quả cũ. |
 | Score | decimal(5,2) | Điểm câu |
 | OrderIndex | int | Thứ tự |
+| CurriculumNodeId | uuid FK null | Nút kiến thức đã xác nhận. Chương và bài đọc từ cây cha. Restrict tới `CurriculumNodes` |
+| CognitiveLevel | varchar(20) null | `Recognize`, `Understand`, `Apply` |
+| TagSource | varchar(20) null | `Matrix`, `AiSuggested`, `Teacher` |
+| TagConfidence | numeric(4,3) null | Độ tin cậy gợi ý AI, 0–1 |
+| TagConfirmed | boolean | Mặc định false. Chỉ thẻ đã xác nhận được giữ khi publish |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
@@ -1270,6 +1275,7 @@ Assignments (1) ---- (N) AssignmentQuestions
 AssignmentQuestions (1) ---- (N) AssignmentQuestionOptions
 AssignmentQuestions (1) ---- (N) QuestionTopics
 AssignmentQuestions (1) ---- (N) StudentAnswers
+CurriculumNodes (1) ---- (N) AssignmentQuestions
 ```
 
 ### Index
@@ -1278,6 +1284,9 @@ AssignmentQuestions (1) ---- (N) StudentAnswers
 CREATE INDEX IX_AssignmentQuestions_AssignmentId_OrderIndex
 ON "AssignmentQuestions"("AssignmentId", "OrderIndex")
 WHERE "IsDeleted" = false;
+
+CREATE INDEX IX_AssignmentQuestions_CurriculumNodeId
+ON "AssignmentQuestions"("CurriculumNodeId");
 ```
 
 ---
@@ -1634,11 +1643,15 @@ Student **không** đọc artifact AI (`preview.pdf` / `result.json`) trực ti�
 | CreatedByUserId | uuid null | Audit |
 | UpdatedAt | timestamptz null | Cập nhật |
 | UpdatedByUserId | uuid null | Audit |
+| TextbookSeriesId | uuid FK null | Bộ sách dùng để gắn thẻ. Restrict tới `TextbookSeries` |
+| QuestionPlanJson | text null | Kế hoạch câu của đề sinh bằng ma trận: sequence, nút kiến thức, mức độ |
+| TaggingWarning | varchar(500) null | Cảnh báo khi gọi gắn thẻ thất bại; null khi ghi lại `result.json` thành công |
 
 ### Quan hệ
 
 ```text
 TeacherProfiles (1) ---- (N) ExamImportJobs
+TextbookSeries (1) ---- (N) ExamImportJobs
 Subjects (1) ---- (N) ExamImportJobs
 ClassSessions (1) ---- (N) ExamImportJobs
 Assignments (1) ---- (0..1) ExamImportJobs
@@ -1666,6 +1679,9 @@ ON "ExamImportJobs"("TeacherId", "CreatedAt") WHERE "IsDeleted" = false;
 CREATE UNIQUE INDEX UX_ExamImportJobs_AssignmentId
 ON "ExamImportJobs"("AssignmentId")
 WHERE "AssignmentId" IS NOT NULL AND "IsDeleted" = false;
+
+CREATE INDEX IX_ExamImportJobs_TextbookSeriesId
+ON "ExamImportJobs"("TextbookSeriesId");
 ```
 
 ### Transition
@@ -1709,12 +1725,20 @@ Lưu **chỉnh sửa của giáo viên** trên từng câu AI (không ghi đè `
 | CreatedByUserId | uuid null | Audit |
 | UpdatedAt | timestamptz null | Cập nhật |
 | UpdatedByUserId | uuid null | Audit |
+| CurriculumNodeId | uuid FK null | Nút kiến thức giáo viên hoặc gợi ý AI đã lưu trên correction. Restrict tới `CurriculumNodes` |
+| CognitiveLevel | varchar(20) null | `Recognize`, `Understand`, `Apply` |
+| TagSource | varchar(20) null | `Matrix`, `AiSuggested`, `Teacher` |
+| TagConfidence | numeric(4,3) null | Độ tin cậy khi nguồn là gợi ý AI |
+| TagConfirmed | boolean | Mặc định false |
 
 ### Index
 
 ```sql
 CREATE UNIQUE INDEX IX_ExamImportQuestionCorrections_JobId_QuestionId
 ON "ExamImportQuestionCorrections"("JobId", "QuestionId");
+
+CREATE INDEX IX_ExamImportQuestionCorrections_CurriculumNodeId
+ON "ExamImportQuestionCorrections"("CurriculumNodeId");
 ```
 
 Một câu trong một job chỉ có một correction (upsert).
@@ -3427,3 +3451,11 @@ Persisted/wire visual statuses are centralized in Domain/Enums/StemVisualStatus.
 PENDING, PROCESSING, REVIEW_REQUIRED, FAILED, NOT_REQUIRED, DISABLED, UNSUPPORTED,
 BLOCKED_BY_QUESTION, STALE, APPROVED, REMOVED and REJECTED. Existing wire values remain unchanged.
 No catalog or demo seed data is added or changed; existing seeders and SeedConstants.CurrentVersion remain unchanged.
+
+## Thẻ kiến thức câu hỏi (2026-11-01)
+
+Migration `20261029064808_AddQuestionCurriculumTags` thêm các cột thẻ ở mục 9.3, 9.9 và 9.10, cộng `ExamImportJobs.TextbookSeriesId`, `QuestionPlanJson`, `TaggingWarning`. Khóa ngoại Restrict, không cascade. Migration `20261030175812_AddCurriculumRequirementLevel` thêm `CurriculumNodes.RequirementLevel` varchar(20) null.
+
+`RequirementLevel` mô tả mức của yêu cầu cần đạt trên nút kiến thức: `Recognize`, `Understand`, `Apply`, `ApplyHigh`. Nó không thay thế `AssignmentQuestions.CognitiveLevel`. `ApplyHigh` chỉ có trên nút chương trình.
+
+`CurriculumSeeder` đọc JSON trong `Seeders/Curriculum/data` và cập nhật `Requirement` cùng `RequirementLevel` của nút đã có. Giá trị mức không thuộc bốn chuỗi trên được lưu null.
