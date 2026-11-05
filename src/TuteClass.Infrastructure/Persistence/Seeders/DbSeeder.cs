@@ -100,7 +100,12 @@ public sealed class DbSeeder(
             await seeder.SeedAsync(db, cancellationToken);
         foreach (var seeder in seeders.OfType<TeacherSubscriptionSeeder>())
             await seeder.SeedAsync(db, cancellationToken);
-        foreach (var seeder in seeders.Where(s => s is UserSeeder or CurriculumSeeder or ClassSeeder or AssignmentSeeder).OrderBy(s => s.Order))
+        foreach (var seeder in seeders.Where(s =>
+                     s is UserSeeder
+                         or CurriculumSeeder
+                         or ClassSeeder
+                         or AssignmentSeeder
+                         or StudentAssessmentDemoSeeder).OrderBy(s => s.Order))
         {
             logger.LogInformation("Running targeted repair via {Seeder}...", seeder.GetType().Name);
             await seeder.SeedAsync(db, cancellationToken);

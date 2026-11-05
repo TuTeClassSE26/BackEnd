@@ -164,3 +164,10 @@ Tuition compliance update (2026-10-12): date and settings preview inputs have Ap
 - `Helpers/QuestionTagApplicator.cs`, `QuestionTagFields.cs`, `QuestionTagPlan.cs` áp gợi ý, ngưỡng xác nhận 0,7 và kế hoạch ma trận.
 - `QuestionTaggingAiClient` gọi HTTP `POST /api/v1/question-tagging/tag`.
 - `CurriculumController` phục vụ `GET /api/curriculum/series` và `GET /api/curriculum/tree`. `CurriculumSeeder` nạp `RequirementLevel` trên nút kiến thức.
+
+### Đánh giá học sinh
+
+- `Helpers/StudentAssessmentCalculator.cs` tính thuần thành thạo, nhịp, xu hướng, nên ôn từ điểm đã chốt + thẻ.
+- `StudentAssessmentService` + `StudentAssessmentController`: summary lớp, hồ sơ, chi tiết bài, POST comment (hash cache).
+- Bảng `StudentAssessmentComments` lưu JSON nhận xét theo học sinh–môn.
+- `StudentAssessmentCommentAiClient` → `POST /api/v1/student-assessment/comment` (AI Services).

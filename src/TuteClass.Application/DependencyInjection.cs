@@ -47,6 +47,7 @@ public static class DependencyInjection
         services.AddScoped<IAssignmentService>(sp => sp.GetRequiredService<AssignmentService>());
         services.AddScoped<IQuestionBankService, QuestionBankService>();
         services.AddScoped<IAnalyticsService, AnalyticsService>();
+        services.AddScoped<IStudentAssessmentService, StudentAssessmentService>();
         services.AddScoped<ICommunicationService, CommunicationService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<INotificationOutboxWriter, NotificationOutboxWriter>();

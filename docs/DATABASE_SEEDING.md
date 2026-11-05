@@ -33,6 +33,7 @@ Infrastructure/Persistence/Seeders/
   ScheduleSeeder.cs
   ExamImportReviewSeeder.cs
   AssignmentSeeder.cs
+  StudentAssessmentDemoSeeder.cs  # Tagged MCQ + graded attempts (popup đánh giá)
   DatabaseOptions.cs
 ```
 
@@ -52,7 +53,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.10.16.1`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.11.05.3`** (đổi khi sửa data seed).
 
 ---
 
@@ -70,9 +71,9 @@ Start API
             └─ AllowReseed = false → targeted repairs → cập nhật marker
 ```
 
-Targeted repairs hiện gọi `ServicePlanSeeder`, `TeacherSubscriptionSeeder`, rồi `UserSeeder`, `ClassSeeder`, `AssignmentSeeder`. Vì vậy AllowReseed=false không đồng nghĩa với không ghi database; SeedOnStartup=false mới bỏ qua toàn bộ seed. Migration vẫn có thể chạy nếu ApplyMigrationsOnStartup=true.
+Targeted repairs hiện gọi `ServicePlanSeeder`, `TeacherSubscriptionSeeder`, rồi `UserSeeder`, `CurriculumSeeder`, `ClassSeeder`, `AssignmentSeeder`, `StudentAssessmentDemoSeeder`. Vì vậy AllowReseed=false không đồng nghĩa với không ghi database; SeedOnStartup=false mới bỏ qua toàn bộ seed. Migration vẫn có thể chạy nếu ApplyMigrationsOnStartup=true.
 
-`ServicePlanSeeder` chỉ chèn mã gói chưa tồn tại, không cập nhật giá/quyền/trạng thái của bản ghi đã có. `AssignmentSeeder` giữ cơ chế sửa dữ liệu mẫu hiện hữu. Marker version chỉ ghi phiên bản điều phối đã xử lý, không chứng minh mọi seeder đã chạy trong nhánh targeted repairs.
+`ServicePlanSeeder` chỉ chèn mã gói chưa tồn tại, không cập nhật giá/quyền/trạng thái của bản ghi đã có. `AssignmentSeeder` / `StudentAssessmentDemoSeeder` idempotent (không wipe attempt demo). Marker version chỉ ghi phiên bản điều phối đã xử lý, không chứng minh mọi seeder đã chạy trong nhánh targeted repairs.
 
 `WipeSeedOwnedDataAsync` và các helper xóa còn tồn tại trong file DbSeeder nhưng **không được RunAsync gọi**. Không cần reset/wipe dữ liệu để bổ sung gói dịch vụ.
 
@@ -102,7 +103,8 @@ Trước `TeacherProfiles`: xóa `TeacherSubscriptions`, rồi `SubscriptionPaym
 | 45 | `ClassWorkspaceSeeder` | ClassNotes + ClassTodos (Overview) |
 | 50 | `ScheduleSeeder` | SchedulePatterns + ClassSessions + Lessons + Attendance demo |
 | 55 | `ExamImportReviewSeeder` | ReviewRequired import job + S3 `result.json` (wizard không cần AI) |
-| 60 | `AssignmentSeeder` | Published exam + Draft assignment (link `importJobId`) trên Toán 9A |
+| 60 | `AssignmentSeeder` | Published MCQ exam (có tag curriculum) + essay exam (idempotent) trên Toán 9A |
+| 65 | `StudentAssessmentDemoSeeder` | 10 MCQ tagged `cd.toan.9` + graded attempts theo persona + attendance + `StudentClassNotes` |
 
 Thêm seeder mới: tạo class `IDataSeeder`, đăng ký DI, cập nhật bảng này + section 6.
 
@@ -332,9 +334,10 @@ Một bài `IsExam = true`, `Status = Published` trên lớp **Toán 9A** (Minh 
 | Class | Toán 9A |
 | Lesson | `ScheduleTestEditableLessonId` |
 | DurationMinutes | 45 |
-| TotalScore | 3.0 (1 điểm / câu) |
+| TotalScore | 10.0 (câu 4+3+3) |
 | Deadline | UtcNow + 30 ngày lúc seed |
 | AssignmentType | `Exam` |
+| Tags | `TagConfirmed` + `CurriculumNodeId` (`cd.toan.9.ch01.b01.k03` / `ch05.b01.k01`) |
 
 Tài khoản:
 
@@ -371,6 +374,49 @@ Body lưu đáp án:
 ```
 
 Exam import (upload/review/verify/publish) **có** seed ReviewRequired job (section 6.12) để demo wizard khi AI offline. Publish seed job sẽ tạo thêm 1 bài Published mới — chỉ dùng preview/editor, tránh Publish trừ khi chấp nhận 2 bản ghi.
+
+### 6.11b Student assessment demo (popup học sinh)
+
+`StudentAssessmentDemoSeeder` (Order 65) nạp dữ liệu đủ cho overview / list fields / notes trên **Toán 9A**.
+
+**10 bài MCQ Published** (GUID = `SeedConstants.AssessmentDemoId("a1"…"a10")`), mỗi câu `Score=1`, `TagConfirmed=true`, gắn knowledge `cd.toan.9…`:
+
+| Key | Title | Chương trình | Câu |
+|---|---|---|---|
+| a1 | KT 15' — Phương trình quy về bậc nhất | `ch01.b01` | 6 |
+| a2 | KT — Phương trình & hệ bậc nhất hai ẩn | `ch01.b02` | 6 |
+| a3 | KT — Giải hệ bậc nhất hai ẩn | `ch01.b03` | 6 |
+| a4 | KT — Bất đẳng thức | `ch02.b01` | 6 |
+| a5 | KT — Bất phương trình bậc nhất một ẩn | `ch02.b02` | 6 |
+| a6 | Ôn tập Chương 1–2 | trộn ch01–ch02 | 8 |
+| a7 | KT — Căn thức cơ bản | `ch05.b01` (Chương Căn thức trong catalog CD) | 6 |
+| a8 | KT — Phép tính căn bậc hai | `ch05.b02` | 6 |
+| a9 | KT — Hệ thức lượng tam giác vuông | `ch06.b01` | 6 |
+| a10 | KT — Đường tròn cơ bản | `ch07.b01` | 6 |
+
+**Persona học sinh (attempt `Status=Graded`):**
+
+| Học sinh | Persona | Số bài graded | Ghi chú list |
+|---|---|---|---|
+| Minh Anh | Xuất sắc / Up | 10 | `hasNote` |
+| Bảo Khang | Giỏi, yếu Apply (đặc biệt Ch2) | 10 | — |
+| Thảo Vy | Khá, tiến bộ | 10 | `hasNote` |
+| Hoàng Phúc | Trung bình, lệch chương | 10 | — |
+| Ngọc Lan | Kém → `LowAcademic` | 10 | — |
+| Quang Huy | Khá + vắng ≥30% buổi → `FrequentAbsence` | 10 | — |
+| Mai Chi | Chỉ a1–a2 → trend Insufficient | 2 | — |
+| Đức Anh | Giỏi căn (ch05), yếu Ch1 | 10 | — |
+| Phương Linh | Khá ổn định | 10 | `hasNote` |
+| Gia Hân | Không attempt | 0 | — |
+
+Attendance: mọi buổi completed Toán 9A có phiếu; Quang Huy `Absent` ~30% buổi đầu. Notes: 3 `StudentClassNotes` (Minh Anh, Thảo Vy, Phương Linh).
+
+**Verify checklist**
+
+1. Restart API với `SeedOnStartup=true` (targeted repair đủ nếu version đã apply).
+2. Teacher → Toán 9A → danh sách: có điểm / học lực / icon ghi chú / cảnh báo.
+3. Popup Minh Anh: ≥10 điểm biểu đồ, strengths/weaknesses không rỗng khi đủ ≥3 câu/nhóm.
+4. Mai Chi: trend Insufficient; Gia Hân: `—`; Ngọc Lan: Weak; Quang Huy: FrequentAbsence.
 
 ### 6.12 Draft assignment + ReviewRequired import job (Teacher wizard)
 

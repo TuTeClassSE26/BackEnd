@@ -67,6 +67,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<ClassStudent> ClassStudents => Set<ClassStudent>();
     public DbSet<ClassInvitation> ClassInvitations => Set<ClassInvitation>();
     public DbSet<ClassNote> ClassNotes => Set<ClassNote>();
+    public DbSet<StudentClassNote> StudentClassNotes => Set<StudentClassNote>();
     public DbSet<ClassTodo> ClassTodos => Set<ClassTodo>();
     public DbSet<SchedulePattern> SchedulePatterns => Set<SchedulePattern>();
     public DbSet<ClassSession> ClassSessions => Set<ClassSession>();
@@ -95,6 +96,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<CurriculumNode> CurriculumNodes => Set<CurriculumNode>();
     public DbSet<QuestionTopic> QuestionTopics => Set<QuestionTopic>();
     public DbSet<StudentTopicPerformance> StudentTopicPerformances => Set<StudentTopicPerformance>();
+    public DbSet<StudentAssessmentComment> StudentAssessmentComments => Set<StudentAssessmentComment>();
     public DbSet<StudentRiskAlert> StudentRiskAlerts => Set<StudentRiskAlert>();
     public DbSet<Comment> Comments => Set<Comment>();
     public DbSet<ChatConversation> ChatConversations => Set<ChatConversation>();

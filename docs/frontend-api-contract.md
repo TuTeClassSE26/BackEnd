@@ -461,6 +461,89 @@ Mỗi ô ma trận thành một câu đã xác nhận, `tagSource = Matrix`. Res
 
 ---
 
+### 3.8. Đánh giá học sinh (2026-11-04)
+
+Backend tính hồ sơ từ điểm đã chốt và thẻ kiến thức đã xác nhận. GET không gọi AI. FE Huân nối theo contract này.
+
+Role Teacher, lớp phải thuộc giáo viên đang đăng nhập. Phạm vi môn = `SubjectId` của lớp; lấy mọi bài đã `Graded` của học sinh trong các lớp cùng môn do giáo viên đó phụ trách. Query `from` / `to` (UTC) lọc theo `SubmittedAt`.
+
+#### Xếp loại điểm TB /10
+
+| Điểm TB | `gradeBand` |
+| :--- | :--- |
+| ≥ 9,0 | Xuất sắc |
+| ≥ 8,0 | Giỏi |
+| ≥ 6,5 | Khá |
+| ≥ 5,0 | Trung bình |
+| &lt; 5,0 | Kém |
+
+`needsAttention` = điểm TB &lt; 5,0.
+
+#### Summary danh sách lớp
+
+```http
+GET /api/classes/{classId}/students/assessment-summary?from=&to=
+```
+
+```json
+{
+  "classId": "...",
+  "subjectId": "...",
+  "subjectName": "Toán",
+  "students": [
+    {
+      "studentId": "...",
+      "averageScore": 7.5,
+      "gradeBand": "Khá",
+      "trend": "Tiến bộ",
+      "needsAttention": false,
+      "insufficientData": false,
+      "gradedAssignmentCount": 8
+    }
+  ]
+}
+```
+
+#### Hồ sơ một học sinh (Tổng quan + khối sâu)
+
+```http
+GET /api/classes/{classId}/students/{studentId}/assessment?from=&to=
+```
+
+Các field chính khớp màn DOCX: `averageScore`, `gradeBand`, `trend`, `strengths[]`, `weaknesses[]`, `scoreSeries[]` (`assignmentId`, `title`, `submittedAt`, `scoreOn10`, `scorePercent`), `insufficientData`.
+
+Khối sâu thêm: `knowledge`, `lessons`, `chapters`, `cognitive`, `recentPace`, `subjectTrend`, `chapterTrends`, `reviewList`, `avoidingApply`, `aiInput`, `aiInputHash`, `savedComment` (nếu đã tạo nhận xét).
+
+Nhãn thành thạo: `Tốt` (≥80%), `Đạt một phần` (≥50%), `Cần cải thiện` (&lt;50%), `Chưa đủ dữ liệu` (&lt;3 câu đã chấm). Câu bỏ trống không vào mẫu số thành thạo.
+
+#### Chi tiết một điểm trên biểu đồ
+
+```http
+GET /api/classes/{classId}/students/{studentId}/assessment/assignments/{assignmentId}?from=&to=
+```
+
+Trả `knowledgeGood`, `knowledgeWeak`, `cognitive`, so điểm với bài trước (`previousScoreOn10`, `scoreDeltaOn10`, `scoreTrendLabel`).
+
+#### Tạo / tái sử dụng nhận xét AI
+
+```http
+POST /api/classes/{classId}/students/{studentId}/assessment/comment?from=&to=
+```
+
+Nếu `aiInputHash` trùng bản đã lưu → `reusedExisting: true`, không gọi AI. Đổi hash → gọi AI Services một lần, lưu JSON output theo học sinh–môn.
+
+```json
+{
+  "generated": false,
+  "reusedExisting": true,
+  "inputHash": "...",
+  "generatedAt": "2026-11-01T10:00:00Z",
+  "output": { "nhanXetChung": "..." }
+}
+```
+
+---
+
 ## 4. Student APIs (Exam Taking & Grading)
 
 Tất cả các API dưới đây đều yêu cầu:

@@ -121,17 +121,17 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
             SeedConstants.ClassStudentToanS1Id,
             SeedConstants.ClassToan9Id,
             SeedConstants.Student1ProfileId,
-            now.AddDays(-30));
+            SeedConstants.ClassToan9DemoJoinedAtUtc);
         await AddMembershipIfMissing(
             SeedConstants.ClassStudentToanS2Id,
             SeedConstants.ClassToan9Id,
             SeedConstants.Student2ProfileId,
-            now.AddDays(-20));
+            SeedConstants.ClassToan9DemoJoinedAtUtc);
         await AddMembershipIfMissing(
             SeedConstants.ClassStudentToanS3Id,
             SeedConstants.ClassToan9Id,
             SeedConstants.Student3ProfileId,
-            now.AddDays(-18));
+            SeedConstants.ClassToan9DemoJoinedAtUtc);
         await AddMembershipIfMissing(
             SeedConstants.ClassStudentAnhS1Id,
             SeedConstants.ClassAnhUniversityId,
@@ -157,7 +157,7 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
                 MembershipId(1, slot),
                 SeedConstants.ClassToan9Id,
                 student.ProfileId,
-                now.AddDays(-16 + index));
+                SeedConstants.ClassToan9DemoJoinedAtUtc);
             await AddMembershipIfMissing(
                 MembershipId(2, slot),
                 SeedConstants.ClassAnhUniversityId,
@@ -175,8 +175,39 @@ public sealed class ClassSeeder(ILogger<ClassSeeder> logger) : IDataSeeder
                 now.AddDays(-25 + index));
         }
 
+        await RepairToan9AJoinedAtAsync(db, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
         logger.LogInformation("ClassSeeder: demo classes and memberships ready.");
+    }
+
+    /// <summary>
+    /// Progress/overview date range starts at JoinedAt — keep every Toán 9A demo student
+    /// enrolled before the first seeded session so session lists stay aligned.
+    /// </summary>
+    private async Task RepairToan9AJoinedAtAsync(ApplicationDbContext db, CancellationToken cancellationToken)
+    {
+        var target = SeedConstants.ClassToan9DemoJoinedAtUtc;
+        var members = await db.ClassStudents
+            .IgnoreQueryFilters()
+            .Where(cs =>
+                cs.ClassId == SeedConstants.ClassToan9Id
+                && !cs.IsDeleted
+                && cs.JoinedAt != target)
+            .ToListAsync(cancellationToken);
+        if (members.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var member in members)
+        {
+            member.JoinedAt = target;
+        }
+
+        logger.LogInformation(
+            "ClassSeeder: aligned JoinedAt for {Count} Toán 9A students to {JoinedAt:u}.",
+            members.Count,
+            target);
     }
 
     private static Guid MembershipId(int series, int slot) =>

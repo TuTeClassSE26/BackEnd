@@ -680,6 +680,36 @@ Content-Type: application/json
 
 ---
 
+## Nhận xét đánh giá học sinh (HTTP, 2026-11-04)
+
+Backend đã tính xong bảng số (thành thạo, nhịp, xu hướng, `nenOn`). AI chỉ viết câu chữ. Không gửi đề hay bài làm. Client: `StudentAssessmentCommentAiClient` → cùng `AiService:BaseUrl`.
+
+```http
+POST /api/v1/student-assessment/comment
+Content-Type: application/json
+```
+
+```json
+{
+  "input": {
+    "mon": "Toán",
+    "soBaiDaCham": 8,
+    "giaiDoan": "3 bài gần so với 3 bài trước",
+    "tuDuy": {},
+    "nhipBaBaiGan": [],
+    "chuong": [],
+    "kienThucCanChuY": [],
+    "kieuSai": {},
+    "xuHuong": {},
+    "nenOn": []
+  }
+}
+```
+
+Response (camelCase) gồm `mon`, `diemManh`, `canCaiThien`, `nhipLamBai`, `kieuSai`, `xuHuong` (mảng `{key, nhan, chenhLech, nhanXet}` — không dùng object map vì OpenAI strict schema), `goiYOnTap`, `nhanXetChung`. Backend hash JSON input; hash không đổi thì không gọi lại endpoint này.
+
+---
+
 ## 7. Checklist kiểm tra tích hợp (Integration Checklist)
 
 Trước khi bàn giao module AI, team AI-Services cần đảm bảo:

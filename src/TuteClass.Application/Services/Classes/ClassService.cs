@@ -6,6 +6,7 @@ using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Validation;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Analytics;
 using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Application.Services.Communication;
 using TuteClass.Application.Services.Notifications.Outbox;
@@ -41,7 +42,8 @@ public sealed class ClassService(
     ILogger<ClassService> logger,
     INotificationOutboxWriter notificationOutboxWriter,
     ICommunicationService communicationService,
-    TuteClass.Application.Services.Tuition.ITuitionService? tuitionService = null) : IClassService
+    TuteClass.Application.Services.Tuition.ITuitionService? tuitionService = null,
+    IStudentAssessmentService? studentAssessmentService = null) : IClassService
 {
     private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB
     private const string DuplicateClassNameCode = "Class.DuplicateName";
@@ -567,6 +569,16 @@ public sealed class ClassService(
                 input.ClassId, items.Select(item => item.StudentId).Distinct().ToArray(),
                 dateTime.UtcNow, cancellationToken));
 
+        var assessmentFields = studentAssessmentService is null || items.Count == 0
+            ? new Dictionary<Guid, StudentListAssessmentFields>()
+            : (await studentAssessmentService.GetListFieldsForStudentsAsync(
+                input.ClassId,
+                items.Select(i => i.StudentId).Distinct().ToArray(),
+                attendanceCounts.ToDictionary(
+                    kv => kv.Key,
+                    kv => (kv.Value.PresentSessions, kv.Value.CompletedSessions)),
+                cancellationToken)).ToDictionary(kv => kv.Key, kv => kv.Value);
+
         var unavailable = new AvailabilityStubDto(Available: false);
 
         logger.LogInformation(
@@ -595,7 +607,7 @@ public sealed class ClassService(
                 InactiveCount: inactive,
                 AvgAttendance: unavailable,
                 AvgScore: unavailable),
-            Items: items.Select(item => MapListItem(item, attendanceCounts)).ToList(),
+            Items: items.Select(item => MapListItem(item, attendanceCounts, assessmentFields)).ToList(),
             Page: page,
             PageSize: pageSize,
             TotalCount: totalCount);
@@ -1284,10 +1296,12 @@ public sealed class ClassService(
 
     private static ClassStudentListItemDto MapListItem(
         ClassStudent enrollment,
-        IReadOnlyDictionary<Guid, ClassStudentAttendanceCountsDto> attendanceCounts)
+        IReadOnlyDictionary<Guid, ClassStudentAttendanceCountsDto> attendanceCounts,
+        IReadOnlyDictionary<Guid, StudentListAssessmentFields> assessmentFields)
     {
         var user = enrollment.Student.User;
         var unavailable = new AvailabilityStubDto(Available: false);
+        assessmentFields.TryGetValue(enrollment.StudentId, out var fields);
 
         return new ClassStudentListItemDto(
             StudentId: enrollment.StudentId,
@@ -1303,7 +1317,11 @@ public sealed class ClassService(
                 Score: unavailable,
                 Homework: unavailable,
                 Fee: unavailable,
-                Insight: unavailable));
+                Insight: unavailable),
+            AverageScore: fields?.AverageScore,
+            AcademicLevel: fields?.AcademicLevel,
+            AttentionReasons: fields?.AttentionReasons ?? [],
+            HasNote: fields?.HasNote ?? false);
     }
 
     private static ClassJoinRequestItemDto MapJoinRequestItem(ClassStudent enrollment)

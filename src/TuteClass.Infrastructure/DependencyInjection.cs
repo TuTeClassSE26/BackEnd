@@ -343,6 +343,19 @@ public static class DependencyInjection
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
         });
 
+        services.AddHttpClient<IStudentAssessmentCommentAiClient, StudentAssessmentCommentAiClient>((_, client) =>
+        {
+            var options = configuration.GetSection(AiServiceOptions.SectionName).Get<AiServiceOptions>()
+                          ?? new AiServiceOptions();
+
+            if (!string.IsNullOrWhiteSpace(options.BaseUrl))
+            {
+                client.BaseAddress = new Uri(options.BaseUrl);
+            }
+
+            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
+        });
+
         services.AddHttpClient<IGoogleOAuthService, GoogleOAuthService>(client =>
         {
             client.BaseAddress = new Uri("https://oauth2.googleapis.com/");
@@ -509,6 +522,7 @@ public static class DependencyInjection
         services.AddScoped<IDataSeeder, ScheduleSeeder>();
         services.AddScoped<IDataSeeder, ExamImportReviewSeeder>();
         services.AddScoped<IDataSeeder, AssignmentSeeder>();
+        services.AddScoped<IDataSeeder, StudentAssessmentDemoSeeder>();
         services.AddScoped<DbSeeder>();
 
         return services;

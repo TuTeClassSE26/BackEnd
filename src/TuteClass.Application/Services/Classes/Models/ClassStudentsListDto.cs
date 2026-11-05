@@ -30,7 +30,11 @@ public sealed record ClassStudentListItemDto(
     string? AvatarUrl,
     string EnrollmentStatus,
     DateTime JoinedAt,
-    ClassStudentListMetricsDto Metrics);
+    ClassStudentListMetricsDto Metrics,
+    decimal? AverageScore = null,
+    string? AcademicLevel = null,
+    IReadOnlyList<string>? AttentionReasons = null,
+    bool HasNote = false);
 
 public sealed record ClassStudentListMetricsDto(
     AvailabilityStubDto Attendance,
