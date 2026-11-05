@@ -1,0 +1,245 @@
+using TuteClass.Application.Services.Analytics.Models;
+using TuteClass.Application.Services.Assignments.Helpers;
+
+namespace TuteClass.Application.Services.Analytics;
+
+/// <summary>
+/// Tier 2: Computes analytical metrics from normalized data.
+/// Roll-up = sum earned / sum possible (NOT avg of child rates).
+/// </summary>
+public sealed class StudentAnalyticsCalculator
+{
+    private const int MinAssignmentsForTrend = 6;
+    private const int TrendWindowSize = 3;
+    private const double AttendanceConcernThreshold = 0.8;
+
+    public StudentAnalyticalProfile Calculate(UnifiedAssessmentDataset dataset)
+    {
+        var questions = dataset.QuestionResults;
+        var scope = dataset.Scope;
+
+        var scoreSeries = BuildScoreSeries(questions);
+        var avgScore = scoreSeries.Count > 0
+            ? scoreSeries.Average(s => s.ScoreOn10)
+            : (decimal?)null;
+        var gradeBand = avgScore.HasValue
+            ? StudentAssessmentCalculator.ComputeGradeBand(avgScore.Value)
+            : null;
+
+        var masteryEligible = questions
+            .Where(q => q.AnswerStatus == AnswerStatus.ANSWERED_GRADED
+                     && q.GradingStatus == GradingStatus.FINAL
+                     && q.CurriculumRef is { TagConfirmed: true })
+            .ToList();
+
+        var knowledgeMetrics = ComputeKnowledgeRollup(masteryEligible, "KNOWLEDGE",
+            q => q.CurriculumRef!.KnowledgeKey!);
+        var lessonMetrics = ComputeKnowledgeRollup(masteryEligible, "LESSON",
+            q => q.CurriculumRef!.LessonKey ?? "UNKNOWN_LESSON");
+        var chapterMetrics = ComputeKnowledgeRollup(masteryEligible, "CHAPTER",
+            q => q.CurriculumRef!.ChapterKey ?? "UNKNOWN_CHAPTER");
+
+        var cognitiveEligible = questions
+            .Where(q => q.AnswerStatus == AnswerStatus.ANSWERED_GRADED
+                     && q.GradingStatus == GradingStatus.FINAL
+                     && q.CognitiveLevelValid)
+            .ToList();
+        var cognitiveMetrics = ComputeCognitiveBuckets(cognitiveEligible);
+        var isAvoidingApply = IsAvoidingApply(cognitiveEligible);
+
+        var trend = ComputeTrend(scoreSeries);
+        var completion = ComputeCompletion(questions, dataset.Provenance);
+        var pace = ComputePace(questions);
+        var errorSignals = SummarizeErrorSignals(dataset.EssayStepSignals);
+        var attendanceMetric = ComputeAttendance(dataset.Attendance);
+
+        return new StudentAnalyticalProfile(
+            Scope: scope,
+            AverageScoreOn10: avgScore,
+            GradeBand: gradeBand,
+            KnowledgeMetrics: knowledgeMetrics,
+            LessonMetrics: lessonMetrics,
+            ChapterMetrics: chapterMetrics,
+            CognitiveMetrics: cognitiveMetrics,
+            IsAvoidingApply: isAvoidingApply,
+            SubjectTrend: trend,
+            Completion: completion,
+            RecentPace: pace,
+            ErrorSignals: errorSignals,
+            Attendance: attendanceMetric,
+            ScoreSeries: scoreSeries);
+    }
+
+    private static IReadOnlyList<ScoreSeriesPointRecord> BuildScoreSeries(
+        IReadOnlyList<NormalizedQuestionResult> questions)
+    {
+        return questions
+            .Where(q => q.SubmittedAt.HasValue && q.PossibleScore > 0)
+            .GroupBy(q => q.AssignmentId)
+            .Select(g =>
+            {
+                var earned = g.Sum(q => q.GradingStatus == GradingStatus.FINAL ? q.EarnedScore : 0m);
+                var possible = g.Sum(q => q.PossibleScore);
+                var scoreOn10 = possible > 0
+                    ? Math.Round(earned / possible * 10m, 2)
+                    : 0m;
+                var submittedAt = g.Min(q => q.SubmittedAt!.Value);
+                return new ScoreSeriesPointRecord(g.Key, g.Key.ToString(), submittedAt, scoreOn10);
+            })
+            .OrderBy(s => s.SubmittedAt)
+            .ToList();
+    }
+
+    private static List<MasteryMetric> ComputeKnowledgeRollup(
+        IReadOnlyList<NormalizedQuestionResult> eligible,
+        string nodeType,
+        Func<NormalizedQuestionResult, string> keySelector)
+    {
+        return eligible
+            .GroupBy(keySelector)
+            .Where(g => !string.IsNullOrEmpty(g.Key))
+            .Select(g =>
+            {
+                var earned = g.Sum(q => q.EarnedScore);
+                var possible = g.Sum(q => q.PossibleScore);
+                var rate = possible > 0 ? (double)(earned / possible) : 0.0;
+                var assignmentIds = g.Select(q => q.AssignmentId).Distinct().ToHashSet();
+                return new MasteryMetric(
+                    NodeKey: g.Key,
+                    NodeType: nodeType,
+                    EarnedScore: earned,
+                    PossibleScore: possible,
+                    AchievementRate: Math.Round(rate, 4),
+                    QuestionCount: g.Count(),
+                    AssignmentCount: assignmentIds.Count,
+                    EvidenceRefs: g.Select(q => q.EvidenceId!).Where(id => id != null).ToList());
+            })
+            .ToList();
+    }
+
+    private static IReadOnlyList<CognitiveBucketMetric> ComputeCognitiveBuckets(
+        IReadOnlyList<NormalizedQuestionResult> eligible)
+    {
+        var buckets = new[] { "Recognize", "Understand", "Apply" };
+        return buckets.Select(bucket =>
+        {
+            var group = eligible.Where(q => string.Equals(q.CognitiveLevelRaw, bucket, StringComparison.OrdinalIgnoreCase)).ToList();
+            var earned = group.Sum(q => q.EarnedScore);
+            var possible = group.Sum(q => q.PossibleScore);
+            var rate = possible > 0 ? (double)(earned / possible) : 0.0;
+            return new CognitiveBucketMetric(
+                Bucket: bucket.ToUpperInvariant(),
+                EarnedScore: earned,
+                PossibleScore: possible,
+                AchievementRate: Math.Round(rate, 4),
+                QuestionCount: group.Count,
+                EvidenceRefs: group.Select(q => q.EvidenceId!).Where(id => id != null).ToList());
+        }).ToList();
+    }
+
+    private static bool IsAvoidingApply(IReadOnlyList<NormalizedQuestionResult> eligible)
+    {
+        var applyCount = eligible.Count(q => string.Equals(q.CognitiveLevelRaw, "Apply", StringComparison.OrdinalIgnoreCase));
+        var totalCount = eligible.Count;
+        return totalCount >= 10 && applyCount < totalCount * 0.05;
+    }
+
+    private static TrendWindow? ComputeTrend(IReadOnlyList<ScoreSeriesPointRecord> scores)
+    {
+        if (scores.Count < MinAssignmentsForTrend) return null;
+
+        var sorted = scores.OrderBy(s => s.SubmittedAt).ToList();
+        var periodA = sorted.Take(TrendWindowSize).Select(s => s.ScoreOn10).ToList();
+        var periodB = sorted.TakeLast(TrendWindowSize).Select(s => s.ScoreOn10).ToList();
+
+        var avgA = periodA.Average();
+        var avgB = periodB.Average();
+        var delta = avgB - avgA;
+
+        return new TrendWindow(
+            PeriodA: periodA,
+            PeriodB: periodB,
+            AverageA: avgA,
+            AverageB: avgB,
+            DeltaPercent: delta,
+            ComparabilityStatus: ComparabilityStatus.UNKNOWN,
+            ComparabilityReason: "Chưa xác định độ tương đồng cấu trúc đề");
+    }
+
+    private static CompletionMetric ComputeCompletion(
+        IReadOnlyList<NormalizedQuestionResult> questions,
+        AssessmentProvenance provenance)
+    {
+        var total = questions.Count;
+        var blank = questions.Count(q => q.AnswerStatus == AnswerStatus.BLANK);
+        var assignmentCount = provenance.AssignmentIds.Count;
+        var gradedAssignments = questions
+            .Where(q => q.GradingStatus == GradingStatus.FINAL)
+            .Select(q => q.AssignmentId)
+            .Distinct()
+            .Count();
+
+        return new CompletionMetric(
+            GradedAssignmentCount: gradedAssignments,
+            TotalEligibleAssignments: assignmentCount,
+            BlankQuestionCount: blank,
+            TotalQuestionCount: total,
+            CompletionRate: total > 0 ? Math.Round(1.0 - (double)blank / total, 3) : 1.0);
+    }
+
+    private static IReadOnlyList<PaceRecord> ComputePace(
+        IReadOnlyList<NormalizedQuestionResult> questions)
+    {
+        return questions
+            .GroupBy(q => q.AssignmentId)
+            .Select(g =>
+            {
+                var earned = g.Sum(q => q.GradingStatus == GradingStatus.FINAL ? q.EarnedScore : 0m);
+                var possible = g.Sum(q => q.PossibleScore);
+                var scorePercent = possible > 0 ? Math.Round(earned / possible * 100m, 1) : 0m;
+                return new PaceRecord(
+                    AssignmentId: g.Key,
+                    TimeRatio: null,
+                    ScorePercent: scorePercent,
+                    PaceLabel: "UNKNOWN");
+            })
+            .ToList();
+    }
+
+    private static ErrorSignalSummary SummarizeErrorSignals(IReadOnlyList<EssayStepSignal> signals)
+    {
+        var total = signals.Count;
+        var verified = signals.Where(s => s.IsVerified).ToList();
+        var observed = signals
+            .Where(s => s.AiSuggestedErrorKind != null)
+            .GroupBy(s => s.AiSuggestedErrorKind!)
+            .OrderByDescending(g => g.Count())
+            .Take(3)
+            .Select(g => g.Key)
+            .ToList();
+        var verifiedKinds = verified
+            .GroupBy(s => s.AiSuggestedErrorKind ?? "UNKNOWN")
+            .OrderByDescending(g => g.Count())
+            .Select(g => g.Key)
+            .ToList();
+
+        return new ErrorSignalSummary(
+            TotalObservedSignals: total,
+            VerifiedErrorCount: verified.Count,
+            TopObservedErrorKinds: observed,
+            VerifiedErrorKinds: verifiedKinds,
+            HasSufficientEvidence: verified.Count >= 2);
+    }
+
+    private static AttendanceMetric ComputeAttendance(IReadOnlyList<NormalizedAttendance> attendance)
+    {
+        var eligible = attendance.Where(a => a.IsEligible).ToList();
+        var present = eligible.Count(a => a.IsPresent);
+        var rate = eligible.Count > 0 ? (double)present / eligible.Count : 1.0;
+        return new AttendanceMetric(
+            PresentCount: present,
+            EligibleSessionCount: eligible.Count,
+            AttendanceRate: Math.Round(rate, 3),
+            IsAttendanceConcern: rate < AttendanceConcernThreshold);
+    }
+}
