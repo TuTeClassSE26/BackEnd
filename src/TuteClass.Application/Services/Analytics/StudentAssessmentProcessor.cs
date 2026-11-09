@@ -9,10 +9,8 @@ public sealed class StudentAssessmentProcessor
 {
     private const string PolicyVersion = "1.0";
     private const double GoodThreshold = 0.80;
-    private const double PartialThreshold = 0.50;
+    private const double PartialThreshold = 0.60;
     private const int MinQuestionsForMastery = 3;
-    private const int MaxStrengthHighlights = 2;
-    private const int MaxWeaknessHighlights = 2;
     private const int MaxReviewPriorities = 3;
 
     public StudentAssessmentProfileV2 Evaluate(StudentAnalyticalProfile profile)
@@ -31,9 +29,10 @@ public sealed class StudentAssessmentProcessor
         allItems.Add(EvaluateAttendance(profile.Attendance));
         allItems.Add(EvaluateCompletion(profile.Completion));
 
-        var strengths = SelectHighlights(allItems, "STRENGTH", MaxStrengthHighlights);
-        var weaknesses = SelectHighlights(allItems, "WEAKNESS", MaxWeaknessHighlights);
-        var reviewPriorities = BuildReviewPriorities(allItems, MaxReviewPriorities);
+        // Highlights keep full eligible lists for UI; review priorities are capped (§5.7).
+        var strengths = SelectHighlights(allItems, "STRENGTH");
+        var weaknesses = SelectHighlights(allItems, "WEAKNESS");
+        var reviewPriorities = BuildReviewPriorities(allItems);
 
         var needsAttentionReasons = new List<string>();
         if (profile.GradeBand is "Kém" or "Trung bình")
@@ -91,6 +90,7 @@ public sealed class StudentAssessmentProcessor
                 _ => "Chưa đủ dữ liệu"
             };
 
+            var statusLabel = displayLabel;
             return new AssessmentItem(
                 AssessmentId: $"{m.NodeType}:{m.NodeKey}",
                 Dimension: AssessmentDimension.KNOWLEDGE,
@@ -101,7 +101,7 @@ public sealed class StudentAssessmentProcessor
                 ComparabilityStatus: null,
                 AchievementRate: m.AchievementRate,
                 QuestionCount: m.QuestionCount,
-                DisplayLabel: displayLabel,
+                DisplayLabel: $"{m.DisplayName}: {statusLabel}",
                 EvidenceRefs: m.EvidenceRefs,
                 ReasonCodes: masteryLabel.HasValue ? [$"ACHIEVEMENT_RATE:{m.AchievementRate:P0}"] : ["BELOW_MIN_QUESTIONS"],
                 Limitations: limitations);
@@ -177,17 +177,23 @@ public sealed class StudentAssessmentProcessor
 
         if (trend is null) return null;
 
+        // DeltaPercent is ScoreOn10 delta (avg recent − avg prior), not 0–100 percentage points.
         var delta = trend.DeltaPercent ?? 0m;
-        var trendStatus = delta >= 10m ? AssessmentTrendStatus.UP
-            : delta <= -10m ? AssessmentTrendStatus.DOWN
+        var trendStatus = delta >= 1.0m ? AssessmentTrendStatus.UP
+            : delta <= -1.0m ? AssessmentTrendStatus.DOWN
             : AssessmentTrendStatus.STABLE;
 
+        // Keep display qualitative for AI narrative; exact Δ stays in reasonCodes for grounding.
         var displayLabel = (trendStatus, trend.ComparabilityStatus) switch
         {
-            (AssessmentTrendStatus.UP, ComparabilityStatus.STRUCTURALLY_COMPARABLE) => "Điểm số có dấu hiệu cải thiện",
-            (AssessmentTrendStatus.UP, _) => "Điểm số tăng (cấu trúc đề chưa xác nhận tương đồng)",
-            (AssessmentTrendStatus.DOWN, _) => "Điểm số có xu hướng giảm",
-            (AssessmentTrendStatus.STABLE, _) => "Điểm số ổn định",
+            (AssessmentTrendStatus.UP, ComparabilityStatus.STRUCTURALLY_COMPARABLE) =>
+                "Điểm số gần đây có dấu hiệu tăng",
+            (AssessmentTrendStatus.UP, _) =>
+                "Điểm số gần đây tăng (cấu trúc đề chưa xác nhận tương đồng)",
+            (AssessmentTrendStatus.DOWN, _) =>
+                "Điểm số gần đây có xu hướng giảm",
+            (AssessmentTrendStatus.STABLE, _) =>
+                "Điểm số gần đây tương đối ổn định",
             _ => "Chưa xác định xu hướng"
         };
 
@@ -203,7 +209,7 @@ public sealed class StudentAssessmentProcessor
             QuestionCount: null,
             DisplayLabel: displayLabel,
             EvidenceRefs: [],
-            ReasonCodes: [$"DELTA:{delta:F1}pp", $"COMPARABILITY:{trend.ComparabilityStatus}"],
+            ReasonCodes: [$"DELTA_ON10:{delta:F1}", $"COMPARABILITY:{trend.ComparabilityStatus}"],
             Limitations: trend.ComparabilityStatus != ComparabilityStatus.STRUCTURALLY_COMPARABLE
                 ? ["NOT_STRUCTURALLY_COMPARABLE"]
                 : []);
@@ -272,10 +278,12 @@ public sealed class StudentAssessmentProcessor
             AchievementRate: attendance.AttendanceRate,
             QuestionCount: attendance.EligibleSessionCount,
             DisplayLabel: attendance.IsAttendanceConcern
-                ? $"Chuyên cần cần chú ý ({attendance.AttendanceRate:P0})"
-                : $"Chuyên cần đạt ({attendance.AttendanceRate:P0})",
+                ? "Chuyên cần còn cần chú ý"
+                : "Đi học đầy đủ",
             EvidenceRefs: [],
-            ReasonCodes: attendance.IsAttendanceConcern ? ["ATTENDANCE_CONCERN"] : ["ATTENDANCE_OK"],
+            ReasonCodes: attendance.IsAttendanceConcern
+                ? ["ATTENDANCE_CONCERN", $"RATE:{attendance.AttendanceRate:P0}"]
+                : ["ATTENDANCE_OK", $"RATE:{attendance.AttendanceRate:P0}"],
             Limitations: []);
     }
 
@@ -299,63 +307,173 @@ public sealed class StudentAssessmentProcessor
 
     private static IReadOnlyList<HighlightItem> SelectHighlights(
         IReadOnlyList<AssessmentItem> allItems,
-        string kind,
-        int maxCount)
+        string kind)
     {
-        var isStrength = kind == "STRENGTH";
-        var eligible = allItems
-            .Where(item => item.Status == AssessmentStatus.EVALUATED && item.MasteryLabel.HasValue)
+        return kind == "STRENGTH"
+            ? SelectStrengthHighlights(allItems)
+            : SelectWeaknessHighlights(allItems);
+    }
+
+    /// <summary>
+    /// Strength overview: roll up to Chapter/Lesson + cognitive.
+    /// Orphan Knowledge GOOD (chapter not GOOD) is never shown.
+    /// </summary>
+    private static IReadOnlyList<HighlightItem> SelectStrengthHighlights(
+        IReadOnlyList<AssessmentItem> allItems)
+    {
+        var good = allItems
+            .Where(i => i.Status == AssessmentStatus.EVALUATED && i.MasteryLabel == MasteryLabel.GOOD)
             .ToList();
 
-        var candidates = eligible.Where(item =>
-            isStrength
-                ? item.MasteryLabel == MasteryLabel.GOOD
-                : item.MasteryLabel == MasteryLabel.NEEDS_IMPROVEMENT).ToList();
-
-        var sorted = candidates
-            .OrderByDescending(item => isStrength
-                ? item.AchievementRate ?? 0
-                : 1.0 - (item.AchievementRate ?? 1))
-            .ThenByDescending(item => item.QuestionCount ?? 0)
-            .ThenBy(item => item.Dimension == AssessmentDimension.KNOWLEDGE ? 0 : 1)
-            .ThenBy(item => item.AssessmentId)
+        var chapters = good.Where(i => IsNodeLevel(i, "CHAPTER"))
+            .OrderByDescending(i => i.AchievementRate ?? 0)
+            .ThenByDescending(i => i.QuestionCount ?? 0)
+            .ThenBy(i => i.AssessmentId)
             .ToList();
 
-        var selected = new List<AssessmentItem>();
-        var selectedRefs = new HashSet<string>();
+        var selected = new List<AssessmentItem>(chapters);
+        var selectedKeys = chapters.Select(c => c.TargetRef).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var item in sorted)
+        foreach (var lesson in good.Where(i => IsNodeLevel(i, "LESSON"))
+                     .OrderByDescending(i => i.AchievementRate ?? 0)
+                     .ThenByDescending(i => i.QuestionCount ?? 0)
+                     .ThenBy(i => i.AssessmentId))
         {
-            if (selected.Count >= maxCount) break;
-            var isRedundant = selectedRefs.Any(existingId =>
-                existingId.StartsWith(item.TargetRef + ".", StringComparison.OrdinalIgnoreCase));
-
-            if (!isRedundant)
+            // Covered by a selected chapter → skip.
+            if (selectedKeys.Any(parent => IsDescendantKey(lesson.TargetRef, parent)))
             {
-                selected.Add(item);
-                selectedRefs.Add(item.AssessmentId);
+                continue;
             }
+
+            selected.Add(lesson);
+            selectedKeys.Add(lesson.TargetRef);
         }
 
-        return selected.Select((item, i) => new HighlightItem(
+        // Knowledge-level strengths are never highlighted on overview:
+        // if chapter is GOOD they roll up; if chapter is not GOOD they are "lẻ" → hide.
+
+        foreach (var cog in good.Where(i => i.Dimension == AssessmentDimension.COGNITIVE)
+                     .OrderByDescending(i => i.AchievementRate ?? 0)
+                     .ThenBy(i => i.AssessmentId))
+        {
+            selected.Add(cog);
+        }
+
+        return ToHighlights(OrderByCurriculum(selected), "STRENGTH");
+    }
+
+    /// <summary>
+    /// Weakness overview: roll up like strengths — Chapter/Lesson when the parent is weak;
+    /// Knowledge only as a spot weakness when chapter/lesson is not NEEDS_IMPROVEMENT.
+    /// </summary>
+    private static IReadOnlyList<HighlightItem> SelectWeaknessHighlights(
+        IReadOnlyList<AssessmentItem> allItems)
+    {
+        var weak = allItems
+            .Where(i => i.Status == AssessmentStatus.EVALUATED
+                        && i.MasteryLabel == MasteryLabel.NEEDS_IMPROVEMENT)
+            .ToList();
+
+        var chapters = weak.Where(i => IsNodeLevel(i, "CHAPTER"))
+            .OrderBy(i => i.AchievementRate ?? 1)
+            .ThenByDescending(i => i.QuestionCount ?? 0)
+            .ThenBy(i => i.AssessmentId)
+            .ToList();
+
+        var selected = new List<AssessmentItem>(chapters);
+        var selectedKeys = chapters.Select(c => c.TargetRef).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var lesson in weak.Where(i => IsNodeLevel(i, "LESSON"))
+                     .OrderBy(i => i.AchievementRate ?? 1)
+                     .ThenByDescending(i => i.QuestionCount ?? 0)
+                     .ThenBy(i => i.AssessmentId))
+        {
+            if (selectedKeys.Any(parent => IsDescendantKey(lesson.TargetRef, parent)))
+            {
+                continue;
+            }
+
+            selected.Add(lesson);
+            selectedKeys.Add(lesson.TargetRef);
+        }
+
+        foreach (var knowledge in weak.Where(i => IsNodeLevel(i, "KNOWLEDGE"))
+                     .OrderBy(i => i.AchievementRate ?? 1)
+                     .ThenByDescending(i => i.QuestionCount ?? 0)
+                     .ThenBy(i => i.AssessmentId))
+        {
+            // Covered by a weak chapter/lesson already shown → skip.
+            if (selectedKeys.Any(parent => IsDescendantKey(knowledge.TargetRef, parent)))
+            {
+                continue;
+            }
+
+            selected.Add(knowledge);
+            selectedKeys.Add(knowledge.TargetRef);
+        }
+
+        foreach (var cog in weak.Where(i => i.Dimension == AssessmentDimension.COGNITIVE)
+                     .OrderBy(i => i.AchievementRate ?? 1)
+                     .ThenBy(i => i.AssessmentId))
+        {
+            selected.Add(cog);
+        }
+
+        return ToHighlights(OrderByCurriculum(selected), "WEAKNESS");
+    }
+
+    /// <summary>UI order: curriculum code (chương → bài → kiến thức), then cognitive.</summary>
+    private static List<AssessmentItem> OrderByCurriculum(IReadOnlyList<AssessmentItem> items) =>
+        items
+            .OrderBy(i => i.Dimension == AssessmentDimension.COGNITIVE ? 1 : 0)
+            .ThenBy(i => i.TargetRef, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(i => CognitiveBucketRank(i))
+            .ThenBy(i => i.AssessmentId, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+    private static int CognitiveBucketRank(AssessmentItem item)
+    {
+        if (item.Dimension != AssessmentDimension.COGNITIVE) return 0;
+        return item.TargetRef.ToUpperInvariant() switch
+        {
+            "RECOGNIZE" => 1,
+            "UNDERSTAND" => 2,
+            "APPLY" => 3,
+            _ => 9
+        };
+    }
+
+    private static IReadOnlyList<HighlightItem> ToHighlights(
+        IReadOnlyList<AssessmentItem> items,
+        string kind) =>
+        items.Select((item, i) => new HighlightItem(
             AssessmentRef: item.AssessmentId,
             Kind: kind,
             PriorityRank: i + 1,
             ReasonCodes: item.ReasonCodes.ToList())).ToList();
+
+    private static bool IsNodeLevel(AssessmentItem item, string level)
+    {
+        var colon = item.AssessmentId.IndexOf(':');
+        if (colon <= 0) return false;
+        return item.AssessmentId.AsSpan(0, colon).Equals(level, StringComparison.OrdinalIgnoreCase);
     }
 
+    private static bool IsDescendantKey(string childKey, string parentKey) =>
+        childKey.StartsWith(parentKey + ".", StringComparison.OrdinalIgnoreCase);
+
     private static IReadOnlyList<ReviewPriorityItem> BuildReviewPriorities(
-        IReadOnlyList<AssessmentItem> allItems,
-        int maxCount)
+        IReadOnlyList<AssessmentItem> allItems)
     {
+        // Review targets stay at Knowledge level (actionable ôn tập), independent of UI rollup.
         var candidates = allItems
             .Where(item => item.Status == AssessmentStatus.EVALUATED
                         && item.MasteryLabel == MasteryLabel.NEEDS_IMPROVEMENT
-                        && item.Dimension == AssessmentDimension.KNOWLEDGE)
+                        && IsNodeLevel(item, "KNOWLEDGE"))
             .OrderBy(item => item.AchievementRate ?? 0)
             .ThenByDescending(item => item.QuestionCount ?? 0)
             .ThenBy(item => item.AssessmentId)
-            .Take(maxCount)
+            .Take(MaxReviewPriorities)
             .ToList();
 
         return candidates.Select((item, i) => new ReviewPriorityItem(

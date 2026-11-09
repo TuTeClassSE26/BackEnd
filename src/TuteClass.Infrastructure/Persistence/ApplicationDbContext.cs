@@ -97,6 +97,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<QuestionTopic> QuestionTopics => Set<QuestionTopic>();
     public DbSet<StudentTopicPerformance> StudentTopicPerformances => Set<StudentTopicPerformance>();
     public DbSet<StudentAssessmentComment> StudentAssessmentComments => Set<StudentAssessmentComment>();
+    public DbSet<StudentAssessmentInsightCache> StudentAssessmentInsightCaches => Set<StudentAssessmentInsightCache>();
     public DbSet<StudentRiskAlert> StudentRiskAlerts => Set<StudentRiskAlert>();
     public DbSet<Comment> Comments => Set<Comment>();
     public DbSet<ChatConversation> ChatConversations => Set<ChatConversation>();

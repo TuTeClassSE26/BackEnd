@@ -37,6 +37,26 @@ public interface IAnalyticsRepository
 
     void UpdateAssessmentComment(StudentAssessmentComment comment);
 
+    Task<StudentAssessmentInsightCache?> GetInsightCacheAsync(
+        Guid studentId,
+        Guid classId,
+        Guid subjectId,
+        DateTime? fromUtc,
+        DateTime? toUtcExclusive,
+        string timezone,
+        string visibilityPolicy,
+        string insightScope,
+        string? targetId,
+        string dataFingerprint,
+        string generationConfigVersion,
+        CancellationToken cancellationToken = default);
+
+    Task AddInsightCacheAsync(
+        StudentAssessmentInsightCache cache,
+        CancellationToken cancellationToken = default);
+
+    void UpdateInsightCache(StudentAssessmentInsightCache cache);
+
     Task<IReadOnlyList<StudentClassNote>> GetStudentClassNotesAsync(
         Guid classId,
         Guid studentId,

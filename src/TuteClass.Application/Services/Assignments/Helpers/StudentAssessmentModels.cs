@@ -122,6 +122,7 @@ public sealed record AssignmentBreakdownResult(
     decimal? PreviousScoreOn10,
     decimal? ScoreDeltaOn10,
     string? ScoreTrendLabel,
+    IReadOnlyList<MasteryGroupResult> Knowledge,
     IReadOnlyList<MasteryGroupResult> KnowledgeGood,
     IReadOnlyList<MasteryGroupResult> KnowledgeWeak,
     IReadOnlyList<MasteryGroupResult> Cognitive);

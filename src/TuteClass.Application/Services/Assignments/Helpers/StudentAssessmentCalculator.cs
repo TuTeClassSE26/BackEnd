@@ -13,7 +13,7 @@ public static class StudentAssessmentCalculator
     public const int MinQuestionsForLabel = 3;
     public const int MinAssignmentsForTrend = 6;
     public const decimal GoodThreshold = 80m;
-    public const decimal PartialThreshold = 50m;
+    public const decimal PartialThreshold = 60m;
     public const decimal FullCreditRatio = 0.9m;
     public const decimal HighScoreThreshold = 70m;
     public const decimal FastTimeThreshold = 0.6m;
@@ -164,6 +164,7 @@ public static class StudentAssessmentCalculator
             current.Questions.Where(q => q.IncludeInMastery && q.CognitiveLevel.HasValue));
 
         // Per-assignment groups may be under 3 questions; still return ratios with label Chưa đủ dữ liệu.
+        // Popup "Chủ đề" shows every knowledge on the assignment (including mid-band 50–80%).
         var good = knowledge
             .Where(k => k.GradedRatioPercent is >= GoodThreshold)
             .OrderByDescending(k => k.GradedRatioPercent)
@@ -182,6 +183,7 @@ public static class StudentAssessmentCalculator
             previousOn10,
             delta,
             trend,
+            knowledge,
             good,
             weak,
             cognitive);

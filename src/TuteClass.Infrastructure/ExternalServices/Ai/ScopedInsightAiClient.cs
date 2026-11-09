@@ -32,7 +32,7 @@ public sealed class ScopedInsightAiClient : IScopedInsightAiClient
         try
         {
             var response = await _httpClient.PostAsJsonAsync(
-                "api/v1/assessment/comment/v2",
+                "api/v1/student-assessment/comment/v2",
                 request,
                 JsonOptions,
                 cancellationToken);

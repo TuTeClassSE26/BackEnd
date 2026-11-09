@@ -16,8 +16,8 @@ services:
       PayOS__ClientId: "${PayOS__ClientId:-}"
       PayOS__ApiKey: "${PayOS__ApiKey:-}"
       PayOS__ChecksumKey: "${PayOS__ChecksumKey:-}"
-      PayOS__ReturnUrl: "${PayOS__ReturnUrl:-}"
-      PayOS__CancelUrl: "${PayOS__CancelUrl:-}"
+      PayOS__ReturnUrl: "${PayOS__ReturnUrl:-http://localhost:8081/teacher/subscriptions/result}"
+      PayOS__CancelUrl: "${PayOS__CancelUrl:-http://localhost:8081/teacher/subscriptions/cancel}"
       ConnectionStrings__DefaultConnection: "${DOCKER_CONNECTION_STRING}"
       ConnectionStrings__Redis: "${DOCKER_REDIS_CONNECTION}"
       AiService__BaseUrl: "${DOCKER_AI_SERVICE_BASE_URL}"
@@ -37,6 +37,9 @@ services:
       Database__ApplyMigrationsOnStartup: "${Database__ApplyMigrationsOnStartup:-false}"
       Database__SeedOnStartup: "${Database__SeedOnStartup:-false}"
       Database__AllowReseed: "${Database__AllowReseed:-false}"
+      Assessment__UsePipelineV2: "${Assessment__UsePipelineV2:-true}"
+      Assessment__ShadowCompareV2: "${Assessment__ShadowCompareV2:-false}"
+      Assessment__InsightModelId: "${Assessment__InsightModelId:-gpt-4o-mini}"
       ExamImport__MaxFileSizeMb: "${EXAM_IMPORT_MAX_FILE_SIZE_MB:-50}"
       ObjectStorage__BucketName: "${AWS_S3_BUCKET}"
       ObjectStorage__Region: "${AWS_REGION:-ap-southeast-1}"
@@ -80,12 +83,6 @@ services:
       StemVisual__AcceptedTemplates__tetrahedron_arbitrary_section_v1: "1"
       StemVisual__AcceptedTemplates__tetrahedron_section_v1: "1"
       InvitationExpiration__IntervalMinutes: "${InvitationExpiration__IntervalMinutes:-1}"
-      PayOS__Enabled: "${PayOS__Enabled:-false}"
-      PayOS__ClientId: "${PayOS__ClientId:-}"
-      PayOS__ApiKey: "${PayOS__ApiKey:-}"
-      PayOS__ChecksumKey: "${PayOS__ChecksumKey:-}"
-      PayOS__ReturnUrl: "${PayOS__ReturnUrl:-http://localhost:8081/teacher/subscriptions/result}"
-      PayOS__CancelUrl: "${PayOS__CancelUrl:-http://localhost:8081/teacher/subscriptions/cancel}"
     depends_on:
       postgres:
         condition: service_healthy

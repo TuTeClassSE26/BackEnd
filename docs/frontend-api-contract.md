@@ -514,7 +514,7 @@ Các field chính khớp màn DOCX: `averageScore`, `gradeBand`, `trend`, `stren
 
 Khối sâu thêm: `knowledge`, `lessons`, `chapters`, `cognitive`, `recentPace`, `subjectTrend`, `chapterTrends`, `reviewList`, `avoidingApply`, `aiInput`, `aiInputHash`, `savedComment` (nếu đã tạo nhận xét).
 
-Nhãn thành thạo: `Tốt` (≥80%), `Đạt một phần` (≥50%), `Cần cải thiện` (&lt;50%), `Chưa đủ dữ liệu` (&lt;3 câu đã chấm). Câu bỏ trống không vào mẫu số thành thạo.
+Nhãn thành thạo: `Tốt` (≥80%), `Đạt một phần` (≥60%), `Cần cải thiện` (&lt;60%), `Chưa đủ dữ liệu` (&lt;3 câu đã chấm). Câu bỏ trống không vào mẫu số thành thạo.
 
 #### Chi tiết một điểm trên biểu đồ
 

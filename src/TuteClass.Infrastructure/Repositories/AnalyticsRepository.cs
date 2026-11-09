@@ -139,6 +139,42 @@ public sealed class AnalyticsRepository(ApplicationDbContext context) : IAnalyti
     public void UpdateAssessmentComment(StudentAssessmentComment comment) =>
         context.StudentAssessmentComments.Update(comment);
 
+    public Task<StudentAssessmentInsightCache?> GetInsightCacheAsync(
+        Guid studentId,
+        Guid classId,
+        Guid subjectId,
+        DateTime? fromUtc,
+        DateTime? toUtcExclusive,
+        string timezone,
+        string visibilityPolicy,
+        string insightScope,
+        string? targetId,
+        string dataFingerprint,
+        string generationConfigVersion,
+        CancellationToken cancellationToken = default) =>
+        context.StudentAssessmentInsightCaches
+            .FirstOrDefaultAsync(
+                c => c.StudentId == studentId
+                     && c.ClassId == classId
+                     && c.SubjectId == subjectId
+                     && c.FromUtc == fromUtc
+                     && c.ToUtcExclusive == toUtcExclusive
+                     && c.Timezone == timezone
+                     && c.VisibilityPolicy == visibilityPolicy
+                     && c.InsightScope == insightScope
+                     && c.TargetId == targetId
+                     && c.DataFingerprint == dataFingerprint
+                     && c.GenerationConfigVersion == generationConfigVersion,
+                cancellationToken);
+
+    public async Task AddInsightCacheAsync(
+        StudentAssessmentInsightCache cache,
+        CancellationToken cancellationToken = default) =>
+        await context.StudentAssessmentInsightCaches.AddAsync(cache, cancellationToken);
+
+    public void UpdateInsightCache(StudentAssessmentInsightCache cache) =>
+        context.StudentAssessmentInsightCaches.Update(cache);
+
     public async Task<IReadOnlyList<StudentClassNote>> GetStudentClassNotesAsync(
         Guid classId,
         Guid studentId,

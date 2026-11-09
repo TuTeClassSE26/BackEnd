@@ -213,7 +213,7 @@ public sealed class StudentAssessmentCalculatorTests
         var kGood = Guid.NewGuid();
         var kBad = Guid.NewGuid();
         var now = DateTime.UtcNow;
-        // Chapter aggregate = 50% → Đạt một phần; one knowledge 100% must not become a strength.
+        // Chapter aggregate = 50% → Cần cải thiện (<60%); one knowledge 100% must not become a strength.
         var questions = new[]
         {
             Q(kGood, 1, 1, true, lessonId, chapterId, "YC mạnh", "Bài 1", "Chương hỗn hợp"),
@@ -319,7 +319,7 @@ public sealed class StudentAssessmentCalculatorTests
         var chapterId = Guid.NewGuid();
         var lessonId = Guid.NewGuid();
         var now = DateTime.UtcNow;
-        // All cognitive around 60% → Đạt một phần
+        // All cognitive exactly 60% → Đạt một phần (biên PartialThreshold)
         var questions = new List<AssessmentQuestionInput>();
         foreach (var level in new[]
                  {

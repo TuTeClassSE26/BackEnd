@@ -29,7 +29,12 @@ public static class StudentPopupCodes
     public const string FrequentAbsence = "FrequentAbsence";
 }
 
-public sealed record TopicRateDto(string TopicName, decimal? CorrectRate);
+public sealed record TopicRateDto(
+    string TopicName,
+    decimal? CorrectRate,
+    string? TargetRef = null,
+    string? Dimension = null,
+    string? AssessmentId = null);
 
 public sealed record ThinkingLevelDto(string Level, decimal? CorrectRate);
 
@@ -53,7 +58,8 @@ public sealed record StudentOverviewDto(
     IReadOnlyList<TopicRateDto> Weaknesses,
     IReadOnlyList<OverviewPointDto> Points,
     string AiInputHash,
-    OverviewSavedCommentDto? SavedComment);
+    OverviewSavedCommentDto? SavedComment,
+    StructuredAIInsightsResult? SavedInsights = null);
 
 public sealed record AssignmentAnalysisDto(
     Guid AssignmentId,

@@ -50,10 +50,13 @@ public sealed record AssessmentProvenance(
 public sealed record CurriculumRef(
     Guid? KnowledgeId,
     string? KnowledgeKey,
+    string? KnowledgeName,
     Guid? LessonId,
     string? LessonKey,
+    string? LessonName,
     Guid? ChapterId,
     string? ChapterKey,
+    string? ChapterName,
     bool TagConfirmed);
 
 public sealed record NormalizedQuestionResult(
@@ -84,19 +87,28 @@ public sealed record NormalizedAttendance(
     bool IsPresent,
     bool IsEligible);
 
+public sealed record AssignmentRuntimeMeta(
+    Guid AssignmentId,
+    string Title,
+    DateTime? StartedAt,
+    DateTime? SubmittedAt,
+    int? DurationMinutes);
+
 public sealed record UnifiedAssessmentDataset(
     AssessmentScope Scope,
     IReadOnlyList<NormalizedQuestionResult> QuestionResults,
     IReadOnlyList<EssayStepSignal> EssayStepSignals,
     IReadOnlyList<NormalizedAttendance> Attendance,
     AssessmentDataQuality DataQuality,
-    AssessmentProvenance Provenance);
+    AssessmentProvenance Provenance,
+    IReadOnlyList<AssignmentRuntimeMeta> AssignmentMetas);
 
 // ── Tier 2: Analytical Processing Contracts ───────────────────────────────
 
 public sealed record MasteryMetric(
     string NodeKey,
     string NodeType,
+    string DisplayName,
     decimal EarnedScore,
     decimal PossibleScore,
     double AchievementRate,
@@ -269,19 +281,46 @@ public enum AIInsightStatus
     READY,
     STALE,
     FAILED,
+    INSUFFICIENT_DATA,
+    SAFE_FALLBACK,
+    /// <summary>Legacy wire value from older AI payloads; prefer <see cref="INSUFFICIENT_DATA"/>.</summary>
     INSUFFICIENT_EVIDENCE
 }
+
+public sealed record AIInsightContext(
+    string Scope,
+    string? TargetRef,
+    Guid ClassId,
+    Guid StudentId,
+    Guid SubjectId,
+    string? SubjectName,
+    DateTime? FromUtc,
+    DateTime? ToUtcExclusive,
+    string Locale,
+    string PolicyVersion);
 
 public sealed record AIEvidenceItem(
     string EvidenceId,
     string Type,
-    string Summary);
+    string Summary,
+    decimal? EarnedScore = null,
+    decimal? PossibleScore = null,
+    double? AchievementRate = null,
+    int? QuestionCount = null,
+    int? AssignmentCount = null,
+    IReadOnlyList<string>? SourceRefs = null);
 
 public sealed record AIAssessmentRef(
     string AssessmentId,
     string DisplayLabel,
     double? AchievementRate,
-    string? StatusLabel);
+    string? StatusLabel,
+    string Dimension,
+    string Status,
+    string? Label,
+    IReadOnlyList<string> ReasonCodes,
+    IReadOnlyList<string> Limitations,
+    IReadOnlyList<string> EvidenceIds);
 
 public sealed record AIInsightConstraints(
     IReadOnlyList<string> AllowedAssessmentRefs,
@@ -295,10 +334,15 @@ public sealed record ScopedInsightRequest(
     string SchemaVersion,
     string PolicyVersion,
     string GenerationConfigVersion,
+    AIInsightContext Context,
     IReadOnlyList<AIAssessmentRef> Assessments,
     IReadOnlyList<AIEvidenceItem> Evidence,
     AIInsightConstraints Constraints,
     string StudentPronoun = "em");
+
+public sealed record AIInsightRecommendation(
+    string TargetRef,
+    string Text);
 
 public sealed record AIInsightItem(
     string InsightId,
@@ -307,7 +351,8 @@ public sealed record AIInsightItem(
     string Interpretation,
     string? Explanation,
     IReadOnlyList<string> EvidenceIds,
-    string? Recommendation);
+    AIInsightRecommendation? Recommendation,
+    IReadOnlyList<string> Limitations);
 
 public sealed record StructuredAIInsightsResult(
     AIInsightScope Scope,

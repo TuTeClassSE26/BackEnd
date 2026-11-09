@@ -31,6 +31,16 @@ public interface IStudentAssessmentService
         bool force = false,
         CancellationToken cancellationToken = default);
 
+    Task<StructuredAIInsightsResult> GenerateInsightsAsync(
+        Guid classId,
+        Guid studentId,
+        string scope,
+        string? targetRef = null,
+        string? fromDate = null,
+        string? toDate = null,
+        bool force = false,
+        CancellationToken cancellationToken = default);
+
     Task<StudentAssessmentProfileDto> GetStudentAssessmentAsync(
         Guid classId,
         Guid studentId,

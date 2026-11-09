@@ -6,8 +6,11 @@ namespace TuteClass.Application.Services.Analytics;
 public sealed record RawAttemptData(
     Guid AttemptId,
     Guid AssignmentId,
+    string Title,
     bool IsGraded,
     DateTime? SubmittedAt,
+    DateTime? StartedAt,
+    int? DurationMinutes,
     IReadOnlyList<RawQuestionData> Questions);
 
 public sealed record RawQuestionData(
@@ -113,12 +116,21 @@ public sealed class AssessmentDataNormalizer
                 IsEligible: !string.Equals(s.Status, "Cancelled", StringComparison.OrdinalIgnoreCase)))
             .ToList();
 
-        var dataQuality = ComputeDataQuality(questionResults, warnings);
+        var dataQuality = ComputeDataQuality(questionResults, essaySignals, warnings);
         var provenance = new AssessmentProvenance(
             AttemptIds: [..attemptIds],
             AssignmentIds: [..assignmentIds],
             SessionIds: sessions.Select(s => s.SessionId).ToList(),
             PolicyVersion: PolicyVersion);
+
+        var assignmentMetas = latestAttemptPerAssignment
+            .Select(a => new AssignmentRuntimeMeta(
+                a.AssignmentId,
+                a.Title,
+                a.StartedAt,
+                a.SubmittedAt,
+                a.DurationMinutes))
+            .ToList();
 
         return new UnifiedAssessmentDataset(
             Scope: scope,
@@ -126,7 +138,8 @@ public sealed class AssessmentDataNormalizer
             EssayStepSignals: essaySignals,
             Attendance: normalizedAttendance,
             DataQuality: dataQuality,
-            Provenance: provenance);
+            Provenance: provenance,
+            AssignmentMetas: assignmentMetas);
     }
 
     private static IReadOnlyList<RawAttemptData> SelectLatestGradedAttempts(
@@ -182,15 +195,19 @@ public sealed class AssessmentDataNormalizer
         return new CurriculumRef(
             KnowledgeId: knowledgeNode.NodeId,
             KnowledgeKey: knowledgeNode.Key,
+            KnowledgeName: knowledgeNode.Name,
             LessonId: lessonNode?.NodeId,
             LessonKey: lessonNode?.Key,
+            LessonName: lessonNode?.Name,
             ChapterId: chapterNode?.NodeId,
             ChapterKey: chapterNode?.Key,
+            ChapterName: chapterNode?.Name,
             TagConfirmed: q.TagConfirmed);
     }
 
     private static AssessmentDataQuality ComputeDataQuality(
         IReadOnlyList<NormalizedQuestionResult> questions,
+        IReadOnlyList<EssayStepSignal> essaySignals,
         List<string> warnings)
     {
         var total = questions.Count;
@@ -210,6 +227,12 @@ public sealed class AssessmentDataNormalizer
 
         var tagCoverage = total == 0 ? 0.0 :
             (double)questions.Count(q => q.CurriculumRef is { TagConfirmed: true }) / total;
+        var attemptCount = Math.Max(1, questions.Select(q => q.AttemptId).Distinct().Count());
+        var stepCoverage = essaySignals.Count == 0
+            ? 0.0
+            : Math.Round(
+                (double)essaySignals.Select(s => s.AttemptId).Distinct().Count() / attemptCount,
+                3);
 
         return new AssessmentDataQuality(
             TotalQuestions: total,
@@ -220,7 +243,7 @@ public sealed class AssessmentDataNormalizer
             InvalidTagCount: invalidTag,
             ExcludedCount: excluded,
             TagCoverageRate: Math.Round(tagCoverage, 3),
-            StepCoverageRate: 0.0,
+            StepCoverageRate: stepCoverage,
             QualityWarnings: warnings);
     }
 }

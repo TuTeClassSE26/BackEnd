@@ -99,4 +99,19 @@ public sealed class StudentAssessmentController(IStudentAssessmentService assess
         CancellationToken cancellationToken = default) =>
         Ok(await assessmentService.GenerateCommentAsync(
             classId, studentId, from, to, force, cancellationToken));
+
+    [HttpPost("{classId:guid}/students/{studentId:guid}/assessment/insights")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(StructuredAIInsightsResult), StatusCodes.Status200OK)]
+    public async Task<ActionResult<StructuredAIInsightsResult>> GenerateInsights(
+        Guid classId,
+        Guid studentId,
+        [FromQuery] string scope = "OVERVIEW",
+        [FromQuery] string? targetRef = null,
+        [FromQuery] string? from = null,
+        [FromQuery] string? to = null,
+        [FromQuery] bool force = false,
+        CancellationToken cancellationToken = default) =>
+        Ok(await assessmentService.GenerateInsightsAsync(
+            classId, studentId, scope, targetRef, from, to, force, cancellationToken));
 }

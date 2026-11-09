@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Moq;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
@@ -80,14 +81,8 @@ public sealed class StudentAssessmentCommentHashTests
         current.SetupGet(c => c.IsAuthenticated).Returns(true);
         current.SetupGet(c => c.UserId).Returns(userId);
 
-        var service = new StudentAssessmentService(
-            classRepo.Object,
-            userRepo.Object,
-            analyticsRepo.Object,
-            uow.Object,
-            current.Object,
-            ai.Object,
-            NullLogger<StudentAssessmentService>.Instance);
+        var service = CreateService(
+            classRepo.Object, userRepo.Object, analyticsRepo.Object, uow.Object, current.Object, ai.Object);
 
         var result = await service.GenerateCommentAsync(classId, studentId);
 
@@ -168,14 +163,8 @@ public sealed class StudentAssessmentCommentHashTests
         current.SetupGet(c => c.IsAuthenticated).Returns(true);
         current.SetupGet(c => c.UserId).Returns(userId);
 
-        var service = new StudentAssessmentService(
-            classRepo.Object,
-            userRepo.Object,
-            analyticsRepo.Object,
-            uow.Object,
-            current.Object,
-            ai.Object,
-            NullLogger<StudentAssessmentService>.Instance);
+        var service = CreateService(
+            classRepo.Object, userRepo.Object, analyticsRepo.Object, uow.Object, current.Object, ai.Object);
 
         var result = await service.GenerateCommentAsync(classId, studentId, force: true);
 
@@ -187,5 +176,40 @@ public sealed class StudentAssessmentCommentHashTests
         uow.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
         Assert.DoesNotContain("cũ", saved.OutputJson, StringComparison.Ordinal);
         Assert.Contains("nhanXetChung", saved.OutputJson, StringComparison.Ordinal);
+    }
+
+    private static StudentAssessmentService CreateService(
+        IClassRepository classRepo,
+        IUserRepository userRepo,
+        IAnalyticsRepository analyticsRepo,
+        IUnitOfWork uow,
+        ICurrentUser current,
+        IStudentAssessmentCommentAiClient ai)
+    {
+        var v2 = new StudentAssessmentServiceV2(
+            new AssessmentDataNormalizer(),
+            new StudentAnalyticsCalculator(),
+            new StudentAssessmentProcessor(),
+            new AiInputProjector(),
+            Mock.Of<IAssessmentRawDataLoader>(),
+            Mock.Of<IScopedInsightAiClient>(),
+            Mock.Of<IStudentAssessmentInsightCache>(),
+            NullLogger<StudentAssessmentServiceV2>.Instance);
+
+        return new StudentAssessmentService(
+            classRepo,
+            userRepo,
+            analyticsRepo,
+            uow,
+            current,
+            ai,
+            v2,
+            new AiInputProjector(),
+            Options.Create(new AssessmentPipelineOptions
+            {
+                UsePipelineV2 = false,
+                ShadowCompareV2 = false
+            }),
+            NullLogger<StudentAssessmentService>.Instance);
     }
 }

@@ -7,6 +7,8 @@ public sealed record ClassAttendanceFactsDto(
     IReadOnlyList<PresentAttendancePairDto> PresentPairs);
 
 public sealed record StudentSessionAttendanceDto(
+    Guid SessionId,
     DateTime StartDateTime,
     DateTime EndDateTime,
-    string? AttendanceStatus);
+    string? AttendanceStatus,
+    string SessionStatus = "Scheduled");

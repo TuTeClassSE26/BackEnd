@@ -48,6 +48,13 @@ public static class DependencyInjection
         services.AddScoped<IQuestionBankService, QuestionBankService>();
         services.AddScoped<IAnalyticsService, AnalyticsService>();
         services.AddScoped<IStudentAssessmentService, StudentAssessmentService>();
+        services.AddScoped<AssessmentDataNormalizer>();
+        services.AddScoped<StudentAnalyticsCalculator>();
+        services.AddScoped<StudentAssessmentProcessor>();
+        services.AddScoped<AiInputProjector>();
+        services.AddScoped<IAssessmentRawDataLoader, AssessmentRawDataLoader>();
+        services.AddScoped<StudentAssessmentServiceV2>();
+        services.AddScoped<IStudentAssessmentInsightCache, StudentAssessmentInsightCacheService>();
         services.AddScoped<ICommunicationService, CommunicationService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<INotificationOutboxWriter, NotificationOutboxWriter>();

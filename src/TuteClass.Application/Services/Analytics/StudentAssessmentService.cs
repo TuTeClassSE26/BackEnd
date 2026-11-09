@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
@@ -20,8 +21,13 @@ public sealed class StudentAssessmentService(
     IUnitOfWork unitOfWork,
     ICurrentUser currentUser,
     IStudentAssessmentCommentAiClient? commentAiClient,
+    StudentAssessmentServiceV2 assessmentV2,
+    AiInputProjector aiInputProjector,
+    IOptions<AssessmentPipelineOptions> pipelineOptions,
     ILogger<StudentAssessmentService> logger) : IStudentAssessmentService
 {
+    private AssessmentPipelineOptions Options => pipelineOptions.Value;
+
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         PropertyNameCaseInsensitive = true
@@ -37,17 +43,41 @@ public sealed class StudentAssessmentService(
         var (classEntity, _) = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
         await EnsureStudentInClassAsync(classId, studentId, cancellationToken);
         var (fromUtc, toExclusive) = StudentAssessmentMapping.ParseDateRange(fromDate, toDate);
+
+        if (Options.UsePipelineV2)
+        {
+            var scope = new AssessmentScope(
+                classId, studentId, classEntity.SubjectId, fromUtc, toExclusive);
+            var (analytics, assessment, _) = await assessmentV2.EvaluateAsync(scope, cancellationToken);
+            var overviewRequest = aiInputProjector.BuildRequest(
+                assessment, analytics, AIInsightScope.OVERVIEW);
+            var hash = aiInputProjector.ComputeCanonicalHash(overviewRequest);
+            var comment = await analyticsRepository.GetAssessmentCommentAsync(
+                studentId, classEntity.SubjectId, cancellationToken);
+            OverviewSavedCommentDto? saved = comment is null
+                ? null
+                : new OverviewSavedCommentDto(
+                    comment.InputHash,
+                    comment.GeneratedAt,
+                    DeserializeOutput(comment.OutputJson));
+            var savedInsights = await assessmentV2.TryGetCachedInsightsAsync(
+                scope, analytics, assessment, AIInsightScope.OVERVIEW, null, cancellationToken);
+            return AssessmentV2Projection.ToOverview(
+                analytics, assessment, hash, saved, savedInsights);
+        }
+
         var profile = await ComputeProfileAsync(
             classEntity, studentId, fromUtc, toExclusive, cancellationToken);
+        await MaybeShadowCompareAsync(classEntity, studentId, fromUtc, toExclusive, profile, cancellationToken);
         var aiInputHash = StudentAssessmentCalculator.ComputeInputHash(profile.AiInput);
-        var comment = await analyticsRepository.GetAssessmentCommentAsync(
+        var legacyComment = await analyticsRepository.GetAssessmentCommentAsync(
             studentId, classEntity.SubjectId, cancellationToken);
-        OverviewSavedCommentDto? saved = comment is null
+        OverviewSavedCommentDto? legacySaved = legacyComment is null
             ? null
             : new OverviewSavedCommentDto(
-                comment.InputHash,
-                comment.GeneratedAt,
-                DeserializeOutput(comment.OutputJson));
+                legacyComment.InputHash,
+                legacyComment.GeneratedAt,
+                DeserializeOutput(legacyComment.OutputJson));
 
         return new StudentOverviewDto(
             profile.AverageScoreOn10,
@@ -58,7 +88,7 @@ public sealed class StudentAssessmentService(
             profile.Weaknesses.Select(s => new TopicRateDto(s.Text, StudentAssessmentMapping.ToCorrectRate(s.RatioPercent))).ToList(),
             profile.ScoreSeries.Select(p => new OverviewPointDto(p.AssignmentId, p.Title, p.SubmittedAt, p.ScoreOn10)).ToList(),
             aiInputHash,
-            saved);
+            legacySaved);
     }
 
     public async Task<AssignmentAnalysisDto> GetAssignmentAnalysisAsync(
@@ -69,6 +99,33 @@ public sealed class StudentAssessmentService(
     {
         var (classEntity, _) = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
         await EnsureStudentInClassAsync(classId, studentId, cancellationToken);
+
+        string? teacherComment;
+        var attempt = (await analyticsRepository.GetGradedAttemptsForStudentClassAsync(
+                studentId, classId, null, null, cancellationToken))
+            .FirstOrDefault(a => a.AssignmentId == assignmentId);
+        teacherComment = string.IsNullOrWhiteSpace(attempt?.TeacherFeedback)
+            ? null
+            : attempt!.TeacherFeedback.Trim();
+
+        if (Options.UsePipelineV2)
+        {
+            var scope = new AssessmentScope(
+                classId, studentId, classEntity.SubjectId, null, null);
+            var (analytics, _, dataset) = await assessmentV2.EvaluateAsync(scope, cancellationToken);
+            var projected = AssessmentV2Projection.ToAssignmentAnalysis(
+                dataset, analytics, assignmentId, teacherComment);
+            if (projected is null)
+            {
+                throw new ConflictException("Bài chưa được chấm hoặc học viên chưa có bài làm đã chấm.");
+            }
+
+            return projected with
+            {
+                ThinkingLevels = EnsureThinkingLevels(projected.ThinkingLevels)
+            };
+        }
+
         var assignments = await LoadAssignmentInputsAsync(classId, studentId, null, null, cancellationToken);
         var breakdown = StudentAssessmentCalculator.BuildAssignmentBreakdown(assignments, assignmentId);
         if (breakdown is null)
@@ -77,7 +134,7 @@ public sealed class StudentAssessmentService(
             throw new ConflictException("Bài chưa được chấm hoặc học viên chưa có bài làm đã chấm.");
         }
 
-        var topics = breakdown.KnowledgeGood.Concat(breakdown.KnowledgeWeak)
+        var topics = breakdown.Knowledge
             .Select(k => new TopicRateDto(k.Name, StudentAssessmentMapping.ToCorrectRate(k.GradedRatioPercent)))
             .ToList();
 
@@ -87,14 +144,6 @@ public sealed class StudentAssessmentService(
                     StudentAssessmentMapping.MapCognitiveCode(c.Key),
                     c.GradedCount == 0 ? null : StudentAssessmentMapping.ToCorrectRate(c.GradedRatioPercent)))
                 .ToList());
-
-        string? teacherComment = null;
-        var attempt = (await analyticsRepository.GetGradedAttemptsForStudentClassAsync(
-                studentId, classId, null, null, cancellationToken))
-            .FirstOrDefault(a => a.AssignmentId == assignmentId);
-        teacherComment = string.IsNullOrWhiteSpace(attempt?.TeacherFeedback)
-            ? null
-            : attempt!.TeacherFeedback.Trim();
 
         return new AssignmentAnalysisDto(
             breakdown.AssignmentId,
@@ -233,6 +282,66 @@ public sealed class StudentAssessmentService(
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return new GenerateAssessmentCommentResultDto(true, false, hash, now, output);
+    }
+
+    public async Task<StructuredAIInsightsResult> GenerateInsightsAsync(
+        Guid classId,
+        Guid studentId,
+        string scope,
+        string? targetRef = null,
+        string? fromDate = null,
+        string? toDate = null,
+        bool force = false,
+        CancellationToken cancellationToken = default)
+    {
+        var (classEntity, _) = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        await EnsureStudentInClassAsync(classId, studentId, cancellationToken);
+        var (fromUtc, toExclusive) = StudentAssessmentMapping.ParseDateRange(fromDate, toDate);
+        if (!Enum.TryParse<AIInsightScope>(scope, true, out var insightScope))
+        {
+            throw new BadRequestException(
+                "scope phải là OVERVIEW, KNOWLEDGE, COGNITIVE, ASSIGNMENT hoặc ERROR_PATTERN.");
+        }
+
+        var assessmentScope = new AssessmentScope(
+            classId, studentId, classEntity.SubjectId, fromUtc, toExclusive);
+        return await assessmentV2.GenerateInsightsAsync(
+            assessmentScope, insightScope, targetRef, force, cancellationToken);
+    }
+
+    private async Task MaybeShadowCompareAsync(
+        ClassEntity classEntity,
+        Guid studentId,
+        DateTime? fromUtc,
+        DateTime? toExclusive,
+        StudentAssessmentProfile v1Profile,
+        CancellationToken cancellationToken)
+    {
+        if (!Options.ShadowCompareV2 || Options.UsePipelineV2)
+        {
+            return;
+        }
+
+        try
+        {
+            var scope = new AssessmentScope(
+                classEntity.ClassId, studentId, classEntity.SubjectId, fromUtc, toExclusive);
+            var (analytics, _, _) = await assessmentV2.EvaluateAsync(scope, cancellationToken);
+            var v1Avg = v1Profile.AverageScoreOn10;
+            var v2Avg = analytics.AverageScoreOn10;
+            if (v1Avg != v2Avg)
+            {
+                logger.LogInformation(
+                    "Assessment shadow diff student={StudentId} v1Avg={V1} v2Avg={V2} v1Count={V1Count} v2Count={V2Count}",
+                    studentId, v1Avg, v2Avg,
+                    v1Profile.GradedAssignmentCount,
+                    analytics.Completion.GradedAssignmentCount);
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Assessment shadow compare failed for student {StudentId}", studentId);
+        }
     }
 
     // ── Notes ──────────────────────────────────────────────────────────────
