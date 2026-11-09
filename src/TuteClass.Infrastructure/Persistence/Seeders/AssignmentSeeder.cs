@@ -17,8 +17,78 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
     {
         var now = DateTime.UtcNow;
         await EnsurePublishedExamAsync(db, now, cancellationToken);
+        await EnsurePublishedExamGradedAttemptsAsync(db, now, cancellationToken);
         await EnsureEssayExamWithStudentAnswerAsync(db, now, cancellationToken);
+        await RepairEssayExamGradedAttemptsAsync(db, now, cancellationToken);
+        await RepairEssayExamTagsAndFeedbackAsync(db, now, cancellationToken);
+        await SyncSessionExamAttemptTimestampsAsync(db, cancellationToken);
         await RepairLegacySeedDraftAsync(db, cancellationToken);
+    }
+
+    /// <summary>
+    /// Keep published/essay attempt times near their session so overview chart matches progress.
+    /// </summary>
+    private async Task SyncSessionExamAttemptTimestampsAsync(
+        ApplicationDbContext db,
+        CancellationToken cancellationToken)
+    {
+        var examIds = new[]
+        {
+            SeedConstants.SeedPublishedExamId,
+            SeedConstants.SeedEssayExamId
+        };
+        var assignments = await db.Assignments
+            .IgnoreQueryFilters()
+            .Where(a => examIds.Contains(a.AssignmentId) && a.SessionId != null && !a.IsDeleted)
+            .Select(a => new { a.AssignmentId, a.SessionId })
+            .ToListAsync(cancellationToken);
+        if (assignments.Count == 0)
+        {
+            return;
+        }
+
+        var sessionIds = assignments.Select(a => a.SessionId!.Value).Distinct().ToList();
+        var sessionStarts = await db.ClassSessions
+            .IgnoreQueryFilters()
+            .Where(s => sessionIds.Contains(s.SessionId))
+            .ToDictionaryAsync(s => s.SessionId, s => s.StartDateTime, cancellationToken);
+
+        var changed = 0;
+        foreach (var assignment in assignments)
+        {
+            if (!sessionStarts.TryGetValue(assignment.SessionId!.Value, out var start))
+            {
+                continue;
+            }
+
+            var submittedAt = DateTime.SpecifyKind(start.AddHours(2), DateTimeKind.Utc);
+            var attempts = await db.AssignmentAttempts
+                .IgnoreQueryFilters()
+                .Where(a => a.AssignmentId == assignment.AssignmentId && !a.IsDeleted)
+                .ToListAsync(cancellationToken);
+            foreach (var attempt in attempts)
+            {
+                if (attempt.SubmittedAt == submittedAt
+                    && attempt.GradesPublishedAt == submittedAt.AddMinutes(30))
+                {
+                    continue;
+                }
+
+                attempt.StartedAt = submittedAt.AddMinutes(-40);
+                attempt.SubmittedAt = submittedAt;
+                attempt.ExpiresAt = submittedAt.AddMinutes(15);
+                attempt.GradesPublishedAt = submittedAt.AddMinutes(30);
+                changed++;
+            }
+        }
+
+        if (changed > 0)
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            logger.LogInformation(
+                "AssignmentSeeder: synced {Count} published/essay attempt timestamps to sessions.",
+                changed);
+        }
     }
 
     private async Task EnsurePublishedExamAsync(
@@ -35,6 +105,7 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
         if (existing is not null)
         {
             await RepairPublishedExamSessionLinkAsync(db, existing, cancellationToken);
+            await RepairPublishedExamTagsAsync(db, cancellationToken);
             return;
         }
 
@@ -72,7 +143,9 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
                 (SeedConstants.SeedPublishedExamQ1OptionCId, "7", false, 3),
                 (SeedConstants.SeedPublishedExamQ1OptionDId, "14", false, 4)
             ],
-            now);
+            now,
+            CurriculumSeeder.IdFromCode("cd.toan.9.ch01.b01.k03"),
+            CognitiveLevel.Apply);
 
         AddMcq(
             assignment,
@@ -87,7 +160,9 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
                 (SeedConstants.SeedPublishedExamQ2OptionCId, "x = 3", false, 3),
                 (SeedConstants.SeedPublishedExamQ2OptionDId, "x = 6", false, 4)
             ],
-            now);
+            now,
+            CurriculumSeeder.IdFromCode("cd.toan.9.ch01.b01.k03"),
+            CognitiveLevel.Apply);
 
         AddMcq(
             assignment,
@@ -102,7 +177,9 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
                 (SeedConstants.SeedPublishedExamQ3OptionCId, "16", true, 3),
                 (SeedConstants.SeedPublishedExamQ3OptionDId, "20", false, 4)
             ],
-            now);
+            now,
+            CurriculumSeeder.IdFromCode("cd.toan.9.ch05.b01.k01"),
+            CognitiveLevel.Recognize);
 
         db.Assignments.Add(assignment);
         await db.SaveChangesAsync(cancellationToken);
@@ -320,58 +397,17 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
         P(X=4) = (4*2 + 2*4 + 3*3)/100 = 25/100 = 0,25.
         """;
 
-        // Ensure clean recreation of the Essay Exam and its child graph
-        var oldAttemptIds = await db.AssignmentAttempts
+        // Idempotent: do not wipe graded/demo progress on targeted repairs.
+        var essayExists = await db.Assignments
             .IgnoreQueryFilters()
-            .Where(at => at.AssignmentId == SeedConstants.SeedEssayExamId)
-            .Select(at => at.AttemptId)
-            .ToListAsync(cancellationToken);
-
-        if (oldAttemptIds.Count > 0)
+            .AnyAsync(a => a.AssignmentId == SeedConstants.SeedEssayExamId, cancellationToken);
+        if (essayExists)
         {
-            var oldAnswers = await db.StudentAnswers
-                .IgnoreQueryFilters()
-                .Where(sa => oldAttemptIds.Contains(sa.AttemptId))
-                .ToListAsync(cancellationToken);
-            if (oldAnswers.Count > 0)
-            {
-                db.StudentAnswers.RemoveRange(oldAnswers);
-            }
-
-            var oldAttempts = await db.AssignmentAttempts
-                .IgnoreQueryFilters()
-                .Where(at => oldAttemptIds.Contains(at.AttemptId))
-                .ToListAsync(cancellationToken);
-            if (oldAttempts.Count > 0)
-            {
-                db.AssignmentAttempts.RemoveRange(oldAttempts);
-            }
+            logger.LogInformation(
+                "AssignmentSeeder: essay exam {AssignmentId} already present.",
+                SeedConstants.SeedEssayExamId);
+            return;
         }
-
-        var oldQuestions = await db.AssignmentQuestions
-            .IgnoreQueryFilters()
-            .Where(q => q.AssignmentId == SeedConstants.SeedEssayExamId)
-            .ToListAsync(cancellationToken);
-        if (oldQuestions.Count > 0)
-        {
-            db.AssignmentQuestions.RemoveRange(oldQuestions);
-        }
-
-        var oldAssignments = await db.Assignments
-            .IgnoreQueryFilters()
-            .Where(a => a.AssignmentId == SeedConstants.SeedEssayExamId)
-            .ToListAsync(cancellationToken);
-        if (oldAssignments.Count > 0)
-        {
-            db.Assignments.RemoveRange(oldAssignments);
-        }
-
-        if (oldAttemptIds.Count > 0 || oldQuestions.Count > 0 || oldAssignments.Count > 0)
-        {
-            await db.SaveChangesAsync(cancellationToken);
-        }
-
-        db.ChangeTracker.Clear();
 
         var assignment = new Assignment
         {
@@ -414,7 +450,11 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
         AddQuestion(SeedConstants.SeedEssayExamQuestion4Id, 4, rawProblem4, 2.0m);
         AddQuestion(SeedConstants.SeedEssayExamQuestion5Id, 5, rawProblem5, 2.0m);
 
-        void AddAttemptWithAnswers(Guid attemptId, Guid studentProfileId, (Guid qId, Guid ansId, string text)[] answers)
+        void AddGradedAttempt(
+            Guid attemptId,
+            Guid studentProfileId,
+            decimal totalScore,
+            (Guid qId, Guid ansId, string text, decimal score)[] answers)
         {
             var att = new AssignmentAttempt
             {
@@ -424,13 +464,14 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
                 StartedAt = now.AddMinutes(-40),
                 SubmittedAt = now.AddMinutes(-5),
                 ExpiresAt = now.AddMinutes(15),
-                Score = null,
-                Status = AttemptStatuses.Submitted,
+                Score = totalScore,
+                Status = AttemptStatuses.Graded,
+                GradesPublishedAt = now.AddMinutes(-2),
                 ConcurrencyToken = Guid.NewGuid(),
                 CreatedAt = now.AddMinutes(-40)
             };
 
-            foreach (var (qId, ansId, text) in answers)
+            foreach (var (qId, ansId, text, score) in answers)
             {
                 att.StudentAnswers.Add(new StudentAnswer
                 {
@@ -438,12 +479,12 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
                     AttemptId = att.AttemptId,
                     QuestionId = qId,
                     AnswerText = text,
-                    Score = null,
+                    Score = score,
                     Feedback = null,
                     AiSuggestedScore = null,
                     AiFeedbackJson = null,
-                    GradingStatus = GradingStatuses.Ungraded,
-                    GradedBy = null,
+                    GradingStatus = GradingStatuses.TeacherConfirmed,
+                    GradedBy = GradedByTypes.TeacherManual,
                     CreatedAt = now.AddMinutes(-40)
                 });
             }
@@ -451,31 +492,31 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
             assignment.Attempts.Add(att);
         }
 
-        AddAttemptWithAnswers(SeedConstants.SeedEssayExamAttemptId, SeedConstants.Student1ProfileId,
+        AddGradedAttempt(SeedConstants.SeedEssayExamAttemptId, SeedConstants.Student1ProfileId, 8.5m,
         [
-            (SeedConstants.SeedEssayExamQuestion1Id, SeedConstants.SeedEssayExamAnswer1Id, s1AnswerQ1),
-            (SeedConstants.SeedEssayExamQuestion2Id, SeedConstants.SeedEssayExamAnswer2Id, s1AnswerQ2),
-            (SeedConstants.SeedEssayExamQuestion3Id, SeedConstants.SeedEssayExamAnswer3Id, s1AnswerQ3),
-            (SeedConstants.SeedEssayExamQuestion4Id, SeedConstants.SeedEssayExamAnswer4Id, s1AnswerQ4),
-            (SeedConstants.SeedEssayExamQuestion5Id, SeedConstants.SeedEssayExamAnswer5Id, s1AnswerQ5)
+            (SeedConstants.SeedEssayExamQuestion1Id, SeedConstants.SeedEssayExamAnswer1Id, s1AnswerQ1, 2.0m),
+            (SeedConstants.SeedEssayExamQuestion2Id, SeedConstants.SeedEssayExamAnswer2Id, s1AnswerQ2, 2.0m),
+            (SeedConstants.SeedEssayExamQuestion3Id, SeedConstants.SeedEssayExamAnswer3Id, s1AnswerQ3, 1.5m),
+            (SeedConstants.SeedEssayExamQuestion4Id, SeedConstants.SeedEssayExamAnswer4Id, s1AnswerQ4, 1.5m),
+            (SeedConstants.SeedEssayExamQuestion5Id, SeedConstants.SeedEssayExamAnswer5Id, s1AnswerQ5, 1.5m)
         ]);
 
-        AddAttemptWithAnswers(SeedConstants.SeedEssayExamAttempt2Id, SeedConstants.Student2ProfileId,
+        AddGradedAttempt(SeedConstants.SeedEssayExamAttempt2Id, SeedConstants.Student2ProfileId, 6.5m,
         [
-            (SeedConstants.SeedEssayExamQuestion1Id, SeedConstants.SeedEssayExamS2Answer1Id, s2AnswerQ1),
-            (SeedConstants.SeedEssayExamQuestion2Id, SeedConstants.SeedEssayExamS2Answer2Id, s2AnswerQ2),
-            (SeedConstants.SeedEssayExamQuestion3Id, SeedConstants.SeedEssayExamS2Answer3Id, s2AnswerQ3),
-            (SeedConstants.SeedEssayExamQuestion4Id, SeedConstants.SeedEssayExamS2Answer4Id, s2AnswerQ4),
-            (SeedConstants.SeedEssayExamQuestion5Id, SeedConstants.SeedEssayExamS2Answer5Id, s2AnswerQ5)
+            (SeedConstants.SeedEssayExamQuestion1Id, SeedConstants.SeedEssayExamS2Answer1Id, s2AnswerQ1, 1.5m),
+            (SeedConstants.SeedEssayExamQuestion2Id, SeedConstants.SeedEssayExamS2Answer2Id, s2AnswerQ2, 1.5m),
+            (SeedConstants.SeedEssayExamQuestion3Id, SeedConstants.SeedEssayExamS2Answer3Id, s2AnswerQ3, 1.0m),
+            (SeedConstants.SeedEssayExamQuestion4Id, SeedConstants.SeedEssayExamS2Answer4Id, s2AnswerQ4, 1.5m),
+            (SeedConstants.SeedEssayExamQuestion5Id, SeedConstants.SeedEssayExamS2Answer5Id, s2AnswerQ5, 1.0m)
         ]);
 
-        AddAttemptWithAnswers(SeedConstants.SeedEssayExamAttempt3Id, SeedConstants.Student3ProfileId,
+        AddGradedAttempt(SeedConstants.SeedEssayExamAttempt3Id, SeedConstants.Student3ProfileId, 7.0m,
         [
-            (SeedConstants.SeedEssayExamQuestion1Id, SeedConstants.SeedEssayExamS3Answer1Id, s3AnswerQ1),
-            (SeedConstants.SeedEssayExamQuestion2Id, SeedConstants.SeedEssayExamS3Answer2Id, s3AnswerQ2),
-            (SeedConstants.SeedEssayExamQuestion3Id, SeedConstants.SeedEssayExamS3Answer3Id, s3AnswerQ3),
-            (SeedConstants.SeedEssayExamQuestion4Id, SeedConstants.SeedEssayExamS3Answer4Id, s3AnswerQ4),
-            (SeedConstants.SeedEssayExamQuestion5Id, SeedConstants.SeedEssayExamS3Answer5Id, s3AnswerQ5)
+            (SeedConstants.SeedEssayExamQuestion1Id, SeedConstants.SeedEssayExamS3Answer1Id, s3AnswerQ1, 1.5m),
+            (SeedConstants.SeedEssayExamQuestion2Id, SeedConstants.SeedEssayExamS3Answer2Id, s3AnswerQ2, 1.5m),
+            (SeedConstants.SeedEssayExamQuestion3Id, SeedConstants.SeedEssayExamS3Answer3Id, s3AnswerQ3, 1.5m),
+            (SeedConstants.SeedEssayExamQuestion4Id, SeedConstants.SeedEssayExamS3Answer4Id, s3AnswerQ4, 1.0m),
+            (SeedConstants.SeedEssayExamQuestion5Id, SeedConstants.SeedEssayExamS3Answer5Id, s3AnswerQ5, 1.5m)
         ]);
 
         db.Assignments.Add(assignment);
@@ -515,6 +556,368 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
         else
         {
             logger.LogInformation("AssignmentSeeder: published exam already present with correct SessionId.");
+        }
+    }
+
+    private async Task RepairPublishedExamTagsAsync(
+        ApplicationDbContext db,
+        CancellationToken cancellationToken)
+    {
+        var questions = await db.AssignmentQuestions
+            .IgnoreQueryFilters()
+            .Where(q => q.AssignmentId == SeedConstants.SeedPublishedExamId)
+            .ToListAsync(cancellationToken);
+        if (questions.Count == 0)
+        {
+            return;
+        }
+
+        var specs = new Dictionary<Guid, (Guid NodeId, CognitiveLevel Level)>
+        {
+            [SeedConstants.SeedPublishedExamQuestion1Id] =
+                (CurriculumSeeder.IdFromCode("cd.toan.9.ch01.b01.k03"), CognitiveLevel.Apply),
+            [SeedConstants.SeedPublishedExamQuestion2Id] =
+                (CurriculumSeeder.IdFromCode("cd.toan.9.ch01.b01.k03"), CognitiveLevel.Apply),
+            [SeedConstants.SeedPublishedExamQuestion3Id] =
+                (CurriculumSeeder.IdFromCode("cd.toan.9.ch05.b01.k01"), CognitiveLevel.Recognize)
+        };
+
+        var changed = false;
+        foreach (var question in questions)
+        {
+            if (!specs.TryGetValue(question.QuestionId, out var spec))
+            {
+                continue;
+            }
+
+            if (question.TagConfirmed
+                && question.CurriculumNodeId == spec.NodeId
+                && question.CognitiveLevel == spec.Level)
+            {
+                continue;
+            }
+
+            question.CurriculumNodeId = spec.NodeId;
+            question.CognitiveLevel = spec.Level;
+            question.TagSource = QuestionTagSource.Teacher;
+            question.TagConfirmed = true;
+            question.TagConfidence = 1.0m;
+            changed = true;
+        }
+
+        if (changed)
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            logger.LogInformation(
+                "AssignmentSeeder: repaired curriculum tags on published exam {AssignmentId}.",
+                SeedConstants.SeedPublishedExamId);
+        }
+    }
+
+    private async Task EnsurePublishedExamGradedAttemptsAsync(
+        ApplicationDbContext db,
+        DateTime now,
+        CancellationToken cancellationToken)
+    {
+        var questions = await db.AssignmentQuestions
+            .IgnoreQueryFilters()
+            .Include(q => q.Options)
+            .Where(q => q.AssignmentId == SeedConstants.SeedPublishedExamId && !q.IsDeleted)
+            .OrderBy(q => q.OrderIndex)
+            .ToListAsync(cancellationToken);
+        if (questions.Count == 0)
+        {
+            return;
+        }
+
+        // Drop leftover Expired/InProgress demo attempts so progress tab shows graded only.
+        var stale = await db.AssignmentAttempts
+            .IgnoreQueryFilters()
+            .Include(a => a.StudentAnswers)
+            .Where(a =>
+                a.AssignmentId == SeedConstants.SeedPublishedExamId
+                && !a.IsDeleted
+                && a.Status != AttemptStatuses.Graded
+                && (a.StudentId == SeedConstants.Student1ProfileId
+                    || a.StudentId == SeedConstants.Student2ProfileId
+                    || a.StudentId == SeedConstants.Student3ProfileId))
+            .ToListAsync(cancellationToken);
+        foreach (var attempt in stale)
+        {
+            attempt.IsDeleted = true;
+            attempt.DeletedAt = now;
+            foreach (var answer in attempt.StudentAnswers)
+            {
+                answer.IsDeleted = true;
+                answer.DeletedAt = now;
+            }
+        }
+
+        if (stale.Count > 0)
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        var specs = new (Guid AttemptId, Guid StudentId, Guid[] CorrectOptionIds)[]
+        {
+            // Minh Anh: full marks
+            (
+                SeedConstants.SeedPublishedExamAttemptStudent1Id,
+                SeedConstants.Student1ProfileId,
+                [
+                    SeedConstants.SeedPublishedExamQ1OptionAId,
+                    SeedConstants.SeedPublishedExamQ2OptionBId,
+                    SeedConstants.SeedPublishedExamQ3OptionCId
+                ]),
+            // Bảo Khang: miss apply Q1
+            (
+                SeedConstants.SeedPublishedExamAttemptStudent2Id,
+                SeedConstants.Student2ProfileId,
+                [
+                    SeedConstants.SeedPublishedExamQ1OptionBId,
+                    SeedConstants.SeedPublishedExamQ2OptionBId,
+                    SeedConstants.SeedPublishedExamQ3OptionCId
+                ]),
+            // Thảo Vy: miss recognize Q3
+            (
+                SeedConstants.SeedPublishedExamAttemptStudent3Id,
+                SeedConstants.Student3ProfileId,
+                [
+                    SeedConstants.SeedPublishedExamQ1OptionAId,
+                    SeedConstants.SeedPublishedExamQ2OptionBId,
+                    SeedConstants.SeedPublishedExamQ3OptionAId
+                ])
+        };
+
+        var created = 0;
+        foreach (var (attemptId, studentId, selectedOptions) in specs)
+        {
+            var exists = await db.AssignmentAttempts
+                .IgnoreQueryFilters()
+                .AnyAsync(a => a.AttemptId == attemptId && !a.IsDeleted, cancellationToken);
+            if (exists)
+            {
+                continue;
+            }
+
+            var submittedAt = now.AddDays(-20).AddHours(10);
+            var attempt = new AssignmentAttempt
+            {
+                AttemptId = attemptId,
+                AssignmentId = SeedConstants.SeedPublishedExamId,
+                StudentId = studentId,
+                StartedAt = submittedAt.AddMinutes(-20),
+                SubmittedAt = submittedAt,
+                ExpiresAt = submittedAt.AddMinutes(25),
+                Status = AttemptStatuses.Graded,
+                GradesPublishedAt = submittedAt.AddMinutes(5),
+                ConcurrencyToken = Guid.NewGuid(),
+                CreatedAt = submittedAt.AddMinutes(-20)
+            };
+
+            decimal earned = 0;
+            for (var i = 0; i < questions.Count; i++)
+            {
+                var question = questions[i];
+                var selected = selectedOptions[i];
+                var correct = question.Options.First(o => o.IsCorrect).OptionId;
+                var score = selected == correct ? question.Score : 0m;
+                earned += score;
+                attempt.StudentAnswers.Add(new StudentAnswer
+                {
+                    AnswerId = AssessmentDemoAnswerId(attemptId, question.QuestionId),
+                    AttemptId = attemptId,
+                    QuestionId = question.QuestionId,
+                    SelectedOptionId = selected,
+                    Score = score,
+                    GradingStatus = GradingStatuses.TeacherConfirmed,
+                    GradedBy = GradedByTypes.TeacherManual,
+                    CreatedAt = submittedAt.AddMinutes(-20)
+                });
+            }
+
+            attempt.Score = earned;
+            db.AssignmentAttempts.Add(attempt);
+            created++;
+        }
+
+        if (created > 0)
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            logger.LogInformation(
+                "AssignmentSeeder: created {Count} graded attempts for published exam {AssignmentId}.",
+                created,
+                SeedConstants.SeedPublishedExamId);
+        }
+    }
+
+    private async Task RepairEssayExamGradedAttemptsAsync(
+        ApplicationDbContext db,
+        DateTime now,
+        CancellationToken cancellationToken)
+    {
+        var attempts = await db.AssignmentAttempts
+            .IgnoreQueryFilters()
+            .Include(a => a.StudentAnswers)
+            .Where(a =>
+                a.AssignmentId == SeedConstants.SeedEssayExamId
+                && !a.IsDeleted
+                && (a.AttemptId == SeedConstants.SeedEssayExamAttemptId
+                    || a.AttemptId == SeedConstants.SeedEssayExamAttempt2Id
+                    || a.AttemptId == SeedConstants.SeedEssayExamAttempt3Id))
+            .ToListAsync(cancellationToken);
+        if (attempts.Count == 0)
+        {
+            return;
+        }
+
+        var scoreByAnswer = new Dictionary<Guid, (Guid AttemptId, decimal Score)>
+        {
+            [SeedConstants.SeedEssayExamAnswer1Id] = (SeedConstants.SeedEssayExamAttemptId, 2.0m),
+            [SeedConstants.SeedEssayExamAnswer2Id] = (SeedConstants.SeedEssayExamAttemptId, 2.0m),
+            [SeedConstants.SeedEssayExamAnswer3Id] = (SeedConstants.SeedEssayExamAttemptId, 1.5m),
+            [SeedConstants.SeedEssayExamAnswer4Id] = (SeedConstants.SeedEssayExamAttemptId, 1.5m),
+            [SeedConstants.SeedEssayExamAnswer5Id] = (SeedConstants.SeedEssayExamAttemptId, 1.5m),
+            [SeedConstants.SeedEssayExamS2Answer1Id] = (SeedConstants.SeedEssayExamAttempt2Id, 1.5m),
+            [SeedConstants.SeedEssayExamS2Answer2Id] = (SeedConstants.SeedEssayExamAttempt2Id, 1.5m),
+            [SeedConstants.SeedEssayExamS2Answer3Id] = (SeedConstants.SeedEssayExamAttempt2Id, 1.0m),
+            [SeedConstants.SeedEssayExamS2Answer4Id] = (SeedConstants.SeedEssayExamAttempt2Id, 1.5m),
+            [SeedConstants.SeedEssayExamS2Answer5Id] = (SeedConstants.SeedEssayExamAttempt2Id, 1.0m),
+            [SeedConstants.SeedEssayExamS3Answer1Id] = (SeedConstants.SeedEssayExamAttempt3Id, 1.5m),
+            [SeedConstants.SeedEssayExamS3Answer2Id] = (SeedConstants.SeedEssayExamAttempt3Id, 1.5m),
+            [SeedConstants.SeedEssayExamS3Answer3Id] = (SeedConstants.SeedEssayExamAttempt3Id, 1.5m),
+            [SeedConstants.SeedEssayExamS3Answer4Id] = (SeedConstants.SeedEssayExamAttempt3Id, 1.0m),
+            [SeedConstants.SeedEssayExamS3Answer5Id] = (SeedConstants.SeedEssayExamAttempt3Id, 1.5m)
+        };
+        var totalByAttempt = new Dictionary<Guid, decimal>
+        {
+            [SeedConstants.SeedEssayExamAttemptId] = 8.5m,
+            [SeedConstants.SeedEssayExamAttempt2Id] = 6.5m,
+            [SeedConstants.SeedEssayExamAttempt3Id] = 7.0m
+        };
+
+        var changed = false;
+        foreach (var attempt in attempts)
+        {
+            if (!totalByAttempt.TryGetValue(attempt.AttemptId, out var total))
+            {
+                continue;
+            }
+
+            if (attempt.Status != AttemptStatuses.Graded
+                || attempt.Score != total
+                || attempt.GradesPublishedAt is null)
+            {
+                attempt.Status = AttemptStatuses.Graded;
+                attempt.Score = total;
+                attempt.GradesPublishedAt ??= now.AddMinutes(-2);
+                attempt.SubmittedAt ??= now.AddMinutes(-5);
+                changed = true;
+            }
+
+            foreach (var answer in attempt.StudentAnswers.Where(a => !a.IsDeleted))
+            {
+                if (!scoreByAnswer.TryGetValue(answer.AnswerId, out var scored)
+                    || scored.AttemptId != attempt.AttemptId)
+                {
+                    continue;
+                }
+
+                if (answer.Score == scored.Score
+                    && answer.GradingStatus == GradingStatuses.TeacherConfirmed
+                    && answer.GradedBy == GradedByTypes.TeacherManual)
+                {
+                    continue;
+                }
+
+                answer.Score = scored.Score;
+                answer.GradingStatus = GradingStatuses.TeacherConfirmed;
+                answer.GradedBy = GradedByTypes.TeacherManual;
+                changed = true;
+            }
+        }
+
+        if (changed)
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            logger.LogInformation(
+                "AssignmentSeeder: repaired graded status on essay exam {AssignmentId}.",
+                SeedConstants.SeedEssayExamId);
+        }
+    }
+
+    private static Guid AssessmentDemoAnswerId(Guid attemptId, Guid questionId) =>
+        SeedConstants.AssessmentDemoId($"published-exam.answer.{attemptId:N}.{questionId:N}");
+
+    /// <summary>
+    /// Essay demo is Toán 12 probability — must not carry Toán 9 ch01/ch02 tags into
+    /// Class Toán 9A mastery analytics (GPT seed review 2026-11-05). Keep teacher feedback only.
+    /// </summary>
+    private async Task RepairEssayExamTagsAndFeedbackAsync(
+        ApplicationDbContext db,
+        DateTime now,
+        CancellationToken cancellationToken)
+    {
+        var questions = await db.AssignmentQuestions
+            .IgnoreQueryFilters()
+            .Where(q => q.AssignmentId == SeedConstants.SeedEssayExamId && !q.IsDeleted)
+            .ToListAsync(cancellationToken);
+
+        var changed = false;
+        foreach (var question in questions)
+        {
+            if (!question.TagConfirmed
+                && question.CurriculumNodeId is null
+                && question.CognitiveLevel is null)
+            {
+                continue;
+            }
+
+            question.CurriculumNodeId = null;
+            question.CognitiveLevel = null;
+            question.TagSource = null;
+            question.TagConfirmed = false;
+            question.TagConfidence = null;
+            changed = true;
+        }
+
+        var feedbackByAttempt = new Dictionary<Guid, string>
+        {
+            [SeedConstants.SeedEssayExamAttemptId] =
+                "Bài làm khá vững; cần trình bày rõ hơn bước suy luận ở câu vận dụng.",
+            [SeedConstants.SeedEssayExamAttempt2Id] =
+                "Còn lệch ở bước tính xác suất; nên ôn lại công thức và kiểm tra kết quả.",
+            [SeedConstants.SeedEssayExamAttempt3Id] =
+                "Hay mắc lỗi tổ hợp/nhị thức; luyện thêm dạng đổi biến và không gian mẫu."
+        };
+
+        var attempts = await db.AssignmentAttempts
+            .IgnoreQueryFilters()
+            .Where(a =>
+                a.AssignmentId == SeedConstants.SeedEssayExamId
+                && !a.IsDeleted
+                && feedbackByAttempt.Keys.Contains(a.AttemptId))
+            .ToListAsync(cancellationToken);
+
+        foreach (var attempt in attempts)
+        {
+            var feedback = feedbackByAttempt[attempt.AttemptId];
+            if (string.Equals(attempt.TeacherFeedback, feedback, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            attempt.TeacherFeedback = feedback;
+            attempt.UpdatedAt = now;
+            changed = true;
+        }
+
+        if (changed)
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            logger.LogInformation(
+                "AssignmentSeeder: cleared Toán 9 tags on essay exam {AssignmentId} and synced teacher feedback.",
+                SeedConstants.SeedEssayExamId);
         }
     }
 
@@ -571,7 +974,9 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
         string content,
         decimal score,
         (Guid OptionId, string Content, bool IsCorrect, int OrderIndex)[] options,
-        DateTime now)
+        DateTime now,
+        Guid? curriculumNodeId = null,
+        CognitiveLevel? cognitiveLevel = null)
     {
         var question = new AssignmentQuestion
         {
@@ -581,6 +986,11 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
             Content = content,
             Score = score,
             OrderIndex = orderIndex,
+            CurriculumNodeId = curriculumNodeId,
+            CognitiveLevel = cognitiveLevel,
+            TagSource = curriculumNodeId is null ? null : QuestionTagSource.Teacher,
+            TagConfirmed = curriculumNodeId is not null,
+            TagConfidence = curriculumNodeId is null ? null : 1.0m,
             CreatedAt = now
         };
 

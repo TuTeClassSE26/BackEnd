@@ -1,8 +1,15 @@
+using System.Security.Cryptography;
+using System.Text;
+
 namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.10.16.1";
+    public const string CurrentVersion = "2026.11.05.5";
+
+    /// <summary>All Toán 9A demo students join before the first seeded session (Aug 2026).</summary>
+    public static readonly DateTime ClassToan9DemoJoinedAtUtc =
+        new(2026, 8, 1, 0, 0, 0, DateTimeKind.Utc);
 
     public const string DemoPassword = "Password123!";
 
@@ -147,6 +154,14 @@ public static class SeedConstants
     public static readonly Guid SeedPublishedExamQ3OptionCId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee43");
     public static readonly Guid SeedPublishedExamQ3OptionDId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee44");
 
+    // Graded demo attempts for published 15' MCQ (progress tab + assessment).
+    public static readonly Guid SeedPublishedExamAttemptStudent1Id =
+        AssessmentDemoId("published-exam.attempt.minh-anh");
+    public static readonly Guid SeedPublishedExamAttemptStudent2Id =
+        AssessmentDemoId("published-exam.attempt.bao-khang");
+    public static readonly Guid SeedPublishedExamAttemptStudent3Id =
+        AssessmentDemoId("published-exam.attempt.thao-vy");
+
     // Legacy draft Assignment ID — no longer seeded; kept for repair/soft-delete only.
     public static readonly Guid SeedDraftAssignmentId = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02");
     public static readonly Guid SeedDraftAssignmentQuestion1Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee51");
@@ -215,10 +230,45 @@ public static class SeedConstants
     public static readonly Guid SeedEssayExamS3Answer4Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeb5");
     public static readonly Guid SeedEssayExamS3Answer5Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeb6");
 
+    /// <summary>
+    /// Deterministic GUID for student-assessment demo rows (assignments, questions, attempts, notes).
+    /// Prefix keeps them distinct from curriculum <c>IdFromCode</c> hashes.
+    /// </summary>
+    public static Guid AssessmentDemoId(string key)
+    {
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes("tuteclass-assessment-demo:" + key));
+        var bytes = hash[..16];
+        bytes[6] = (byte)((bytes[6] & 0x0F) | 0x40);
+        bytes[8] = (byte)((bytes[8] & 0x3F) | 0x80);
+        return new Guid(bytes);
+    }
+
+    public static readonly Guid[] SeedAssessmentDemoAssignmentIds =
+    [
+        AssessmentDemoId("a1"),
+        AssessmentDemoId("a2"),
+        AssessmentDemoId("a3"),
+        AssessmentDemoId("a4"),
+        AssessmentDemoId("a5"),
+        AssessmentDemoId("a6"),
+        AssessmentDemoId("a7"),
+        AssessmentDemoId("a8"),
+        AssessmentDemoId("a9"),
+        AssessmentDemoId("a10")
+    ];
+
+    public static readonly Guid[] SeedStudentClassNoteIds =
+    [
+        AssessmentDemoId("note.minh-anh"),
+        AssessmentDemoId("note.thao-vy"),
+        AssessmentDemoId("note.phuong-linh")
+    ];
+
     public static readonly Guid[] SeedAssignmentIds =
     [
         SeedPublishedExamId,
-        SeedEssayExamId
+        SeedEssayExamId,
+        ..SeedAssessmentDemoAssignmentIds
     ];
 
     public static readonly Guid[] SeedAssignmentQuestionIds =

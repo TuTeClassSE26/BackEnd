@@ -1,8 +1,82 @@
-﻿namespace TuteClass.Application.IRepository;
+﻿using TuteClass.Domain.Entities.Analytics;
+using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Curriculum;
+
+namespace TuteClass.Application.IRepository;
 
 /// <summary>
 /// Persistence port for Analytics. Add query/command methods here — do not create a duplicate repository interface.
 /// </summary>
 public interface IAnalyticsRepository
 {
+    Task<IReadOnlyList<AssignmentAttempt>> GetGradedAttemptsForStudentClassAsync(
+        Guid studentId,
+        Guid classId,
+        DateTime? fromUtc,
+        DateTime? toUtcExclusive,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyDictionary<Guid, IReadOnlyList<AssignmentAttempt>>> GetGradedAttemptsForClassStudentsAsync(
+        Guid classId,
+        IReadOnlyCollection<Guid> studentIds,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyDictionary<Guid, CurriculumNode>> GetCurriculumNodesByIdsAsync(
+        IReadOnlyCollection<Guid> nodeIds,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentAssessmentComment?> GetAssessmentCommentAsync(
+        Guid studentId,
+        Guid subjectId,
+        CancellationToken cancellationToken = default);
+
+    Task AddAssessmentCommentAsync(
+        StudentAssessmentComment comment,
+        CancellationToken cancellationToken = default);
+
+    void UpdateAssessmentComment(StudentAssessmentComment comment);
+
+    Task<StudentAssessmentInsightCache?> GetInsightCacheAsync(
+        Guid studentId,
+        Guid classId,
+        Guid subjectId,
+        DateTime? fromUtc,
+        DateTime? toUtcExclusive,
+        string timezone,
+        string visibilityPolicy,
+        string insightScope,
+        string? targetId,
+        string dataFingerprint,
+        string generationConfigVersion,
+        CancellationToken cancellationToken = default);
+
+    Task AddInsightCacheAsync(
+        StudentAssessmentInsightCache cache,
+        CancellationToken cancellationToken = default);
+
+    void UpdateInsightCache(StudentAssessmentInsightCache cache);
+
+    Task<IReadOnlyList<StudentClassNote>> GetStudentClassNotesAsync(
+        Guid classId,
+        Guid studentId,
+        string? q,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlySet<Guid>> GetStudentIdsWithNotesAsync(
+        Guid classId,
+        IReadOnlyCollection<Guid> studentIds,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentClassNote?> GetStudentClassNoteAsync(
+        Guid classId,
+        Guid studentId,
+        Guid noteId,
+        CancellationToken cancellationToken = default);
+
+    Task AddStudentClassNoteAsync(StudentClassNote note, CancellationToken cancellationToken = default);
+
+    void UpdateStudentClassNote(StudentClassNote note);
+
+    void RemoveStudentClassNote(StudentClassNote note);
 }

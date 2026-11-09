@@ -116,7 +116,7 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
         return candidates.FirstOrDefault(Directory.Exists) ?? candidates[0];
     }
 
-    internal static Guid IdFromCode(string code)
+    public static Guid IdFromCode(string code)
     {
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes("tuteclass-curriculum:" + code));
         var bytes = hash[..16];

@@ -72,6 +72,7 @@ TableGroup learning_analytics [color: #64748B] {
   Topics
   QuestionTopics
   StudentTopicPerformances
+  StudentAssessmentComments
   StudentRiskAlerts
 }
 
@@ -851,6 +852,25 @@ Table StudentTopicPerformances [headercolor: #475569] {
   }
 }
 
+Table StudentAssessmentComments [headercolor: #475569] {
+  CommentId uuid [pk, not null]
+  StudentId uuid [not null]
+  SubjectId uuid [not null]
+  InputHash varchar(64) [not null]
+  OutputJson jsonb [not null]
+  GeneratedAt timestamptz [not null]
+  CreatedAt timestamptz [not null]
+  DeletedAt timestamptz
+  DeletedByUserId uuid
+  IsDeleted boolean [not null]
+  UpdatedAt timestamptz
+
+  indexes {
+    SubjectId
+    (StudentId, SubjectId) [name: 'UX_StudentAssessmentComments_StudentId_SubjectId', unique]
+  }
+}
+
 Table StudentRiskAlerts [headercolor: #475569] {
   AlertId uuid [pk, not null]
   ClassId uuid [not null]
@@ -1556,6 +1576,8 @@ Ref: StudentRiskAlerts.ClassId > Classes.ClassId [color: #64748B]
 Ref: StudentRiskAlerts.StudentId > StudentProfiles.StudentId [color: #64748B]
 Ref: StudentTopicPerformances.StudentId > StudentProfiles.StudentId [color: #64748B]
 Ref: StudentTopicPerformances.TopicId > Topics.TopicId [color: #64748B]
+Ref: StudentAssessmentComments.StudentId > StudentProfiles.StudentId [color: #64748B]
+Ref: StudentAssessmentComments.SubjectId > Subjects.SubjectId [color: #64748B]
 Ref: SubjectRequests.ApprovedSubjectId > Subjects.SubjectId [color: #64748B]
 Ref: SubjectRequests.RequestedByTeacherId > TeacherProfiles.TeacherId [color: #64748B]
 Ref: SubjectRequests.ReviewedByAdminId > Users.UserId [color: #64748B]

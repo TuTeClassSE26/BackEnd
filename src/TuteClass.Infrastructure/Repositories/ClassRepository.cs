@@ -200,11 +200,13 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         CancellationToken cancellationToken = default)
     {
         var sessions = await context.ClassSessions.AsNoTracking()
-            .Where(session => session.ClassId == classId && session.Status != "Cancelled")
+            .Where(session => session.ClassId == classId)
             .Select(session => new
             {
+                session.SessionId,
                 session.StartDateTime,
                 session.EndDateTime,
+                session.Status,
                 Statuses = session.Lesson!.Attendances
                     .Where(attendance => attendance.StudentId == studentId)
                     .Select(attendance => attendance.Status)
@@ -214,10 +216,12 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
 
         return sessions
             .Select(session => new StudentSessionAttendanceDto(
+                session.SessionId,
                 session.StartDateTime,
                 session.EndDateTime,
                 session.Statuses.Contains("Present") ? "Present"
-                    : session.Statuses.Contains("Absent") ? "Absent" : null))
+                    : session.Statuses.Contains("Absent") ? "Absent" : null,
+                session.Status))
             .ToList();
     }
 

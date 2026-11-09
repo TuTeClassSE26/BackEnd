@@ -1,0 +1,81 @@
+using TuteClass.Application.Services.Analytics.Models;
+
+namespace TuteClass.Application.Services.Analytics;
+
+public interface IStudentAssessmentService
+{
+    Task<StudentOverviewDto> GetOverviewAsync(
+        Guid classId,
+        Guid studentId,
+        string? fromDate = null,
+        string? toDate = null,
+        CancellationToken cancellationToken = default);
+
+    Task<AssignmentAnalysisDto> GetAssignmentAnalysisAsync(
+        Guid classId,
+        Guid studentId,
+        Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyDictionary<Guid, StudentListAssessmentFields>> GetListFieldsForStudentsAsync(
+        Guid classId,
+        IReadOnlyCollection<Guid> studentIds,
+        IReadOnlyDictionary<Guid, (int Present, int Completed)>? attendanceByStudent = null,
+        CancellationToken cancellationToken = default);
+
+    Task<GenerateAssessmentCommentResultDto> GenerateCommentAsync(
+        Guid classId,
+        Guid studentId,
+        string? fromDate = null,
+        string? toDate = null,
+        bool force = false,
+        CancellationToken cancellationToken = default);
+
+    Task<StructuredAIInsightsResult> GenerateInsightsAsync(
+        Guid classId,
+        Guid studentId,
+        string scope,
+        string? targetRef = null,
+        string? fromDate = null,
+        string? toDate = null,
+        bool force = false,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentAssessmentProfileDto> GetStudentAssessmentAsync(
+        Guid classId,
+        Guid studentId,
+        string? fromDate = null,
+        string? toDate = null,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentClassNotesListDto> ListNotesAsync(
+        Guid classId,
+        Guid studentId,
+        string? q = null,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentClassNoteDto> CreateNoteAsync(
+        Guid classId,
+        Guid studentId,
+        UpsertStudentClassNoteInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<StudentClassNoteDto> UpdateNoteAsync(
+        Guid classId,
+        Guid studentId,
+        Guid noteId,
+        UpsertStudentClassNoteInput input,
+        CancellationToken cancellationToken = default);
+
+    Task DeleteNoteAsync(
+        Guid classId,
+        Guid studentId,
+        Guid noteId,
+        CancellationToken cancellationToken = default);
+}
+
+public sealed record StudentListAssessmentFields(
+    decimal? AverageScore,
+    string? AcademicLevel,
+    IReadOnlyList<string> AttentionReasons,
+    bool HasNote);
