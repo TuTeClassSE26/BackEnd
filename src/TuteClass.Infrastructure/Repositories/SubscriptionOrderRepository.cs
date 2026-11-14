@@ -33,4 +33,58 @@ public sealed class SubscriptionOrderRepository(ApplicationDbContext db) : ISubs
         => await db.Set<SubscriptionOrder>().Where(x => x.SubscriptionOrderId == id)
             .ExecuteUpdateAsync(s => s.SetProperty(x => x.LastCheckedAt, now), ct);
     public void AddPayment(SubscriptionPayment payment) => db.Add(payment);
+
+    public async Task<(long TotalRevenue, IReadOnlyList<SubscriptionOrder> PaidOrdersSince)> GetRevenueStatsAsync(DateTime sinceUtc, CancellationToken ct)
+    {
+        var paid = db.Set<SubscriptionOrder>()
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .Where(x => x.Status == SubscriptionOrderStatus.Paid);
+
+        var totalRevenue = await paid.SumAsync(x => (long)x.AmountVnd, ct);
+        var paidOrdersSince = await paid
+            .Where(x => (x.PaidAt ?? x.CreatedAt) >= sinceUtc)
+            .ToListAsync(ct);
+
+        return (totalRevenue, paidOrdersSince);
+    }
+
+    public async Task<(IReadOnlyList<SubscriptionOrder> Orders, int TotalCount)> GetAdminPagedOrdersAsync(
+        int page,
+        int pageSize,
+        string? status,
+        string? search,
+        CancellationToken ct)
+    {
+        var query = db.Set<SubscriptionOrder>()
+            .IgnoreQueryFilters()
+            .Include(x => x.Teacher)
+                .ThenInclude(t => t.User)
+            .Include(x => x.Plan)
+            .AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            if (Enum.TryParse<SubscriptionOrderStatus>(status, ignoreCase: true, out var statusEnum))
+                query = query.Where(x => x.Status == statusEnum);
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var s = search.Trim().ToLower();
+            query = query.Where(x =>
+                x.Teacher.User.FullName.ToLower().Contains(s) ||
+                x.Teacher.User.Email.ToLower().Contains(s));
+        }
+
+        var totalCount = await query.CountAsync(ct);
+        var orders = await query
+            .OrderByDescending(x => x.CreatedAt)
+            .ThenBy(x => x.SubscriptionOrderId)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(ct);
+
+        return (orders, totalCount);
+    }
 }

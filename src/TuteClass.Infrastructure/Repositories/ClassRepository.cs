@@ -544,4 +544,74 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 """)
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<(IReadOnlyList<ClassEntity> Classes, int TotalCount)> GetAdminPagedClassesAsync(
+        int page,
+        int pageSize,
+        string? search,
+        string? status,
+        CancellationToken cancellationToken = default)
+    {
+        IQueryable<ClassEntity> query = context.Classes
+            .AsNoTracking()
+            .Include(c => c.Teacher)
+                .ThenInclude(t => t.User)
+            .Include(c => c.Subject)
+            .Include(c => c.ClassStudents.Where(cs => cs.Status == nameof(ClassStudentStatus.Active)));
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var s = search.Trim().ToLower();
+            query = query.Where(c => c.ClassName.ToLower().Contains(s) || c.Teacher.User.FullName.ToLower().Contains(s));
+        }
+
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            var st = status.Trim().ToLower();
+            query = query.Where(c => c.Status.ToLower() == st);
+        }
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var classes = await query
+            .OrderByDescending(c => c.CreatedAt)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+
+        return (classes, totalCount);
+    }
+
+    public async Task<(int TotalClasses, int ActiveClasses)> GetClassStatsAsync(CancellationToken cancellationToken = default)
+    {
+        var total = await context.Classes.CountAsync(cancellationToken);
+        var active = await context.Classes.CountAsync(c => c.Status == nameof(ClassStatus.Active), cancellationToken);
+        return (total, active);
+    }
+
+    public async Task<bool> UpdateClassStatusAsync(
+        Guid classId,
+        string status,
+        CancellationToken cancellationToken = default)
+    {
+        var entity = await context.Classes.FirstOrDefaultAsync(c => c.ClassId == classId, cancellationToken);
+        if (entity == null)
+            return false;
+
+        entity.Status = status;
+        await context.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    public async Task<int> GetClassCountByTeacherAsync(Guid teacherId, CancellationToken cancellationToken = default)
+    {
+        return await context.Classes
+            .CountAsync(c => c.TeacherId == teacherId, cancellationToken);
+    }
+
+    public async Task<int> GetClassCountByStudentAsync(Guid studentId, CancellationToken cancellationToken = default)
+    {
+        return await context.ClassStudents
+            .CountAsync(cs => cs.StudentId == studentId && cs.Status == nameof(ClassStudentStatus.Active), cancellationToken);
+    }
 }
