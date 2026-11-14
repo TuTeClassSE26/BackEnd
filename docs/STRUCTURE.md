@@ -1,5 +1,12 @@
 # TuteClass Backend — Vai trò từng tầng / folder
 
+## Module LearningPaths (2026-11-10)
+
+- Domain: `Entities/LearningPaths/` — LearningPath → LearningPathStage → LearningPathSession → LearningPathActivity (tiến độ HS nằm trên activity); hằng số trong `Enums/LearningPathConstants.cs`.
+- Application: `Services/LearningPaths/` — `LearningPathService` (điều phối), luật pure trong `Planning/` (planner phân hoá yếu/khá/giỏi, mở khoá) và `Content/` (chọn câu từ kho, chấm). Tín hiệu điểm lấy qua `IStudentAssessmentService.GetLearningSignalsAsync`.
+- Infrastructure: `LearningPathRepository`, `ExternalServices/Ai/LearningPathAiClient` (AI-Services `/api/v1/learning-paths/content`), migration `AddLearningPaths`.
+- API: `LearningPathsController` (route GV + `api/student/learning-paths`). Chi tiết luật, API, việc còn lại: [LEARNING_PATH.md](LEARNING_PATH.md).
+
 ## Module Subscriptions (2026-09-18)
 
 - Domain: `Entities/Subscriptions/` — ServicePlan, SubscriptionOrder, SubscriptionPayment, TeacherSubscription; enum trong `Enums/`.
