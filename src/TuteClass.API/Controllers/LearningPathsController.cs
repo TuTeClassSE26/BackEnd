@@ -1,0 +1,194 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using TuteClass.API.Contracts.LearningPaths;
+using TuteClass.Application.Services.LearningPaths;
+using TuteClass.Application.Services.LearningPaths.Content;
+using TuteClass.Application.Services.LearningPaths.Models;
+using TuteClass.Domain.Enums;
+
+namespace TuteClass.API.Controllers;
+
+/// <summary>Personal learning paths. Docs: BackEnd/docs/LEARNING_PATH.md.</summary>
+[Authorize]
+[ApiController]
+[Route("api")]
+public sealed class LearningPathsController(ILearningPathService learningPathService) : ControllerBase
+{
+    // ── Teacher ─────────────────────────────────────────────────────────────
+
+    [HttpGet("classes/{classId:guid}/students/{studentId:guid}/learning-paths/suggestion")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathSuggestionDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathSuggestionDto>> GetSuggestion(
+        Guid classId,
+        Guid studentId,
+        [FromQuery] List<Guid>? nodeIds,
+        CancellationToken cancellationToken) =>
+        Ok(await learningPathService.GetSuggestionAsync(classId, studentId, nodeIds, cancellationToken));
+
+    [HttpGet("classes/{classId:guid}/students/{studentId:guid}/learning-paths")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(IReadOnlyList<LearningPathSummaryDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<LearningPathSummaryDto>>> ListForStudent(
+        Guid classId, Guid studentId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.ListForStudentAsync(classId, studentId, cancellationToken));
+
+    [HttpPost("classes/{classId:guid}/students/{studentId:guid}/learning-paths")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status201Created)]
+    public async Task<ActionResult<LearningPathDetailDto>> Create(
+        Guid classId,
+        Guid studentId,
+        [FromBody] CreateLearningPathRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await learningPathService.CreateAsync(
+            classId,
+            studentId,
+            new CreateLearningPathInput(
+                request.Title, request.Description, request.NodeIds ?? [], request.Goal,
+                request.StartDate, request.Weeks, request.Weekdays ?? [], request.SessionMinutes, request.IncludePreTest),
+            cancellationToken);
+        return CreatedAtAction(nameof(GetForTeacher), new { learningPathId = result.Summary.LearningPathId }, result);
+    }
+
+    [HttpGet("learning-paths/{learningPathId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> GetForTeacher(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.GetForTeacherAsync(learningPathId, cancellationToken));
+
+    [HttpPost("learning-paths/{learningPathId:guid}/ai-enrich")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> EnrichWithAi(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.EnrichWithAiAsync(learningPathId, cancellationToken));
+
+    [HttpPost("learning-paths/{learningPathId:guid}/ai-hints")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathAiFillResultDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathAiFillResultDto>> GenerateHints(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.GenerateHintsWithAiAsync(learningPathId, cancellationToken));
+
+    [HttpPost("learning-paths/{learningPathId:guid}/ai-fill-questions")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathAiFillResultDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathAiFillResultDto>> FillQuestions(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.FillMissingQuestionsWithAiAsync(learningPathId, cancellationToken));
+
+    [HttpPatch("learning-paths/activities/{activityId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> UpdateActivity(
+        Guid activityId, [FromBody] UpdateLearningActivityRequest request, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.UpdateActivityAsync(
+            activityId,
+            new UpdateLearningActivityInput(
+                request.Title, request.Instructions, request.PassThresholdPercent, request.MaxAttempts,
+                request.HintsAllowed, request.EstimatedMinutes),
+            cancellationToken));
+
+    [HttpPost("learning-paths/activities/{activityId:guid}/questions/replace")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> ReplaceQuestions(
+        Guid activityId, [FromBody] ReplaceQuestionsRequest request, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.ReplaceQuestionsAsync(
+            activityId, request.QuestionIds, request.Refill ?? true, cancellationToken));
+
+    [HttpPut("learning-paths/activities/{activityId:guid}/flashcards")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> SetFlashcards(
+        Guid activityId, [FromBody] SetFlashcardsRequest request, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.SetFlashcardsAsync(
+            activityId,
+            (request.Cards ?? []).Select(c => new FlashcardInput(c.KnowledgeNodeId, c.Front, c.Back, c.Example, c.CommonMistake, c.Hint)).ToList(),
+            cancellationToken));
+
+    [HttpPost("learning-paths/{learningPathId:guid}/publish")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> Publish(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.PublishAsync(learningPathId, cancellationToken));
+
+    [HttpPost("learning-paths/{learningPathId:guid}/archive")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> Archive(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.ArchiveAsync(learningPathId, cancellationToken));
+
+    [HttpDelete("learning-paths/{learningPathId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> Delete(Guid learningPathId, CancellationToken cancellationToken)
+    {
+        await learningPathService.DeleteAsync(learningPathId, cancellationToken);
+        return NoContent();
+    }
+
+    // ── Teacher or student ──────────────────────────────────────────────────
+
+    [HttpGet("learning-paths/{learningPathId:guid}/report")]
+    [ProducesResponseType(typeof(LearningPathReportDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathReportDto>> GetReport(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.GetReportAsync(learningPathId, cancellationToken));
+
+    // ── Student ─────────────────────────────────────────────────────────────
+
+    [HttpGet("student/learning-paths")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(IReadOnlyList<LearningPathSummaryDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<LearningPathSummaryDto>>> ListMine(CancellationToken cancellationToken) =>
+        Ok(await learningPathService.ListMineAsync(cancellationToken));
+
+    [HttpGet("student/learning-paths/{learningPathId:guid}")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> GetMine(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.GetMineAsync(learningPathId, cancellationToken));
+
+    [HttpGet("student/learning-paths/{learningPathId:guid}/flashcards/due")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(FlashcardReviewQueueDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<FlashcardReviewQueueDto>> GetDueFlashcards(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.GetDueFlashcardsAsync(learningPathId, cancellationToken));
+
+    [HttpPost("student/learning-paths/{learningPathId:guid}/flashcards/review")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(FlashcardReviewResultDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<FlashcardReviewResultDto>> ReviewFlashcard(
+        Guid learningPathId, [FromBody] ReviewFlashcardRequest request, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.ReviewFlashcardAsync(learningPathId, request.CardId, request.Remembered, cancellationToken));
+
+    /// <summary>Instant feedback for answered items of a QUIZ / MATCHING activity (games). Records nothing.</summary>
+    [HttpPost("student/learning-paths/activities/{activityId:guid}/check")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(IReadOnlyList<CheckedItem>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<CheckedItem>>> CheckActivity(
+        Guid activityId,
+        [FromBody] SubmitActivityRequest request,
+        CancellationToken cancellationToken) =>
+        Ok(await learningPathService.CheckActivityAsync(
+            activityId,
+            new ActivitySubmission(
+                request.Answers?.Select(a => new QuizAnswerSubmission(a.QuestionId, a.SelectedOptionIds, a.Statements)).ToList(),
+                request.Matches?.Select(m => new MatchSubmission(m.LeftId, m.RightId)).ToList(),
+                null),
+            cancellationToken));
+
+    [HttpPost("student/learning-paths/activities/{activityId:guid}/submit")]
+    [Authorize(Roles = RoleNames.Student)]
+    [ProducesResponseType(typeof(SubmitActivityResultDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<SubmitActivityResultDto>> SubmitActivity(
+        Guid activityId,
+        [FromBody] SubmitActivityRequest request,
+        CancellationToken cancellationToken) =>
+        Ok(await learningPathService.SubmitActivityAsync(
+            activityId,
+            new ActivitySubmission(
+                request.Answers?.Select(a => new QuizAnswerSubmission(a.QuestionId, a.SelectedOptionIds, a.Statements)).ToList(),
+                request.Matches?.Select(m => new MatchSubmission(m.LeftId, m.RightId)).ToList(),
+                request.KnownCardIds),
+            cancellationToken));
+}

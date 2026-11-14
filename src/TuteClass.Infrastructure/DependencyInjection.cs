@@ -356,6 +356,19 @@ public static class DependencyInjection
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
         });
 
+        services.AddHttpClient<ILearningPathAiClient, LearningPathAiClient>((_, client) =>
+        {
+            var options = configuration.GetSection(AiServiceOptions.SectionName).Get<AiServiceOptions>()
+                          ?? new AiServiceOptions();
+
+            if (!string.IsNullOrWhiteSpace(options.BaseUrl))
+            {
+                client.BaseAddress = new Uri(options.BaseUrl);
+            }
+
+            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
+        });
+
         services.AddHttpClient<IScopedInsightAiClient, ScopedInsightAiClient>((_, client) =>
         {
             var options = configuration.GetSection(AiServiceOptions.SectionName).Get<AiServiceOptions>()
@@ -500,6 +513,7 @@ public static class DependencyInjection
         services.AddScoped<IAssignmentRepository, AssignmentRepository>();
         services.AddScoped<IQuestionBankRepository, QuestionBankRepository>();
         services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
+        services.AddScoped<ILearningPathRepository, LearningPathRepository>();
         services.AddScoped<ICommunicationRepository, CommunicationRepository>();
         services.AddScoped<INotificationRepository, NotificationRepository>();
         services.AddScoped<INotificationOutboxRepository, NotificationOutboxRepository>();
