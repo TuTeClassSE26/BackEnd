@@ -2,6 +2,7 @@ using System.Reflection;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using TuteClass.Application.Common.Interfaces;
+using TuteClass.Application.Services.Admin;
 using TuteClass.Application.Services.Ai;
 using TuteClass.Application.Services.Analytics;
 using TuteClass.Application.Services.Assignments;
@@ -39,6 +40,7 @@ public static class DependencyInjection
         services.AddScoped<IClassService, ClassService>();
         services.AddScoped<IScheduleService, ScheduleService>();
         services.AddScoped<ISubjectService, SubjectService>();
+        services.AddScoped<IAdminService, AdminService>();
         services.AddScoped<ICurriculumCatalog, CurriculumCatalogService>();
         services.AddScoped<ITuitionService, TuitionService>();
         services.AddScoped<IMaterialService, MaterialService>();
