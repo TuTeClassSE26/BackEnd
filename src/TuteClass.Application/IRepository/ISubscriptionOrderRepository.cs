@@ -14,4 +14,16 @@ public interface ISubscriptionOrderRepository
     Task MarkCheckedAsync(Guid id, DateTime now, CancellationToken ct);
     void Add(SubscriptionOrder order);
     void AddPayment(SubscriptionPayment payment);
+
+    /// <summary>
+    /// Total paid revenue plus the paid orders whose payment time is on or after <paramref name="sinceUtc"/>.
+    /// </summary>
+    Task<(long TotalRevenue, IReadOnlyList<SubscriptionOrder> PaidOrdersSince)> GetRevenueStatsAsync(DateTime sinceUtc, CancellationToken ct);
+
+    Task<(IReadOnlyList<SubscriptionOrder> Orders, int TotalCount)> GetAdminPagedOrdersAsync(
+        int page,
+        int pageSize,
+        string? status,
+        string? search,
+        CancellationToken ct);
 }
