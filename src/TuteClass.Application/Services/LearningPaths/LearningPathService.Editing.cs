@@ -1,0 +1,167 @@
+using TuteClass.Application.Common.Exceptions;
+using TuteClass.Application.Services.LearningPaths.Content;
+using TuteClass.Application.Services.LearningPaths.Models;
+using TuteClass.Application.Services.LearningPaths.Planning;
+using TuteClass.Domain.Enums;
+
+namespace TuteClass.Application.Services.LearningPaths;
+
+/// <summary>Teacher edits. Only activities the student has not started can change, in DRAFT or PUBLISHED paths.</summary>
+public sealed partial class LearningPathService
+{
+    public const int MaxFlashcardsPerActivity = 30;
+    private const int MaxCardTextLength = 600;
+
+    public async Task<LearningPathDetailDto> UpdateActivityAsync(
+        Guid activityId, UpdateLearningActivityInput input, CancellationToken cancellationToken = default)
+    {
+        var (path, activity) = await LoadEditableActivityAsync(activityId, cancellationToken);
+
+        if (input.Title is not null)
+            activity.Title = Clip(input.Title, 300) ?? throw new BadRequestException("Tên hoạt động không được trống.");
+        if (input.Instructions is not null)
+            activity.Instructions = Clip(input.Instructions, 2000);
+        if (input.PassThresholdPercent is { } threshold)
+        {
+            if (activity.Kind != LearningActivityKinds.Checkpoint)
+                throw new BadRequestException("Chỉ checkpoint mới có ngưỡng qua.");
+            if (threshold is < 1m or > 100m)
+                throw new BadRequestException("Ngưỡng qua phải từ 1 đến 100%.");
+            activity.PassThresholdPercent = threshold;
+        }
+        if (input.MaxAttempts is { } attempts)
+        {
+            if (attempts is < 1 or > 10)
+                throw new BadRequestException("Số lần làm phải từ 1 đến 10.");
+            if (activity.Kind is LearningActivityKinds.FinalTest or LearningActivityKinds.PreTest && attempts != 1)
+                throw new BadRequestException("Bài kiểm tra đầu vào/tổng kết chỉ làm một lần.");
+            activity.MaxAttempts = attempts;
+        }
+        if (input.HintsAllowed is { } hints)
+        {
+            if (hints is < 0 or > 5)
+                throw new BadRequestException("Số gợi ý phải từ 0 đến 5.");
+            activity.HintsAllowed = hints;
+        }
+        if (input.EstimatedMinutes is { } minutes)
+        {
+            if (minutes is < 1 or > LearningPathPlanner.MaxSessionMinutes)
+                throw new BadRequestException("Thời lượng hoạt động không hợp lệ.");
+            activity.EstimatedMinutes = minutes;
+        }
+
+        Touch(path, activity);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return LearningPathMapping.ToDetail(path, forStudent: false);
+    }
+
+    /// <summary>
+    /// Removes <paramref name="questionIds"/> (quiz item ids; null/empty = all) and, when <paramref name="refill"/>,
+    /// picks the same number of other bank questions at the same levels.
+    /// </summary>
+    public async Task<LearningPathDetailDto> ReplaceQuestionsAsync(
+        Guid activityId, IReadOnlyList<Guid>? questionIds, bool refill, CancellationToken cancellationToken = default)
+    {
+        var (path, activity) = await LoadEditableActivityAsync(activityId, cancellationToken);
+        if (!LearningActivityKinds.UsesQuestions(activity.Kind))
+            throw new BadRequestException("Hoạt động này không có câu hỏi.");
+
+        var content = LearningContentJson.Deserialize<QuizContent>(activity.ContentJson) ?? new QuizContent([]);
+        var targets = questionIds is { Count: > 0 } ? questionIds.ToHashSet() : content.Questions.Select(q => q.Id).ToHashSet();
+        if (targets.Any(id => content.Questions.All(q => q.Id != id)))
+            throw new BadRequestException("Có câu hỏi không thuộc hoạt động này.");
+
+        var removed = content.Questions.Where(q => targets.Contains(q.Id)).ToList();
+        var kept = content.Questions.Where(q => !targets.Contains(q.Id)).ToList();
+        var added = new List<QuizQuestion>();
+        var missing = activity.MissingItemCount;
+
+        if (refill && removed.Count > 0)
+        {
+            var context = await LoadPlanningContextAsync(path, cancellationToken);
+            // Removed questions stay "used" so the teacher really gets different ones.
+            foreach (var q in removed)
+                context.Used.Add(q.SourceQuestionId);
+            var stage = StageOf(path, activity);
+            var lesson = stage.CurriculumNodeId is Guid id && context.Lessons.TryGetValue(id, out var l) ? l : context.AllKnowledge;
+            var wanted = removed.GroupBy(q => q.Level).ToDictionary(g => g.Key, g => g.Count());
+            var (picked, stillMissing) = LearningContentBuilder.PickQuestions(
+                context.Candidates, lesson, context.LessonOfKnowledge, wanted, context.Used, context.Seed + ":replace:" + Guid.NewGuid().ToString("N"));
+            added.AddRange(picked);
+            missing += stillMissing;
+        }
+        else
+        {
+            missing += removed.Count;
+        }
+
+        activity.ContentJson = LearningContentJson.Serialize(new QuizContent([.. kept, .. added]));
+        activity.MissingItemCount = Math.Max(0, Math.Min(missing, activity.RequestedItemCount));
+        activity.ContentSource = LearningContentSources.Teacher;
+        Touch(path, activity);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return LearningPathMapping.ToDetail(path, forStudent: false);
+    }
+
+    public async Task<LearningPathDetailDto> SetFlashcardsAsync(
+        Guid activityId, IReadOnlyList<FlashcardInput> cards, CancellationToken cancellationToken = default)
+    {
+        var (path, activity) = await LoadEditableActivityAsync(activityId, cancellationToken);
+        if (activity.Kind != LearningActivityKinds.Flashcard)
+            throw new BadRequestException("Chỉ sửa thẻ cho hoạt động flashcard.");
+        if (cards is not { Count: > 0 } || cards.Count > MaxFlashcardsPerActivity)
+            throw new BadRequestException($"Cần từ 1 đến {MaxFlashcardsPerActivity} thẻ.");
+
+        var stage = StageOf(path, activity);
+        HashSet<Guid>? allowed = null;
+        if (stage.CurriculumNodeId is Guid lessonId)
+        {
+            var lessons = await LoadLessonsAsync(path.SubjectId, [lessonId], cancellationToken);
+            allowed = lessons.SelectMany(l => l.Knowledge).Select(k => k.NodeId).ToHashSet();
+        }
+
+        var items = cards.Select((card, index) =>
+        {
+            var front = Clip(card.Front, MaxCardTextLength) ?? throw new BadRequestException($"Thẻ {index + 1} thiếu mặt trước.");
+            var back = Clip(card.Back, MaxCardTextLength) ?? throw new BadRequestException($"Thẻ {index + 1} thiếu mặt sau.");
+            if (card.KnowledgeNodeId is Guid node && allowed is not null && !allowed.Contains(node))
+                throw new BadRequestException($"Thẻ {index + 1} gắn kiến thức không thuộc bài.");
+            return new FlashcardItem(
+                Guid.NewGuid(), card.KnowledgeNodeId, front, back,
+                Clip(card.Example, MaxCardTextLength), Clip(card.CommonMistake, MaxCardTextLength), Clip(card.Hint, MaxCardTextLength));
+        }).ToList();
+
+        activity.ContentJson = LearningContentJson.Serialize(new FlashcardContent(items));
+        activity.RequestedItemCount = items.Count;
+        activity.MissingItemCount = 0;
+        activity.ContentSource = LearningContentSources.Teacher;
+        Touch(path, activity);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return LearningPathMapping.ToDetail(path, forStudent: false);
+    }
+
+    private async Task<(LearningPath Path, LearningPathActivity Activity)> LoadEditableActivityAsync(
+        Guid activityId, CancellationToken cancellationToken)
+    {
+        var pathId = await learningPathRepository.GetPathIdOfActivityAsync(activityId, cancellationToken)
+                     ?? throw new NotFoundException("LearningPathActivity", activityId);
+        var path = await LoadForTeacherAsync(pathId, cancellationToken);
+        if (path.Status is not (LearningPathStatuses.Draft or LearningPathStatuses.Published))
+            throw new BadRequestException("Lộ trình đã kết thúc, không sửa được.");
+        var activity = LearningProgressEngine.OrderedActivities(path).FirstOrDefault(a => a.ActivityId == activityId)
+                       ?? throw new NotFoundException("LearningPathActivity", activityId);
+        if (!IsUntouched(activity))
+            throw new BadRequestException("Học sinh đã làm hoạt động này, không sửa được nữa.");
+        return (path, activity);
+    }
+
+    private static LearningPathStage StageOf(LearningPath path, LearningPathActivity activity) =>
+        path.Stages.First(s => s.Sessions.Any(x => x.SessionId == activity.SessionId));
+
+    private static void Touch(LearningPath path, LearningPathActivity activity)
+    {
+        var now = DateTime.UtcNow;
+        activity.UpdatedAt = now;
+        path.UpdatedAt = now;
+    }
+}
