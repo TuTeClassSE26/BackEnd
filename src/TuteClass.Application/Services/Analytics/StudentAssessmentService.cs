@@ -403,6 +403,16 @@ public sealed class StudentAssessmentService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task<LearningSignalSnapshot> GetLearningSignalsAsync(
+        Guid classId, Guid studentId, CancellationToken cancellationToken = default)
+    {
+        var (classEntity, _) = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        await EnsureStudentInClassAsync(classId, studentId, cancellationToken);
+        var inputs = await LoadAssignmentInputsAsync(classId, studentId, null, null, cancellationToken);
+        var profile = StudentAssessmentCalculator.Compute(classEntity.Subject.SubjectName, inputs);
+        return new LearningSignalSnapshot(profile, inputs.SelectMany(a => a.Questions).ToList());
+    }
+
     // ── Internals ──────────────────────────────────────────────────────────
 
     private async Task<StudentAssessmentProfile> ComputeProfileAsync(

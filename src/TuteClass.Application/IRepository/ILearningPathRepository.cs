@@ -1,0 +1,43 @@
+using TuteClass.Application.Services.LearningPaths.Content;
+
+namespace TuteClass.Application.IRepository;
+
+/// <summary>Persistence port for the LearningPath aggregate (path → stages → sessions → activities).</summary>
+public interface ILearningPathRepository
+{
+    Task AddAsync(LearningPath path, CancellationToken cancellationToken = default);
+
+    /// <summary>Tracked, with the whole tree loaded.</summary>
+    Task<LearningPath?> GetTreeAsync(Guid learningPathId, CancellationToken cancellationToken = default);
+
+    Task<Guid?> GetPathIdOfActivityAsync(Guid activityId, CancellationToken cancellationToken = default);
+
+    /// <summary>Tracked spaced-repetition rows of a path.</summary>
+    Task<IReadOnlyList<LearningFlashcardReview>> GetFlashcardReviewsAsync(
+        Guid learningPathId, CancellationToken cancellationToken = default);
+
+    Task AddFlashcardReviewsAsync(
+        IEnumerable<LearningFlashcardReview> reviews, CancellationToken cancellationToken = default);
+
+    /// <summary>No tracking, whole tree, newest first.</summary>
+    Task<IReadOnlyList<LearningPath>> ListForStudentInClassAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>No tracking, whole tree, newest first.</summary>
+    Task<IReadOnlyList<LearningPath>> ListForStudentAsync(
+        Guid studentId,
+        IReadOnlyCollection<string> statuses,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Tag-confirmed MCQ / TRUE_FALSE questions on <paramref name="knowledgeNodeIds"/> from non-draft assignments
+    /// created by <paramref name="teacherId"/>. <c>SeenByStudent</c> = the student already answered it.
+    /// </summary>
+    Task<IReadOnlyList<BankQuestionCandidate>> GetBankQuestionCandidatesAsync(
+        Guid teacherId,
+        IReadOnlyCollection<Guid> knowledgeNodeIds,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+}
