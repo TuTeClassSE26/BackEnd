@@ -120,10 +120,34 @@ public sealed record StudentAttemptResultDto(
     string? SubmitReason = null,
     bool AllStudentsCompleted = false,
     bool CanViewScore = false,
-    IReadOnlyList<StudentQuestionResultDto>? Questions = null);
+    IReadOnlyList<StudentQuestionResultDto>? Questions = null,
+    string? TeacherFeedback = null);
 
 public sealed record StudentQuestionResultDto(
     Guid QuestionId, int OrderIndex, string QuestionType, string Content, decimal Score,
     IReadOnlyList<StudentChoiceDto> Choices, Guid? SelectedOptionId, string? AnswerText,
-    decimal? EarnedScore, IReadOnlyList<Guid>? CorrectOptionIds, bool? IsCorrect);
+    decimal? EarnedScore, IReadOnlyList<Guid>? CorrectOptionIds, bool? IsCorrect,
+    string? Feedback = null,
+    IReadOnlyList<StudentEssayStepResultDto>? Steps = null,
+    IReadOnlyList<StudentReviewFileDto>? Files = null);
+
+public sealed record StudentReviewFileDto(
+    Guid AttachmentId,
+    string OriginalName,
+    string ContentType,
+    string Kind,
+    string Url,
+    string? PreviewUrl,
+    IReadOnlyList<AttemptAnnotationLayerDto> Layers);
+
+public sealed record StudentEssayStepResultDto(
+    int StepNumber,
+    string? StepName,
+    string Description,
+    string Status,
+    decimal? AwardedScore,
+    decimal? MaxScore,
+    string? Feedback,
+    string? Evidence,
+    bool ConsequentialError);
 

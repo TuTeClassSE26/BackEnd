@@ -246,6 +246,36 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             result.PreviewUrl));
     }
 
+    [HttpGet("attempts/{attemptId:guid}/questions/{questionId:guid}/files/{attachmentId:guid}/content")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetReviewAttachmentFile(
+        [FromRoute] Guid attemptId,
+        [FromRoute] Guid questionId,
+        [FromRoute] Guid attachmentId,
+        CancellationToken cancellationToken)
+    {
+        var file = await studentExamService.GetStudentAttemptAttachmentFileAsync(
+            attemptId, questionId, attachmentId, cancellationToken);
+        return File(file.Content, file.ContentType);
+    }
+
+    [HttpGet("attempts/{attemptId:guid}/questions/{questionId:guid}/files/{attachmentId:guid}/docx-preview")]
+    [ProducesResponseType(typeof(DocxStructuredPreviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<DocxStructuredPreviewDto>> GetReviewDocxPreview(
+        [FromRoute] Guid attemptId,
+        [FromRoute] Guid questionId,
+        [FromRoute] Guid attachmentId,
+        CancellationToken cancellationToken)
+        => Ok(await studentExamService.GetStudentAttemptDocxPreviewAsync(
+            attemptId, questionId, attachmentId, cancellationToken));
+
     [HttpDelete("attempts/{attemptId:guid}/answers/{questionId:guid}/files/{attachmentId:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -294,7 +324,7 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             StartedAt: result.StartedAt,
             SubmittedAt: result.SubmittedAt,
             DurationSeconds: result.DurationSeconds,
-            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, CanViewScore: result.CanViewScore, Questions: result.Questions));
+            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, CanViewScore: result.CanViewScore, Questions: result.Questions, TeacherFeedback: result.TeacherFeedback));
     }
 
     [HttpGet("attempts/{attemptId:guid}/result")]
@@ -323,6 +353,6 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             StartedAt: result.StartedAt,
             SubmittedAt: result.SubmittedAt,
             DurationSeconds: result.DurationSeconds,
-            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, CanViewScore: result.CanViewScore, Questions: result.Questions));
+            ViolationCount: result.ViolationCount, SessionStatus: result.SessionStatus, SubmitReason: result.SubmitReason, AllStudentsCompleted: result.AllStudentsCompleted, CanViewScore: result.CanViewScore, Questions: result.Questions, TeacherFeedback: result.TeacherFeedback));
     }
 }

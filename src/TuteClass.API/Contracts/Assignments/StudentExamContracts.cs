@@ -113,4 +113,5 @@ public sealed record StudentAttemptResultResponse(
     string? SubmitReason = null,
     bool AllStudentsCompleted = false,
     bool CanViewScore = false,
-    IReadOnlyList<TuteClass.Application.Services.Assignments.Models.StudentQuestionResultDto>? Questions = null);
+    IReadOnlyList<TuteClass.Application.Services.Assignments.Models.StudentQuestionResultDto>? Questions = null,
+    string? TeacherFeedback = null);

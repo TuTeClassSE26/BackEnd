@@ -105,6 +105,28 @@ public sealed partial class AssignmentService
     {
         var attempt = await RequireTeacherGradingAttachmentAsync(
             assignmentId, attemptId, questionId, attachmentId, cancellationToken);
+        return await ReadDocxPreviewAsync(attempt, attachmentId, cancellationToken);
+    }
+
+    public Task<DocxStructuredPreviewDto> GetStudentAttemptDocxPreviewAsync(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default)
+        => ReadStudentReviewFileAsync(attemptId, questionId, attachmentId, ReadDocxPreviewAsync, cancellationToken);
+
+    public Task<TeacherAttachmentFileDto> GetStudentAttemptAttachmentFileAsync(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default)
+        => ReadStudentReviewFileAsync(attemptId, questionId, attachmentId, ReadAttachmentFileAsync, cancellationToken);
+
+    private async Task<DocxStructuredPreviewDto> ReadDocxPreviewAsync(
+        AssignmentAttempt attempt,
+        Guid attachmentId,
+        CancellationToken cancellationToken)
+    {
         var attachment = attempt.StudentAnswers
             .SelectMany(answer => answer.Attachments)
             .First(item => item.AttachmentId == attachmentId && !item.IsDeleted);
@@ -135,6 +157,14 @@ public sealed partial class AssignmentService
     {
         var attempt = await RequireTeacherGradingAttachmentAsync(
             assignmentId, attemptId, questionId, attachmentId, cancellationToken);
+        return await ReadAttachmentFileAsync(attempt, attachmentId, cancellationToken);
+    }
+
+    private async Task<TeacherAttachmentFileDto> ReadAttachmentFileAsync(
+        AssignmentAttempt attempt,
+        Guid attachmentId,
+        CancellationToken cancellationToken)
+    {
         var attachment = attempt.StudentAnswers
             .SelectMany(answer => answer.Attachments)
             .First(item => item.AttachmentId == attachmentId && !item.IsDeleted);
@@ -170,6 +200,49 @@ public sealed partial class AssignmentService
             ? attachment.FileName
             : attachment.OriginalName;
         return new TeacherAttachmentFileDto(memory, contentType, fileName);
+    }
+
+    private async Task<T> ReadStudentReviewFileAsync<T>(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        Func<AssignmentAttempt, Guid, CancellationToken, Task<T>> read,
+        CancellationToken cancellationToken)
+    {
+        var student = await RequireStudentAsync(cancellationToken);
+        var attempt = await assignmentRepository.GetAttemptByIdAsync(
+            attemptId, includeDetails: true, asNoTracking: true, cancellationToken);
+        if (attempt is null || attempt.IsDeleted)
+        {
+            throw new NotFoundException("Không tìm thấy lượt làm bài thi.");
+        }
+
+        if (attempt.StudentId != student.StudentId)
+        {
+            throw new ForbiddenException("Bạn không có quyền xem bài làm của học sinh khác.");
+        }
+
+        if (attempt.Status is not (AttemptStatuses.Submitted or AttemptStatuses.Graded or AttemptStatuses.Expired))
+        {
+            throw new BadRequestException("Bài thi chưa được nộp.", "ATTEMPT_NOT_SUBMITTED");
+        }
+
+        var allSubmitted = await assignmentRepository.HaveAllStudentsSubmittedAsync(
+            attempt.Assignment.AssignmentId, attempt.Assignment.ClassId, cancellationToken);
+        var canView = allSubmitted || attempt.Assignment.Deadline is { } deadline && deadline <= DateTime.UtcNow;
+        if (!canView)
+        {
+            throw new ForbiddenException("Bài làm chưa được mở để xem.");
+        }
+
+        var answer = attempt.StudentAnswers.FirstOrDefault(item => item.QuestionId == questionId && !item.IsDeleted)
+            ?? throw new NotFoundException("Không tìm thấy câu trả lời.");
+        if (!answer.Attachments.Any(item => item.AttachmentId == attachmentId && !item.IsDeleted))
+        {
+            throw new NotFoundException("Không tìm thấy tệp bài làm.");
+        }
+
+        return await read(attempt, attachmentId, cancellationToken);
     }
 
     private async Task<AssignmentAttempt> RequireTeacherGradingAttachmentAsync(
