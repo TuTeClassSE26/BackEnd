@@ -10,5 +10,6 @@ global using TuteClass.Domain.Entities.Messaging;
 global using TuteClass.Domain.Entities.QuestionBank;
 global using TuteClass.Domain.Entities.Schedules;
 global using TuteClass.Domain.Entities.Subjects;
+global using TuteClass.Domain.Entities.LearningPaths;
 global using TuteClass.Domain.Entities.Tuition;
 global using TuteClass.Domain.Entities.Users;
