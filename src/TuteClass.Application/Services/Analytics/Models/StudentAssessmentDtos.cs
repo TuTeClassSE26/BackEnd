@@ -117,3 +117,8 @@ public sealed record GenerateAssessmentCommentResultDto(
     string InputHash,
     DateTime GeneratedAt,
     object Output);
+
+/// <summary>Input of the learning-path planner: profile + flat per-question rows.</summary>
+public sealed record LearningSignalSnapshot(
+    TuteClass.Application.Services.Assignments.Helpers.StudentAssessmentProfile Profile,
+    IReadOnlyList<TuteClass.Application.Services.Assignments.Helpers.AssessmentQuestionInput> Questions);

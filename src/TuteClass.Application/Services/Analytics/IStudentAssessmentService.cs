@@ -41,6 +41,14 @@ public interface IStudentAssessmentService
         bool force = false,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Raw mastery signals for the learning-path planner (teacher only, whole history, legacy calculator rules).
+    /// </summary>
+    Task<LearningSignalSnapshot> GetLearningSignalsAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
     Task<StudentAssessmentProfileDto> GetStudentAssessmentAsync(
         Guid classId,
         Guid studentId,

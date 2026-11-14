@@ -1,0 +1,148 @@
+using System.Text.Json.Nodes;
+using TuteClass.Application.Services.LearningPaths.Content;
+using TuteClass.Application.Services.LearningPaths.Models;
+using TuteClass.Application.Services.LearningPaths.Planning;
+using TuteClass.Domain.Enums;
+
+namespace TuteClass.Application.Services.LearningPaths;
+
+internal static class LearningPathMapping
+{
+    public static IReadOnlyList<int> ParseWeekdays(string csv) =>
+        csv.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(int.Parse)
+            .ToList();
+
+    public static LearningPathSummaryDto ToSummary(LearningPath path)
+    {
+        var activities = LearningProgressEngine.OrderedActivities(path);
+        var finished = activities.Count(LearningProgressEngine.IsFinished);
+        var sessions = path.Stages.Where(s => !s.IsDeleted).SelectMany(s => s.Sessions.Where(x => !x.IsDeleted)).ToList();
+        return new LearningPathSummaryDto(
+            path.LearningPathId,
+            path.ClassId,
+            path.StudentId,
+            path.Title,
+            path.Status,
+            path.Goal,
+            path.LearnerTier,
+            LearningPathPlanner.TierLabel(path.LearnerTier),
+            path.StartDate,
+            sessions.Count == 0 ? null : sessions.Max(s => s.ScheduledDate),
+            path.Weeks,
+            ParseWeekdays(path.Weekdays),
+            path.SessionMinutes,
+            finished,
+            activities.Count,
+            activities.Count == 0 ? 0m : Math.Round(finished * 100m / activities.Count, 1),
+            activities.Where(a => a.Status == LearningActivityStatuses.Completed && a.Passed != false).Sum(a => a.XpReward),
+            path.AiEnriched,
+            path.HasPreTest,
+            path.CreatedAt,
+            path.PublishedAt);
+    }
+
+    public static LearningPathDetailDto ToDetail(LearningPath path, bool forStudent) =>
+        new(
+            ToSummary(path),
+            path.Description,
+            path.Rationale,
+            path.Stages.Where(s => !s.IsDeleted).OrderBy(s => s.OrderIndex).Select(stage => new LearningStageDto(
+                stage.StageId,
+                stage.OrderIndex,
+                stage.CurriculumNodeId,
+                stage.Title,
+                stage.ChapterName,
+                stage.Strategy,
+                LearningPathPlanner.StrategyLabel(stage.Strategy),
+                stage.BaselinePercent,
+                stage.BaselineQuestionCount,
+                stage.StrategyReason,
+                stage.PreTestPercent,
+                stage.PreTestQuestionCount,
+                stage.AdjustedByPreTest,
+                stage.RemedialCount,
+                stage.Sessions.Where(s => !s.IsDeleted).OrderBy(s => s.OrderIndex).Select(session => new LearningSessionDto(
+                    session.SessionId,
+                    session.OrderIndex,
+                    session.WeekIndex,
+                    session.ScheduledDate,
+                    session.Minutes,
+                    session.Title,
+                    session.Goal,
+                    session.Activities.Where(a => !a.IsDeleted).OrderBy(a => a.OrderIndex).Select(a => ToActivity(a, forStudent)).ToList()))
+                    .ToList()))
+                .ToList());
+
+    public static LearningActivityDto ToActivity(LearningPathActivity a, bool forStudent) =>
+        new(
+            a.ActivityId,
+            a.OrderIndex,
+            a.Kind,
+            a.Title,
+            a.Instructions,
+            a.TargetLevel?.ToString(),
+            a.EstimatedMinutes,
+            a.RequestedItemCount,
+            a.MissingItemCount,
+            a.PassThresholdPercent,
+            a.MaxAttempts,
+            a.HintsAllowed,
+            a.CanTestOut,
+            a.XpReward,
+            a.ContentSource,
+            a.Status,
+            a.AttemptCount,
+            a.BestScorePercent,
+            a.LastScorePercent,
+            a.Passed,
+            a.CompletedAt,
+            ProjectContent(a, forStudent));
+
+    /// <summary>Teacher: full content. Student: nothing while locked, no answers until the activity is finished.</summary>
+    public static object ProjectContent(LearningPathActivity activity, bool forStudent)
+    {
+        var full = JsonNode.Parse(string.IsNullOrWhiteSpace(activity.ContentJson) ? "{}" : activity.ContentJson)
+                   ?? new JsonObject();
+        if (!forStudent || LearningProgressEngine.IsFinished(activity))
+            return full;
+        if (activity.Status == LearningActivityStatuses.Locked)
+            return new JsonObject();
+
+        switch (activity.Kind)
+        {
+            case LearningActivityKinds.Matching:
+            {
+                var content = LearningContentJson.Deserialize<MatchingContent>(activity.ContentJson) ?? new MatchingContent([]);
+                var seed = activity.ActivityId.ToString("N");
+                return new
+                {
+                    left = content.Pairs.Select(p => new { id = p.LeftId, text = p.Left }).ToList(),
+                    right = content.Pairs
+                        .OrderBy(p => LearningContentBuilder.StableHash(seed, p.RightId))
+                        .Select(p => new { id = p.RightId, text = p.Right })
+                        .ToList()
+                };
+            }
+            case LearningActivityKinds.Quiz or LearningActivityKinds.Checkpoint or LearningActivityKinds.FinalTest
+                or LearningActivityKinds.PreTest:
+            {
+                var content = LearningContentJson.Deserialize<QuizContent>(activity.ContentJson) ?? new QuizContent([]);
+                return new
+                {
+                    questions = content.Questions.Select(q => new
+                    {
+                        id = q.Id,
+                        type = q.Type,
+                        level = q.Level.ToString(),
+                        content = q.Content,
+                        options = q.Options.Select(o => new { id = o.Id, content = o.Content }).ToList(),
+                        hints = q.Hints.Take(activity.HintsAllowed).ToList()
+                    }).ToList()
+                };
+            }
+            default:
+                return full;
+        }
+    }
+}

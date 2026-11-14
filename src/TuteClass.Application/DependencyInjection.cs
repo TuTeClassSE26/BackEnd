@@ -48,6 +48,7 @@ public static class DependencyInjection
         services.AddScoped<IQuestionBankService, QuestionBankService>();
         services.AddScoped<IAnalyticsService, AnalyticsService>();
         services.AddScoped<IStudentAssessmentService, StudentAssessmentService>();
+        services.AddScoped<TuteClass.Application.Services.LearningPaths.ILearningPathService, TuteClass.Application.Services.LearningPaths.LearningPathService>();
         services.AddScoped<AssessmentDataNormalizer>();
         services.AddScoped<StudentAnalyticsCalculator>();
         services.AddScoped<StudentAssessmentProcessor>();
