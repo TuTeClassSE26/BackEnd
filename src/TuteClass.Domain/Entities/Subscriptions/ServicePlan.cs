@@ -12,4 +12,6 @@ public sealed class ServicePlan : AuditableEntity
     public int DurationMonths { get; set; }
     public bool AllowsAi { get; set; }
     public bool IsAvailable { get; set; }
+    /// <summary>AI credits granted for each purchased period of this plan (whole period, not per month).</summary>
+    public int AiCreditQuota { get; set; }
 }
