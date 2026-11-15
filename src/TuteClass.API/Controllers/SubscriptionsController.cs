@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.API.Contracts.Subscriptions;
+using TuteClass.Application.Services.AiCredits;
 using TuteClass.Application.Services.Subscriptions;
 using TuteClass.Application.Services.Subscriptions.Models;
 using TuteClass.Domain.Enums;
@@ -25,6 +26,20 @@ public sealed class SubscriptionsController(ISubscriptionService subscriptions, 
     [HttpGet("me")]
     [ProducesResponseType(typeof(MySubscriptionDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> Mine(CancellationToken ct) => Ok(await subscriptions.GetMineAsync(ct));
+
+    [HttpGet("me/ai-credits")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(AiCreditBalanceDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> MyAiCredits([FromServices] IAiCreditService credits, CancellationToken ct)
+        => await credits.GetMyBalanceAsync(ct) is { } balance ? Ok(balance) : NoContent();
+
+    [HttpGet("ai-credits/estimate")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(AiCreditEstimateDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> EstimateAiCredits(
+        [FromServices] IAiCreditService credits, [FromQuery] string feature, CancellationToken ct, [FromQuery] int units = 0)
+        => Ok(await credits.EstimateForCurrentTeacherAsync(feature, Math.Clamp(units, 0, 1000), ct));
 
     [HttpPost("orders")]
     [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
@@ -63,7 +78,7 @@ public sealed class SubscriptionsController(ISubscriptionService subscriptions, 
     [Authorize(Roles = RoleNames.Admin)]
     [ProducesResponseType(typeof(PlanDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> UpdatePlan(ServicePlanCode code, UpdateServicePlanRequest request, CancellationToken ct)
-        => Ok(await subscriptions.UpdatePlanAsync(new(code, request.PriceVnd, request.IsAvailable), ct));
+        => Ok(await subscriptions.UpdatePlanAsync(new(code, request.PriceVnd, request.IsAvailable, request.AiCreditQuota), ct));
 
     [HttpGet("admin/orders")]
     [Authorize(Roles = RoleNames.Admin)]
