@@ -14,6 +14,8 @@ public sealed record AdminSubscriptionOrderDto(
     long OrderCode,
     DateTime? PaidAt,
     DateTime ExpiresAt,
-    DateTime CreatedAt
+    DateTime CreatedAt,
+    string? ReviewReason,
+    long PaidAmountVnd
 );
 
