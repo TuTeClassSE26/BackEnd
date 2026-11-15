@@ -5,6 +5,7 @@ on:
     branches: [ "main", "develop" ]
   pull_request:
     branches: [ "main", "develop" ]
+  workflow_dispatch:
 
 jobs:
   build-and-test:
@@ -59,3 +60,28 @@ jobs:
 
       - name: Build Docker Image
         run: docker build -t tuteclass-backend:ci .
+
+  deploy:
+    name: Deploy to VPS
+    needs: [build-and-test, docker-build]
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build production image
+        run: docker build --target final --tag "tuteclass-backend:${GITHUB_SHA}" .
+
+      - name: Send image to VPS
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          set -eu
+          test -n "$SSH_KEY"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/vps_key
+          chmod 600 ~/.ssh/vps_key
+          ssh-keyscan -H 36.50.176.204 >> ~/.ssh/known_hosts
+          docker save "tuteclass-backend:${GITHUB_SHA}" | gzip -1 | ssh -T -i ~/.ssh/vps_key -o IdentitiesOnly=yes -o ServerAliveInterval=30 qkiet2kk@36.50.176.204 backend
