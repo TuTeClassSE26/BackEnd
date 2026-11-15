@@ -83,7 +83,7 @@ public sealed class SubscriptionPaymentService(IServicePlanRepository plans, ISu
     public async Task<OrderDto> CancelAsync(Guid id, CancellationToken ct)
     {
         var order = await OwnedAsync(id, ct);
-        if (order.Status is SubscriptionOrderStatus.Paid or SubscriptionOrderStatus.NeedsReview)
+        if (order.Status is SubscriptionOrderStatus.Paid or SubscriptionOrderStatus.NeedsReview or SubscriptionOrderStatus.Rejected)
             throw new ConflictException("Đơn đã nhận tiền hoặc cần đối soát, không thể hủy.");
         var link = await gateway.GetAsync(order.OrderCode, ct);
         if (link is null)
@@ -180,7 +180,8 @@ public sealed class SubscriptionPaymentService(IServicePlanRepository plans, ISu
             order.Payments.Add(row);
             orders.AddPayment(row);
         }
-        if (order.Status != SubscriptionOrderStatus.Paid)
+        // Paid and admin-rejected orders are final: later PayOS syncs only record payment rows.
+        if (order.Status is not (SubscriptionOrderStatus.Paid or SubscriptionOrderStatus.Rejected))
         {
             if (link.Status == "PAID")
             {
