@@ -614,4 +614,11 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         return await context.ClassStudents
             .CountAsync(cs => cs.StudentId == studentId && cs.Status == nameof(ClassStudentStatus.Active), cancellationToken);
     }
+
+    public async Task<int> CountOpenClassesByTeacherAsync(Guid teacherId, CancellationToken cancellationToken = default)
+    {
+        return await context.Classes
+            .CountAsync(c => c.TeacherId == teacherId
+                && (c.Status == nameof(ClassStatus.Draft) || c.Status == nameof(ClassStatus.Active)), cancellationToken);
+    }
 }

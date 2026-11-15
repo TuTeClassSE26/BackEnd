@@ -240,6 +240,15 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         return (users, totalCount);
     }
 
+    public async Task<User?> GetForAdminUpdateAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        return await context.Users
+            .Include(u => u.Role)
+            .Include(u => u.TeacherProfile)
+            .Include(u => u.StudentProfile)
+            .FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
+    }
+
     public async Task<bool> UpdateUserStatusAsync(
         Guid userId,
         string status,
