@@ -9,6 +9,7 @@ public sealed class SubscriptionOrderConfiguration : IEntityTypeConfiguration<Su
     public void Configure(EntityTypeBuilder<SubscriptionOrder> b)
     {
         b.ToTable("SubscriptionOrders", t => t.HasCheckConstraint("CK_SubscriptionOrders_Values", "\"AmountVnd\" > 0 AND \"DurationMonths\" IN (1, 12)"));
+        b.ToTable(t => t.HasCheckConstraint("CK_SubscriptionOrders_AiCredits", "\"AiCredits\" >= 0"));
         b.HasKey(x => x.SubscriptionOrderId);
         b.Property(x => x.PlanCode).HasConversion<string>().HasMaxLength(16);
         b.Property(x => x.Status).HasConversion<string>().HasMaxLength(24);
