@@ -71,6 +71,30 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
         return Ok(new { success = true, message = "Đặt lại mật khẩu thành công." });
     }
 
+    [HttpPost("users")]
+    [ProducesResponseType(typeof(AdminUserDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> CreateUser(
+        [FromBody] AdminCreateUserInput request,
+        CancellationToken cancellationToken)
+    {
+        var user = await adminService.CreateUserAsync(request, cancellationToken);
+        return CreatedAtAction(nameof(GetUserDetail), new { userId = user.UserId }, user);
+    }
+
+    [HttpDelete("users/{userId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> DeleteUser(Guid userId, CancellationToken cancellationToken)
+    {
+        var success = await adminService.DeleteUserAsync(userId, cancellationToken);
+        if (!success) return NotFound();
+        return NoContent();
+    }
+
     [HttpGet("classes")]
     [ProducesResponseType(typeof(AdminPagedResult<AdminClassDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetClasses(
@@ -109,6 +133,28 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
     {
         var result = await adminService.GetSubscriptionOrdersAsync(page, pageSize, status, search, cancellationToken);
         return Ok(result);
+    }
+
+    [HttpPost("subscriptions/{orderId:guid}/approve")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> ApproveSubscriptionOrder(Guid orderId, CancellationToken cancellationToken)
+    {
+        var success = await adminService.ApproveSubscriptionOrderAsync(orderId, cancellationToken);
+        if (!success) return NotFound();
+        return Ok(new { success = true });
+    }
+
+    [HttpPost("subscriptions/{orderId:guid}/reject")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> RejectSubscriptionOrder(Guid orderId, CancellationToken cancellationToken)
+    {
+        var success = await adminService.RejectSubscriptionOrderAsync(orderId, cancellationToken);
+        if (!success) return NotFound();
+        return Ok(new { success = true });
     }
 
     [HttpGet("ai-requests")]
