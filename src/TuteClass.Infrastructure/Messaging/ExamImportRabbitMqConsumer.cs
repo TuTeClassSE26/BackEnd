@@ -104,6 +104,7 @@ public sealed class ExamImportRabbitMqConsumer(
     {
         try
         {
+            await AiCreditEventSettlement.TrySettleAsync(serviceProvider, delivery, logger, stoppingToken);
             using var scope = serviceProvider.CreateScope();
             var processor = scope.ServiceProvider.GetRequiredService<IExamImportEventMessageProcessor>();
             await processor.ProcessAsync(delivery.RoutingKey, delivery.Body, stoppingToken);
