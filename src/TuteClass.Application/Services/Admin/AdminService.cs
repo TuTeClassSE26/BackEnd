@@ -1,8 +1,11 @@
 using System.Globalization;
+using System.Net.Mail;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Admin.Models;
+using TuteClass.Domain.Entities.Subscriptions;
+using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Admin;
@@ -12,6 +15,7 @@ public sealed class AdminService(
     IClassRepository classRepository,
     ISubjectRepository subjectRepository,
     ISubscriptionOrderRepository subscriptionOrderRepository,
+    ITeacherSubscriptionRepository teacherSubscriptionRepository,
     IAiRequestRepository aiRequestRepository,
     IPasswordHasher passwordHasher,
     IUnitOfWork unitOfWork,
@@ -22,6 +26,10 @@ public sealed class AdminService(
     private const int ChartMonths = 6;
     private const int MinPasswordLength = 8;
     private const int MaxPasswordLength = 128;
+    private const int MaxFullNameLength = 100;
+    private const int MaxEmailLength = 255;
+    private const int MaxPhoneLength = 20;
+    private const int MaxReviewReasonLength = 100;
 
     public async Task<AdminOverviewDto> GetOverviewAsync(CancellationToken cancellationToken = default)
     {
@@ -161,13 +169,7 @@ public sealed class AdminService(
 
     public async Task<bool> ResetUserPasswordAsync(Guid userId, string newPassword, CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(newPassword)
-            || newPassword.Length < MinPasswordLength
-            || newPassword.Length > MaxPasswordLength)
-        {
-            throw new BadRequestException(
-                $"Mật khẩu mới phải có từ {MinPasswordLength} đến {MaxPasswordLength} ký tự.");
-        }
+        EnsureValidPassword(newPassword);
 
         var user = await userRepository.GetByIdAsync(userId, cancellationToken);
         if (user == null)
@@ -178,6 +180,115 @@ public sealed class AdminService(
         user.UpdatedAt = utcNow;
 
         // Sign the user out everywhere so the old password's sessions cannot keep refreshing.
+        var activeTokens = await userRepository.GetActiveRefreshTokensAsync(userId, utcNow, cancellationToken);
+        foreach (var token in activeTokens)
+        {
+            token.RevokedAt = utcNow;
+            token.RevokedByIp = currentUser.IpAddress;
+        }
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    public async Task<AdminUserDto> CreateUserAsync(AdminCreateUserInput input, CancellationToken cancellationToken = default)
+    {
+        var fullName = input.FullName?.Trim() ?? string.Empty;
+        if (fullName.Length == 0 || fullName.Length > MaxFullNameLength)
+            throw new BadRequestException($"Họ tên phải có từ 1 đến {MaxFullNameLength} ký tự.");
+
+        var email = input.Email?.Trim().ToLowerInvariant() ?? string.Empty;
+        if (email.Length == 0 || email.Length > MaxEmailLength || !IsValidEmail(email))
+            throw new BadRequestException("Email không hợp lệ.");
+
+        var phone = string.IsNullOrWhiteSpace(input.Phone) ? null : input.Phone.Trim();
+        if (phone is { Length: > MaxPhoneLength })
+            throw new BadRequestException($"Số điện thoại tối đa {MaxPhoneLength} ký tự.");
+
+        EnsureValidPassword(input.Password);
+
+        // Admin accounts are seeded, never created from the dashboard.
+        var roleName = input.Role?.Trim();
+        var isTeacher = string.Equals(roleName, RoleNames.Teacher, StringComparison.OrdinalIgnoreCase);
+        var isStudent = string.Equals(roleName, RoleNames.Student, StringComparison.OrdinalIgnoreCase);
+        if (!isTeacher && !isStudent)
+            throw new BadRequestException("Vai trò chỉ được là Giáo viên hoặc Học sinh.");
+
+        if (await userRepository.GetByEmailAsync(email, cancellationToken) is not null)
+            throw new ConflictException("Email này đã được sử dụng.");
+
+        var role = await userRepository.GetRoleByNameAsync(isTeacher ? RoleNames.Teacher : RoleNames.Student, cancellationToken)
+            ?? throw new BadRequestException("Không tìm thấy vai trò.");
+
+        var user = new User
+        {
+            RoleId = role.RoleId,
+            Role = role,
+            FullName = fullName,
+            Email = email,
+            Phone = phone,
+            Provider = "Local",
+            Status = nameof(UserStatus.Active),
+            // The admin vouches for the address, so the account can sign in immediately.
+            EmailVerified = true,
+            PasswordHash = passwordHasher.Hash(input.Password),
+        };
+
+        if (isTeacher)
+            user.TeacherProfile = new TeacherProfile { UserId = user.UserId };
+        else
+            user.StudentProfile = new StudentProfile { UserId = user.UserId };
+
+        await userRepository.AddAsync(user, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return new AdminUserDto(
+            user.UserId,
+            user.FullName,
+            user.Email,
+            user.Phone,
+            user.AvatarUrl,
+            role.RoleName,
+            user.Status,
+            user.EmailVerified,
+            user.CreatedAt,
+            user.LastLoginAt);
+    }
+
+    public async Task<bool> DeleteUserAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        if (currentUser.UserId == userId)
+            throw new BadRequestException("Không thể tự xoá tài khoản của chính mình.");
+
+        var user = await userRepository.GetForAdminUpdateAsync(userId, cancellationToken);
+        if (user == null)
+            return false;
+
+        if (user.RoleId == RoleNames.AdminRoleId || user.Role?.RoleName == RoleNames.Admin)
+            throw new BadRequestException("Không thể xoá tài khoản quản trị viên.");
+
+        if (user.TeacherProfile != null
+            && await classRepository.CountOpenClassesByTeacherAsync(user.TeacherProfile.TeacherId, cancellationToken) > 0)
+        {
+            throw new ConflictException(
+                "Giáo viên còn lớp học đang mở. Hãy chuyển các lớp sang Hoàn thành hoặc Lưu trữ trước khi xoá.");
+        }
+
+        if (user.StudentProfile != null
+            && await classRepository.GetClassCountByStudentAsync(user.StudentProfile.StudentId, cancellationToken) > 0)
+        {
+            throw new ConflictException(
+                "Học sinh vẫn đang tham gia lớp học. Hãy xoá học sinh khỏi lớp trước khi xoá tài khoản.");
+        }
+
+        // Soft delete: history (grades, payments, chat) keeps its references, and the unique email
+        // index only covers non-deleted rows, so the address can be registered again later.
+        var utcNow = clock.UtcNow;
+        user.IsDeleted = true;
+        user.Status = nameof(UserStatus.Inactive);
+        if (user.TeacherProfile != null) user.TeacherProfile.IsDeleted = true;
+        if (user.StudentProfile != null) user.StudentProfile.IsDeleted = true;
+
         var activeTokens = await userRepository.GetActiveRefreshTokensAsync(userId, utcNow, cancellationToken);
         foreach (var token in activeTokens)
         {
@@ -251,10 +362,64 @@ public sealed class AdminService(
             o.OrderCode,
             o.PaidAt,
             o.ExpiresAt,
-            o.CreatedAt
+            o.CreatedAt,
+            o.ReviewReason,
+            o.Payments.Sum(payment => payment.AmountVnd)
         )).ToList();
 
         return AdminPagedResult<AdminSubscriptionOrderDto>.Create(dtos, totalCount, page, pageSize);
+    }
+
+    public Task<bool> ApproveSubscriptionOrderAsync(Guid orderId, CancellationToken cancellationToken = default)
+        => ReviewSubscriptionOrderAsync(orderId, approve: true, cancellationToken);
+
+    public Task<bool> RejectSubscriptionOrderAsync(Guid orderId, CancellationToken cancellationToken = default)
+        => ReviewSubscriptionOrderAsync(orderId, approve: false, cancellationToken);
+
+    private async Task<bool> ReviewSubscriptionOrderAsync(Guid orderId, bool approve, CancellationToken cancellationToken)
+    {
+        var snapshot = await subscriptionOrderRepository.GetAsync(orderId, cancellationToken);
+        if (snapshot == null)
+            return false;
+
+        unitOfWork.ClearTrackedChanges();
+        await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
+        // Same teacher row lock as the PayOS flow, so a webhook or reconciliation cannot race the review.
+        await teacherSubscriptionRepository.LockTeacherAsync(snapshot.TeacherId, cancellationToken);
+
+        var order = await subscriptionOrderRepository.GetAsync(orderId, cancellationToken);
+        if (order == null)
+            return false;
+
+        if (order.Status != SubscriptionOrderStatus.NeedsReview)
+            throw new ConflictException("Chỉ xử lý được đơn đang ở trạng thái cần đối soát.");
+
+        var utcNow = clock.UtcNow;
+        if (approve)
+        {
+            // Queue after any period the teacher already has, exactly like an automatic grant.
+            var periods = await teacherSubscriptionRepository.GetUpcomingAsync(order.TeacherId, utcNow, cancellationToken);
+            var start = periods.Select(p => p.EndsAt).Append(utcNow).Max();
+            teacherSubscriptionRepository.Add(TeacherSubscription.Grant(order, start));
+
+            order.Status = SubscriptionOrderStatus.Paid;
+            order.PaidAt = order.Payments.Count > 0 ? order.Payments.Max(p => p.PaidAt) : utcNow;
+        }
+        else
+        {
+            order.Status = SubscriptionOrderStatus.Rejected;
+        }
+
+        // Keep the original reason so the decision stays traceable.
+        var decision = approve ? "ADMIN_APPROVED" : "ADMIN_REJECTED";
+        order.ReviewReason = Truncate(
+            string.IsNullOrEmpty(order.ReviewReason) ? decision : $"{decision}:{order.ReviewReason}",
+            MaxReviewReasonLength);
+        order.LastCheckedAt = utcNow;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return true;
     }
 
     public async Task<AdminPagedResult<AdminAiRequestDto>> GetAiRequestsAsync(
@@ -281,6 +446,23 @@ public sealed class AdminService(
 
         return AdminPagedResult<AdminAiRequestDto>.Create(dtos, totalCount, page, pageSize);
     }
+
+    private static void EnsureValidPassword(string? password)
+    {
+        if (string.IsNullOrWhiteSpace(password)
+            || password.Length < MinPasswordLength
+            || password.Length > MaxPasswordLength)
+        {
+            throw new BadRequestException(
+                $"Mật khẩu phải có từ {MinPasswordLength} đến {MaxPasswordLength} ký tự.");
+        }
+    }
+
+    private static bool IsValidEmail(string email)
+        => MailAddress.TryCreate(email, out var parsed) && parsed.Address == email;
+
+    private static string Truncate(string value, int maxLength)
+        => value.Length <= maxLength ? value : value[..maxLength];
 
     private static TEnum ParseEnum<TEnum>(string? value, string errorMessage)
         where TEnum : struct, Enum

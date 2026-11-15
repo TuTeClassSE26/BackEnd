@@ -194,4 +194,7 @@ public interface IClassRepository
     Task<int> GetClassCountByTeacherAsync(Guid teacherId, CancellationToken cancellationToken = default);
 
     Task<int> GetClassCountByStudentAsync(Guid studentId, CancellationToken cancellationToken = default);
+
+    /// <summary>Classes of a teacher that are still Draft or Active.</summary>
+    Task<int> CountOpenClassesByTeacherAsync(Guid teacherId, CancellationToken cancellationToken = default);
 }

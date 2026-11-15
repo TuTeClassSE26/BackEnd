@@ -21,7 +21,7 @@ public sealed class SubscriptionOrderRepository(ApplicationDbContext db) : ISubs
         => await Orders.AsNoTracking().Where(x => teacherId == null || x.TeacherId == teacherId)
             .OrderByDescending(x => x.CreatedAt).ThenBy(x => x.SubscriptionOrderId).Skip(skip).Take(take).ToListAsync(ct);
     public async Task<IReadOnlyList<Guid>> ListForReconciliationAsync(DateTime now, CancellationToken ct)
-        => await db.Set<SubscriptionOrder>().Where(x => x.Status != SubscriptionOrderStatus.Paid &&
+        => await db.Set<SubscriptionOrder>().Where(x => x.Status != SubscriptionOrderStatus.Paid && x.Status != SubscriptionOrderStatus.Rejected &&
             (x.LastCheckedAt == null || x.LastCheckedAt < now.AddMinutes(-1)) &&
             (x.Status == SubscriptionOrderStatus.Creating || x.Status == SubscriptionOrderStatus.Pending ||
              x.Status == SubscriptionOrderStatus.NeedsReview || x.ExpiresAt > now.AddDays(-7)))
@@ -61,6 +61,7 @@ public sealed class SubscriptionOrderRepository(ApplicationDbContext db) : ISubs
             .Include(x => x.Teacher)
                 .ThenInclude(t => t.User)
             .Include(x => x.Plan)
+            .Include(x => x.Payments)
             .AsNoTracking();
 
         if (!string.IsNullOrWhiteSpace(status))
@@ -74,7 +75,8 @@ public sealed class SubscriptionOrderRepository(ApplicationDbContext db) : ISubs
             var s = search.Trim().ToLower();
             query = query.Where(x =>
                 x.Teacher.User.FullName.ToLower().Contains(s) ||
-                x.Teacher.User.Email.ToLower().Contains(s));
+                x.Teacher.User.Email.ToLower().Contains(s) ||
+                x.OrderCode.ToString().Contains(s));
         }
 
         var totalCount = await query.CountAsync(ct);

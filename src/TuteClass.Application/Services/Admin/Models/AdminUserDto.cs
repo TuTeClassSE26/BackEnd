@@ -36,3 +36,10 @@ public sealed record AdminUserDetailDto(
     int? TotalClassesEnrolled
 );
 
+public sealed record AdminCreateUserInput(
+    string FullName,
+    string Email,
+    string Password,
+    string Role,
+    string? Phone
+);

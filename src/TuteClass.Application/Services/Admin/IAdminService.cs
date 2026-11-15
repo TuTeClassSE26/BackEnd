@@ -20,6 +20,10 @@ public interface IAdminService
 
     Task<bool> ResetUserPasswordAsync(Guid userId, string newPassword, CancellationToken cancellationToken = default);
 
+    Task<AdminUserDto> CreateUserAsync(AdminCreateUserInput input, CancellationToken cancellationToken = default);
+
+    Task<bool> DeleteUserAsync(Guid userId, CancellationToken cancellationToken = default);
+
     Task<AdminPagedResult<AdminClassDto>> GetClassesAsync(
         int page,
         int pageSize,
@@ -35,6 +39,12 @@ public interface IAdminService
         string? status,
         string? search,
         CancellationToken cancellationToken = default);
+
+    /// <summary>Grants the subscription for a NeedsReview order after the admin verified the payment.</summary>
+    Task<bool> ApproveSubscriptionOrderAsync(Guid orderId, CancellationToken cancellationToken = default);
+
+    /// <summary>Closes a NeedsReview order without granting a subscription (refund is handled outside the system).</summary>
+    Task<bool> RejectSubscriptionOrderAsync(Guid orderId, CancellationToken cancellationToken = default);
 
     Task<AdminPagedResult<AdminAiRequestDto>> GetAiRequestsAsync(
         int page,

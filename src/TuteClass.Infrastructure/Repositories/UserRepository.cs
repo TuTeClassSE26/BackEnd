@@ -251,6 +251,10 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         return (users, totalCount);
     }
 
+    // Reuses the per-profile loading above: a one-to-one Include returns no profile under the soft-delete filter.
+    public Task<User?> GetForAdminUpdateAsync(Guid userId, CancellationToken cancellationToken = default)
+        => GetByIdWithProfilesAsync(userId, asNoTracking: false, cancellationToken);
+
     public async Task<bool> UpdateUserStatusAsync(
         Guid userId,
         string status,

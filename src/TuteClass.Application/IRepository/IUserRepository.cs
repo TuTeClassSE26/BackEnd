@@ -74,6 +74,9 @@ public interface IUserRepository
         string? status,
         CancellationToken cancellationToken = default);
 
+    /// <summary>Tracked user with role and both profiles, for admin mutations.</summary>
+    Task<User?> GetForAdminUpdateAsync(Guid userId, CancellationToken cancellationToken = default);
+
     Task<bool> UpdateUserStatusAsync(
         Guid userId,
         string status,
