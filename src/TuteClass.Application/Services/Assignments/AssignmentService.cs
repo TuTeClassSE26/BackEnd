@@ -48,7 +48,8 @@ public sealed partial class AssignmentService(
     IValidator<ExamImportFigureUploadInput>? examImportFigureUploadInputValidator = null,
     ICurriculumCatalog? curriculumCatalog = null,
     IStemVisualService? stemVisualService = null,
-    IQuestionTagger? questionTagger = null) : IAssignmentService
+    IQuestionTagger? questionTagger = null,
+    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCreditService = null) : IAssignmentService
 {
     public async Task<IReadOnlyList<TeacherAssignmentListItemDto>> GetTeacherAssignmentsByClassAsync(
         Guid classId,

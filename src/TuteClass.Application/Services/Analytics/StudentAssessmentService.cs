@@ -24,7 +24,8 @@ public sealed class StudentAssessmentService(
     StudentAssessmentServiceV2 assessmentV2,
     AiInputProjector aiInputProjector,
     IOptions<AssessmentPipelineOptions> pipelineOptions,
-    ILogger<StudentAssessmentService> logger) : IStudentAssessmentService
+    ILogger<StudentAssessmentService> logger,
+    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null) : IStudentAssessmentService
 {
     private AssessmentPipelineOptions Options => pipelineOptions.Value;
 
@@ -257,7 +258,10 @@ public sealed class StudentAssessmentService(
             throw new ServiceUnavailableException("Dịch vụ nhận xét đánh giá học sinh chưa được cấu hình.");
         }
 
-        var output = await commentAiClient.GenerateCommentAsync(computed.AiInput, cancellationToken);
+        var output = aiCredits is null
+            ? await commentAiClient.GenerateCommentAsync(computed.AiInput, cancellationToken)
+            : await aiCredits.RunAsync(classEntity.TeacherId, TuteClass.Application.Services.AiCredits.AiFeatures.StudentComment, 0,
+                ct => commentAiClient.GenerateCommentAsync(computed.AiInput, ct), cancellationToken);
         var outputJson = JsonSerializer.Serialize(output, JsonOptions);
         var now = DateTime.UtcNow;
         if (existing is null)

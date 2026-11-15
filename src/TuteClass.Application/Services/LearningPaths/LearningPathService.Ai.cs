@@ -19,6 +19,11 @@ public sealed partial class LearningPathService
     private const int MaxHintQuestionsPerCall = 60;
     private const int MaxGeneratedQuestionsPerCall = 40;
 
+    /// <summary>Bills one AI call of a learning path to the path's teacher.</summary>
+    private Task<T> ChargeAiAsync<T>(Guid teacherId, string feature, int units,
+        Func<CancellationToken, Task<T>> call, CancellationToken cancellationToken)
+        => aiCredits is null ? call(cancellationToken) : aiCredits.RunAsync(teacherId, feature, units, call, cancellationToken);
+
     // ── Flashcards + session texts ──────────────────────────────────────────
 
     public async Task<LearningPathDetailDto> EnrichWithAiAsync(Guid learningPathId, CancellationToken cancellationToken = default)
@@ -27,8 +32,9 @@ public sealed partial class LearningPathService
         var lessonIds = path.Stages.Where(s => !s.IsDeleted && s.CurriculumNodeId.HasValue).Select(s => s.CurriculumNodeId!.Value).ToList();
         var lessons = (await LoadLessonsAsync(path.SubjectId, lessonIds, cancellationToken)).ToDictionary(l => l.LessonNodeId);
 
-        var response = await client.GenerateContentAsync(
-            BuildAiRequest(path, lessons, subject, GradeDisplay(gradeLevel)), cancellationToken);
+        var aiRequest = BuildAiRequest(path, lessons, subject, GradeDisplay(gradeLevel));
+        var response = await ChargeAiAsync(path.TeacherId, TuteClass.Application.Services.AiCredits.AiFeatures.LearningPathContent, 0,
+            ct => client.GenerateContentAsync(aiRequest, ct), cancellationToken);
         ApplyAiResponse(path, lessons, response);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -67,7 +73,9 @@ public sealed partial class LearningPathService
         if (questions.Count == 0)
             return new LearningPathAiFillResultDto(0, 0, 0, LearningPathMapping.ToDetail(path, forStudent: false));
 
-        var response = await client.GenerateHintsAsync(new LearningPathAiHintRequest(subject, GradeDisplay(gradeLevel), questions), cancellationToken);
+        var hintRequest = new LearningPathAiHintRequest(subject, GradeDisplay(gradeLevel), questions);
+        var response = await ChargeAiAsync(path.TeacherId, TuteClass.Application.Services.AiCredits.AiFeatures.LearningPathHints, questions.Count,
+            ct => client.GenerateHintsAsync(hintRequest, ct), cancellationToken);
         var hintsByKey = new Dictionary<string, IReadOnlyList<string>>();
         var rejected = 0;
         foreach (var item in response.Items ?? [])
@@ -173,7 +181,9 @@ public sealed partial class LearningPathService
         if (slots.Count == 0)
             return new LearningPathAiFillResultDto(0, 0, 0, LearningPathMapping.ToDetail(path, forStudent: false));
 
-        var response = await client.GenerateQuestionsAsync(new LearningPathAiQuestionRequest(subject, (int)grade, slots), cancellationToken);
+        var questionRequest = new LearningPathAiQuestionRequest(subject, (int)grade, slots);
+        var response = await ChargeAiAsync(path.TeacherId, TuteClass.Application.Services.AiCredits.AiFeatures.LearningPathQuestions,
+            slots.Sum(slot => slot.Targets.Count), ct => client.GenerateQuestionsAsync(questionRequest, ct), cancellationToken);
         var added = 0;
         var rejected = 0;
         var touched = new HashSet<LearningPathActivity>();

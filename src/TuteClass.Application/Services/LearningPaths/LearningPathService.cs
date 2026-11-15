@@ -29,7 +29,8 @@ public sealed partial class LearningPathService(
     ICurrentUser currentUser,
     INotificationOutboxWriter notificationWriter,
     ILearningPathAiClient? aiClient,
-    ILogger<LearningPathService> logger) : ILearningPathService
+    ILogger<LearningPathService> logger,
+    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null) : ILearningPathService
 {
     private const int MaxTitleLength = 200;
     private const int MaxDescriptionLength = 2000;

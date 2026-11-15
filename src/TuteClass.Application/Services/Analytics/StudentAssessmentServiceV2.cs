@@ -16,7 +16,9 @@ public sealed class StudentAssessmentServiceV2(
     IAssessmentRawDataLoader rawDataLoader,
     IScopedInsightAiClient aiClient,
     IStudentAssessmentInsightCache insightCache,
-    ILogger<StudentAssessmentServiceV2> logger)
+    ILogger<StudentAssessmentServiceV2> logger,
+    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null,
+    TuteClass.Application.IRepository.IClassRepository? classes = null)
 {
     /// <summary>In-process single-flight for identical insight keys (§7).</summary>
     private static readonly ConcurrentDictionary<string, Task<StructuredAIInsightsResult>> InFlight = new();
@@ -156,7 +158,13 @@ public sealed class StudentAssessmentServiceV2(
 
         var aliasMapper = new AiWireAliasMapper();
         var (wireRequest, aliasMap) = aliasMapper.Pack(request);
-        var result = await aiClient.GenerateInsightsAsync(wireRequest, ct);
+        var teacherId = aiCredits is null || classes is null
+            ? (Guid?)null
+            : (await classes.GetByIdAsync(scope.ClassId, ct))?.TeacherId;
+        var result = teacherId is null
+            ? await aiClient.GenerateInsightsAsync(wireRequest, ct)
+            : await aiCredits!.RunAsync(teacherId.Value, TuteClass.Application.Services.AiCredits.AiFeatures.StudentInsights, 0,
+                token => aiClient.GenerateInsightsAsync(wireRequest, token), ct);
         result = aliasMapper.Resolve(result, aliasMap);
 
         // Persist under BE lookup key (already includes model when InsightModelId is set).

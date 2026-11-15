@@ -5,6 +5,7 @@ using TuteClass.Application.Services.Assignments.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using TuteClass.Application.Common.Exceptions;
+using TuteClass.Application.Services.AiCredits;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Assignments.Helpers;
@@ -137,6 +138,10 @@ public sealed partial class AssignmentService
             throw new ServiceUnavailableException("Hệ thống lưu trữ tệp chưa được cấu hình.");
         }
 
+        var outboxId = Guid.NewGuid();
+        await using var creditHold = await HoldAiCreditsAsync(
+            teacherProfile.TeacherId, AiFeatures.ExamImport, 0, outboxId, cancellationToken);
+
         var jobId = Guid.NewGuid();
         var objectKey = ExamImportStorageKeyHelper.BuildOriginalKey(jobId, safeFileName);
         var standardContentType = ResolveStandardContentType(safeFileName);
@@ -201,7 +206,6 @@ public sealed partial class AssignmentService
 
         // 8. Transactional Outbox: Update Job + Insert OutboxMessage in a single atomic transaction
         job.MarkAsQueued(bucket, objectKey);
-        var outboxId = Guid.NewGuid();
         var aiCommand = ExamImportCommandMapper.ToAiCommand(
             job,
             outboxId,
@@ -232,6 +236,7 @@ public sealed partial class AssignmentService
             }
         }
 
+        creditHold.Keep();
         logger.LogInformation(
             "Exam import job created, uploaded to S3, and queued in Outbox successfully: JobId={JobId}, Bucket={Bucket}, Key={Key}, OutboxId={OutboxId}",
             job.JobId,
