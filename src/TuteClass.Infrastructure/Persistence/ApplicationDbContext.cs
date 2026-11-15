@@ -1,4 +1,4 @@
-using System.Linq.Expressions;
+﻿using System.Linq.Expressions;
 using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -99,6 +99,11 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<StudentAssessmentComment> StudentAssessmentComments => Set<StudentAssessmentComment>();
     public DbSet<StudentAssessmentInsightCache> StudentAssessmentInsightCaches => Set<StudentAssessmentInsightCache>();
     public DbSet<StudentRiskAlert> StudentRiskAlerts => Set<StudentRiskAlert>();
+    public DbSet<LearningPath> LearningPaths => Set<LearningPath>();
+    public DbSet<LearningPathStage> LearningPathStages => Set<LearningPathStage>();
+    public DbSet<LearningPathSession> LearningPathSessions => Set<LearningPathSession>();
+    public DbSet<LearningPathActivity> LearningPathActivities => Set<LearningPathActivity>();
+    public DbSet<LearningFlashcardReview> LearningFlashcardReviews => Set<LearningFlashcardReview>();
     public DbSet<Comment> Comments => Set<Comment>();
     public DbSet<ChatConversation> ChatConversations => Set<ChatConversation>();
     public DbSet<ChatMembershipPeriod> ChatMembershipPeriods => Set<ChatMembershipPeriod>();
@@ -305,6 +310,25 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     }
 
     public void ClearTrackedChanges() => ChangeTracker.Clear();
+
+    public async Task ExecuteInLockingTransactionAsync(
+        Func<CancellationToken, Task> operation,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(operation);
+
+        if (Database.CurrentTransaction is not null || !Database.IsRelational())
+        {
+            await operation(cancellationToken);
+            return;
+        }
+
+        await using var transaction = await Database.BeginTransactionAsync(
+            IsolationLevel.ReadCommitted,
+            cancellationToken);
+        await operation(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+    }
 
     private void RefreshConcurrencyTokens()
     {

@@ -26,9 +26,11 @@ public static class NotificationRecipientPolicy
                 or NotificationEventTypes.AssignmentPublished or NotificationEventTypes.AssignmentDueSoon
                 or NotificationEventTypes.SessionMaterialAdded
                 or NotificationEventTypes.AssignmentGraded or NotificationEventTypes.AttendanceAbsenceWarning
+                or NotificationEventTypes.LearningPathPublished
                 => Intersect(snapshot, activeStudentUserIds),
             NotificationEventTypes.SubmissionSubmitted or NotificationEventTypes.AssignmentDeadlinePassed
                 or NotificationEventTypes.AttendanceAbsenceExceeded
+                or NotificationEventTypes.LearningPathNeedsSupport or NotificationEventTypes.LearningPathCompleted
                 => Intersect(snapshot, teacherUserId is null ? [] : [teacherUserId.Value]),
             NotificationEventTypes.ChatMentioned
                 => snapshot.ToList(),

@@ -220,4 +220,16 @@ public interface IAssignmentService
         Guid questionId,
         Guid attachmentId,
         CancellationToken cancellationToken = default);
+
+    Task<TeacherAttachmentFileDto> GetStudentAttemptAttachmentFileAsync(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default);
+
+    Task<DocxStructuredPreviewDto> GetStudentAttemptDocxPreviewAsync(
+        Guid attemptId,
+        Guid questionId,
+        Guid attachmentId,
+        CancellationToken cancellationToken = default);
 }

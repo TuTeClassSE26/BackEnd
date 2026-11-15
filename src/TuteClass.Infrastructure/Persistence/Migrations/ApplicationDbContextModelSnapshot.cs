@@ -113,6 +113,77 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("AIUsageLimits", (string)null);
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.AiCreditReservation", b =>
+                {
+                    b.Property<Guid>("ReservationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("ChargedCredits")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal?>("CostUsd")
+                        .HasPrecision(12, 6)
+                        .HasColumnType("numeric(12,6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("EstimatedCredits")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Feature")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("InputTokens")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("OutputTokens")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("ReferenceId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RequestedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TeacherSubscriptionId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("ReservationId");
+
+                    b.HasIndex("ReferenceId")
+                        .IsUnique()
+                        .HasFilter("\"ReferenceId\" IS NOT NULL");
+
+                    b.HasIndex("TeacherSubscriptionId");
+
+                    b.HasIndex("Status", "ExpiresAt");
+
+                    b.HasIndex("TeacherId", "CreatedAt");
+
+                    b.ToTable("AiCreditReservations", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AiCreditReservations_Credits", "\"EstimatedCredits\" > 0 AND (\"ChargedCredits\" IS NULL OR \"ChargedCredits\" >= 0)");
+                        });
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunk", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3410,6 +3481,408 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("TextbookSeries", (string)null);
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningFlashcardReview", b =>
+                {
+                    b.Property<Guid>("ReviewId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Box")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("CardId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid?>("KnowledgeNodeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("LapseCount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("LastReviewedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("LearningPathId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("ReviewCount")
+                        .HasColumnType("integer");
+
+                    b.HasKey("ReviewId");
+
+                    b.HasIndex("ActivityId");
+
+                    b.HasIndex("LearningPathId", "CardId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_LearningFlashcardReviews_PathId_CardId");
+
+                    b.HasIndex("LearningPathId", "DueDate")
+                        .HasDatabaseName("IX_LearningFlashcardReviews_PathId_DueDate");
+
+                    b.ToTable("LearningFlashcardReviews", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPath", b =>
+                {
+                    b.Property<Guid>("LearningPathId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("AiEnriched")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("BaselineJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("Goal")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<bool>("HasPreTest")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("InputHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LearnerTier")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<DateTime?>("PublishedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Rationale")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)");
+
+                    b.Property<int>("SessionMinutes")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SubjectId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Weekdays")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int>("Weeks")
+                        .HasColumnType("integer");
+
+                    b.HasKey("LearningPathId");
+
+                    b.HasIndex("StudentId", "Status")
+                        .HasDatabaseName("IX_LearningPaths_StudentId_Status");
+
+                    b.HasIndex("ClassId", "StudentId", "Status")
+                        .HasDatabaseName("IX_LearningPaths_ClassId_StudentId_Status");
+
+                    b.ToTable("LearningPaths", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPathActivity", b =>
+                {
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("AttemptCount")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal?>("BestScorePercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<bool>("CanTestOut")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ContentJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("ContentSource")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("EstimatedMinutes")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("HintsAllowed")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Instructions")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("LastResultJson")
+                        .HasColumnType("jsonb");
+
+                    b.Property<decimal?>("LastScorePercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<Guid>("LearningPathId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("MaxAttempts")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MissingItemCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("PassThresholdPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<bool?>("Passed")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("RequestedItemCount")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int?>("TargetLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("XpReward")
+                        .HasColumnType("integer");
+
+                    b.HasKey("ActivityId");
+
+                    b.HasIndex("SessionId");
+
+                    b.HasIndex("LearningPathId", "OrderIndex")
+                        .HasDatabaseName("IX_LearningPathActivities_PathId_Order");
+
+                    b.ToTable("LearningPathActivities", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPathSession", b =>
+                {
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Goal")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Minutes")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("ScheduledDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("StageId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("WeekIndex")
+                        .HasColumnType("integer");
+
+                    b.HasKey("SessionId");
+
+                    b.HasIndex("StageId");
+
+                    b.ToTable("LearningPathSessions", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPathStage", b =>
+                {
+                    b.Property<Guid>("StageId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("AdjustedByPreTest")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal?>("BaselinePercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<int>("BaselineQuestionCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ChapterName")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CurriculumNodeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("LearningPathId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal?>("PreTestPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<int>("PreTestQuestionCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RemedialCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Strategy")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("StrategyReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("StageId");
+
+                    b.HasIndex("LearningPathId", "OrderIndex")
+                        .HasDatabaseName("IX_LearningPathStages_PathId_Order");
+
+                    b.ToTable("LearningPathStages", (string)null);
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
                 {
                     b.Property<Guid>("MaterialId")
@@ -4478,6 +4951,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int>("AiCreditQuota")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("AllowsAi")
                         .HasColumnType("boolean");
 
@@ -4528,6 +5004,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.ToTable("ServicePlans", null, t =>
                         {
+                            t.HasCheckConstraint("CK_ServicePlans_AiCreditQuota", "\"AiCreditQuota\" >= 0");
+
                             t.HasCheckConstraint("CK_ServicePlans_Values", "\"PriceVnd\" >= 0 AND ((\"Code\" = 'Free' AND \"DurationMonths\" = 0 AND NOT \"AllowsAi\" AND \"PriceVnd\" = 0) OR (\"Code\" = 'Monthly' AND \"DurationMonths\" = 1 AND \"AllowsAi\") OR (\"Code\" = 'Yearly' AND \"DurationMonths\" = 12 AND \"AllowsAi\")) AND (NOT \"IsAvailable\" OR \"Code\" = 'Free' OR \"PriceVnd\" > 0)");
                         });
                 });
@@ -4537,6 +5015,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("SubscriptionOrderId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<int>("AiCredits")
+                        .HasColumnType("integer");
 
                     b.Property<bool>("AllowsAi")
                         .HasColumnType("boolean");
@@ -4622,6 +5103,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.ToTable("SubscriptionOrders", null, t =>
                         {
+                            t.HasCheckConstraint("CK_SubscriptionOrders_AiCredits", "\"AiCredits\" >= 0");
+
                             t.HasCheckConstraint("CK_SubscriptionOrders_Values", "\"AmountVnd\" > 0 AND \"DurationMonths\" IN (1, 12)");
                         });
                 });
@@ -4682,6 +5165,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int>("AiCreditLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("AiCreditsReserved")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("AiCreditsUsed")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("AllowsAi")
                         .HasColumnType("boolean");
 
@@ -4727,6 +5219,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.ToTable("TeacherSubscriptions", null, t =>
                         {
+                            t.HasCheckConstraint("CK_TeacherSubscriptions_AiCredits", "\"AiCreditLimit\" >= 0 AND \"AiCreditsUsed\" >= 0 AND \"AiCreditsReserved\" >= 0");
+
                             t.HasCheckConstraint("CK_TeacherSubscriptions_Period", "\"EndsAt\" > \"StartsAt\"");
                         });
                 });
@@ -5406,6 +5900,21 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.AiCreditReservation", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", null)
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Subscriptions.TeacherSubscription", null)
+                        .WithMany()
+                        .HasForeignKey("TeacherSubscriptionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunkEmbedding", b =>
@@ -6314,6 +6823,69 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningFlashcardReview", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.LearningPaths.LearningPathActivity", null)
+                        .WithMany()
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.LearningPaths.LearningPath", null)
+                        .WithMany()
+                        .HasForeignKey("LearningPathId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPath", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", null)
+                        .WithMany()
+                        .HasForeignKey("ClassId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Users.StudentProfile", null)
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPathActivity", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.LearningPaths.LearningPathSession", "Session")
+                        .WithMany("Activities")
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Session");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPathSession", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.LearningPaths.LearningPathStage", "Stage")
+                        .WithMany("Sessions")
+                        .HasForeignKey("StageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Stage");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPathStage", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.LearningPaths.LearningPath", "LearningPath")
+                        .WithMany("Stages")
+                        .HasForeignKey("LearningPathId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LearningPath");
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
                 {
                     b.HasOne("TuteClass.Domain.Entities.Classes.ClassEntity", "Class")
@@ -6838,6 +7410,21 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("TuteClass.Domain.Entities.Communication.Comment", b =>
                 {
                     b.Navigation("Replies");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPath", b =>
+                {
+                    b.Navigation("Stages");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPathSession", b =>
+                {
+                    b.Navigation("Activities");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPathStage", b =>
+                {
+                    b.Navigation("Sessions");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", b =>

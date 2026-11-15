@@ -47,9 +47,11 @@ public sealed class SubscriptionService(IServicePlanRepository plans, ITeacherSu
         var plan = await plans.GetAsync(input.PlanCode, ct) ?? throw new BadRequestException("Gói không tồn tại.");
         plan.PriceVnd = input.PriceVnd;
         plan.IsAvailable = input.IsAvailable;
+        // Applies to orders created from now on; paid periods keep the quota they were sold with.
+        if (input.AiCreditQuota is { } quota) plan.AiCreditQuota = quota;
         await uow.SaveChangesAsync(ct);
         return Map(plan);
     }
 
-    private static PlanDto Map(ServicePlan p) => new(p.Code.ToString(), p.Name, p.PriceVnd, p.DurationMonths, p.AllowsAi, p.IsAvailable);
+    private static PlanDto Map(ServicePlan p) => new(p.Code.ToString(), p.Name, p.PriceVnd, p.DurationMonths, p.AllowsAi, p.IsAvailable, p.AiCreditQuota);
 }

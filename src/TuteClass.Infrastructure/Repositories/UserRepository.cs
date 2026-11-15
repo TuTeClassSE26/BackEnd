@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
 using TuteClass.Domain.Entities.Users;
+using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 
 namespace TuteClass.Infrastructure.Repositories;
@@ -63,17 +64,28 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         bool asNoTracking = false,
         CancellationToken cancellationToken = default)
     {
-        IQueryable<User> query = context.Users
-            .Include(u => u.Role)
-            .Include(u => u.TeacherProfile)
-            .Include(u => u.StudentProfile);
+        // One-to-one Include drops TeacherProfile and StudentProfile when both ends
+        // have a soft-delete filter. Load those rows with the same queries that work.
+        IQueryable<User> users = context.Users.Include(u => u.Role);
+        IQueryable<TeacherProfile> teachers = context.TeacherProfiles;
+        IQueryable<StudentProfile> students = context.StudentProfiles;
 
         if (asNoTracking)
         {
-            query = query.AsNoTracking();
+            users = users.AsNoTracking();
+            teachers = teachers.AsNoTracking();
+            students = students.AsNoTracking();
         }
 
-        return await query.FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
+        var user = await users.FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
+        if (user is null)
+        {
+            return null;
+        }
+
+        user.TeacherProfile = await teachers.FirstOrDefaultAsync(profile => profile.UserId == userId, cancellationToken);
+        user.StudentProfile = await students.FirstOrDefaultAsync(profile => profile.UserId == userId, cancellationToken);
+        return user;
     }
 
     public async Task<TeacherProfile?> GetTeacherProfileByUserIdAsync(
@@ -191,5 +203,93 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
     {
         return await context.RefreshTokens
             .FirstOrDefaultAsync(t => t.RefreshTokenId == refreshTokenId, cancellationToken);
+    }
+
+    public async Task<(IReadOnlyList<User> Users, int TotalCount)> GetPagedUsersAsync(
+        int page,
+        int pageSize,
+        string? search,
+        string? roleName,
+        string? status,
+        CancellationToken cancellationToken = default)
+    {
+        IQueryable<User> query = context.Users
+            .Include(u => u.Role)
+            .Include(u => u.TeacherProfile)
+            .Include(u => u.StudentProfile);
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var s = search.Trim().ToLower();
+            query = query.Where(u =>
+                u.FullName.ToLower().Contains(s) ||
+                u.Email.ToLower().Contains(s) ||
+                (u.Phone != null && u.Phone.Contains(s)));
+        }
+
+        if (!string.IsNullOrWhiteSpace(roleName))
+        {
+            var r = roleName.Trim().ToLower();
+            query = query.Where(u => u.Role.RoleName.ToLower() == r);
+        }
+
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            var st = status.Trim().ToLower();
+            query = query.Where(u => u.Status.ToLower() == st);
+        }
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var users = await query
+            .OrderByDescending(u => u.CreatedAt)
+            .ThenBy(u => u.UserId)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+
+        return (users, totalCount);
+    }
+
+    // Reuses the per-profile loading above: a one-to-one Include returns no profile under the soft-delete filter.
+    public Task<User?> GetForAdminUpdateAsync(Guid userId, CancellationToken cancellationToken = default)
+        => GetByIdWithProfilesAsync(userId, asNoTracking: false, cancellationToken);
+
+    public async Task<bool> UpdateUserStatusAsync(
+        Guid userId,
+        string status,
+        CancellationToken cancellationToken = default)
+    {
+        var user = await context.Users.FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
+        if (user == null)
+            return false;
+
+        user.Status = status;
+        await context.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    public async Task<(int TotalUsers, int TotalTeachers, int TotalStudents, int ActiveUsers)> GetUserStatsAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var totalUsers = await context.Users.CountAsync(cancellationToken);
+        var totalTeachers = await context.Users.CountAsync(u => u.Role.RoleName == RoleNames.Teacher, cancellationToken);
+        var totalStudents = await context.Users.CountAsync(u => u.Role.RoleName == RoleNames.Student, cancellationToken);
+        var activeUsers = await context.Users.CountAsync(u => u.Status == nameof(UserStatus.Active), cancellationToken);
+
+        return (totalUsers, totalTeachers, totalStudents, activeUsers);
+    }
+
+    public async Task<IReadOnlyList<(string RoleName, DateTime CreatedAt)>> GetRegistrationsSinceAsync(
+        DateTime sinceUtc,
+        CancellationToken cancellationToken = default)
+    {
+        var rows = await context.Users
+            .AsNoTracking()
+            .Where(u => u.CreatedAt >= sinceUtc)
+            .Select(u => new { u.Role.RoleName, u.CreatedAt })
+            .ToListAsync(cancellationToken);
+
+        return rows.Select(r => (r.RoleName, r.CreatedAt)).ToList();
     }
 }

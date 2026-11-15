@@ -34,7 +34,8 @@ public sealed record ClassStudentListItemDto(
     decimal? AverageScore = null,
     string? AcademicLevel = null,
     IReadOnlyList<string>? AttentionReasons = null,
-    bool HasNote = false);
+    bool HasNote = false,
+    string? Phone = null);
 
 public sealed record ClassStudentListMetricsDto(
     AvailabilityStubDto Attendance,

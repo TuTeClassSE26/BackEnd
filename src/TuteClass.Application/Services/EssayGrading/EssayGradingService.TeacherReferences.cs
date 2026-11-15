@@ -137,7 +137,11 @@ public sealed partial class EssayGradingService
         catch (InvalidDataException) { return false; }
     }
 
-    public async Task<TeacherReferenceState> ExtractTeacherReferenceAsync(Guid assignmentId, Guid questionId, ReferenceVersionInput input, CancellationToken ct = default)
+    public Task<TeacherReferenceState> ExtractTeacherReferenceAsync(Guid assignmentId, Guid questionId, ReferenceVersionInput input, CancellationToken ct = default)
+        => RunChargedAsync(TuteClass.Application.Services.AiCredits.AiFeatures.TeacherReferenceExtract, 0,
+            token => ExtractTeacherReferenceCoreAsync(assignmentId, questionId, input, token), ct);
+
+    private async Task<TeacherReferenceState> ExtractTeacherReferenceCoreAsync(Guid assignmentId, Guid questionId, ReferenceVersionInput input, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(input);
         await (referenceVersionInputValidator ?? new ReferenceVersionValidator()).ValidateAndThrowAppAsync(input, ct);

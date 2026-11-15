@@ -115,6 +115,7 @@ public sealed class EssayGradingRabbitMqConsumer(
 
         try
         {
+            await AiCreditEventSettlement.TrySettleAsync(serviceProvider, delivery, logger, stoppingToken);
             await processor.ProcessAsync(delivery.RoutingKey, delivery.Body, stoppingToken);
             consumerChannel.BasicAck(delivery.DeliveryTag, multiple: false);
         }

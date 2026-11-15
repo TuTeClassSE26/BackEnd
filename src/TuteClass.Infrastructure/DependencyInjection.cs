@@ -50,6 +50,11 @@ public static class DependencyInjection
         services.AddScoped<IServicePlanRepository, ServicePlanRepository>();
         services.AddScoped<ISubscriptionOrderRepository, SubscriptionOrderRepository>();
         services.AddScoped<ITeacherSubscriptionRepository, TeacherSubscriptionRepository>();
+        services.AddScoped<IAiCreditRepository, AiCreditRepository>();
+        services.Configure<TuteClass.Application.Services.AiCredits.AiCreditOptions>(
+            configuration.GetSection(TuteClass.Application.Services.AiCredits.AiCreditOptions.SectionName));
+        services.AddTransient<ExternalServices.Ai.AiUsageCaptureHandler>();
+        services.AddHostedService<AiCreditReservationExpiryService>();
         services.AddHostedService<BackgroundJobs.SubscriptionPaymentReconciliationWorker>();
         services.AddHostedService<BackgroundJobs.TuitionBillingWorker>();
         services.AddScoped<IDataSeeder, ServicePlanSeeder>();
@@ -315,7 +320,7 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
-        });
+        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
 
         services.AddHttpClient<IEssayGradingAiClient, EssayGradingAiClient>((_, client) =>
         {
@@ -328,7 +333,7 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
-        });
+        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
 
         services.AddHttpClient<IQuestionTagger, QuestionTaggingAiClient>((_, client) =>
         {
@@ -341,7 +346,7 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
-        });
+        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
 
         services.AddHttpClient<IStudentAssessmentCommentAiClient, StudentAssessmentCommentAiClient>((_, client) =>
         {
@@ -354,7 +359,20 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
-        });
+        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
+
+        services.AddHttpClient<ILearningPathAiClient, LearningPathAiClient>((_, client) =>
+        {
+            var options = configuration.GetSection(AiServiceOptions.SectionName).Get<AiServiceOptions>()
+                          ?? new AiServiceOptions();
+
+            if (!string.IsNullOrWhiteSpace(options.BaseUrl))
+            {
+                client.BaseAddress = new Uri(options.BaseUrl);
+            }
+
+            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
+        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
 
         services.AddHttpClient<IScopedInsightAiClient, ScopedInsightAiClient>((_, client) =>
         {
@@ -367,7 +385,7 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
-        });
+        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
 
         services.Configure<TuteClass.Application.Services.Analytics.AssessmentPipelineOptions>(
             configuration.GetSection(TuteClass.Application.Services.Analytics.AssessmentPipelineOptions.SectionName));
@@ -500,6 +518,7 @@ public static class DependencyInjection
         services.AddScoped<IAssignmentRepository, AssignmentRepository>();
         services.AddScoped<IQuestionBankRepository, QuestionBankRepository>();
         services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
+        services.AddScoped<ILearningPathRepository, LearningPathRepository>();
         services.AddScoped<ICommunicationRepository, CommunicationRepository>();
         services.AddScoped<INotificationRepository, NotificationRepository>();
         services.AddScoped<INotificationOutboxRepository, NotificationOutboxRepository>();

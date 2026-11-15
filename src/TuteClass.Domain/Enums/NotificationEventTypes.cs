@@ -11,6 +11,9 @@ public static class NotificationEventTypes
     public const string ScheduleRestored = "schedule.restored";
     public const string ScheduleDeleted = "schedule.deleted";
     public const string AssignmentPublished = "assignment.published";
+    public const string LearningPathPublished = "learning_path.published";
+    public const string LearningPathNeedsSupport = "learning_path.needs_support";
+    public const string LearningPathCompleted = "learning_path.completed";
     public const string SessionMaterialAdded = "session.material.added";
     public const string AssignmentDueSoon = "assignment.due_soon";
     public const string AssignmentDeadlinePassed = "assignment.deadline_passed";

@@ -1,0 +1,217 @@
+namespace TuteClass.Application.Services.LearningPaths.Models;
+
+// ── Inputs ──────────────────────────────────────────────────────────────────
+
+/// <param name="NodeIds">Curriculum nodes picked by the teacher: Chapter (expands to its lessons), Lesson, or Knowledge (→ its lesson).</param>
+/// <param name="Weekdays">ISO weekdays, 1 = Thứ 2 … 7 = Chủ nhật.</param>
+public sealed record CreateLearningPathInput(
+    string? Title,
+    string? Description,
+    IReadOnlyList<Guid> NodeIds,
+    string? Goal,
+    DateOnly StartDate,
+    int Weeks,
+    IReadOnlyList<int> Weekdays,
+    int SessionMinutes,
+    bool? IncludePreTest = null);
+
+/// <summary>Teacher edits of an activity nobody has started. Null = keep.</summary>
+public sealed record UpdateLearningActivityInput(
+    string? Title,
+    string? Instructions,
+    decimal? PassThresholdPercent,
+    int? MaxAttempts,
+    int? HintsAllowed,
+    int? EstimatedMinutes);
+
+public sealed record FlashcardInput(
+    Guid? KnowledgeNodeId,
+    string Front,
+    string Back,
+    string? Example,
+    string? CommonMistake,
+    string? Hint);
+
+// ── Teacher suggestion (step "Chọn nội dung" of the wizard) ─────────────────
+
+public sealed record LessonSuggestionDto(
+    Guid LessonNodeId,
+    string Name,
+    string? ChapterName,
+    decimal? Percent,
+    int QuestionCount,
+    decimal? RecognizePercent,
+    decimal? UnderstandPercent,
+    decimal? ApplyPercent,
+    string Strategy,
+    string StrategyLabel,
+    string Reason);
+
+/// <param name="SubjectId">Class subject; with <paramref name="GradeLevel"/> it loads the curriculum tree (/api/curriculum/*).</param>
+public sealed record LearningPathSuggestionDto(
+    Guid StudentId,
+    Guid SubjectId,
+    string GradeLevel,
+    string LearnerTier,
+    string LearnerTierLabel,
+    decimal? AverageScoreOn10,
+    int GradedAssignmentCount,
+    IReadOnlyList<LessonSuggestionDto> Lessons);
+
+// ── Path ────────────────────────────────────────────────────────────────────
+
+public sealed record LearningPathSummaryDto(
+    Guid LearningPathId,
+    Guid ClassId,
+    Guid StudentId,
+    string Title,
+    string Status,
+    string Goal,
+    string LearnerTier,
+    string LearnerTierLabel,
+    DateOnly StartDate,
+    DateOnly? EndDate,
+    int Weeks,
+    IReadOnlyList<int> Weekdays,
+    int SessionMinutes,
+    int CompletedActivities,
+    int TotalActivities,
+    decimal ProgressPercent,
+    int EarnedXp,
+    bool AiEnriched,
+    bool HasPreTest,
+    DateTime CreatedAt,
+    DateTime? PublishedAt);
+
+public sealed record LearningActivityDto(
+    Guid ActivityId,
+    int OrderIndex,
+    string Kind,
+    string Title,
+    string? Instructions,
+    string? TargetLevel,
+    int EstimatedMinutes,
+    int RequestedItemCount,
+    int MissingItemCount,
+    decimal PassThresholdPercent,
+    int MaxAttempts,
+    int HintsAllowed,
+    bool CanTestOut,
+    int XpReward,
+    string ContentSource,
+    string Status,
+    int AttemptCount,
+    decimal? BestScorePercent,
+    decimal? LastScorePercent,
+    bool? Passed,
+    DateTime? CompletedAt,
+    object Content);
+
+public sealed record LearningSessionDto(
+    Guid SessionId,
+    int OrderIndex,
+    int WeekIndex,
+    DateOnly ScheduledDate,
+    int Minutes,
+    string Title,
+    string? Goal,
+    IReadOnlyList<LearningActivityDto> Activities);
+
+public sealed record LearningStageDto(
+    Guid StageId,
+    int OrderIndex,
+    Guid? CurriculumNodeId,
+    string Title,
+    string? ChapterName,
+    string Strategy,
+    string StrategyLabel,
+    decimal? BaselinePercent,
+    int BaselineQuestionCount,
+    string? StrategyReason,
+    decimal? PreTestPercent,
+    int PreTestQuestionCount,
+    bool AdjustedByPreTest,
+    int RemedialCount,
+    IReadOnlyList<LearningSessionDto> Sessions);
+
+public sealed record LearningPathDetailDto(
+    LearningPathSummaryDto Summary,
+    string? Description,
+    string? Rationale,
+    IReadOnlyList<LearningStageDto> Stages);
+
+// ── Student runtime ─────────────────────────────────────────────────────────
+
+public sealed record SubmitActivityItemResultDto(Guid ItemId, bool Correct, decimal Earned);
+
+public sealed record SubmitActivityResultDto(
+    Guid ActivityId,
+    decimal ScorePercent,
+    bool? Passed,
+    string Status,
+    int AttemptCount,
+    int AttemptsLeft,
+    IReadOnlyList<SubmitActivityItemResultDto> Items,
+    Guid? NextActivityId,
+    string PathStatus,
+    object? RevealedContent,
+    IReadOnlyList<string> PlanChanges);
+
+public sealed record FlashcardReviewItemDto(
+    Guid CardId,
+    Guid ActivityId,
+    Guid? KnowledgeNodeId,
+    string Front,
+    string Back,
+    string? Example,
+    string? CommonMistake,
+    string? Hint,
+    int Box,
+    DateOnly DueDate,
+    int ReviewCount);
+
+public sealed record FlashcardReviewQueueDto(
+    Guid LearningPathId,
+    DateOnly Today,
+    int DueCount,
+    int TotalCards,
+    IReadOnlyDictionary<int, int> CardsPerBox,
+    IReadOnlyList<FlashcardReviewItemDto> Due);
+
+public sealed record FlashcardReviewResultDto(Guid CardId, int Box, DateOnly DueDate, int ReviewCount, int RemainingDue);
+
+/// <summary>Result of an AI top-up call (hints or questions).</summary>
+public sealed record LearningPathAiFillResultDto(
+    int ActivitiesUpdated,
+    int ItemsAdded,
+    int ItemsRejected,
+    LearningPathDetailDto Path);
+
+// ── Report ──────────────────────────────────────────────────────────────────
+
+public sealed record StageImprovementDto(
+    Guid StageId,
+    string Title,
+    string Strategy,
+    decimal? BaselinePercent,
+    int BaselineQuestionCount,
+    decimal? PreTestPercent,
+    int PreTestQuestionCount,
+    decimal? CheckpointBestPercent,
+    decimal? FinalTestPercent,
+    int FinalTestQuestionCount,
+    decimal? DeltaFromBaseline,
+    decimal? DeltaFromPreTest,
+    bool AdjustedByPreTest,
+    int RemedialCount);
+
+public sealed record LearningPathReportDto(
+    Guid LearningPathId,
+    string Status,
+    decimal ProgressPercent,
+    decimal? PreTestPercent,
+    decimal? FinalTestPercent,
+    decimal? DeltaFromPreTest,
+    bool ComparableDifficulty,
+    string Note,
+    IReadOnlyList<StageImprovementDto> Stages);

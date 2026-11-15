@@ -17,6 +17,8 @@ public sealed class SubscriptionOrder : SoftDeletableEntity
     public int AmountVnd { get; set; }
     public int DurationMonths { get; set; }
     public bool AllowsAi { get; set; }
+    /// <summary>Plan credit quota snapshotted when the order was created, like the price.</summary>
+    public int AiCredits { get; set; }
     public SubscriptionOrderStatus Status { get; set; } = SubscriptionOrderStatus.Creating;
     public string? PaymentLinkId { get; set; }
     public string? CheckoutUrl { get; set; }

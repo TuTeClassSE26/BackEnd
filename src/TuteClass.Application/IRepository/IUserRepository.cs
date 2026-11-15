@@ -65,4 +65,30 @@ public interface IUserRepository
     Task<RefreshToken?> GetRefreshTokenByIdAsync(
         Guid refreshTokenId,
         CancellationToken cancellationToken = default);
+
+    Task<(IReadOnlyList<User> Users, int TotalCount)> GetPagedUsersAsync(
+        int page,
+        int pageSize,
+        string? search,
+        string? roleName,
+        string? status,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Tracked user with role and both profiles, for admin mutations.</summary>
+    Task<User?> GetForAdminUpdateAsync(Guid userId, CancellationToken cancellationToken = default);
+
+    Task<bool> UpdateUserStatusAsync(
+        Guid userId,
+        string status,
+        CancellationToken cancellationToken = default);
+
+    Task<(int TotalUsers, int TotalTeachers, int TotalStudents, int ActiveUsers)> GetUserStatsAsync(
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Role name and creation time of every user created on or after <paramref name="sinceUtc"/>.
+    /// </summary>
+    Task<IReadOnlyList<(string RoleName, DateTime CreatedAt)>> GetRegistrationsSinceAsync(
+        DateTime sinceUtc,
+        CancellationToken cancellationToken = default);
 }

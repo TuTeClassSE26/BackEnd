@@ -176,4 +176,25 @@ public interface IClassRepository
         Guid userId,
         Guid classId,
         CancellationToken cancellationToken = default);
+
+    Task<(IReadOnlyList<ClassEntity> Classes, int TotalCount)> GetAdminPagedClassesAsync(
+        int page,
+        int pageSize,
+        string? search,
+        string? status,
+        CancellationToken cancellationToken = default);
+
+    Task<(int TotalClasses, int ActiveClasses)> GetClassStatsAsync(CancellationToken cancellationToken = default);
+
+    Task<bool> UpdateClassStatusAsync(
+        Guid classId,
+        string status,
+        CancellationToken cancellationToken = default);
+
+    Task<int> GetClassCountByTeacherAsync(Guid teacherId, CancellationToken cancellationToken = default);
+
+    Task<int> GetClassCountByStudentAsync(Guid studentId, CancellationToken cancellationToken = default);
+
+    /// <summary>Classes of a teacher that are still Draft or Active.</summary>
+    Task<int> CountOpenClassesByTeacherAsync(Guid teacherId, CancellationToken cancellationToken = default);
 }
