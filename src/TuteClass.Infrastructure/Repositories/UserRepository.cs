@@ -64,17 +64,28 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         bool asNoTracking = false,
         CancellationToken cancellationToken = default)
     {
-        IQueryable<User> query = context.Users
-            .Include(u => u.Role)
-            .Include(u => u.TeacherProfile)
-            .Include(u => u.StudentProfile);
+        // One-to-one Include drops TeacherProfile and StudentProfile when both ends
+        // have a soft-delete filter. Load those rows with the same queries that work.
+        IQueryable<User> users = context.Users.Include(u => u.Role);
+        IQueryable<TeacherProfile> teachers = context.TeacherProfiles;
+        IQueryable<StudentProfile> students = context.StudentProfiles;
 
         if (asNoTracking)
         {
-            query = query.AsNoTracking();
+            users = users.AsNoTracking();
+            teachers = teachers.AsNoTracking();
+            students = students.AsNoTracking();
         }
 
-        return await query.FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
+        var user = await users.FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
+        if (user is null)
+        {
+            return null;
+        }
+
+        user.TeacherProfile = await teachers.FirstOrDefaultAsync(profile => profile.UserId == userId, cancellationToken);
+        user.StudentProfile = await students.FirstOrDefaultAsync(profile => profile.UserId == userId, cancellationToken);
+        return user;
     }
 
     public async Task<TeacherProfile?> GetTeacherProfileByUserIdAsync(
@@ -240,14 +251,9 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         return (users, totalCount);
     }
 
-    public async Task<User?> GetForAdminUpdateAsync(Guid userId, CancellationToken cancellationToken = default)
-    {
-        return await context.Users
-            .Include(u => u.Role)
-            .Include(u => u.TeacherProfile)
-            .Include(u => u.StudentProfile)
-            .FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
-    }
+    // Reuses the per-profile loading above: a one-to-one Include returns no profile under the soft-delete filter.
+    public Task<User?> GetForAdminUpdateAsync(Guid userId, CancellationToken cancellationToken = default)
+        => GetByIdWithProfilesAsync(userId, asNoTracking: false, cancellationToken);
 
     public async Task<bool> UpdateUserStatusAsync(
         Guid userId,

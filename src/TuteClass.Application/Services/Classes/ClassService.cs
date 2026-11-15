@@ -1321,7 +1321,8 @@ public sealed class ClassService(
             AverageScore: fields?.AverageScore,
             AcademicLevel: fields?.AcademicLevel,
             AttentionReasons: fields?.AttentionReasons ?? [],
-            HasNote: fields?.HasNote ?? false);
+            HasNote: fields?.HasNote ?? false,
+            Phone: user.Phone);
     }
 
     private static ClassJoinRequestItemDto MapJoinRequestItem(ClassStudent enrollment)
