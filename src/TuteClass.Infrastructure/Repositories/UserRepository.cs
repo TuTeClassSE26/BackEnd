@@ -65,8 +65,9 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         CancellationToken cancellationToken = default)
     {
         IQueryable<User> query = context.Users
-            .AsNoTracking()
-            .Include(u => u.Role);
+            .Include(u => u.Role)
+            .Include(u => u.TeacherProfile)
+            .Include(u => u.StudentProfile);
 
         if (asNoTracking)
         {
