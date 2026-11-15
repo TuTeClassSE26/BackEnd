@@ -22,7 +22,8 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
     IOptions<ObjectStorageOptions> storageOptions, IOptions<StemVisualOptions> options,
     ICurrentUser currentUser, IUserRepository users, ILogger<StemVisualService> logger,
     FluentValidation.IValidator<VisualRegenerateInput>? regenerateValidator = null,
-    FluentValidation.IValidator<VisualSelectionInput>? selectionValidator = null) : IStemVisualService
+    FluentValidation.IValidator<VisualSelectionInput>? selectionValidator = null,
+    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null) : IStemVisualService
 {
     private StemVisualOptions Config => options.Value;
     private static readonly Regex Sha = new("^[0-9a-f]{64}$", RegexOptions.CultureInvariant);
@@ -62,7 +63,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                 if (Config.Enabled)
                 {
                     ProducerReady();
-                    await ReserveAsync(identity, revision, $"initial:{job.JobId}:{sequence}", null, ct,
+                    await ReserveAsync(job.TeacherId, identity, revision, $"initial:{job.JobId}:{sequence}", null, ct,
                         InitialPolicy(raw[index]));
                 }
             }
@@ -160,7 +161,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         foreach (var candidate in candidates) candidate.Status = StemVisualStatus.Stale;
     }
 
-    private async Task<VisualOperation> ReserveAsync(ReviewQuestionIdentity identity, ReviewQuestionRevision revision,
+    private async Task<VisualOperation> ReserveAsync(Guid teacherId, ReviewQuestionIdentity identity, ReviewQuestionRevision revision,
         string key, SourceVisualIdentity? source, CancellationToken ct, string? policyOverride = null)
     {
         ProducerReady();
@@ -186,7 +187,15 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             Necessity = policy == "required" ? "required" : null,
             DeadlineAt = DateTime.UtcNow.AddMinutes(Config.DeadlineMinutes) };
         Touch(identity);
-        var request = new VisualGenerateRequest { MessageId = Guid.NewGuid(), JobId = operation.VisualJobId,
+        var messageId = Guid.NewGuid();
+        if (aiCredits is not null)
+        {
+            // Runs inside the caller's transaction, so the hold commits or rolls back with the operation.
+            // Initial visuals are part of a generation the teacher already started: never block them.
+            await aiCredits.ReserveAsync(teacherId, TuteClass.Application.Services.AiCredits.AiFeatures.StemVisual, 0,
+                messageId, allowOverdraft: key.StartsWith("initial:", StringComparison.Ordinal), ct);
+        }
+        var request = new VisualGenerateRequest { MessageId = messageId, JobId = operation.VisualJobId,
             RequestedAt = DateTime.UtcNow, OperationId = operation.OperationId, AssignmentJobId = operation.AssignmentJobId,
             SourceSequence = operation.SourceSequence, QuestionId = operation.QuestionId, QuestionVersion = operation.QuestionVersion,
             QuestionSnapshotHash = operation.SnapshotHash, SnapshotHashProfile = operation.HashProfile,
@@ -517,7 +526,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             throw new BadRequestException("idempotencyKey không hợp lệ.");
         await using var tx = await unitOfWork.BeginTransactionAsync(ct);
         var (identity, revision, job) = await ConfirmQuestionCoreAsync(jobId, questionId, input, ct);
-        var operation = await ReserveAsync(identity, revision, idempotencyKey, null, ct, "required");
+        var operation = await ReserveAsync(job.TeacherId, identity, revision, idempotencyKey, null, ct, "required");
         TouchJob(job);
         await unitOfWork.SaveChangesAsync(ct);
         await tx.CommitAsync(ct);
@@ -675,7 +684,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             if (!await repository.HasSourceOperationAsync(identity.CurrentVersion, questionId, sourceId, sourceVersion, ct)) throw Conflict("Source visual precondition không khớp.");
             source = new(sourceId, sourceVersion);
         }
-        var op = await ReserveAsync(identity, revision, input.IdempotencyKey, source, ct, "required");
+        var op = await ReserveAsync(job.TeacherId, identity, revision, input.IdempotencyKey, source, ct, "required");
         TouchJob(job);
         await unitOfWork.SaveChangesAsync(ct);
         await tx.CommitAsync(ct);

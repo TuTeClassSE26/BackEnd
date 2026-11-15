@@ -311,6 +311,25 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
 
     public void ClearTrackedChanges() => ChangeTracker.Clear();
 
+    public async Task ExecuteInLockingTransactionAsync(
+        Func<CancellationToken, Task> operation,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(operation);
+
+        if (Database.CurrentTransaction is not null || !Database.IsRelational())
+        {
+            await operation(cancellationToken);
+            return;
+        }
+
+        await using var transaction = await Database.BeginTransactionAsync(
+            IsolationLevel.ReadCommitted,
+            cancellationToken);
+        await operation(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+    }
+
     private void RefreshConcurrencyTokens()
     {
         foreach (var entry in ChangeTracker.Entries<Assignment>().Where(e => e.State == EntityState.Modified))

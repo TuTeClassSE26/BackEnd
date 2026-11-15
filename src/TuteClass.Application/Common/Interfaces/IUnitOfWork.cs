@@ -20,4 +20,12 @@ public interface IUnitOfWork
     Task ExecuteInTransactionAsync(
         Func<CancellationToken, Task> operation,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Runs <paramref name="operation"/> in a read-committed transaction, or inside the caller's
+    /// transaction when one is already open. Use with explicit row locks (SELECT ... FOR UPDATE).
+    /// </summary>
+    Task ExecuteInLockingTransactionAsync(
+        Func<CancellationToken, Task> operation,
+        CancellationToken cancellationToken = default);
 }

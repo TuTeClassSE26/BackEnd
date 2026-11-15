@@ -14,6 +14,7 @@ using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
+using TuteClass.Application.Services.AiCredits;
 
 namespace TuteClass.Application.Services.EssayGrading;
 
@@ -42,7 +43,8 @@ public sealed partial class EssayGradingService(
     IValidator<BatchRubricGenerateInput>? batchRubricGenerateInputValidator = null,
     IValidator<UpdateTeacherReferenceInput>? updateTeacherReferenceInputValidator = null,
     IValidator<ApproveTeacherReferenceInput>? approveTeacherReferenceInputValidator = null,
-    IValidator<ReferenceVersionInput>? referenceVersionInputValidator = null) : IEssayGradingService
+    IValidator<ReferenceVersionInput>? referenceVersionInputValidator = null,
+    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null) : IEssayGradingService
 {
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -52,7 +54,10 @@ public sealed partial class EssayGradingService(
         WriteIndented = false
     };
 
-    public async Task<RubricDto> GenerateRubricAsync(GenerateRubricInput input, CancellationToken cancellationToken = default)
+    public Task<RubricDto> GenerateRubricAsync(GenerateRubricInput input, CancellationToken cancellationToken = default)
+        => RunChargedAsync(AiFeatures.RubricGenerate, 0, ct => GenerateRubricCoreAsync(input, ct), cancellationToken);
+
+    private async Task<RubricDto> GenerateRubricCoreAsync(GenerateRubricInput input, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(input);
         await (generateRubricInputValidator ?? new GenerateRubricValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
@@ -316,7 +321,10 @@ public sealed partial class EssayGradingService(
         return ParseRubric(rawRubricJson);
     }
 
-    public async Task<ConfirmRubricResultDto> ConfirmAndRegradeAsync(ConfirmRubricInput input, CancellationToken cancellationToken = default)
+    public Task<ConfirmRubricResultDto> ConfirmAndRegradeAsync(ConfirmRubricInput input, CancellationToken cancellationToken = default)
+        => RunChargedAsync(AiFeatures.OfficialRubricIngest, 0, ct => ConfirmAndRegradeCoreAsync(input, ct), cancellationToken);
+
+    private async Task<ConfirmRubricResultDto> ConfirmAndRegradeCoreAsync(ConfirmRubricInput input, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(input);
         await (confirmRubricInputValidator ?? new ConfirmRubricValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
@@ -398,7 +406,10 @@ public sealed partial class EssayGradingService(
                 : "Barem đã được chốt chính thức thành công.");
     }
 
-    public async Task<OcrProcessResultDto> ProcessOcrAsync(OcrProcessInput input, CancellationToken cancellationToken = default)
+    public Task<OcrProcessResultDto> ProcessOcrAsync(OcrProcessInput input, CancellationToken cancellationToken = default)
+        => RunChargedAsync(AiFeatures.EssayOcr, 0, ct => ProcessOcrCoreAsync(input, ct), cancellationToken);
+
+    private async Task<OcrProcessResultDto> ProcessOcrCoreAsync(OcrProcessInput input, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(input);
         await (ocrProcessInputValidator ?? new OcrProcessValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
@@ -564,9 +575,14 @@ public sealed partial class EssayGradingService(
             SubmittedAt: DateTime.UtcNow);
     }
 
-    public async Task<SingleQuestionEvaluationResultDto> EvaluateSingleQuestionAsync(
+    public Task<SingleQuestionEvaluationResultDto> EvaluateSingleQuestionAsync(
         EvaluateSingleQuestionInput input,
         CancellationToken cancellationToken = default)
+        => RunChargedAsync(AiFeatures.EssayQuestionGrading, 1, ct => EvaluateSingleQuestionCoreAsync(input, ct), cancellationToken);
+
+    private async Task<SingleQuestionEvaluationResultDto> EvaluateSingleQuestionCoreAsync(
+        EvaluateSingleQuestionInput input,
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(input);
         await (evaluateSingleQuestionInputValidator ?? new EvaluateSingleQuestionValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
@@ -857,7 +873,10 @@ public sealed partial class EssayGradingService(
             OverallFeedback: evalResult?.OverallFeedback);
     }
 
-    public async Task<SubmissionEvaluationResultDto> GradeSubmissionAsync(GradeSubmissionInput input, CancellationToken cancellationToken = default)
+    public Task<SubmissionEvaluationResultDto> GradeSubmissionAsync(GradeSubmissionInput input, CancellationToken cancellationToken = default)
+        => RunChargedAsync(AiFeatures.EssayQuestionGrading, 0, ct => GradeSubmissionCoreAsync(input, ct), cancellationToken);
+
+    private async Task<SubmissionEvaluationResultDto> GradeSubmissionCoreAsync(GradeSubmissionInput input, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(input);
         await (gradeSubmissionInputValidator ?? new GradeSubmissionValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
@@ -1285,9 +1304,13 @@ public sealed partial class EssayGradingService(
             }).ToList()
         };
 
+        var outboxId = Guid.NewGuid();
+        await using var creditHold = await HoldAiCreditsAsync(
+            AiFeatures.RubricBatchGenerate, questionsToProcess.Count, outboxId, cancellationToken);
+
         var outboxMessage = new OutboxMessage
         {
-            Id = Guid.NewGuid(),
+            Id = outboxId,
             EventType = "RubricBatchGenerateRequested",
             AggregateId = (parsedJobId ?? parsedAssignmentId ?? batchJobId).ToString(),
             Payload = JsonSerializer.Serialize(payloadObj, JsonOptions),
@@ -1301,6 +1324,7 @@ public sealed partial class EssayGradingService(
         }, cancellationToken);
         await outboxRepository.AddAsync(outboxMessage, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        creditHold.Keep();
 
         logger.LogInformation(
             "Enqueued {Count} rubric generation messages for BatchJobId={BatchJobId}, JobId={JobId}, AssignmentId={AssignmentId}",

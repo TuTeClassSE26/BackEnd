@@ -44,6 +44,7 @@ public sealed class SubscriptionPaymentService(IServicePlanRepository plans, ISu
                     TeacherId = teacherId, ServicePlanId = plan.ServicePlanId, RequestId = input.RequestId,
                     OrderCode = await orders.NextOrderCodeAsync(ct), PlanCode = plan.Code,
                     AmountVnd = plan.PriceVnd, DurationMonths = plan.DurationMonths, AllowsAi = plan.AllowsAi,
+                    AiCredits = plan.AiCreditQuota,
                     ExpiresAt = clock.UtcNow.AddMinutes(15)
                 };
                 orders.Add(order);

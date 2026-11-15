@@ -83,9 +83,13 @@ public sealed partial class AssignmentService
             input.Content,
             (input.Choices ?? []).Select(choice => choice.Content).Append(explanation));
 
+        var editId = Guid.NewGuid();
+        await using var creditHold = await HoldAiCreditsAsync(
+            teacher.TeacherId, TuteClass.Application.Services.AiCredits.AiFeatures.QuestionEdit, 0, editId, cancellationToken);
+
         var edit = new ExamImportQuestionAiEdit
         {
-            EditId = Guid.NewGuid(),
+            EditId = editId,
             JobId = jobId,
             QuestionId = questionId,
             Prompt = prompt,
@@ -115,6 +119,7 @@ public sealed partial class AssignmentService
         await examImportJobRepository.AddQuestionAiEditAsync(edit, cancellationToken);
         await outboxRepository.AddAsync(outboxMessage, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        creditHold.Keep();
 
         logger.LogInformation(
             "Queued question AI edit EditId={EditId} JobId={JobId} QuestionId={QuestionId} ImageKeyCount={ImageKeyCount}",

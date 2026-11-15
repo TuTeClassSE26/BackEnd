@@ -27,13 +27,13 @@ public sealed class TeacherSubscriptionSeeder(ILogger<TeacherSubscriptionSeeder>
             return;
         }
 
-        var planId = await db.Set<ServicePlan>()
+        var plan = await db.Set<ServicePlan>()
             .IgnoreQueryFilters()
             .Where(p => p.Code == ServicePlanCode.Monthly && !p.IsDeleted)
-            .Select(p => (Guid?)p.ServicePlanId)
+            .Select(p => new { p.ServicePlanId, p.AiCreditQuota })
             .FirstOrDefaultAsync(cancellationToken);
 
-        if (planId is null)
+        if (plan is null)
         {
             logger.LogWarning("TeacherSubscriptionSeeder: Monthly plan missing. Skipping.");
             return;
@@ -69,7 +69,7 @@ public sealed class TeacherSubscriptionSeeder(ILogger<TeacherSubscriptionSeeder>
             return;
         }
 
-        await EnsurePaidOrderAsync(db, planId.Value, now, cancellationToken);
+        await EnsurePaidOrderAsync(db, plan.ServicePlanId, plan.AiCreditQuota, now, cancellationToken);
 
         var endsAt = now.AddMonths(1);
         if (subscription is null)
@@ -83,6 +83,7 @@ public sealed class TeacherSubscriptionSeeder(ILogger<TeacherSubscriptionSeeder>
                 AllowsAi = true,
                 StartsAt = now,
                 EndsAt = endsAt,
+                AiCreditLimit = plan.AiCreditQuota,
                 CreatedAt = now,
                 IsDeleted = false
             });
@@ -96,6 +97,10 @@ public sealed class TeacherSubscriptionSeeder(ILogger<TeacherSubscriptionSeeder>
             subscription.AllowsAi = true;
             subscription.StartsAt = now;
             subscription.EndsAt = endsAt;
+            // A renewed seed period starts a fresh credit cycle, like a purchased one.
+            subscription.AiCreditLimit = plan.AiCreditQuota;
+            subscription.AiCreditsUsed = 0;
+            subscription.AiCreditsReserved = 0;
             subscription.IsDeleted = false;
             subscription.DeletedAt = null;
             subscription.DeletedByUserId = null;
@@ -109,6 +114,7 @@ public sealed class TeacherSubscriptionSeeder(ILogger<TeacherSubscriptionSeeder>
     private static async Task EnsurePaidOrderAsync(
         ApplicationDbContext db,
         Guid planId,
+        int aiCredits,
         DateTime now,
         CancellationToken cancellationToken)
     {
@@ -131,6 +137,7 @@ public sealed class TeacherSubscriptionSeeder(ILogger<TeacherSubscriptionSeeder>
                 AmountVnd = SeedConstants.SeedTeacherMonthlyAmountVnd,
                 DurationMonths = 1,
                 AllowsAi = true,
+                AiCredits = aiCredits,
                 Status = SubscriptionOrderStatus.Paid,
                 ExpiresAt = now,
                 PaidAt = now,

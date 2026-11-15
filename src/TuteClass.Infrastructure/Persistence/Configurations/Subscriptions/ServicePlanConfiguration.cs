@@ -9,6 +9,7 @@ public sealed class ServicePlanConfiguration : IEntityTypeConfiguration<ServiceP
     public void Configure(EntityTypeBuilder<ServicePlan> b)
     {
         b.ToTable("ServicePlans", t => t.HasCheckConstraint("CK_ServicePlans_Values", "\"PriceVnd\" >= 0 AND ((\"Code\" = 'Free' AND \"DurationMonths\" = 0 AND NOT \"AllowsAi\" AND \"PriceVnd\" = 0) OR (\"Code\" = 'Monthly' AND \"DurationMonths\" = 1 AND \"AllowsAi\") OR (\"Code\" = 'Yearly' AND \"DurationMonths\" = 12 AND \"AllowsAi\")) AND (NOT \"IsAvailable\" OR \"Code\" = 'Free' OR \"PriceVnd\" > 0)"));
+        b.ToTable(t => t.HasCheckConstraint("CK_ServicePlans_AiCreditQuota", "\"AiCreditQuota\" >= 0"));
         b.HasKey(x => x.ServicePlanId);
         b.Property(x => x.Code).HasConversion<string>().HasMaxLength(16);
         b.Property(x => x.Name).HasMaxLength(100).IsRequired();

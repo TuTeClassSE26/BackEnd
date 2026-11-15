@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using TuteClass.Application.Common.Exceptions;
+using TuteClass.Application.Services.AiCredits;
 using TuteClass.Application.Services.Assignments.Helpers;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
@@ -139,6 +140,10 @@ public sealed partial class AssignmentService
             throw new ServiceUnavailableException("Hệ thống lưu trữ tệp chưa được cấu hình.");
         }
 
+        var outboxId = Guid.NewGuid();
+        await using var creditHold = await HoldAiCreditsAsync(
+            teacherProfile.TeacherId, AiFeatures.AssignmentGenerate, plan.QuestionCount, outboxId, cancellationToken);
+
         var jobId = Guid.NewGuid();
         var job = new ExamImportJob
         {
@@ -172,7 +177,6 @@ public sealed partial class AssignmentService
         await examImportJobRepository.AddAsync(job, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        var outboxId = Guid.NewGuid();
         var aiCommand = new AssignmentGenerateAiCommand(
             SchemaVersion: AssignmentGenerateAiContract.SchemaVersion,
             MessageId: outboxId,
@@ -210,6 +214,7 @@ public sealed partial class AssignmentService
         };
 
         await CommitReadyJobAndOutboxAsync(job, outboxMessage, cancellationToken);
+        creditHold.Keep();
 
         logger.LogInformation(
             "AI assignment generation job queued: JobId={JobId}, OutboxId={OutboxId}, Mcq={Mcq}, Essay={Essay}",

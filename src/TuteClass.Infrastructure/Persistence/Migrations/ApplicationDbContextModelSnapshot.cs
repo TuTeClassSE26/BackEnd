@@ -113,6 +113,77 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.ToTable("AIUsageLimits", (string)null);
                 });
 
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.AiCreditReservation", b =>
+                {
+                    b.Property<Guid>("ReservationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("ChargedCredits")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal?>("CostUsd")
+                        .HasPrecision(12, 6)
+                        .HasColumnType("numeric(12,6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("EstimatedCredits")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Feature")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("InputTokens")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("OutputTokens")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("ReferenceId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RequestedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TeacherSubscriptionId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("ReservationId");
+
+                    b.HasIndex("ReferenceId")
+                        .IsUnique()
+                        .HasFilter("\"ReferenceId\" IS NOT NULL");
+
+                    b.HasIndex("TeacherSubscriptionId");
+
+                    b.HasIndex("Status", "ExpiresAt");
+
+                    b.HasIndex("TeacherId", "CreatedAt");
+
+                    b.ToTable("AiCreditReservations", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AiCreditReservations_Credits", "\"EstimatedCredits\" > 0 AND (\"ChargedCredits\" IS NULL OR \"ChargedCredits\" >= 0)");
+                        });
+                });
+
             modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunk", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4880,6 +4951,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int>("AiCreditQuota")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("AllowsAi")
                         .HasColumnType("boolean");
 
@@ -4930,6 +5004,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.ToTable("ServicePlans", null, t =>
                         {
+                            t.HasCheckConstraint("CK_ServicePlans_AiCreditQuota", "\"AiCreditQuota\" >= 0");
+
                             t.HasCheckConstraint("CK_ServicePlans_Values", "\"PriceVnd\" >= 0 AND ((\"Code\" = 'Free' AND \"DurationMonths\" = 0 AND NOT \"AllowsAi\" AND \"PriceVnd\" = 0) OR (\"Code\" = 'Monthly' AND \"DurationMonths\" = 1 AND \"AllowsAi\") OR (\"Code\" = 'Yearly' AND \"DurationMonths\" = 12 AND \"AllowsAi\")) AND (NOT \"IsAvailable\" OR \"Code\" = 'Free' OR \"PriceVnd\" > 0)");
                         });
                 });
@@ -4939,6 +5015,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("SubscriptionOrderId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<int>("AiCredits")
+                        .HasColumnType("integer");
 
                     b.Property<bool>("AllowsAi")
                         .HasColumnType("boolean");
@@ -5024,6 +5103,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.ToTable("SubscriptionOrders", null, t =>
                         {
+                            t.HasCheckConstraint("CK_SubscriptionOrders_AiCredits", "\"AiCredits\" >= 0");
+
                             t.HasCheckConstraint("CK_SubscriptionOrders_Values", "\"AmountVnd\" > 0 AND \"DurationMonths\" IN (1, 12)");
                         });
                 });
@@ -5084,6 +5165,15 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int>("AiCreditLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("AiCreditsReserved")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("AiCreditsUsed")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("AllowsAi")
                         .HasColumnType("boolean");
 
@@ -5129,6 +5219,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
 
                     b.ToTable("TeacherSubscriptions", null, t =>
                         {
+                            t.HasCheckConstraint("CK_TeacherSubscriptions_AiCredits", "\"AiCreditLimit\" >= 0 AND \"AiCreditsUsed\" >= 0 AND \"AiCreditsReserved\" >= 0");
+
                             t.HasCheckConstraint("CK_TeacherSubscriptions_Period", "\"EndsAt\" > \"StartsAt\"");
                         });
                 });
@@ -5808,6 +5900,21 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.Ai.AiCreditReservation", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", null)
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Subscriptions.TeacherSubscription", null)
+                        .WithMany()
+                        .HasForeignKey("TeacherSubscriptionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Ai.KnowledgeChunkEmbedding", b =>

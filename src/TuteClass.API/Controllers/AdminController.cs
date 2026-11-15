@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.Application.Services.Admin;
 using TuteClass.Application.Services.Admin.Models;
+using TuteClass.Application.Services.AiCredits;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.API.Controllers;
@@ -95,6 +96,24 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
         return NoContent();
     }
 
+    [HttpGet("users/{userId:guid}/ai-credits")]
+    [ProducesResponseType(typeof(AiCreditBalanceDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> GetTeacherAiCredits(
+        Guid userId, [FromServices] IAiCreditService credits, CancellationToken cancellationToken)
+        => await credits.GetBalanceForUserAsync(userId, cancellationToken) is { } balance ? Ok(balance) : NoContent();
+
+    [HttpPut("users/{userId:guid}/ai-credits")]
+    [ProducesResponseType(typeof(AiCreditBalanceDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> SetTeacherAiCredits(
+        Guid userId,
+        [FromBody] SetAiCreditLimitRequest request,
+        [FromServices] IAiCreditService credits,
+        CancellationToken cancellationToken)
+        => Ok(await credits.SetLimitForUserAsync(userId, request.Limit, cancellationToken));
+
     [HttpGet("classes")]
     [ProducesResponseType(typeof(AdminPagedResult<AdminClassDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetClasses(
@@ -173,4 +192,5 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
 public sealed record UpdateUserStatusRequest(string Status);
 public sealed record AdminResetPasswordRequest(string NewPassword);
 public sealed record UpdateClassStatusRequest(string Status);
+public sealed record SetAiCreditLimitRequest(int Limit);
 

@@ -10,6 +10,7 @@ using TuteClass.Application.Services.Assignments.Models.AiContracts;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
+using TuteClass.Application.Services.AiCredits;
 
 namespace TuteClass.Application.Services.Assignments;
 
@@ -53,7 +54,7 @@ public sealed partial class AssignmentService
         }
 
         var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == questionId);
-        var answerText = await ResolveEssayGradingTextAsync(studentAnswer, cancellationToken);
+        var answerText = await ResolveEssayGradingTextChargedAsync(studentAnswer, teacher.TeacherId, cancellationToken);
 
         var requestPayload = new SingleQuestionGradingRequest(
             SubmissionId: attempt.AttemptId.ToString(),
@@ -64,7 +65,9 @@ public sealed partial class AssignmentService
             StudentSteps: string.IsNullOrWhiteSpace(answerText) ? null : [answerText],
             ReferenceMethod: EssayRubricInput.Build(question.Rubric, attempt.AssignmentId, question.QuestionId).ReferenceMethod);
 
-        var aiResponse = await essayGradingAiClient.EvaluateSingleQuestionAsync(requestPayload, cancellationToken);
+        var aiResponse = await RunWithAiCreditsAsync(
+            teacher.TeacherId, AiFeatures.EssayQuestionGrading, 1,
+            ct => essayGradingAiClient.EvaluateSingleQuestionAsync(requestPayload, ct), cancellationToken);
         var result = aiResponse.Result;
 
         // Chuẩn hoá điểm gợi ý nếu AI trả về theo thang 10 hoặc vượt quá thang điểm thực tế của câu hỏi
@@ -160,7 +163,7 @@ public sealed partial class AssignmentService
         foreach (var q in essayQuestions)
         {
             var ans = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == q.QuestionId);
-            var text = await ResolveEssayGradingTextAsync(ans, cancellationToken);
+            var text = await ResolveEssayGradingTextChargedAsync(ans, teacher.TeacherId, cancellationToken);
             questionItems.Add(new SubmissionQuestionGradingItem(
                 SubmissionId: attempt.AttemptId.ToString(),
                 QuestionId: q.QuestionId.ToString(),
@@ -175,7 +178,9 @@ public sealed partial class AssignmentService
             SubmissionId: attempt.AttemptId.ToString(),
             Questions: questionItems);
 
-        var aiResponse = await essayGradingAiClient.EvaluateSubmissionQuestionsAsync(requestPayload, cancellationToken);
+        var aiResponse = await RunWithAiCreditsAsync(
+            teacher.TeacherId, AiFeatures.EssayQuestionGrading, questionItems.Count,
+            ct => essayGradingAiClient.EvaluateSubmissionQuestionsAsync(requestPayload, ct), cancellationToken);
 
         var resultDtos = new List<SingleQuestionAiEvaluationResultDto>();
         var now = DateTime.UtcNow;
@@ -292,6 +297,19 @@ public sealed partial class AssignmentService
             return new BatchClassAiGradingResultDto(assignmentId, 0, 0) { TrackingJobId = trackingJobId };
         }
 
+        // Hold credits for every submission job up front: holds commit immediately, so they must not
+        // interleave with the outbox rows added below. Each job settles from its own terminal event.
+        await using var creditHolds = new AiCreditHoldGroup();
+        var outboxIds = new Dictionary<Guid, Guid>();
+        foreach (var attempt in targetAttempts)
+        {
+            var outboxId = Guid.NewGuid();
+            outboxIds[attempt.AttemptId] = outboxId;
+            creditHolds.Add(await HoldAiCreditsAsync(
+                teacher.TeacherId, AiFeatures.EssayGrading, essayQuestions.Count, outboxId, cancellationToken));
+        }
+
+        using var ocrUsage = AiUsageScope.Begin();
         var now = DateTime.UtcNow;
         var totalMessages = 0;
         var totalEssayQuestionsQueued = 0;
@@ -344,7 +362,7 @@ public sealed partial class AssignmentService
 
             var outboxMessage = new OutboxMessage
             {
-                Id = Guid.NewGuid(),
+                Id = outboxIds[attempt.AttemptId],
                 EventType = "EssayGradingRequested",
                 AggregateId = attempt.AttemptId.ToString(),
                 Payload = EssayGradingAiContract.Serialize(queueMessage),
@@ -368,6 +386,10 @@ public sealed partial class AssignmentService
             foreach (var attemptId in expected.Keys) EssayBatchJobTracker.Record(trackingJobId, attemptId, [], failed: true);
             throw;
         }
+
+        creditHolds.KeepAll();
+        ocrUsage.Dispose();
+        await ChargeCapturedAiUsageAsync(teacher.TeacherId, AiFeatures.EssayOcr, ocrUsage);
 
         logger.LogInformation(
             "Batch class AI grading requested for AssignmentId={AssignmentId}, Submissions={SubmissionCount}, Messages={MessageCount}, TotalEssayQueued={EssayQuestionCount}",

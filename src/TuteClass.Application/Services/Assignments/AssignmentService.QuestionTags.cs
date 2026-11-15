@@ -85,7 +85,10 @@ public sealed partial class AssignmentService
         QuestionTaggingResult tagged;
         try
         {
+            // Follow-up of an import the teacher already paid to start: charge the usage, never block it.
+            using var usage = TuteClass.Application.Services.AiCredits.AiUsageScope.Begin();
             tagged = await questionTagger.TagAsync(new QuestionTaggingRequest(catalog, stems), cancellationToken);
+            await ChargeCapturedAiUsageAsync(job.TeacherId, TuteClass.Application.Services.AiCredits.AiFeatures.ExamImport, usage);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
