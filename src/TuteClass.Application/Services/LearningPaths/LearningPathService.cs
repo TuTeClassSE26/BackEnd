@@ -84,6 +84,31 @@ public sealed partial class LearningPathService(
             signals.Profile.AverageScoreOn10, signals.Profile.GradedAssignmentCount, result);
     }
 
+    public async Task<IReadOnlyList<LearningPathTrackingDto>> ListForTeacherAsync(
+        Guid? classId, string? status, CancellationToken cancellationToken = default)
+    {
+        var teacherId = await RequireTeacherIdAsync(cancellationToken);
+        string[]? statuses = null;
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            var normalized = status.Trim().ToUpperInvariant();
+            if (normalized is not (LearningPathStatuses.Draft or LearningPathStatuses.Published
+                or LearningPathStatuses.Completed or LearningPathStatuses.Archived))
+                throw new BadRequestException("Trạng thái lộ trình không hợp lệ.");
+            statuses = [normalized];
+        }
+
+        var paths = await learningPathRepository.ListForTeacherAsync(teacherId, classId, statuses, cancellationToken);
+        if (paths.Count == 0)
+            return [];
+        var names = await learningPathRepository.GetDisplayNamesAsync(
+            paths.Select(p => p.ClassId).Distinct().ToList(),
+            paths.Select(p => p.StudentId).Distinct().ToList(),
+            cancellationToken);
+        var today = VietnamToday();
+        return paths.Select(p => LearningPathMapping.ToTracking(p, names, today)).ToList();
+    }
+
     public async Task<LearningPathDetailDto> CreateAsync(
         Guid classId, Guid studentId, CreateLearningPathInput input, CancellationToken cancellationToken = default)
     {
