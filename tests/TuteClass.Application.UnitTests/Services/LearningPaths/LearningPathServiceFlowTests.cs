@@ -406,6 +406,70 @@ public sealed class LearningPathServiceFlowTests
     }
 
     [Fact]
+    public async Task Teacher_list_tracks_position_lag_and_names()
+    {
+        using (var db = Db())
+        {
+            db.Add(new ClassEntity { ClassId = _classId, TeacherId = _teacherId, SubjectId = _subjectId, ClassName = "10A1", GradeLevel = "Grade10" });
+            db.Add(new StudentProfile
+            {
+                StudentId = _studentId, UserId = _studentUserId,
+                User = new User { UserId = _studentUserId, FullName = "Nguyễn Văn Khang", Email = "khang@example.test" }
+            });
+            db.SaveChanges();
+        }
+
+        var draft = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false)));
+        var running = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input()));
+        await AsTeacher(s => s.PublishAsync(running.Summary.LearningPathId));
+        var mine = await AsStudent(s => s.GetMineAsync(running.Summary.LearningPathId));
+        var preId = Next(mine).ActivityId;
+        await AsStudent(s => s.SubmitActivityAsync(preId, Answer(preId, _ => true)));
+
+        var rows = await AsTeacher(s => s.ListForTeacherAsync(null, null));
+        rows.Should().HaveCount(2);
+        rows.Should().OnlyContain(r => r.ClassName == "10A1" && r.StudentName == "Nguyễn Văn Khang");
+
+        var row = rows.Single(r => r.Summary.LearningPathId == running.Summary.LearningPathId);
+        row.Summary.CompletedActivities.Should().Be(1);
+        row.CompletedStages.Should().Be(1, "the pre-test stage is done");
+        row.TotalStages.Should().Be(running.Stages.Count);
+        var detail = await AsTeacher(s => s.GetForTeacherAsync(running.Summary.LearningPathId));
+        row.CurrentActivityId.Should().Be(Next(detail).ActivityId);
+        row.CurrentStageTitle.Should().NotBeNullOrEmpty();
+        row.AverageScorePercent.Should().Be(100m);
+        row.LastActivityAt.Should().NotBeNull();
+
+        var draftRow = rows.Single(r => r.Summary.LearningPathId == draft.Summary.LearningPathId);
+        draftRow.CurrentActivityId.Should().BeNull();
+        draftRow.BehindActivities.Should().Be(0);
+        draftRow.NeedsAttention.Should().BeFalse();
+
+        (await AsTeacher(s => s.ListForTeacherAsync(_classId, "draft"))).Should().ContainSingle()
+            .Which.Summary.LearningPathId.Should().Be(draft.Summary.LearningPathId);
+        (await AsTeacher(s => s.ListForTeacherAsync(Guid.NewGuid(), null))).Should().BeEmpty();
+        await FluentActions.Awaiting(() => AsTeacher(s => s.ListForTeacherAsync(null, "nope"))).Should().ThrowAsync<BadRequestException>();
+
+        _actingUserId = _otherTeacherUserId;
+        var (other, otherDb) = Service();
+        await using (otherDb)
+            (await other.ListForTeacherAsync(null, null)).Should().BeEmpty();
+
+        // Schedule lag is measured against "today": before the start nothing is due, after the end everything is.
+        using var read = Db();
+        var tree = await new LearningPathRepository(read).GetTreeAsync(running.Summary.LearningPathId);
+        var names = new LearningPathDisplayNames(new Dictionary<Guid, string>(), new Dictionary<Guid, (string, string?)>());
+        var before = LearningPathMapping.ToTracking(tree!, names, Monday.AddDays(-1));
+        before.ExpectedActivities.Should().Be(0);
+        before.NeedsAttention.Should().BeFalse();
+        before.StudentName.Should().Be("Học sinh");
+        var after = LearningPathMapping.ToTracking(tree!, names, Monday.AddDays(60));
+        after.ExpectedActivities.Should().Be(row.Summary.TotalActivities);
+        after.BehindActivities.Should().Be(row.Summary.TotalActivities - 1);
+        after.NeedsAttention.Should().BeTrue();
+    }
+
+    [Fact]
     public async Task Access_rules_are_enforced()
     {
         var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input()));

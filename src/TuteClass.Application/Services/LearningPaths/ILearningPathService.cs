@@ -20,6 +20,13 @@ public interface ILearningPathService
     Task<IReadOnlyList<LearningPathSummaryDto>> ListForStudentAsync(
         Guid classId, Guid studentId, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Every path of the current teacher (optionally one class / one status) with the student's current position,
+    /// schedule lag and failed checkpoints — the "Quản lý lộ trình" page.
+    /// </summary>
+    Task<IReadOnlyList<LearningPathTrackingDto>> ListForTeacherAsync(
+        Guid? classId, string? status, CancellationToken cancellationToken = default);
+
     Task<LearningPathDetailDto> GetForTeacherAsync(Guid learningPathId, CancellationToken cancellationToken = default);
 
     /// <summary>Best effort: replaces curriculum flashcards and session texts with AI content (untouched activities only).</summary>

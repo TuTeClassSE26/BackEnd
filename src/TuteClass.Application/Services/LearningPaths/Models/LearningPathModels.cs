@@ -215,3 +215,34 @@ public sealed record LearningPathReportDto(
     bool ComparableDifficulty,
     string Note,
     IReadOnlyList<StageImprovementDto> Stages);
+
+/// <summary>Class and student names for the teacher's path list (one lookup for the whole page).</summary>
+public sealed record LearningPathDisplayNames(
+    IReadOnlyDictionary<Guid, string> ClassNames,
+    IReadOnlyDictionary<Guid, (string FullName, string? AvatarUrl)> Students);
+
+/// <summary>
+/// One row of the teacher's "Quản lý lộ trình" page: the summary plus where the student is now and whether they
+/// fell behind the schedule.
+/// </summary>
+public sealed record LearningPathTrackingDto(
+    LearningPathSummaryDto Summary,
+    string ClassName,
+    string StudentName,
+    string? StudentAvatarUrl,
+    int CompletedStages,
+    int TotalStages,
+    string? CurrentStageTitle,
+    Guid? CurrentActivityId,
+    string? CurrentActivityTitle,
+    string? CurrentActivityKind,
+    DateOnly? CurrentSessionDate,
+    /// <summary>Activities of sessions scheduled up to today (what the student should have finished by now).</summary>
+    int ExpectedActivities,
+    /// <summary>ExpectedActivities − finished, never negative. Always 0 for drafts and finished paths.</summary>
+    int BehindActivities,
+    int FailedCheckpoints,
+    /// <summary>Mean best score of attempted graded activities; null when nothing was attempted.</summary>
+    decimal? AverageScorePercent,
+    DateTime? LastActivityAt,
+    bool NeedsAttention);
