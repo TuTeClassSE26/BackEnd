@@ -44,6 +44,18 @@ public interface ILearningPathService
     Task<LearningPathDetailDto> ReplaceQuestionsAsync(
         Guid activityId, IReadOnlyList<Guid>? questionIds, bool refill, CancellationToken cancellationToken = default);
 
+    /// <summary>Bank questions that fit the activity, with the level blueprint and flags (already used / seen).</summary>
+    Task<ActivityBankDto> GetActivityBankAsync(Guid activityId, CancellationToken cancellationToken = default);
+
+    Task<LearningPathDetailDto> AddBankQuestionsAsync(
+        Guid activityId, IReadOnlyList<Guid> bankQuestionIds, CancellationToken cancellationToken = default);
+
+    /// <summary>Fills only the missing slots of one activity from the bank, following its level blueprint.</summary>
+    Task<BankFillResultDto> FillActivityFromBankAsync(Guid activityId, CancellationToken cancellationToken = default);
+
+    /// <summary>Same as <see cref="FillActivityFromBankAsync"/> for every untouched activity of the path.</summary>
+    Task<BankFillResultDto> FillPathFromBankAsync(Guid learningPathId, CancellationToken cancellationToken = default);
+
     Task<LearningPathDetailDto> SetFlashcardsAsync(
         Guid activityId, IReadOnlyList<FlashcardInput> cards, CancellationToken cancellationToken = default);
 

@@ -21,11 +21,14 @@ public sealed record UpdateLearningActivityRequest(
     decimal? PassThresholdPercent,
     int? MaxAttempts,
     int? HintsAllowed,
-    int? EstimatedMinutes);
+    int? EstimatedMinutes,
+    int? RequestedItemCount = null);
 
 /// <param name="QuestionIds">Quiz item ids to remove; empty = all.</param>
 /// <param name="Refill">true (default) = replace with other bank questions at the same levels.</param>
 public sealed record ReplaceQuestionsRequest(IReadOnlyList<Guid>? QuestionIds, bool? Refill);
+
+public sealed record AddBankQuestionsRequest(IReadOnlyList<Guid> BankQuestionIds);
 
 public sealed record FlashcardRequest(
     Guid? KnowledgeNodeId,
