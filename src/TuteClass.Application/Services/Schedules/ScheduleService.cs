@@ -627,7 +627,9 @@ public sealed partial class ScheduleService(
         var terminationChanged = HasTerminationChanged(pattern, input);
         var normalizedRepeatType = RepeatEndTypeNormalizer.Normalize(input.RepeatType);
         var targetOccurrenceCount = !terminationChanged
-            ? movableCount
+            ? daysChanged
+                ? Math.Max(CountSessionWeeks(movableSessions), 1) * input.DaysOfWeek.Distinct().Count()
+                : movableCount
             : normalizedRepeatType == RepeatEndType.AfterOccurrences
                 ? input.Occurrences
                 : null;
@@ -664,7 +666,15 @@ public sealed partial class ScheduleService(
         var occurrences = targetOccurrenceCount.HasValue
             ? availableOccurrences.Take(targetOccurrenceCount.Value).ToList()
             : availableOccurrences;
-        var plan = ReconcileSessions(existingSessions, occurrences, effectiveFrom, utcNow);
+        var plan = daysChanged
+            ? ReconcileChangedWeekdays(
+                existingSessions,
+                ParseDaysOfWeek(pattern.DaysOfWeek),
+                input.DaysOfWeek,
+                occurrences,
+                effectiveFrom,
+                utcNow)
+            : ReconcileSessions(existingSessions, occurrences, effectiveFrom, utcNow);
 
         if (plan.Update.Any(item => item.Occurrence.StartDateTime <= utcNow) ||
             plan.Create.Any(occurrence => occurrence.StartDateTime <= utcNow))
@@ -1320,6 +1330,190 @@ public sealed partial class ScheduleService(
         var create = targetOccurrences.Skip(pairedCount).ToList();
 
         return new ReconcileSessionPlan(keep, update, delete, create);
+    }
+
+    private static ReconcileSessionPlan ReconcileChangedWeekdays(
+        IReadOnlyList<ClassSession> existingSessions,
+        IReadOnlyList<DayOfWeek> oldDays,
+        IReadOnlyList<DayOfWeek> newDays,
+        IReadOnlyList<ScheduleOccurrence> occurrences,
+        DateTime effectiveFrom,
+        DateTime utcNow)
+    {
+        var effectiveDate = effectiveFrom.Date;
+        var keep = new List<ClassSession>();
+        var movable = new List<ClassSession>();
+
+        foreach (var session in existingSessions
+                     .OrderBy(item => item.StartDateTime)
+                     .ThenBy(item => item.SessionId))
+        {
+            var sessionDate = VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date;
+            if (sessionDate < effectiveDate ||
+                IsLockedPatternSession(session, utcNow))
+            {
+                keep.Add(session);
+                continue;
+            }
+
+            if (IsScheduledSession(session))
+            {
+                movable.Add(session);
+                continue;
+            }
+
+            keep.Add(session);
+        }
+
+        var keptDays = oldDays.Intersect(newDays).ToHashSet();
+        var removedDays = oldDays.Except(newDays).Distinct().OrderBy(day => day).ToList();
+        var addedDays = newDays.Except(oldDays).Distinct().OrderBy(day => day).ToList();
+        var removedWithSessions = removedDays
+            .Where(day => movable.Any(session => LocalSessionDate(session).DayOfWeek == day))
+            .ToList();
+        var pairCount = Math.Min(removedWithSessions.Count, addedDays.Count);
+        var dayMap = new Dictionary<DayOfWeek, DayOfWeek>();
+        for (var index = 0; index < pairCount; index++)
+        {
+            dayMap[removedWithSessions[index]] = addedDays[index];
+        }
+
+        var unpairedRemoved = removedWithSessions.Skip(pairCount).ToHashSet();
+        var available = occurrences
+            .OrderBy(occurrence => occurrence.StartDateTime)
+            .ToList();
+        var used = new HashSet<int>();
+        var updates = new List<ReconcileSessionUpdate>();
+        var deletes = new List<ClassSession>();
+
+        foreach (var session in movable)
+        {
+            var localDate = LocalSessionDate(session);
+            if (keptDays.Contains(localDate.DayOfWeek))
+            {
+                var match = TakeOccurrence(available, used, localDate, utcNow);
+                if (match is null)
+                {
+                    deletes.Add(session);
+                    continue;
+                }
+
+                updates.Add(new ReconcileSessionUpdate(session, match));
+                continue;
+            }
+
+            if (dayMap.TryGetValue(localDate.DayOfWeek, out var targetDay))
+            {
+                var match = TakeMappedOccurrence(
+                    available,
+                    used,
+                    localDate,
+                    targetDay,
+                    utcNow,
+                    keep);
+                if (match is null)
+                {
+                    deletes.Add(session);
+                    continue;
+                }
+
+                updates.Add(new ReconcileSessionUpdate(session, match));
+                continue;
+            }
+
+            if (unpairedRemoved.Contains(localDate.DayOfWeek) || removedDays.Contains(localDate.DayOfWeek))
+            {
+                deletes.Add(session);
+            }
+            else
+            {
+                keep.Add(session);
+            }
+        }
+
+        var creates = available
+            .Where((_, index) => !used.Contains(index))
+            .ToList();
+        return new ReconcileSessionPlan(keep, updates, deletes, creates);
+    }
+
+    private static int CountSessionWeeks(IReadOnlyList<ClassSession> sessions)
+        => sessions
+            .Select(session => StartOfWeek(LocalSessionDate(session)))
+            .Distinct()
+            .Count();
+
+    private static DateTime LocalSessionDate(ClassSession session)
+        => VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date;
+
+    private static ScheduleOccurrence? TakeMappedOccurrence(
+        IReadOnlyList<ScheduleOccurrence> occurrences,
+        HashSet<int> used,
+        DateTime sourceDate,
+        DayOfWeek targetDay,
+        DateTime utcNow,
+        IReadOnlyList<ClassSession> keptSessions)
+    {
+        var candidate = DateInWeek(StartOfWeek(sourceDate), targetDay);
+        for (var attempt = 0; attempt < 52; attempt++)
+        {
+            if (!ConflictsWithKeptSession(candidate, keptSessions))
+            {
+                var match = TakeOccurrence(occurrences, used, candidate, utcNow);
+                if (match is not null)
+                {
+                    return match;
+                }
+            }
+
+            candidate = candidate.AddDays(7);
+        }
+
+        return null;
+    }
+
+    private static ScheduleOccurrence? TakeOccurrence(
+        IReadOnlyList<ScheduleOccurrence> occurrences,
+        HashSet<int> used,
+        DateTime date,
+        DateTime utcNow)
+    {
+        for (var index = 0; index < occurrences.Count; index++)
+        {
+            if (used.Contains(index))
+            {
+                continue;
+            }
+
+            var occurrence = occurrences[index];
+            if (occurrence.Date.Date != date.Date || occurrence.StartDateTime <= utcNow)
+            {
+                continue;
+            }
+
+            used.Add(index);
+            return occurrence;
+        }
+
+        return null;
+    }
+
+    private static bool ConflictsWithKeptSession(
+        DateTime targetDate,
+        IReadOnlyList<ClassSession> keptSessions)
+    {
+        var targetWeek = StartOfWeek(targetDate);
+        return keptSessions.Any(session =>
+        {
+            var keptDate = LocalSessionDate(session);
+            return StartOfWeek(keptDate) == targetWeek && keptDate >= targetDate.Date;
+        });
+    }
+
+    private static DateTime DateInWeek(DateTime weekMonday, DayOfWeek day)
+    {
+        var offset = day == DayOfWeek.Sunday ? 6 : (int)day - (int)DayOfWeek.Monday;
+        return weekMonday.AddDays(offset);
     }
 
     private static bool IsScheduledSession(ClassSession session)
