@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.LearningPaths.Content;
+using TuteClass.Application.Services.LearningPaths.Models;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 
@@ -52,6 +53,42 @@ public sealed class LearningPathRepository(ApplicationDbContext context) : ILear
             .Where(p => p.StudentId == studentId && statuses.Contains(p.Status))
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<LearningPath>> ListForTeacherAsync(
+        Guid teacherId,
+        Guid? classId,
+        IReadOnlyCollection<string>? statuses,
+        CancellationToken cancellationToken = default)
+    {
+        var query = WithTree(context.LearningPaths.AsNoTracking()).AsSplitQuery().Where(p => p.TeacherId == teacherId);
+        if (classId.HasValue)
+            query = query.Where(p => p.ClassId == classId.Value);
+        if (statuses is { Count: > 0 })
+            query = query.Where(p => statuses.Contains(p.Status));
+        return await query.OrderByDescending(p => p.CreatedAt).ToListAsync(cancellationToken);
+    }
+
+    public async Task<LearningPathDisplayNames> GetDisplayNamesAsync(
+        IReadOnlyCollection<Guid> classIds,
+        IReadOnlyCollection<Guid> studentIds,
+        CancellationToken cancellationToken = default)
+    {
+        var classIdList = classIds.ToList();
+        var studentIdList = studentIds.ToList();
+        var classes = await context.Classes
+            .AsNoTracking()
+            .Where(c => classIdList.Contains(c.ClassId))
+            .Select(c => new { c.ClassId, c.ClassName })
+            .ToDictionaryAsync(c => c.ClassId, c => c.ClassName, cancellationToken);
+        var students = await context.StudentProfiles
+            .AsNoTracking()
+            .Where(s => studentIdList.Contains(s.StudentId))
+            .Select(s => new { s.StudentId, s.User.FullName, s.User.AvatarUrl })
+            .ToListAsync(cancellationToken);
+        return new LearningPathDisplayNames(
+            classes,
+            students.ToDictionary(s => s.StudentId, s => (s.FullName, s.AvatarUrl)));
+    }
 
     public async Task<IReadOnlyList<BankQuestionCandidate>> GetBankQuestionCandidatesAsync(
         Guid teacherId,

@@ -170,6 +170,7 @@ trong một lộ trình** (riêng FINAL_TEST được dùng lại nếu thiếu)
 | GET | `/api/classes/{classId}/students/{studentId}/learning-paths/suggestion?nodeIds=` | Teacher | Không có nodeIds → bài có dữ liệu, yếu nhất trước |
 | GET | `/api/classes/{classId}/students/{studentId}/learning-paths` | Teacher | |
 | POST | `/api/classes/{classId}/students/{studentId}/learning-paths` | Teacher | Tạo DRAFT |
+| GET | `/api/learning-paths?classId=&status=` | Teacher | Mọi lộ trình của GV (trang Quản lý lộ trình): tên lớp, tên HS, chặng/hoạt động hiện tại, `expectedActivities` (theo lịch tới hôm nay), `behindActivities`, `failedCheckpoints`, `averageScorePercent`, `lastActivityAt`, `needsAttention` |
 | GET | `/api/learning-paths/{id}` | Teacher | Đầy đủ, kèm đáp án |
 | POST | `/api/learning-paths/{id}/ai-enrich` | Teacher | Flashcard + text buổi + lời giải thích |
 | POST | `/api/learning-paths/{id}/ai-hints` | Teacher | Gợi ý cho quiz có `hintsAllowed > 0` |

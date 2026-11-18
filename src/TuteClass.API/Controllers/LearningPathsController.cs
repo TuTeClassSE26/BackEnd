@@ -52,6 +52,14 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
         return CreatedAtAction(nameof(GetForTeacher), new { learningPathId = result.Summary.LearningPathId }, result);
     }
 
+    /// <summary>All paths of the current teacher with each student's progress. Filters: classId, status.</summary>
+    [HttpGet("learning-paths")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(IReadOnlyList<LearningPathTrackingDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<LearningPathTrackingDto>>> ListForTeacher(
+        [FromQuery] Guid? classId, [FromQuery] string? status, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.ListForTeacherAsync(classId, status, cancellationToken));
+
     [HttpGet("learning-paths/{learningPathId:guid}")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]

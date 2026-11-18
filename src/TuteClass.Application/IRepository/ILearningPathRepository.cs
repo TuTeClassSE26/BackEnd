@@ -31,6 +31,18 @@ public interface ILearningPathRepository
         IReadOnlyCollection<string> statuses,
         CancellationToken cancellationToken = default);
 
+    /// <summary>No tracking, whole tree, newest first. Optional class / status filters.</summary>
+    Task<IReadOnlyList<LearningPath>> ListForTeacherAsync(
+        Guid teacherId,
+        Guid? classId,
+        IReadOnlyCollection<string>? statuses,
+        CancellationToken cancellationToken = default);
+
+    Task<TuteClass.Application.Services.LearningPaths.Models.LearningPathDisplayNames> GetDisplayNamesAsync(
+        IReadOnlyCollection<Guid> classIds,
+        IReadOnlyCollection<Guid> studentIds,
+        CancellationToken cancellationToken = default);
+
     /// <summary>
     /// Tag-confirmed MCQ / TRUE_FALSE questions on <paramref name="knowledgeNodeIds"/> from non-draft assignments
     /// created by <paramref name="teacherId"/>. <c>SeenByStudent</c> = the student already answered it.

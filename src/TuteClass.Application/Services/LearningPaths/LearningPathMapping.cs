@@ -42,6 +42,58 @@ internal static class LearningPathMapping
             path.PublishedAt);
     }
 
+    /// <summary>Teacher list row: summary + current position + schedule lag, computed from the loaded tree.</summary>
+    public static LearningPathTrackingDto ToTracking(LearningPath path, LearningPathDisplayNames names, DateOnly today)
+    {
+        var summary = ToSummary(path);
+        var stages = path.Stages.Where(s => !s.IsDeleted).OrderBy(s => s.OrderIndex).ToList();
+        var activities = LearningProgressEngine.OrderedActivities(path);
+        var current = activities.FirstOrDefault(a => a.Status == LearningActivityStatuses.Available);
+        var currentSession = current is null
+            ? null
+            : stages.SelectMany(s => s.Sessions).FirstOrDefault(x => x.SessionId == current.SessionId);
+        var currentStage = currentSession is null ? null : stages.FirstOrDefault(s => s.StageId == currentSession.StageId);
+
+        var completedStages = stages.Count(s =>
+        {
+            var own = s.Sessions.Where(x => !x.IsDeleted).SelectMany(x => x.Activities.Where(a => !a.IsDeleted)).ToList();
+            return own.Count > 0 && own.All(LearningProgressEngine.IsFinished);
+        });
+
+        var running = path.Status == LearningPathStatuses.Published;
+        var expected = running
+            ? stages.SelectMany(s => s.Sessions.Where(x => !x.IsDeleted && x.ScheduledDate <= today))
+                .Sum(x => x.Activities.Count(a => !a.IsDeleted))
+            : 0;
+        var behind = running ? Math.Max(0, expected - summary.CompletedActivities) : 0;
+
+        var graded = activities.Where(a => a.AttemptCount > 0 && a.BestScorePercent.HasValue).ToList();
+        var failed = activities.Count(a => a.Kind == LearningActivityKinds.Checkpoint && a.Passed == false);
+        var lastActivity = activities.Where(a => a.AttemptCount > 0).Select(a => a.UpdatedAt ?? a.CompletedAt).Max();
+
+        names.ClassNames.TryGetValue(path.ClassId, out var className);
+        names.Students.TryGetValue(path.StudentId, out var student);
+
+        return new LearningPathTrackingDto(
+            summary,
+            className ?? "Lớp",
+            string.IsNullOrWhiteSpace(student.FullName) ? "Học sinh" : student.FullName,
+            student.AvatarUrl,
+            completedStages,
+            stages.Count,
+            currentStage?.Title,
+            current?.ActivityId,
+            current?.Title,
+            current?.Kind,
+            currentSession?.ScheduledDate,
+            expected,
+            behind,
+            failed,
+            graded.Count == 0 ? null : Math.Round(graded.Average(a => a.BestScorePercent!.Value), 1),
+            lastActivity,
+            running && (behind > 0 || failed > 0));
+    }
+
     public static LearningPathDetailDto ToDetail(LearningPath path, bool forStudent) =>
         new(
             ToSummary(path),
