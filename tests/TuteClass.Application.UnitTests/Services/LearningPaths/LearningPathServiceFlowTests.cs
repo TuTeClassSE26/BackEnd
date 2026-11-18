@@ -280,6 +280,18 @@ public sealed class LearningPathServiceFlowTests
         // Students do not see drafts.
         await FluentActions.Awaiting(() => AsStudent(s => s.GetMineAsync(pathId))).Should().ThrowAsync<NotFoundException>();
 
+        // The bank ran short for some tests: publishing is refused until the teacher keeps them at the size they have.
+        var incomplete = All(created)
+            .Where(a => a.Kind != LearningActivityKinds.Quiz && LearningActivityKinds.UsesQuestions(a.Kind) && a.MissingItemCount > 0)
+            .ToList();
+        if (incomplete.Count > 0)
+        {
+            await FluentActions.Awaiting(() => AsTeacher(s => s.PublishAsync(pathId))).Should().ThrowAsync<BadRequestException>();
+            foreach (var test in incomplete)
+                await AsTeacher(s => s.UpdateActivityAsync(test.ActivityId, new UpdateLearningActivityInput(
+                    null, null, null, null, null, null, test.RequestedItemCount - test.MissingItemCount)));
+        }
+
         var published = await AsTeacher(s => s.PublishAsync(pathId));
         Next(published).Kind.Should().Be(LearningActivityKinds.PreTest);
         _notifications.Should().ContainSingle(n => n.EventType == NotificationEventTypes.LearningPathPublished
@@ -548,6 +560,67 @@ public sealed class LearningPathServiceFlowTests
         await AsStudent(s => s.SubmitActivityAsync(first.ActivityId, new ActivitySubmission(null, null, [])));
         await FluentActions.Awaiting(() => AsTeacher(s => s.UpdateActivityAsync(first.ActivityId,
             new UpdateLearningActivityInput("x", null, null, null, null, null)))).Should().ThrowAsync<BadRequestException>();
+    }
+
+    [Fact]
+    public async Task Bank_fill_follows_blueprint_and_incomplete_tests_block_publish()
+    {
+        var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false)));
+        var pathId = created.Summary.LearningPathId;
+        var checkpoint = All(created).First(a => a.Kind == LearningActivityKinds.Checkpoint);
+        var stored = LearningContentJson.Deserialize<QuizContent>(StoredActivity(checkpoint.ActivityId).ContentJson)!;
+        var removed = stored.Questions.Take(2).ToList();
+
+        // Two slots emptied → the checkpoint is incomplete and the path cannot go to the student.
+        await AsTeacher(s => s.ReplaceQuestionsAsync(checkpoint.ActivityId, removed.Select(q => q.Id).ToList(), refill: false));
+        await FluentActions.Awaiting(() => AsTeacher(s => s.PublishAsync(pathId)))
+            .Should().ThrowAsync<BadRequestException>().WithMessage("*còn thiếu 2 câu*");
+
+        // The bank view lists fitting questions with the blueprint, current ones flagged.
+        var bank = await AsTeacher(s => s.GetActivityBankAsync(checkpoint.ActivityId));
+        bank.MissingItemCount.Should().Be(2);
+        bank.Wanted.Values.Sum().Should().Be(checkpoint.RequestedItemCount);
+        bank.Questions.Count(q => q.InActivity).Should().Be(stored.Questions.Count - 2);
+        bank.Questions.Should().OnlyContain(q => _knowledgeA.Select(k => k.CurriculumNodeId).Contains(q.KnowledgeNodeId)
+                                                 || _knowledgeB.Select(k => k.CurriculumNodeId).Contains(q.KnowledgeNodeId));
+
+        // Auto-fill puts back the same levels, with questions not used anywhere in the path.
+        var filled = await AsTeacher(s => s.FillActivityFromBankAsync(checkpoint.ActivityId));
+        filled.ItemsAdded.Should().Be(2);
+        filled.StillMissing.Should().Be(0);
+        var after = LearningContentJson.Deserialize<QuizContent>(StoredActivity(checkpoint.ActivityId).ContentJson)!;
+        after.Questions.GroupBy(q => q.Level).ToDictionary(g => g.Key, g => g.Count())
+            .Should().BeEquivalentTo(stored.Questions.GroupBy(q => q.Level).ToDictionary(g => g.Key, g => g.Count()));
+        after.Questions.Select(q => q.SourceQuestionId).Should().OnlyHaveUniqueItems();
+
+        // Manual pick: the teacher adds a question they chose; the activity grows by one.
+        var pick = bank.Questions.First(q => !q.InActivity && !q.UsedElsewhereInPath
+                                             && after.Questions.All(a => a.SourceQuestionId != q.BankQuestionId));
+        var grown = await AsTeacher(s => s.AddBankQuestionsAsync(checkpoint.ActivityId, [pick.BankQuestionId]));
+        All(grown).Single(a => a.ActivityId == checkpoint.ActivityId).RequestedItemCount.Should().Be(checkpoint.RequestedItemCount + 1);
+
+        // Shrinking below the questions it holds is refused; growing leaves a gap to fill.
+        await FluentActions.Awaiting(() => AsTeacher(s => s.UpdateActivityAsync(checkpoint.ActivityId,
+            new UpdateLearningActivityInput(null, null, null, null, null, null, 1)))).Should().ThrowAsync<BadRequestException>();
+
+        var published = await AsTeacher(s => s.PublishAsync(pathId));
+        published.Summary.Status.Should().Be(LearningPathStatuses.Published);
+    }
+
+    [Fact]
+    public void Quiz_matching_view_needs_single_answer_mcqs_with_distinct_answers()
+    {
+        QuizQuestion Mcq(string stem, string answer) => new(
+            Guid.NewGuid(), Guid.NewGuid(), null, null, CognitiveLevel.Recognize, "MCQ", stem,
+            [new QuizOption(Guid.NewGuid(), answer, true), new QuizOption(Guid.NewGuid(), "khác", false)], []);
+
+        var ok = new QuizContent([Mcq("1 + 1", "2"), Mcq("2 + 1", "3"), Mcq("2 + 2", "4")]);
+        var (left, right) = LearningPathMapping.MatchingFromQuiz(ok, Guid.NewGuid());
+        left.Should().HaveCount(3);
+        right.Should().HaveCount(3);
+
+        LearningPathMapping.MatchingFromQuiz(new QuizContent([Mcq("a", "x"), Mcq("b", "x")]), Guid.NewGuid()).Left.Should().BeNull();
+        LearningPathMapping.MatchingFromQuiz(new QuizContent([Mcq("a", "x")]), Guid.NewGuid()).Left.Should().BeNull();
     }
 
     [Fact]

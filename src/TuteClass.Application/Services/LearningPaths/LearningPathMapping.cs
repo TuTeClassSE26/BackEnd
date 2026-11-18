@@ -180,8 +180,13 @@ internal static class LearningPathMapping
                 or LearningActivityKinds.PreTest:
             {
                 var content = LearningContentJson.Deserialize<QuizContent>(activity.ContentJson) ?? new QuizContent([]);
+                var (left, right) = activity.Kind == LearningActivityKinds.Quiz
+                    ? MatchingFromQuiz(content, activity.ActivityId)
+                    : (null, null);
                 return new
                 {
+                    left,
+                    right,
                     questions = content.Questions.Select(q => new
                     {
                         id = q.Id,
@@ -196,5 +201,26 @@ internal static class LearningPathMapping
             default:
                 return full;
         }
+    }
+
+    /// <summary>
+    /// "Nối câu" for a practice quiz: each question stem on the left, the right column holds the correct option of every
+    /// question, shuffled. A match (questionId, optionId) is graded as that answer. Only when every question is a
+    /// single-answer MCQ, otherwise the game would not make sense.
+    /// </summary>
+    public static (IReadOnlyList<object>? Left, IReadOnlyList<object>? Right) MatchingFromQuiz(QuizContent content, Guid activityId)
+    {
+        var questions = content.Questions;
+        if (questions.Count < 2
+            || questions.Any(q => !string.Equals(q.Type, "MCQ", StringComparison.OrdinalIgnoreCase) || q.Options.Count(o => o.IsCorrect) != 1))
+            return (null, null);
+        var answers = questions.Select(q => q.Options.First(o => o.IsCorrect)).ToList();
+        // Two questions with the same answer text would make the pairing ambiguous.
+        if (answers.Select(a => a.Content.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).Count() != answers.Count)
+            return (null, null);
+        var seed = activityId.ToString("N");
+        return (
+            questions.Select(q => (object)new { id = q.Id, text = q.Content }).ToList(),
+            answers.OrderBy(a => LearningContentBuilder.StableHash(seed, a.Id)).Select(a => (object)new { id = a.Id, text = a.Content }).ToList());
     }
 }
