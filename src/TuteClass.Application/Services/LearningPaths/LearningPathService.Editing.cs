@@ -50,6 +50,18 @@ public sealed partial class LearningPathService
             activity.EstimatedMinutes = minutes;
         }
 
+        if (input.RequestedItemCount is { } requested)
+        {
+            if (!LearningActivityKinds.UsesQuestions(activity.Kind))
+                throw new BadRequestException("Chỉ đổi số câu cho hoạt động có câu hỏi.");
+            var have = LearningContentJson.Deserialize<QuizContent>(activity.ContentJson)?.Questions.Count ?? 0;
+            if (requested < Math.Max(1, have) || requested > LearningPathPlanner.MaxItemsPerActivity)
+                throw new BadRequestException(
+                    $"Số câu phải từ {Math.Max(1, have)} đến {LearningPathPlanner.MaxItemsPerActivity} (bỏ bớt câu trước khi giảm).");
+            activity.RequestedItemCount = requested;
+            activity.MissingItemCount = requested - have;
+        }
+
         Touch(path, activity);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return LearningPathMapping.ToDetail(path, forStudent: false);
@@ -94,6 +106,9 @@ public sealed partial class LearningPathService
         {
             missing += removed.Count;
         }
+
+        if (path.Status == LearningPathStatuses.Published && kept.Count + added.Count == 0)
+            throw new BadRequestException("Lộ trình đã công bố: nhiệm vụ phải còn ít nhất một câu hỏi.");
 
         activity.ContentJson = LearningContentJson.Serialize(new QuizContent([.. kept, .. added]));
         activity.MissingItemCount = Math.Max(0, Math.Min(missing, activity.RequestedItemCount));

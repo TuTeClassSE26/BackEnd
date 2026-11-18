@@ -22,7 +22,8 @@ public sealed record UpdateLearningActivityInput(
     decimal? PassThresholdPercent,
     int? MaxAttempts,
     int? HintsAllowed,
-    int? EstimatedMinutes);
+    int? EstimatedMinutes,
+    int? RequestedItemCount = null);
 
 public sealed record FlashcardInput(
     Guid? KnowledgeNodeId,
@@ -45,7 +46,8 @@ public sealed record LessonSuggestionDto(
     decimal? ApplyPercent,
     string Strategy,
     string StrategyLabel,
-    string Reason);
+    string Reason,
+    Guid? TextbookSeriesId = null);
 
 /// <param name="SubjectId">Class subject; with <paramref name="GradeLevel"/> it loads the curriculum tree (/api/curriculum/*).</param>
 public sealed record LearningPathSuggestionDto(
@@ -185,6 +187,39 @@ public sealed record LearningPathAiFillResultDto(
     int ActivitiesUpdated,
     int ItemsAdded,
     int ItemsRejected,
+    LearningPathDetailDto Path);
+
+// ── Question bank (teacher picks / auto-fill) ───────────────────────────────
+
+public sealed record BankOptionDto(Guid Id, string Content, bool IsCorrect);
+
+/// <summary>A tagged bank question that fits an activity (same lesson knowledge), with why it may be a poor pick.</summary>
+public sealed record BankQuestionPickDto(
+    Guid BankQuestionId,
+    Guid KnowledgeNodeId,
+    string? KnowledgeName,
+    string Level,
+    string Type,
+    string Content,
+    IReadOnlyList<BankOptionDto> Options,
+    bool InActivity,
+    bool UsedElsewhereInPath,
+    bool SeenByStudent);
+
+/// <param name="Wanted">Questions per level the activity should hold (planned blueprint scaled to its size).</param>
+/// <param name="Current">Questions per level it holds now.</param>
+public sealed record ActivityBankDto(
+    Guid ActivityId,
+    int RequestedItemCount,
+    int MissingItemCount,
+    IReadOnlyDictionary<string, int> Wanted,
+    IReadOnlyDictionary<string, int> Current,
+    IReadOnlyList<BankQuestionPickDto> Questions);
+
+public sealed record BankFillResultDto(
+    int ActivitiesUpdated,
+    int ItemsAdded,
+    int StillMissing,
     LearningPathDetailDto Path);
 
 // ── Report ──────────────────────────────────────────────────────────────────
