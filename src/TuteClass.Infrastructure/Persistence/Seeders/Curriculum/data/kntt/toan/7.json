@@ -55,11 +55,11 @@
           "knowledge": [
             {
               "name": "● Mô tả thứ tự thực hiện các phép tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "● Mô tả quy tắc chuyển vế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -68,19 +68,19 @@
           "knowledge": [
             {
               "name": "● Tập hợp số hữu tỉ, thứ tự trong tập hợp số hữu tỉ, cách biểu diễn, so sánh hai số hữu tỉ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Cộng trừ nhân chia và thứ tự thực hiện phép tính trong tập hợp số hữu tỉ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Lũy thừa của số hữu tỉ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Quy tắc chuyển vế đổi dấu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -141,15 +141,15 @@
           "knowledge": [
             {
               "name": "● Số thập phân hữu hạn, số thập phân vô hạn tuần hoàn hoặc không tuần hoàn, căn bậc hai số học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Quy tắc làm tròn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Giá trị tuyệt đối của một số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -205,7 +205,7 @@
             },
             {
               "name": "● Mô tả một số tính chất của hai đường thẳng song song.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -227,11 +227,11 @@
           "knowledge": [
             {
               "name": "● Hai góc kề bù, hai góc đối đỉnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Tia phân giác của một góc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Dấu hiệu nhận biết hai đường thẳng song song.",
@@ -239,11 +239,11 @@
             },
             {
               "name": "● Tiên đề Euclid, tính chất hai đường thẳng song song.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Định lí và chứng minh đinh lí.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -257,7 +257,7 @@
           "knowledge": [
             {
               "name": "● Giải thích định lí về tổng các góc trong một tam giác bằng 180 o .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "● Hiểu, phát biểu được thế nào là tam giác vuông, cạnh góc vuông, cạnh huyền, góc phụ nhau.",
@@ -274,7 +274,7 @@
             },
             {
               "name": "● Hiểu định lí về trường hợp bằng nhau cạnh – cạnh – cạnh của hai tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -314,19 +314,19 @@
           "knowledge": [
             {
               "name": "● Định lí tổng ba góc trong một tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Hai tam giác bằng nhau và ba trường hợp bằng nhau của hai tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Bốn trường hợp bằng nhau của hai tam giác vuông.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Tam giác cân, tam giác đều, đường trung trực của đoạn thẳng và các tính chất của chúng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -366,7 +366,7 @@
           "knowledge": [
             {
               "name": "● Biết cách đọc dữ liệu từ biểu đồ đoạn thẳng, vẽ biểu đồ đoạn thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Nhận ra vấn đề, quy luật đơn giản từ việc phân tích biểu đồ đoạn thẳng.",
@@ -383,15 +383,15 @@
             },
             {
               "name": "● Xác định tính đại diện của dữ liệu và độ tin cậy của kết luận.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "● Biểu đồ hình quạt tròn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "● Biểu đồ đoạn thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -457,7 +457,7 @@
           "knowledge": [
             {
               "name": "Củng cố khái niệm và tính chất của đại lượng tỉ lệ thuận đại lượng tỉ lệ nghịch.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Rèn luyện kĩ năng nhận biết các đại lượng tỉ lệ thuận và các đại lượng tỉ lệ nghịch.",
@@ -473,11 +473,7 @@
             },
             {
               "name": "Hệ thống được các nội dung đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -572,27 +568,23 @@
           "knowledge": [
             {
               "name": "Củng cố khái niệm đa thức một biến và các thuật ngữ: hạng tử, hệ số và bậc của hạng tử, bậc của đa thức, hệ số cao nhất và hệ số tự do của một đa thức.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nâng cao kĩ năng cộng, trừ đa thức, biến đổi một biểu thức đại số đã cho thành một đa thức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tìm hiểu thêm ý nghĩa của các biểu thức đại số (đa thức một biến) trong một số bài toán thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nâng cao kĩ năng thực hiện nhân và chia đa thức (bao gồm chia hết và chia có dư) và thực hiện phối hợp với cộng và trừ đa thức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hệ thống được các nội dung đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -624,15 +616,15 @@
           "knowledge": [
             {
               "name": "Sự tiếp nối của Luyện tập chung nhằm ôn tập và củng cố kiến thức toàn chương:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Các loại biến cố ngẫu nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Xác suất của biến cố ngẫu nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -714,12 +706,8 @@
           "name": "Giáo án Toán 7 Bài tập cuối chương 9",
           "knowledge": [
             {
-              "name": "Chủ đề 1 (gồm 3 bài 31, 32, 33): So sánh, quan hệ giữa các cạnh, góc trong tam giác, khoảng cách giữa điểm và đường thẳng.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Chủ đề 2 (gồm 2 bài 34 và 35): Các đường trung tuyến, phân giác, trung trực, đường cao trong tam giác và sự đồng quy của chúng.",
-              "cognitiveLevel": null
+              "name": "chương 9",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -746,7 +734,7 @@
             },
             {
               "name": "Tạo lập được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -755,11 +743,11 @@
           "knowledge": [
             {
               "name": "Mô tả các đặc điểm về yếu tố: đỉnh, cạnh, góc, đường chéo của hình hộp chữ nhật và hình lập phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Mô tả và tạo lập được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giải quyết được các vấn đề thực tiễn gắn với việc tính thể tích, tính diện tích xung quanh của hình hộp chữ nhật, hình lập phương.",

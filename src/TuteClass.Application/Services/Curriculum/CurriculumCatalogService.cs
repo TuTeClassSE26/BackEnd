@@ -63,12 +63,15 @@ public sealed class CurriculumCatalogService(ICurriculumRepository curriculumRep
             .GroupBy(node => node.ParentId!.Value)
             .ToDictionary(group => group.Key, group => group.OrderBy(node => node.SortOrder).ToList());
 
+        // A lesson with no knowledge (a bare "Lesson 4" header) has nothing to select or tag.
         var chapters = nodes
             .Where(node => node.NodeType == CurriculumNodeType.Chapter)
             .OrderBy(node => node.SortOrder)
             .Select(chapter =>
             {
-                var lessons = lessonsByChapter.GetValueOrDefault(chapter.CurriculumNodeId) ?? [];
+                var lessons = (lessonsByChapter.GetValueOrDefault(chapter.CurriculumNodeId) ?? [])
+                    .Where(lesson => knowledgeByLesson.ContainsKey(lesson.CurriculumNodeId))
+                    .ToList();
                 return new CurriculumChapterDto(
                     chapter.CurriculumNodeId,
                     chapter.Name,
@@ -88,6 +91,7 @@ public sealed class CurriculumCatalogService(ICurriculumRepository curriculumRep
                                 item.RequirementLevel)).ToList());
                     }).ToList());
             })
+            .Where(chapter => chapter.Lessons.Count > 0)
             .ToList();
 
         return new CurriculumTreeDto(

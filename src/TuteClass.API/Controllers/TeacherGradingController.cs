@@ -83,7 +83,15 @@ public sealed class TeacherGradingController(IAssignmentService assignmentServic
         CancellationToken cancellationToken)
     {
         var result = await assignmentService.ConfirmGradeAnswerAsync(
-            attemptId, questionId, new ConfirmGradeAnswerInput(request.FinalScore, request.FeedbackComment, request.GradedBy), cancellationToken);
+            attemptId,
+            questionId,
+            new ConfirmGradeAnswerInput(
+                request.FinalScore,
+                request.FeedbackComment,
+                request.GradedBy,
+                request.ConfirmErrorClassifications,
+                request.AiFeedbackJson),
+            cancellationToken);
         return Ok(result);
     }
 

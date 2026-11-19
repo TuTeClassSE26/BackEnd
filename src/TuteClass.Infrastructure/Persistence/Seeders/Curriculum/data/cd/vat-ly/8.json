@@ -29,7 +29,7 @@
           "knowledge": [
             {
               "name": "Thực hiện thí nghiệm khảo sát tác dụng của chất lỏng lên vật đặt trong chất lỏng, rút ra được điều kiện định tính về vật nổi, vật chìm; định luật Acsimet (Archimedes).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -46,7 +46,7 @@
             },
             {
               "name": "Thảo luận được công dụng của việc tăng, giảm áp suất qua một số hiện tượng thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -112,11 +112,11 @@
             },
             {
               "name": "Định nghĩa được dòng điện là dòng chuyển dời có hướng của các hạt mang điện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Phân loại được vật dẫn điện, vật không dẫn điện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -129,7 +129,7 @@
             },
             {
               "name": "Mắc được mạch điện đơn giản với: pin, công tắc, dây nối, bóng đèn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Mô tả được sơ lược công dụng của cầu chì, rơle, cầu dao tự động, chuông điện.",
@@ -198,7 +198,7 @@
           "knowledge": [
             {
               "name": "Lấy được ví dụ về hiện tượng dẫn nhiệt, đối lưu, bức xạ nhiệt và mô tả sơ lược được sự truyền năng lượng trong mỗi hiện tượng đó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Mô tả được sơ lược sự truyền năng lượng trong hiệu ứng nhà kính.",
@@ -231,7 +231,7 @@
             },
             {
               "name": "Lấy được ví dụ về công dụng và tác hại của sự nở vì nhiệt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vận dụng kiến thức về sự truyền nhiệt, sự nở vì nhiệt, giải thích được một số hiện tượng đơn giản thường gặp trong thực tế.",

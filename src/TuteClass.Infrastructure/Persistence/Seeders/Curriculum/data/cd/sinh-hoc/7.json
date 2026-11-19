@@ -63,7 +63,7 @@
           "knowledge": [
             {
               "name": "Tiến hành thí nghiệm chứng minh quang hợp ở cây xanh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -72,7 +72,7 @@
           "knowledge": [
             {
               "name": "Mô tả một cách tổng quát quá trình hô hấp tế bào (ở động vật và thực vật):",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Nêu được khái niệm.",
@@ -88,7 +88,7 @@
             },
             {
               "name": "Tiến hành thí nghiệm về hô hấp tế bào ở thực vật thông qua quá trình nảy mầm của hạt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -156,7 +156,7 @@
             },
             {
               "name": "Tiến hành được thí nghiệm chứng minh thân vận chuyển nước và lá thoát hơi nước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được các yếu tố ảnh hưởng đến hút nước và khoáng ở rễ.",
@@ -197,36 +197,19 @@
           "name": "Bài tập Chủ đề 8",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực phối hợp với các thành viên trong nhóm và các bạn trong lớp hoàn thành nội dung bài tập chủ đề 8 Trao đổi chất và chuyển hóa năng lượng ở sinh vật.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Tích cực thực hiện các nhiệm vụ, xác định nội dung hợp tác nhóm. Đánh giá được kết quả của nhóm trong khi thực hiện nhiệm vụ.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề trong thực hiện giải thích các bài tập chủ đề trao đổi chất và chuyển hóa năng lượng.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Nhận thức khoa học tự nhiên: Hệ thống hóa, ôn tập được kiến thức về trao đổi chất và chuyển hóa năng lượng ở sinh vật.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức và kĩ năng đã học vào việc giải thích các bài tập, các tình huống thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         }
@@ -300,7 +283,7 @@
           "knowledge": [
             {
               "name": "Tiến hành được thí nghiệm chứng minh cây có sự sinh trưởng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Chỉ ra được mô phân sinh trên sơ đồ cắt ngang thân cây hai lá mầm và trình bày được chức năng của mô phân sinh làm cây lớn lên.",
@@ -424,7 +407,7 @@
             {
               "name": "Dựa vào sơ đồ mối quan hệ giữa tế bào với cơ thể và môi trường (tế bào – cơ thể - môi trường) và sơ đồ quan hệ giữa các hoạt động sống (trao đổi chất và chuyển hóa năng lượng – sinh trưởng, phát triển – cảm ứng – sinh sản) chứng minh cơ thể sinh vật là…",
               "requirement": "Dựa vào sơ đồ mối quan hệ giữa tế bào với cơ thể và môi trường (tế bào – cơ thể - môi trường) và sơ đồ quan hệ giữa các hoạt động sống (trao đổi chất và chuyển hóa năng lượng – sinh trưởng, phát triển – cảm ứng – sinh sản) chứng minh cơ thể sinh vật là một thể thống nhất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -432,36 +415,19 @@
           "name": "Bài tập Chủ đề 9, 10, 11, 12",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ của bản thân để hoàn thành bài tập chủ đề 9, 10, 11, 12.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Lắng nghe, chia sẻ với các bạn trong nhóm, xác định đúng nội dung hợp tác nhóm để hoàn thành bài tập chủ đề 9, 10, 11, 12.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề trong thực hiện giải thích các bài tập chủ đề 9, 10, 11, 12.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Nhận thức khoa học tự nhiên: Hệ thống hóa, ôn tập được kiến thức về chủ đề 9, 10, 11, 12.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức và kĩ năng đã học vào việc giải thích các bài tập, các tình huống thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         }

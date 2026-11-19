@@ -57,7 +57,7 @@
             },
             {
               "name": "‒ Giải quyết những vấn đề thực tiễn gắn với các phép tính về số hữu tỉ (các bài toán liên quan đến chuyển động trong vật lí, trong đo đạc, tài chính,…)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -70,7 +70,7 @@
             },
             {
               "name": "‒ Viết gọn được một tích có nhiều số giống nhau bằng cách dùng lũy thừa",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "‒ Thực hiện được phép tinh luy thừa với số mũ tự nhiên của một số hữu tỉ.",
@@ -78,7 +78,7 @@
             },
             {
               "name": "‒ Tinh được tích và thương của hai luỹ thừa cùng cơ số, luỹ thừa của luỹ thừa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "‒ Giải quyết được một số vấn đề thực tiễn gắn với các phép tính luỹ thừa.",
@@ -113,7 +113,7 @@
           "knowledge": [
             {
               "name": "+ Biểu diễn tập hợp các số hữu tỉ, tìm số đối của số hữu tỉ, so sánh hai số hữu tỉ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số hữu tỉ.",
@@ -133,11 +133,7 @@
             },
             {
               "name": "‒ Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -287,11 +283,11 @@
           "knowledge": [
             {
               "name": "‒ Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "‒ Luyện tập các kĩ năng tính toán",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -377,11 +373,11 @@
           "knowledge": [
             {
               "name": "‒ Mô tả các đặc điểm về yếu tố: đỉnh, cạnh, góc, đường chéo của hình hộp chữ nhật và hình lập phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "‒ Mô tả và tạo lập được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "‒ Giải quyết được các vấn đề thực tiễn gắn với việc tính thể tích, tính diện tích xung quanh của hình hộp chữ nhật, hình lập phương.",
@@ -403,7 +399,7 @@
           "knowledge": [
             {
               "name": "‒ Biết cách và tạo được đồ dùng dạng hình lăng trụ đứng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "‒ Vận dụng được kiến thức về lăng trụ đứng để tạo đồ dùng hình lăng trụ.",
@@ -442,7 +438,7 @@
             },
             {
               "name": "‒ Biết vẽ tia phân giác của một góc (không phải là góc bẹt) bằng thước thẳng và compa (hoặc dùng thước hai lề).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -459,7 +455,7 @@
             },
             {
               "name": "‒ Biết vẽ hai đường thẳng song song với nhau dựa vào hai góc đồng vị bằng nhau (hoặc hai góc so le trong bằng nhau).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "‒ Nhận biết được tiên đề Euclid về đường thẳng song song.",
@@ -497,11 +493,11 @@
           "knowledge": [
             {
               "name": "‒ Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "‒ Luyện tập các kĩ năng tính toán, vẽ hình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -553,7 +549,7 @@
             },
             {
               "name": "− Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ thống kê: biểu đồ đoạn thẳng (line graph).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "− Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: biểu đồ đoạn thẳng (line graph).",
@@ -578,7 +574,7 @@
             },
             {
               "name": "− Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ thống kê: biểu đồ hình quạt tròn (pie chart).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "− Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart).",
@@ -612,40 +608,39 @@
           "name": "Bài tập cuối chương 5",
           "knowledge": [
             {
-              "name": "− HS củng cố, rèn luyện kĩ năng:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Thực hiện và lí giải được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước từ những nguồn; văn bản. bảng biểu, kiến thức trong các môn học khác và trong thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "+ Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ thống kê: biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "+ Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph).",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "+ Giải quyết được những vấn đề đơn giản liên quan đến các số liệu thu được dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph).",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+ Vận dụng các khái niệm mở đầu về biến cố ngẫu nhiên và xác suất của biến cố ngẫu nhiên để giải quyết các bài tập liên quan.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "+ Tính được xác suất của một biến cố ngẫu nhiên trong một số ví dụ đơn giản (ví dụ: lấy bóng trong túi, Tung xúc xắc, ...).",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "− Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "− Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         }
@@ -770,19 +765,19 @@
           "knowledge": [
             {
               "name": "Biểu thức số. Biểu thức đại số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đa thức một biến, thu gọn, nghiệm của đa thức một biến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phép cộng, phép trừ đa thức một biến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phép nhân, chia đa thức một biến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -927,7 +922,7 @@
             },
             {
               "name": "− Biết ba đường trung trực của tam giác đồng quy tại một điểm, điểm này cách đều ba đỉnh của tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -945,39 +940,39 @@
           "knowledge": [
             {
               "name": "Tổng các góc trong một tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Quan hệ giữa góc và cạnh đối diện trong tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Bất đẳng thức tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hai tam giác bằng nhau.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Các trường hợp bằng nhau của hai tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tam giác cân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đường vuông góc và đường xiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đường trung trực của đoạn thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính chất của các đường đồng quy trong tam giác: đường trung tuyến, đường phân giác, đường trung trực, đường cao.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },

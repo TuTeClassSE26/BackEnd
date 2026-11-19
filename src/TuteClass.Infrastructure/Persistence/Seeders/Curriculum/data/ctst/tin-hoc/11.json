@@ -103,7 +103,7 @@
             },
             {
               "name": "Xác lập được các lựa chọn theo tiêu chí tìm kiếm để nâng cao hiệu quả tìm kiếm thông tin.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -328,7 +328,7 @@
             },
             {
               "name": "Tính và ước lượng được thời gian thuật toán và chương trình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính được độ phức tạp thời gian thuật toán.",
@@ -388,7 +388,7 @@
             },
             {
               "name": "Thiết kế được chương trình theo mô đun.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -410,7 +410,7 @@
           "knowledge": [
             {
               "name": "Tạo được một thư viện nhỏ của người lập trình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được cấu trúc danh sách liên kết.",
@@ -418,7 +418,7 @@
             },
             {
               "name": "Thiết lập được thư viện tự định nghĩa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết cách thiết lập một danh sách liên kết đơn giản.",
@@ -435,11 +435,11 @@
             },
             {
               "name": "Thiết lập thư viện chương trình trong các tệp riêng lẻ rồi khai báo sử dụng thư viện đó từ tệp khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tổng quát hóa các vấn đề thường gặp trong các lĩnh vực khoa học tự nhiên để từ đó xây dựng thành các thư viện chương trình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -466,7 +466,7 @@
           "knowledge": [
             {
               "name": "Có được hình dung về công việc xác định các bảng dữ liệu, cấu trúc của chúng và các trường hóa trước khi bước vào tạo lập cơ sở dữ liệu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -479,7 +479,7 @@
             },
             {
               "name": "Tạo được các bảng không có khóa ngoài, chỉ định được khóa chính cho mỗi bảng, khóa cấm trùng lặp cho những trường không được có giá trị trùng lặp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -542,7 +542,7 @@
             },
             {
               "name": "Thực hiện một số thao tác cơ bản với ảnh: Phóng to, thu nhỏ, xoay, cắt ảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -594,7 +594,7 @@
           "knowledge": [
             {
               "name": "Tạo được cái đoạn phim, nhập tư liệu từ ảnh và video có sẵn, biên tập được đoạn phim phục vụ học tập và giải trí.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -612,7 +612,7 @@
           "knowledge": [
             {
               "name": "Tạo được đoạn phim hoạt hình từ ảnh ,có hội thoại giữa các nhân vật và có phụ đề.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

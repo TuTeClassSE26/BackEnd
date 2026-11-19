@@ -53,6 +53,9 @@ public sealed class StudentAssessmentService(
             var overviewRequest = aiInputProjector.BuildRequest(
                 assessment, analytics, AIInsightScope.OVERVIEW);
             var hash = aiInputProjector.ComputeCanonicalHash(overviewRequest);
+            var highlightsRequest = aiInputProjector.BuildRequest(
+                assessment, analytics, AIInsightScope.HIGHLIGHTS);
+            var highlightHash = aiInputProjector.ComputeCanonicalHash(highlightsRequest);
             var comment = await analyticsRepository.GetAssessmentCommentAsync(
                 studentId, classEntity.SubjectId, cancellationToken);
             OverviewSavedCommentDto? saved = comment is null
@@ -63,8 +66,10 @@ public sealed class StudentAssessmentService(
                     DeserializeOutput(comment.OutputJson));
             var savedInsights = await assessmentV2.TryGetCachedInsightsAsync(
                 scope, analytics, assessment, AIInsightScope.OVERVIEW, null, cancellationToken);
+            var savedHighlightInsights = await assessmentV2.TryGetCachedInsightsAsync(
+                scope, analytics, assessment, AIInsightScope.HIGHLIGHTS, null, cancellationToken);
             return AssessmentV2Projection.ToOverview(
-                analytics, assessment, hash, saved, savedInsights);
+                analytics, assessment, hash, saved, savedInsights, savedHighlightInsights, highlightHash);
         }
 
         var profile = await ComputeProfileAsync(
@@ -304,7 +309,7 @@ public sealed class StudentAssessmentService(
         if (!Enum.TryParse<AIInsightScope>(scope, true, out var insightScope))
         {
             throw new BadRequestException(
-                "scope phải là OVERVIEW, KNOWLEDGE, COGNITIVE, ASSIGNMENT hoặc ERROR_PATTERN.");
+                "scope phải là OVERVIEW, KNOWLEDGE hoặc HIGHLIGHTS.");
         }
 
         var assessmentScope = new AssessmentScope(

@@ -38,7 +38,7 @@
           "knowledge": [
             {
               "name": "Hiểu về cấu tạo của đoạn văn giới thiệu một nhân vật văn học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vận dụng quy tắc Bàn tay đã học để xác định những việc cần làm khi viết đoạn giới thiệu một nhân vật văn học.",
@@ -51,11 +51,11 @@
           "knowledge": [
             {
               "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Quyền của trẻ em.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nghe, ghi chép và có ý kiến phản hồi phù hợp về bài nói của các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết cách trình bày và điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe.",
@@ -76,7 +76,7 @@
             },
             {
               "name": "Thể hiện giọng đọc diễn cảm phù hợp với người dẫn chuyện và các nhân vật trong câu chuyện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -85,7 +85,7 @@
           "knowledge": [
             {
               "name": "Hiểu khái niệm từ đồng nghĩa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết và phân biệt được các từ đồng nghĩa.",
@@ -102,11 +102,11 @@
           "knowledge": [
             {
               "name": "Tìm ý và sắp xếp ý cho đoạn văn viết giới thiệu một nhân vật văn học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Có kĩ năng sửa chữa và hoàn thiện dàn ý đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -132,11 +132,11 @@
           "knowledge": [
             {
               "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Em đọc sách báo .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nghe, ghi chép và có ý kiến phản hồi phù hợp về bài nói của các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết cách trình bày và điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe.",
@@ -157,7 +157,7 @@
             },
             {
               "name": "Thể hiện giọng đọc diễn cảm phù hợp với nội dung, ý nghĩa của bài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -179,11 +179,11 @@
           "knowledge": [
             {
               "name": "Cùng các bạn thảo luận, xây dựng Nội quy lớp học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nói rõ ràng, dõng dạc khi trình bày về nội dung nội quy.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết chọn lọc những nội dung cần thiết, đạt được yêu cầu mà một bản nội quy cần có.",
@@ -243,7 +243,7 @@
           "knowledge": [
             {
               "name": "Nghe và kể lại chuyện Lớp trưởng lớp tôi .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Lắng nghe bạn kể, biết nhận xét, đánh giá lời kể của bạn.",
@@ -275,7 +275,7 @@
           "knowledge": [
             {
               "name": "Hiểu tác dụng của dấu gạch ngang (dùng để đánh dấu bộ phận chú thích, giải thích).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết được vị trí của dấu gạch ngang.",
@@ -419,7 +419,7 @@
           "knowledge": [
             {
               "name": "Tìm ý và lập dàn ý cho bài văn tả người (tả một ngươi bạn mà em quý mến), các ý được trình bày rõ ràng, mạch lạc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phát hiện được những chi tiết, hình ảnh sáng tạo và hay trong bài văn tả người.",
@@ -462,7 +462,7 @@
           "knowledge": [
             {
               "name": "Làm giàu vốn từ, tích cự hóa vốn từ về chủ điểm Có học mới hay : hiểu ý nghĩa của các từ Hán Việt trong bài và các tiếng học, hành .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Viết được đoạn văn ngắn nêu cảm nghĩ của một nhân vật trong câu chuyện đã học, trong đoạn văn có từ ngữ nói về việc học hành.",
@@ -549,7 +549,7 @@
           "knowledge": [
             {
               "name": "Hiểu quy tắc viết tên riêng nước ngoài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết viết tên người, tên địa lí nước ngoài đúng quy tắc.",
@@ -651,7 +651,7 @@
             },
             {
               "name": "Đặt được câu theo yêu cầu, trong câu có từ đa nghĩa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -802,7 +802,7 @@
             },
             {
               "name": "Ôn tập cách viết đoạn văn giới thiệu một nhân vật văn học.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -923,7 +923,7 @@
           "knowledge": [
             {
               "name": "Dựa vào cấu tạo của đoạn văn đã học ở tiết trước HS có thể tìm ý, sắp xếp ý cho đoạn văn thể hiện tình cảm, cảm xúc. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1001,7 +1001,7 @@
             },
             {
               "name": "Bức tranh nghề nghiệp được tổ chức trưng bày rõ ràng, tranh ảnh rõ ràng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1093,7 +1093,7 @@
             },
             {
               "name": "Nhận ra được tác dụng của đại từ trong câu, đặt được câu có đại từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1102,7 +1102,7 @@
           "knowledge": [
             {
               "name": "Dựa vào cấu tạo đoạn văn đã học ở tiết trước HS có thể tìm ý, sắp xếp ý cho đoạn văn nêu ý kiến về một hiện tượng xã hội. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1186,7 +1186,7 @@
             },
             {
               "name": "Lựa chọn được từ ngữ phù hợp để bày tỏ ý kiến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1232,7 +1232,7 @@
           "knowledge": [
             {
               "name": "HS nắm nắm được cách viết mở đoạn và kết đoạn cho đoạn văn nêu ý kiến về một hiện tượng xã hội. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1313,7 +1313,7 @@
           "knowledge": [
             {
               "name": "Dựa vào cách cách viết mở đoạn, thân đoạn và kết đoạn đã được luyện tập ở các tiết học trước, HS có thể viết hoàn chỉnh đoạn văn nêu ý kiến về một hiện tượng xã hội. Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1357,7 +1357,7 @@
             },
             {
               "name": "Hiểu tác dụng của kết từ, biết sử dụng kết từ để viết câu và đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1437,7 +1437,7 @@
             },
             {
               "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Vì cuộc sống yên bình .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1545,7 +1545,7 @@
           "knowledge": [
             {
               "name": "HS mở rộng vống từ về an ninh và an toàn. Biết cách sử dụng các từ ngữ phù hợp với hoàn cảnh giao tiếp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1597,7 +1597,7 @@
             },
             {
               "name": "Ôn tập kĩ năng viết đoạn văn giới thiệu một nhân vật văn học.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1610,7 +1610,7 @@
             },
             {
               "name": "Ôn luyện về đại từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1623,7 +1623,7 @@
             },
             {
               "name": "Ôn tập cách viết bài văn tả người.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1750,7 +1750,7 @@
           "knowledge": [
             {
               "name": "Hiểu cách quan sát phong cảnh: Phối hợp các giác quan để quan sát; quan sát từng bộ phận hoặc quan sát cảnh vật theo trình tự thời gian, không gian; chú ý tới những chi tiết tiêu biểu, nổi bật của đối tượng quan sát.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1834,7 +1834,7 @@
             },
             {
               "name": "Bài viết rõ ràng, mắc ít lỗi chính tả, ngữ pháp. Có thể dán hình, vẽ, tô màu, trang trí cho bài viết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1880,7 +1880,7 @@
           "knowledge": [
             {
               "name": "Tìm ý và lập được dàn ý cho bài văn tả phong cảnh; các ý được trình bày rõ ràng, mạch lạc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1893,7 +1893,7 @@
             },
             {
               "name": "Người nói biết điều chỉnh bài nói phù hợp với thái độ, phản hồi của người nghe.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Người nghe biết cách nghe, ghi chép vắn tắt nhận xét về bài nói và ý kiến của bạn trong lúc trao đổi để đặt câu hỏi hoặc phát biểu ý kiến .",
@@ -2068,7 +2068,7 @@
           "knowledge": [
             {
               "name": "Hiểu cách viết các đoạn thân bài tả phong cảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Viết được các đoạn thân bài tả phong cảnh theo trình tự không gian hoặc trình tự thời gian với đề bài cụ thể.",
@@ -2085,7 +2085,7 @@
           "knowledge": [
             {
               "name": "Nói rõ ràng theo yêu cầu của đề bài, bước đầu biết gây chú ý cho người nghe, biết chọn và sử dụng các phương tiện hỗ trợ để trình bày bài nói, biết trả lời câu hỏi của các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết nghe và ghi lại được những nội dung cơ bản trong bài nói của bạn, biết đặt câu hỏi và nêu nhận xét về bài nói của bạn.",
@@ -2112,7 +2112,7 @@
           "knowledge": [
             {
               "name": "Hiểu cách viết hoa để thể hiện sự tôn trọng đặc biệt (viết hoa tu từ) .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết được các trường hợp viết hoa để thể hiện sự tôn trọng đặc biệt trong câu.",
@@ -2196,7 +2196,7 @@
           "knowledge": [
             {
               "name": "Làm giàu vốn từ, tích cực hóa vốn từ về chủ điểm Chủ nhân tương lai : Hiểu ý nghĩa của các từ Hán Việt trong bài .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Viết được đoạn văn ngắn nêu ý kiến của em về một trong ba nội dung sau: Trẻ em là hạnh phúc của mỗi gia đình. / Thiếu nhi là tương lai của đất nước. / Trẻ em hôm nay, thế giới ngày mai.",
@@ -2458,7 +2458,7 @@
             },
             {
               "name": "Ôn luyện về câu ghép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Viết được đoạn văn ngắn nói về một di tích lịch sử mà em biết, trong đó có ít nhất một câu ghép.",
@@ -2475,7 +2475,7 @@
             },
             {
               "name": "Ôn tập cách viết bài văn tả phong cảnh.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2560,7 +2560,7 @@
             },
             {
               "name": "Người nói biết điều chỉnh bài nói phù hợp với thái độ, phản hồi của người nghe.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Người nghe biết cách nghe, ghi chép vắn tắt nhận xét về bài nói và về ý kiến của bạn trong trao đổi để đặt câu hỏi hoặc phát biểu ý kiến.",
@@ -2601,7 +2601,7 @@
           "knowledge": [
             {
               "name": "Hiểu cấu tạo của một báo cáo công việc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được một số trường hợp cần viết báo cáo công việc và xác định được người hoặc cơ quan, tổ chức nhận báo cáo.",
@@ -2628,7 +2628,7 @@
           "knowledge": [
             {
               "name": "Hiểu cấu tạo của một báo cáo công việc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được một số trường hợp cần viết báo cáo công việc và xác định được người hoặc cơ quan, tổ chức nhận báo cáo.",
@@ -2745,15 +2745,15 @@
           "knowledge": [
             {
               "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Chinh phục bầu trời .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nghe, ghi được vắn tắt bài thuyết trình và ý kiến thảo luận của các bạn .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Có ý kiến phản hồi phù hợp về bài thuyết trình và ý kiến thảo luận của các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe.",
@@ -2821,7 +2821,7 @@
             },
             {
               "name": "Bài viết không mắc lỗi về cấu tạo; ít lỗi về nội dung, từ ngữ chính tả, ngữ pháp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2834,7 +2834,7 @@
             },
             {
               "name": "Người nói biết điều chỉnh bài nói phù hợp với thái độ, phản hồi của người nghe.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Người nghe biết cách nghe, ghi chép vắn tắt nhận xét về bài nói và về ý kiến của bạn trong trao đổi để đặt câu hỏi hoặc phát biểu ý kiến.",
@@ -2878,7 +2878,7 @@
             },
             {
               "name": "Bài viết có nội dung tốt, mắc ít lỗi về dùng từ, chính tả và đặt câu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2942,7 +2942,7 @@
           "knowledge": [
             {
               "name": "Nói rõ ràng theo yêu cầu của đề bài, bước đầu biết gây chú ý cho người nghe, biết chọn và sử dụng các phương tiện hỗ trợ để trình bày bài nói, biết trả lời câu hỏi của các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết nghe và ghi lại được những nội dung cơ bản trong bài nói của bạn, biết đặt câu hỏi và nêu nhận xét về bài nói của bạn.",
@@ -3021,15 +3021,15 @@
           "knowledge": [
             {
               "name": "Nói mạch lạc, truyền cảm, thuyết phục về nội dung Chúng mình ra biển lớn .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nghe, ghi được vắn tắt bài thuyết trình và ý kiến thảo luận của các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Có ý kiến phản hồi phù hợp về bài thuyết trình và ý kiến thảo luận của các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe.",
@@ -3066,7 +3066,7 @@
           "knowledge": [
             {
               "name": "Dựa vào hướng dẫn SGK, biết thực hiện các lời đối thoại, giới thiệu theo đúng nội dung câu chuyện; biết kết hợp lời nói và cử chỉ, điệu bộ, nét mặt,… trong khi giao lưu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hiểu được ý nghĩa của hoạt động giao lưu: Thể hiện tình hữu nghị, đoàn kết và quan hệ tốt đẹp giữa HS các nước.",
@@ -3131,7 +3131,7 @@
             },
             {
               "name": "Ôn luyện về từ đa nghĩa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Viết được câu có từ đa nghĩa.",
@@ -3148,7 +3148,7 @@
             },
             {
               "name": "Ôn tập về từ loại.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3161,7 +3161,7 @@
             },
             {
               "name": "Hệ thống lại kiến thức bài văn miêu tả và củng cố lại kĩ năng viết bài văn tả phong cảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3174,7 +3174,7 @@
             },
             {
               "name": "Ôn tập về câu đơn, câu ghép và các thành phần câu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3187,7 +3187,7 @@
             },
             {
               "name": "Ôn tập về câu đơn, câu ghép và các thành phần câu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Viết được đoạn văn có câu đơn và câu ghép.",

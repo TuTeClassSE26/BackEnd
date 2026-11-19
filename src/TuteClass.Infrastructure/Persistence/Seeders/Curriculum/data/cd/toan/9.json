@@ -119,15 +119,15 @@
           "knowledge": [
             {
               "name": "Ôn tập về khái niệm và tính chất cơ bản của bất đẳng thức.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập giải bất phương trình bậc nhất một ẩn.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ứng dụng của bất phương trình vào các bài toán thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -225,23 +225,23 @@
           "knowledge": [
             {
               "name": "Ôn tập về căn bậc hai, căn bậc ba của số thực.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập một số phép tính về căn bậc hai của số thực.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập căn thức bậc hai và căn thức bậc ba của biểu thức đại số.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập phép biến đổi căn thức bậc hai của biểu thức đại số.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ứng dụng của căn thức vào các bài toán thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -294,7 +294,7 @@
           "knowledge": [
             {
               "name": "Ôn tập các kiến thức trong chương IV: Hệ thức lượng trong tam giác vuông; Các hệ thúc giữa cạnh, góc trong tam giác vuông; Giải tam giác vuông.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng hệ thức lượng trong tam giác vuông để giải quyết một số vấn đề thực tiễn.",
@@ -369,7 +369,7 @@
           "knowledge": [
             {
               "name": "Ôn tập các kiến thức trong chương V.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng kiến thức về đường tròn để giải quyết một số vấn đề thực tiễn.",
@@ -387,7 +387,7 @@
           "knowledge": [
             {
               "name": "Lí giải và thiết lập được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép, biểu đồ hình quạt tròn; biểu đồ đoạn thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn trong những ví dụ đơn giản.",
@@ -408,7 +408,7 @@
             },
             {
               "name": "Thiết lập được bảng tần số, biểu đồ tần số (biểu diễn các giá trị và tần số của chúng ở dạng biểu đồ cột hoặc biểu đồ đoạn thẳng).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được ý nghĩa và vai trò của tần số trong thực tiễn.",
@@ -420,7 +420,7 @@
             },
             {
               "name": "Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối (biểu diễn các giá trị và tần số tương đối của chúng ở dạng biểu đồ cột hoặc biểu đồ hình quạt tròn).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được ý nghĩa và vai trò của tần số tương đối trong thực tiễn.",
@@ -437,11 +437,11 @@
           "knowledge": [
             {
               "name": "Thiết lập được bảng tần số ghép nhóm, bảng tần số tương đối ghép nhóm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thiết lập được biểu đồ tần số tương đối ghép nhóm (ở dạng biểu đồ cột hoặc biểu đồ đoạn thẳng).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được mối liên hệ giữa thống kê với những kiến thức của các môn học khác trong Chương trình lớp 9 và trong thực tiễn.",
@@ -467,15 +467,15 @@
           "knowledge": [
             {
               "name": "Ôn tập và hệ thống hóa lại kiến thức của chương VI: Tần số và tần số tương đối cho mẫu dữ liệu không ghép nhóm và ghép, các loại biểu đồ biểu diễn bảng tần số và bảng tần số tương đối, phép thử ngẫu nhiên, xác suất của biến cố liên quan đến phép thử.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập kĩ năng lập bảng tần số và bảng tần số tương đối, vẽ biểu đồ biểu diễn bảng tần số và bảng tần số tương đối cho mẫu dữ liệu không ghép nhóm và ghép nhóm.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Rèn luyện kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -525,7 +525,7 @@
           "knowledge": [
             {
               "name": "Thiết lập được bảng giá trị của hàm số y = ax 2 ( a ≠ 0)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vẽ được đồ thị của hàm số y = ax 2 ( a ≠ 0)",
@@ -537,7 +537,7 @@
             },
             {
               "name": "Giải quyết một số vấn đề thực tiễn gắn với hàm số y = ax 2 ( a ≠ 0)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -571,7 +571,7 @@
             },
             {
               "name": "Ứng dụng được định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -580,11 +580,11 @@
           "knowledge": [
             {
               "name": "Ôn tập các kiến thức trong chương VII: Hàm số y = ax 2 ( a ≠ 0), phương trình bậc hai một ẩn, định lí Viète.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập giải phương trình bậc hai một ẩn, sử dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.",
@@ -606,7 +606,7 @@
             },
             {
               "name": "Xác định tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông, tam giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết được định nghĩa đường tròn nội tiếp tam giác.",
@@ -614,7 +614,7 @@
             },
             {
               "name": "Xác định tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -640,11 +640,11 @@
           "knowledge": [
             {
               "name": "Ôn tập nhận biết đường tròn ngoại tiếp và nội tiếp tam giác, tứ giác nội tiếp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Rèn luyện cách xác định tâm và bán kính của đường tròn ngoại tiếp, nội tiếp tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính được các góc trong tứ giác nội tiếp một đường tròn.",
@@ -704,11 +704,11 @@
           "knowledge": [
             {
               "name": "Ôn tập các kiến thức trong chương IX: Đa giác đều và phép quay.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập xác định cạnh và góc của đa giác đều, xác định các yếu tố của phép quay.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -817,11 +817,11 @@
           "knowledge": [
             {
               "name": "Ôn tập các kiến thức trong chương X: Hình trụ và hình nón, hình cầu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập các công thức tính diện tích xung quanh của hình trụ và hình nón, diện tích mặt cầu và thể tích mặt cầu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn.",

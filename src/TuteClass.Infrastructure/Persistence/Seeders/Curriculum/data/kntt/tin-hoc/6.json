@@ -12,19 +12,19 @@
           "knowledge": [
             {
               "name": "Thông tin",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Vật mang tin",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Mối quan hệ giữa thông tin và dữ liệu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tầm quan trọng của thông tin.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -76,15 +76,15 @@
           "knowledge": [
             {
               "name": "Mạng máy tính",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Lợi ích từ mạng máy tính",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Các thành phần chính của mạng máy tính",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -128,11 +128,11 @@
           "knowledge": [
             {
               "name": "Máy tìm kiếm và công dụng của máy tìm kiếm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Xác định từ khóa ứng với mục đích tìm kiếm .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Thực hiện tìm kiếm, khai thác thông tin trên internet.",
@@ -145,23 +145,23 @@
           "knowledge": [
             {
               "name": "Thư điện tử, ưu điểm và nhược điểm cơ bản của dịch vụ thư điện tử",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tài khoản thư điện tử",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Hộp thư điện tử, thành phần của địa chỉ thư điện tử",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đăng ký tài khoản thư điện tử",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đăng nhập, soạn, gửi, đăng xuất hộp thư điện tử",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -175,11 +175,11 @@
           "knowledge": [
             {
               "name": "Tác hại và nguy cơ bị hại khi sử dụng internet.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Bảo vệ được thông tin và tài khoản cá nhân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết cách chia sẻ thông tin an toàn.",
@@ -209,7 +209,7 @@
             },
             {
               "name": "Tạo được sơ đồ tư duy đơn giản bằng phần mềm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },

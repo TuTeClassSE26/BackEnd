@@ -173,11 +173,11 @@
             },
             {
               "name": "Hiểu rõ hơn về lợi ích của mạng máy tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân biệt rõ hơn về mạng không dây thông qua việc sử dụng một số thiết bị mạng không dây theo hướng dẫn của GV",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -191,11 +191,11 @@
           "knowledge": [
             {
               "name": "Trình bày sơ lược các khái niệm cơ bản về website, địa chỉ website;",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trình bày sơ lược các khái niệm siêu liên kết, siêu văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Xem và nêu được những thông tin chính trên trang web cho trước.",
@@ -234,7 +234,7 @@
           "knowledge": [
             {
               "name": "Học sinh thực hiện được việc tìm kiếm thông tin trên internet bằng máy tìm kiếm, biết lựa chọn từ khóa, chọn lọc thông tin phù hợp với yêu cầu tìm kiếm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -243,15 +243,15 @@
           "knowledge": [
             {
               "name": "Nêu được những ưu, nhược điểm cơ bản của dịch vụ thư điện tử so với các phương thức liên lạc khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Biết các chức năng chính của dịch vụ thư điện tử cung cấp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết cách đặt tên đăng nhập trong địa chỉ email khi đăng kí tài khoản thư điện tử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -308,11 +308,11 @@
             },
             {
               "name": "Phòng ngừa được một số tác hại khi tham gia internet",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Bảo vệ được thông tin và tài khoản cá nhân",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -386,7 +386,7 @@
           "knowledge": [
             {
               "name": "Soạn thảo được văn bản phục vụ học tập và sinh hoạt hằng ngày.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được các chức năng đặc trưng của những phần mềm soạn thảo văn bản.",
@@ -403,11 +403,11 @@
             },
             {
               "name": "Tạo lập được sơ đồ tư duy đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận thấy lợi ích của việc sử dụng sơ đồ tư duy trong học tập và ưa thích sử dụng sơ đồ tư duy.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -416,11 +416,11 @@
           "knowledge": [
             {
               "name": "Tạo được sơ đồ tư duy đơn giản bằng phần mềm, ưa thích sử dụng phần mềm sơ đồ tư duy trong học tập và trao đổi thông tin.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bàyđược các chức năng cơ bản chung của các phần mềm sơ đồ tư duy.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận thấy có thể tự tìm hiểu để sử dụng được phần mềm sơ đồ tư duy.",

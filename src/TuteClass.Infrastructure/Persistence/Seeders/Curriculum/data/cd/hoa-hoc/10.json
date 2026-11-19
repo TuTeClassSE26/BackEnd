@@ -67,7 +67,7 @@
             },
             {
               "name": "Dựa vào đặc điểm cấu hình electron lớp ngoài cùng của nguyên tử, dự đoán được tính chất hóa học cơ bản (kim loại hay phi kim) của nguyên tố tương ứng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -93,7 +93,7 @@
             },
             {
               "name": "Phân loại được nguyên tố hóa học (dựa theo cấu hình electron: nguyên tố s, p, d, f; dựa theo tính chất hoá học: kim loại, phi kim, khí hiếm).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -158,7 +158,7 @@
             },
             {
               "name": "Lắp được mô hình tinh thể NaCl (theo mô hình có sẵn).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -191,7 +191,7 @@
             },
             {
               "name": "Lắp được mô hình phân tử một số chất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -234,7 +234,7 @@
             },
             {
               "name": "Cân bằng được phản ứng oxi hóa - khử bằng phương pháp thăng bằng electron.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

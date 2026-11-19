@@ -262,7 +262,7 @@
           "knowledge": [
             {
               "name": "Trình bày về sự thống nhất đất nước về mặt nhà nước, cuộc đấu tranh bảo vệ Tổ quốc ở vùng biên giới Tây Nam và vùng biên giới phía Bắc trong những năm 1975 – 1979, đấu tranh bảo vệ chủ quyền biển đảo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được tình hình kinh tế, chính trị, xã hội ở Việt Nam trong những năm 1976 – 1985.",
@@ -408,7 +408,7 @@
             },
             {
               "name": "Có hành động cụ thể thể hiện trách nhiệm đối với việc bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

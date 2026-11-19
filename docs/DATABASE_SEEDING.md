@@ -34,6 +34,7 @@ Infrastructure/Persistence/Seeders/
   ExamImportReviewSeeder.cs
   AssignmentSeeder.cs
   StudentAssessmentDemoSeeder.cs  # Tagged MCQ + graded attempts (popup đánh giá)
+  StudentAssessmentTaxonomySeeder.cs  # Essay Toán 9 + errors[] verified (taxonomy)
   DatabaseOptions.cs
 ```
 
@@ -53,7 +54,7 @@ Section `Database` trong `appsettings` / `.env`:
 
 Startup: `Program.cs` gọi `DbSeeder.InitializeAsync` trước `app.Run()`.
 
-Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.11.05.3`** (đổi khi sửa data seed).
+Version hiện tại trong code: **`SeedConstants.CurrentVersion` = `2026.11.10.1`** (đổi khi sửa data seed).
 
 ---
 
@@ -71,9 +72,9 @@ Start API
             └─ AllowReseed = false → targeted repairs → cập nhật marker
 ```
 
-Targeted repairs hiện gọi `ServicePlanSeeder`, `TeacherSubscriptionSeeder`, rồi `UserSeeder`, `CurriculumSeeder`, `ClassSeeder`, `AssignmentSeeder`, `StudentAssessmentDemoSeeder`. Vì vậy AllowReseed=false không đồng nghĩa với không ghi database; SeedOnStartup=false mới bỏ qua toàn bộ seed. Migration vẫn có thể chạy nếu ApplyMigrationsOnStartup=true.
+Targeted repairs hiện gọi `ServicePlanSeeder`, `TeacherSubscriptionSeeder`, rồi `UserSeeder`, `CurriculumSeeder`, `ClassSeeder`, `AssignmentSeeder`, `StudentAssessmentDemoSeeder`, `StudentAssessmentTaxonomySeeder`. Vì vậy AllowReseed=false không đồng nghĩa với không ghi database; SeedOnStartup=false mới bỏ qua toàn bộ seed. Migration vẫn có thể chạy nếu ApplyMigrationsOnStartup=true.
 
-`ServicePlanSeeder` chỉ chèn mã gói chưa tồn tại, không cập nhật giá/quyền/trạng thái của bản ghi đã có. `AssignmentSeeder` / `StudentAssessmentDemoSeeder` idempotent (không wipe attempt demo). Marker version chỉ ghi phiên bản điều phối đã xử lý, không chứng minh mọi seeder đã chạy trong nhánh targeted repairs.
+`ServicePlanSeeder` chỉ chèn mã gói chưa tồn tại, không cập nhật giá/quyền/trạng thái của bản ghi đã có. `AssignmentSeeder` / `StudentAssessmentDemoSeeder` / `StudentAssessmentTaxonomySeeder` idempotent (không wipe attempt demo). Marker version chỉ ghi phiên bản điều phối đã xử lý, không chứng minh mọi seeder đã chạy trong nhánh targeted repairs.
 
 `WipeSeedOwnedDataAsync` và các helper xóa còn tồn tại trong file DbSeeder nhưng **không được RunAsync gọi**. Không cần reset/wipe dữ liệu để bổ sung gói dịch vụ.
 
@@ -105,6 +106,7 @@ Trước `TeacherProfiles`: xóa `TeacherSubscriptions`, rồi `SubscriptionPaym
 | 55 | `ExamImportReviewSeeder` | ReviewRequired import job + S3 `result.json` (wizard không cần AI) |
 | 60 | `AssignmentSeeder` | Published MCQ exam (có tag curriculum) + essay exam (idempotent) trên Toán 9A |
 | 65 | `StudentAssessmentDemoSeeder` | 10 MCQ tagged `cd.toan.9` + graded attempts theo persona + attendance + `StudentClassNotes` |
+| 66 | `StudentAssessmentTaxonomySeeder` | Essay `essay-ch01` tagged Toán 9 + `AiFeedbackJson` errors[] verified theo persona; backfill MCQ `ERROR_CAUSE_UNKNOWN` |
 
 Thêm seeder mới: tạo class `IDataSeeder`, đăng ký DI, cập nhật bảng này + section 6.
 
@@ -417,6 +419,35 @@ Attendance: mọi buổi completed Toán 9A có phiếu; Quang Huy `Absent` ~30%
 2. Teacher → Toán 9A → danh sách: có điểm / học lực / icon ghi chú / cảnh báo.
 3. Popup Minh Anh: ≥10 điểm biểu đồ, strengths/weaknesses không rỗng khi đủ ≥3 câu/nhóm.
 4. Mai Chi: trend Insufficient; Gia Hân: `—`; Ngọc Lan: Weak; Quang Huy: FrequentAbsence.
+
+### 6.11c Taxonomy essay errors (Toán 9A)
+
+`StudentAssessmentTaxonomySeeder` (Order 66) bổ sung bài **`AssessmentDemoId("essay-ch01")`** — 2 câu ESSAY, `TagConfirmed=true`:
+
+| Câu | Knowledge | Nội dung ngắn |
+|---|---|---|
+| q1 | `cd.toan.9.ch01.b01.k03` | PT tích / nhân tử |
+| q2 | `cd.toan.9.ch02.b02.k02` | BPT / đổi chiều |
+
+**Không** ghi taxonomy lên `SeedEssayExamId` (Toán 12 AI grading demo, đã untag khỏi analytics 9A).
+
+| Học sinh | Verified root errors (ý) | Overview ERROR |
+|---|---|---|
+| Ngọc Lan | ≥2 (`FACTORISATION` + `CONDITION`/`LOGICAL`) | `EVALUATED` |
+| Hoàng Phúc | ≥2 (ch02 condition) | `EVALUATED` |
+| Bảo Khang | ≥2 (algebraic Apply) | `EVALUATED` |
+| Đức Anh | ≥2 (ch01 factorisation) | `EVALUATED` |
+| Thảo Vy | 1 verified + 1 `AI_DETECTED` | `INSUFFICIENT_DATA` |
+| Minh Anh / Mai Chi / Gia Hân | không attempt essay-ch01 | không taxonomy essay |
+
+MCQ a1–a10: answers sai được backfill `{ resultStatus: WRONG_ANSWER, errorCause: ERROR_CAUSE_UNKNOWN }` (không map taxonomy kiến thức).
+
+**Verify checklist**
+
+1. Restart API (`SeedOnStartup=true`) sau bump version `2026.11.10.1`.
+2. Ngọc Lan popup / assessment: dimension ERROR `EVALUATED`, `VerifiedErrorCount ≥ 2`, reason `VERIFIED_CATEGORY:*` / `VERIFIED_CODE:*`.
+3. Thảo Vy: ERROR vẫn insufficient (chỉ 1 root verified).
+4. Essay Toán 12 vẫn không có `CurriculumNodeId` Toán 9.
 
 ### 6.12 Draft assignment + ReviewRequired import job (Teacher wizard)
 

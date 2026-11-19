@@ -12,11 +12,11 @@
           "knowledge": [
             {
               "name": "Lập luận để rút ra được công thức tính tốc độ trung bình, định nghĩa được tốc độ theo một phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Từ hình ảnh hoặc ví dụ thực tiễn, định nghĩa được độ dịch chuyển.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "So sánh được quãng đường đi và độ dịch chuyển.",
@@ -24,7 +24,7 @@
             },
             {
               "name": "Dựa vào định nghĩa tốc độ theo một phương và độ dịch chuyển, rút ra được công thức tính và định nghĩa được vận tốc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được công thức tính tốc độ, vận tốc.",
@@ -126,7 +126,7 @@
           "knowledge": [
             {
               "name": "Thực hiện thí nghiệm, hoặc sử dụng số liệu cho trước để rút ra được a : F , a : 1 m từ đó rút ra được biểu thức a = F m hoặc F = ma.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được mối liên hệ đơn vị dẫn xuất với 7 đơn vị cơ bản của hệ SI.",
@@ -180,7 +180,7 @@
             },
             {
               "name": "Phát biểu định luật II Newton.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Phát biểu được định luật III Newton, minh họa được bằng ví dụ cụ thể vận dụng được định luật trong một số trường hợp đơn giản.",
@@ -206,7 +206,7 @@
           "knowledge": [
             {
               "name": "Dùng hình vẽ, tổng hợp được các lực trên một mặt phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Dùng hình vẽ, phân tích được một lực thành các lực thành phần vuông góc.",
@@ -235,7 +235,7 @@
             },
             {
               "name": "Thảo luận để rút ra được điều kiện để vật cân bằng: lực tổng hợp tác dụng lên vật bằng không và tổng mômen lực tác dụng lên vật (đối với một điểm bất kì) bằng không.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -244,11 +244,11 @@
           "knowledge": [
             {
               "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chủ đề",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập các kĩ năng biểu diễn lực, tính toán, ,…",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -291,7 +291,7 @@
             },
             {
               "name": "Từ phương trình chuyển động thẳng biến đổi đều với vận tốc ban đầu bằng 0, rút ra được động năng của vật có giá trị bằng công của lực tác dụng lên vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phân tích được sự chuyển hóa động năng và thế năng của vật trong một số trường hợp đơn giản.",
@@ -316,11 +316,11 @@
           "knowledge": [
             {
               "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chủ đề “Năng lượng”.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập các kĩ năng tính toán.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -338,7 +338,7 @@
             },
             {
               "name": "Rút ra được mối liên hệ giữa lực tổng hợp tác dụng lên vật và tốc độ thay đổi của động lượng (lực tổng hợp tác dụng lên vật là tốc độ thay đổi động lượng của vật).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Thực hiện thí nghiệm và thảo luận, phát biểu được định luật bảo toàn động lượng trong hệ kín.",
@@ -359,7 +359,7 @@
             },
             {
               "name": "Thực hiện thí nghiệm và thảo luận được sự thay đổi năng lượng trong một số trường hợp va chạm đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thảo luận để giải thích được một số hiện tượng đơn giản.",
@@ -372,7 +372,7 @@
           "knowledge": [
             {
               "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chủ đề “Động lượng”.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập các kĩ năng tính toán, phân tích đuọc các hiện tượng thực tiễn dựa vào cơ sở khoa học.",
@@ -402,7 +402,7 @@
             },
             {
               "name": "Thảo luận và đề xuất giải pháp an toàn cho một số tình huống chuyển động tròn trong thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -432,11 +432,11 @@
           "knowledge": [
             {
               "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chủ đề “Chuyển động tròn và biến dạng”.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập các kĩ năng tính toán.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

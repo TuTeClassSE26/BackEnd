@@ -454,6 +454,8 @@ public sealed partial class AssignmentService
                 GradingStatus = GradingStatuses.TeacherConfirmed,
                 GradedBy = input.GradedBy ?? GradedByTypes.TeacherManual
             };
+            if (McqErrorCauseWriter.IsMcq(question))
+                answer.AiFeedbackJson = McqErrorCauseWriter.EnsureWrongAnswerUnknownCause(question, answer);
             await assignmentRepository.AddStudentAnswerAsync(answer, cancellationToken);
         }
         else
@@ -462,6 +464,20 @@ public sealed partial class AssignmentService
             answer.Feedback = input.FeedbackComment;
             answer.GradingStatus = GradingStatuses.TeacherConfirmed;
             answer.GradedBy = input.GradedBy ?? (answer.AiSuggestedScore == input.FinalScore ? GradedByTypes.AiAssistedApproved : GradedByTypes.AiOverridden);
+
+            if (McqErrorCauseWriter.IsMcq(question))
+            {
+                answer.AiFeedbackJson = McqErrorCauseWriter.EnsureWrongAnswerUnknownCause(question, answer);
+            }
+            else
+            {
+                var merged = EssayErrorClassificationMerge.Merge(answer.AiFeedbackJson, input.AiFeedbackJson);
+                answer.AiFeedbackJson = EssayErrorClassificationStamp.StampIfRequested(
+                    merged,
+                    input.ConfirmErrorClassifications);
+                answer.AiFeedbackJson = EssayErrorClassificationMerge.RefreshLegacyTeacherVerifiedFlags(
+                    answer.AiFeedbackJson);
+            }
 
             assignmentRepository.UpdateStudentAnswer(answer);
         }
@@ -514,6 +530,20 @@ public sealed partial class AssignmentService
             .Any(q => !attempt.StudentAnswers.Any(a => a.QuestionId == q.QuestionId && a.Score.HasValue
                 && a.GradingStatus == GradingStatuses.TeacherConfirmed)))
             throw new BadRequestException("Confirm all essay grades before finalizing.");
+
+        foreach (var question in attempt.Assignment.Questions.Where(q => !q.IsDeleted && McqErrorCauseWriter.IsMcq(q)))
+        {
+            var mcqAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == question.QuestionId);
+            if (mcqAnswer is null)
+                continue;
+            var written = McqErrorCauseWriter.EnsureWrongAnswerUnknownCause(question, mcqAnswer);
+            if (!string.Equals(written, mcqAnswer.AiFeedbackJson, StringComparison.Ordinal))
+            {
+                mcqAnswer.AiFeedbackJson = written;
+                assignmentRepository.UpdateStudentAnswer(mcqAnswer);
+            }
+        }
+
         var totalScore = attempt.StudentAnswers.Sum(a => a.Score ?? 0m);
         var now = DateTime.UtcNow;
 

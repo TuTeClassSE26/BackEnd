@@ -60,7 +60,7 @@
           "knowledge": [
             {
               "name": "Mô tả sơ lược được vai trò và chức năng của giao thức mạng nói chung và giao thức TCP/IP nói riêng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -69,11 +69,11 @@
           "knowledge": [
             {
               "name": "Kết nối được máy tính với các thiết bị Access Point, Switch.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Kết nối được thiết bị di động vào mạng máy tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Sử dụng được các chức năng mạng của hệ điều hành chia sẻ tài nguyên.",
@@ -117,7 +117,7 @@
             },
             {
               "name": "Tạo được một trang web đơn giản bằng ngôn ngữ đánh dấu siêu văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -143,15 +143,15 @@
           "knowledge": [
             {
               "name": "Tạo được trang web đơn giản với các đoạn văn bản và các tiêu đề mục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Làm nổi bật được nội dung văn bản trên màn hình trình duyệt web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tạo được siêu liên kết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -164,7 +164,7 @@
             },
             {
               "name": "Tạo được bảng biểu trên trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -173,11 +173,11 @@
           "knowledge": [
             {
               "name": "Chèn được hình ảnh, tệp âm thanh, video vào trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhúng được nội dung trang web khác vào trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -203,15 +203,15 @@
           "knowledge": [
             {
               "name": "Tạo được biểu mẫu trên trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thêm được các điều kiện thông dụng vào biểu mẫu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thiết kế được biểu mẫu phù hợp với yêu cầu nhập dữ liệu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -237,7 +237,7 @@
           "knowledge": [
             {
               "name": "Khai báo được bộ chọn phần tử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Sử dụng được internal CSS, external CSS.",
@@ -336,7 +336,7 @@
             },
             {
               "name": "Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi ý kiến về những thông tin trên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -468,11 +468,11 @@
           "knowledge": [
             {
               "name": "Kết nối được máy tính với ti vi thông minh qua kết nối không dây .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện truyền các tệp âm thanh, hình ảnh và video giữa máy tính và ti vi thông minh phù hợp với nhu cầu sử dụng và đạt hiệu quả tốt .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -481,7 +481,7 @@
           "knowledge": [
             {
               "name": "Kết nối được một số thiết bị thông minh .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Khai thác được các tính năng của các thiết bị đó .",

@@ -12,15 +12,15 @@
           "knowledge": [
             {
               "name": "Quá trình hình thành và phát triển của chế độ phong kiến ở Tây Âu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Các cuộc phát kiến địa lí và sự hình thành quan hệ sản xuất tư bản chủ nghĩa ở Tây Âu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Phong trào văn hóa phục hung và cải cách tôn giáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -66,7 +66,7 @@
             },
             {
               "name": "Mô tả khái quát được nội dung cơ bản và tác động của các cuộc Cải cách tôn giáo đối với xã hội Tây Âu .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -80,7 +80,7 @@
           "knowledge": [
             {
               "name": "Lập được sơ đồ tiến trình phát triển của Trung Quốc từ thế kỷ VII đến giữa thế kỷ XIX (các thời Đường, Tống, Nguyên, Minh, Thanh);",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được những nét chính về sự thịnh vượng của Trung Quốc Dưới thời Đường;",
@@ -105,7 +105,7 @@
             },
             {
               "name": "Trình bày khái quát được sự ra đời và tình hình kinh tế, chính trị, xã hội của Ấn Độ thời các vương triều Gúp-ta, Đê-li và Mô-gôn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giới thiệu và nhận xét được một số thành tựu văn hóa của Ân Độ từ thế kỉ IV đến giữa thế kỉ XIX.",
@@ -179,7 +179,7 @@
             },
             {
               "name": "Tình hình chính trị cuối thời Ngô",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nắm được quá trình thống nhất đất nước của Đinh Bộ lĩnh",
@@ -196,7 +196,7 @@
           "knowledge": [
             {
               "name": "Thời Đinh - Tiền Lê, bộ máy nhà nước đã xây dựng tương đối hoàn chỉnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Mô tả được cuộc kháng chiến chống Tống năm 981 của Lê Hoàn.",
@@ -217,28 +217,24 @@
           "name": "Bài 11: Nhà Lý xây dựng và phát triển đất nước (1009 - 1225)",
           "knowledge": [
             {
-              "name": "1. Mục tiêu về kiến thức",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Sau bài học này, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được những nét chính về thành lập nhà Lý.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Đánh giá được ý nghĩa của sự kiện dời đô ra Đại La của Lý Công Uẩn.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             },
             {
               "name": "Mô tả được những nét chính về chính trị, kinh tế, văn hóa, xã hội, tôn giáo thời Lý.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Giới thiệu được những thành tựu tiêu biểu về văn hóa, giáo dục.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 6
             }
           ]
         },
@@ -252,10 +248,6 @@
             {
               "name": "Đánh giá được vai trò của Lý Thường Kiệt trong cuộc kháng chiến chống Tống (1075 - 1077).",
               "cognitiveLevel": "ApplyHigh"
-            },
-            {
-              "name": "Tích hợp GDMT: Sự sáng tạo của tổ tiên ta trong việc dựa vào điều kiện tự nhiên để chiến đấu bảo vệ Tổ quốc.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -281,7 +273,7 @@
           "knowledge": [
             {
               "name": "Vẽ, lập được lược đồ diễn biến chính ba lần kháng chiến của nhà Trần chống quân xâm lược Mông - Nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân tích được nguyên nhân thắng lợi, nêu được ý nghĩa lịch sử của ba lần kháng chiến chống quân xâm lược Mông – Nguyên.",
@@ -289,7 +281,7 @@
             },
             {
               "name": "Nhận thức được sâu sắc tinh thần đoàn kết và quyết tâm chống giặc ngoại xâm của quân dân Đại Việt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đánh giá được vai trò của một số nhân vật lịch sử tiêu biểu thời Trần: Trần Thủ Độ, Trần Quốc Tuấn, Trần Nhân Tông,...",
@@ -306,11 +298,11 @@
             },
             {
               "name": "Lược thuật sự kiện lịch sử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đánh giá công lao nhân vật lịch sử, ý nghĩa sự kiện lịch sử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

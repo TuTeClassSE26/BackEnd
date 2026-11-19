@@ -376,7 +376,7 @@
           "knowledge": [
             {
               "name": "Thiết lập được bảng giá trị của hàm số bậc hai.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vẽ được parabol là đồ thị hàm số bậc hai.",
@@ -445,7 +445,7 @@
             },
             {
               "name": "Thiết lập được phương trình của đường thẳng trong mặt phẳng khi biết một điểm và một vectơ pháp tuyến; biết một điểm và một vectơ chỉ phương; biết hai điểm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -458,7 +458,7 @@
             },
             {
               "name": "Thiết lập được công thức tính góc giữa hai đường thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính được khoảng cách từ một điểm đến một đường thẳng bằng phương pháp toạ độ.",
@@ -479,11 +479,11 @@
           "knowledge": [
             {
               "name": "Thiết lập được phương trình đường tròn khi biết toạ độ tâm và bán kính; biết toạ độ ba điểm mà đường tròn đi qua; xác định được tâm và bán kính đường tròn khi biết phương trình của đường tròn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thiết lập được phương trình tiếp tuyến của đường tròn khi biết toạ độ của tiếp điểm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức về phương trình đường tròn để giải một số bài toán liên quan đến thực tiễn (ví dụ: bài toán về chuyển động tròn trong Vật lí).",

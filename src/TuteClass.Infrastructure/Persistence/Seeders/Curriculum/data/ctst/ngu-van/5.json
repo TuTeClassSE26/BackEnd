@@ -38,7 +38,7 @@
           "knowledge": [
             {
               "name": "Hiểu khái niệm từ đồng nghĩa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết và phân biệt được các từ đồng nghĩa.",
@@ -80,16 +80,14 @@
           "name": "Đọc: Quà tặng mùa hè",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ HS dễ viết sai. Ngắt nghỉ hơi đúng ngữ pháp, ngữ nghĩa. Tốc độ đọc 75 – 80 tiếng/phút. Đọc thầm nhanh hơn lớp 4.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Hiểu nghĩa của các từ ngữ được chú giải trong bài. Trả lời được các câu hỏi về nội dung của các đoạn và nội dung của thông báo.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -97,12 +95,9 @@
           "name": "Nói và nghe: Kể về một kỉ niệm đáng nhớ",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nói được về một kỉ niệm đáng nhớ của em.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -115,7 +110,7 @@
             },
             {
               "name": "Quan sát, tìm ý cho bài văn tả cảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Xác định được bố cục viết bài: mở bài, thân bài và kết bài.",
@@ -156,7 +151,7 @@
             },
             {
               "name": "Trao đổi được với bạn về cảm nhận của tác giả đối với sự thay đổi của mỗi sự vật trong đoạn thơ khi nghe tiếng gà.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -165,7 +160,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về từ đồng nghĩa.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết và phân biệt được các từ đồng nghĩa.",
@@ -194,7 +189,7 @@
             },
             {
               "name": "Lập được dàn ý cho bài văn tả một cảnh đẹp ỏ quê hương em hoặc nơi em ở.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -226,7 +221,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng từ đồng nghĩa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Sử dụng từ đồng nghĩa trong nói và viết.",
@@ -279,7 +274,7 @@
             },
             {
               "name": "Đóng vai nhân vật Trang trong bài “Quà sinh nhật”, nói được lời cảm ơn Trinh khi nhận được món quà đặc biệt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -324,7 +319,7 @@
             },
             {
               "name": "Ghi lại được 1 – 2 hình ảnh hoặc từ ngữ gợi tả âm thanh mà em thích trong bài đọc “Tiếng vườn” và lí do em thích.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -332,12 +327,9 @@
           "name": "Nói và nghe: Giới thiệu một chương trình truyền hình hoặc một hoạt động dành cho thiếu nhi",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giới thiệu được về một chương trình truyền hình hoặc một hoạt động dành cho thiếu nhi. Biết chia sẻ và phát biểu suy nghĩ của mình với những người bạn bè xung quanh về một chương trình truyền hình dành cho thiếu nhi mà mình ấn tượng.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             }
           ]
         },
@@ -350,7 +342,7 @@
             },
             {
               "name": "Quan sát, tìm ý cho bài văn tả cảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Xác định được bố cục viết bài: mở bài, thân bài và kết bài.",
@@ -394,7 +386,7 @@
             },
             {
               "name": "Ghi lại được những từ ngữ, hình ảnh em thích trong bài thơ “Chớm thu”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -430,7 +422,7 @@
           "knowledge": [
             {
               "name": "Nói được 1 – 2 câu về cảnh ban mai ở quê hương em hoặc nơi em ở.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoạ.",
@@ -448,7 +440,7 @@
           "knowledge": [
             {
               "name": "Mở rộng vốn từ theo chủ đề Tuổi thơ .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -461,7 +453,7 @@
             },
             {
               "name": "Đặt được tên cho 1 – 2 tranh, ảnh về tuổi thơ; mở được triển lãm “Khung trời tuổi thơ”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -506,7 +498,7 @@
           "knowledge": [
             {
               "name": "Nhận điện và biết sử dụng từ đa nghĩa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -515,7 +507,7 @@
           "knowledge": [
             {
               "name": "Lập được dàn ý cho bài văn tả một danh lam thắng cảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -533,7 +525,7 @@
           "knowledge": [
             {
               "name": "Trao đổi được suy nghĩ của em khi đọc đoạn thơ của Bác Hồ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được phỏng đoán của bản than về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
@@ -550,12 +542,9 @@
           "name": "Nói và nghe: Thảo luận về ích lợi của việc đọc sách",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thảo luận được ích lợi của việc đọc sách.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -568,7 +557,7 @@
             },
             {
               "name": "Nói được việc làm của em liên quan đến một chủ đề trên bông hoa Làm theo lời Bác .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -610,7 +599,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về và luyện tập sử dụng từ đa nghĩa.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -623,7 +612,7 @@
             },
             {
               "name": "Viết và trang trí được một tấm thiệp chúc mừng bạn nhân dịp tròn mười tuổi.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -641,7 +630,7 @@
           "knowledge": [
             {
               "name": "Nói được về nỗ lực và ước mơ của một nhân vật nhỏ tuổi mà em biết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
@@ -672,11 +661,7 @@
           "knowledge": [
             {
               "name": "Hoàn thiện bài văn tả một danh lam tả cảnh.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Có ý thức quan sát và sưu tầm được tranh ảnh, thông tin,… về một cuộc thi dành cho thiếu nhi mà em biết và giới thiệu được về cuộc thi đó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -730,7 +715,7 @@
             },
             {
               "name": "Tìm đọc được 1 – 2 đoạn trong truyện “Không gia đình”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -765,12 +750,9 @@
           "name": "Nói và nghe: Tranh luận theo chủ đề Bổn phận của trẻ em",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết tranh luận theo chủ đề Bổn phận của trẻ em .",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             }
           ]
         },
@@ -837,7 +819,7 @@
             },
             {
               "name": "Ghi lại được những từ ngữ, những hình ảnh em thích trong bài thơ “Bức tranh đồng quê”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -859,7 +841,7 @@
             },
             {
               "name": "oàn bộ bài Lễ ra mắt Hội nhi đồng cứu quốc . Biết đọc diễn cảm, phù hợp với lời kể, tả giàu hình ảnh, giàu cảm xúc trong bài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết được một số chi tiết tiêu biểu và nội dung chính của văn bản Lễ ra mắt Hội nhi đồng cứu quốc. Chỉ ra được mối liên hệ giữa các chi tiết, biết tóm tắt và hiểu được chủ đề của văn bản. Nêu được những thông điệp rút ra được từ văn bản.",
@@ -920,7 +902,7 @@
             },
             {
               "name": "Ôn luyện về từ đồng nghĩa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết sử dụng từ đồng nghĩa trong bài văn để có một số câu văn sinh động, gợi cảm hơn.",
@@ -933,11 +915,11 @@
           "knowledge": [
             {
               "name": "Củng cố lại kiến thức về từ đồng nghĩa, từ đa nghĩa.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập về cách viết hoa thể hiện sự tôn trọng đặc biệt.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -946,7 +928,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về luyện viết bài văn tả phong cảnh.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -955,7 +937,7 @@
           "knowledge": [
             {
               "name": "Củng cố cách viết chương trình hoạt động.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1004,7 +986,7 @@
           "knowledge": [
             {
               "name": "Hiểu khái niệm đại từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết và phân biệt được các đại từ.",
@@ -1025,7 +1007,7 @@
             },
             {
               "name": "Tìm và đặt tên cho 1 – 2 tranh, ảnh về ngày Tết, mở được triển lãm “Sắc xuân”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1056,12 +1038,9 @@
           "name": "Nói và nghe: Giới thiệu về một làng nghề",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giới thiệu được về một làng nghề.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             }
           ]
         },
@@ -1074,7 +1053,7 @@
             },
             {
               "name": "Đóng vai, nói và đáp được lời cảm ơn một người lao động ở trường.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1114,7 +1093,7 @@
             },
             {
               "name": "Ghi lại được một tên gọi trong bài thơ Nụ cười mang tên mùa xuân mà em thích và lí do em thích.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1164,7 +1143,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng đại từ trong nói và viết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1177,7 +1156,7 @@
             },
             {
               "name": "Thi hát, kể chuyện, đọc được thơ văn,… về cảnh đẹp ở đồng quê.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1258,12 +1237,9 @@
           "name": "Nói và nghe: Thảo luận theo chủ đề Ý nghĩa của sự chia sẻ",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thảo luận được theo chủ đề Ý nghĩa của sự chia sẻ .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -1299,7 +1275,7 @@
           "knowledge": [
             {
               "name": "Trao đổi được với bạn những điều em quan sát được trong bức tranh của bài đọc",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoạ.",
@@ -1334,7 +1310,7 @@
             },
             {
               "name": "Trao đổi được với bạn về một việc có ích mà em có thể làm cho cộng đồng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1370,7 +1346,7 @@
           "knowledge": [
             {
               "name": "Mở rộng vốn từ theo chủ đề Hạnh phúc .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1383,7 +1359,7 @@
             },
             {
               "name": "Ghi lại được các từ ngữ gợi tả âm thanh có trong bài “Hãy lắng nghe”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1424,7 +1400,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức và luyện tập sử dụng kết từ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1472,12 +1448,9 @@
           "name": "Nói và nghe: Trao đổi ý kiến với người thân Chung tay vì cộng đồng",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trao đổi ý kiến được với người thân theo chủ đề Chung tay vì cộng đồng .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -1531,7 +1504,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về và luyện tập sử dụng cặp kết từ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1576,7 +1549,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng kết từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1634,7 +1607,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng đại từ và kết từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1647,7 +1620,7 @@
             },
             {
               "name": "Đóng được vai cụ Ya-e-nô trong truyện “Những lá thư” để nói lời cảm ơn khi đọc xong bức thư do bác Ao-ki viết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1682,12 +1655,9 @@
           "name": "Nói và nghe: Giới thiệu về một hoạt động cộng đồng",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giới thiệu được về một hoạt động cộng đồng.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             }
           ]
         },
@@ -1741,7 +1711,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng từ ngữ trong câu văn, đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1807,7 +1777,7 @@
             },
             {
               "name": "Trao đổi được với bạn suy nghĩ, cảm xúc của em về ý nghĩa của những sản phẩm làm từ cỏ bàng đối với cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1847,7 +1817,7 @@
             },
             {
               "name": "Ôn luyện về từ đồng nghĩa, từ đa nghĩa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết sử dụng từ đồng nghĩa trong bài văn để có một số câu văn sinh động, gợi cảm hơn.",
@@ -1860,7 +1830,7 @@
           "knowledge": [
             {
               "name": "Củng cố lại kiến thức về danh từ, động từ, tính từ, đại từ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1869,7 +1839,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về luyện viết bài văn kể chuyện với những chi tiết sáng tạo.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1878,7 +1848,7 @@
           "knowledge": [
             {
               "name": "Củng cố cách viết bài văn kể lại câu chuyện đã học trong chủ điểm Cộng đồng gắn bó .",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1950,7 +1920,7 @@
             },
             {
               "name": "Tưởng tượng, nói được về sự thay đổi của vùng đất Tây Nguyên trong bài đọc “Điều kì diệu dưới những gốc anh đào” khi những cây anh đào đã lớn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1981,12 +1951,9 @@
           "name": "Nói và nghe: Thảo luận theo chủ đề Vì môi trường xanh",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thảo luận theo chủ đề Vì môi trường xanh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -1999,7 +1966,7 @@
             },
             {
               "name": "Viết thông điệp hoặc sáng tác được thơ, vè... kêu gọi mọi người bảo vệ môi trường.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -2050,11 +2017,11 @@
           "knowledge": [
             {
               "name": "Lập được dàn ý cho bài văn tả người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đóng được vai phóng viên để phỏng vấn các bạn nhỏ tham gia trồng cây dựa vào bài đọc “Mùa xuân em đi trồng cây”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2086,7 +2053,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng cách nối các vế trong câu ghép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2099,7 +2066,7 @@
             },
             {
               "name": "Ghi lại được từ ngữ dùng để miêu tả lá cây trong bài đọc “Rừng xuân” mà em thích.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2136,7 +2103,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng cách nối các vế trong câu ghép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2180,12 +2147,9 @@
           "name": "Nói và nghe: Trao đổi ý kiến với người thân Trồng và chăm sóc cây cối, vật nuôi",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trao đổi được ý kiến với người thân Trồng và chăm sóc cây cối, vật nuôi.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -2239,7 +2203,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng cách nối các vế trong câu ghép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2284,7 +2248,7 @@
           "knowledge": [
             {
               "name": "Mở rộng vốn từ theo chủ đề Môi trường.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2334,7 +2298,7 @@
           "knowledge": [
             {
               "name": "Luyện tập về câu ghép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2343,7 +2307,7 @@
           "knowledge": [
             {
               "name": "Luyện tập lập được dàn ý cho bài văn tả người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Kể được về một việc làm thể hiện tinh thần đoàn kết, tương thân tương ái mà em biết.",
@@ -2378,12 +2342,9 @@
           "name": "Nói và nghe: Giới thiệu về một nét đẹp truyền thống",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giới thiệu được một nét đẹp truyền thống của Việt Nam mà em ấn tượng.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             }
           ]
         },
@@ -2438,7 +2399,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng câu đơn và câu ghép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2447,7 +2408,7 @@
           "knowledge": [
             {
               "name": "Luyện tập viết đoạn văn cho bài văn tả người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tìm hiểu được thêm thông tin và giới thiệu về một địa danh được nhắc đến trong bài đọc “Ngàn lời sử xanh”.",
@@ -2533,7 +2494,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng biện pháp điệp từ, điệp ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2577,12 +2538,9 @@
           "name": "Nói và nghe: Giới thiệu về một di tích hoặc danh lam thắng cảnh",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giới thiệu được một di tích hoặc danh lam thắng cảnh.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             }
           ]
         },
@@ -2682,7 +2640,7 @@
           "knowledge": [
             {
               "name": "Mở rộng vốn từ theo chủ đề Đất nước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2718,7 +2676,7 @@
           "knowledge": [
             {
               "name": "Ôn luyện về câu đơn và câu ghép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phân biệt và vận dụng vào làm bài tập về câu đơn và câu ghép.",
@@ -2731,7 +2689,7 @@
           "knowledge": [
             {
               "name": "Ôn luyện về điệp từ, điệp ngữ và dấu gạch ngang.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2740,7 +2698,7 @@
           "knowledge": [
             {
               "name": "Ôn luyện về đoạn văn bày tỏ tình cảm, cảm xúc về một ngày hội được tổ chức ở trường em.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2749,7 +2707,7 @@
           "knowledge": [
             {
               "name": "Ôn luyện viết bài văn tả người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2803,7 +2761,7 @@
           "knowledge": [
             {
               "name": "Củng cố lại kiến thức về dấu gạch ngang.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2847,12 +2805,9 @@
           "name": "Nói và nghe: Nói về cuộc sống thanh bình",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nói được về cuộc sống thanh bình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -2865,7 +2820,7 @@
             },
             {
               "name": "Tìm hiểu và giới thiệu về một vài thành tựu hoặc công trình tiêu biểu của Thủ đô Hà Nội mà em biết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -3050,12 +3005,9 @@
           "name": "Nói và nghe: Thảo luận theo chủ đề Bạn bè mến thương",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thảo luận được theo chủ đề Bạn bè mến thương .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -3091,7 +3043,7 @@
           "knowledge": [
             {
               "name": "Nói được về sự kiện lịch sử gắn với các thông tin đã cho.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoạ.",
@@ -3114,7 +3066,7 @@
           "knowledge": [
             {
               "name": "Luyện tập được về liên kết câu trong đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3145,7 +3097,7 @@
           "knowledge": [
             {
               "name": "Nói được về một quốc gia ở châu Phi mà em biết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
@@ -3163,7 +3115,7 @@
           "knowledge": [
             {
               "name": "Mở rộng vốn từ theo chủ đề Hòa bình .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -3176,7 +3128,7 @@
             },
             {
               "name": "Ghi lại được một số thông tin quan trọng về cuộc đấu tranh chống chế độ a-pác-thai trong bài đọc “Sự sụp đổ của chế độ a-pác-thai”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -3230,7 +3182,7 @@
             },
             {
               "name": "Tìm đọc được truyện “Totto-chan bên cửa sổ” của nhà văn Ku-rô-y-a-na-gi Tét-su-kô.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3248,7 +3200,7 @@
           "knowledge": [
             {
               "name": "Trao đổi được với bạn những điều quan sát từ tranh minh họa của bài đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
@@ -3265,12 +3217,9 @@
           "name": "Nói và nghe: Giới thiệu một địa điểm vui chơi",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giới thiệu được về một địa điểm vui chơi.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             }
           ]
         },
@@ -3283,7 +3232,7 @@
             },
             {
               "name": "Ghi lại được những từ ngữ gợi tả tiếng hót của chim chiền chiện trong bài đọc “Chiền chiện bay lên” mà em thích và giải thích lí do.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -3325,7 +3274,7 @@
           "knowledge": [
             {
               "name": "Luyện tập viết tên người, tên địa lí nước ngoài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3406,7 +3355,7 @@
           "knowledge": [
             {
               "name": "Trao đổi được với bạn về những điều em quan sát trong hai bức ảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
@@ -3428,7 +3377,7 @@
           "knowledge": [
             {
               "name": "Mở rộng được vốn từ theo chủ đề Khám phá .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -3437,11 +3386,11 @@
           "knowledge": [
             {
               "name": "Luyện tập viết đoạn văn nêu lí do tán thành hoặc phản đối một hiện tượng, sự việc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Cùng bạn trao đổi được về những chi tiết thú vị trong bài đọc “Bên ngoài Trái Đất”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3472,12 +3421,9 @@
           "name": "Nói và nghe: Chia sẻ theo chủ đề Điều em muốn nói",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Chia sẻ được theo chủ đề Điều em muốn nói .",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -3486,7 +3432,7 @@
           "knowledge": [
             {
               "name": "Luyện tập viết đoạn văn nêu lí do tán thành hoặc phản đối một hiện tượng, sự việc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Viết được lời chia tay gửi tới thầy cô, bạn bè hoặc một người làm việc ở trường.",
@@ -3521,11 +3467,11 @@
             },
             {
               "name": "Ôn luyện về từ vựng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn luyện về điệp từ, điệp ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3534,11 +3480,11 @@
           "knowledge": [
             {
               "name": "Củng cố lại kiến thức về liên kết các câu trong đoạn văn.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn luyện về câu đơn, câu ghép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết đặt câu sử dụng cặp từ hô ứng.",
@@ -3551,7 +3497,7 @@
           "knowledge": [
             {
               "name": "Ôn luyện viết đoạn văn bày tỏ tình cảm, cảm xúc về một câu chuyện mà em đã học ở lớp Năm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3560,7 +3506,7 @@
           "knowledge": [
             {
               "name": "Ôn luyện viết bài văn tả người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3573,7 +3519,7 @@
             },
             {
               "name": "Viết đoạn văn thể hiện tình cảm, cảm xúc của em về một câu chuyện đã nghe, đã đọc về tình bạn hoặc bài văn tả một người bạn đã gắn bó với em trong những năm học ở trường tiểu học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

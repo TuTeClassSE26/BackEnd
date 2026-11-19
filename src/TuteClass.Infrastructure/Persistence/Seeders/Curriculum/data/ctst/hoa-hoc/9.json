@@ -11,36 +11,19 @@
           "name": "Bài 16: Tính chất chung của kim loại",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận thức khoa học tự nhiên: Nêu được tính chất vật lí của kim loại; Trình bày được tính chất hoá học cơ bản của kim loại: Tác dụng với phi kim (oxygen, lưu huỳnh, chlorine), nước hoặc hơi nước, dung dịch hydrochloric acid, dung dịch muối.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Tìm hiểu tự nhiên: Mô tả được một số khác biệt về tính chất giữa các kim loại thông dụng (nhôm, sắt, vàng…)",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "b. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Tự chủ và tự học: Chủ động, tích cực tìm hiểu các phương pháp và kĩ thuật học tập môn Khoa học tự nhiên.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         },
@@ -48,48 +31,29 @@
           "name": "Bài 17: Dãy hoạt động hoá học của kim loại. Một số phương pháp tách kim loại",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhận thức khoa học tự nhiên:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Nêu được dãy hoạt động hoá học: K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "+ Trình bày được ý nghĩa của dãy hoạt động hoá học.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "+ Nêu được phương pháp tách kim loại theo mức độ hoạt động hóa học của chúng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "Tìm hiểu tự nhiên: Tiến hành được một số thí nghiệm hoặc mô tả được thí nghiệm (qua hình vẽ hoặc học liệu điện tử thí nghiệm) khi cho kim loại tiếp xúc với nước, hydrochloric acid,…",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "b. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Tự chủ và tự học: Chủ động, tích cực tìm hiểu các phương pháp và kĩ thuật học tập môn Khoa học tự nhiên.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 7
             },
             {
               "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 11
             }
           ]
         },
@@ -97,20 +61,9 @@
           "name": "Bài 18: Giới thiệu về hợp kim",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về hợp kim.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để mô tả các giai đoạn cơ bản sản xuất gang và thép trong lò cao; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải thích vì sao trong một số trường hợp thực tiễn, kim loại được sử dụng dưới dạng hợp kim.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -118,21 +71,9 @@
           "name": "Bài 19: Sự khác nhau cơ bản giữa phi kim và kim loại",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu ứng dụng của một số đơn chất phi kim thiết thực trong cuộc sống.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để chỉ ra được sự khác nhau cơ bản về một số tính chất giữa phi kim và kim loại; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để chỉ ra được sự khác nhau cơ bản về một số tính chất giữa phi kim và kim loại; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm phân biệt sự khác nhau cơ bản giữa phi kim và kim loại.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -140,20 +81,9 @@
           "name": "Ôn tập chủ đề 6",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập trong Chủ đề 6.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập chủ đề.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             }
           ]
         }
@@ -166,20 +96,9 @@
           "name": "Bài 20: Giới thiệu về hợp chất hữu cơ",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tự xác định được mục tiêu học tập, nhận biết được những vấn đề còn khó khăn để tìm kiếm sự hỗ trợ từ GV và bạn trong nhóm/lớp khi tìm hiểu về hợp chất hữu cơ và hoá học hữu cơ.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Tiếp nhận và chia sẻ được các thông tin với thầy cô, bạn bè để thực hiện các nhiệm vụ học tập nội dung về hoá học hữu cơ.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Phát hiện được những vấn đề thực tiễn liên quan đến hoá học hữu cơ.",
-              "cognitiveLevel": null
+              "name": "Phát hiện được những vấn đề thực tiễn liên quan đến hoá học hữu cơ",
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -187,21 +106,9 @@
           "name": "Bài 21: Alkane",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tự xác định được mục tiêu học tập, nhận biết được những vấn đề còn khó khăn để tìm kiếm sự hỗ trợ từ GV và bạn trong nhóm/lớp khi tìm hiểu về hydrocarbon, alkane. Trình bày được công thức phân tử, công thức cấu tạo và ứng dụn…",
-              "requirement": "Năng lực tự chủ và tự học: Tự xác định được mục tiêu học tập, nhận biết được những vấn đề còn khó khăn để tìm kiếm sự hỗ trợ từ GV và bạn trong nhóm/lớp khi tìm hiểu về hydrocarbon, alkane. Trình bày được công thức phân tử, công thức cấu tạo và ứng dụng của một số alkane đơn giản (từ C 1 đến C 4 ).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Tiếp nhận và chia sẻ được các thông tin với thầy cô, bạn bè để thực hiện các nhiệm vụ học tập nội dung về alkane.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Phát hiện được những vấn đề thực tiễn liên quan đến hydrocarbon và alkane.",
-              "cognitiveLevel": null
+              "name": "Phát hiện được những vấn đề thực tiễn liên quan đến hydrocarbon và alkane",
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -209,20 +116,8 @@
           "name": "Bài 22: Alkene",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm về alkene; Trình bày được công thức phân tử, công thức cấu tạo và ứng dụng của một số alkene đơn giản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về alkene; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học.",
-              "cognitiveLevel": null
+              "name": "Alkene",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -230,20 +125,8 @@
           "name": "Bài 23: Nguồn nhiên liệu",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm, thành phần, trạng thái tự nhiên của dầu mỏ, khí thiên nhiên và khí mỏ dầu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về nguồn nhiên liệu; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học.",
-              "cognitiveLevel": null
+              "name": "Nguồn nhiên liệu",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -251,20 +134,8 @@
           "name": "Ôn tập chủ đề 7",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập về hợp chất hữu cơ, hydrocarbon, nguồn nhiên liệu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập chủ đề hợp chất hữu cơ, hydrocarbon, nguồn nhiên liệu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": null
+              "name": "Ôn tập chủ đề 7",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -277,20 +148,8 @@
           "name": "Bài 24: Ethylic alcohol",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về ethylic alcohol: công thức phân tử, công thức cấu tạo, tính chất vật lí, độ cồn, tính chất hoá học, điều chế, ứng dụng, tác hại của việc lạm dụng bia rượu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về ethylic alcohol (công thức hoá học, tính chất, điều chế và ứng dụng).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
+              "name": "Ethylic alcohol",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -298,20 +157,8 @@
           "name": "Bài 25: Acetic acid",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về acetic acid (công thức phân tử, công thức cấu tạo, tính chất vật lí, tính chất hoá học, điều chế, ứng dụng).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về acetic acid (công thức hoá học, tính chất, điều chế và ứng dụng).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
+              "name": "Acetic acid",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -319,20 +166,8 @@
           "name": "Ôn tập chủ đề 8",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập về ethylic alcohol và acetic acid.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập chủ đề về ethylic alcohol và acetic acid.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": null
+              "name": "Ôn tập chủ đề 8",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -345,21 +180,8 @@
           "name": "Bài 26: Lipid và chất béo",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm lipid và chất béo; Nêu được khái niệm chất béo, trạng thái tự nhiên, công thức tổng quát của chất béo đơn giản là (R–COO) 3 C 3 H 5 , đặc điểm cấu tạo; Trình bày được tính chất vật lí…",
-              "requirement": "Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm lipid và chất béo; Nêu được khái niệm chất béo, trạng thái tự nhiên, công thức tổng quát của chất béo đơn giản là (R–COO) 3 C 3 H 5 , đặc điểm cấu tạo; Trình bày được tính chất vật lí (trạng thái, tính tan) và tính chất hoá học (phản ứng xà phòng hoá) của chất béo; Viết được phương trình hoá học của phản ứng xà phòng hoá chất béo; Nêu được vai trò của lipid (tham gia vào cấu tạo tế bào và tích luỹ năng lượng trong cơ thể); Trình bày được ứng dụng của chất béo và đề xuất biện pháp sử dụng chất béo cho phù hợp trong việc ăn uống hằng ngày để có cơ thể khoẻ mạnh, tránh được bệnh béo phì.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để tìm hiểu về lipid và chất béo; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học.",
-              "cognitiveLevel": null
+              "name": "Lipid và chất béo",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -367,21 +189,10 @@
           "name": "Bài 27: Glucose và saccharose",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
               "name": "‒ Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm, công thức chung của carbohydrate (glucose và saccharose); Tính chất vật lí, tính chất hoá học của glucose (phản ứng tráng bạc, phản ứng lên men rượu), của saccharose (phản ứng thuỷ…",
               "requirement": "‒ Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm, công thức chung của carbohydrate (glucose và saccharose); Tính chất vật lí, tính chất hoá học của glucose (phản ứng tráng bạc, phản ứng lên men rượu), của saccharose (phản ứng thuỷ phân có xúc tác acid hoặc enzyme); Viết được các phương trình hoá học xảy ra dưới dạng công thức phân tử; Hiểu được vai trò cùng với ứng dụng của glucose và saccharose.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "‒ Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để tìm hiểu về carbohydrate (glucose, saccharose); Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -389,21 +200,10 @@
           "name": "Bài 28: Tinh bột và cellulose",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
               "name": "‒ Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm, công thức hoá học của tinh bột và cellulose; Trình bày được tính chất vật lí, tính chất hoá học của tinh bột và cellulose; Viết được các phương trình hoá học xảy ra dưới dạng công t…",
               "requirement": "‒ Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm, công thức hoá học của tinh bột và cellulose; Trình bày được tính chất vật lí, tính chất hoá học của tinh bột và cellulose; Viết được các phương trình hoá học xảy ra dưới dạng công thức phân tử của các phản ứng: phản ứng thuỷ phân, hồ tinh bột có phản ứng màu với iodine.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "‒ Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để tìm hiểu về tinh bột và cellulose; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -411,21 +211,8 @@
           "name": "Bài 29: Protein",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu về vai trò của protein đối với cơ thể con người.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để tìm hiểu về khái niệm, đặc điểm cấu tạo phân tử (do nhiều amino acid tạo nên, liên kết peptide) và khối lượng phân tử của protein; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV,…",
-              "requirement": "‒ Năng lực giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để tìm hiểu về khái niệm, đặc điểm cấu tạo phân tử (do nhiều amino acid tạo nên, liên kết peptide) và khối lượng phân tử của protein; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học.",
-              "cognitiveLevel": null
+              "name": "Protein",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -433,20 +220,8 @@
           "name": "Bài 30: Polymer",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực tự chủ và tự học: Chủ động, tích cực tìm hiểu khái niệm polymer, monomer, mắt xích, cấu tạo, phân loại polymer (polymer thiên nhiên và polymer tổng hợp), khái niệm chất dẻo, tơ, cao su, vật liệu composite.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học.",
-              "cognitiveLevel": null
+              "name": "Polymer",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -454,20 +229,9 @@
           "name": "Ôn tập chủ đề 9",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập về chất béo, lipid, carbohydrate, protein và polymer.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Năng lực giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập chủ đề.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "‒ Năng lực giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             }
           ]
         }
@@ -480,21 +244,10 @@
           "name": "Bài 31: Sơ lược về hóa học Vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Tự chủ và tự học: Chủ động, tích cực tìm hiểu hàm lượng các nguyên tố hoá học chủ yếu trong vỏ Trái Đất.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để phân loại các dạng chất chủ yếu trong vỏ Trái Đất (oxide, muối, …); Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "‒ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm trình bày được những lợi ích cơ bản về kinh tế, xã hội từ việc khai thác vỏ Trái Đất; Lợi ích của sự tiết kiệm và bảo vệ nguồn tài nguyên, sử dụng vật liệu tái chế, … phục vụ…",
               "requirement": "‒ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm trình bày được những lợi ích cơ bản về kinh tế, xã hội từ việc khai thác vỏ Trái Đất; Lợi ích của sự tiết kiệm và bảo vệ nguồn tài nguyên, sử dụng vật liệu tái chế, … phục vụ cho sự phát triển bền vững.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -502,20 +255,9 @@
           "name": "Bài 32: Khai thác đá vôi. Công nghiệp silicate",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Tự chủ và tự học: Chủ động, tích cực tìm hiểu nguồn đá vôi, thành phần chính của đá vôi trong tự nhiên và các ứng dụng từ đá vôi.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để mô tả các công đoạn chính sản xuất đồ gốm, thuỷ tinh, xi măng; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "‒ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm trình bày được sơ lược ngành công nghiệp silicate để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -523,21 +265,15 @@
           "name": "Bài 33: Khai thác nhiên liệu hoá thạch",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm nhiên liệu hoá thạch.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "‒ Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày được lợi ích của việc sử dụng nhiên liệu hoá thạch và thực trạng của việc khai thác nhiên liệu hoá thạch hiện nay; Hoạt động nhóm một cách hiệu quả đảm bảo các thành viên trong nhóm đều đượ…",
               "requirement": "‒ Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để trình bày được lợi ích của việc sử dụng nhiên liệu hoá thạch và thực trạng của việc khai thác nhiên liệu hoá thạch hiện nay; Hoạt động nhóm một cách hiệu quả đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "‒ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm nêu được một số giải pháp hạn chế việc sử dụng nhiên liệu hoá thạch để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -545,22 +281,10 @@
           "name": "Bài 34: Nguồn carbon. Chu trình carbon và sự ấm lên toàn cầu",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Tự chủ và tự học: Chủ động, tích cực tìm hiểu một số dạng tồn tại phổ biến của nguyên tố carbon trong tự nhiên.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt sản phẩm và sự phát năng lượng từ quá trình đốt cháy than, các hợp chất hữu cơ; Chu trình carbon trong tự nhiên và vai trò của carbon dioxide trong chu trình đó; Nguồn gốc tự nhiên và nguồn…",
-              "requirement": "‒ Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt sản phẩm và sự phát năng lượng từ quá trình đốt cháy than, các hợp chất hữu cơ; Chu trình carbon trong tự nhiên và vai trò của carbon dioxide trong chu trình đó; Nguồn gốc tự nhiên và nguồn gốc nhân tạo của methane; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày ý kiến.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "‒ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm nêu được những bằng chứng của biến đổi khí hậu, thời tiết do tác động của sự ấm lên toàn cầu trong thời gian gần đây; Dự đoán về các tác động tiêu cực trước mắt và lâu dài mộ…",
               "requirement": "‒ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm nêu được những bằng chứng của biến đổi khí hậu, thời tiết do tác động của sự ấm lên toàn cầu trong thời gian gần đây; Dự đoán về các tác động tiêu cực trước mắt và lâu dài một số biện pháp giảm lượng khí thải carbon dioxide ở trong nước và ở phạm vi toàn cầu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -568,20 +292,9 @@
           "name": "Ôn tập chủ đề 10",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập trong Chủ đề 10.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập chủ đề.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "‒ Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             }
           ]
         }

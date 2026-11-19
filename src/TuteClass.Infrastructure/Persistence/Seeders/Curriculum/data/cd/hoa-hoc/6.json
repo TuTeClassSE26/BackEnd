@@ -34,7 +34,7 @@
             },
             {
               "name": "Đưa ra được một số ví dụ về đặc điểm cơ bản của ba thể chất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -47,7 +47,7 @@
             },
             {
               "name": "Tiến hành được thí nghiệm về sự chuyển thể",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được quá trình diễn ra sự chuyển thể: nóng chảy, đông đặc, bay hơi, ngưng tụ, sôi.",
@@ -81,7 +81,7 @@
             },
             {
               "name": "Nhận ra được một số khí cũng có thể hoà tan trong nước để tạo thành một dung dịch; các chất rắn hoà tan và không hoà tan trong nước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nêu được các yếu tố ảnh hưởng đến lượng chất rắn hoà tan trong nước.",
@@ -102,7 +102,7 @@
             },
             {
               "name": "Chi ra được mối liên hệ giữa tính chất vật lí của một số chất thông thường với phương pháp tách chúng ra khỏi hỗn hợp và ứng dụng của các chất trong thực tiễn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

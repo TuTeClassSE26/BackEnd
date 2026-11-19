@@ -119,7 +119,7 @@
             },
             {
               "name": "Nếu được các giai đoạn phát triển của cuộc đấu tranh giành độc lập dân tộc ở Đông Nam Á.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được những ảnh hưởng của chế độ thực dân đối với các thuộc địa. Liên hệ với thực tế ở Việt Nam.",
@@ -140,32 +140,34 @@
           "name": "Bài 7: Khái quát về chiến tranh bảo vệ tổ quốc trong lịch sử Việt Nam",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Hiểu được khái niệm chiến tranh bảo vệ Tổ quốc và chiến tranh giải phóng dân tộc.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Khai thác các nguồn tư liệu (tư liệu lịch sử, địa lí, chính trị, bản đồ) để nêu được vị trí địa chiến lược của Việt Nam;",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Sưu tầm và sử dụng tư liệu lịch sử trình bày được nội dung chính của các cuộc kháng chiến của dân tộc Việt Nam trước năm 1945.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Nêu được nguyên nhân chính dẫn đến thắng lợi, không thành công của các cuộc kháng chiến chống xâm lược.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Phân tích được vai trò, ý nghĩa của chiến tranh bảo vệ Tổ quốc và chiến tranh giải phóng dân tộc trong lịch sử Việt Nam.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Trình bày được bối cảnh lịch sử, diễn biến chính, ý nghĩa của các cuộc khởi nghĩa tiêu biểu trước năm 1945.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 7
             }
           ]
         },
@@ -186,15 +188,11 @@
             },
             {
               "name": "Rút ra được những bài học lịch sử chính của các cuộc khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được giá trị các bài học lịch sử đối với sự nghiệp xây dựng và bảo vệ Tổ quốc hiện nay.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Tự hào về truyền thống đấu tranh bất khuất của dân tộc Việt Nam trong lịch sử. Sẵn sàng tham gia đống góp vào sự nghiệp xây dựng và bảo vệ Tổ quốc.",
-              "cognitiveLevel": null
             }
           ]
         }

@@ -318,7 +318,7 @@
             },
             {
               "name": "Điều tra việc thực hiện tiêm phòng bệnh, dịch bệnh trong trường học hoặc tại địa phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -469,11 +469,11 @@
             },
             {
               "name": "Lấy được một số ví dụ minh họa các dạng tập tính ở động vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lấy được ví dụ chứng minh pheromone là chất được sử dụng như những tín hiệu hóa học của các cá thể cùng loài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân biệt được tập tính bẩm sinh và tập tính học được. Lấy được ví dụ minh họa.",
@@ -604,7 +604,7 @@
             },
             {
               "name": "Phân biệt các hình thức phát triển qua biến thái và không qua biến thái.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân tích được ý nghĩa của sự phát triển qua biến thái hoàn toàn ở động vật đối với đời sống của chúng.",

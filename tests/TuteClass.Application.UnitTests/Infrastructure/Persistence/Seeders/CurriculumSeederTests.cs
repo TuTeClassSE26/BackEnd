@@ -46,6 +46,46 @@ public sealed class CurriculumSeederTests
     }
 
     [Fact]
+    public async Task SeedAsync_KeepsKnowledgeCode_WhenEarlierJunkRowIsRemoved()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "tuteclass-curriculum-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(Path.Combine(directory, "kntt", "toan"));
+        var file = Path.Combine(directory, "kntt", "toan", "12.json");
+        await File.WriteAllTextAsync(file, KnowledgeSlice(
+            """{ "name": "Năng lực tự chủ và tự học:" }, { "name": "Giải phương trình.", "cognitiveLevel": "Apply" }"""));
+
+        await using var db = CreateDb();
+        var seeder = new CurriculumSeeder(NullLogger<CurriculumSeeder>.Instance) { DataDirectoryOverride = directory };
+        await seeder.SeedAsync(db, CancellationToken.None);
+
+        await File.WriteAllTextAsync(file, KnowledgeSlice(
+            """{ "name": "Giải phương trình.", "cognitiveLevel": "Apply", "index": 2 }"""));
+        await seeder.SeedAsync(db, CancellationToken.None);
+
+        var kept = await db.CurriculumNodes.SingleAsync(node => node.Code == "kntt.toan.12.ch01.b01.k02");
+        kept.Name.Should().Be("Giải phương trình.");
+        kept.RequirementLevel.Should().Be("Apply");
+        kept.CurriculumNodeId.Should().Be(CurriculumSeeder.IdFromCode("kntt.toan.12.ch01.b01.k02"));
+        var junk = await db.CurriculumNodes.IgnoreQueryFilters().SingleAsync(node => node.Code == "kntt.toan.12.ch01.b01.k01");
+        junk.IsDeleted.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task SeedAsync_RejectsKnowledgeIndexOutOfOrder()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "tuteclass-curriculum-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(Path.Combine(directory, "kntt", "toan"));
+        await File.WriteAllTextAsync(Path.Combine(directory, "kntt", "toan", "12.json"), KnowledgeSlice(
+            """{ "name": "A", "index": 3 }, { "name": "B", "index": 2 }"""));
+
+        await using var db = CreateDb();
+        var seeder = new CurriculumSeeder(NullLogger<CurriculumSeeder>.Instance) { DataDirectoryOverride = directory };
+        var act = () => seeder.SeedAsync(db, CancellationToken.None);
+
+        await act.Should().ThrowAsync<InvalidOperationException>();
+    }
+
+    [Fact]
     public void ShippedCatalog_OmitsPhysicsGrade2_AndIncludesMathGrade12()
     {
         var directory = CurriculumSeeder.LocateDataDirectory();
@@ -73,7 +113,9 @@ public sealed class CurriculumSeederTests
         db.CurriculumNodes.AddRange(
             Node(chapterId, null, CurriculumNodeType.Chapter, "Chương đạo hàm", 1, SeedConstants.SubjectToanId, "Grade12"),
             Node(lessonId, chapterId, CurriculumNodeType.Lesson, "Tính đơn điệu", 1, SeedConstants.SubjectToanId, "Grade12"),
-            Node(knowledgeId, lessonId, CurriculumNodeType.Knowledge, "Dấu của đạo hàm", 1, SeedConstants.SubjectToanId, "Grade12", "Nhận biết chiều biến thiên."));
+            Node(knowledgeId, lessonId, CurriculumNodeType.Knowledge, "Dấu của đạo hàm", 1, SeedConstants.SubjectToanId, "Grade12", "Nhận biết chiều biến thiên."),
+            Node(Guid.NewGuid(), chapterId, CurriculumNodeType.Lesson, "Lesson 4", 2, SeedConstants.SubjectToanId, "Grade12"),
+            Node(Guid.NewGuid(), null, CurriculumNodeType.Chapter, "Chương rỗng", 2, SeedConstants.SubjectToanId, "Grade12"));
         await db.SaveChangesAsync();
 
         var catalog = new CurriculumCatalogService(new CurriculumRepository(db));
@@ -83,6 +125,7 @@ public sealed class CurriculumSeederTests
 
         var tree = await catalog.GetTreeAsync(SeedConstants.SubjectToanId, "12", SeedConstants.TextbookSeriesKnttId, CancellationToken.None);
         tree.Chapters.Should().ContainSingle(chapter => chapter.Name == "Chương đạo hàm");
+        tree.Chapters[0].Lessons.Should().ContainSingle("a lesson without knowledge is hidden");
         tree.Chapters[0].Lessons[0].Knowledge.Should().ContainSingle(item => item.NodeId == knowledgeId);
 
         var act = () => catalog.ResolveKnowledgeAsync(
@@ -139,6 +182,16 @@ public sealed class CurriculumSeederTests
               ]
             }
           ]
+        }
+        """;
+
+    private static string KnowledgeSlice(string knowledge) =>
+        $$"""
+        {
+          "seriesCode": "kntt",
+          "subjectSlug": "toan",
+          "grade": 12,
+          "chapters": [ { "name": "Chương 1", "lessons": [ { "name": "Bài 1", "knowledge": [ {{knowledge}} ] } ] } ]
         }
         """;
 

@@ -11,36 +11,19 @@
           "name": "Bài 15: Tính chất chung của kim loại",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận thức khoa học tự nhiên: Nêu được tính chất vật lí của kim loại; trình bày được tính chất hoá học cơ bản của kim loại: Tác dụng với phi kim (oxygen, lưu huỳnh, chlorine), nước hoặc hơi nước, dung dịch hydrochloric acid, dung dịch muối.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Tìm hiểu tự nhiên: Mô tả được một số khác biệt về tính chất giữa các kim loại thông dụng (nhôm, sắt, vàng,…)",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "b. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Tự chủ và tự học: Chủ động, tích cực tìm hiểu các phương pháp và kĩ thuật học tập môn Khoa học tự nhiên.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         },
@@ -48,44 +31,24 @@
           "name": "Bài 16: Dãy hoạt động hoá học",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhận thức khoa học tự nhiên:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Nêu được dãy hoạt động hoá học: K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "+ Trình bày được ý nghĩa của dãy hoạt động hoá học.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Tìm hiểu tự nhiên: Tiến hành được một số thí nghiệm hoặc mô tả được thí nghiệm (qua hình vẽ hoặc học liệu điện tử thí nghiệm) khi cho kim loại tiếp xúc với nước, hydrochloric acid,…",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "b. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Tự chủ và tự học: Chủ động, tích cực tìm hiểu các phương pháp và kĩ thuật học tập môn Khoa học tự nhiên.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },
@@ -102,15 +65,15 @@
             },
             {
               "name": "+ Tách sắt ra khỏi iron (III) oxide bởi carbon oxide.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Tách nhôm ra khỏi aluminium oxide bởi phản ứng điện phân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Tách kẽm khỏi zinc sulfide bởi oxygen và carbon (than).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nêu được khái niệm hợp kim.",
@@ -152,7 +115,7 @@
             },
             {
               "name": "Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -199,7 +162,7 @@
             },
             {
               "name": "Tiến hành được (hoặc quan sát qua học liệu điện tử) thí nghiệm đốt cháy butane từ đó rút ra được tính chất hoá học cơ bản của alkane.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được ứng dụng làm nhiên liệu của alkane trong thực tiễn.",
@@ -262,7 +225,7 @@
             },
             {
               "name": "‒ Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -350,7 +313,7 @@
             },
             {
               "name": "Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -397,7 +360,7 @@
             },
             {
               "name": "Tiến hành được thí nghiệm (hoặc quan sát thí nghiệm) phản ứng tráng bạc của glucose.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được vai trò và ứng dụng của glucose (chất dinh dưỡng quan trọng của người và động vật) và của saccharose (nguyên liệu quan trọng trong công nghiệp thực phẩm). Ý thức được tầm quan trọng của việc sử dụng hợp lí saccharose. Nhận biết được các…",
@@ -452,7 +415,7 @@
             },
             {
               "name": "Tiến hành được (hoặc quan sát qua video) thí nghiệm của protein: bị đông tụ khi có tác dụng của HCI, nhiệt độ, dễ bị phân huỷ khi đun nóng mạnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phân biệt được protein (len lông cừu, tơ tằm) với chất khác (tơ nylon).",
@@ -494,7 +457,7 @@
             },
             {
               "name": "Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -512,7 +475,7 @@
             },
             {
               "name": "Phân loại được các dạng chất chủ yếu trong vỏ trái đất (oxide, muối...)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trình bày được những lợi ích cơ bản về kinh tế, xã hội từ việc khai thác vỏ trái đất (nhiên liệu, vật liệu, nguyên liệu) lợi ích của sự tiết kiệm và bảo vệ nguồn tài nguyên, sử dụng vật liệu tái chế,...phục vụ cho sự phát triển bền vững.",
@@ -583,7 +546,7 @@
             },
             {
               "name": "Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

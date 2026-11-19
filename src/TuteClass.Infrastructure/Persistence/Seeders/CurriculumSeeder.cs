@@ -210,11 +210,21 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
                 var lessonId = IdFromCode(lessonCode);
                 yield return CreateNode(lessonId, chapterId, CurriculumNodeType.Lesson, lessonCode, lesson.Name, null, null, lessonIndex + 1);
 
+                // "index" pins a row's code after junk rows before it were removed, so kNN never shifts.
                 var knowledge = lesson.Knowledge ?? [];
+                var previousIndex = 0;
                 for (var knowledgeIndex = 0; knowledgeIndex < knowledge.Count; knowledgeIndex++)
                 {
                     var item = knowledge[knowledgeIndex];
-                    var knowledgeCode = $"{lessonCode}.k{knowledgeIndex + 1:00}";
+                    var index = item.Index ?? knowledgeIndex + 1;
+                    if (index <= previousIndex)
+                    {
+                        throw new InvalidOperationException(
+                            $"Knowledge index {index} in lesson '{lesson.Name}' must be greater than {previousIndex} in {file}.");
+                    }
+
+                    previousIndex = index;
+                    var knowledgeCode = $"{lessonCode}.k{index:00}";
                     yield return CreateNode(
                         IdFromCode(knowledgeCode),
                         lessonId,
@@ -223,7 +233,7 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
                         item.Name,
                         item.Requirement,
                         item.CognitiveLevel,
-                        knowledgeIndex + 1);
+                        index);
                 }
             }
         }
@@ -324,5 +334,6 @@ public sealed class CurriculumSeeder(ILogger<CurriculumSeeder> logger) : IDataSe
         public string Name { get; set; } = string.Empty;
         public string? Requirement { get; set; }
         public string? CognitiveLevel { get; set; }
+        public int? Index { get; set; }
     }
 }

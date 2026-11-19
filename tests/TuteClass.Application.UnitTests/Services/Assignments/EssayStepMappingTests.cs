@@ -54,5 +54,62 @@ public class EssayStepMappingTests
         Assert.Equal(6m, EssayStepMapping.Score(10m, 6m, []));
         Assert.Equal(10m, EssayStepMapping.Score(10m, 100m, []));
     }
+
+    [Fact]
+    public void Map_PreservesTaxonomyErrorsAndTeacherVerified()
+    {
+        var dto = JsonSerializer.Deserialize<StepEvaluationDto>("""
+            {
+              "stepIndex": 2,
+              "status": "LOGIC_ERROR",
+              "isFirstMeaningfulError": true,
+              "consequentialError": false,
+              "deduction": 1,
+              "feedback": "Phân tích sai",
+              "teacherVerified": false,
+              "errors": [
+                {
+                  "errorId": "err-s2-01",
+                  "errorCode": "FACTORISATION_ERROR",
+                  "category": "ALGEBRAIC_ERROR",
+                  "evidence": "(x-2)(x-2)",
+                  "expectedCorrection": "(x-2)(x-3)",
+                  "verificationStatus": "AI_DETECTED",
+                  "confidence": 0.9
+                }
+              ]
+            }
+            """)!;
+
+        var mapped = EssayStepMapping.Map(dto);
+        Assert.NotNull(mapped.Errors);
+        Assert.Single(mapped.Errors!);
+        Assert.Equal("FACTORISATION_ERROR", mapped.Errors![0].ErrorCode);
+        Assert.Equal("ALGEBRAIC_ERROR", mapped.Errors[0].Category);
+        Assert.Equal("(x-2)(x-2)", mapped.Errors[0].Evidence);
+        Assert.Equal("AI_DETECTED", mapped.Errors[0].VerificationStatus);
+        Assert.False(mapped.TeacherVerified);
+
+        var fromBreakdown = EssayStepMapping.FromBreakdown(JsonSerializer.Deserialize<PythonRubricBreakdownItem>("""
+            {
+              "step_index": 2,
+              "status": "LOGIC_ERROR",
+              "deduction": 1,
+              "feedback": "Phân tích sai",
+              "matched_rubric_step_id": null,
+              "errors": [
+                {
+                  "errorId": "err-s2-01",
+                  "errorCode": "FACTORISATION_ERROR",
+                  "category": "ALGEBRAIC_ERROR",
+                  "evidence": "(x-2)(x-2)",
+                  "verificationStatus": "AI_DETECTED"
+                }
+              ]
+            }
+            """)!);
+        Assert.Single(fromBreakdown.Errors!);
+        Assert.Equal("FACTORISATION_ERROR", fromBreakdown.Errors![0].ErrorCode);
+    }
 }
 

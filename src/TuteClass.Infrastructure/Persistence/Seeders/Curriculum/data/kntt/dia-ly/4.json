@@ -24,7 +24,7 @@
             },
             {
               "name": "Đưa ra được một số biện pháp bảo vệ thiên nhiên và phòng chống thiên tai ở vùng Trung du và miền núi phía Bắc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -93,7 +93,7 @@
             },
             {
               "name": "Đưa ra được một số biện pháp bảo vệ thiên nhiên ở vùng Đồng bằng Bắc Bộ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -183,11 +183,11 @@
             },
             {
               "name": "Bày tỏ được cảm nghĩ về truyền thống hiếu học của dân tộc Việt Nam",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đề xuất ở mức độ đơn giản một số biến pháp để giữ gìn, bảo vệ các di tích lịch sử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -196,7 +196,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về đặc điểm thiên nhiên, dân cư và hoạt động xuất, lịch sử và văn hoá truyền thống ở địa phương em, vùng Trung du và miền núi Bắc Bộ, vùng Đồng bằng Bắc Bộ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -243,7 +243,7 @@
             },
             {
               "name": "Nếu được một số hoạt động kinh tế biển ở vùng Duyên hải miền Trung (làm muỗi, đánh bắt và nuôi trồng hải sản, du lịch biển, giao thông đường biển,...).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },

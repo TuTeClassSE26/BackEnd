@@ -11,54 +11,35 @@
           "name": "Bài 36: Khái quát về di truyền học",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu khái quát về di truyền học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Tương tác tích cực với các thành viên trong nhóm, sử dụng ngôn ngữ một cách khoa học để diễn đạt. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi th…",
-              "requirement": "Giao tiếp và hợp tác: Tương tác tích cực với các thành viên trong nhóm, sử dụng ngôn ngữ một cách khoa học để diễn đạt. Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi thực hiện các nhiệm vụ được giao trong quá trình học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhận thức khoa học tự nhiên:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+ Nêu được khái niệm di truyền, khái niệm biến dị.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
               "name": "+ Nêu được gene quy định di truyền và biến dị ở sinh vật, qua đó gene được xem là trung tâm của di truyền học.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 9
             },
             {
               "name": "+ Nêu được ý tưởng của Mendel về nhân tố di truyền là cơ sở cho những nghiên cứu về gene.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 10
             },
             {
               "name": "+ Dựa vào thí nghiệm lai một cặp tính trạng, nêu được các thuật ngữ trong nghiên cứu các quy luật di truyền: tính trạng, nhân tố di truyền, cơ thể thuần chủng, tỉnh trạng tương phản, tính trạng trội, tính trạng lặn, kiểu hình, kiểu gene, allele, dòng t…",
               "requirement": "+ Dựa vào thí nghiệm lai một cặp tính trạng, nêu được các thuật ngữ trong nghiên cứu các quy luật di truyền: tính trạng, nhân tố di truyền, cơ thể thuần chủng, tỉnh trạng tương phản, tính trạng trội, tính trạng lặn, kiểu hình, kiểu gene, allele, dòng thuần.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "+ Phân biệt, sử dụng được một số kí hiệu trong nghiên cứu di truyền (P, F 1 , F 2 ,…)",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         },
@@ -66,52 +47,34 @@
           "name": "Bài 37: Các quy luật di truyền của Mendel",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về các quy luật di truyền của Mendel.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Tập hợp nhóm theo đúng yêu cầu, nhanh và đảm bảo trật tự. Xác định nội dung hợp tác nhóm. Thảo luận nhóm, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhận thức khoa học tự nhiên:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+ Dựa vào công thức lai một cặp tính trạng và kết quả lai trong thí nghiệm của Mendel; giải thích được kết quả thí nghiệm theo Mendel; phát biểu được quy luật phân li.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 8
             },
             {
               "name": "+ Trình bày được thí nghiệm lai phân tích. Nêu được vai trò của phép lai phân tích.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 9
             },
             {
               "name": "+ Dựa vào công thức lai hai tính trạng và kết quả lai trong thí nghiệm của Mendel. Giải thích được kết quả thí nghiệm theo Mendel. Phát biểu được quy luật phân li độc lập.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 10
             },
             {
               "name": "Tìm hiểu tự nhiên: Phân tích được kết quả thí nghiệm và giải thích quy luật phân li và quy luật phân li độc lập.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 11
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học:",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         },
@@ -119,52 +82,34 @@
           "name": "Bài 38: Nucleic acid và gene",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về nucleic acid và gene.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về nucleic acid và gene.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhận thức khoa học tự nhiên:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+ Nêu được khái niệm nucleic acid. Kể tên được các loại nucleic acid: DNA và RNA.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
               "name": "+ Nêu được chức năng của DNA trong việc lưu trữ, bảo quản, truyền đạt thông tin di truyền.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 9
             },
             {
               "name": "+ Nêu được khái niệm gene.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 10
             },
             {
               "name": "+ Nêu được sơ lược về tính đặc trưng cá thể của hệ gene và một số ứng dụng của phân tích DNA trong xác định huyết thống, truy tìm tội phạm,…",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "+ Trình bày được RNA có cấu trúc 1 mạch, chứa 4 loại ribonucleotide. Phân biệt được các loại RNA dựa vào chức năng.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 12
             }
           ]
         },
@@ -173,7 +118,7 @@
           "knowledge": [
             {
               "name": "Quan sát hình ảnh (hoặc sơ đồ), mô tả sơ lược quá trình tái bản của DNA và kết quả của quá trình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được ý nghĩa di truyền của tái bản DNA.",
@@ -241,7 +186,7 @@
             },
             {
               "name": "Lấy được ví dụ chứng minh mỗi loài có bộ nhiễm sắc thể đặc trưng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Thực hành: Quan sát được tiêu bản nhiễm sắc thể dưới kính hiển vi.",

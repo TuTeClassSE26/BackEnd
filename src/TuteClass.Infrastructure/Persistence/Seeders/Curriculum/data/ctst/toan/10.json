@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Mệnh đề",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -21,7 +21,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Tập hợp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -30,7 +30,7 @@
           "knowledge": [
             {
               "name": "Bài 3: Các phép toán trên tập hợp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -39,7 +39,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương I",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -53,7 +53,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Bất phương trình bậc nhất hai ẩn",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -62,7 +62,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Hệ bất phương trình bậc nhất hai ẩn",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -71,7 +71,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương II",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -85,7 +85,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Hàm số và đồ thị",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -94,7 +94,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Hàm số bậc hai",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -103,7 +103,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương III",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -117,7 +117,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Giá trị lượng giác của một góc từ 0° đến 180°",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -126,7 +126,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Định lí côsin và định lí sin",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -135,7 +135,7 @@
           "knowledge": [
             {
               "name": "Bài 3: Giải tam giác và ứng dụng thực tế",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -144,7 +144,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương IV",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -158,7 +158,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Khái niệm vectơ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -167,7 +167,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Tổng và hiệu của hai vectơ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -176,7 +176,7 @@
           "knowledge": [
             {
               "name": "Bài 3: Tích của một số với một vectơ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -185,7 +185,7 @@
           "knowledge": [
             {
               "name": "Bài 4: Tích vô hướng của hai vectơ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -194,7 +194,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương V",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -208,7 +208,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Số gần đúng và sai số",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -217,7 +217,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -226,7 +226,7 @@
           "knowledge": [
             {
               "name": "Bài 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -235,7 +235,7 @@
           "knowledge": [
             {
               "name": "Bài 4: Các số đặc trưng đo mức độ phân tán của mẫu số liệu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -244,7 +244,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương VI",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -258,7 +258,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Dùng máy tính cầm tay để tính toán với số gần đúng và tính các số đặc trưng của mẫu số liệu thống kê",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -267,7 +267,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Dùng bảng tính để tính các số đặc trưng của mẫu số liệu thống kê",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -281,7 +281,7 @@
           "knowledge": [
             {
               "name": "Bảng giải thích thuật ngữ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -292,12 +292,7 @@
       "lessons": [
         {
           "name": "Bảng tra cứu thuật ngữ",
-          "knowledge": [
-            {
-              "name": "Bảng tra cứu thuật ngữ",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -309,7 +304,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Dấu của tam thức bậc hai",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -318,7 +313,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Giải bất phương trình bậc hai một ẩn",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -327,7 +322,7 @@
           "knowledge": [
             {
               "name": "Bài 3: Phương trình quy về phương trình bậc hai",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -336,7 +331,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương VII",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -350,7 +345,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Quy tắc cộng và quy tắc nhân",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -359,7 +354,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Hoán vị, chỉnh hợp và tổ hợp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -368,7 +363,7 @@
           "knowledge": [
             {
               "name": "Bài 3: Nhị thức Newton",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -377,7 +372,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương VIII",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -391,7 +386,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Toạ độ của vectơ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -400,7 +395,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Đường thẳng trong mặt phẳng toạ độ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -409,7 +404,7 @@
           "knowledge": [
             {
               "name": "Bài 3: Đường tròn trong mặt phẳng toạ độ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -418,7 +413,7 @@
           "knowledge": [
             {
               "name": "Bài 4: Ba đường conic trong mặt phẳng toạ độ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -427,7 +422,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương IX",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -441,7 +436,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Không gian mẫu và biến cố",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -450,7 +445,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Xác suất của biến cố",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -459,7 +454,7 @@
           "knowledge": [
             {
               "name": "Bài tập cuối chương X",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -473,7 +468,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Vẽ đồ thị hàm số bậc hai bằng phần mềm GeoGebra",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -482,7 +477,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Vẽ ba đường conic bằng phần mềm GeoGebra",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -496,7 +491,7 @@
           "knowledge": [
             {
               "name": "Bảng giải thích thuật ngữ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -507,12 +502,7 @@
       "lessons": [
         {
           "name": "Bảng tra cứu thuật ngữ",
-          "knowledge": [
-            {
-              "name": "Bảng tra cứu thuật ngữ",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     }

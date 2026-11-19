@@ -42,7 +42,7 @@
           "knowledge": [
             {
               "name": "Kết nối máy tính với các thiết bị số thông dụng như điện thoại thông minh, ti vi có khả năng kết nối Internet.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -51,7 +51,7 @@
           "knowledge": [
             {
               "name": "Kết nối máy tính với các thiết bị số thông dụng như vòng đeo tay thông minh, thiết bị thực tế ảo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -69,7 +69,7 @@
             },
             {
               "name": "Mô tả sơ lược được vai trò và chức năng của giao thức mạng nói chung và giao thức TCP/IP nói riêng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -87,7 +87,7 @@
           "knowledge": [
             {
               "name": "Kết nối được thiết bị thông minh vào mạng máy tính trong điều kiện phần cứng và phần mềm đã được chuẩn bị đầy đủ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -124,7 +124,7 @@
           "knowledge": [
             {
               "name": "Làm quen được với một số thành phần chính trong màn hình làm việc của phần mềm Google Sites.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Sử dụng được phần mềm Google Sites để tạo một trang web.",
@@ -132,7 +132,7 @@
             },
             {
               "name": "Tạo được trang web mới và có thể xem trang web trước khi xuất bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Sử dụng được công cụ Themes để tạo giao diện cho trang web.",
@@ -149,7 +149,7 @@
           "knowledge": [
             {
               "name": "Tạo thêm trang web và thiết kế được thanh điều hướng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được các thao tác trên trang web như: nhân bản trang web, đổi tên trang web, tạo các trang web con, ẩn trang web, xoá trang web, thay đổi vị trí trang web.",
@@ -174,7 +174,7 @@
             },
             {
               "name": "Tạo được chân trang cho trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -191,7 +191,7 @@
             },
             {
               "name": "Tạo được nút bấm liên kết đến trang khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -217,11 +217,11 @@
             },
             {
               "name": "Tạo được trang web nhúng Google Calendar, YouTube, Google Drive.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tạo được trang web hiển thị dạng nội dung thu gọn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -234,7 +234,7 @@
             },
             {
               "name": "Tạo được trang web hiển thị được bản đồ và biểu mẫu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết cách chia sẻ, cộng tác, xem lịch sử thay đổi và tạo bản sao cho trang web.",
@@ -282,7 +282,7 @@
             },
             {
               "name": "Định dạng văn bản, phông chữ, tạo liên kết, danh sách.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -403,7 +403,7 @@
             },
             {
               "name": "Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi ý kiến về những thông tin trên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -411,16 +411,14 @@
           "name": "Bài G2: Nhóm nghề quản trị thuộc ngành Công nghệ thông tin",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thông tin hướng nghiệp nhóm nghề quản trị thuộc ngành Công nghệ thông tin.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Các kênh giao lưu, học tập và nhu cầu nhân lực của nhóm nghề quản trị.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -428,16 +426,14 @@
           "name": "Bài G3: Một số nghề ứng dụng tin học và một số ngành thuộc lĩnh vực Công nghệ thông tin",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Một số ngành nghề và lĩnh vực có sử dụng nhân lực công nghệ thông tin, vai trò và công việc của chuyên viên công nghệ thông tin trong một số ngành nghề.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Thông tin ngành đào tạo của một số cơ sở đào tạo Tin học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         }

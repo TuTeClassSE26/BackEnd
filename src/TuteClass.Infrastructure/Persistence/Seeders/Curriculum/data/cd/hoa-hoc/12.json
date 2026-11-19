@@ -11,24 +11,8 @@
           "name": "Bài 1: Ester – Lipid",
           "knowledge": [
             {
-              "name": "1) Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất được một số giải thích về các hiện tượng xảy ra là hiện tượng vật lý hay hiện tượng hóa học.",
-              "cognitiveLevel": null
+              "name": "Ester – Lipid",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -36,24 +20,8 @@
           "name": "Bài 2: Xà phòng và chất giặt rửa tổng hợp",
           "knowledge": [
             {
-              "name": "1) Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất được một số giải thích về các hiện tượng xảy ra là hiện tượng vật lý hay hiện tượng hóa học.",
-              "cognitiveLevel": null
+              "name": "Xà phòng và chất giặt rửa tổng hợp",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -66,20 +34,19 @@
           "name": "Bài 3: Giới thiệu về carbohydrate",
           "knowledge": [
             {
-              "name": "Sau bài học, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được khái niệm, cách phân loại carbohydrate; trạng thái tự nhiên của glucose, fructose, saccharose, maltose, tinh bột và cellulose.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Viết được công thức cấu tạo dạng mạch hở, dạng mạch vòng và gọi được tên của một số carbohydrate: glucose và fructose; saccharose, maltose; tinh bột và cellulose.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Trình bày được sự chuyển hoá tinh bột trong cơ thể, sự tạo thành tinh bột trong cây xanh và ứng dụng của một số carbohydrate.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -92,15 +59,15 @@
             },
             {
               "name": "Tính chất hoá học cơ bản của glucose và fructose (phản ứng với copper (II) hydroxide, nước bromine, thuộc thử Tollens, phản ứng lên men của glucose, phản ứng riêng ca nhóm -OH hemiacetal khi glucose ở dạng mạch vòng)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính chất hoá học cơ bản của saccharose (phản ứng với copper (II) hydroxide, phản ứng thuỷ phân)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính chất hoá học cơ bản của tinh bột (phản ứng thuỷ phân, phản ứng với iodine); của cellelose (phản ứng thuỷ phân, phản ứng với nitric acid và với nước Schweizer (svayde)).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -122,7 +89,7 @@
             },
             {
               "name": "gốc - chức (số nguyên tử C trong phân tử ≤ 5), tên thông thường của một số amine hay gặp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được đặc điểm về tính chất vật lí của amine (trạng thái, nhiệt độ sôi, nhiệt độ nóng chảy, khả năng hoà tan).",
@@ -173,21 +140,9 @@
           "name": "Bài 7: Peptide, protein và enzyme",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm hiểu về khái niệm amino acid, amino acid thiên nhiên, amino acid trong cơ thể người, khái niệm về peptide, cấu trúc và cách gọi tên, tìm hiểu được các tính chất của amino acid và peptide.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về danh pháp, tính chất vật lí, hoá học của amino acid, peptide; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày b…",
-              "requirement": "Giao tiếp và hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về danh pháp, tính chất vật lí, hoá học của amino acid, peptide; Hoạt động nhóm và cặp đôi hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo; Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         }
@@ -371,20 +326,19 @@
           "name": "Bài 15: Tách kim loại và tái chế kim loại",
           "knowledge": [
             {
-              "name": "Sau bài học, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được khái quát trạng thái tự nhiên của kim loại và một số quặng, mỏ kim loại phổ biến.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trình bày và giải thích được phương pháp tách kim loại hoạt động mạnh như natri (sodium), magnesium, nhôm (aluminium); phương pháp tách kim loại hoạt động trung bình như kẽm (zinc), sắt (iron); phương pháp tách kim loại kém hoạt động như đồng (copper).",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Trình bày được nhu cầu và thực tiễn tái chế kim loại phổ biến như sắt, nhôm, đồng…",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -397,23 +351,23 @@
             },
             {
               "name": "Khái niệm hợp kim và việc sử dụng phổ biến hợp kim.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Một số tính chất của hợp kim so với kim loại thành phần.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Thành phần, tính chất (dẫn nhiệt, dẫn điện, nhiệt độ nóng chảy,…) và ứng dụng của một số hợp kim quan trọng của sắt và nhôm (gang, thép, dural).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Khái niệm ăn mòn kim loại từ sự biến đổi của một số kim loại, hợp kim trong tự nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Các dạng ăn mòn kim loại và các phương pháp chống ăn mòn kim loại.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Thực hiện được (hoặc quan sát qua video) thí nghiệm ăn mòn điện hoá đối với sắt và thí nghiệm bảo vệ sắt bằng phương pháp điện hoá, mô tả hiện tượng thí nghiệm, giải thích và nhận xét.",
@@ -567,7 +521,7 @@
             },
             {
               "name": "Thực hiện thí nghiệm kiểm tra sự có mặt từng ion riêng biệt: Cu 2+ , Fe 3+ .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },

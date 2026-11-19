@@ -333,52 +333,34 @@
           "name": "Ôn tập chương 6",
           "knowledge": [
             {
-              "name": "Năng lực, phẩm chất",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực sinh học",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận thức sinh học",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Sử dụng sơ đồ để hệ thống các nội dung cơ bản của Chương 6.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Tìm hiểu thế giới sống",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 7
             },
             {
               "name": "Thực hiện được các bài tập của chương.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             },
             {
               "name": "Vận dụng kiến thức đã học tham gia giải quyết các nhiệm vụ ôn tập.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "b. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         }

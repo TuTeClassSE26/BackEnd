@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Lấy được ví dụ chứng tỏ giác quan chúng ta có thể cảm nhận sai một số hiện tượng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được cách đo, đơn vị đo và dụng cụ thường dùng để đo khối lượng, chiều dài, thời gian",
@@ -49,7 +49,7 @@
             },
             {
               "name": "Ước lượng được nhiệt độ trong một số trường hợp đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đo được nhiệt độ bằng nhiệt kế (thực hiện đúng thao tác, không yêu cầu tìm sai số).",
@@ -81,11 +81,11 @@
           "knowledge": [
             {
               "name": "Lấy được ví dụ chứng tỏ lực là sự đẩy hoặc kéo",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lấy được ví dụ về tác dụng của lực làm: thay đổi tốc độ, thay đổi hướng chuyển động, biến dạng vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đo được lực bằng lực kế lò xo, đơn vị là niutơn (kí hiệu N) (không yêu cầu giải thích nguyên lí đo).",
@@ -127,7 +127,7 @@
             },
             {
               "name": "Lấy được ví dụ về một số ảnh hưởng của lực ma sát trong an toàn giao thông đường bộ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Thực hiện được thí nghiệm chứng tỏ vật chịu tác dụng của lực cản khi chuyển động trong nước (hoặc không khí).",
@@ -158,11 +158,11 @@
           "knowledge": [
             {
               "name": "Phân loại được năng lượng theo tiêu chí",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Từ tranh ảnh (hình vẽ hoặc học liệu điện tử) hiện tượng trong khoa học hoặc thực tế, lấy được ví dụ để chứng tỏ năng lượng đặc trưng cho khả năng tác dụng lực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -171,7 +171,7 @@
           "knowledge": [
             {
               "name": "Lấy được ví dụ chứng tỏ: Năng lượng có thể chuyển từ dạng này sang dạng từ vật này sang vật khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được: Năng lượng hao phí luôn xuất hiện khi năng lượng được chuyển từ khác, dạng này sang dạng khác, từ vật này sang vật khác.",
@@ -200,7 +200,7 @@
             },
             {
               "name": "Lấy được ví dụ về một số loại năng lượng tái tạo thông dụng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

@@ -12,15 +12,15 @@
           "knowledge": [
             {
               "name": "Quá trình hình thành và phát triển của chế độ phong kiến ở Tây Âu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Các cuộc phát kiến địa lí và sự hình thành quan hệ sản xuất tư bản chủ nghĩa ở Tây Âu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Phong trào văn hóa phục hung và cải cách tôn giáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -50,20 +50,19 @@
           "name": "Bài 4: Văn hóa phục hưng",
           "knowledge": [
             {
-              "name": "Yêu cầu cần đạt:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giới thiệu được sự biến đổi quan trọng về kinh tế - xã hội của Tây Âu từ thế kỉ XIII đến thế kỉ XVI.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Trình bày được những thành tựu tiêu biểu của phong trào Văn hóa Phục hưng.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Nhận biết được ý nghĩa và tác động của phong trào Văn hóa Phục hưng đối với xã hội Tây Âu",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -71,20 +70,19 @@
           "name": "Bài 5: Phong trào cải cách tôn giáo",
           "knowledge": [
             {
-              "name": "Yêu cầu cần đạt:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu và giải thích được nguyên nhân của phong trào cải cách tôn giáo.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Mô tả khái quát được nội dung cơ bản của các cuộc cải cách tôn giáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Nêu được tác động của cải cách tôn giáo đối với xã hội Tây Âu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         }
@@ -98,7 +96,7 @@
           "knowledge": [
             {
               "name": "Lập được Sơ đồ Tiến trình phát triển của Trung Quốc từ thế kỉ VII đến giữa thế kỉ XIX (các thời Đường, Tống, Nguyên, Minh, Thanh).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được những nét chính về sự thịnh vượng của Trung Quốc dưới thời Đường.",
@@ -137,7 +135,7 @@
             },
             {
               "name": "Trình bày khái quát được sự ra đời về tình hình chính trị, kinh tế, xã hội của Ấn độ dưới vương triều Gúp-ta.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giới thiệu và nhận xét được một số thành tựu tiêu biểu về văn hóa Ấn Độ dưới thời vương triều Gúp-ta.",
@@ -150,7 +148,7 @@
           "knowledge": [
             {
               "name": "Trình bày khái quát được sự ra đời về tình hình chính trị, kinh tế, xã hội của Ấn độ dưới thời vương triều Hồi giáo Đê -Li",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giới thiệu và nhận xét được một số thành tựu tiêu biểu về văn hóa Ấn Độ dưới thời vương triều Hồi giáo Đê – li.",
@@ -163,7 +161,7 @@
           "knowledge": [
             {
               "name": "Trình bày khái quát được sự ra đời và tình hình chính trị, kinh tế, xã hội của Ấn Độ dưới thời đế quốc Mô-gôn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giới thiệu và nhận xét một số thành tựu tiêu biểu của văn hóa Ấn Độ dưới thời đế quốc Mô-gôn.",
@@ -301,7 +299,7 @@
           "knowledge": [
             {
               "name": "Vẽ, lập được lược đồ diễn biến chính ba lần kháng chiến của nhà Trần chống quân xâm lược Mông - Nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân tích được nguyên nhân thắng lợi, nêu được ý nghĩa lịch sử của ba lần kháng chiến chống quân xâm lược Mông – Nguyên.",
@@ -309,7 +307,7 @@
             },
             {
               "name": "Nhận thức được sâu sắc tinh thần đoàn kết và quyết tâm chống giặc ngoại xâm của quân dân Đại Việt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đánh giá được vai trò của một số nhân vật lịch sử tiêu biểu thời Trần: Trần Thủ Độ, Trần Quốc Tuấn, Trần Nhân Tông,...",
@@ -334,24 +332,24 @@
           "name": "Bài 19: Khởi nghĩa Lam Sơn (1418-1427)",
           "knowledge": [
             {
-              "name": "Sau bài học này, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được một số sự kiện tiêu biểu của cuộc khởi nghĩa Lam Sơn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Giải thích được nguyên nhân chính dẫn đến thắng lợi của cuộc khởi nghĩa Lam Sơn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Nêu được ý nghĩa của cuộc khởi nghĩa Lam Sơn.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Đánh giá được vai trò của một số nhân vật tiêu biểu: Lê Lợi, Nguyễn Trãi, Nguyễn Chích,…",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 5
             }
           ]
         },
@@ -376,52 +374,34 @@
           "name": "Bài 21: Vùng đất phía nam từ đầu thế kỉ X đến đầu thế kì XVI",
           "knowledge": [
             {
-              "name": "1. Về năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thực hiện bài học này sẽ góp phần hình thành và phát triển một số thành tố năng lực của học sinh như sau:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc SGK, quan sát tranh ảnh để tìm hiểu về vùng đất phía Nam từ đầu TK X đến đầu TK XVI",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để hoàn thành phiếu học tập",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất giải pháp và đánh giá các giải pháp của bạn",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chuyên biệt",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Bước đầu rèn luyện các năng lực lịch sử: tìm hiểu LS; nhận thức và tư duy LS; vận dụng bài học lịch sử vào thực tiễn. Cụ thể:",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Biết sưu tầm, khai thác tư liệu, kênh hình trong học tập lịch sử, rèn luyện năng lực tìm hiểu lịch sử",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 9
             },
             {
               "name": "Biết trình bày, suy luận, phản biện, tranh luận vế một vấn để lịch sử, rèn luyện năng lực nhận thức và tư duy lịch sử",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 10
             },
             {
               "name": "Nêu được những diễn biến cơ bản về chính trị, kinh tế, văn hoá của vùng đất phía Nam từ đầu thế kỉ X đến đầu thế ki XVI.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "Tìm kiếm, sưu tầm được tư liệu để phục vụ cho bài học và thực hiện các hoạt động thực hành, vận dụng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         }

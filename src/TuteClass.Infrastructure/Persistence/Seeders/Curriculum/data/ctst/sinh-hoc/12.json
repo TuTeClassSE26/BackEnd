@@ -11,53 +11,39 @@
           "name": "Bài 1: Gene và cơ chế truyền thông tin di truyền",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực Sinh học",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Dựa vào cấu trúc hóa học của phân tử DNA, trình bày được chức năng của DNA. Nêu được ý nghĩa của các kết cặp đặc hiệu A – T và G – C.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Phân tích được cơ chế tái bản của DNA là một quá trình tự sao thông tin di truyền từ tế bào mẹ sang tế bào con hay từ thế hệ này sang thế hệ sau.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Nêu được khái niệm và cấu trúc của gene. Phân biệt được các loại gene dựa vào cấu trúc và chức năng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Phân biệt được các loại RNA. Phân tích được bản chất phiên mã thông tin di truyền là cơ chế tổng hợp RNA dựa trên DNA. Nêu được khái niệm phiên mã ngược và ý nghĩa.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "Nêu được khái niệm và các đặc điểm của mã di truyền.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Trình bày được cơ chế tổng hợp protein từ bản sao là RNA có bản chất là quá trình dịch mã.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 8
             },
             {
               "name": "Vẽ và giải thích được sơ đồ liên kết ba quá trình thể hiện cơ chế di truyền ở cấp độ phân tử là quá trình truyền đạt thông tin di truyền.",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "1.2. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu để tìm hiểu về gene và cơ chế truyền thông tin di truyền. Nhận ra và điều chỉnh những hạn chế của bản thân, chủ động tìm kiếm sự hỗ trợ của người khác khi gặp…",
-              "requirement": "Năng lực tự chủ và tự học : Chủ động đọc sách, tự trả lời câu hỏi, tích cực tìm kiếm tài liệu để tìm hiểu về gene và cơ chế truyền thông tin di truyền. Nhận ra và điều chỉnh những hạn chế của bản thân, chủ động tìm kiếm sự hỗ trợ của người khác khi gặp khó khăn trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác : Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về tái bản DNA, phiên mã và dịch mã.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 9
             }
           ]
         },
@@ -65,32 +51,14 @@
           "name": "Bài 2: Thực hành: Tách chiết DNA",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực Sinh học",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Củng cố được kiến thức về DNA.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Tách chiết được DNA.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Xác định được nhiệm vụ học tập khi thực hành làm các thí nghiệm tách chiết DNA. Tự nhận ra và điều chỉnh được những sai sót và hạn chế của bản thân trong quá trình thực hành.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác : Hiểu rõ nhiệm vụ khi hợp tác nhóm, thực hiện đúng nhiệm vụ được phân công trong thực hành; biết xác định được những công việc có thể hoàn thành tốt nhất bằng hợp tác nhóm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -98,42 +66,24 @@
           "name": "Bài 3: Điều hoà biểu hiện gene",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực Sinh học",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được thí nghiệm operon lactose (lac) của E.coli.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Phân tích được ý nghĩa của điều hòa biểu hiện gene trong tế bào và trong quá trình phát triển cá thể.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Nêu được ứng dụng của điều hòa biểu hiện gene.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "1.2. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Chủ động đọc sách, tích cực thực hiện những công việc của bản thân trong học tập. Lưu trữ thông tin chọn lọc bằng ghi chú tóm tắt, các từ khóa; lựa chọn được nguồn tài liệu học tập phù hợp khi tìm hiểu về điều hòa biểu hiện…",
-              "requirement": "Năng lực tự chủ và tự học : Chủ động đọc sách, tích cực thực hiện những công việc của bản thân trong học tập. Lưu trữ thông tin chọn lọc bằng ghi chú tóm tắt, các từ khóa; lựa chọn được nguồn tài liệu học tập phù hợp khi tìm hiểu về điều hòa biểu hiện gene.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác : Biết lắng nghe và có phản hồi tích cực trong giao tiếp, chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ. Sử dụng ngôn ngữ khoa học kết hợp với hình ảnh để trình bày thông tin, ý tưởng khi thảo luận về cấu trúc v…",
-              "requirement": "Năng lực giao tiếp và hợp tác : Biết lắng nghe và có phản hồi tích cực trong giao tiếp, chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ. Sử dụng ngôn ngữ khoa học kết hợp với hình ảnh để trình bày thông tin, ý tưởng khi thảo luận về cấu trúc và cơ chế điều hòa biểu hiện gene của operon lac.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Giải quyết vấn đề và sáng tạo: Đặt được câu hỏi khác nhau về các vấn đề tìm hiểu trong bài học. Vận dụng kiến thức về điều hòa biểu hiện gene để giải thích các câu hỏi thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             }
           ]
         },

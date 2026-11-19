@@ -310,7 +310,7 @@
             },
             {
               "name": "Liên hệ thực tế ở địa phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -553,16 +553,14 @@
           "name": "Bài 30: Tổ chức lãnh thổ công nghiệp",
           "knowledge": [
             {
-              "name": "11. Về kiến thức, kĩ năng",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được quan niệm và vai trò của tổ chức lãnh thổ công nghiệp.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Phân biệt được và trò và đặc điểm của các hình thức tổ chức lãnh thổ công nghiệp.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -592,7 +590,7 @@
             },
             {
               "name": "Trình bày và báo cáo được một vấn đề về công nghiệp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },

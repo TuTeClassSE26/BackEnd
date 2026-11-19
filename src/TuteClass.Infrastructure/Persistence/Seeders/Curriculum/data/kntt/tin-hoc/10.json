@@ -16,7 +16,7 @@
             },
             {
               "name": "Chuyển đổi giữa các đơn vị lưu trữ dữ liệu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được sự ưu việt của việc lưu trữ, xử lí và truyền thông tin bằng thiết bị số",
@@ -58,7 +58,7 @@
             },
             {
               "name": "Giải thích sơ lược về việc số hóa văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -241,7 +241,7 @@
           "knowledge": [
             {
               "name": "Điều chỉnh nội dung xuất theo định dạng PNG.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

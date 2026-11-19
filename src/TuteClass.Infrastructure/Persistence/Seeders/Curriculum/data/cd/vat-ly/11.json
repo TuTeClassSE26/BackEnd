@@ -115,7 +115,7 @@
             },
             {
               "name": "Liệt kệ được bậc, độ lớn bước sóng của các bức xạ chủ yếu trong thang sóng điện từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -197,7 +197,7 @@
             },
             {
               "name": "Dùng dụng cụ tạo ra (hoặc vẽ) được điện phổ trong một số trường hợp đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vận dụng được biểu thức E = Q 4 πε 0 r 2",
@@ -227,7 +227,7 @@
             },
             {
               "name": "Định nghĩa được điện dung và đơn vị đo điện dung (fara).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Vận dụng được (không yêu cầu thiết lập) công thức điện dung của bộ tụ điện ghép nối tiếp, ghép song song.",
@@ -235,11 +235,11 @@
             },
             {
               "name": "Thảo luận để xây dựng được biểu thức tính năng lượng tụ điện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Lựa chọn và sử dụng thông tin để xây dựng được báo cáo tìm hiểu một số ứng dụng của tụ điện trong cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -266,7 +266,7 @@
             },
             {
               "name": "Định nghĩa được đơn vị đi điện lượng Coulomb là lượng điện tích chuyển qua tiết diện thẳng của dây dẫn trong 1s khi có cường độ dòng điện 1 A chạy qua dây dẫn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Vận dụng được biểu thức I = Snve cho dây dẫn có dòng điện, với n là mật độ hạt mang điện, S là tiết diện thẳng của dây, v là tốc độ dịch chuyển của hạt mang điện tích e.",
@@ -287,7 +287,7 @@
             },
             {
               "name": "Vẽ phác và thảo luận được về đường đặc trưng I – U của vật dẫn kim loại ở nhiệt độ xác định.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Mô tả được sơ lược ảnh hưởng của nhiệt độ lên điện trở của đèn sợi đốt, điện trở nhiệt (thermistor).",
@@ -300,7 +300,7 @@
           "knowledge": [
             {
               "name": "Định nghĩa được suất điện động qua năng lượng dịch chuyển một diện tích đơn vị theo vòng kín.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "So sánh được suất điện động và hiệu điện thế.",

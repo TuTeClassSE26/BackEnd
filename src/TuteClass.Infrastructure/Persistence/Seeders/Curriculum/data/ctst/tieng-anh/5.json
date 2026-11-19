@@ -9,46 +9,26 @@
       "lessons": [
         {
           "name": "Unit 1 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 1 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 1 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 1 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 1 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 1 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 1 Time",
-          "knowledge": [
-            {
-              "name": "Unit 1 Time",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 1 Review and Practice",
           "knowledge": [
             {
               "name": "Unit 1 Review and Practice",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -59,37 +39,22 @@
       "lessons": [
         {
           "name": "Unit 2 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 2 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 2 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 2 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 2 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 2 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 2 Culture",
           "knowledge": [
             {
               "name": "Unit 2 Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -98,7 +63,7 @@
           "knowledge": [
             {
               "name": "Unit 2 Review and Practice",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -109,37 +74,22 @@
       "lessons": [
         {
           "name": "Unit 3 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 3 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 3 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 3 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 3 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 3 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 3 Culture",
           "knowledge": [
             {
               "name": "Unit 3 Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -148,7 +98,7 @@
           "knowledge": [
             {
               "name": "Unit 3 Review and Practice",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -159,37 +109,22 @@
       "lessons": [
         {
           "name": "Unit 4 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 4 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 4 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 4 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 4 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 4 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 4 Culture",
           "knowledge": [
             {
               "name": "Unit 4 Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -198,7 +133,7 @@
           "knowledge": [
             {
               "name": "Unit 4 Review and Practice",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -209,37 +144,22 @@
       "lessons": [
         {
           "name": "Unit 5 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 5 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 5 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 5 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 5 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 5 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 5 Science",
           "knowledge": [
             {
               "name": "Unit 5 Science",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -248,7 +168,7 @@
           "knowledge": [
             {
               "name": "Unit 5 Review and Practice",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -259,37 +179,22 @@
       "lessons": [
         {
           "name": "Unit 6 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 6 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 6 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 6 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 6 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 6 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 6 Culture",
           "knowledge": [
             {
               "name": "Unit 6 Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -298,7 +203,7 @@
           "knowledge": [
             {
               "name": "Unit 6 Review and Practice",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -309,46 +214,26 @@
       "lessons": [
         {
           "name": "Unit 7 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 7 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 7 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 7 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 7 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 7 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 7 Social studies",
-          "knowledge": [
-            {
-              "name": "Unit 7 Social studies",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 7 Review and Practice",
           "knowledge": [
             {
               "name": "Unit 7 Review and Practice",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -359,37 +244,22 @@
       "lessons": [
         {
           "name": "Unit 8 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 8 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 8 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 8 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 8 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 8 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 8 Culture",
           "knowledge": [
             {
               "name": "Unit 8 Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -398,7 +268,7 @@
           "knowledge": [
             {
               "name": "Unit 8 Review and Practice",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -412,7 +282,7 @@
           "knowledge": [
             {
               "name": "Review Units 5–8",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

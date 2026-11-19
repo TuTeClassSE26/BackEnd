@@ -16,19 +16,19 @@
             },
             {
               "name": "Các chất được cấu tạo từ các hạt riêng biệt là phân tử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Các phân tử chuyển động không ngừng. Nhiệt độ của vật càng cao thì tốc độ trung bình của các phân tử càng lớn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Giữa các phân tử có lực liên kết phân tử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Các chất có thể chuyển từ thể này sang thể khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Giải thích được sơ lược một số hiện tượng vật lí liên quan đến sự chuyển thể: Sự nóng chảy, sự hoá hơi.",
@@ -68,7 +68,7 @@
             },
             {
               "name": "Chuyển đổi được nhiệt độ đo theo thang Celsius sang nhiệt độ đo theo thang Kelvin và ngược lại.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -89,16 +89,14 @@
           "name": "Bài tập chủ đề 1",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày tóm tắt được những kiến thức đã học về Chủ đề 1 Vật lí nhiệt.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Áp dụng được các công thức tính nhiệt lượng, công thức của định luật 1 của nhiệt động lực học để giải được các bài tập định tính và định lượng có liên quan đến sự biến đổi nội năng của vật và các quá trình chuyển thể.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         }
@@ -125,7 +123,7 @@
           "knowledge": [
             {
               "name": "Thực hiện thí nghiệm khảo sát được định luật Boyle: Khi giữ không đổi nhiệt độ của một khối lượng khí xác định thì áp suất gây ra bởi khí tỉ lệ nghịch với thể tích của nó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện thí nghiệm minh hoạ được định luật Charles: Khi giữ không đổi áp suất của một khối lượng khí xác định thì thể tích của khí tỉ lệ với nhiệt độ tuyệt đối của nó.",
@@ -155,7 +153,7 @@
             },
             {
               "name": "So sánh p V = 1 3 N m v 2 ¯ với pV = nRT, rút ra được động năng tịnh tiến trung bình của phân tử tỉ lệ với nhiệt độ T.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -163,16 +161,14 @@
           "name": "Bài tập chủ đề 2",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày tóm tắt được những kiến thức đã học về Chủ đề 2 Khí lí tưởng.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Áp dụng được các kiến thức về mô hình động học phân tử chất khí, phương trình trạng thái khí lí tưởng, áp suất và động năng phân tử chất khí.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         }

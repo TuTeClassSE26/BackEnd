@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -21,7 +21,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -30,7 +30,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -39,7 +39,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -48,7 +48,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -57,7 +57,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -66,7 +66,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -75,7 +75,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -84,7 +84,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -98,7 +98,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -107,7 +107,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -116,7 +116,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -125,7 +125,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -134,7 +134,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -143,7 +143,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -152,7 +152,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -161,7 +161,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -170,7 +170,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -184,7 +184,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -193,7 +193,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -202,7 +202,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -211,7 +211,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -220,7 +220,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -229,7 +229,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -238,7 +238,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -247,7 +247,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -256,7 +256,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -270,7 +270,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -279,7 +279,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -288,7 +288,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -297,7 +297,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -306,7 +306,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -315,7 +315,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -324,7 +324,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -333,7 +333,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -342,7 +342,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -356,7 +356,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -365,7 +365,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -374,7 +374,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -383,7 +383,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -392,7 +392,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -401,7 +401,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -410,7 +410,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -419,7 +419,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -428,7 +428,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -442,7 +442,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -451,7 +451,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -460,7 +460,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -469,7 +469,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -478,7 +478,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -487,7 +487,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -496,7 +496,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -505,7 +505,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -514,7 +514,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -528,7 +528,7 @@
           "knowledge": [
             {
               "name": "Review Game",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -542,7 +542,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -551,7 +551,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -560,7 +560,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -569,7 +569,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -578,7 +578,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -587,7 +587,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -596,7 +596,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -605,7 +605,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -614,7 +614,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -628,7 +628,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -637,7 +637,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -646,7 +646,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -655,7 +655,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -664,7 +664,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -673,7 +673,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -682,7 +682,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -691,7 +691,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -700,7 +700,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -714,7 +714,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -723,7 +723,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -732,7 +732,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -741,7 +741,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -750,7 +750,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -759,7 +759,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -768,7 +768,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -777,7 +777,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -786,7 +786,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -800,7 +800,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -809,7 +809,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -818,7 +818,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -827,7 +827,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -836,7 +836,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -845,7 +845,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -854,7 +854,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -863,7 +863,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -872,7 +872,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -886,7 +886,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -895,7 +895,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -904,7 +904,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -913,7 +913,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -922,7 +922,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -931,7 +931,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -940,7 +940,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -949,7 +949,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -958,7 +958,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -972,7 +972,7 @@
           "knowledge": [
             {
               "name": "Preview",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -981,7 +981,7 @@
           "knowledge": [
             {
               "name": "Language Focus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -990,7 +990,7 @@
           "knowledge": [
             {
               "name": "The real world",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -999,7 +999,7 @@
           "knowledge": [
             {
               "name": "Pronunciation",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1008,7 +1008,7 @@
           "knowledge": [
             {
               "name": "Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1017,7 +1017,7 @@
           "knowledge": [
             {
               "name": "Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1026,7 +1026,7 @@
           "knowledge": [
             {
               "name": "Comprehension",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1035,7 +1035,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1044,7 +1044,7 @@
           "knowledge": [
             {
               "name": "Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1058,7 +1058,7 @@
           "knowledge": [
             {
               "name": "Review Game",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1072,7 +1072,7 @@
           "knowledge": [
             {
               "name": "Communication activities",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1086,7 +1086,7 @@
           "knowledge": [
             {
               "name": "Robot Games",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1095,7 +1095,7 @@
           "knowledge": [
             {
               "name": "Life rolls on",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1104,7 +1104,7 @@
           "knowledge": [
             {
               "name": "Eco-fuel Africa",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1113,7 +1113,7 @@
           "knowledge": [
             {
               "name": "Animal portraits",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1122,7 +1122,7 @@
           "knowledge": [
             {
               "name": "Mountain river cave",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1131,7 +1131,7 @@
           "knowledge": [
             {
               "name": "Saving our reefs",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1140,7 +1140,7 @@
           "knowledge": [
             {
               "name": "Tutankhamun",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1149,7 +1149,7 @@
           "knowledge": [
             {
               "name": "Green museum",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1158,7 +1158,7 @@
           "knowledge": [
             {
               "name": "Walk of Fame",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1167,7 +1167,7 @@
           "knowledge": [
             {
               "name": "RoboBees",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1176,7 +1176,7 @@
           "knowledge": [
             {
               "name": "Test of Characters",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1185,7 +1185,7 @@
           "knowledge": [
             {
               "name": "Space Food",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1199,7 +1199,7 @@
           "knowledge": [
             {
               "name": "Irregular past tense verbs",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1213,7 +1213,7 @@
           "knowledge": [
             {
               "name": "Language notes",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1227,7 +1227,7 @@
           "knowledge": [
             {
               "name": "Glossary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

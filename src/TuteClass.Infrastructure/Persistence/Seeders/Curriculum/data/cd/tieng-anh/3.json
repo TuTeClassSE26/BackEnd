@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Classroom language (A)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -21,7 +21,7 @@
           "knowledge": [
             {
               "name": "Classroom language (B)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -30,7 +30,7 @@
           "knowledge": [
             {
               "name": "Greetings (A)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -39,7 +39,7 @@
           "knowledge": [
             {
               "name": "Greetings (B)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -48,7 +48,7 @@
           "knowledge": [
             {
               "name": "Greetings (C)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -57,7 +57,7 @@
           "knowledge": [
             {
               "name": "Greetings (D)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -66,7 +66,7 @@
           "knowledge": [
             {
               "name": "The Alphabet (A)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -75,7 +75,7 @@
           "knowledge": [
             {
               "name": "The Alphabet (B)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -84,7 +84,7 @@
           "knowledge": [
             {
               "name": "Numbers (A)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -93,7 +93,7 @@
           "knowledge": [
             {
               "name": "Numbers (B)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -102,7 +102,7 @@
           "knowledge": [
             {
               "name": "Colors",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -116,7 +116,7 @@
           "knowledge": [
             {
               "name": "Unit opener",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -125,7 +125,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -134,7 +134,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -143,7 +143,7 @@
           "knowledge": [
             {
               "name": "Language focus 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -152,7 +152,7 @@
           "knowledge": [
             {
               "name": "Language focus 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -161,7 +161,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -170,7 +170,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -179,7 +179,7 @@
           "knowledge": [
             {
               "name": "Language focus 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -188,7 +188,7 @@
           "knowledge": [
             {
               "name": "Language focus 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -197,7 +197,7 @@
           "knowledge": [
             {
               "name": "The sound of English A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -206,7 +206,7 @@
           "knowledge": [
             {
               "name": "The sound of English B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -215,7 +215,7 @@
           "knowledge": [
             {
               "name": "Text A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -224,18 +224,13 @@
           "knowledge": [
             {
               "name": "Text B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -247,7 +242,7 @@
           "knowledge": [
             {
               "name": "Unit opener",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -256,7 +251,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -265,7 +260,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -274,7 +269,7 @@
           "knowledge": [
             {
               "name": "Language focus 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -283,7 +278,7 @@
           "knowledge": [
             {
               "name": "Language focus 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -292,7 +287,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -301,7 +296,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -310,7 +305,7 @@
           "knowledge": [
             {
               "name": "Language focus 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -319,7 +314,7 @@
           "knowledge": [
             {
               "name": "Language focus 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -328,7 +323,7 @@
           "knowledge": [
             {
               "name": "The sound of English A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -337,7 +332,7 @@
           "knowledge": [
             {
               "name": "The sound of English B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -346,7 +341,7 @@
           "knowledge": [
             {
               "name": "Text A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -355,18 +350,13 @@
           "knowledge": [
             {
               "name": "Text B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -378,7 +368,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -392,7 +382,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -406,7 +396,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -420,7 +410,7 @@
           "knowledge": [
             {
               "name": "Unit opener",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -429,7 +419,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -438,7 +428,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -447,7 +437,7 @@
           "knowledge": [
             {
               "name": "Language focus 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -456,7 +446,7 @@
           "knowledge": [
             {
               "name": "Language focus 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -465,7 +455,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -474,7 +464,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -483,7 +473,7 @@
           "knowledge": [
             {
               "name": "Language focus 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -492,7 +482,7 @@
           "knowledge": [
             {
               "name": "Language focus 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -501,7 +491,7 @@
           "knowledge": [
             {
               "name": "The sound of English A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -510,7 +500,7 @@
           "knowledge": [
             {
               "name": "The sound of English B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -519,7 +509,7 @@
           "knowledge": [
             {
               "name": "Text A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -528,18 +518,13 @@
           "knowledge": [
             {
               "name": "Text B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -551,7 +536,7 @@
           "knowledge": [
             {
               "name": "Unit opener",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -560,7 +545,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -569,7 +554,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -578,7 +563,7 @@
           "knowledge": [
             {
               "name": "Language focus 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -587,7 +572,7 @@
           "knowledge": [
             {
               "name": "Language focus 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -596,7 +581,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -605,7 +590,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -614,7 +599,7 @@
           "knowledge": [
             {
               "name": "Language focus 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -623,7 +608,7 @@
           "knowledge": [
             {
               "name": "Language focus 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -632,7 +617,7 @@
           "knowledge": [
             {
               "name": "The sound of English A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -641,7 +626,7 @@
           "knowledge": [
             {
               "name": "The sound of English B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -650,7 +635,7 @@
           "knowledge": [
             {
               "name": "Text A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -659,18 +644,13 @@
           "knowledge": [
             {
               "name": "Text B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -682,7 +662,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -696,7 +676,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -710,7 +690,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -724,7 +704,7 @@
           "knowledge": [
             {
               "name": "Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -738,7 +718,7 @@
           "knowledge": [
             {
               "name": "Unit opener",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -747,7 +727,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -756,7 +736,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -765,7 +745,7 @@
           "knowledge": [
             {
               "name": "Language focus 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -774,7 +754,7 @@
           "knowledge": [
             {
               "name": "Language focus 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -783,7 +763,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -792,7 +772,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -801,7 +781,7 @@
           "knowledge": [
             {
               "name": "Language focus 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -810,7 +790,7 @@
           "knowledge": [
             {
               "name": "Language focus 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -819,7 +799,7 @@
           "knowledge": [
             {
               "name": "The sound of English A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -828,7 +808,7 @@
           "knowledge": [
             {
               "name": "The sound of English B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -837,7 +817,7 @@
           "knowledge": [
             {
               "name": "Text A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -846,18 +826,13 @@
           "knowledge": [
             {
               "name": "Text B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -869,7 +844,7 @@
           "knowledge": [
             {
               "name": "Unit opener",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -878,7 +853,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -887,7 +862,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -896,7 +871,7 @@
           "knowledge": [
             {
               "name": "Language focus 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -905,7 +880,7 @@
           "knowledge": [
             {
               "name": "Language focus 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -914,7 +889,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -923,7 +898,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -932,7 +907,7 @@
           "knowledge": [
             {
               "name": "Language focus 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -941,7 +916,7 @@
           "knowledge": [
             {
               "name": "Language focus 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -950,7 +925,7 @@
           "knowledge": [
             {
               "name": "The sound of English A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -959,7 +934,7 @@
           "knowledge": [
             {
               "name": "The sound of English B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -968,7 +943,7 @@
           "knowledge": [
             {
               "name": "Text A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -977,18 +952,13 @@
           "knowledge": [
             {
               "name": "Text B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -1000,7 +970,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1014,7 +984,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1028,7 +998,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1042,7 +1012,7 @@
           "knowledge": [
             {
               "name": "Unit opener",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1051,7 +1021,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1060,7 +1030,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1069,7 +1039,7 @@
           "knowledge": [
             {
               "name": "Language focus 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1078,7 +1048,7 @@
           "knowledge": [
             {
               "name": "Language focus 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1087,7 +1057,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1096,7 +1066,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1105,7 +1075,7 @@
           "knowledge": [
             {
               "name": "Language focus 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1114,7 +1084,7 @@
           "knowledge": [
             {
               "name": "Language focus 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1123,7 +1093,7 @@
           "knowledge": [
             {
               "name": "The sound of English A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1132,7 +1102,7 @@
           "knowledge": [
             {
               "name": "The sound of English B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1141,7 +1111,7 @@
           "knowledge": [
             {
               "name": "Text A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1150,18 +1120,13 @@
           "knowledge": [
             {
               "name": "Text B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -1173,7 +1138,7 @@
           "knowledge": [
             {
               "name": "Unit opener",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1182,7 +1147,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1191,7 +1156,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1200,7 +1165,7 @@
           "knowledge": [
             {
               "name": "Language focus 1A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1209,7 +1174,7 @@
           "knowledge": [
             {
               "name": "Language focus 1B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1218,7 +1183,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1227,7 +1192,7 @@
           "knowledge": [
             {
               "name": "Vocabulary 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1236,7 +1201,7 @@
           "knowledge": [
             {
               "name": "Language focus 2A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1245,7 +1210,7 @@
           "knowledge": [
             {
               "name": "Language focus 2B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1254,7 +1219,7 @@
           "knowledge": [
             {
               "name": "The sound of English A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1263,7 +1228,7 @@
           "knowledge": [
             {
               "name": "The sound of English B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1272,7 +1237,7 @@
           "knowledge": [
             {
               "name": "Text A",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1281,18 +1246,13 @@
           "knowledge": [
             {
               "name": "Text B",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -1304,7 +1264,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1318,7 +1278,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1332,7 +1292,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1343,12 +1303,7 @@
       "lessons": [
         {
           "name": "Unit review",
-          "knowledge": [
-            {
-              "name": "Unit review",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -1360,7 +1315,7 @@
           "knowledge": [
             {
               "name": "Wordlist",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

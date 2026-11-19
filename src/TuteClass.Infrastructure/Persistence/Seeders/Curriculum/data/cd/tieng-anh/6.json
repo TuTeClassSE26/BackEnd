@@ -11,8 +11,8 @@
           "name": "Unit 1: What's your favorite band?",
           "knowledge": [
             {
-              "name": "Unit 1: What's your favorite band?",
-              "cognitiveLevel": null
+              "name": "What's your favorite band?",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -25,8 +25,8 @@
           "name": "Unit 2: Monkeys are amazing!",
           "knowledge": [
             {
-              "name": "Unit 2: Monkeys are amazing!",
-              "cognitiveLevel": null
+              "name": "Monkeys are amazing!",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -39,8 +39,8 @@
           "name": "Unit 3: Where's the shark?",
           "knowledge": [
             {
-              "name": "Unit 3: Where's the shark?",
-              "cognitiveLevel": null
+              "name": "Where's the shark?",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -53,8 +53,8 @@
           "name": "Unit 4: This is my family",
           "knowledge": [
             {
-              "name": "Unit 4: This is my family",
-              "cognitiveLevel": null
+              "name": "This is my family",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -67,8 +67,8 @@
           "name": "Unit 5: I like fruit!",
           "knowledge": [
             {
-              "name": "Unit 5: I like fruit!",
-              "cognitiveLevel": null
+              "name": "I like fruit!",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -81,8 +81,8 @@
           "name": "Unit 6: What time do you go to school?",
           "knowledge": [
             {
-              "name": "Unit 6: What time do you go to school?",
-              "cognitiveLevel": null
+              "name": "What time do you go to school?",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -96,7 +96,7 @@
           "knowledge": [
             {
               "name": "Review Game 1",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -109,8 +109,8 @@
           "name": "Unit 7: Can you do this?",
           "knowledge": [
             {
-              "name": "Unit 7: Can you do this?",
-              "cognitiveLevel": null
+              "name": "Can you do this?",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -123,8 +123,8 @@
           "name": "Unit 8: How much is this T-shirt?",
           "knowledge": [
             {
-              "name": "Unit 8: How much is this T-shirt?",
-              "cognitiveLevel": null
+              "name": "How much is this T-shirt?",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -137,8 +137,8 @@
           "name": "Unit 9: What are you doing?",
           "knowledge": [
             {
-              "name": "Unit 9: What are you doing?",
-              "cognitiveLevel": null
+              "name": "What are you doing?",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -151,8 +151,8 @@
           "name": "Unit 10: What's the weather like?",
           "knowledge": [
             {
-              "name": "Unit 10: What's the weather like?",
-              "cognitiveLevel": null
+              "name": "What's the weather like?",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -165,8 +165,8 @@
           "name": "Unit 11: I went to Australia!",
           "knowledge": [
             {
-              "name": "Unit 11: I went to Australia!",
-              "cognitiveLevel": null
+              "name": "I went to Australia!",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -179,8 +179,8 @@
           "name": "Unit 12: What do you usually do for New Year's?",
           "knowledge": [
             {
-              "name": "Unit 12: What do you usually do for New Year's?",
-              "cognitiveLevel": null
+              "name": "What do you usually do for New Year's?",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -194,7 +194,7 @@
           "knowledge": [
             {
               "name": "Review Game 2",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

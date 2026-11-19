@@ -11,8 +11,8 @@
           "name": "Unit 1: Food for Life",
           "knowledge": [
             {
-              "name": "Unit 1: Food for Life",
-              "cognitiveLevel": null
+              "name": "Food for Life",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -25,8 +25,8 @@
           "name": "Unit 2: Express yourself",
           "knowledge": [
             {
-              "name": "Unit 2: Express yourself",
-              "cognitiveLevel": null
+              "name": "Express yourself",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -39,8 +39,8 @@
           "name": "Unit 3: Cities",
           "knowledge": [
             {
-              "name": "Unit 3: Cities",
-              "cognitiveLevel": null
+              "name": "Cities",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -53,8 +53,8 @@
           "name": "Unit 4: The body",
           "knowledge": [
             {
-              "name": "Unit 4: The body",
-              "cognitiveLevel": null
+              "name": "The body",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -67,8 +67,8 @@
           "name": "Unit 5: Challenges",
           "knowledge": [
             {
-              "name": "Unit 5: Challenges",
-              "cognitiveLevel": null
+              "name": "Challenges",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -81,8 +81,8 @@
           "name": "Unit 6: Transitions",
           "knowledge": [
             {
-              "name": "Unit 6: Transitions",
-              "cognitiveLevel": null
+              "name": "Transitions",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -95,8 +95,8 @@
           "name": "Unit 7: Things that matter",
           "knowledge": [
             {
-              "name": "Unit 7: Things that matter",
-              "cognitiveLevel": null
+              "name": "Things that matter",
+              "cognitiveLevel": "Understand"
             }
           ]
         }

@@ -16,7 +16,7 @@
             },
             {
               "name": "địa lí, kinh độ, vĩ độ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Hiểu và phân biệt được sự khác nhau giữa kinh tuyến và vĩ tuyến, giữa kinh độ và",
@@ -24,7 +24,7 @@
             },
             {
               "name": "kinh tuyến, giữa vĩ độ và vĩ tuyến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -59,7 +59,7 @@
           "knowledge": [
             {
               "name": "+ Hiểu rõ khái niệm ký hiệu bản đồ là gì",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Biết các loại ký hiệu được sử dụng trong bản đồ.",
@@ -172,7 +172,7 @@
             },
             {
               "name": "trong hiện tượng tạo núi",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -185,7 +185,7 @@
             },
             {
               "name": "khi núi lửa phun trào và hậu quả do núi lửa gây ra.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trình bày được thế nào là động đất, nguyên nhân gây ra động đất, dấu hiệu trước khi",
@@ -193,7 +193,7 @@
             },
             {
               "name": "xảy ra động đất và hậu quả do động đất gây ra.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Biết cách ứng phó khi có núi lửa và động đất",
@@ -211,10 +211,6 @@
             {
               "name": "Kể được tên một số loại khoáng sản.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có ý thức bảo vệ và sử dụng tiết kiệm nguồn tài nguyên khoáng sản.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -254,10 +250,6 @@
             {
               "name": "Biết cách sử dụng khi áp kế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Có ý thức bảo vệ bầu khí quyển và lớp ô-dôn",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -322,15 +314,11 @@
           "knowledge": [
             {
               "name": "Kể tên được các thành phần chủ yếu của thuỷ quyển.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Mô tả được vòng tuần hoàn lớn của nước.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức sử dụng hợp li và bảo vệ tài nguyên nước",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -348,10 +336,6 @@
             {
               "name": "Nêu được tầm quan trọng của nước ngầm và băng hà.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có ý thức sử dụng hợp lí và bảo vệ nước sông, hồ, nước ngầm và băng hà",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -391,10 +375,6 @@
             {
               "name": "Kể được tên và xác định được trên bản đồ một số nhóm đất điển hình ở vùng nhiệt đới hoặc ở vùng ôn đới.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có ý thức sử dụng hợp lí và bảo vệ đất.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -404,10 +384,6 @@
             {
               "name": "Nêu được ví dụ về sự đa dạng của thế giới sinh vật ở lục địa và đại dương.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Yêu thiên nhiên, có ý thức bảo vệ sự đa dạng của sinh vật trên Trái Đất.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -417,10 +393,6 @@
             {
               "name": "Trình bày được đặc điểm của rừng nhiệt",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức bảo vệ rừng",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -433,7 +405,7 @@
             },
             {
               "name": "Xác định dược trên bản đồ sự phân bố các đới thiên nhiên trên Trái Đất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -443,10 +415,6 @@
             {
               "name": "Biết cách tìm hiểu môi trường tự nhiên qua tài liệu và tham quan địa phương.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Yêu thiên nhiên, có ý thức bảo vệ thiên nhiên",
-              "cognitiveLevel": null
             }
           ]
         }

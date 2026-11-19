@@ -406,36 +406,34 @@
           "name": "Bài 40: âm, âp",
           "knowledge": [
             {
-              "name": "Phát triển năng lực ngôn ngữ",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết vần âm, vần âp; đánh vần, đọc đúng tiếng có vần âm, vần âp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhìn chữ, tìm và đọc đúng tiếng có vần âm, âp; làm đúng BT nối ghép từ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Đọc đúng, hiểu bài Tập đọc Bẻ Lê.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Viết đúng các vần âm, âp, các tiếng củ sâm, cá mập (trên bảng con).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các năng lực chung và phẩmchất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Biết hợp tác với bạn qua hình thức làm việc nhóm đôi.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Kiên nhẫn, biết quan sát và viết đúng nét chữ, trình bày đẹp bài tập chép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         },
@@ -443,36 +441,34 @@
           "name": "Bài 41: em, ep",
           "knowledge": [
             {
-              "name": "Phát triển năng lực ngôn ngữ",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết vần em, vần ep; đánh vần, đọc đúng tiếng có vần em, vần ep.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhìn chữ, tìm và đọc đúng tiếng có vần em, vần ep.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Đọc đúng, hiểu bài Tập đọc Thi vẽ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Viết đúng các vần em, ep và các tiếng kem, dép (trên bảng con).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các năng lực chung và phẩm chất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Biết hợp tác với bạn qua hình thức làm việc nhómđôi.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Kiên nhẫn, biết quan sát và viết đúng nét chữ, trình bày đẹp bài tậpchép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         },
@@ -480,36 +476,34 @@
           "name": "Bài 42: êm, êp",
           "knowledge": [
             {
-              "name": "Phát triển năng lực ngônngữ",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết các vần êm, êp; đánh vần, đọc đúng tiếng có các vần êm, êp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhìn chữ, tìm và đọc đúng tiếng có vần êm, vần êp; hoàn thành trò chơi hái táo xếp vào hai rổ vần êm, êp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Đọc đúng, hiểu bài Tập đọc Lúa nếp, lúa tẻ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Viết đúng các vần êm, êp và các tiếng đêm, bếp (lửa) (trên bảng con).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các năng lực chung và phẩmchất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Biết hợp tác với bạn qua hình thức làm việc nhómđôi.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Kiên nhẫn, biết quan sát và viết đúng nét chữ, trình bày đẹp bài tậpchép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         },
@@ -517,36 +511,34 @@
           "name": "Bài 43: im, ip",
           "knowledge": [
             {
-              "name": "Phát triển năng lực ngônngữ",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết các vần im, ip; đánh vần, đọc đúng tiếng có các vần im, ip.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhìn chữ, tìm và đọc đúng tiếng có vần im, vần ip.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Đọc đúng, hiểu bài Tập đọc sẻ và cò.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Viết đúng các vần im, ip và các tiếng bìm, bịp (trên bảng con).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các năng lực chung và phẩmchất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Biết hợp tác với bạn qua hình thức làm việc nhómđôi.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Kiên nhẫn, biết quan sát và viết đúng nét chữ, trình bày đẹp bài tậpchép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         },
@@ -563,32 +555,29 @@
           "name": "Bài 45: Ôn tập",
           "knowledge": [
             {
-              "name": "Phát triển năng lực ngôn ngữ",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết ghép các âm đã học thành vần; tìm đúng tiếng có vần đó.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Đọc đúng, hiểu bài Tập đọc Đêm ở quê.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Tập chép đúng câu văn (chữ cỡ vừa).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các năng lực chung và phẩmchất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Biết hợp tác với bạn qua hình thức làm việc nhómđôi.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "Kiên nhẫn, biết quan sát và viết đúng nét chữ, trình bày đẹp bài tậpchép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         }
@@ -1197,19 +1186,19 @@
           "knowledge": [
             {
               "name": "Nghe hiểu và nhớ câu chuyện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhìn tranh, nghe GV hỏi, trả lời được từng câu hỏi theo tranh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhìn tranh, có thể kể từng đoạn câu chuyện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Hiểu ý nghĩa câu chuyện: Khi tham gia các trò chơi, không nên hiếu thắng, không nên tức giận khi thua cuộc. Qua trò chơi, có thể nhìn thấy ưu điểm của các bạn để học hỏi, làm cho mình tiến bộ hơn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1435,24 +1424,24 @@
           "name": "Bài 127: oang, oac",
           "knowledge": [
             {
-              "name": "1. Phát triển năng lực ngôn ngữ",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết vần oang , o ac ; đánh vần, đọc đúng tiếng có các vần o ang , o ac .",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhìn chữ, tìm đúng các tiếng có vần o ang , vần o ac .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Đọc đúng và hiểu bài Tập đọc Thỏ trắng và quạ khoang",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Viết đúng các vần oang , o ac , các tiếng khoang (tàu), áo (khoác) cỡ vừa trên bảng con",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -1461,11 +1450,11 @@
           "knowledge": [
             {
               "name": "Nghe hiểu câu chuyện",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhìn tranh, nghe GV hỏi, trả lời các câu hỏi theo tranh",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhìn tranh, có thể kể được từng đoạn câu chuyện.",
@@ -1473,7 +1462,7 @@
             },
             {
               "name": "Hiểu ý nghĩa câu chuyện: Ca ngợi cá săn sắt tốt bụng, sắp đến đích vẫn sẵn sang bỏ cuộc đua để giúp chị chim sẻ tìm lại quả trứng sắp nở. Chê cá rô ích kỉ, chỉ nghĩ đến chiến thắng. Cá săn sắt được mọi người yêu quý, đính lá cờ vào đuôi.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1486,11 +1475,11 @@
             },
             {
               "name": "Làm đúng bài tập điền dấu kết thúc câu: Dấu chấm, dấu chấm hỏi.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nghe viết hai câu văn với cỡ chữ nhỏ, không mắc quá 1 lỗi.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1758,15 +1747,15 @@
           "knowledge": [
             {
               "name": "Đọc trơn bài, phát âm đúng các tiếng. Biết nghỉ hơi sau các dấu câu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu các từ ngữ trong bài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trả lời đúng các câu hỏi tìm hiểu bài đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu nội dung chính của câu chuyện: Sơn ca, nai và ếch rất thân thiết với nhau. Chúng thử đổi việc cho nhau. Cuối cùng, ba bạn đã hiểu: Mỗi loài có thói quen, cách sống rất riêng, đổi việc là dại dột.",
@@ -1801,7 +1790,7 @@
             },
             {
               "name": "Viết đúng các từ, câu ứng dụng (kể chuyện, quen thuộc, Ếch, nai và sơn ca thân nhau) bằng kiểu chữ viết thường, cỡ nhỏ; chữ viết rõ ràng, đều nét; đặt dấu thanh đúng vị trí; dãn đúng khoảng cách giữa các con chữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2171,32 +2160,29 @@
           "name": "Kể chuyện: Hai tiếng kì lạ",
           "knowledge": [
             {
-              "name": "1. Phát triển năng lực đặc thù – năng lực ngôn ngữ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nghe hiểu câu chuyện Hai tiếng kì lạ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Nhìn tranh, kể lại được từng đoạn, toàn bộ câu chuyện. Bước đầu biết thay đổi giọng để phân biệt lời của người dẫn chuyện, lời của bà cụ, cậu bé, chị cậu bé.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "1. Phát triển năng lực chung và phẩm chất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Biết quan sát và hợp tác với các bạn trong lớp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Bài học được rút ra thông qua bài kể truyện “ Hai tiếng kì lạ ” .Vận dụng nội dung ý nghĩa từ câu chuyện vào đời sống.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "HS hiểu lời khuyên của câu chuyện: Lời nói lễ phép, lịch sự có sức mạnh kì diệu. Điều đó làm cho mọi người yêu mến, sẵn lòng giúp đỡ em.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 7
             }
           ]
         },
@@ -2213,16 +2199,14 @@
           "name": "Tự đọc sách báo: Đọc sách báo ở thư viện",
           "knowledge": [
             {
-              "name": "1. Phát triển năng lực đặc thù – năng lực ngôn ngữ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết cách chọn sách, mượn sách và trả sách ở thư viện.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Hiểu quy định và thực hiện đúng quy định về mượn sách, trả sách, đọc và bảo quản sách ở thư viện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         }

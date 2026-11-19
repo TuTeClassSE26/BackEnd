@@ -42,7 +42,7 @@
           "knowledge": [
             {
               "name": "Kết nối được màn hình, bàn phím, chuột với máy tính để sử dụng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được ví dụ cụ thể về những thao tác không đúng cách sẽ gây ra lỗi cho các thiết bị và hệ thống xử lí thông tin.",
@@ -88,7 +88,7 @@
             },
             {
               "name": "Thao tác được trong cửa sổ làm việc của trình quản lí hệ thống tệp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -101,7 +101,7 @@
             },
             {
               "name": "Thao tác thành thạo với tệp và thư mục: tạo, sao chép, di chuyển, đổi tên, xóa tệp và thư mục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -136,7 +136,7 @@
           "knowledge": [
             {
               "name": "Tạo được tài khoản và hồ sơ cá nhân, chia sẻ thông tin trên mạng xã hội.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -176,7 +176,7 @@
             },
             {
               "name": "Ứng xử hợp lí khi gặp trên mạng hoặc trên các kênh thông tin số những thông tin có nội dung xấu, thông tin không phù hợp lứa tuổi",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết nhờ nười lớn giúp đỡ, tư vấn khi cần thiết, chẳng hạn khi bị bắt nạt trên mạng",
@@ -223,11 +223,11 @@
             },
             {
               "name": "Gõ nhập được các thao tác đơn giản với ô, hàng, cột",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Gõ nhập được dữ liệu vào đúng ô đích",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -279,7 +279,7 @@
           "knowledge": [
             {
               "name": "Phác thảo được thiết kế sơ bộ một sổ theo dõi thu chi cá nhân",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được việc tạo lập sổ tính Excel theo thiết kế",
@@ -287,7 +287,7 @@
             },
             {
               "name": "Nhập được một số ô dữ liệu vào sổ và định dạng phù hợp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -304,7 +304,7 @@
             },
             {
               "name": "Tạo được bảng tính đơn giản có các ô là kết quả tính toán theo công thức từ các ô khác",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được việc đưa các công thức vào bảng tính là một cách điều khiển tính toán tự động trên dữ liệu.",
@@ -359,7 +359,7 @@
             },
             {
               "name": "Tạo được bảng tính để giải quyết một vài công việc cụ thể, đơn giản, thiết thực",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -372,7 +372,7 @@
             },
             {
               "name": "Tạo được bảng tính để giải quyết một vài công việc cụ thể, đơn giản, thiết thực",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -407,7 +407,7 @@
           "knowledge": [
             {
               "name": "Tạo được hiệu ứng xuất hiện cho các trang chiếu và các đối tượng trên trang chiếu một cách phù hợp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -420,11 +420,11 @@
             },
             {
               "name": "Tạo được bài trình chiếu phục vụ học tập và công việc trên phần mềm PowerPoint",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Sao chép được dữ liệu từ tệp văn bản sang tệp trình chiếu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -438,7 +438,7 @@
           "knowledge": [
             {
               "name": "Mô phỏng được hoạt động của thuật toán tìm kiếm tuần tự trên một bộ dữ liệu đầu vào có kích thước nhỏ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết được khi dãy không có thứ tự thì phải tìm kiếm tuần tự",
@@ -455,7 +455,7 @@
           "knowledge": [
             {
               "name": "Mô phỏng được hoạt độn của thuật toán tìm kiếm nhị phân trên một bộ dữ liệu đầu vào có kích thước nhỏ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết được tìm kiếm nhị phân nhanh hơn tìm kiếm tuần tự",
@@ -480,7 +480,7 @@
             },
             {
               "name": "Mô phỏng được hoạt động của thuật toán sắp xếp chọn bằng các bước thủ công trên một bộ dữ liệu có kích thước nhỏ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -493,7 +493,7 @@
             },
             {
               "name": "Mô phỏng được hoạt động của thuật toán sắp xếp nổi bọt cho một dãy đầu vào kích thước nhỏ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -502,7 +502,7 @@
           "knowledge": [
             {
               "name": "Mô phỏng được hoạt động của một số thuật toán tìm kiếm, sắp xếp bằng các bước thủ công (không cần dùng máy tính) trên một bộ dữ liệu có kích thước nhỏ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

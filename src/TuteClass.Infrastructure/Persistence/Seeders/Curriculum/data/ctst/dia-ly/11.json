@@ -12,15 +12,15 @@
           "knowledge": [
             {
               "name": "Phân biệt được các nước trên thế giới theo trình độ phát triển kinh tế: nước phát triển và nước đang phát triển với các chỉ tiêu về thu nhập bình quân (tính theo GNI/người); cơ cấu kinh tế và chỉ số phát triển con người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trình bày được sự khác biệt về kinh tế và một số khía cạnh xã hội của các nhóm nước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Sử dụng được bản đồ để xác định sự phân bố của các nhóm nước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân tích các bảng số liệu về kinh tế - xã hội của các nhóm nước.",
@@ -64,7 +64,7 @@
             },
             {
               "name": "Tìm hiểu lý do hình thành các tổ chức liên kết kinh tế khu vực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -77,24 +77,14 @@
           "name": "Bài 4: Thực hành: Tìm hiểu về toàn cầu hóa, khu vực hóa",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực đặc thù:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Tìm hiểu địa lí: Sưu tầm và hệ thống hoá được các tư liệu, số liệu về toàn cầu hoá, khu vực hoá",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "+ Vận dụng kiến thức, kĩ năng đã học vào thực tiễn: Trao đổi, thảo luận được về cơ hội và thách thức của toàn cầu hoá, khu vực hoá đối với các nước đang phát triển",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Năng lực chung: năng lực sử dụng ngôn ngữ , năng lực tự học, năng lực giải quyết vấn đề, năng lực hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         }
@@ -107,8 +97,8 @@
           "name": "Bài 5: Một số tổ chức quốc tế và khu vực",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
+              "name": "Một số tổ chức quốc tế và khu vực",
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -153,32 +143,34 @@
           "name": "Bài 8: Tự nhiên, dân cư, xã hội và kinh tế Mỹ Latinh",
           "knowledge": [
             {
-              "name": "1 . Kiến thức:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Phân tích được ảnh hưởng của vị trí địa lí và một số đặc điểm nổi bật về tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế - xã hội.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Trình bày được vấn đề đô thị hoá, một số vấn đề về dân cư, xã hội và phân tích ảnh hưởng đến phát triển kinh tế - xã hội.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Trình bày và giải thích được tình hình phát triển kinh tế chung của khu vực.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Đọc được bản đồ, rút ra nhận xét; phân tích được số liệu, tư liệu.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Khai thác được thông tin từ các nguồn khác nhau về địa lí khu vực Mỹ Latinh.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Vẽ được biểu đồ, rút ra nhận xét.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         }
@@ -205,28 +197,29 @@
           "name": "Bài 10: Liên minh châu Âu",
           "knowledge": [
             {
-              "name": "1. Yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Xác định được quy mô, mục tiêu, thể chế hoạt động của EU.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Phân tích được vị thế của EU trong nền kinh tế Thế giới và một số biểu hiện của hợp tác và liên kết trong khu vực.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Đọc được bản đồ, rút ra nhận xét, phân tích được số liệu, tư liệu,",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Vẽ được biểu đồ, nhận xét.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Khai thác được thông tin từ các nguồn khác nhau về địa lí của EU, hệ thống hóa và trình bày theo chủ đề.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             }
           ]
         }
@@ -254,51 +247,58 @@
           "knowledge": [
             {
               "name": "I. Tự nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "1. Vị trí địa lí và lãnh thổ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nằm ở phía đông nam của châu Á.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Hầu hết lãnh thổ nằm trong khu vực nội chí tuyến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Nằm trong khu vực khí hậu gió mùa châu Á.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Là cầu nối giữa lục địa Á - Âu với lục địa Ô-xtrây-li-a; giữa Thái Bình Dương và Ấn Độ Dương",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "Là nơi có các tuyến đường biển quốc tế quan trọng và là nơi giao thoa với các nền văn hóa lớn trên thế giới (Trung Hoa, Ấn Độ, Nhật Bản,…).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 7
             },
             {
               "name": "Gồm 11 quốc gia với diện tích: 4,5 triệu km2 được chia làm hai khu vực địa lí: Đông Nam Á lục địa và Đông Nam Á hải đảo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Bao gồm hệ thống các bán đảo, đảo, quần đảo xen các vịnh biển phức tạp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "⇒Ý nghĩa:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 9
             },
             {
               "name": "Thuận lợi: có vị trí địa chính trị rất quan trọng, dễ dàng giao lưu phát triển kinh tế, đặc biệt là phát triển kinh tế biển, đa dạng về văn hóa, xã hội.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 11
             },
             {
               "name": "Khó khăn: Chịu sự cạnh tranh của nhiều quốc gia lớn (các tranh chấp về lãnh thổ, cạnh tranh về kinh tế…), chịu nhiều thiên tai (điển hình là bão nhiệt đới, sóng thần,…)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 12
             }
           ]
         }
@@ -450,7 +450,7 @@
             },
             {
               "name": "Ghi nhớ một số địa danh: Thủ đô Mat - xco - va, thành phố Xanh Pê - tec - bua.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -520,7 +520,7 @@
             },
             {
               "name": "Xác định và ghi nhớ một số địa danh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -547,24 +547,24 @@
           "name": "Bài 25: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Trung Quốc",
           "knowledge": [
             {
-              "name": "1. Yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ, đặc điểm tự nhiên và tài nguyên thiên nhiên đến phát triển kinh - xã hội của Trung Quốc.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Phân tích được ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ, đặc điểm tự nhiên đến phát triển kinh tế xã hội của Trung Quốc.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Trình bày được đặc điểm dân cư, xã hội tới phát triển kinh tế - xã hội của Trung Quốc.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Phân tích được tác động của các đặc điểm dân cư, xã hội tới phát triển kinh tế - xã hội của Trung Quốc.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         }
@@ -578,51 +578,51 @@
           "knowledge": [
             {
               "name": "I. Khát quá chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "a. Thành tựu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Quy mô GDP của Trung Quốc tăng nhanh và liên tục, đạt 14722,7 tỷ USD (năm 2020), trở thành nước có quy mô GDP đứng thứ hai thế giới (sau Hoa Kỳ).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Liên tục trong nhiều năm, nền kinh tế Trung Quốc đạt mức tăng trưởng cao và ổn định.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Năm 2020 Trung Quốc đã trở thành một trong những quốc gia thu hút FDI hàng đầu thế giới",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Cơ cấu kinh tế chuyển dịch theo hướng tích cực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Đời sống nhân dân được cải thiện, thu nhập bình quân đầu người liên tục tăng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "b. Nguyên nhân",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "⇒ Công cuộc hiện đại hóa mang lại những thay đổi lớn trong nền kinh tế Trung Quốc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "c. Vị thế của nền kinh tế Trung Quốc",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Vị thế của nền kinh tế Trung Quốc và nhiều mặt như: kinh tế, chính trị, khoa học - công nghệ, văn hóa, đối ngoại, quốc phòng,... ngày càng được khẳng định trên thế giới.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "5. Tiêu chí đánh giá",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

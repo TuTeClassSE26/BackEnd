@@ -67,11 +67,11 @@
             },
             {
               "name": "Nếu được vai trò của rừng đối với tự nhiên, hoạt động sản xuất và đời sống của người dân ở vùng Tây Nguyên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đưa ra được một số biện pháp bảo vệ rừng ở Tây Nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -149,7 +149,7 @@
           "knowledge": [
             {
               "name": "Kể tên một số dân tộc ở vùng Nam Bộ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Xác định được trên bản đồ hoặc lược đồ vùng Nam Bộ sự phân bố một số ngành công nghiệp, cây trồng, vật nuôi.",
@@ -213,7 +213,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về đặc điểm thiên nhiên, dân cư và hoạt động sản xuất, lịch sử và văn hoá truyền thống ở vùng Duyên hải miền Trung, vùng Tây Nguyên, vùng Nam Bộ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }

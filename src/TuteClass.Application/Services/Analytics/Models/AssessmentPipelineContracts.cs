@@ -79,7 +79,11 @@ public sealed record EssayStepSignal(
     string StepName,
     string? AiSuggestedErrorKind,
     bool IsVerified,
-    string VerificationStatus);
+    string VerificationStatus,
+    string? ErrorId = null,
+    string? Category = null,
+    string? ErrorCode = null,
+    string? RootErrorId = null);
 
 public sealed record NormalizedAttendance(
     Guid SessionId,
@@ -164,7 +168,8 @@ public sealed record ErrorSignalSummary(
     int VerifiedErrorCount,
     IReadOnlyList<string> TopObservedErrorKinds,
     IReadOnlyList<string> VerifiedErrorKinds,
-    bool HasSufficientEvidence);
+    bool HasSufficientEvidence,
+    IReadOnlyList<string>? VerifiedErrorCodes = null);
 
 public sealed record StudentAnalyticalProfile(
     AssessmentScope Scope,
@@ -267,11 +272,10 @@ public sealed record StudentAssessmentProfileV2(
 
 public enum AIInsightScope
 {
-    OVERVIEW,
-    KNOWLEDGE,
-    COGNITIVE,
-    ASSIGNMENT,
-    ERROR_PATTERN
+    OVERVIEW = 0,
+    KNOWLEDGE = 1,
+    // 2 COGNITIVE, 3 ASSIGNMENT, 4 ERROR_PATTERN removed — keep HIGHLIGHTS wire value stable
+    HIGHLIGHTS = 5
 }
 
 public enum AIInsightStatus
@@ -322,11 +326,20 @@ public sealed record AIAssessmentRef(
     IReadOnlyList<string> Limitations,
     IReadOnlyList<string> EvidenceIds);
 
+/// <summary>UI highlight card row projected for OVERVIEW paraphrase (matches FE cards).</summary>
+public sealed record UiHighlightRef(
+    string AssessmentId,
+    string TargetRef,
+    string DisplayName,
+    string Dimension);
+
 public sealed record AIInsightConstraints(
     IReadOnlyList<string> AllowedAssessmentRefs,
     IReadOnlyList<string> AllowedRecommendationTargets,
     IReadOnlyList<string> AllowedEvidenceIds,
-    IReadOnlyList<string> ForbiddenClaims);
+    IReadOnlyList<string> ForbiddenClaims,
+    IReadOnlyList<UiHighlightRef>? UiStrengths = null,
+    IReadOnlyList<UiHighlightRef>? UiWeaknesses = null);
 
 public sealed record ScopedInsightRequest(
     AIInsightScope Scope,
@@ -352,7 +365,9 @@ public sealed record AIInsightItem(
     string? Explanation,
     IReadOnlyList<string> EvidenceIds,
     AIInsightRecommendation? Recommendation,
-    IReadOnlyList<string> Limitations);
+    IReadOnlyList<string> Limitations,
+    string? StrengthNarrative = null,
+    string? WeaknessNarrative = null);
 
 public sealed record StructuredAIInsightsResult(
     AIInsightScope Scope,

@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Hiểu định nghĩa của sự đồng biến, nghịch biến của hàm số và mối liên hệ giữa khái niệm này với đạo hàm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nắm được quy tắc xét tính đơn điệu của hàm số.",
@@ -61,11 +61,11 @@
             },
             {
               "name": "Phân biệt việc tìm giá trị lớn nhất, giá trị nhỏ nhất với tìm cực trị của hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Dựa vào đồ thị chỉ ra được giá trị lớn nhất, giá trị nhỏ nhất của hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết vận dụng giá trị lớn nhất, giá trị nhỏ nhất vào giải các bài toán thực tế.",
@@ -91,11 +91,11 @@
           "knowledge": [
             {
               "name": "Mô tả sơ đồ tổng quát để khảo sát hàm số (tìm tập xác định, xét chiều biến thiên, tìm cực trị, tìm tiệm cận, lập bảng biến thiên, vẽ đồ thị).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Khảo sát tập xác định, chiều biến thiên, cực trị, tiệm cận, bảng biến thiên và vẽ đồ thị của các hàm số: hàm bậc ba, hàm phân thức hữu tỉ đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết tính đối xứng (trục đối xứng, tâm đối xứng) của đồ thị các hàm số trên.",
@@ -112,23 +112,23 @@
           "knowledge": [
             {
               "name": "Học sinh sẽ ôn tập, củng cố và hệ thống lại toàn bộ kiến thức trong chương I gồm:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính đơn điệu của hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đường tiệm cận của đồ thị hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Khảo sát sự biến thiên và vẽ đồ thị của hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -237,19 +237,19 @@
           "knowledge": [
             {
               "name": "Học sinh sẽ ôn tập, củng cố và hệ thống lại toàn bộ kiến thức trong chương II gồm:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vectơ và các phép toán vectơ trong không gian.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tọa độ của vectơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biểu thức tọa độ của các phép toán vectơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -263,7 +263,7 @@
           "knowledge": [
             {
               "name": "Tính khoảng biến thiên, khoảng tứ phân vị của mẫu số liệu ghép nhóm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được ý nghĩa, vai trò của khoảng biến thiên, khoảng tứ phân vị trong việc đo mức độ phân tán.",
@@ -276,7 +276,7 @@
           "knowledge": [
             {
               "name": "Tính phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được ý nghĩa, vai trò của phương sai, độ lệch chuẩn trong việc đo mức độ phân tán.",
@@ -289,15 +289,15 @@
           "knowledge": [
             {
               "name": "Học sinh sẽ ôn tập, củng cố và hệ thống lại toàn bộ kiến thức trong chương III gồm:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Khoảng biến thiên, khoảng tứ phân vị của mẫu số liệu ghép nhóm",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -328,7 +328,7 @@
             },
             {
               "name": "Tìm nguyên hàm của một hàm số sơ cấp thường gặp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -341,7 +341,7 @@
             },
             {
               "name": "Tính tích phân trong những trường hợp đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng tích phân để giải một số bài tập liên quan đến thực tiễn.",
@@ -433,7 +433,7 @@
             },
             {
               "name": "Viết phương trình mặt phẳng trong các trường hợp: Qua một điểm và biết vectơ pháp tuyến, qua một điểm và biết cặp vectơ chỉ phương, qua ba điểm không thẳng hàng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết hai mặt phẳng song song, hai mặt phẳng vuông góc.",
@@ -441,7 +441,7 @@
             },
             {
               "name": "Tính khoảng cách từ một điểm đến một mặt phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng kiến thức về phương trình mặt phẳng, công thức tính khoảng cách từ một điểm đến một mặt phẳng vào một số bài toán liên quan đến thực tiễn.",
@@ -474,7 +474,7 @@
             },
             {
               "name": "Tính góc giữa hai đường thẳng, góc giữa đường thẳng với mặt phẳng, góc giữa hai mặt phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng kiến thức về góc vào một số bài toán liên quan đến thực tiễn.",
@@ -491,11 +491,11 @@
             },
             {
               "name": "Xác định tâm và bán kính mặt cầu khi biết phương trình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lập phương trình mặt cầu khi biết tâm và đường kính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng kiến thức về phương trình mặt cầu để giải quyết một số bài toán liên quan đến thực tiễn.",
@@ -508,7 +508,7 @@
           "knowledge": [
             {
               "name": "Thiết lập được phương trình tổng quát của mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Xác định được điều kiện để hai mặt phẳng song song, vuông góc với nhau; điều kiện để hai đường thẳng chéo nhau, cắt nhau, song song hoặc vuông góc với nhau.",
@@ -520,7 +520,7 @@
             },
             {
               "name": "Thiết lập được công thức góc giữa hai đường thẳng, giữa đường thẳng và mặt phẳng, giữa hai mặt phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức về các phương trình nói trên để giải một số bài toán thực tiễn.",

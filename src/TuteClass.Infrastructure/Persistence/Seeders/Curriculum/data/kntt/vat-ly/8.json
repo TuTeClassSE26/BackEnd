@@ -25,7 +25,7 @@
           "knowledge": [
             {
               "name": "Thực hiện thí nghiệm để xác định được khối lượng riêng của một khối hộp chữ nhật, của một vật có hình dạng bất kì, của một lượng chất lỏng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -42,7 +42,7 @@
             },
             {
               "name": "Thảo luận được công dụng của việc tăng, giảm áp suất qua một số hiện tượng thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -51,7 +51,7 @@
           "knowledge": [
             {
               "name": "Thực hiện thí nghiệm khảo sát tác dụng của chất lỏng lên vật đặt trong chất lỏng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được áp suất tác dụng vào chất lỏng sẽ được chất lỏng truyền đi nguyên vẹn theo mọi hướng. Lấy ví dụ minh họa.",
@@ -76,11 +76,11 @@
           "knowledge": [
             {
               "name": "Thực hiện thí nghiệm khảo sát tác dụng của chất lỏng lên vật đặt trong chất lỏng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Rút ra được: điều kiện định tính về vật nổi, vật chìm; định luật Archimedes.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -111,7 +111,7 @@
             },
             {
               "name": "Lấy được ví dụ về một số loại đòn bẩy khá nhau trong thực tiễn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Sử dụng kiến thức, kĩ năng về đòn bẩy để giải quyết được một số vấn đề thực tiễn.",
@@ -159,7 +159,7 @@
             },
             {
               "name": "Mắc được mạch điện đơn giản với pin, công tác, dây nối, bóng đèn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Mô tả được sơ lược công dụng của cầu chì, rơle, cầu dao tự động, chuông điện.",
@@ -238,7 +238,7 @@
           "knowledge": [
             {
               "name": "Lấy được ví dụ về hiện tượng dẫn nhiệt, đối lưu, bức xạ nhiệt và mô tả sơ lược sự truyền năng lượng trong mỗi hiện tượng đó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân tích được một số ví dụ về công dụng của vật dẫn nhiệt tốt, công dụng của vật cách nhiệt tốt.",
@@ -275,7 +275,7 @@
             },
             {
               "name": "Lấy được ví dụ về công dụng và tác hại của sự nở vì nhiệt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vận dụng kiến thức về sự truyền nhiệt, sự nở vì nhiệt, giải thích được một số hiện tượng đơn giản thường gặp trong thực tế.",

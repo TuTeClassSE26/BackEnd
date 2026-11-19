@@ -53,24 +53,24 @@
           "name": "Giáo án Bài học đường đời đầu tiên",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Tóm tắt VB một cách ngắn gọn",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Nhận biết được một số yếu tố của truyện đồng thoại: cốt truyện, nhâ vật, lời người kể chuyện và lời nhân vật.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Nhận biết được người kể chuyện ngôi thứ nhất và lời người kể chuyện ngôi thứ ba.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Nêu được bài học về cách nghi và cách ứng xử của cá nhân do văn bản đã đọc gợi ra.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             }
           ]
         }

@@ -66,7 +66,7 @@
             },
             {
               "name": "Hiểu và nhận dạng được các chữ số có nghĩa trong cách ghi kết quả phép đo có sai số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -80,7 +80,7 @@
           "knowledge": [
             {
               "name": "Định nghĩa được độ dịch chuyển.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết và phân biệt được độ dịch chuyển và quãng đường đi được.",
@@ -121,7 +121,7 @@
             },
             {
               "name": "Tổng hợp được hai vận tốc cùng phương và hai vận tốc vuông góc với nhau.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -134,11 +134,11 @@
             },
             {
               "name": "Lắp ráp được thí nghiệm để đo thời gian chuyển động của viên bi thép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tiến hành thí nghiệm nhanh, chính xác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Xác định được sai số của phép đo.",
@@ -218,52 +218,54 @@
           "name": "Bài 11: Thực hành: Đo gia tốc rơi tự do",
           "knowledge": [
             {
-              "name": "1. Về năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực vật lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thiết kế, lựa chọn và thực hiện phương án đo gia tốc rơi tự do của thanh trụ thép bằng đồng hồ đo thời gian hiện số và cổng quang điện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Lắp ráp được dụng cụ thí nghiệm để đo gia tốc rơi tự do của thanh trụ thép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Tiến hành thí nghiệm nhanh, chính xác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Xác định được sai số của phép đo.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Nâng cao kĩ năng làm thí nghiệm, thu thập số liệu, xử lý và phân tích số liệu, vẽ đồ thị, viết kết quả hợp lý và lập báo cáo thí nghiệm đúng thời gian.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Rèn luyện năng lực tư duy thực nghiệm; biết phân tích ưu nhược điểm của các phương án TN và chọn ra phương án tối ưu để tiến hành thí nghiệm; khả năng làm việc theo nhóm.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Tính được g và sai số của phép đo g dựa vào số liệu đo đạc.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             },
             {
               "name": "Biết cách thực hành xác định sai số dụng cụ, sai số ngẫu nhiên.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             },
             {
               "name": "Biết tính sai số của phép đo trực tiếp, sai số phép đo gián tiếp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "Biết cách viết đúng kết quả phép đo, với số các chữ số có nghĩa cần thiết.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         },
@@ -271,52 +273,39 @@
           "name": "Bài 12: Chuyển động ném",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực vật lí",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nhận thức vật lý",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết và nêu được ví dụ về một chuyển động ném (ném ngang và ném xiên);",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Phân tích được chuyển động ném (ném ngang và ném xiên) thành hai chuyển động thành phần vuông góc với nhau.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Viết được các phương trình của các chuyển động thành phần.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Nhận ra điểm sai và chỉnh sửa được nhận thức về chuyển động ném (nếu có).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực t ìm hiểu thế giới tự nhiên dưới góc độ vật lí",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Vận dụng được kiến thức về sự rơi tự do và chuyển động thẳng đều vào việc tìm hiểu các chuyển động thành phần của chuyển động ném.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             },
             {
               "name": "Vẽ được sơ đồ biểu diễn các chuyển động thành phần của chuyển động ném ngang.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             },
             {
               "name": "Đưa ra được cách đẩy tạ để tạ bay xa nhất.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực vận dụng kiến thức, kĩ năng đã học",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 11
             }
           ]
         }
@@ -363,7 +352,7 @@
             },
             {
               "name": "Viết và trình được đề tài quán tính trong các vụ tai nạn giao thông và cách phòng tránh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -418,44 +407,29 @@
           "name": "Bài 18: Lực ma sát",
           "knowledge": [
             {
-              "name": "1. Về năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực vật lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được ví dụ về lực ma sát nghỉ, ma sát trượt trong thực tế",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Nêu được ví dụ về lợi ích và tác hại của lực ma sát trong đời sống.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Viết và vận dụng được công thức về độ lớn của lực ma sát.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Thực nghiệm, quan sát thí nghiệm, rút ra kết luận những đặc điểm của lực ma sát trượt.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: xác định được nhiệm vụ học tập, chủ động, tích cực thực hiện những công việc của bản thân trong học tập, tự nghiên cứu tài liệu để thực hiện nhiệm vụ học tập; quan sát hoạt động của bạn và của GV để khắc phục hạn chế của bản thân;",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: tích cực lắng nghe, phản hồi, trao đổi với bạn và GV, trình bày được ý kiến của bản thân, giúp đỡ bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Giải quyết vấn đề và sáng tạo: thu thập, phân tích thông tin và thực hiện được nhiệm vụ học tập, phát hiện vấn đề cần trao đổi.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },
@@ -463,41 +437,29 @@
           "name": "Bài 19: Lực cản và lực nâng",
           "knowledge": [
             {
-              "name": "1. Phát triển năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự học: biết thu thập hình ảnh, tài liệu học tập phù hợp kết hợp với quan sát thế giới xung quanh liên quan đến lực cản và lực nâng.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề: Xác định được và biết tìm hiểu các thông tin liên quan đến lực cản lực nâng, đề xuất giải pháp giải quyết vấn đề. Biết kết nối logic, biết áp dụng kiến thức vào làm bài tập cũng như vận dụng sáng tạo trong các tình huống thự…",
-              "requirement": "Năng lực giải quyết vấn đề: Xác định được và biết tìm hiểu các thông tin liên quan đến lực cản lực nâng, đề xuất giải pháp giải quyết vấn đề. Biết kết nối logic, biết áp dụng kiến thức vào làm bài tập cũng như vận dụng sáng tạo trong các tình huống thực tế.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực vật lí:",
-              "cognitiveLevel": null
+              "name": "Áp dụng kiến thức vào làm bài tập cũng như vận dụng sáng tạo trong các tình huống thực tế",
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Phát hiện được khi một vật chuyển động trong chất lưu thì chịu tác dụng của lực cản và lực nâng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Biểu diễn được bằng hình vẽ lực cản, lực nâng khi một vật chuyển động trong chất lưu.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Kết luận được độ lớn lực cản lực nâng phụ thuộc vào hình dạng và tốc độ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 8
             },
             {
               "name": "Phân biệt được lực đẩy Archimede với lực nâng mà chất lưu tác dụng lên vật chuyển động.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 9
             }
           ]
         },
@@ -523,7 +485,7 @@
           "knowledge": [
             {
               "name": "Lấy được các ví dụ thực tế để nêu lên ý nghĩa của đại lượng moment lực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phát biểu được định nghĩa và viết được công thức tính moment lực. Vận dụng được công thức đó trong trường hợp đơn giản.",
@@ -539,7 +501,7 @@
             },
             {
               "name": "Thảo luận để rút ra được điều kiện để vật cân bằng: lực tổng hợp tác dụng lên vật bằng không và tổng moment lực tác dụng lên vật (đối với một điểm bất kì) bằng không.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -547,40 +509,29 @@
           "name": "Bài 22: Thực hành: Tổng hợp lực",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a) Năng lực vật lý:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Hiểu được chức năng, cách sử dụng lực kế, thước đo góc, nắm được các dụng cụ thí nghiệm sẽ sử dụng trong bài thực hành.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Thiết kế được phương án hoặc lựa chọn phương án và thực hiện phương án, tổng hợp được hai lực đồng quy và hai lực song song bằng dụng cụ thực hành.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Lắp ráp được dụng cụ thí nghiệm để tổng hợp được hai lực đồng quy và hai lực song song.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Tiến hành thí nghiệm nhanh, chính xác.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b) Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Giải quyết được những nhiệm vụ học tập một cách độc lập, theo nhóm và thể hiện sự sáng tạo.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Góp phần phát triển năng lực giao tiếp và hợp tác qua hoạt động nhóm và trao đổi công việc với giáo viên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         }
@@ -639,40 +590,24 @@
           "name": "Bài 25: Động năng, thế năng",
           "knowledge": [
             {
-              "name": "1. Về năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực vật lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Phát biểu được định nghĩa, viết được công thức tính và biết được đơn vị đo của động năng, thế năng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Hiểu được đơn vị đo của động năng và thế năng.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Vận dụng được biểu thức liên hệ giữa công thực hiện lên vật để vật có động năng, thế năng.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Luônchủđộng,tíchcựcthựchiệnnhững côngviệccủabảnthântronghọctậpvàtrong cuộc sống. Quyết tâm vượt qua thử thách trong học tập và đời sống.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Biết chủ động trong giao tiếp; tự tin và biết kiểm soát cảm xúc, thái độ khi nói trước nhiều người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Giải quyết vấn đề và sáng tạo: Nêu được nhiều ý tưởng mới, phát hiện và nêu được tình huống có vấn đề trong học tập, trong cuộc sống.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             }
           ]
         },
@@ -680,44 +615,29 @@
           "name": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
           "knowledge": [
             {
-              "name": "1. Về năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực vật lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Phân tích được sự chuyển hóa qua lại giữa động năng và thế năng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Phát biểu được định nghĩa cơ năng và đơn vị đo cơ năng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Viết được công thức tính cơ năng của vật trong trường trọng lực.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Vận dụng được sự chuyển hóa qua lại giữa động năng, thế năng và định luật bảo toàn cơ năng vào một số tình huống thực tế.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Giải quyết vấn đề và sáng tạo",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },
@@ -726,11 +646,11 @@
           "knowledge": [
             {
               "name": "Năng lượng có ích, năng lượng hao phí",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Khái niệm hiệu suất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -756,44 +676,24 @@
           "name": "Bài 29: Định luật bảo toàn động lượng",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1 Năng lực vật lý",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thực hiện thí nghiệm và thảo luận, phát biểu được định luật bảo toàn động lượng trong hệ kín.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Vận dụng được định luật bảo toàn trong một số trường hợp đơn giản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Thực hiện thí nghiệm và thảo luận được sự thay đổi năng lượng trong trường hợp đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án, thực hiện phương án, xác định được tốc độ và đánh giá được động lượng trước và sau va chạm bằng dụng cụ thực hành.",
-              "cognitiveLevel": "ApplyHigh"
-            },
-            {
-              "name": "1.2. Năng lực được hình thành chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nêu và giải quyết vấn đề: HS đặt ra được câu hỏi",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học:HS có thể tự lực nghiên cứu SGK và thực hiện những yêu cầu mà GV giao trong các PHT; tự học, tự hoàn thiện bản thân, nhận ra những sai sót và hạn chế trong quá trình thực hiện nhiệm vụmà GV giao.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Hs biết trao đổi, đưa ra ý kiến, nhận xét các vấn đề trong yêu cầu của bài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "ApplyHigh",
+              "index": 6
             }
           ]
         },
@@ -815,48 +715,19 @@
           "name": "Bài 31: Động học của chuyển động tròn đều",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực vật lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Từ tình huống thực tế, thảo luận để nêu được định nghĩa radian và biểu diễn được độ dịch chuyển góc theo radian",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Vận dụng được khái niệm tốc độ góc.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
-              "name": "b. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự học và nghiên cứu tài liệu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày và trao đổi thông tin.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nêu và giải quyết vấn đề.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thực nghiệm.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực dự đoán, suy luận lí thuyết, thiết kế và thực hiện theo phương án thí nghiệm kiểm chứng giả thuyết, dự đoán, phân tích, xử lí số liệu và khái quát rút ra kết luận khoa học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hoạt động nhóm.",
-              "cognitiveLevel": null
+              "name": "Phân tích, xử lí số liệu và khái quát rút ra kết luận khoa học",
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },

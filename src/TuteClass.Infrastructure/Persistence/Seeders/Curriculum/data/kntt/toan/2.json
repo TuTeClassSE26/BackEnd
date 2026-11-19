@@ -218,7 +218,7 @@
           "knowledge": [
             {
               "name": "Kiến thức ,kĩ năng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết ,cảm nhận được về khối lượng ,dung tích ;thực hiện được các phép tính cộng trừ với số đo khối lượng (kg) và số đo dung tích (l).",
@@ -227,18 +227,6 @@
             {
               "name": "Vận dụng giải các bài tập ,các bài toán thực tế liên quan đến các đơn vi đo ki –lô-gam và lít.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực và phẩm chất",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực giao tiếp toán học",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác ,năng lực giải quyết vấn đề ,phân tích tình huống .",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -247,7 +235,7 @@
           "knowledge": [
             {
               "name": "Kiến thức, kĩ năng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Thực hiện được phép cộng (có nhớ) số có hai chữ số với số có một chữ số.",
@@ -255,27 +243,15 @@
             },
             {
               "name": "+ Đặt tính theo cột dọc",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Tính từ phải sang trái, lưu ý khi cộng hai số đơn vị thì nhớ 1 chục vào số chục của số hạng thứ nhất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải được các bài toán thực tế liên quan đến phép cộng đã học.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực và phẩm chất",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực giao tiếp toán học",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác, năng lực giải quyết vấn đề, phân tích tình huống.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -371,20 +347,19 @@
           "name": "Bài 27: Thực hành gấp, cắt, ghép, xếp hình. Vẽ đoạn thẳng",
           "knowledge": [
             {
-              "name": "1. Mức độ, yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận dạng được các hình đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhận biết và thực hiện được việc gấp, cắt, ghép, xếp và tạo hình gắn với việc sử dụng bộ đồ dùng học tập cá nhân.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Thực hiện được vẽ đoạn thẳng có độ dài cho trước",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -571,32 +546,19 @@
           "name": "Bài 44: Bảng chia 5",
           "knowledge": [
             {
-              "name": "Kiến thức, kĩ năng:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết hình thành bảng chia 5 từ bảng nhân 5; viết, đọc được bảng nhân 5.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Vận dụng tính nhẩm ( dựa vào bảng chia 5).",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Giải một số bài tập, bài toán thực tế lien quan đến các phép chia ở bảng chia 5.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực và phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tính toán.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển kĩ năng hợp tác, rèn tính cẩn thận.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -775,43 +737,43 @@
           "knowledge": [
             {
               "name": ". Kiến thức, kĩ năng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "HS thực hiện được phép cộng ( có nhớ) trong phạm vi 1000",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "+ Đặt tính theo cột dọc",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "+ Từ phải qua trái cộng hai số đơn vị, hai số chục, hai số tram với hai tình huống:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "nhớ 1 từ cột đơn vị sang cột chục hoặc nhớ 1 từ cột chục sang cột trăm.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Giải quyết được các bài toán thực tế liên quan đến phép cộng trong phạm vi đã học.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": ". Phát triển năng lực và phẩm chất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Thông qua hoạt động khám phá, phát hiện các tình huống, nêu bài toán và cách giải, học sinh phát triển năng lực giao tiếp, năng lực giải quyết vấn đề.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Yêu thích môn học, có niềm hứng thú, say mê các con số để giải quyết bài toán",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Chăm chỉ: miệt mài, chú ý lắng nghe, đọc, làm bài tập, vận dụng kiến thức vào thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },
@@ -820,40 +782,33 @@
           "knowledge": [
             {
               "name": ". Kiến thức, kĩ năng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Thực hiện được phép trừ không nhớ trong phạm vi 1000",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Thực hiện được việc tính toán trong trường hợp có 2 dấu phép tính cộng, trừ (theo thứ tự từ trái sang phải) trong phạm vi các số và phép tính đã học.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Nhận biết được ý nghĩa thực tiễn của phép trừ thông qua tranh, ảnh, hình vẽ hoặc tình huống thực tiễn.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Giải quyết được một số vấn đề gắn với việc giải các bài tập có một bước tính (trong phạm vi các số và phép tính đã học) liên quan đến ý nghĩa thực tiễn của phép tính ( bài tập về bớt một số đơn vị, bài tập về nhiều hơn, ít hơn một số đơn vị)",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": ". Phát triển năng lực và phẩm chất",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực thực hiện được thao tác tư duy ở mức độ đơn giản. Nêu và trả lời được câu hỏi khi lập luận giải quyết các bài toán có lời văn nhằm phát triển năng lực giao tiếp. Lựa chọn được phép tính để giải quyết được các bài tập có một bước tín…",
-              "requirement": "Phát triển năng lực thực hiện được thao tác tư duy ở mức độ đơn giản. Nêu và trả lời được câu hỏi khi lập luận giải quyết các bài toán có lời văn nhằm phát triển năng lực giao tiếp. Lựa chọn được phép tính để giải quyết được các bài tập có một bước tính nhằm phát triển năng lực giải quyết vấn đề.Sử dụng được ngôn ngữ toán học kết hợp với ngôn ngữ thông thường để biểu đạt các nội dung văn học ở những tình huống đơn giản nhằm phát triển năng lực giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Yêu thích môn học, có niềm hứng thú, say mê các con số để giải quyết bài toán",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Chăm chỉ: miệt mài, chú ý lắng nghe, đọc, làm bài tập, vận dụng kiến thức vào thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             }
           ]
         }

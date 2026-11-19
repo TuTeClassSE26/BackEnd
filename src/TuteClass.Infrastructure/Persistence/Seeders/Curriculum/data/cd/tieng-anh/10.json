@@ -11,8 +11,8 @@
           "name": "Unit 1: People",
           "knowledge": [
             {
-              "name": "Unit 1: People",
-              "cognitiveLevel": null
+              "name": "People",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -25,8 +25,8 @@
           "name": "Unit 2: A Day in the Life",
           "knowledge": [
             {
-              "name": "Unit 2: A Day in the Life",
-              "cognitiveLevel": null
+              "name": "A Day in the Life",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -39,8 +39,8 @@
           "name": "Unit 3: Going Places",
           "knowledge": [
             {
-              "name": "Unit 3: Going Places",
-              "cognitiveLevel": null
+              "name": "Going Places",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -53,8 +53,8 @@
           "name": "Unit 4: Food",
           "knowledge": [
             {
-              "name": "Unit 4: Food",
-              "cognitiveLevel": null
+              "name": "Food",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -67,8 +67,8 @@
           "name": "Unit 5: Sports",
           "knowledge": [
             {
-              "name": "Unit 5: Sports",
-              "cognitiveLevel": null
+              "name": "Sports",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -81,8 +81,8 @@
           "name": "Unit 6: Destinations",
           "knowledge": [
             {
-              "name": "Unit 6: Destinations",
-              "cognitiveLevel": null
+              "name": "Destinations",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -96,7 +96,7 @@
           "knowledge": [
             {
               "name": "Unit 7: Communication",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -109,8 +109,8 @@
           "name": "Unit 8: Making Plans",
           "knowledge": [
             {
-              "name": "Unit 8: Making Plans",
-              "cognitiveLevel": null
+              "name": "Making Plans",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -123,8 +123,8 @@
           "name": "Unit 9: Types of Clothing",
           "knowledge": [
             {
-              "name": "Unit 9: Types of Clothing",
-              "cognitiveLevel": null
+              "name": "Types of Clothing",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -137,8 +137,8 @@
           "name": "Unit 10: Lifestyles",
           "knowledge": [
             {
-              "name": "Unit 10: Lifestyles",
-              "cognitiveLevel": null
+              "name": "Lifestyles",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -151,8 +151,8 @@
           "name": "Unit 11: Achievements",
           "knowledge": [
             {
-              "name": "Unit 11: Achievements",
-              "cognitiveLevel": null
+              "name": "Achievements",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -165,8 +165,8 @@
           "name": "Unit 12: Decisions",
           "knowledge": [
             {
-              "name": "Unit 12: Decisions",
-              "cognitiveLevel": null
+              "name": "Decisions",
+              "cognitiveLevel": "Understand"
             }
           ]
         }

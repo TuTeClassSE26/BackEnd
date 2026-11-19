@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -21,7 +21,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -44,7 +44,7 @@
           "knowledge": [
             {
               "name": "Bài 17: Tế bào",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -62,7 +62,7 @@
           "knowledge": [
             {
               "name": "Ôn tập chủ đề 6",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -76,7 +76,7 @@
           "knowledge": [
             {
               "name": "Bài 19: Cơ thể đơn bào và cơ thể đa bào",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -85,7 +85,7 @@
           "knowledge": [
             {
               "name": "Bài 20: Các cấp độ tổ chức trong cơ thể đa bào",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -103,7 +103,7 @@
           "knowledge": [
             {
               "name": "Ôn tập chủ đề 7",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -117,7 +117,7 @@
           "knowledge": [
             {
               "name": "Bài 22: Phân loại thế giới sống",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -135,7 +135,7 @@
           "knowledge": [
             {
               "name": "Bài 24: Virus",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -144,7 +144,7 @@
           "knowledge": [
             {
               "name": "Bài 25: Vi khuẩn",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -162,7 +162,7 @@
           "knowledge": [
             {
               "name": "Bài 27: Nguyên sinh vật",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -170,8 +170,8 @@
           "name": "Bài 28: Nấm",
           "knowledge": [
             {
-              "name": "Bài 28: Nấm",
-              "cognitiveLevel": null
+              "name": "Nấm",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -180,7 +180,7 @@
           "knowledge": [
             {
               "name": "Bài 29: Thực vật",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -198,7 +198,7 @@
           "knowledge": [
             {
               "name": "Bài 31: Động vật",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -216,7 +216,7 @@
           "knowledge": [
             {
               "name": "Bài 33: Đa dạng sinh học",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -225,7 +225,7 @@
           "knowledge": [
             {
               "name": "Bài 34: Tìm hiểu sinh vật ngoài thiên nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -234,7 +234,7 @@
           "knowledge": [
             {
               "name": "Ôn tập chủ đề 8",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }

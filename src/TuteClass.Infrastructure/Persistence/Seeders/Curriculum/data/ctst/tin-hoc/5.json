@@ -52,7 +52,7 @@
             },
             {
               "name": "Tìm kiếm và chọn được thông tin phù hợp với vấn đề cần giải quyết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thể hiện được sự hợp tác với người khác để giải quyết vấn đề cụ thể.",
@@ -65,7 +65,7 @@
           "knowledge": [
             {
               "name": "Tạo được cây thư mục với cấu trúc hợp lí.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Sử dụng được công cụ tìm kiếm trên máy tính để tìm tệp, thư mục.",
@@ -109,11 +109,11 @@
           "knowledge": [
             {
               "name": "Thực hiện thành thạo các thao tác chọn, xoá, sao chép, di chuyển một phần văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đưa được hình ảnh vào trong văn bản một cách thành thạo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -122,7 +122,7 @@
           "knowledge": [
             {
               "name": "Định dạng được kí tự để trình bày văn bản đẹp hơn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -131,7 +131,7 @@
           "knowledge": [
             {
               "name": "Tạo được sản phẩm số đơn giản nhờ sử dụng phần mềm đồ hoạ, ví dụ thiệp chúc mừng để tặng bạn bè, người thân nhân dịp đặc biệt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -153,16 +153,14 @@
           "name": "Bài 9: Cấu trúc tuần tự",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cấu trúc tuần tự.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Sử dụng cấu trúc tuần tự, biến nhớ trong một số chương trình đơn giản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -170,16 +168,14 @@
           "name": "Bài 10: Cấu trúc rẽ nhánh",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS s ẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cấu trúc rẽ nhánh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Sử dụng cấu trúc rẽ nhánh trong một số chương trình đơn giản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -187,16 +183,14 @@
           "name": "Bài 11: Cấu trúc lặp",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS s ẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cấu trúc lặp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Sử dụng cấu trúc lặp trong một số chương trình đơn giản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -204,12 +198,9 @@
           "name": "Bài 12: Viết chương trình để tính toán",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS s ẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biểu thức trong một số chương trình đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             }
           ]
         },
@@ -217,16 +208,14 @@
           "name": "Bài 13: Chạy thử chương trình",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS s ẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Lỗi chương trình không hoạt động.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Lỗi chương trình hoạt động không như mong muốn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -234,16 +223,14 @@
           "name": "Bài 14: Viết kịch bản chương trình máy tính",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS s ẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Đề xuất ý tưởng về trò chơi, câu chuyện trên máy tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Viết kịch bản của trò chơi, câu chuyện trên máy tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },

@@ -16,7 +16,7 @@
             },
             {
               "name": "Giải quyết các vấn đề thực tiễn gắn với hình chóp tam giác đều, hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -38,15 +38,15 @@
             },
             {
               "name": "Tính độ dài các cạnh và số đo các góc trong hình chóp tam giác đều, hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Cách tạo lập hình chóp tam giác đều, hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Cách tính diện tích xung quanh và thể tích của hình chóp tam giác đều, hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải quyết được một số vấn đề thực tiễn gắn với tính thể tích, diện tích xung quanh của hình chóp tam giác đều và hình chóp tứ giác đều.",
@@ -338,7 +338,7 @@
             },
             {
               "name": "Thiết lập được bảng giá trị của hàm số bậc nhất y = a x + b ( a ≠ 0 ) .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vẽ được đồ thị của hàm số bậc nhất y = a x + b ( a ≠ 0 ) .",
@@ -408,47 +408,18 @@
           "knowledge": [
             {
               "name": "Biểu diễn được một đại lượng bởi biểu thức chứa ẩn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 1
             },
             {
               "name": "Giải quyết được một số vấn đề thực tiễn gắn với phương trình bậc nhất.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "2. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học trong tìm tòi khám phá",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác trong trình bày, thảo luận và làm việc nhóm",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo trong thực hành, vận dụng.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tư duy và lập luận toán học",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Mô hình hóa toán học:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Giao tiếp toán học",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 11
             }
           ]
         },
@@ -456,24 +427,24 @@
           "name": "Bài tập cuối chương 6",
           "knowledge": [
             {
-              "name": "Phương trình bậc nhất một ẩn:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Hiểu được khái niệm phương trình bậc nhất một ẩn",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "+ Hiểu được cách giải phương trình bậc nhất một ẩn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Giải bài toán bằng cách lập phương trình bậc nhất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "+ Giải quyết được một số vấn đề thực tiễn gắn với phương trình bậc nhất. (bìa toán liên quan đến chuyển động trong Vật lí, các bài toán liên quan đến Hoá học.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         }
@@ -487,51 +458,28 @@
           "knowledge": [
             {
               "name": "Giải thích được định lí Thalès thuận và đảo trong tam giác.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 1
             },
             {
               "name": "Tính được độ dài đoạn thẳng bằng cách sử dụng định lí Thalès.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Giải quyết được một số vấn đề thực tiễn gắn với việc vận dụng định lí Thalès (ví dụ: tính khoảng cách giữa hai vị trí,…)",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "2. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học trong tìm tòi khám phá",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác trong trình bày, thảo luận và làm việc nhóm",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo trong thực hành, vận dụng.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tư duy và lập luận toán học",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Mô hình hóa toán học;",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "Giao tiếp toán học",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 12
             }
           ]
         },
@@ -540,7 +488,7 @@
           "knowledge": [
             {
               "name": "Mo ôtar được định nghĩa đường trung bình của tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Giải thích được tính chất đường trung bình của tam giác (đường trung bình của tam giác thì song song với cạnh thứ ba và bằng nửa cạnh đó).",
@@ -574,7 +522,7 @@
           "knowledge": [
             {
               "name": "Định lí Thalès",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được định lí Thalès trong tam giác (định lí thuận và đảo).",
@@ -590,7 +538,7 @@
             },
             {
               "name": "Đường trung bình của tam giác",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Mô tả được định nghĩa đường trung bình của tam giác.",
@@ -602,7 +550,7 @@
             },
             {
               "name": "Đường phân giác trong của tam giác",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được tính chất đường phân giác trong của tam giác",

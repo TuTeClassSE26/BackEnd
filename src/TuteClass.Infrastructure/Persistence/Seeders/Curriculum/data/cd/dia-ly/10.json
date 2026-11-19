@@ -47,7 +47,7 @@
             },
             {
               "name": "Trình bày khái niệm, nguyên nhân của nội lực và tác động của nội lực đến sự hình thành địa hình bề mặt Trái Đất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân tích được sơ đồ, lược đồ, tranh ảnh về tác động của nội lực đến địa hình bề mặt Trái Đất.",
@@ -271,7 +271,7 @@
             },
             {
               "name": "So sánh các loại tháp dân số tiêu biểu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giải thích được một số hiện tượng dân số trong thực tiễn.",
@@ -382,7 +382,7 @@
             },
             {
               "name": "ở địa phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Đọc được bản đồ , xử lí, phân tích số liệu thống kê và vẽ được biểu đồ về nông nghiệp, lâm nghiệp, thủy sản.",
@@ -395,11 +395,11 @@
           "knowledge": [
             {
               "name": "Trình bày được quan niệm, vai trò của tổ chức lãnh thổ nông nghiệp; phân biệt được vai trò, đặc điểm của một số hình thức tổ chức lãnh thổ nông nghiệp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được một số vần đề phát triển nền nông nghiệp hiện đại trên thế giới; những định hướng phát triển nông nghiệp trong tương lai.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -408,7 +408,7 @@
           "knowledge": [
             {
               "name": "Trình bày được vai trò, đặc điểm, cơ cấu ngành công nghiệp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Phân tích được những ảnh hưởng tới sự phát triển và phân bố công nghiệp.",
@@ -438,7 +438,7 @@
           "knowledge": [
             {
               "name": "Trình bày được quan niệm và vai trò của tồ chức lãnh thổ công nghiệp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân biệt được vai trò và đặc điểm của các hình TCLTCN.",
