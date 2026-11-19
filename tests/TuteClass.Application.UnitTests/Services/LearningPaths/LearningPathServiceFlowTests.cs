@@ -82,8 +82,22 @@ public sealed class LearningPathServiceFlowTests
         return node;
     }
 
-    private ApplicationDbContext Db() =>
-        new(new DbContextOptionsBuilder<ApplicationDbContext>().UseInMemoryDatabase(_dbName, _root).Options);
+    // One InMemoryDatabaseRoot per test means one EF internal service provider per test; past 20 in a process EF turns
+    // that warning into an error, so it is ignored here (expected for isolated in-memory databases).
+    // The production AuditableEntityInterceptor runs too: it resets IsDeleted on added rows, which bites code that adds
+    // and soft-deletes in the same request.
+    private ApplicationDbContext Db()
+    {
+        var user = new Mock<ICurrentUser>();
+        user.SetupGet(x => x.UserId).Returns(() => _actingUserId);
+        var clock = new Mock<IDateTime>();
+        clock.SetupGet(x => x.UtcNow).Returns(() => DateTime.UtcNow);
+        return new(new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(_dbName, _root)
+            .AddInterceptors(new TuteClass.Infrastructure.Persistence.Interceptors.AuditableEntityInterceptor(user.Object, clock.Object))
+            .ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.CoreEventId.ManyServiceProvidersCreatedWarning))
+            .Options);
+    }
 
     /// <summary>8 confirmed MCQs per (knowledge × level) in a published assignment of the teacher.</summary>
     private void SeedBank()
@@ -280,19 +294,11 @@ public sealed class LearningPathServiceFlowTests
         // Students do not see drafts.
         await FluentActions.Awaiting(() => AsStudent(s => s.GetMineAsync(pathId))).Should().ThrowAsync<NotFoundException>();
 
-        // The bank ran short for some tests: publishing is refused until the teacher keeps them at the size they have.
-        var incomplete = All(created)
-            .Where(a => a.Kind != LearningActivityKinds.Quiz && LearningActivityKinds.UsesQuestions(a.Kind) && a.MissingItemCount > 0)
-            .ToList();
-        if (incomplete.Count > 0)
-        {
-            await FluentActions.Awaiting(() => AsTeacher(s => s.PublishAsync(pathId))).Should().ThrowAsync<BadRequestException>();
-            foreach (var test in incomplete)
-                await AsTeacher(s => s.UpdateActivityAsync(test.ActivityId, new UpdateLearningActivityInput(
-                    null, null, null, null, null, null, test.RequestedItemCount - test.MissingItemCount)));
-        }
-
-        var published = await AsTeacher(s => s.PublishAsync(pathId));
+        // Publishing tops up what the bank can still give and never refuses because of missing questions.
+        var publishResult = await AsTeacher(s => s.PublishAsync(pathId));
+        var published = publishResult.Path;
+        published.Summary.Status.Should().Be(LearningPathStatuses.Published);
+        publishResult.DroppedActivities.Should().BeEmpty("every activity has content with this bank");
         Next(published).Kind.Should().Be(LearningActivityKinds.PreTest);
         _notifications.Should().ContainSingle(n => n.EventType == NotificationEventTypes.LearningPathPublished
                                                    && n.RecipientUserIds.Contains(_studentUserId));
@@ -563,7 +569,7 @@ public sealed class LearningPathServiceFlowTests
     }
 
     [Fact]
-    public async Task Bank_fill_follows_blueprint_and_incomplete_tests_block_publish()
+    public async Task Bank_fill_follows_blueprint_and_manual_picks()
     {
         var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false)));
         var pathId = created.Summary.LearningPathId;
@@ -571,10 +577,8 @@ public sealed class LearningPathServiceFlowTests
         var stored = LearningContentJson.Deserialize<QuizContent>(StoredActivity(checkpoint.ActivityId).ContentJson)!;
         var removed = stored.Questions.Take(2).ToList();
 
-        // Two slots emptied → the checkpoint is incomplete and the path cannot go to the student.
+        // Two slots emptied → the checkpoint is incomplete.
         await AsTeacher(s => s.ReplaceQuestionsAsync(checkpoint.ActivityId, removed.Select(q => q.Id).ToList(), refill: false));
-        await FluentActions.Awaiting(() => AsTeacher(s => s.PublishAsync(pathId)))
-            .Should().ThrowAsync<BadRequestException>().WithMessage("*còn thiếu 2 câu*");
 
         // The bank view lists fitting questions with the blueprint, current ones flagged.
         var bank = await AsTeacher(s => s.GetActivityBankAsync(checkpoint.ActivityId));
@@ -604,7 +608,8 @@ public sealed class LearningPathServiceFlowTests
             new UpdateLearningActivityInput(null, null, null, null, null, null, 1)))).Should().ThrowAsync<BadRequestException>();
 
         var published = await AsTeacher(s => s.PublishAsync(pathId));
-        published.Summary.Status.Should().Be(LearningPathStatuses.Published);
+        published.Path.Summary.Status.Should().Be(LearningPathStatuses.Published);
+        published.Warnings.Should().BeEmpty();
     }
 
     [Fact]
@@ -728,6 +733,285 @@ public sealed class LearningPathServiceFlowTests
         up.RemainingDue.Should().Be(deck.Cards.Count - 1);
         var down = await AsStudent(s => s.ReviewFlashcardAsync(pathId, deck.Cards[0].Id, false));
         down.Box.Should().Be(1);
+    }
+
+    // ── Publish fills gaps ──────────────────────────────────────────────────
+
+    private async Task RemoveBankQuestionsAsync(IEnumerable<CurriculumNode> knowledge)
+    {
+        await using var db = Db();
+        var ids = knowledge.Select(k => (Guid?)k.CurriculumNodeId).ToList();
+        foreach (var q in db.AssignmentQuestions.Where(q => ids.Contains(q.CurriculumNodeId)))
+            q.IsDeleted = true;
+        await db.SaveChangesAsync();
+    }
+
+    [Fact]
+    public async Task Publish_tops_up_with_ai_in_capped_calls_and_warns_instead_of_blocking()
+    {
+        await RemoveBankQuestionsAsync(_knowledgeB);
+        var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false, weeks: 4)));
+        var pathId = created.Summary.LearningPathId;
+
+        // AI answers one verified question per slot, whatever was asked.
+        var requests = new List<LearningPathAiQuestionRequest>();
+        _ai.Setup(x => x.GenerateQuestionsAsync(It.IsAny<LearningPathAiQuestionRequest>(), It.IsAny<CancellationToken>()))
+            .Callback((LearningPathAiQuestionRequest r, CancellationToken _) => requests.Add(r))
+            .ReturnsAsync((LearningPathAiQuestionRequest r, CancellationToken _) => new LearningPathAiQuestionResponse(
+                r.Slots.Select(slot => new LearningPathAiQuestionSlotResult(slot.SlotKey,
+                [
+                    new LearningPathAiGeneratedQuestion(slot.Targets[0].KnowledgeNodeId, $"AI {slot.SlotKey}",
+                        [new("A", "Đúng"), new("B", "Sai")], ["A"], null)
+                ])).ToList()));
+
+        var result = await AsTeacher(s => s.PublishAsync(pathId));
+
+        result.Path.Summary.Status.Should().Be(LearningPathStatuses.Published);
+        result.QuestionsFromAi.Should().BeGreaterThan(0);
+        result.AiNote.Should().BeNull();
+        requests.Should().NotBeEmpty();
+        requests.Should().OnlyContain(r => r.Slots.Count <= 20 && r.Slots.All(s => s.Targets.Count >= 1 && s.Targets.Count <= 20),
+            "AI-Services rejects more than 20 slots / 20 targets per call");
+        requests.Count.Should().BeInRange(2, 3, "the first call cannot hold every gap; publishing makes at most 3");
+        static HashSet<string> ActivitiesOf(LearningPathAiQuestionRequest r) => r.Slots.Select(s => s.SlotKey.Split(':')[0]).ToHashSet();
+        ActivitiesOf(requests[1]).Except(ActivitiesOf(requests[0])).Should().NotBeEmpty(
+            "a later call moves on to activities not asked yet instead of repeating the first ones");
+        result.Warnings.Should().NotBeEmpty("one question per slot leaves most lesson-B activities short")
+            .And.OnlyContain(w => w.Contains("còn thiếu"));
+        result.Path.Summary.AiEnriched.Should().BeTrue();
+
+        // Whatever went out has questions the student can answer.
+        foreach (var activity in All(result.Path).Where(a => LearningActivityKinds.UsesQuestions(a.Kind)))
+            LearningContentJson.Deserialize<QuizContent>(StoredActivity(activity.ActivityId).ContentJson)!.Questions.Should().NotBeEmpty();
+        _notifications.Should().ContainSingle(n => n.EventType == NotificationEventTypes.LearningPathPublished);
+    }
+
+    [Fact]
+    public async Task Publish_without_any_question_drops_empty_tests_and_the_pre_test()
+    {
+        await RemoveBankQuestionsAsync(_knowledgeA.Concat(_knowledgeB));
+        _ai.Setup(x => x.GenerateQuestionsAsync(It.IsAny<LearningPathAiQuestionRequest>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new ServiceUnavailableException("AI down"));
+        var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: true)));
+        created.Summary.HasPreTest.Should().BeTrue();
+
+        var result = await AsTeacher(s => s.PublishAsync(created.Summary.LearningPathId));
+
+        result.AiNote.Should().Contain("Chưa sinh bù");
+        result.DroppedActivities.Should().NotBeEmpty();
+        result.Path.Summary.HasPreTest.Should().BeFalse();
+        result.Path.Stages.Should().NotContain(s => s.Strategy == StageStrategies.PreTest || s.Strategy == StageStrategies.FinalTest);
+        All(result.Path).Should().NotContain(a => LearningActivityKinds.UsesQuestions(a.Kind));
+        All(result.Path).Should().OnlyContain(a => a.Kind == LearningActivityKinds.Flashcard || a.Kind == LearningActivityKinds.Matching);
+        All(result.Path).Select(a => a.OrderIndex).Should().Equal(Enumerable.Range(1, All(result.Path).Count));
+        result.Path.Stages.Should().OnlyContain(s => s.Sessions.Count > 0 && s.Sessions.All(x => x.Activities.Count > 0));
+
+        // The student starts on the first remaining activity.
+        var mine = await AsStudent(s => s.GetMineAsync(created.Summary.LearningPathId));
+        Next(mine).Kind.Should().Be(LearningActivityKinds.Flashcard);
+    }
+
+    [Fact]
+    public async Task Pre_test_replan_with_an_exhausted_bank_drops_empty_tasks_instead_of_blocking_the_student()
+    {
+        UseMixedHistory();
+        var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input()));
+        var pathId = created.Summary.LearningPathId;
+        await AsTeacher(s => s.PublishAsync(pathId));
+
+        // Every bank question left on lesson A goes away: the rebuild after the pre-test finds nothing unused.
+        await RemoveBankQuestionsAsync(_knowledgeA);
+
+        var mine = await AsStudent(s => s.GetMineAsync(pathId));
+        var preId = Next(mine).ActivityId;
+        var pre = await AsStudent(s => s.SubmitActivityAsync(preId, Answer(preId, q => q.LessonNodeId == _lessonA.CurriculumNodeId)));
+        pre.PlanChanges.Should().Contain(c => c.Contains("Bỏ qua"));
+
+        // Nothing empty was stored as a live activity (not even rows created and dropped in the same request).
+        await using (var db = Db())
+        {
+            var live = db.LearningPathActivities.AsNoTracking().Where(a => a.LearningPathId == pathId).ToList()
+                .Where(a => LearningActivityKinds.UsesQuestions(a.Kind))
+                .Select(a => (a.Title, Count: LearningContentJson.Deserialize<QuizContent>(a.ContentJson)!.Questions.Count))
+                .ToList();
+            live.Should().NotContain(a => a.Count == 0);
+        }
+
+        // The student can do every activity that is left, one after the other.
+        for (var guard = 0; guard < 100; guard++)
+        {
+            var detail = await AsTeacher(s => s.GetForTeacherAsync(pathId));
+            if (detail.Summary.Status != LearningPathStatuses.Published)
+                break;
+            var next = Next(detail);
+            var stored = StoredActivity(next.ActivityId);
+            var submission = next.Kind switch
+            {
+                LearningActivityKinds.Flashcard => new ActivitySubmission(null, null, []),
+                LearningActivityKinds.Matching => MatchAll(next.ActivityId),
+                _ => Answer(next.ActivityId, _ => true)
+            };
+            if (LearningActivityKinds.UsesQuestions(next.Kind))
+                LearningContentJson.Deserialize<QuizContent>(stored.ContentJson)!.Questions.Should().NotBeEmpty(next.Title);
+            await AsStudent(s => s.SubmitActivityAsync(next.ActivityId, submission));
+        }
+
+        (await AsTeacher(s => s.GetForTeacherAsync(pathId))).Summary.Status.Should().Be(LearningPathStatuses.Completed);
+    }
+
+    // ── Knowledge cards ─────────────────────────────────────────────────────
+
+    private (LearningKnowledgeCardService Service, ApplicationDbContext Db) CardService()
+    {
+        var db = Db();
+        var currentUser = new Mock<ICurrentUser>();
+        currentUser.SetupGet(x => x.IsAuthenticated).Returns(true);
+        currentUser.SetupGet(x => x.UserId).Returns(() => _actingUserId);
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetByIdWithProfilesAsync(It.IsAny<Guid>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Guid id, bool _, CancellationToken _) => UserOf(id));
+        var curriculum = new Mock<ICurriculumRepository>();
+        curriculum.Setup(x => x.ListByIdsAsync(It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IReadOnlyCollection<Guid> ids, CancellationToken _) => _nodes.Where(n => ids.Contains(n.CurriculumNodeId)).ToList());
+        curriculum.Setup(x => x.ListNodesAsync(_subjectId, "Grade10", _seriesId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => _nodes);
+        var subjects = new Mock<ISubjectRepository>();
+        subjects.Setup(x => x.GetByIdAsync(_subjectId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Subject { SubjectId = _subjectId, SubjectName = "Toán" });
+        var service = new LearningKnowledgeCardService(
+            new LearningPathRepository(db), curriculum.Object, subjects.Object, users.Object, currentUser.Object, db,
+            _ai.Object, NullLogger<LearningKnowledgeCardService>.Instance);
+        return (service, db);
+    }
+
+    private async Task<T> AsCardTeacher<T>(Func<LearningKnowledgeCardService, Task<T>> call)
+    {
+        _actingUserId = _teacherUserId;
+        var (service, db) = CardService();
+        await using (db)
+            return await call(service);
+    }
+
+    private KnowledgeCardInput Card(CurriculumNode knowledge, string term, string definition,
+        string? match = null, string? keyword = null, bool approved = true) =>
+        new(knowledge.CurriculumNodeId, term, definition, match, keyword, null, null, null, approved);
+
+    [Fact]
+    public async Task Approved_knowledge_cards_feed_flashcards_matching_and_fill_blank()
+    {
+        var delta = await AsCardTeacher(s => s.CreateAsync(Card(_knowledgeA[0], "Biệt thức", "Δ = b² − 4ac", "b² − 4ac", "b² − 4ac")));
+        await AsCardTeacher(s => s.CreateAsync(Card(_knowledgeA[1], "Nghiệm kép", "Khi Δ = 0 phương trình có nghiệm kép", "Δ = 0", "nghiệm kép")));
+        await AsCardTeacher(s => s.CreateAsync(Card(_knowledgeA[2], "Thẻ nháp", "Chưa duyệt", approved: false)));
+
+        // Validation: the blank keyword must be part of the definition.
+        await FluentActions.Awaiting(() => AsCardTeacher(s => s.CreateAsync(Card(_knowledgeA[0], "x", "định nghĩa", keyword: "không có"))))
+            .Should().ThrowAsync<BadRequestException>();
+        await FluentActions.Awaiting(() => AsCardTeacher(s => s.CreateAsync(Card(_lessonA, "x", "y"))))
+            .Should().ThrowAsync<BadRequestException>("cards hang on knowledge nodes only");
+
+        var lesson = await AsCardTeacher(s => s.GetLessonAsync(_lessonA.CurriculumNodeId));
+        lesson.Knowledge.Should().HaveCount(3);
+        lesson.Knowledge.SelectMany(k => k.Cards).Should().HaveCount(3);
+
+        UseMixedHistory();
+        var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false)));
+        var stageA = created.Stages.Single(s => s.CurriculumNodeId == _lessonA.CurriculumNodeId);
+        var flash = stageA.Sessions.SelectMany(s => s.Activities).First(a => a.Kind == LearningActivityKinds.Flashcard);
+        flash.ContentSource.Should().Be(LearningContentSources.KnowledgeCard);
+        var deck = LearningContentJson.Deserialize<FlashcardContent>(StoredActivity(flash.ActivityId).ContentJson)!;
+        deck.Cards.Should().Contain(c => c.Front == "Biệt thức" && c.Keyword == "b² − 4ac" && c.SourceCardId == delta.CardId);
+        deck.Cards.Should().Contain(c => c.Front == "Nghiệm kép" && c.Keyword == "nghiệm kép");
+        deck.Cards.Should().NotContain(c => c.Front == "Thẻ nháp", "drafts are not approved");
+        deck.Cards.Should().Contain(c => c.KnowledgeNodeId == _knowledgeA[2].CurriculumNodeId && c.SourceCardId == null,
+            "knowledge without an approved card keeps its curriculum card");
+
+        var matching = stageA.Sessions.SelectMany(s => s.Activities).FirstOrDefault(a => a.Kind == LearningActivityKinds.Matching);
+        if (matching is not null)
+        {
+            var pairs = LearningContentJson.Deserialize<MatchingContent>(StoredActivity(matching.ActivityId).ContentJson)!.Pairs;
+            pairs.Should().Contain(p => p.Left == "Biệt thức" && p.Right == "b² − 4ac");
+            pairs.Should().Contain(p => p.Left == "Nghiệm kép" && p.Right == "Δ = 0");
+        }
+
+        // Editing a card and refreshing updates untouched activities; deleting it falls back to the curriculum.
+        await AsCardTeacher(s => s.UpdateAsync(delta.CardId, Card(_knowledgeA[0], "Delta", "Δ = b² − 4ac", "b² − 4ac", "4ac")));
+        var refreshed = await AsTeacher(s => s.RefreshCardsAsync(created.Summary.LearningPathId));
+        refreshed.ActivitiesUpdated.Should().BeGreaterThan(0);
+        LearningContentJson.Deserialize<FlashcardContent>(StoredActivity(flash.ActivityId).ContentJson)!.Cards
+            .Should().Contain(c => c.Front == "Delta" && c.Keyword == "4ac");
+        (await AsTeacher(s => s.RefreshCardsAsync(created.Summary.LearningPathId))).ActivitiesUpdated
+            .Should().Be(0, "nothing changed since the last refresh");
+
+        await AsCardTeacher(async s => { await s.DeleteAsync(delta.CardId); return 0; });
+        await AsTeacher(s => s.RefreshCardsAsync(created.Summary.LearningPathId));
+        LearningContentJson.Deserialize<FlashcardContent>(StoredActivity(flash.ActivityId).ContentJson)!.Cards
+            .Should().NotContain(c => c.Front == "Delta");
+
+        // Another teacher cannot see or change the cards.
+        _actingUserId = _otherTeacherUserId;
+        var (other, otherDb) = CardService();
+        await using (otherDb)
+        {
+            (await other.GetLessonAsync(_lessonA.CurriculumNodeId)).Knowledge.SelectMany(k => k.Cards).Should().BeEmpty();
+            var draftId = lesson.Knowledge.SelectMany(k => k.Cards).Single(c => !c.IsApproved).CardId;
+            await FluentActions.Awaiting(() => other.ApproveAsync([draftId])).Should().ThrowAsync<NotFoundException>();
+        }
+    }
+
+    [Fact]
+    public async Task Ai_drafts_cards_that_need_approval()
+    {
+        _ai.Setup(x => x.GenerateContentAsync(It.IsAny<LearningPathAiRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((LearningPathAiRequest r, CancellationToken _) => new LearningPathAiResponse(null,
+            [
+                new LearningPathAiStageContent(r.Stages[0].StageKey,
+                [
+                    new LearningPathAiFlashcard(_knowledgeA[0].CurriculumNodeId, "Hệ số a", "Hệ số của x²", null, null, null),
+                    new LearningPathAiFlashcard(_knowledgeA[0].CurriculumNodeId, "hệ số  A", "Trùng thuật ngữ", null, null, null),
+                    new LearningPathAiFlashcard(_knowledgeB[0].CurriculumNodeId, "Sai bài", "x", null, null, null)
+                ])
+            ], []));
+
+        var draft = await AsCardTeacher(s => s.DraftWithAiAsync(_lessonA.CurriculumNodeId));
+        draft.Created.Should().Be(1, "duplicate terms and other lessons' nodes are dropped");
+        var card = draft.Lesson.Knowledge.SelectMany(k => k.Cards).Single();
+        card.IsApproved.Should().BeFalse();
+        card.Source.Should().Be(KnowledgeCardSources.Ai);
+
+        (await AsCardTeacher(s => s.ApproveAsync([card.CardId]))).Should().Be(1);
+        (await AsCardTeacher(s => s.GetLessonAsync(_lessonA.CurriculumNodeId))).Knowledge.SelectMany(k => k.Cards)
+            .Should().ContainSingle().Which.IsApproved.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task Short_match_text_is_shown_in_the_matching_view_and_kept_on_the_bank_question()
+    {
+        var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false)));
+        var pathId = created.Summary.LearningPathId;
+        var quiz = All(created).First(a => a.Kind == LearningActivityKinds.Quiz);
+        var question = LearningContentJson.Deserialize<QuizContent>(StoredActivity(quiz.ActivityId).ContentJson)!.Questions[0];
+
+        await FluentActions.Awaiting(() => AsTeacher(s => s.SetQuestionMatchTextAsync(quiz.ActivityId, question.Id, new string('x', 201))))
+            .Should().ThrowAsync<BadRequestException>();
+        await AsTeacher(s => s.SetQuestionMatchTextAsync(quiz.ActivityId, question.Id, "  Ngắn  "));
+
+        LearningContentJson.Deserialize<QuizContent>(StoredActivity(quiz.ActivityId).ContentJson)!.Questions[0].MatchText.Should().Be("Ngắn");
+        await using (var db = Db())
+            db.AssignmentQuestions.Single(q => q.QuestionId == question.SourceQuestionId).MatchingText.Should().Be("Ngắn");
+
+        // The bank answers of the seed are all "Đúng", so the quiz view only pairs when the texts differ: a later path
+        // picks the saved text up from the bank question.
+        var again = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false)));
+        All(again).Where(a => LearningActivityKinds.UsesQuestions(a.Kind))
+            .SelectMany(a => LearningContentJson.Deserialize<QuizContent>(StoredActivity(a.ActivityId).ContentJson)!.Questions)
+            .Where(q => q.SourceQuestionId == question.SourceQuestionId)
+            .Should().OnlyContain(q => q.MatchText == "Ngắn");
+
+        // Clearing it.
+        await AsTeacher(s => s.SetQuestionMatchTextAsync(quiz.ActivityId, question.Id, null));
+        await using (var db = Db())
+            db.AssignmentQuestions.Single(q => q.QuestionId == question.SourceQuestionId).MatchingText.Should().BeNull();
+        await AsTeacher(s => s.PublishAsync(pathId));
     }
 }
 
