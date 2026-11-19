@@ -139,10 +139,28 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
             (request.Cards ?? []).Select(c => new FlashcardInput(c.KnowledgeNodeId, c.Front, c.Back, c.Example, c.CommonMistake, c.Hint)).ToList(),
             cancellationToken));
 
-    [HttpPost("learning-paths/{learningPathId:guid}/publish")]
+    [HttpPut("learning-paths/activities/{activityId:guid}/questions/{questionId:guid}/match-text")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
-    public async Task<ActionResult<LearningPathDetailDto>> Publish(Guid learningPathId, CancellationToken cancellationToken) =>
+    public async Task<ActionResult<LearningPathDetailDto>> SetQuestionMatchText(
+        Guid activityId, Guid questionId, [FromBody] SetMatchTextRequest request, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.SetQuestionMatchTextAsync(activityId, questionId, request.MatchText, cancellationToken));
+
+    /// <summary>Rebuilds untouched flashcard / matching activities from the teacher's approved knowledge cards.</summary>
+    [HttpPost("learning-paths/{learningPathId:guid}/refresh-cards")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(KnowledgeCardRefreshResultDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<KnowledgeCardRefreshResultDto>> RefreshCards(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.RefreshCardsAsync(learningPathId, cancellationToken));
+
+    /// <summary>
+    /// Publishes a draft. Missing content is filled first (knowledge cards → bank → AI, best effort); activities still
+    /// empty are dropped; what went out short is listed in <c>warnings</c>. Can take minutes when AI runs.
+    /// </summary>
+    [HttpPost("learning-paths/{learningPathId:guid}/publish")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathPublishResultDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathPublishResultDto>> Publish(Guid learningPathId, CancellationToken cancellationToken) =>
         Ok(await learningPathService.PublishAsync(learningPathId, cancellationToken));
 
     [HttpPost("learning-paths/{learningPathId:guid}/archive")]

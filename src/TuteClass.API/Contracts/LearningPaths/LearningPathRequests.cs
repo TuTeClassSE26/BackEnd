@@ -42,6 +42,25 @@ public sealed record SetFlashcardsRequest(IReadOnlyList<FlashcardRequest> Cards)
 
 public sealed record ReviewFlashcardRequest(Guid CardId, bool Remembered);
 
+/// <param name="MatchText">Short answer shown in the matching game; null / empty clears it.</param>
+public sealed record SetMatchTextRequest(string? MatchText);
+
+/// <param name="IsApproved">Only approved cards go into learning paths. Defaults to true for cards the teacher writes.</param>
+public sealed record KnowledgeCardRequest(
+    Guid KnowledgeNodeId,
+    string Term,
+    string Definition,
+    string? MatchText,
+    string? BlankKeyword,
+    string? Example,
+    string? CommonMistake,
+    string? Hint,
+    bool? IsApproved);
+
+public sealed record ApproveKnowledgeCardsRequest(IReadOnlyList<Guid> CardIds);
+
+public sealed record DraftKnowledgeCardsRequest(Guid LessonNodeId);
+
 public sealed record QuizAnswerRequest(
     Guid QuestionId,
     IReadOnlyList<Guid>? SelectedOptionIds,
