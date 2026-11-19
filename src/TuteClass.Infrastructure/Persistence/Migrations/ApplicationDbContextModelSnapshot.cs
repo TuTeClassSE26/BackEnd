@@ -1027,6 +1027,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("MatchingText")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
                     b.Property<int>("OrderIndex")
                         .HasColumnType("integer");
 
@@ -3528,6 +3532,80 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_LearningFlashcardReviews_PathId_DueDate");
 
                     b.ToTable("LearningFlashcardReviews", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningKnowledgeCard", b =>
+                {
+                    b.Property<Guid>("CardId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("BlankKeyword")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("CommonMistake")
+                        .HasMaxLength(600)
+                        .HasColumnType("character varying(600)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Definition")
+                        .IsRequired()
+                        .HasMaxLength(600)
+                        .HasColumnType("character varying(600)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Example")
+                        .HasMaxLength(600)
+                        .HasColumnType("character varying(600)");
+
+                    b.Property<string>("Hint")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("KnowledgeNodeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("MatchText")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Term")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("CardId");
+
+                    b.HasIndex("KnowledgeNodeId");
+
+                    b.HasIndex("TeacherId", "KnowledgeNodeId")
+                        .HasDatabaseName("IX_LearningKnowledgeCards_TeacherId_KnowledgeNodeId");
+
+                    b.ToTable("LearningKnowledgeCards", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPath", b =>
@@ -6835,6 +6913,21 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("LearningPathId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningKnowledgeCard", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Curriculum.CurriculumNode", null)
+                        .WithMany()
+                        .HasForeignKey("KnowledgeNodeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", null)
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
