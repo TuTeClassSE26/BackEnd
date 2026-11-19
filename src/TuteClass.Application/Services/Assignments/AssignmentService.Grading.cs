@@ -16,6 +16,24 @@ namespace TuteClass.Application.Services.Assignments;
 
 public sealed partial class AssignmentService
 {
+    private const string NoRubricWarning =
+        "Câu hỏi này chưa có barem nên AI không chấm tự động. Vui lòng chấm thủ công.";
+
+    private static string NoRubricBatchWarning(int count) =>
+        $"{count} câu tự luận chưa có barem nên AI không chấm. Vui lòng chấm thủ công các câu này.";
+
+    private static SingleQuestionAiEvaluationResultDto NoRubricResult(Guid attemptId, AssignmentQuestion question) =>
+        new(
+            AttemptId: attemptId,
+            QuestionId: question.QuestionId,
+            SuggestedScore: 0,
+            MaxPossibleScore: question.Score,
+            ReviewStatus: "NEEDS_TEACHER_REVIEW",
+            DetectedMethodName: null,
+            StepEvaluations: [],
+            TeacherReviewReasons: [NoRubricWarning],
+            WarningMessage: NoRubricWarning);
+
     public async Task<SingleQuestionAiEvaluationResultDto> EvaluateSingleQuestionWithAiAsync(
         Guid attemptId,
         Guid questionId,
@@ -53,6 +71,13 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Chức năng AI soi câu chỉ áp dụng cho câu hỏi tự luận (ESSAY).", "NOT_ESSAY_QUESTION");
         }
 
+        var rubricPayload = EssayRubricInput.Build(question.Rubric, attempt.AssignmentId, question.QuestionId);
+        if (rubricPayload.ReferenceMethod is null)
+        {
+            // No rubric: not an error. Skip AI (no credits used) and ask the teacher to grade manually.
+            return NoRubricResult(attemptId, question);
+        }
+
         var studentAnswer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == questionId);
         var answerText = await ResolveEssayGradingTextChargedAsync(studentAnswer, teacher.TeacherId, cancellationToken);
 
@@ -63,7 +88,7 @@ public sealed partial class AssignmentService
             MaxScore: question.Score,
             StudentAnswerText: answerText,
             StudentSteps: string.IsNullOrWhiteSpace(answerText) ? null : [answerText],
-            ReferenceMethod: EssayRubricInput.Build(question.Rubric, attempt.AssignmentId, question.QuestionId).ReferenceMethod);
+            ReferenceMethod: rubricPayload.ReferenceMethod);
 
         var aiResponse = await RunWithAiCreditsAsync(
             teacher.TeacherId, AiFeatures.EssayQuestionGrading, 1,
@@ -160,8 +185,16 @@ public sealed partial class AssignmentService
         }
 
         var questionItems = new List<SubmissionQuestionGradingItem>();
+        var noRubricResults = new List<SingleQuestionAiEvaluationResultDto>();
         foreach (var q in essayQuestions)
         {
+            var qRubric = EssayRubricInput.Build(q.Rubric, attempt.AssignmentId, q.QuestionId);
+            if (qRubric.ReferenceMethod is null)
+            {
+                noRubricResults.Add(NoRubricResult(attemptId, q));
+                continue;
+            }
+
             var ans = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == q.QuestionId);
             var text = await ResolveEssayGradingTextChargedAsync(ans, teacher.TeacherId, cancellationToken);
             questionItems.Add(new SubmissionQuestionGradingItem(
@@ -171,7 +204,12 @@ public sealed partial class AssignmentService
                 MaxScore: q.Score,
                 StudentAnswerText: text,
                 StudentSteps: string.IsNullOrWhiteSpace(text) ? null : [text],
-                ReferenceMethod: EssayRubricInput.Build(q.Rubric, attempt.AssignmentId, q.QuestionId).ReferenceMethod));
+                ReferenceMethod: qRubric.ReferenceMethod));
+        }
+
+        if (questionItems.Count == 0)
+        {
+            return new SubmissionAiEvaluationResultDto(attemptId, noRubricResults.Count, noRubricResults);
         }
 
         var requestPayload = new SubmissionQuestionsGradingRequest(
@@ -182,7 +220,7 @@ public sealed partial class AssignmentService
             teacher.TeacherId, AiFeatures.EssayQuestionGrading, questionItems.Count,
             ct => essayGradingAiClient.EvaluateSubmissionQuestionsAsync(requestPayload, ct), cancellationToken);
 
-        var resultDtos = new List<SingleQuestionAiEvaluationResultDto>();
+        var resultDtos = new List<SingleQuestionAiEvaluationResultDto>(noRubricResults);
         var now = DateTime.UtcNow;
 
         foreach (var qResult in aiResponse.Results)
@@ -290,11 +328,23 @@ public sealed partial class AssignmentService
             .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
             .ToList();
 
+        // Questions without a rubric are not an error: skip them and warn the teacher to grade manually.
+        var rubricInputs = essayQuestions.ToDictionary(
+            q => q.QuestionId, q => EssayRubricInput.Build(q.Rubric, assignmentId, q.QuestionId));
+        var skippedNoRubric = essayQuestions.Where(q => rubricInputs[q.QuestionId].ReferenceMethod is null).ToList();
+        essayQuestions = essayQuestions.Except(skippedNoRubric).ToList();
+        var skipWarning = skippedNoRubric.Count == 0 ? null : NoRubricBatchWarning(skippedNoRubric.Count);
+
         var trackingJobId = Guid.NewGuid();
         if (targetAttempts.Count == 0 || essayQuestions.Count == 0)
         {
             EssayBatchJobTracker.Register(trackingJobId, assignmentId, []);
-            return new BatchClassAiGradingResultDto(assignmentId, 0, 0) { TrackingJobId = trackingJobId };
+            return new BatchClassAiGradingResultDto(assignmentId, 0, 0)
+            {
+                TrackingJobId = trackingJobId,
+                SkippedQuestionCount = skippedNoRubric.Count,
+                WarningMessage = skipWarning
+            };
         }
 
         // Hold credits for every submission job up front: holds commit immediately, so they must not
@@ -329,7 +379,7 @@ public sealed partial class AssignmentService
                     new(1, answerText, answerText, 1.0m)
                 };
 
-                var rubricInput = EssayRubricInput.Build(essayQ.Rubric, assignmentId, essayQ.QuestionId);
+                var rubricInput = rubricInputs[essayQ.QuestionId];
 
                 questionItems.Add(new SubmissionEssayGradingQuestionItem(
                     QuestionId: essayQ.QuestionId.ToString(),
@@ -395,7 +445,12 @@ public sealed partial class AssignmentService
             "Batch class AI grading requested for AssignmentId={AssignmentId}, Submissions={SubmissionCount}, Messages={MessageCount}, TotalEssayQueued={EssayQuestionCount}",
             assignmentId, targetAttempts.Count, totalMessages, totalEssayQuestionsQueued);
 
-        return new BatchClassAiGradingResultDto(assignmentId, totalMessages, totalEssayQuestionsQueued) { TrackingJobId = trackingJobId };
+        return new BatchClassAiGradingResultDto(assignmentId, totalMessages, totalEssayQuestionsQueued)
+        {
+            TrackingJobId = trackingJobId,
+            SkippedQuestionCount = skippedNoRubric.Count,
+            WarningMessage = skipWarning
+        };
     }
 
     public async Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(
@@ -860,7 +915,14 @@ public sealed partial class AssignmentService
             Content: question.Content,
             Score: question.Score,
             Options: options,
-            CorrectOptionLabel: options.FirstOrDefault(option => option.IsCorrect)?.Label);
+            CorrectOptionLabel: options.FirstOrDefault(option => option.IsCorrect)?.Label,
+            HasRubric: HasUsableRubric(question));
+    }
+
+    private static bool HasUsableRubric(AssignmentQuestion question)
+    {
+        try { return EssayRubricInput.Build(question.Rubric, question.AssignmentId, question.QuestionId).ReferenceMethod is not null; }
+        catch (ServiceUnavailableException) { return false; }
     }
 
     private static TeacherGradingStudentDto MapTeacherGradingStudent(
