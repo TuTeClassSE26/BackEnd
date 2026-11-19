@@ -1093,6 +1093,55 @@ public sealed class ScheduleServiceTests
     }
 
     [Fact]
+    public async Task UpdatePattern_ReplaceOneWeekday_KeepsTheOtherWeekdaysOnTheCalendar()
+    {
+        var userId = Guid.NewGuid();
+        var pattern = CreatePattern();
+        pattern.DaysOfWeek = "Monday,Wednesday,Friday";
+        pattern.StartDate = new DateTime(2026, 8, 24);
+        pattern.Occurrences = 6;
+        var dates = new[]
+        {
+            new DateTime(2026, 8, 24),
+            new DateTime(2026, 8, 26),
+            new DateTime(2026, 8, 28),
+            new DateTime(2026, 8, 31),
+            new DateTime(2026, 9, 2),
+            new DateTime(2026, 9, 4)
+        };
+        var sessions = dates
+            .Select(date => CreatePatternSession(pattern, date, SessionStatus.Scheduled))
+            .ToList();
+        var (sut, _, _) = CreatePatternSut(userId, pattern, sessions);
+
+        var result = await sut.UpdatePatternAsync(
+            pattern.PatternId,
+            new UpdatePatternInput(
+                [DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Friday],
+                "08:00",
+                "09:30",
+                "Occurrences",
+                6,
+                null,
+                "Phòng 202",
+                null,
+                new DateTime(2026, 8, 24),
+                pattern.StartDate));
+
+        result.DeletedCount.Should().Be(0);
+        result.CreatedCount.Should().Be(0);
+        sessions.Should().OnlyContain(session => !session.IsDeleted);
+        sessions.Select(session => VietnamDateTime.ToLocalDateTime(session.StartDateTime).Date)
+            .Should().Equal(
+                new DateTime(2026, 8, 25),
+                new DateTime(2026, 8, 26),
+                new DateTime(2026, 8, 28),
+                new DateTime(2026, 9, 1),
+                new DateTime(2026, 9, 2),
+                new DateTime(2026, 9, 4));
+    }
+
+    [Fact]
     public async Task UpdatePattern_ChangeWeekdayBackward_MovesSessionToEarlierDayInSameWeek()
     {
         var userId = Guid.NewGuid();
