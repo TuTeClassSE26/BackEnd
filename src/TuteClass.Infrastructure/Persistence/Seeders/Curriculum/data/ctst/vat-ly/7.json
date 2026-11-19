@@ -30,10 +30,6 @@
             {
               "name": "Vẽ được đồ thị quãng đường - thời gian cho chuyển động thẳng. – Từ đồ thị quãng đường - thời gian cho trước, tìm được quãng đường vật đi",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "(hoặc tốc độ, hay thời gian chuyển động của vật).",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -78,7 +74,7 @@
           "knowledge": [
             {
               "name": "Từ hình ảnh hoặc đồ thị xác định được biên độ và tần số sóng âm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được đơn vị của tần số là héc, kí hiệu là Hz.",
@@ -99,7 +95,7 @@
           "knowledge": [
             {
               "name": "Lấy được ví dụ về vật phản xạ âm tốt, vật phản xạ âm kém.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giải thích được một số hiện tượng đơn giản thường gặp trong thực tế về sóng âm, đề xuất được phương án đơn giản để hạn chế tiếng ồn ảnh hưởng đến sức khỏe.",
@@ -121,7 +117,7 @@
             },
             {
               "name": "Thực hiện thí nghiệm tạo ra được mô hình tia sáng bằng một chùm sáng hẹp song song.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vẽ được hình biểu diễn vùng tối do nguồn sáng rộng và vùng tối do nguồn sáng hẹp.",
@@ -177,11 +173,11 @@
             },
             {
               "name": "+ Tác dụng của nam châm đến các vật liệu khác nhau.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Sự định hướng của thanh nam châm (kim nam châm).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Xác định được các cực Bắc và cực Nam của một thanh nam châm.",
@@ -198,7 +194,7 @@
             },
             {
               "name": "Tạo ra được từ phổ bằng mạ sắt xung quanh các nam châm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vẽ được đường sức từ của một dạng nam châm.",

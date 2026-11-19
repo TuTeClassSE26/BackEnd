@@ -75,16 +75,8 @@
           "name": "Bài 7: Sắp xếp để dễ tìm",
           "knowledge": [
             {
-              "name": "1. < Phẩm chất chủ yếu:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Chăm chỉ: Ham học hỏi, hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trách nhiệm: Chấp hành nội qui phòng học.",
-              "cognitiveLevel": null
+              "name": "Sắp xếp để dễ tìm",
+              "cognitiveLevel": "Apply"
             }
           ]
         },

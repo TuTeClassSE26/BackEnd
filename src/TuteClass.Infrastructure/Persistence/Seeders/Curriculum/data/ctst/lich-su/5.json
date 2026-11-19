@@ -24,36 +24,39 @@
           "name": "Bài 9: Triều Lý và việc định đô ở Thăng Long",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học Lịch sử và Địa lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Nêu được một số nét chính về lịch sử Việt Nam dưới Triều Lý.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Trình bày được một số câu chuyện về các nhân vật lịch sử tiêu biểu Triều Lý.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "+ Nhận xét được về nội dung và ý nghĩa của Chiếu dời đô.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Tìm hiểu lịch sử và địa lí: khai thác và sử dụng được những tư liệu lịch sử như văn bản, hiện vật, tranh ảnh liên quan về Triều Lý.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học:",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "+ Sưu tầm và kể lại được một số câu chuyện liên quan đến sự kiện và nhân vật Triều Lý.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "+ Hoàn thành được thẻ nhớ về một nhân vật lịch sử Triều Lý theo gợi ý.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         },
@@ -61,24 +64,24 @@
           "name": "Bài 10: Triều Trần và kháng chiến chống Mông - Nguyên",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học Lịch sử và Địa lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Trình bày được công cuộc xây dựng đất nước dưới Triều Trần.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "+ Kể được một số câu chuyện về một số nhân vật lịch sử tiêu biểu thời Trần.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Tìm hiểu lịch sử và địa lí: kể lại được chiến thắng trên sông Bạch Đằng năm 1288 có sử dụng lược đồ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học: sưu tầm và kể lại được một số câu chuyện liên quan đến sự kiện và nhân vật tiêu biểu Triều Trần.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -86,24 +89,24 @@
           "name": "Bài 11: Khởi nghĩa Lam Sơn và Triều Hậu Lê",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học Lịch sử và Đ ịa lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Kể lại được một số nét chính về khởi nghĩa Lam Sơn, lịch sử Việt Nam thời Hậu Lê.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Kể lại được chiến thắng Chi Lăng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Tìm hiểu lịch sử và địa lí: khai thác và sử dụng được những tư liệu lịch sử như tư liệu văn bản, hiện vật, tranh ảnh, câu chuyện liên quan đến khởi nghĩa Lam Sơn và Triều Hậu Lê.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học: sưu tầm và kể lại được một số câu chuyện liên quan đến sự kiện và nhân vật của khởi nghĩa Lam Sơn và Triều Hậu Lê.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -111,32 +114,34 @@
           "name": "Bài 12: Triều Nguyễn",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học Lịch sử và Địa lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Nêu được một số nét chính về lịch sử Việt Nam thời Nguyễn.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Trình bày được một số câu chuyện về các nhân vật lịch sử tiêu biểu thời Nguyễn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Tìm hiểu lịch sử và địa lí: Khai thác và sử dụng được những tư liệu lịch sử như tư liệu văn bản, hiện vật, tranh ảnh liên quan về Triều Nguyễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học:",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+ Sưu tầm và kể lại được một số câu chuyện liên quan đến sự kiện và nhân vật thời Nguyễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "+ Vận dụng được kiến thức lịch sử để nhận xét về công lao của các nhân vật tiêu biểu: vua Gia Long, Nguyễn Trường Tộ, vua Hàm Nghi,…",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         },
@@ -144,20 +149,19 @@
           "name": "Bài 13: Cách mạng tháng Tám năm 1945",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học Lịch sử và Địa lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Trình bày được một số nét chính về cuộc cách mạng tháng Tám ở Hà Nội, Huế, Sài Gòn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "+ Trình bày được một số câu chuyện về Hồ Chí Minh khi hoạt động ở Pác Bó, Tân Trào, khi viết và đọc Tuyên ngôn Độc lập; chuyện về Kim Đồng, Võ Nguyên Giáp.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học: vận dụng được kiến thức lịch sử để nhận xét về công lao của các anh hùng trong cuộc kháng chiến chống Pháp vào nửa đầu thế kỉ XX: Hồ Chí Minh, Kim Đồng, Võ Nguyên Giáp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -165,20 +169,19 @@
           "name": "Bài 14: Chiến dịch Điện Biên Phủ năm 1954",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học Lịch sử và Địa lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Trình bày được diễn biến chính của chiến dịch Điện Biên Phủ năm 1954 (câu chuyện về kéo pháo ở Điện Biên Phủ, chuyện bắt sống tướng Đờ Ca-xtơ-ri,...).",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "+ Trình bày được một số câu chuyện về một số anh hùng trong chiến dịch Điện Biên Phủ năm 1954 (ví dụ: Phan Đình Giót, Tô Vĩnh Diện, Bế Văn Đàn,...).",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học: sử dụng được lược đồ để trình bày diễn diễn biến chính của chiến dịch Điện Biên Phủ năm 1954.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -186,16 +189,14 @@
           "name": "Bài 15: Chiến dịch Hồ Chí Minh năm 1975",
           "knowledge": [
             {
-              "name": "Nhận thức khoa học lịch sử và địa lí: Trình bày diễn biến chính của Chiến dịch Hồ Chí Minh năm 1975.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Tìm hiểu lịch sử địa lí: Tìm hiểu được một số câu chuyện về Chiến dịch Hồ Chí Minh năm 1975.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Vận dụng kiến thức kỹ năng đã học sử dụng được lược đồ để trình bày được diễn biến chính Chiến dịch Hồ Chí Minh năm 1975",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },

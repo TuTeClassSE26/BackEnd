@@ -85,7 +85,7 @@
           "knowledge": [
             {
               "name": "Thực hiện thí nghiệm để rút ra được điều kiện xảy ra phản xạ toàn phần và xác định được góc tới hạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng kiến thức về phản xạ toàn phần để giải thích một số hiện tượng đơn giản thường gặp trong thực tế.",
@@ -102,7 +102,7 @@
             },
             {
               "name": "Thực hiện thí nghiệm với lăng kính tạo được quang phổ của ánh sáng trắng qua lăng kính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được một cách định tính sự tán sắc ánh sáng mặt trời qua lăng kính.",
@@ -131,7 +131,7 @@
             },
             {
               "name": "Tiến hành thí nghiệm rút ra được đường đi một số tia sáng qua thấu kính (tia qua quang tâm, tia song song quang trục chính).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được nguyên lí hoạt động của một số thấu kính bằng việc sử dụng sự khúc xạ của các lăng kính nhỏ.",

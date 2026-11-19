@@ -54,15 +54,15 @@
             },
             {
               "name": "+ Tách sắt ra khỏi iron (III) oxide bởi carbon oxide;",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Tách nhôm ra khỏi aluminium oxide bởi phản ứng điện phân;",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Tách kẽm ra khỏi zinc sulfide bởi oxygen và carbon (than).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nêu được khái niệm hợp kim.",
@@ -70,7 +70,7 @@
             },
             {
               "name": "Giải thích vì sao trong một số trường hợp thực tiễn, kim loại được sử dụng dưới dạng hợp kim.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được thành phần, tính chất đặc trưng của một số hợp kim phổ biến, quan trọng, hiện đại.",
@@ -138,7 +138,7 @@
             },
             {
               "name": "Tiến hành được (hoặc quan sát qua học liệu điện tử) thí nghiệm đốt cháy butane từ đó rút ra được tính chất hóa học cơ bản của alkane.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được ứng dụng làm nhiên liệu của alkane trong thực tiễn.",

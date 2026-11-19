@@ -38,7 +38,7 @@
           "knowledge": [
             {
               "name": "Ôn tập lại thế nào là danh từ, động từ và tính từ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phân biệt được các từ chỉ người, từ chỉ vật, từ chỉ hiện tượng tự nhiên, từ chỉ thời gian, từ chỉ hoạt động, đặc điểm sự vật, sự việc,…",
@@ -50,7 +50,7 @@
             },
             {
               "name": "Củng cố lại cách đặt câu với danh từ, động từ, tính từ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -123,15 +123,15 @@
           "knowledge": [
             {
               "name": "Đọc câu chuyện về thế giới tuổi thơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Viết phiếu đọc sách theo mẫu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trao đổi với bạn về nội dung câu chuyện đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -159,10 +159,6 @@
             {
               "name": "Nhận biết được nội dung chính của văn bản Tuổi ngựa. Kể lại được hành trình của chú Ngựa theo trí tưởng tượng của em bé đồng thời thể hiện tình yêu thương của đứa con dành cho mẹ.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có ý thức quan sát, khám phá thế giới xung quanh, phát huy trí tưởng tượng và khả năng sáng tạo.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -184,7 +180,7 @@
           "knowledge": [
             {
               "name": "Lập được dàn ý cho bài văn kể lại câu chuyện với những chi tiết sáng tạo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hiểu được các ý chính có trong bài văn.",
@@ -218,7 +214,7 @@
             },
             {
               "name": "Ôn luyện đại từ xưng hô, từ đồng nghĩa và cách sử dụng từ ngữ trong ngữ cảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -244,7 +240,7 @@
             },
             {
               "name": "Đọc câu chuyện viết về thế giới tuổi thơ, viết phiếu đọc sách và trao đổi với bạn hoặc người thân về câu chuyện đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết trao đổi ý kiến về những chi tiết thú vị có trong câu chuyện mà mình yêu thích.",
@@ -290,7 +286,7 @@
           "knowledge": [
             {
               "name": "Củng cố đơn vị kiến thức về đại từ, có thêm kiến thức về ba nhóm đại từ: đại từ xưng hô, đại từ thay thế, đại từ nghi vấn và cách vận dụng của đại từ vào các câu hỏi, bài tập liên quan.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -343,7 +339,7 @@
             },
             {
               "name": "Mở rộng vốn từ về Bóng đá",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -352,7 +348,7 @@
           "knowledge": [
             {
               "name": "Đọc bài thơ viết về trẻ em, viết phiếu đọc sách và trao đổi với bạn hoặc người thân về bài thơ (về câu thơ hay, hình ảnh thơ đẹp).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -393,11 +389,11 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về đại từ và những loại đại từ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phân loại được đại từ: đại từ xưng hô, đại từ thay thế và đại từ nghi vấn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết sử dụng, giải thích, đánh giá được tác dụng của đại từ trong những tình huống cụ thể.",
@@ -568,7 +564,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng sách báo khoa học viết về động vật hoang dã.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -605,7 +601,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về từ đồng nghĩa; vận dụng vào làm các bài tập và các câu hỏi liên quan.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -650,7 +646,7 @@
             },
             {
               "name": "Củng cố thêm kiến thức về nghĩa của từ, từ đồng nghĩa (qua hoạt động luyện tập theo văn bản đọc).",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -721,7 +717,7 @@
           "knowledge": [
             {
               "name": "Lập được dàn ý cho bài văn tả phong cảnh đúng yêu cầu đề bài và theo đúng các bước cần thiết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -837,7 +833,7 @@
             },
             {
               "name": "Đọc câu chuyện viết về thế giới tuổi thơ, viết phiếu đọc sách và trao đổi với bạn hoặc người thân về câu chuyện đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -891,7 +887,7 @@
             },
             {
               "name": "Ghi chép được vắn tắt những ý tưởng, chi tiết quan trọng vào phiếu đọc sách hoặc sổ tay.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Viết được đoạn văn tả phong cảnh.",
@@ -912,7 +908,7 @@
             },
             {
               "name": "Ôn luyện về từ đa nghĩa và đại từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết sử dụng từ đồng nghĩa trong bài văn để có một số câu văn sinh động, gợi cảm hơn.",
@@ -1041,7 +1037,7 @@
           "knowledge": [
             {
               "name": "Đọc câu chuyện viết về nhà trường, thầy cô, học sinh; viết phiếu đọc sách và trao đổi với bạn hoặc người thân về câu chuyện đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1078,7 +1074,7 @@
           "knowledge": [
             {
               "name": "Hiểu các loại từ điển và công dụng cụ thể của từng loại. Nắm được nghĩa của một số từ ngữ, thành ngữ (thuộc chủ đề “học tập”) qua việc tra cứu từ điển.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1124,7 +1120,7 @@
             },
             {
               "name": "Củng cố lại kiến thức đoạn văn giới thiệu nhân vật trong một cuốn sách để vận dụng vào hoạt động đánh giá, chỉnh sửa bài viết.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1133,7 +1129,7 @@
           "knowledge": [
             {
               "name": "Thảo luận được về một cuốn sách mình yêu thích.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1256,7 +1252,7 @@
           "knowledge": [
             {
               "name": "Luyện tập sử dụng dấu gạch ngang với những công dụng khác nhau (đã được học từ lớp 3, lớp 4), đặc biệt là biết dùng dấu gạch ngang để đánh dấu bộ phận chú thích, giải thích trong câu (kiến thức mới).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1298,7 +1294,7 @@
           "knowledge": [
             {
               "name": "Chỉnh sửa, rút kinh nghiệm về cách viết đoạn văn nêu tình cảm, cảm xúc về một câu chuyện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1399,7 +1395,7 @@
             },
             {
               "name": "Đọc mở rộng: Đọc câu chuyện viết về một người làm việc trong lĩnh vực nghệ thuật, viết phiếu đọc sách và trao đổi với bạn hoặc người thân về câu chuyện đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1436,7 +1432,7 @@
           "knowledge": [
             {
               "name": "Củng cố lại kiến thức về biện pháp điệp từ, điệp ngữ; biết đánh giá tác dụng của điệp từ, điệp ngữ trong những tình huống cụ thể, từ đó vận dụng để tạo lập câu, tạo lập văn bản có sử dụng điệp từ, điệp ngữ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1698,7 +1694,7 @@
             },
             {
               "name": "Ghi chép được vắn tắt những ý tưởng, chi tiết quan trọng vào phiếu đọc sách hoặc sổ tay.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được một số chi tiết tiêu biểu và nội dung chính của văn bản. Hiểu được nội dung hàm ẩn dễ nhận biết của văn bản.",
@@ -1723,7 +1719,7 @@
             },
             {
               "name": "Ôn luyện về điệp từ, điệp ngữ và kết từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết sử dụng điệp từ, điệp ngữ và kết từ trong đoạn văn để có một số câu văn sinh động, gợi cảm hơn.",
@@ -1841,7 +1837,7 @@
           "knowledge": [
             {
               "name": "Đọc câu chuyện viết về người tốt, việc tốt; biết ghi phiếu đọc sách theo yêu cầu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2020,7 +2016,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng theo yêu cầu (đọc bài thơ thể hiện vẻ đẹp cuộc sống), biết ghi vào phiếu đọc sách các thông tin về bài thơ đã đọc, biết trao đổi với bạn về một bài thơ yêu thích thể hiện vẻ đẹp của cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2057,7 +2053,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức về câu ghép để nhận biết câu ghép được sử dụng trong thực tế và phân tích cấu tạo của chúng (các vế câu trong mỗi câu).",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2197,7 +2193,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng: Tìm đọc được cuốn sách viết về một miền đất, biết viết phiếu đọc sách và chia sẻ thông tin về nội dung đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2372,7 +2368,7 @@
           "knowledge": [
             {
               "name": "Đọc văn bản thông tin về di tích, lễ hội hoặc các sản vật độc đáo ở một địa phương, biết viết phiếu đọc sách và chia sẻ thông tin về nội dung đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2410,7 +2406,7 @@
           "knowledge": [
             {
               "name": "Củng cố lại kiến thức và phát triển kĩ năng liên kết các câu trong đoạn văn, qua đó phát triển kĩ năng viết nói chung, kĩ năng tạo lập văn bản nói riêng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2513,7 +2509,7 @@
             },
             {
               "name": "Ôn luyện về các cách liên kết câu trong đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2632,7 +2628,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng: Đọc sách báo viết về một danh nhân của Việt Nam, viết phiếu đọc sách và trao đổi với bạn hoặc người thân về những suy nghĩ, cảm xúc về danh nhân trong cuốn sách đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2756,7 +2752,7 @@
           "knowledge": [
             {
               "name": "Củng cố được một số kiến thức cơ bản về câu ghép (ranh giới giữa các vế trong câu ghép; các cách nối các vế câu ghép nối trực tiếp, nối bằng kết từ, nối bằng cặp từ hô ứng...).",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2806,7 +2802,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng: Đọc được bài ca dao hoặc một bài thơ viết về quê hương, đất nước; viết phiếu đọc sách và trao đổi với bạn hoặc người thân về ý nghĩa của bài ca dao hoặc bài thơ đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2853,7 +2849,7 @@
           "knowledge": [
             {
               "name": "Lập được dàn ý cho bài văn tả phong cảnh theo các bước đã được hướng dẫn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2939,7 +2935,7 @@
           "knowledge": [
             {
               "name": "Lập được dàn ý cho bài văn tả người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2980,7 +2976,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng theo yêu cầu (đọc sách báo viết về thiếu nhi quốc tế), biết ghi vào phiếu đọc sách các thông tin về văn bản đã đọc, biết trao đổi với bạn về những thông tin mới trong sách báo em đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -3017,7 +3013,7 @@
           "knowledge": [
             {
               "name": "Ôn luyện về dấu gạch ngang, công dụng của dấu gạch ngang.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3104,7 +3100,7 @@
           "knowledge": [
             {
               "name": "Luyện tập về liên kết câu trong đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3145,7 +3141,7 @@
           "knowledge": [
             {
               "name": "Đánh giá, chỉnh sửa đoạn văn nêu ý kiến phản đối một sự việc, hiện tượng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3154,7 +3150,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng: Đọc văn bản thông tin về vấn đề xử lí rác thải, trao đổi với bạn về những thông tin đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -3190,7 +3186,7 @@
             },
             {
               "name": "Ghi chép được vắn tắt những ý tưởng, chi tiết quan trọng vào phiếu đọc sách hoặc sổ tay.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được đại từ, kết từ (đặc điểm và chức năng).",
@@ -3215,7 +3211,7 @@
             },
             {
               "name": "Ghi chép được vắn tắt những ý tưởng, chi tiết quan trọng vào phiếu đọc sách hoặc sổ tay.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập kiến thức về câu đơn, câu ghép.",

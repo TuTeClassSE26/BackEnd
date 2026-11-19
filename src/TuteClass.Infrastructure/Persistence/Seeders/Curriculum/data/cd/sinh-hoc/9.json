@@ -11,52 +11,34 @@
           "name": "Bài 33: Gene là trung tâm của di truyền học",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về về di truyền, biến dị, nucleic acid, gene và hệ gene.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về về di truyền, biến dị, nucleic acid, gene và hệ gene.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhận thức khoa học tự nhiên:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+ Nêu được khái niệm di truyền, khái niệm biến dị.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
               "name": "+ Nêu được khái niệm nucleic acid. Kể tên được các loại nucleic acid: DNA và RNA.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 9
             },
             {
               "name": "+ Giải thích được vì sao chỉ từ 4 loại nucleotide nhưng tạo ra được sự đa dạng của phân tử DNA.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 10
             },
             {
               "name": "+ Nêu được chức năng của DNA trong việc lưu trữ, bảo quản, truyền đạt thông tin di truyền.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "+ Trình bày được RNA có cấu trúc 1 mạch, chứa 4 loại ribonucleotide.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 12
             }
           ]
         },
@@ -64,53 +46,34 @@
           "name": "Bài 34: Từ gene đến tính trạng",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về tái bản DNA, phiên mã, mã di truyền, dịch mã, mỗi quan hệ của DNA – RNA – protein và tính trạng,…",
-              "requirement": "Tự chủ và tự học: Chủ động, tích cực tìm kiếm thông tin, đọc sách giáo khoa, nhận xét, quan sát tranh ảnh để thực hiện các nhiệm vụ học tập khi tìm hiểu về tái bản DNA, phiên mã, mã di truyền, dịch mã, mỗi quan hệ của DNA – RNA – protein và tính trạng, đột biến gen.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Phân công và thực hiện các nhiệm vụ cá nhân, nhóm. Sử dụng ngôn ngữ khoa học kết hợp với các loại phương tiện để trình bày những vấn đề khi tìm hiểu về tái bản DNA, phiên mã, mã di truyền, dịch mã.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhận thức khoa học tự nhiên:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+ Mô tả sơ lược quá trình tái bản DNA, kết quả và ý nghĩa di truyền của tái bản DNA.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 8
             },
             {
               "name": "+ Nêu được khái niệm phiên mã.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 9
             },
             {
               "name": "+ Nêu được khái niệm mã di truyền, đặc điểm và ý nghĩa của mã di truyền.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 10
             },
             {
               "name": "+ Nêu được khái niệm dịch mã.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "+ Nêu được mối quan hệ giữa DNA – RNA – protein – tính trạng thông qua phiên mã, dịch mã và ý nghĩa di truyền của mối quan hệ này.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 12
             }
           ]
         },
@@ -118,52 +81,34 @@
           "name": "Bài 35: Nhiễm sắc thể và bộ nhiễm sắc thể",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh, sơ đồ để tìm hiểu về nhiễm sắc thể và bộ nhiễm sắc thể.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều tham gia và trình bày ý kiến khi thực hiện các nhiệm vụ được giao trong quá trình học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhận thức khoa học tự nhiên:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+ Nêu được khái niệm nhiễm sắc thể.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
               "name": "+ Mô tả được hình dạng nhiễm sắc thể thông qua hình vẽ nhiễm sắc thể ở kì giữa với tâm động, có cánh.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 9
             },
             {
               "name": "+ Dựa vào hình ảnh mô tả được cấu trúc nhiễm sắc thể có lõi là DNA và cách sắp xếp của gene trên nhiễm sắc thể.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 10
             },
             {
               "name": "+ Nêu được khái niệm nhiễm sắc thể giới tính và nhiễm sắc thể thường.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "+ Lấy được ví dụ chứng minh mỗi loài có bộ nhiễm sắc thể đặc trưng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 12
             }
           ]
         },
@@ -210,7 +155,7 @@
             },
             {
               "name": "Phân biệt, sử dụng một số ký hiệu trong nghiên cứu di truyền học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Dựa vào công thức lai một cặp tính trạng và kết quả lai trong thí nghiệm của Mendel, phát biểu được quy luật phân li, giải thích được kết quả thí nghiệm theo Mendel.",
@@ -239,7 +184,7 @@
             },
             {
               "name": "Nêu một số ứng dụng di truyền liên kết trong thực tiễn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Trình bày được cơ chế xác định giới tính. Nêu được một số yếu tố ảnh hưởng đến sự phân hóa giới tính.",
@@ -260,7 +205,7 @@
             },
             {
               "name": "Kể tên một số hội chứng, bệnh và tật di truyền ở người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Trình bày được một số tác nhân gây bệnh di truyền.",
@@ -357,24 +302,24 @@
           "name": "Bài 44: Sự phát sinh và phát triển sự sống trên Trái Đất",
           "knowledge": [
             {
-              "name": "Dựa vào sơ đồ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Trình bày khái quát được sựu phát triển của thế giới sinh vật trên Trái Đất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "+ Trình bày nguồn gốc xuất hiện của sinh vật nhân thực từ sinh vật nhân sơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "+ Trình bày sự xuất hiện và sự đa dạng hóa của sinh vật đa bào.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "+ Trình bày được khái quát sự hình thành loài người.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             }
           ]
         },

@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Sự tiến bộ của công nghệ điện tử tạo nên máy tính điện tử có kích thước nhỏ, tốc độ xử lí cao, có khả năng kết nối toàn cầu, tiêu thụ ít năng lượng và được trang bị nhiều ứng dụng thân thiện với con người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -40,15 +40,13 @@
           "knowledge": [
             {
               "name": "Sử dụng được công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số. Nêu được ví dụ minh hoạ.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Chủ động tìm kiếm được thông tin để thực hiện nhiệm vụ cụ thể.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 1
             },
             {
               "name": "Đánh giá được lợi ích của thông tin tìm được trong giải quyết vấn đề, nêu được ví dụ minh hoạ.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 3
             }
           ]
         }
@@ -84,7 +82,7 @@
             },
             {
               "name": "Sao chép được dữ liệu từ các tệp văn bản, trang trình chiếu sang trang tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -127,7 +125,7 @@
             },
             {
               "name": "Tạo được sản phẩm là văn bản có tính thẩm mĩ phục vụ nhu cầu thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -140,7 +138,7 @@
             },
             {
               "name": "Tạo được sản phẩm là văn bản có tính thẩm mĩ phục vụ nhu cầu thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -149,7 +147,7 @@
           "knowledge": [
             {
               "name": "Chọn đặt được màu sắc, cỡ chữ hài hoà và hợp lí với nội dung.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được thao tác đánh số trang, thêm đầu trang và chân trang.",
@@ -171,7 +169,7 @@
           "knowledge": [
             {
               "name": "Chức năng chính của phần mềm chỉnh sửa ảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -180,7 +178,7 @@
           "knowledge": [
             {
               "name": "Công cụ cắt, xoay, thay đổi kíc thước hình ảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -189,7 +187,7 @@
           "knowledge": [
             {
               "name": "Thêm văn bản, điều chỉnh độ sáng, độ tương phản, làm mờ, sắc nét ảnh",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -212,7 +210,7 @@
           "knowledge": [
             {
               "name": "Chương trình là dãy các lệnh điều khiển máy tính thực hiện một thuật toán.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -221,7 +219,7 @@
           "knowledge": [
             {
               "name": "Khái niệm hằng, biến, kiểu dữ liệu, biểu thức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -230,7 +228,7 @@
           "knowledge": [
             {
               "name": "Cấu trúc tuần tự, rẽ nhánh, lặp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -239,7 +237,7 @@
           "knowledge": [
             {
               "name": "Chạy thử, tìm lỗi và sửa được lỗi cho chương trình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

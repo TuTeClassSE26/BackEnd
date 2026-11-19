@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Thông tin và dữ liệu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -21,7 +21,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Xử lí thông tin",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -30,7 +30,7 @@
           "knowledge": [
             {
               "name": "Bài 3: Lưu trữ thông tin trong máy tính",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -44,7 +44,7 @@
           "knowledge": [
             {
               "name": "Bài 4: Mạng máy tính",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -53,7 +53,7 @@
           "knowledge": [
             {
               "name": "Bài 5: Internet",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -67,7 +67,7 @@
           "knowledge": [
             {
               "name": "Bài 6: Mạng thông tin toàn cầu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -76,7 +76,7 @@
           "knowledge": [
             {
               "name": "Bài 7: Máy tìm kiếm thông tin",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -85,7 +85,7 @@
           "knowledge": [
             {
               "name": "Bài 8: Thư điện tử",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -99,7 +99,7 @@
           "knowledge": [
             {
               "name": "Bài 9: Sử dụng Internet an toàn",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -113,7 +113,7 @@
           "knowledge": [
             {
               "name": "Bài 10: Định dạng và in văn bản",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -122,7 +122,7 @@
           "knowledge": [
             {
               "name": "Bài 11: Trình bày thông tin ở dạng bảng và công cụ tìm kiếm, thay thế",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -140,7 +140,7 @@
           "knowledge": [
             {
               "name": "Bài 13: Sơ đồ tư duy",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -154,7 +154,7 @@
           "knowledge": [
             {
               "name": "Bài 14: Bài toán và thuật toán",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -163,7 +163,7 @@
           "knowledge": [
             {
               "name": "Bài 15: Cấu trúc rẽ nhánh",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -172,7 +172,7 @@
           "knowledge": [
             {
               "name": "Bài 16: Cấu trúc lặp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -186,7 +186,7 @@
           "knowledge": [
             {
               "name": "Bảng giải thích thuật ngữ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

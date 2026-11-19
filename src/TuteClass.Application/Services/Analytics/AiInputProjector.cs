@@ -12,10 +12,10 @@ namespace TuteClass.Application.Services.Analytics;
 /// </summary>
 public sealed class AiInputProjector(IOptions<AssessmentPipelineOptions>? pipelineOptions = null)
 {
-    private const string SchemaVersion = "2.4";
+    private const string SchemaVersion = "2.7";
     private const string PolicyVersion = "1.0";
     // Bump when AI chat model / prompt packaging changes so insight cache misses.
-    private const string GenerationConfigVersionBase = "3.0";
+    private const string GenerationConfigVersionBase = "3.7";
     private const string Locale = "vi-VN";
     private const int MaxAiOverviewWeaknesses = 2;
     private const int MaxAiOverviewStrengths = 1;
@@ -32,9 +32,7 @@ public sealed class AiInputProjector(IOptions<AssessmentPipelineOptions>? pipeli
         {
             AIInsightScope.OVERVIEW => BuildOverviewContext(profile, analytics),
             AIInsightScope.KNOWLEDGE => BuildKnowledgeContext(profile, targetRef),
-            AIInsightScope.COGNITIVE => BuildCognitiveContext(profile, targetRef),
-            AIInsightScope.ASSIGNMENT => BuildAssignmentContext(profile, analytics, targetRef),
-            AIInsightScope.ERROR_PATTERN => BuildErrorContext(profile),
+            AIInsightScope.HIGHLIGHTS => BuildHighlightsContext(profile),
             _ => BuildOverviewContext(profile, analytics)
         };
 
@@ -108,7 +106,13 @@ public sealed class AiInputProjector(IOptions<AssessmentPipelineOptions>? pipeli
                 })
                 .ToList(),
             allowedRefs = request.Constraints.AllowedAssessmentRefs.OrderBy(r => r).ToList(),
-            forbiddenClaims = request.Constraints.ForbiddenClaims.OrderBy(c => c).ToList()
+            forbiddenClaims = request.Constraints.ForbiddenClaims.OrderBy(c => c).ToList(),
+            uiStrengths = (request.Constraints.UiStrengths ?? [])
+                .Select(h => new { h.AssessmentId, h.TargetRef, h.DisplayName, h.Dimension })
+                .ToList(),
+            uiWeaknesses = (request.Constraints.UiWeaknesses ?? [])
+                .Select(h => new { h.AssessmentId, h.TargetRef, h.DisplayName, h.Dimension })
+                .ToList()
         };
         var json = JsonSerializer.Serialize(canonical);
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes(json));
@@ -146,11 +150,15 @@ public sealed class AiInputProjector(IOptions<AssessmentPipelineOptions>? pipeli
         var contextItems = profile.FullAssessment
             .Where(i => i.Dimension is AssessmentDimension.TREND or AssessmentDimension.ATTENDANCE)
             .ToList();
+        var verifiedErrorItem = profile.FullAssessment
+            .FirstOrDefault(i => i.Dimension == AssessmentDimension.ERROR
+                                 && i.Status == AssessmentStatus.EVALUATED);
 
         var priorityItems = cognitiveItems
             .Concat(aiWeaknesses)
             .Concat(aiStrengths)
             .Concat(contextItems)
+            .Concat(verifiedErrorItem is null ? [] : new[] { verifiedErrorItem })
             .DistinctBy(i => i.AssessmentId)
             .ToList();
 
@@ -291,6 +299,12 @@ public sealed class AiInputProjector(IOptions<AssessmentPipelineOptions>? pipeli
         {
             forbidden.Add("INVENT_WEAKNESS");
         }
+        if (verifiedErrorItem is null)
+        {
+            forbidden.Add("INVENT_TAXONOMY_ERRORS");
+            forbidden.Add("NO_VERIFIED_ERRORS");
+        }
+        forbidden.Add("CAUSAL_MCQ_AS_TAXONOMY");
 
         var weakestCognitive = cognitiveItems
             .Where(i => i.MasteryLabel == MasteryLabel.NEEDS_IMPROVEMENT)
@@ -309,6 +323,111 @@ public sealed class AiInputProjector(IOptions<AssessmentPipelineOptions>? pipeli
             ForbiddenClaims: forbidden);
 
         return (assessments, evidence, constraints);
+    }
+
+    /// <summary>
+    /// Dedicated pack for FE strength/weakness cards — only UI highlight rows.
+    /// </summary>
+    private static (IReadOnlyList<AIAssessmentRef>, IReadOnlyList<AIEvidenceItem>, AIInsightConstraints)
+        BuildHighlightsContext(StudentAssessmentProfileV2 profile)
+    {
+        var strengthItems = ResolveHighlightItems(profile, profile.Strengths);
+        var weaknessItems = ResolveHighlightItems(profile, profile.Weaknesses);
+        var items = strengthItems
+            .Concat(weaknessItems)
+            .DistinctBy(i => i.AssessmentId)
+            .ToList();
+
+        var assessments = items.Select(ToAIRef).ToList();
+        var evidence = BuildEvidenceFromItems(items);
+
+        // Ensure at least one assessment so AI generator does not short-circuit.
+        if (assessments.Count == 0)
+        {
+            assessments.Add(new AIAssessmentRef(
+                AssessmentId: "HIGHLIGHTS:EMPTY",
+                DisplayLabel: "Chưa có điểm mạnh/yếu",
+                AchievementRate: null,
+                StatusLabel: "INSUFFICIENT",
+                Dimension: "OVERVIEW",
+                Status: "INSUFFICIENT",
+                Label: "INSUFFICIENT",
+                ReasonCodes: ["NO_HIGHLIGHTS"],
+                Limitations: ["NO_HIGHLIGHTS"],
+                EvidenceIds: []));
+        }
+
+        var uiStrengths = BuildUiHighlights(profile, profile.Strengths, isStrength: true);
+        var uiWeaknesses = BuildUiHighlights(profile, profile.Weaknesses, isStrength: false);
+
+        var constraints = new AIInsightConstraints(
+            AllowedAssessmentRefs: assessments.Select(a => a.AssessmentId).Distinct().ToList(),
+            AllowedRecommendationTargets: [],
+            AllowedEvidenceIds: evidence.Select(e => e.EvidenceId).Distinct().ToList(),
+            ForbiddenClaims: ["EMOTION", "CAUSAL", "INVENT_STRENGTH", "INVENT_WEAKNESS"],
+            UiStrengths: uiStrengths,
+            UiWeaknesses: uiWeaknesses);
+
+        return (assessments, evidence, constraints);
+    }
+
+    /// <summary>
+    /// Same rows as FE overview cards (AssessmentV2Projection highlight topics).
+    /// Kept canonical — not wire-aliased — so phrases match FE targetRef/assessmentId.
+    /// </summary>
+    private static IReadOnlyList<UiHighlightRef> BuildUiHighlights(
+        StudentAssessmentProfileV2 profile,
+        IReadOnlyList<HighlightItem> highlights,
+        bool isStrength)
+    {
+        var rows = new List<UiHighlightRef>();
+        foreach (var highlight in highlights)
+        {
+            var item = profile.FullAssessment
+                .FirstOrDefault(a => a.AssessmentId == highlight.AssessmentRef);
+            if (item is null)
+            {
+                continue;
+            }
+
+            rows.Add(new UiHighlightRef(
+                AssessmentId: item.AssessmentId,
+                TargetRef: item.TargetRef,
+                DisplayName: ResolveUiHighlightDisplayName(item, isStrength, profile.FullAssessment),
+                Dimension: item.Dimension.ToString()));
+        }
+
+        return rows;
+    }
+
+    private static string ResolveUiHighlightDisplayName(
+        AssessmentItem item,
+        bool isStrength,
+        IReadOnlyList<AssessmentItem> fullAssessment)
+    {
+        if (item.Dimension == AssessmentDimension.COGNITIVE)
+        {
+            return item.TargetRef switch
+            {
+                "RECOGNIZE" => isStrength
+                    ? "Nắm được kiến thức cơ bản"
+                    : "Chưa nắm chắc kiến thức cơ bản",
+                "UNDERSTAND" => isStrength
+                    ? "Hiểu bản chất, giải thích và phân tích được vấn đề"
+                    : "Chưa hiểu rõ bản chất kiến thức",
+                "APPLY" => isStrength
+                    ? "Biết áp dụng kiến thức để giải quyết bài tập"
+                    : "Còn khó khăn khi vận dụng kiến thức để giải quyết bài tập",
+                _ => StripMasterySuffix(item.DisplayLabel) ?? item.TargetRef
+            };
+        }
+
+        if (item.Dimension == AssessmentDimension.KNOWLEDGE)
+        {
+            return CurriculumHighlightLabel.ForKnowledgeNode(item, fullAssessment);
+        }
+
+        return StripMasterySuffix(item.DisplayLabel) ?? item.TargetRef;
     }
 
     /// <summary>
@@ -513,242 +632,232 @@ public sealed class AiInputProjector(IOptions<AssessmentPipelineOptions>? pipeli
             .Where(item => item.Dimension == AssessmentDimension.KNOWLEDGE)
             .ToList();
 
-        List<AssessmentItem> knowledgeItems;
-        if (string.IsNullOrWhiteSpace(targetRef))
+        var target = ResolveKnowledgeTarget(allKnowledge, targetRef);
+        List<AssessmentItem> slice;
+        if (target is null)
         {
-            knowledgeItems = allKnowledge;
+            slice = allKnowledge;
         }
         else
         {
-            // Primary node + ancestors/children so drill-down has curriculum context (§6.3).
-            var primaryKeys = allKnowledge
-                .Where(item =>
-                    item.TargetRef.Equals(targetRef, StringComparison.OrdinalIgnoreCase)
-                    || item.AssessmentId.Contains(targetRef, StringComparison.OrdinalIgnoreCase))
-                .Select(item => item.TargetRef)
-                .Append(targetRef)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
+            // Tree slice: target + direct parent + descendants under target (not siblings).
+            var parent = FindDirectKnowledgeParent(allKnowledge, target);
+            var descendants = allKnowledge
+                .Where(item => IsDescendantKey(item.TargetRef, target.TargetRef))
                 .ToList();
-
-            knowledgeItems = allKnowledge
-                .Where(item => primaryKeys.Any(k =>
-                    item.TargetRef.Equals(k, StringComparison.OrdinalIgnoreCase)
-                    || IsDescendantKey(item.TargetRef, k)
-                    || IsDescendantKey(k, item.TargetRef)))
-                .DistinctBy(item => item.AssessmentId)
-                .ToList();
+            slice = new List<AssessmentItem> { target };
+            if (parent is not null)
+            {
+                slice.Add(parent);
+            }
+            slice.AddRange(descendants);
+            slice = slice.DistinctBy(i => i.AssessmentId).ToList();
         }
 
-        var assessments = knowledgeItems.Select(item =>
+        // Propagate SINGLE_ASSIGNMENT from ancestors onto descendants in the slice.
+        var singleAssignmentKeys = slice
+            .Where(i => i.Limitations.Any(l =>
+                l.Equals("SINGLE_ASSIGNMENT", StringComparison.OrdinalIgnoreCase)))
+            .Select(i => i.TargetRef)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var assessments = slice.Select(item =>
         {
-            var mapped = ToAIRef(item);
-            if (item.Limitations.Any(l =>
-                    l.Equals("SINGLE_ASSIGNMENT", StringComparison.OrdinalIgnoreCase)))
+            var mapped = ToAIRefWithoutRates(item);
+            var lims = mapped.Limitations
+                .Where(l => !l.StartsWith("evidenceConfidence:", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            var inheritsSingle = singleAssignmentKeys.Any(k =>
+                item.TargetRef.Equals(k, StringComparison.OrdinalIgnoreCase)
+                || IsDescendantKey(item.TargetRef, k));
+            if (inheritsSingle
+                && !lims.Any(l => l.Equals("SINGLE_ASSIGNMENT", StringComparison.OrdinalIgnoreCase)))
             {
-                var lims = mapped.Limitations.ToList();
-                if (!lims.Any(l => l.StartsWith("LIMITED_EVIDENCE", StringComparison.OrdinalIgnoreCase)))
+                lims.Add("SINGLE_ASSIGNMENT");
+            }
+            if (lims.Any(l => l.Equals("SINGLE_ASSIGNMENT", StringComparison.OrdinalIgnoreCase)
+                              || l.Equals("BELOW_MIN_QUESTION_COUNT", StringComparison.OrdinalIgnoreCase))
+                && !lims.Any(l => l.Equals("LIMITED_EVIDENCE", StringComparison.OrdinalIgnoreCase)))
+            {
+                lims.Add("LIMITED_EVIDENCE");
+            }
+
+            var reasons = mapped.ReasonCodes
+                .Where(r => !r.StartsWith("ACHIEVEMENT_RATE", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            if (target is not null
+                && item.AssessmentId.Equals(target.AssessmentId, StringComparison.OrdinalIgnoreCase)
+                && !reasons.Contains("PRIMARY_TARGET", StringComparer.OrdinalIgnoreCase))
+            {
+                reasons.Insert(0, "PRIMARY_TARGET");
+            }
+
+            // Role / comparison codes for AI tree packing (no numeric rates).
+            if (target is not null)
+            {
+                if (item.AssessmentId.Equals(target.AssessmentId, StringComparison.OrdinalIgnoreCase))
                 {
-                    lims.Add("LIMITED_EVIDENCE");
+                    reasons.Add("TREE_ROLE:TARGET");
                 }
-                lims.Add("evidenceConfidence:LIMITED");
-                return mapped with { Limitations = lims };
+                else if (parentMatches(item, target))
+                {
+                    reasons.Add("TREE_ROLE:PARENT");
+                    reasons.Add("VS_TARGET:PARENT");
+                }
+                else if (IsDescendantKey(item.TargetRef, target.TargetRef))
+                {
+                    reasons.Add("TREE_ROLE:CHILD");
+                    reasons.Add($"VS_TARGET:{CompareMasteryVsTarget(item.MasteryLabel, target.MasteryLabel)}");
+                }
+
+                var level = ResolveKnowledgeLevel(item);
+                if (!string.IsNullOrEmpty(level))
+                {
+                    reasons.Add($"TREE_LEVEL:{level}");
+                }
+
+                // Survives A1/E1 wire aliasing — AI pack needs the curriculum key to nest the tree.
+                if (!string.IsNullOrWhiteSpace(item.TargetRef))
+                {
+                    reasons.Add($"TREE_NODE_REF:{item.TargetRef}");
+                }
             }
-            return mapped;
-        }).ToList();
-        var evidence = BuildEvidenceFromItems(knowledgeItems);
 
-        var constraints = new AIInsightConstraints(
-            AllowedAssessmentRefs: assessments.Select(a => a.AssessmentId).ToList(),
-            AllowedRecommendationTargets: assessments
-                .Select(a => a.DisplayLabel)
-                .Where(n => !string.IsNullOrWhiteSpace(n))
-                .Take(3)
-                .ToList()!,
-            AllowedEvidenceIds: evidence.Select(e => e.EvidenceId).ToList(),
-            ForbiddenClaims: BuildForbiddenClaims(profile));
-
-        return (assessments, evidence, constraints);
-    }
-
-    private static (IReadOnlyList<AIAssessmentRef>, IReadOnlyList<AIEvidenceItem>, AIInsightConstraints)
-        BuildCognitiveContext(StudentAssessmentProfileV2 profile, string? targetRef = null)
-    {
-        var allCognitive = profile.FullAssessment
-            .Where(item => item.Dimension == AssessmentDimension.COGNITIVE)
-            .ToList();
-
-        AssessmentItem? primaryItem = null;
-        if (!string.IsNullOrWhiteSpace(targetRef))
-        {
-            primaryItem = allCognitive.FirstOrDefault(item =>
-                item.TargetRef.Equals(targetRef, StringComparison.OrdinalIgnoreCase)
-                || item.AssessmentId.EndsWith(":" + targetRef, StringComparison.OrdinalIgnoreCase)
-                || item.AssessmentId.Equals(targetRef, StringComparison.OrdinalIgnoreCase));
-        }
-
-        primaryItem ??= allCognitive.FirstOrDefault();
-        if (primaryItem is null)
-        {
-            return ([], [], new AIInsightConstraints(
-                [], [], [],
-                [..BuildForbiddenClaims(profile), "CAUSAL_COGNITIVE", "NO_COGNITIVE_TARGET"]));
-        }
-
-        // Wire only the target assessment — siblings go into comparison codes, not as extra AI targets.
-        var siblings = allCognitive
-            .Where(item => item.AssessmentId != primaryItem.AssessmentId)
-            .OrderByDescending(item => item.AchievementRate ?? -1)
-            .ThenBy(item => item.AssessmentId, StringComparer.OrdinalIgnoreCase)
-            .ToList();
-
-        var mapped = ToAIRef(primaryItem);
-        var codes = mapped.ReasonCodes.ToList();
-        if (!codes.Contains("PRIMARY_TARGET"))
-        {
-            codes.Insert(0, "PRIMARY_TARGET");
-        }
-
-        var lims = mapped.Limitations.ToList();
-        lims.Add("ALLOW_RELATIVE_COMPARE:true");
-        if (siblings.Count > 0)
-        {
-            var ordered = new[] { primaryItem }.Concat(siblings)
-                .OrderByDescending(i => i.AchievementRate ?? -1)
-                .ThenBy(i => i.AssessmentId, StringComparer.OrdinalIgnoreCase)
-                .ToList();
-            lims.Add(
-                "COGNITIVE_ORDER_STRONG_TO_WEAK:" + string.Join(
-                    " | ",
-                    ordered.Select(i => StripMasterySuffix(i.DisplayLabel) ?? i.TargetRef)));
-            lims.Add(
-                "COGNITIVE_STRONGEST:" + (StripMasterySuffix(ordered[0].DisplayLabel) ?? ordered[0].TargetRef));
-            lims.Add(
-                "COGNITIVE_WEAKEST:" + (StripMasterySuffix(ordered[^1].DisplayLabel) ?? ordered[^1].TargetRef));
-            foreach (var sib in siblings)
+            var enoughData = !lims.Any(l =>
+                l.Equals("SINGLE_ASSIGNMENT", StringComparison.OrdinalIgnoreCase)
+                || l.Equals("LIMITED_EVIDENCE", StringComparison.OrdinalIgnoreCase)
+                || l.Equals("BELOW_MIN_QUESTION_COUNT", StringComparison.OrdinalIgnoreCase));
+            if (!enoughData)
             {
-                var name = StripMasterySuffix(sib.DisplayLabel) ?? sib.TargetRef;
-                var label = sib.MasteryLabel?.ToString() ?? sib.Status.ToString();
-                lims.Add($"COGNITIVE_SIBLING:{name}:{label}");
+                reasons.Add("ENOUGH_DATA:false");
             }
+            else
+            {
+                reasons.Add("ENOUGH_DATA:true");
+            }
+
+            return mapped with { Limitations = lims, ReasonCodes = reasons };
+        }).ToList();
+
+        bool parentMatches(AssessmentItem item, AssessmentItem tgt)
+        {
+            var p = FindDirectKnowledgeParent(allKnowledge, tgt);
+            return p is not null
+                   && p.AssessmentId.Equals(item.AssessmentId, StringComparison.OrdinalIgnoreCase);
         }
 
-        var assessments = new List<AIAssessmentRef>
+        var evidence = BuildEvidenceFromItems(slice)
+            .Select(e => e with { AchievementRate = null, QuestionCount = null, AssignmentCount = null })
+            .ToList();
+
+        var verifiedError = profile.FullAssessment
+            .FirstOrDefault(i => i.Dimension == AssessmentDimension.ERROR
+                                 && i.Status == AssessmentStatus.EVALUATED);
+        if (verifiedError is not null)
         {
-            mapped with { ReasonCodes = codes, Limitations = lims }
-        };
-        var evidence = BuildEvidenceFromItems([primaryItem]);
-        var primaryName = StripMasterySuffix(primaryItem.DisplayLabel) ?? primaryItem.TargetRef;
+            assessments.Add(ToAIRefWithoutRates(verifiedError));
+            evidence.AddRange(
+                BuildEvidenceFromItems([verifiedError])
+                    .Select(e => e with { AchievementRate = null, QuestionCount = null }));
+        }
+
+        var forbidden = BuildForbiddenClaims(profile).ToList();
+        if (verifiedError is null)
+        {
+            forbidden.Add("INVENT_TAXONOMY_ERRORS");
+            forbidden.Add("NO_VERIFIED_ERRORS");
+        }
+        forbidden.Add("CAUSAL_MCQ_AS_TAXONOMY");
+
+        // Prefer leaf (KNOWLEDGE) display names for concrete consolidation hints.
+        var recTargets = slice
+            .Where(i => IsNodeLevel(i, "KNOWLEDGE"))
+            .Select(i => StripMasterySuffix(i.DisplayLabel) ?? i.TargetRef)
+            .Where(n => !string.IsNullOrWhiteSpace(n))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Take(5)
+            .ToList();
+        if (recTargets.Count == 0)
+        {
+            recTargets = slice
+                .Select(i => StripMasterySuffix(i.DisplayLabel) ?? i.TargetRef)
+                .Where(n => !string.IsNullOrWhiteSpace(n))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Take(3)
+                .ToList()!;
+        }
 
         var constraints = new AIInsightConstraints(
             AllowedAssessmentRefs: assessments.Select(a => a.AssessmentId).ToList(),
-            AllowedRecommendationTargets: string.IsNullOrWhiteSpace(primaryName) ? [] : [primaryName],
+            AllowedRecommendationTargets: recTargets!,
             AllowedEvidenceIds: evidence.Select(e => e.EvidenceId).ToList(),
-            ForbiddenClaims: [..BuildForbiddenClaims(profile), "CAUSAL_COGNITIVE"]);
+            ForbiddenClaims: forbidden);
 
         return (assessments, evidence, constraints);
     }
 
-    private static (IReadOnlyList<AIAssessmentRef>, IReadOnlyList<AIEvidenceItem>, AIInsightConstraints)
-        BuildAssignmentContext(
-            StudentAssessmentProfileV2 profile,
-            StudentAnalyticalProfile analytics,
-            string? targetRef)
+    private static AssessmentItem? ResolveKnowledgeTarget(
+        IReadOnlyList<AssessmentItem> allKnowledge,
+        string? targetRef)
     {
-        Guid? assignmentId = null;
-        if (Guid.TryParse(targetRef, out var parsed))
+        if (string.IsNullOrWhiteSpace(targetRef))
         {
-            assignmentId = parsed;
+            return null;
         }
 
-        var point = analytics.ScoreSeries
-            .Where(p => assignmentId is null || p.AssignmentId == assignmentId)
-            .OrderByDescending(p => p.SubmittedAt)
+        return allKnowledge.FirstOrDefault(item =>
+                   item.TargetRef.Equals(targetRef, StringComparison.OrdinalIgnoreCase)
+                   || item.AssessmentId.Equals(targetRef, StringComparison.OrdinalIgnoreCase)
+                   || item.AssessmentId.EndsWith(":" + targetRef, StringComparison.OrdinalIgnoreCase))
+               ?? allKnowledge.FirstOrDefault(item =>
+                   item.AssessmentId.Contains(targetRef, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static AssessmentItem? FindDirectKnowledgeParent(
+        IReadOnlyList<AssessmentItem> allKnowledge,
+        AssessmentItem child)
+    {
+        // Prefer longest ancestor key that exists in the pack.
+        return allKnowledge
+            .Where(item =>
+                !item.AssessmentId.Equals(child.AssessmentId, StringComparison.OrdinalIgnoreCase)
+                && IsDescendantKey(child.TargetRef, item.TargetRef))
+            .OrderByDescending(item => item.TargetRef.Length)
             .FirstOrDefault();
+    }
 
-        if (point is null)
-        {
-            return ([], [], new AIInsightConstraints(
-                [], [], [],
-                ["NO_ASSIGNMENT_DATA", ..BuildForbiddenClaims(profile)]));
-        }
+    private static string ResolveKnowledgeLevel(AssessmentItem item)
+    {
+        if (IsNodeLevel(item, "CHAPTER")) return "CHAPTER";
+        if (IsNodeLevel(item, "LESSON")) return "LESSON";
+        if (IsNodeLevel(item, "KNOWLEDGE")) return "KNOWLEDGE";
+        return "";
+    }
 
-        var prior = analytics.ScoreSeries
-            .Where(p => p.SubmittedAt < point.SubmittedAt)
-            .OrderByDescending(p => p.SubmittedAt)
-            .FirstOrDefault();
+    private static string CompareMasteryVsTarget(MasteryLabel? child, MasteryLabel? target)
+    {
+        var c = MasteryRank(child);
+        var t = MasteryRank(target);
+        if (c > t) return "HIGHER";
+        if (c < t) return "LOWER";
+        return "SAME";
+    }
 
-        var assessmentId = $"ASSIGNMENT:{point.AssignmentId}";
-        var delta = prior is null ? (decimal?)null : point.ScoreOn10 - prior.ScoreOn10;
-        var statusLabel = delta is null ? "SCORE"
-            : delta >= 0.3m ? "SCORE_UP"
-            : delta <= -0.3m ? "SCORE_DOWN"
-            : "SCORE_STABLE";
+    private static int MasteryRank(MasteryLabel? label) => label switch
+    {
+        MasteryLabel.GOOD => 3,
+        MasteryLabel.PARTIAL => 2,
+        MasteryLabel.NEEDS_IMPROVEMENT => 1,
+        _ => 0
+    };
 
-        // Assignment-level aggregate only — no per-question UUID evidence on the AI wire.
-        var evidenceId = $"E:{assessmentId}";
-        var assessments = new List<AIAssessmentRef>
-        {
-            new(
-                AssessmentId: assessmentId,
-                DisplayLabel: $"Bài {point.Title}: {point.ScoreOn10:0.#}/10",
-                AchievementRate: (double)(point.ScoreOn10 / 10m),
-                StatusLabel: statusLabel,
-                Dimension: AssessmentDimension.COMPLETION.ToString(),
-                Status: AssessmentStatus.EVALUATED.ToString(),
-                Label: statusLabel,
-                ReasonCodes: [$"SCORE:{point.ScoreOn10:0.#}"],
-                Limitations: [],
-                EvidenceIds: [evidenceId])
-        };
-
-        var evidence = new List<AIEvidenceItem>
-        {
-            new(
-                EvidenceId: evidenceId,
-                Type: "ASSIGNMENT",
-                Summary: $"Điểm bài {point.ScoreOn10:0.#}/10",
-                AchievementRate: (double)(point.ScoreOn10 / 10m),
-                QuestionCount: null,
-                SourceRefs: [])
-        };
-
-        var knowledgeWeak = profile.FullAssessment
-            .Where(i => i.Dimension == AssessmentDimension.KNOWLEDGE
-                        && i.MasteryLabel == MasteryLabel.NEEDS_IMPROVEMENT)
-            .Select(i => i.AssessmentId)
+    private static AIAssessmentRef ToAIRefWithoutRates(AssessmentItem item)
+    {
+        var mapped = ToAIRef(item);
+        var reasons = mapped.ReasonCodes
+            .Where(r => !r.StartsWith("ACHIEVEMENT_RATE", StringComparison.OrdinalIgnoreCase))
             .ToList();
-
-        var constraints = new AIInsightConstraints(
-            AllowedAssessmentRefs: [assessmentId],
-            AllowedRecommendationTargets: knowledgeWeak,
-            AllowedEvidenceIds: evidence.Select(e => e.EvidenceId).ToList(),
-            ForbiddenClaims: [..BuildForbiddenClaims(profile), "LONG_TERM_TREND_FROM_ONE_ASSIGNMENT"]);
-
-        return (assessments, evidence, constraints);
-    }
-
-    private static (IReadOnlyList<AIAssessmentRef>, IReadOnlyList<AIEvidenceItem>, AIInsightConstraints)
-        BuildErrorContext(StudentAssessmentProfileV2 profile)
-    {
-        var errorItem = profile.FullAssessment
-            .FirstOrDefault(item => item.Dimension == AssessmentDimension.ERROR);
-
-        if (errorItem == null || errorItem.Status == AssessmentStatus.INSUFFICIENT_DATA)
-        {
-            return ([], [], new AIInsightConstraints([], [], [],
-                ["NO_VERIFIED_ERRORS", ..BuildForbiddenClaims(profile)]));
-        }
-
-        var assessments = new List<AIAssessmentRef> { ToAIRef(errorItem) };
-        var evidence = BuildEvidenceFromItems([errorItem]);
-
-        var constraints = new AIInsightConstraints(
-            AllowedAssessmentRefs: [errorItem.AssessmentId],
-            AllowedRecommendationTargets: [errorItem.AssessmentId],
-            AllowedEvidenceIds: evidence.Select(e => e.EvidenceId).ToList(),
-            ForbiddenClaims: [..BuildForbiddenClaims(profile), "CAUSAL_MCQ"]);
-
-        return (assessments, evidence, constraints);
+        return mapped with { ReasonCodes = reasons };
     }
 
     private static AIAssessmentRef ToAIRef(AssessmentItem item)

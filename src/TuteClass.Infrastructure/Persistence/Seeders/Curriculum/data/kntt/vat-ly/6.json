@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Giới thiệu về Khoa học tự nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -30,7 +30,7 @@
           "knowledge": [
             {
               "name": "Bài 5: Đo chiều dài",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -39,7 +39,7 @@
           "knowledge": [
             {
               "name": "Bài 6: Đo khối lượng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -48,7 +48,7 @@
           "knowledge": [
             {
               "name": "Bài 7: Đo thời gian",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -57,7 +57,7 @@
           "knowledge": [
             {
               "name": "Bài 8: Đo nhiệt độ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -71,7 +71,7 @@
           "knowledge": [
             {
               "name": "Bài 40: Lực là gì?",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -80,7 +80,7 @@
           "knowledge": [
             {
               "name": "Bài 41: Biểu diễn lực",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -89,7 +89,7 @@
           "knowledge": [
             {
               "name": "Bài 42: Biến dạng của lò xo",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -98,7 +98,7 @@
           "knowledge": [
             {
               "name": "Bài 43: Trọng lượng, lực hấp dẫn",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -107,7 +107,7 @@
           "knowledge": [
             {
               "name": "Bài 44: Lực ma sát",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -116,7 +116,7 @@
           "knowledge": [
             {
               "name": "Bài 45: Lực cản của nước",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -130,7 +130,7 @@
           "knowledge": [
             {
               "name": "Bài 46: Năng lượng và sự truyền năng lượng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -139,7 +139,7 @@
           "knowledge": [
             {
               "name": "Bài 47: Một số dạng năng lượng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -148,7 +148,7 @@
           "knowledge": [
             {
               "name": "Bài 48: Sự chuyển hoá năng lượng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -157,7 +157,7 @@
           "knowledge": [
             {
               "name": "Bài 49: Năng lượng hao phí",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -166,18 +166,13 @@
           "knowledge": [
             {
               "name": "Bài 50: Năng lượng tái tạo",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
         {
           "name": "Bài 51: Tiết kiệm năng lượng",
-          "knowledge": [
-            {
-              "name": "Bài 51: Tiết kiệm năng lượng",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -189,7 +184,7 @@
           "knowledge": [
             {
               "name": "Bài 52: Chuyển động nhìn thấy của Mặt Trời. Thiên thể",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -198,7 +193,7 @@
           "knowledge": [
             {
               "name": "Bài 53: Mặt Trăng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -207,7 +202,7 @@
           "knowledge": [
             {
               "name": "Bài 54: Hệ Mặt Trời",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -216,7 +211,7 @@
           "knowledge": [
             {
               "name": "Bài 55: Ngân Hà",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

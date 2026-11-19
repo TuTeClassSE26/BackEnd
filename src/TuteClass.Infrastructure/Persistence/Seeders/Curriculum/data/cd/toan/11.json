@@ -21,7 +21,7 @@
             {
               "name": "Mô tả bảng giá trị lượng giác của một số góc lượng giác thường gặp; hệ thức cơ bản giữa các giá trị lượng giác của một góc lượng giác; quan hệ giữa các giá trị lượng giác của các góc lượng giác có liên quan đặc biệt: bù nhau, phụ nhau, đối nhau, hơn ké…",
               "requirement": "Mô tả bảng giá trị lượng giác của một số góc lượng giác thường gặp; hệ thức cơ bản giữa các giá trị lượng giác của một góc lượng giác; quan hệ giữa các giá trị lượng giác của các góc lượng giác có liên quan đặc biệt: bù nhau, phụ nhau, đối nhau, hơn kém nhau π.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -85,19 +85,19 @@
           "knowledge": [
             {
               "name": "Góc lượng giác, số đo của góc lượng giác, hệ thức Chales cho các góc lượng giác, đường tròn lượng giác, giá trị lượng giác của góc lượng giác, hệ thức lượng giác cơ bản, mối quan hệ giữa các giá trị lượng giác: đối nhau, bù nhau, phụ nhau, hơn kém nhau π.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Các phép biến đổi lượng giác cơ bản: công thức cộng; công thức góc nhân đôi; công thức biến đổi tích thành tổng và công thức biến đổi tổng thành tích.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hàm số lượng giác và đồ thị.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phương trình lượng giác cơ bản và cách giải.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -166,7 +166,7 @@
           "knowledge": [
             {
               "name": "HS ôn tập lại các kiến thức trọng tâm trong các bài: Dãy số, cấp số cộng, cấp số nhân.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng, giải quyết một số vấn đề toán học và thực tiễn gắn với các kiến thức có trong chương II.",
@@ -221,7 +221,7 @@
             },
             {
               "name": "Giải quyết một số vấn đề thực tiến gắn với giới hạn của hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -247,15 +247,15 @@
           "knowledge": [
             {
               "name": "Giới hạn dãy số",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giới hạn hàm số",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hàm số liên tục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -277,7 +277,7 @@
             },
             {
               "name": "Xác định giao tuyến của hai mặt phẳng, giao điểm của đường thẳng và mặt phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vận dụng được các tính chất về giao tuyến của hai mặt phẳng; giao điểm của đường thẳng và mặt phẳng vào giải bài tập.",
@@ -302,7 +302,7 @@
             },
             {
               "name": "Giải thích tính chất cơ bản của hai đường thẳng song song trong không gian.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vận dụng kiến thức về hai đường thẳng song song để mô tả một số hình ảnh trong thực tiễn.",
@@ -331,7 +331,7 @@
             },
             {
               "name": "Mô tả một số hình ảnh trong thực tiễn có liên quan đến đường thẳng song song với mặt phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -386,7 +386,7 @@
             },
             {
               "name": "Vẽ hình biểu diễn của một số hình khối đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Sử dụng được kiến thức về phép chiếu song song để mô tả hình ảnh trong thực tiễn.",
@@ -399,27 +399,27 @@
           "knowledge": [
             {
               "name": "Điểm, đường thẳng và mặt phẳng trong không gian.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hai đường thẳng song song.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đường thẳng và mặt phẳng song song.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hai mặt phẳng song song.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hình lăng trụ và hình hộp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phép chiếu song song.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -479,11 +479,11 @@
           "knowledge": [
             {
               "name": "Mẫu số liệu ghép nhóm, số trung bình cộng, trung vị, tứ phân vị, mốt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phép toán trên các biến cố, biến cố độc lập, các quy tắc tính xác suất, tính xác suất của biến cố trong một số bài toán đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -551,7 +551,7 @@
             },
             {
               "name": "Nhận dạng được đồ thị của các hàm số mũ, hàm số lôgarit.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Giải thích được ác tính chất của hàm số mũ, hàm số lôgarit thông qua đồ thị của chúng chúng.",
@@ -619,7 +619,7 @@
             },
             {
               "name": "Thiết lập được phương trình tiếp tuyến của đồ thị hàm số tại một điểm thuộc đồ thị.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -705,7 +705,7 @@
             },
             {
               "name": "Xác định điều kiện để đưởng thẳng vuông góc với mặt phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giải thích được định kí ba đường vuông góc.",
@@ -738,7 +738,7 @@
             },
             {
               "name": "Xác định và tính đực góc giữa đường thẳng và mặt phẳng trong những trường hợp đơn giản (ví dụ: đã biết hình chiếu vuông góc của đường thẳng lên mặt phẳng).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết được khái niệm nhị diện, gó phẳng nhị diện.",

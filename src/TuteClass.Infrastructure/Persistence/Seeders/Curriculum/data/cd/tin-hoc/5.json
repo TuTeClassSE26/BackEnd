@@ -21,7 +21,7 @@
           "knowledge": [
             {
               "name": "Tạo được sản phẩm số theo ý tưởng của bản thân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -76,11 +76,11 @@
           "knowledge": [
             {
               "name": "Tìm kiếm và chọn được thông tin phù hợp với vấn đề cần giải quyết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hợp tác được với người khác để giải quyết vấn đề cụ thể.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -89,7 +89,7 @@
           "knowledge": [
             {
               "name": "Tổ chức lưu trữ được các tệp, thư mục bằng cấu trúc cây hợp lí.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được việc tạo các thư mục từ cấu trúc cây.",
@@ -106,7 +106,7 @@
             },
             {
               "name": "Lựa chọn được kiểu bố cục hiển thị để xem các tệp và thư mục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -146,7 +146,7 @@
           "knowledge": [
             {
               "name": "Thực hiện thành thạo các thao tác chọn và sao chép khối văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -155,7 +155,7 @@
           "knowledge": [
             {
               "name": "Thực hiện thành thạo các thao tác chọn, xóa và di chuyển khối văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -164,7 +164,7 @@
           "knowledge": [
             {
               "name": "Thực hiện thành thạo các thao tác chèn ảnh vào văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -195,7 +195,7 @@
           "knowledge": [
             {
               "name": "Tìm hiểu phần mềm Paint .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Sử dụng công cụ vẽ, hình khối và bảng màu",
@@ -217,11 +217,11 @@
           "knowledge": [
             {
               "name": "Tìm hiểu website youtube kids .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Khám phá một số chức năng điều khiển video trên youtube kids.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -244,11 +244,11 @@
           "knowledge": [
             {
               "name": "Thêm nhóm lệnh Bút vẽ vào vùng Thư viện lệnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Tạo chương trình đơn giản có sử dụng nhóm lệnh Bút vẽ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -266,11 +266,11 @@
           "knowledge": [
             {
               "name": "Nêu cách thay đổi hình ảnh cho các nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Tạo chương trình đơn giản thể hiện hoạt hình từ sự thay đổi hình ảnh nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -287,16 +287,14 @@
           "name": "Bài 5: Cấu trúc tuần tự",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ví dụ cụ thể mô tả cấu trúc tuần tự.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Chương trình đơn giản sử dụng cấu trúc tuần tự.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -304,16 +302,14 @@
           "name": "Bài 6: Cấu trúc lặp với số lần biết trước",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cấu trúc lặp với số lần biết trước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Lệnh lặp với số lần biết trước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -321,20 +317,19 @@
           "name": "Bài 7: Cấu trúc lập có điều kiện",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cấu trúc lặp có điều kiện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Các biểu thức điều kiện trong nhóm lệnh cảm biến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Lệnh lặp có điều kiện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -342,16 +337,14 @@
           "name": "Bài 8: Cấu trúc lập liên tục",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cấu trúc lặp liên tục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Lệnh lặp liên tục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -359,16 +352,14 @@
           "name": "Bài 9: Biến và cách dùng biến",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cách dùng biến có sẵn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Tạo biến của người dùng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -376,16 +367,14 @@
           "name": "Bài 10: Các phép toán số học cơ bản và phép kết hợp",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Các phép toán số học cơ bản trong Scratch.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Phép kết hợp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -393,12 +382,9 @@
           "name": "Bài 11: Các phép so sánh",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Các phép so sánh, phép lấy số ngẫu nhiên trong Scratch.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             }
           ]
         },
@@ -406,16 +392,14 @@
           "name": "Bài 12: Cấu trúc rẽ nhánh",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cấu trúc rẽ nhánh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Lệnh rẽ nhánh khuyết và lệnh rẽ nhánh đủ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -423,16 +407,14 @@
           "name": "Bài 13: Chạy thử, phát hiện và sửa lỗi chương trình",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Chạy thử và phát hiện lỗi của chương trình.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Sửa lỗi của chương trình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },

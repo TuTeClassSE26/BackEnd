@@ -61,6 +61,17 @@ public sealed record IngestOfficialRubricAiRequest(
 // Dùng camelCase — AI Service bật serialize_by_alias + alias_generator=to_camel
 // ─────────────────────────────────────────────────────────────────────────────
 
+public sealed record StepErrorDto(
+    [property: JsonPropertyName("errorId")] string ErrorId,
+    [property: JsonPropertyName("errorCode")] string ErrorCode,
+    [property: JsonPropertyName("category")] string Category,
+    [property: JsonPropertyName("evidence")] string Evidence,
+    [property: JsonPropertyName("expectedCorrection")] string? ExpectedCorrection = null,
+    [property: JsonPropertyName("rootErrorId")] string? RootErrorId = null,
+    [property: JsonPropertyName("confidence")] decimal? Confidence = null,
+    [property: JsonPropertyName("verificationStatus")] string VerificationStatus = "AI_DETECTED",
+    [property: JsonPropertyName("teacherNote")] string? TeacherNote = null);
+
 public sealed record StepEvaluationDto(
     [property: JsonPropertyName("stepIndex")] int StepIndex,
     [property: JsonPropertyName("matchedKeyStepId")] string? MatchedKeyStepId,
@@ -75,7 +86,9 @@ public sealed record StepEvaluationDto(
     [property: JsonPropertyName("awardedScore")] decimal? AwardedScore = null,
     [property: JsonPropertyName("maxScore")] decimal? MaxScore = null,
     [property: JsonPropertyName("matchedMethodId")] string? MatchedMethodId = null,
-    [property: JsonPropertyName("stepName")] string? StepName = null);
+    [property: JsonPropertyName("stepName")] string? StepName = null,
+    [property: JsonPropertyName("errors")] IReadOnlyList<StepErrorDto>? Errors = null,
+    [property: JsonPropertyName("teacherVerified")] bool TeacherVerified = false);
 
 public sealed record QuestionGradingEvaluationResult(
     [property: JsonPropertyName("detectedMethodName")] string? DetectedMethodName,

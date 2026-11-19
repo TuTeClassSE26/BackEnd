@@ -12,11 +12,11 @@
           "knowledge": [
             {
               "name": "YCCĐ1. Bước đầu biết yêu cầu đạt được trong học tập Toán 1",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "YCCĐ2. Giới thiệu các hoạt động chính khi học môn Toán 1",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "YCCĐ3. Làm quen với đồ dùng học tập của môn Toán lớp 1",
@@ -33,7 +33,7 @@
             },
             {
               "name": "YCCĐ2. Sắp xếp được thứ tự các số từ 0 đến 5.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -46,7 +46,7 @@
             },
             {
               "name": "YCCĐ 2. Sắp xếp được các số trong phạm vi 10 theo thứ tự từ bé đến lớn, từ lớn đến bé.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -55,7 +55,7 @@
           "knowledge": [
             {
               "name": "YCCĐ1. Có biểu tượng ban đầu về nhiều hơn, ít hơn, bằng nhau",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "YCCĐ2. So sánh được số lượng của hai nhóm đồ vật qua sứ dụng các từ nhiều hơn, ít hơn, bằng.",
@@ -67,28 +67,24 @@
           "name": "Bài 4: So sánh số",
           "knowledge": [
             {
-              "name": "Kiến thức",
-              "cognitiveLevel": null
-            },
-            {
               "name": "YCCĐ 1: Nhận biết được các dấu >, <, =",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "YCCĐ 2: Sử dụng được các dấu khi >, <. = khi so sánh hai số",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "YCCĐ 3: Nhận biết được cách so sánh, xếp thứ tự các số trong phạm vi 10 (ở các nhóm có không quá 4 số)",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển về năng lực",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "YCCĐ 4: Biết tìm ra nhóm sự vật có số lượng nhiều nhất hoặc ít nhất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 6
             }
           ]
         },
@@ -97,7 +93,7 @@
           "knowledge": [
             {
               "name": "YCCĐ1. Biết mối liên hệ giữa các số trong phạm vi 10 làm cơ sở cho phép cộng sau này.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -105,28 +101,24 @@
           "name": "Bài 6: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Kiến thức",
-              "cognitiveLevel": null
-            },
-            {
               "name": "YCCĐ 1. Đếm, đọc viết được các số trong phạm vi 10",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "YCCĐ 2. So sánh và sắp xếp được thứ tự các số trong phạm vi 10",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "YCCĐ 3. Gộp và tách được số trong phạm vi 10",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển về năng lực",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "YCCĐ 4. Thực hiện thao tác tư duy ở mức độ đơn giản, biết quan sát để tìm kiếm sự tương đồng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             }
           ]
         }
@@ -139,32 +131,29 @@
           "name": "Bài 7: Hình vuông, hình tròn, hình tam giác, hình chữ nhật",
           "knowledge": [
             {
-              "name": "Kiến thức",
-              "cognitiveLevel": null
-            },
-            {
               "name": "YCCĐ 1. Có biểu tượng ban đầu về hình vuông, hình tròn, hình tam giác, hình chữ nhật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "YCCĐ 2. Nhận biết được các dạng hình trên thông qua các đồ vật thật, hình vẽ, đồ dùng học tập.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển về năng lực",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "YCCĐ 3. Bước đầu biết so sánh, phân tích để nhận dạng hình trong một nhóm các hình đã cho.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "YCCĐ 4. Làm quen với đếm và đưa số liệu vào bảng (có yếu tố thống kê đơn giản).",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "YCCĐ 5. Gắn các hình đã học với những đồ vật thực tế ở xung quan, trong lớp học,...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 7
             }
           ]
         },
@@ -172,28 +161,24 @@
           "name": "Bài 8: Thực hành lắp ghép, xếp hình",
           "knowledge": [
             {
-              "name": "Kiến thức",
-              "cognitiveLevel": null
-            },
-            {
               "name": "YCCĐ 1. Nhận dạng được hình đã học (hình vuông, hình tròn, hình tam giác, hình chữ nhật).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "YCCĐ 2. Nắm được các thao tác đơn giản khi xếp, ghép các hình đơn lẻ thành một hình tổng hợp theo yêu cầu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển về năng lực",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "YCCĐ 3. Rèn trí tưởng tượng không gian, biết phân tích tổng hợp khi xếp, ghép các hình",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "YCCĐ 4. Gây hứng thú học tập khi HS tự xếp, ghép được các hình mà mình thích.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             }
           ]
         },
@@ -201,21 +186,15 @@
           "name": "Bài 9: Luyện tập chung",
           "knowledge": [
             {
-              "name": "Kiến thức",
-              "cognitiveLevel": null
-            },
-            {
               "name": "YCCĐ 1. Nhận dạng được hình đã học( hình vuông, hình tròn, hình tam giác, hình chữ nhật) thông qua vật thật, đồ dùng học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển về năng lực",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "YCCĐ 2. Làm quen phân tích, tổng hợp hình, phát triển tính độc lập, sáng tạo,… khi thực hiện xếp, ghép hình, đếm hình. Bước đầu phát triển tư duy lô gic khi xếp ghép hình theo các nhóm có quy luật. Gắn việc nhận dạng hình với các đồ vật thực tế ở xung…",
               "requirement": "YCCĐ 2. Làm quen phân tích, tổng hợp hình, phát triển tính độc lập, sáng tạo,… khi thực hiện xếp, ghép hình, đếm hình. Bước đầu phát triển tư duy lô gic khi xếp ghép hình theo các nhóm có quy luật. Gắn việc nhận dạng hình với các đồ vật thực tế ở xung quanh.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         }
@@ -312,11 +291,11 @@
           "knowledge": [
             {
               "name": "YCCĐ 1: Củng cố nhận dạng khối lập phương, khối hộp chữ nhật (qua các hoạt động đếm hình, xếp, ghép hình, trò chơi,…).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "YCCĐ 2: Củng cố về vị trí, định hướng trong không gian.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -366,7 +345,7 @@
           "knowledge": [
             {
               "name": "YCCĐ 1. Bước đầu nắm được cấu tạo số (theo hệ thập phân), từ đó biết đọc, viết, sắp xếp thứ tự, so sánh các số có hai chữ số (trong phạm vi 20, số tròn chục, số đến 100).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -394,11 +373,11 @@
           "knowledge": [
             {
               "name": "YCCĐ 1. Nhận biết được số có hai chữ số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "YCCĐ 2. Đọc, viết số, so sánh và sắp xếp được thứ tự các số có hai chữ số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -430,11 +409,11 @@
           "knowledge": [
             {
               "name": "YCCĐ 1: Biết cách thực hiện ước lượng và đo độ dài những đồ vật thực tế ở trong lớp học, ở xung quanh, gần gũi các em theo đơn vị “tự quy ước” như gang tay, sải tay, bước chân và theo đơn vị xăng-ti-mét.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "YCCĐ 2: Có biểu tượng về độ dài các đơn vị đo “quy ước” (gang tay, sải tay, bước chân), đơn vị xăng-ti-mét.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -443,7 +422,7 @@
           "knowledge": [
             {
               "name": "YCCĐ 1: Cảm nhận đúng về dài hơn – ngắn hơn, cao hơn – thấp hơn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "YCCĐ 2: Thực hành giải quyết được các vấn đề thực tế đơn giản liên quan đến đo độ dài.",
@@ -482,7 +461,7 @@
             },
             {
               "name": "YCCĐ 3: Biết tính nhẩm trong trường hợp đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -495,7 +474,7 @@
             },
             {
               "name": "YCCĐ2. Thực hiện được phép trừ số có hai chữ số cho số có một chữ số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -508,7 +487,7 @@
             },
             {
               "name": "YCCĐ2. Thực hiện được phép trừ số có hai chữ số cho số có hai chữ số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -521,7 +500,7 @@
             },
             {
               "name": "YCCĐ2. Tính nhẩm được các phép cộng và trừ (không nhớ) số có hai chữ số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -535,11 +514,11 @@
           "knowledge": [
             {
               "name": "YCCĐ1. Biết xem giờ đúng trên đồng hồ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "YCCĐ2. Đọc được giờ đúng trên đồng hồ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -552,7 +531,7 @@
             },
             {
               "name": "YCCĐ2. Bước đầu làm quen và hiểu các khái niệm “hôm qua”, “hôm nay”, “ngày mai”",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -565,7 +544,7 @@
             },
             {
               "name": "YCCĐ2. Biết xem lịch để xác định các ngày trong tuần.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -592,7 +571,7 @@
             },
             {
               "name": "YCCĐ2. Củng cố bài toán có lời văn (bài toán thực tế về phép cộng và phép trừ). Quan sát tranh, viết phép tính thích hợp và nêu câu trả lời.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "YCCĐ3. Củng cố thực hiện tính (tính nhẩm) các phép cộng, trừ trong phạm vi 10 (dựa vào bảng cộng trừ trong phạm vi 10). Thực hiện tính trong trường hợp có 2 dấu và phép tính. Nhận biết mối quan hệ giữa phép cộng và phép trừ.",
@@ -618,7 +597,7 @@
           "knowledge": [
             {
               "name": "YCCĐ1. Nhận dạng được hình vuông, hình tròn, hình tam giác, hình chữ nhật, khối lập phương, khối hộp chữ nhật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "YCCĐ2. Nhận biết được: dài hơn, ngắn hơn, đơn vị đo độ dài cm",
@@ -639,7 +618,7 @@
           "knowledge": [
             {
               "name": "YCCĐ1. Đọc, viết, xếp thứ tự được các số có 2 chữ số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "YCCĐ2. Thực hiện được phép cộng, phép trừ các số có 2 chữ số trong phạm vi 100.",
@@ -651,11 +630,11 @@
             },
             {
               "name": "YCCĐ4. Xác định được thứ, ngày trong tuần dựa vào tờ lịch hằng ngày.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "YCCĐ5. Nhận dạng được các hình đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

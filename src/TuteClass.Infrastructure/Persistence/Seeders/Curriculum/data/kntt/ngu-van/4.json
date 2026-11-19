@@ -118,7 +118,7 @@
             },
             {
               "name": "Luyện tập viết câu chủ đề của đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thể hiện được ý kiến cá nhân của bản thân.",
@@ -406,11 +406,11 @@
           "knowledge": [
             {
               "name": "Tìm hiểu cách viết báo cáo thảo luận nhóm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trao đổi về những điểm cần lưu ý khi viết báo cáo thảo luận",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -419,7 +419,7 @@
           "knowledge": [
             {
               "name": "Nghe hiểu câu chuyện Bốn anh tài; trả lời câu hỏi dưới tranh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Kể lại được 1 – 2 đoạn trong câu chuyện dựa vào tranh và câu hỏi gợi ý (không bắt buộc kể đúng nguyên văn câu chuyện).",
@@ -513,7 +513,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng một câu chuyện có nhân vật mang điểm nổi bật về ngoại hình hoặc tính cách.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -522,7 +522,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng một câu chuyện có nhân vật mang điểm nổi bật về ngoại hình hoặc tính cách.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -607,10 +607,6 @@
             {
               "name": "Nhận biết được trình tự các sự việc gắn với thời gian, địa điểm cụ thể; nhận xét được đặc điểm, sự thay đổi của sự vật theo thời gian và cảm xúc, suy nghĩ, băn khoăn của nhân vật trước sự thay đổi.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có ý thức quan sát, tìm hiểu thế giới xung quanh, ham học hỏi, có mong muốn mở mang hiểu biết và chia sẻ hiểu biết của mình với người thân và bạn bè.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -623,7 +619,7 @@
             },
             {
               "name": "Lập được dàn ý cho bài văn thuật lại một sự việc theo đúng yêu cầu của kiểu bài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -632,7 +628,7 @@
           "knowledge": [
             {
               "name": "Nói được trước nhóm, trước lớp về một trải nghiệm đáng nhớ của bản thân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -665,10 +661,6 @@
               "name": "Hiểu vì sao bài văn của bạn nhỏ có thêm các chi tiết đặc sắc. Hiểu điều tác giả muốn nói qua câu chuyện. (Ví dụ: Muốn viết bài văn miêu tả, cần có những trải nghiệm thực tế, cần quan sát kĩ sự vật được miêu tả, cần phát huy trí tưởng tượng của người vi…",
               "requirement": "Hiểu vì sao bài văn của bạn nhỏ có thêm các chi tiết đặc sắc. Hiểu điều tác giả muốn nói qua câu chuyện. (Ví dụ: Muốn viết bài văn miêu tả, cần có những trải nghiệm thực tế, cần quan sát kĩ sự vật được miêu tả, cần phát huy trí tưởng tượng của người viết...).",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức đổi mới phương pháp học tập, ham tìm tòi, khám phá để việc học tập đạt kết quả tốt và có tinh thần học tập nghiêm túc.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -685,7 +677,7 @@
             },
             {
               "name": "Đặt được câu với động từ chỉ hoạt động.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -733,7 +725,7 @@
           "knowledge": [
             {
               "name": "Tìm hiểu cách viết bài văn kể lại một câu chuyện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Thể hiện được ý kiến cá nhân của bản thân.",
@@ -750,7 +742,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng theo yêu cầu (đọc bài thơ, bài văn viết về trải nghiệm trong cuộc sống).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết ghi vào phiếu đọc sách các thông tin về bài đọc.",
@@ -802,7 +794,7 @@
           "knowledge": [
             {
               "name": "Luyện tập về động từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận diện một số động từ theo đặc điểm về nghĩa.",
@@ -855,10 +847,6 @@
               "name": "Hiểu được điều tác giả muốn nói qua câu chuyện: Cuộc sống xung quanh chúng ta có rất nhiều điều mà chúng ta chưa biết, giống như những chân trời mở ra vô tận. Chỉ cần chúng ta có khát khao khám phá, chúng ta sẽ được trải nghiệm rất nhiều điều thú vị qu…",
               "requirement": "Hiểu được điều tác giả muốn nói qua câu chuyện: Cuộc sống xung quanh chúng ta có rất nhiều điều mà chúng ta chưa biết, giống như những chân trời mở ra vô tận. Chỉ cần chúng ta có khát khao khám phá, chúng ta sẽ được trải nghiệm rất nhiều điều thú vị quanh mình.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức quan sát, chú ý đến những sự việc xảy ra quanh mình; có mong muốn trải nghiệm và khám phá thế giới xung quanh.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -876,7 +864,7 @@
           "knowledge": [
             {
               "name": "Nói và nghe về một việc có ích đã làm cùng bạn bè hoặc người thân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -955,7 +943,7 @@
             },
             {
               "name": "Hiểu điểu tác giả muốn nói qua câu chuyện: Tình yêu, sự gắn bó với quê hương là tình cảm tự nhiên của con người, hãy luôn nhớ, luôn yêu quê hương mình bằng những tình cảm đẹp đẽ nhất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết trân trọng cảm xúc của bản thân, bạn bè và những người xung quanh.",
@@ -1164,10 +1152,6 @@
               "name": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả cây khèn, tiếng khèn, người thổi khèn cùng cảnh vật miền núi Tây Bắc qua lời văn miêu tả, biểu cảm của tác giả. Nhận xét được ý chính của mỗi đoạn trong bài. Cảm nhận được tình cảm, cảm xúc của tác giả đối vớ…",
               "requirement": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả cây khèn, tiếng khèn, người thổi khèn cùng cảnh vật miền núi Tây Bắc qua lời văn miêu tả, biểu cảm của tác giả. Nhận xét được ý chính của mỗi đoạn trong bài. Cảm nhận được tình cảm, cảm xúc của tác giả đối với cái hay, cái đẹp của nghệ thuật truyền thống, tài năng của nghệ sĩ dân gian.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức quan sát, khám phá những điều kì diệu, thể hiện sự sáng tạo của bàn tay, khối óc con người.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1219,7 +1203,7 @@
             },
             {
               "name": "Có nhu cầu, có ý thức tạo ra được những sản phẩm có tính sáng tạo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1321,10 +1305,6 @@
             {
               "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Để làm một bài văn nói chung và văn miêu tả nói riêng, chúng ta cần phối hợp giữa quan sát thực tế và tưởng tượng, tái hiện lại những hình ảnh đã từng gặp trong trí nhớ.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức vận dụng kiến thức đã học vào cuộc sống để đem lại niềm vui cho chính bản thần và mọi người xung quanh.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1391,7 +1371,7 @@
           "knowledge": [
             {
               "name": "Luyện tập về tính từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1400,7 +1380,7 @@
           "knowledge": [
             {
               "name": "Tìm hiểu cách viết đơn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1444,7 +1424,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng theo yêu cầu (tự tìm đọc câu chuyện về một nhà khoa học, nắm được những thông tin trong câu chuyện, ghi được thông tin vào phiếu đọc sách).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết chia sẻ thông tin về một nhà khoa học hoặc một phát minh đã đọc.",
@@ -1549,7 +1529,7 @@
           "knowledge": [
             {
               "name": "Nói và nghe về một ước mơ của em.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1580,7 +1560,7 @@
             },
             {
               "name": "Thấy được ích lợi mà khu vườn mang lại cho bạn nhỏ, những cảm xúc của bạn nhỏ khi viết về những loài cây thân thuộc trong khu vườn mơ ước của mình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết và trân trọng mơ ước của bản thân, bạn bè và những người xung quanh.",
@@ -1637,7 +1617,7 @@
             },
             {
               "name": "Có những ước mơ đẹp, biết trận trọng ước mơ của bản thân, bạn bè và những người xung quanh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1802,7 +1782,7 @@
           "knowledge": [
             {
               "name": "HS sẽ: Biết cách viết một bức thư.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1825,10 +1805,6 @@
             {
               "name": "Hiểu nghĩa của các từ ngữ, hình ảnh miêu tả ý chí, quyết tâm, lòng hăng hái của Bác Hồ khi tìm đường cứu nước. Nhận biết được ý chính của mỗi đoạn trong bài. Cảm nhận được tình cảm, cảm xúc của tác giả – người kể chuyện đối với Bác Hồ.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức học hỏi, tự tin vào bản thân, có quyết tâm thực hiện những dự định của mình.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1846,7 +1822,7 @@
           "knowledge": [
             {
               "name": "Đọc một câu chuyện kể về ước mơ, ghi lại được những thông tin quan trọng về câu chuyện đã đọc và trao đổi được những suy nghĩ, cảm xúc của mình về câu chuyện ấy với các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2082,10 +2058,6 @@
             {
               "name": "Hiểu điều tác giả muốn nói qua bài thơ: Bài thơ thể hiện hình ảnh một người bà rất đỗi bình dị, hết lòng vì con, vì cháu. Đồng thời, bài thơ cũng là tiếng lòng, là sự yêu thương, trân trọng của tác giả đối với người bà của mình.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Bồi dưỡng tình yêu thương với người thân trong gia đình, với người xung quanh.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -2103,7 +2075,7 @@
           "knowledge": [
             {
               "name": "Tự đọc thêm được một số câu chuyện kể về tình yêu thương giữa con người với con người hoặc giữa con người với loài vật. Nhớ lại được những thông tin cơ bản cũng như trao đổi được với bạn về nội dung câu chuyện mà em đã đọc, đã nghe.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2148,7 +2120,7 @@
           "knowledge": [
             {
               "name": "Luyện tập về chủ ngữ, biết đặt câu có chủ ngủ là người, vật, hiện tượng tự nhiên,...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2196,7 +2168,7 @@
           "knowledge": [
             {
               "name": "Củng cố được kĩ năng viết đoạn văn nêu tình cảm, cảm xúc về một nhân vật; học được của bạn: Nhận ra lời và biết cách sửa lỗi bài viết của bạn; nhận ra lỗi và biết cách sửa lỗi bài viết theo nhận xét, góp ý của thầy cô.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2293,11 +2265,7 @@
             },
             {
               "name": "Củng cố kiến thức về bộ phận chủ ngữ. Vị ngữ của câu; biết viết câu có đủ chủ ngữ và vị ngữ theo nội dung nhất định (qua phần luyện tập sau văn bản đọc).",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Yêu thơ văn, ngày một nâng cao hứng thú đọc sách. Hiểu, trận trọng thiên nhiên tươi đẹp. Thêm yêu thương con người và mọi vật xung quanh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2315,7 +2283,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng theo yêu cầu (đọc bài thơ nói về tình yêu thương giữa con người với con người hoặc giữa con người với loài vật) và viết thông tin vào phiếu đọc sách theo mẫu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2350,7 +2318,7 @@
             },
             {
               "name": "Hiểu và tự hào về nguồn gốc dân tộc Việt, biết ơn và trân trọng nguồn cội.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2413,7 +2381,7 @@
           "knowledge": [
             {
               "name": "Nói được ý kiến của mình về một người đã lao động hoặc chiến đấu, hi sinh để đem lại cuộc sống hạnh phúc, bình yên cho mọi người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -2444,11 +2412,7 @@
             },
             {
               "name": "Hiểu diều tác giả muốn nói qua bài thơ: Bài thơ ghi lại một lần lên thăm Bác của nhà thơ Tố Hữu; qua đó, nhà thơ thể hiện tình yêu thương sâu nặng, sự kính trọng đặc biệt đối với Bác Hồ.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Bồi dưỡng tình yêu, sự biết ơn, lòng kính trọng đối với Chủ tịch Hồ Chí Minh nói riêng và những vị anh hùng dân tộc nói chung. Trân trọng lịch sử và những giá trị truyền thống của người Việt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2496,7 +2460,7 @@
             },
             {
               "name": "Hiểu và tự hào về lịch sử dựng nước và giữ nước của cha ông biết ơn những thế hệ đi trước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2514,7 +2478,7 @@
           "knowledge": [
             {
               "name": "Tự đọc được một số bài thơ hoặc bài ca dao về lòng biết ơn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -2567,7 +2531,7 @@
           "knowledge": [
             {
               "name": "Nâng cao kĩ năng viết đoạn văn nêu ý kiến; nêu lí do yêu thích một câu chuyện về lòng yêu thương hoặc lòng biết ơn (thông qua giờ trả bài).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2585,23 +2549,23 @@
           "knowledge": [
             {
               "name": "Dọc đúng và diễn cảm bài thơ Trong lời mẹ hát ; biết nhấn giọng vào những từ ngữ thể hiện tình cảm, cảm xúc của bạn nhỏ đối với người mẹ của mình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 1
             },
             {
               "name": "Nhận biết được vẻ đẹp, ý nghĩa của lời mẹ ru đối với cuộc đời người con; lòng biết ơn của người con đối với mẹ. Hiểu điều tác giả muốn nói qua bài thơ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhận diện biện pháp nhân hoá, biết viết cứu có trạng ngữ chỉ thời gian hoặc nơi chốn (qua luyện tập sau văn bản dọc).",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Hiểu và biết ơn công lao của cha mẹ hay người nuôi dưỡng, dạy dỗ mình. Có ý thức rèn luyện để đến đáp công ơn ấy. Hiểu ý nghĩa và trân trọng những bài hát ru của bà, của mẹ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Thêm tự tin trong giao tiếp, biết chia sẻ cảm xúc với bạn bè, người thân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             }
           ]
         },
@@ -2610,7 +2574,7 @@
           "knowledge": [
             {
               "name": "Lập được dàn ý bài văn thuật lại một sự việc được tham gia hoặc chứng kiến (thể hiện truyền thống Uống nước nhớ nguồn ).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2619,7 +2583,7 @@
           "knowledge": [
             {
               "name": "Thuật lại được một sự việc thể hiện truyền thống Uống nước nhớ nguồn và biết chia sẻ cảm xúc, suy nghĩ về sự việc đó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết trao đổi cùng các bạn về nội dung bài học.",
@@ -2704,10 +2668,6 @@
               "name": "Hiểu được điều tác giả muốn nói qua bài thơ: Các chú bộ đội biên phòng đang vất vả ngày đêm canh giữ, bảo vệ biên cương của Tổ quốc. Đồng hành cùng các chú bộ đội biên phòng, cùng chung khó khăn, gian khổ là những chú ngựa biên phòng. Bài thơ nhắc chún…",
               "requirement": "Hiểu được điều tác giả muốn nói qua bài thơ: Các chú bộ đội biên phòng đang vất vả ngày đêm canh giữ, bảo vệ biên cương của Tổ quốc. Đồng hành cùng các chú bộ đội biên phòng, cùng chung khó khăn, gian khổ là những chú ngựa biên phòng. Bài thơ nhắc chúng ta không quên đóng góp của các chú ngựa biên phòng, khuyên chúng ta biết ơn các chú bộ đội biên phòng.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức chăm sóc, bảo vệ các con vật có ích và biết ơn những người đã chịu nhiều vất vả, hi sinh để chúng ta có cuộc sống bình yên, hạnh phúc.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -2725,7 +2685,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng theo yêu cầu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết chia sẻ với bạn những điều thú vị trong câu chuyện về lòng biết ơn. Biết ghi chép những thông tin cơ bản vào phiếu đọc sách.",
@@ -2981,7 +2941,7 @@
           "knowledge": [
             {
               "name": "Nói theo chủ đề Những miền quê yêu dấu, nếu được những hình ảnh đặc sắc, tiêu biểu về quê hương",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -3014,10 +2974,6 @@
             {
               "name": "Hiểu được những cảm xúc chân thực, niềm tự hào của tác giả đối với quê hương, đất nước.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Thêm yêu quý, trân trọng cảnh đẹp, lễ hội ở quê hương; biết đồng cảm với niềm vui, niềm tự hào của bạn bè và người xung quanh về cảnh đẹp quê hương.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -3083,7 +3039,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng về chủ điểm quê hương, đất nước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -3167,11 +3123,7 @@
             },
             {
               "name": "Hiểu thêm về biện pháp so sánh, nhân hoá; biết sử dụng so sánh, nhân hoá trong câu nói (qua luyện tập sau văn bản đọc).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Thêm yêu thương, gắn bó với cha mẹ, với người thân trong gia đình; yêu mến và tự hào về cảnh đẹp quê hương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -3233,7 +3185,7 @@
           "knowledge": [
             {
               "name": "Ôn lại quy tắc viết hoa tên cơ quan, tổ chức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3322,10 +3274,6 @@
             {
               "name": "Hiểu được điều tác giả muốn nói thông qua bài đọc: Bài đọc giới thiệu về khu bảo tồn động vật hoang dã Ngô-rông-ngô-rô thuộc châu Phi, nơi đây có rất nhiều loài động vật quý hiếm, chúng được sinh sống tự do và hoàn toàn không sợ bị săn bắn.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức bảo vệ môi trường sống của động vật.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -3420,10 +3368,6 @@
             {
               "name": "Hiểu được điều tác giả muốn nói thông qua văn bản: Con người cần chung tay bảo vệ môi trường để thoát khỏi những thảm hoạ do băng tan",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Có ý thức bảo vệ, giữ gìn môi trường.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -3471,7 +3415,7 @@
             },
             {
               "name": "Có nhu cầu học hỏi, tìm hiểu văn hoá của các quốc gia trên thế giới.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -3489,7 +3433,7 @@
           "knowledge": [
             {
               "name": "Đọc mở rộng được bài viết về một số công trình kiến trúc nổi tiếng trên thế giới.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -3518,14 +3462,6 @@
               "name": "Biết được một số lễ hội đặc trưng của Nhật Bản (về thời gian tổ chức lễ hội, ý nghĩa của lễ hội, các hoạt động diễn ra trong lễ hội,...); thấy được vẻ đẹp của một đất nước từ sự quan tâm, yêu thương của toàn xã hội dành cho thiếu nhi. Hiếu điều tác giả…",
               "requirement": "Biết được một số lễ hội đặc trưng của Nhật Bản (về thời gian tổ chức lễ hội, ý nghĩa của lễ hội, các hoạt động diễn ra trong lễ hội,...); thấy được vẻ đẹp của một đất nước từ sự quan tâm, yêu thương của toàn xã hội dành cho thiếu nhi. Hiếu điều tác giả muốn nói qua thông tin về một số lễ hội ở Nhật Bản.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Thêm yêu lễ hội, yêu truyền thống văn hoá của quê hương; ham mê đọc sách báo để hiểu biết thêm về phong tục, tập quán, về thiên nhiên và cuộc sống tươi đẹp của các quốc gia trên thế giới.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển óc tưởng tượng, thể hiện ước mơ trong sáng của bản thân.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -3566,10 +3502,6 @@
             {
               "name": "Nhận biết và hiểu được các hình ảnh thơ, hiểu được nội dung và thông điệp tác giả muốn nói qua bài thơ.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có ý thức chung tay bảo vệ môi trường và xây dựng thế giới hoà bình.",
-              "cognitiveLevel": null
             }
           ]
         },

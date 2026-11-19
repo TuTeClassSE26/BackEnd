@@ -24,7 +24,7 @@
             },
             {
               "name": "Ứng dụng các vào giải quyết các bài toán thực tế liên quan đến giải phương trình tích, phương trình chứa ẩn ở mẫu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -37,7 +37,7 @@
             },
             {
               "name": "HS nhận hận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "HS biểu diễn được tất cả các nghiệm của phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ Oxy.",
@@ -49,7 +49,7 @@
             },
             {
               "name": "HS ứng dụng cách giải hệ để giải quyết các bài toán thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -208,7 +208,7 @@
           "knowledge": [
             {
               "name": "Thực hiện các biến đổi trục căn thức ở mẫu, khử mẫu của biểu thức lấy căn, rút gọn biểu thức chứa dấu căn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -379,7 +379,7 @@
           "knowledge": [
             {
               "name": "Đường tròn. Tính đối xứng của đường tròn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "So sánh được độ dài của đường kính và dây.",
@@ -399,7 +399,7 @@
             },
             {
               "name": "Góc ở tâm, góc nội tiếp. Cung và số đo cung. Hình quạt tròn, hình vành khuyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp.",
@@ -477,7 +477,7 @@
             },
             {
               "name": "Tính được nghiệm phương trình bậc hai một ẩn bằng máy tính cầm tay.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được phương trình bậc hai vào giải quyết bài toán thực tiễn.",
@@ -490,7 +490,7 @@
           "knowledge": [
             {
               "name": "Giải thích được định lí Viète và ứng dụng (ví dụ: tính nhẩm nghiệm của phương trình bậc hai, tìm hai số biết tổng và tích của chúng, ...).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -533,7 +533,7 @@
             },
             {
               "name": "Thiết lập được bảng tần số, biểu đồ tần số (biểu diễn các giá trị và tần số của chúng ở dạng biểu đồ cột hoặc biểu đồ đoạn thẳng).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được ý nghĩa và vai trò của tần số trong thực tiễn.",
@@ -541,7 +541,7 @@
             },
             {
               "name": "Lí giải và thiết lập được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ cột; biểu đồ đoạn thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lí giải và thực hiện được cách chuyển dữ liệu từ dạng biểu diễn này sang biểu diễn khác.",
@@ -558,7 +558,7 @@
             },
             {
               "name": "Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối (biểu diễn các giá trị và tần số tương đối của chúng ở dạng biểu đồ cột hoặc biểu đồ hình quạt tròn).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được ý nghĩa và vai trò của tần số tương đối trong thực tiễn.",
@@ -566,11 +566,11 @@
             },
             {
               "name": "Lí giải và thiết lập được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê;",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "biểu đồ tranh; biểu đồ dạng cột; biểu đồ hình quạt tròn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Lí giải và thực hiện được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác.",
@@ -587,15 +587,15 @@
           "knowledge": [
             {
               "name": "Thiết lập được bảng tần số ghép nhóm, bảng tần số tương đối ghép nhóm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thiết lập được biểu đồ tần số tương đối ghép nhóm ở dạng biểu đồ cột và dạng biểu đồ đoạn thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Lí giải và thiết lập được dữ liệu vào bảng thích hợp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lí giải và thực hiện được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác.",
@@ -616,7 +616,7 @@
             },
             {
               "name": "Lập được bảng tần số và tần số tương đối, bảng tần số ghép nhóm và tần số tương đối ghép nhóm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết vẽ biểu đồ hình cột, hình quạt, vẽ biểu đồ tần số tương đối ghép nhóm dạng cột.",
@@ -690,11 +690,11 @@
             },
             {
               "name": "Xác định được tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông, tam giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vẽ được đường tròn ngoại tiếp tam giác bằng dụng cụ học tập.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được định nghĩa đường tròn nội tiếp tam giác.",
@@ -702,11 +702,11 @@
             },
             {
               "name": "Xác định được tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vẽ được đường tròn nội tiếp tam giác bằng dụng cụ học tập.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -728,15 +728,15 @@
           "knowledge": [
             {
               "name": "Nhận dạng được đa giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được phép quay. Mô tả được các phép quay giữ nguyên hình đa giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết được những hình phẳng đều trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo. Nhận biết được vẻ đẹp của thế giới tự nhiên biểu hiện qua tính đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -757,7 +757,7 @@
             },
             {
               "name": "Nhận dạng được đa giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được phép quay. Mô tả được các phép quay giữ nguyên hình đa giác đều để giải quyết vấn đề thực tiễn.",
@@ -830,7 +830,7 @@
           "knowledge": [
             {
               "name": "Nhận dạng được hình trụ, hình nón, hình cầu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Áp dụng công thức để tính được diện tích xung quanh và thể tích của hình trụ, hình nón, diện tích của mặt cầu và thể tích hình cầu. Tính được các yếu tố của hình trụ, hình nón, hình cầu.",

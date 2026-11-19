@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Giới thiệu về Khoa học tự nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -35,7 +35,7 @@
           "knowledge": [
             {
               "name": "Bài 9: Sự đa dạng của chất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -44,7 +44,7 @@
           "knowledge": [
             {
               "name": "Bài 10: Các thể của chất và sự chuyển thể",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -53,7 +53,7 @@
           "knowledge": [
             {
               "name": "Bài 11: Oxygen. Không khí",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -67,7 +67,7 @@
           "knowledge": [
             {
               "name": "Bài 12: Một số vật liệu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -76,7 +76,7 @@
           "knowledge": [
             {
               "name": "Bài 13: Một số nguyên liệu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -85,7 +85,7 @@
           "knowledge": [
             {
               "name": "Bài 14: Một số nhiên liệu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -94,7 +94,7 @@
           "knowledge": [
             {
               "name": "Bài 15: Một số lương thực, thực phẩm",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -108,7 +108,7 @@
           "knowledge": [
             {
               "name": "Bài 16: Hỗn hợp các chất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -117,7 +117,7 @@
           "knowledge": [
             {
               "name": "Bài 17: Tách chất khỏi hỗn hợp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

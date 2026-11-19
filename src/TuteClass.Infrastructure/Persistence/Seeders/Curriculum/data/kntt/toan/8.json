@@ -16,7 +16,7 @@
             },
             {
               "name": "Mô tả hằng đăng thức hiệu hai bình phương. Bình phương của một tổng hay một hiệu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -25,7 +25,7 @@
           "knowledge": [
             {
               "name": "Mô tả các hằng đẳng thức: Lập phương của một tổng, lập phương của một hiệu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -34,7 +34,7 @@
           "knowledge": [
             {
               "name": "Mô tả hai hằng đẳng thức: tổng, hiệu hai lập phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -43,11 +43,11 @@
           "knowledge": [
             {
               "name": "Củng cố phép biến đổi về các hằng đẳng thức.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận dạng được các biểu thức liên quan đến hằng đẳng thức, từ đó sử dụng linh hoạt, hợp lí các hằng đẳng thức trong từng trường hợp, bài toán cụ thể.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -65,7 +65,7 @@
           "knowledge": [
             {
               "name": "Tính toán với các đa thức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng các hằng đẳng thức để phân tích đa thức thành nhân tử.",
@@ -78,7 +78,7 @@
           "knowledge": [
             {
               "name": "Ôn tập và củng cố lại về những hằng đẳng thức đánh nhớ và các phương pháp phân tích đa thức thành nhân tử.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng linh hoạt, chắc chắn kiến thức vào những bài toán cơ bản đến nâng cao.",
@@ -134,7 +134,7 @@
           "knowledge": [
             {
               "name": "Tính số đo góc của tứ giác, của hình thang cân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết và giải thích được một tứ giác là hình thang.",
@@ -168,7 +168,7 @@
             },
             {
               "name": "Hình thành kĩ năng vẽ hình bình hành với các yếu tố cho trước bằng dụng cụ học tập.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -224,7 +224,7 @@
           "knowledge": [
             {
               "name": "Tính số đo góc của tứ giác, của hình thang cân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng tính chất hình bình hành, hình chữ nhật, hình thoi và hình vuông để giải toán (chứng minh các đoạn thẳng bằng nhau, các góc bằng nhau, các đoạn thẳng giao nhau tại trung điểm mỗi đoạn, …).",
@@ -308,7 +308,7 @@
             },
             {
               "name": "Phân loại số liệu rời rạc, số liệu liên tục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -347,11 +347,11 @@
             },
             {
               "name": "Phân loại số liệu rời rạc, số liệu liên tục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Ôn tập lại một số loại biểu đồ đã học, phân tích số liệu thống kê dựa vào một hoặc nhiều biểu đồ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết mục đích biểu diễn dữ liệu bằng mỗi loại biểu đồ, tính hợp lí của dữ liệu được biểu diễn.",
@@ -368,11 +368,11 @@
             },
             {
               "name": "Phân loại số liệu rời rạc, số liệu liên tục",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Ôn tập lại một số loại biểu đồ đã học, phân tích số liệu thống kê dựa vào một hoặc nhiều biểu đồ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết mục đích biểu diễn dữ liệu bằng mỗi loại biểu đồ, tính hợp lí của dữ liệu được biểu diễn.",
@@ -465,15 +465,15 @@
           "knowledge": [
             {
               "name": "Bổ sung kĩ năng tính gái trị của phân thức đại số (rút gọn rồi mới tính giá trị).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Kĩ năng sử dụng phân thức đại số biểu tị một số đại lượng trong các bài toán thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận thức ý nghĩa của bài toán tính giá trị biểu thức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -503,7 +503,7 @@
             },
             {
               "name": "Thực hiện phép nhận và phép chia hai phân thức đại số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng tính chất của phép nhân phân thức trong tính toán.",
@@ -516,11 +516,11 @@
           "knowledge": [
             {
               "name": "Bổ sung kĩ năng Thực hiện phép cộng, trừ, nhân và phép chia hai phân thức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Kĩ năng sử dụng phép cộng, trừ, nhân và chia phân thức đại số biểu thị một số đại lượng trong các bài toán thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -529,11 +529,11 @@
           "knowledge": [
             {
               "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập các kĩ năng tính toán.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -551,7 +551,7 @@
             },
             {
               "name": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc nhất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -569,7 +569,7 @@
           "knowledge": [
             {
               "name": "Củng cố, rèn luyện kĩ năng giải phương trình đơn giản quy về phương trình bậc nhất một ẩn;",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải được một số bài toán có nội dung thực tiễn gắn với phương trình bậc nhất một ẩn.",
@@ -586,11 +586,11 @@
             },
             {
               "name": "Tính giá trị của hàm số khi hàm số đó xác định bởi công thức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Xác định tọa độ của một điểm trên mặt phẳng tọa độ; xác định một điểm trên mặt phẳng tọa độ khi biết tọa độ của nó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết được đồ thị của hàm số.",
@@ -629,7 +629,7 @@
           "knowledge": [
             {
               "name": "Củng cố cách xác định hệ số góc và cách vẽ đồ thị của hàm số bậc nhất y = ax + b (b ≠ 0 ).",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Rèn luyện lĩ năng sử dụng hệ số góc của đường thẳng để nhận biết và giải thích sự cắt nhau hoặc song song của hai đường thẳng cho trước.",
@@ -646,11 +646,11 @@
           "knowledge": [
             {
               "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập các kĩ năng tính toán.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -681,7 +681,7 @@
             },
             {
               "name": "Tính xác suất bằng tỉ số giữa số kết quả thuận lợi cho biến cố và số kết quả có thể trong trường hợp các kết quả có thể là đồng khả năng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -694,15 +694,15 @@
             },
             {
               "name": "Tính xác suất thực nghiệm trong một số ví dụ có tình huống thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ước lượng xác suất của một biến cố bằng xác suất thực nghiệm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ứng dụng trong một số bài toán đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -711,19 +711,19 @@
           "knowledge": [
             {
               "name": "Ôn tập và củng cố kiến thức toàn chương:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Kết quả có thể và kết quả thuận lợi.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Cách tính xác suất của biến cố bằng tỉ số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Mỗi liên hệ giữa xác suất thực nghiệm với xác suất ứng dụng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -732,11 +732,11 @@
           "knowledge": [
             {
               "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập các kĩ năng tính toán.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -784,15 +784,15 @@
             },
             {
               "name": "+ Cạnh – cạnh – cạnh",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Cạnh – góc – cạnh",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Góc - góc",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -809,7 +809,7 @@
             },
             {
               "name": "Tính độ dài cạnh trong tam giác vuông bằng cách sử dụng định lí Pythagore.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải quyết một số vấn đề thực tiến gắn với việc vận dụng định lí Pythagore.",
@@ -865,11 +865,11 @@
           "knowledge": [
             {
               "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập các kĩ năng tính toán.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -883,19 +883,19 @@
           "knowledge": [
             {
               "name": "Mô tả đỉnh, cạnh bên, mặt bên, mặt đáy của hình chóp tam giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tạo lập hình chóp tam giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính diện tích xug quanh và thể tích của hình chóp tam giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình chóp tam giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -904,19 +904,19 @@
           "knowledge": [
             {
               "name": "Mô tả đỉnh, cạnh bên, mặt bên, mặt đáy của hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tạo lập hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính diện tích xug quanh và thể tích của hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -925,7 +925,7 @@
           "knowledge": [
             {
               "name": "Củng cố và rèn luyện các kĩ năng tính diện tích xung quanh, thể tích của hình chóp tam giác đều, hình chóp tứ giác đều.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -934,11 +934,11 @@
           "knowledge": [
             {
               "name": "Ôn tập, tổng kết toàn bộ nội dung kiến thức của cả chương.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập các kĩ năng tính toán.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -952,7 +952,7 @@
           "knowledge": [
             {
               "name": "Hiểu một vài ứng dụng của hàm số bậc nhất trong tài chính như cách xây dựng công thức của hàm chi phí và hàm khấu hao theo phương pháp khấu hao đường thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giải quyết được một số vấn đề thực tiễn đơn giản gắn với hàm số bậc nhất trong tài chính.",
@@ -965,11 +965,11 @@
           "knowledge": [
             {
               "name": "Ứng dụng Định lí Thalès để gián tiếp đo các chiều cao trong thực tiễn như ngọn cây, tòa nhà, tòa tháp,…",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ứng dụng định lí Pythagore và tam giác đồng dạng để gián tiếp đo khoảng cách giữa những điểm không tới được.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -991,11 +991,11 @@
             },
             {
               "name": "Ôn lại được cách tính xác suất thực nghiệm của một sự kiện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thấy được mối liên hệ giữa xác suất và xác suất thực nghiệm: khi số lần thực hiện thí nghiệm càng lớn thì xác suất thực nghiệm càng xấp xỉ tốt cho xác suất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1009,7 +1009,7 @@
           "knowledge": [
             {
               "name": "Củng cố toàn bộ kiến thức cả số học và hình học trong năm học.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng các kiến thức để xử lí các bài tập có liên quan.",

@@ -11,28 +11,29 @@
           "name": "Bài 1: Lịch Sử là gì?",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Lịch sử hiện thực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Lịch sử được con người nhận thức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Vai trò, ý nghĩa của tri thức lịch sử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Những nguồn sử liệu cơ bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Ý nghĩa và sự cần thiết của tư liệu trong quá trình tìm hiểu lịch sử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 6
             }
           ]
         },
@@ -40,16 +41,14 @@
           "name": "Bài 2: Thời gian trong lịch sử",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cách tính thời thời gian trong lịch sử theo dương lịch và âm lịch.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Cách tính thời gian theo Công lịch và những quy ước gọi thời gian theo chuẩn quốc tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         }
@@ -62,16 +61,14 @@
           "name": "Bài 3: Nguồn gốc loài người",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Sự xuất hiện của con người trên Trái đất - điểm bắt đầu của lịch sử loài người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Sự hiện diện của Người tối cổ ở Đông Nam Á và Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -79,20 +76,19 @@
           "name": "Bài 4: Xã hội nguyên thủy",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Các giai đoạn tiến triển của xã hội nguyên thuỷ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Đời sống vật chất và tinh thần của người nguyên thuỷ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Vai trò của lao động đối với quá trình phát triển của con người và xã hội loài người thời nguyên thuỷ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -100,20 +96,19 @@
           "name": "Bài 5: Sự chuyển biến từ xã hội nguyên thủy sang xã hội có giai cấp",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Quá trình phát hiện ra kim loại và vai trò của kim loại đối với sự chuyển biến từ xã hội nguyên thuỷ sang xã hội có giai cấp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Sự tan rã của xã hội nguyên thuỷ và sự hình thành xã hội có giai cấp trên thế giới và ở Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Sự phân hoá không triệt để của xã hội nguyên thuỷ ở phương Đông.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         }
@@ -126,20 +121,19 @@
           "name": "Bài 6: Ai Cập cổ đại",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Điều kiện tự nhiên của Ai Cập cổ đại.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Quá trình thành lập nhà nước Ai Cập cổ đại.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Những thành tựu văn hoá tiêu biểu của cư dân Ai Cập cổ đại.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -190,7 +184,7 @@
             },
             {
               "name": "Xây dựng được đường thời gian từ nhà Hán, Nam – Bắc triều đến nhà Tùy.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được những thành tựu chủ yếu của văn minh Trung Quốc trước thế kỉ VII.",
@@ -219,20 +213,19 @@
           "name": "Bài 11: La Mã cổ đại",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Điều kiện tự nhiên của La Mã cổ đại.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Tiến trình phát triển của nhà nước La Mã từ cộng hoà tới đế chế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Những thành tựu văn hoá tiêu biểu của La Mã thời kì này.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         }
@@ -245,20 +238,19 @@
           "name": "Bài 12: Các vương quốc Đông Nam Á trước thế kỉ X",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Vị trí địa lí của khu vực Đông Nam Á.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Sự ra đời của các vương quốc cổ ở Đông Nam Á trước thế kỉ VII.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Một số đặc điểm căn bản về quá trình hình thành và phát triển của các vương quốc phong kiến ở Đông Nam Á từ thế kỉ VII đến thế kỉ X.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -266,12 +258,9 @@
           "name": "Bài 13: Giao lưu thương mại và văn hóa ở Đông Nam Á",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Mối liên hệ giữa khu vực Đông Nam Á với thế giới bên ngoài từ đầu Công nguyên đến thế kỉ X.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -284,20 +273,19 @@
           "name": "Bài 14: Nhà nước Văn Lang - Âu Lạc",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Quá trình dựng nước và buổi đầu giữ nước của tổ tiên người Việt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Những nhà nước cổ đại đầu tiên của người Việt: nước Văn Lang và nước Âu Lạc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Những phong tục trong văn hoá Việt Nam hình thành từ thời Văn Lang - Âu Lạc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -305,16 +293,14 @@
           "name": "Bài 15: Đời sống của người Việt thời kì Văn Lang, Âu Lạc",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Đời sống vật chất, tinh thần của người Việt thời Văn Lang, Âu Lạc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Những đặc trưng văn hoá của người Việt hình thành từ thời Văn Lang, Âu Lạc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -322,16 +308,14 @@
           "name": "Bài 16: Chính sách cai trị của phong kiến phương Bắc và sự chuyển biến của Việt Nam thời kì Bắc thuộc",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Chính sách cai trị của các triểu đại phong kiến phương Bắc: tổ chức bộ máy cai trị, chính sách bóc lột về kinh tế và đồng hoá về văn hoá, xã hội.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Những chuyển biến về kinh tế, xã hội, văn hoá ở Việt Nam thời Bắc thuộc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -339,16 +323,14 @@
           "name": "Bài 17: Đấu tranh bảo tồn và phát triển văn hóa dân tộc thời Bắc thuộc",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cuộc đấu tranh chống đồng hoá, tiếp thu văn hoá bên ngoài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Bảo tồn bản sắc văn hoá của nhân dân Việt Nam diễn ra suốt thời Bắc thuộc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -356,12 +338,9 @@
           "name": "Bài 18: Các cuộc đấu tranh giành độc lập dân tộc trước thế kỉ X",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Những cuộc khởi nghĩa tiêu biểu trong công cuộc đấu tranh giành độc lập dân tộc của nhân dân ta trước thế kỉ X.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             }
           ]
         },
@@ -370,7 +349,7 @@
           "knowledge": [
             {
               "name": "Những sự kiện dẫn đến bước ngoặt trong công cuộc đấu tranh giành độc lập của dân tộc vào thế kỉ X.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -378,20 +357,19 @@
           "name": "Bài 20: Vương quốc Chăm Pa từ thế kỉ II đến thế kỉ X",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Lịch sử hình thành và phát triển của vương quốc cổ Chăm-pa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Những nét đặc sắc về kinh tế, xã hội của cư dân Chăm-pa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Một số thành tựu văn hoá của Chăm-pa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -399,20 +377,19 @@
           "name": "Bài 21: Vương quốc cổ Phù Nam",
           "knowledge": [
             {
-              "name": "Thông qua bài học, HS nắm được:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Quá trình hình thành, phát triển và suy vong của vương quốc Phù Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Những nét chính về tổ chức xã hội và kinh tế của Phù Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Một số thành tựu văn hoá của Phù Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         }

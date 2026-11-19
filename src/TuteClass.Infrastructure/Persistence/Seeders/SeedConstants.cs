@@ -5,7 +5,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.11.05.5";
+    public const string CurrentVersion = "2026.11.10.1";
 
     /// <summary>All Toán 9A demo students join before the first seeded session (Aug 2026).</summary>
     public static readonly DateTime ClassToan9DemoJoinedAtUtc =
@@ -257,6 +257,9 @@ public static class SeedConstants
         AssessmentDemoId("a10")
     ];
 
+    /// <summary>Tagged Toán 9 essay exam for taxonomy error analytics demos.</summary>
+    public static readonly Guid SeedTaxonomyEssayAssignmentId = AssessmentDemoId("essay-ch01");
+
     public static readonly Guid[] SeedStudentClassNoteIds =
     [
         AssessmentDemoId("note.minh-anh"),
@@ -268,7 +271,8 @@ public static class SeedConstants
     [
         SeedPublishedExamId,
         SeedEssayExamId,
-        ..SeedAssessmentDemoAssignmentIds
+        ..SeedAssessmentDemoAssignmentIds,
+        SeedTaxonomyEssayAssignmentId
     ];
 
     public static readonly Guid[] SeedAssignmentQuestionIds =

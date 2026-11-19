@@ -12,15 +12,15 @@
           "knowledge": [
             {
               "name": "+ Địa điểm diễn ra cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Những nét chung về nguyên nhân kết quả ý nghĩa tính chất của cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Đặc điểm chính của cách mạng tư sản Anh và chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mĩ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -119,52 +119,34 @@
           "name": "Bài 7: Khởi nghĩa nông dân ở đàng ngoài thế kỉ XVIII",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thực hiện bài học này sẽ góp phần hình thành và phát triển một số thành tố năng lực của học sinh như sau:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc SGK, quan sát tranh ảnh để tìm hiểu về các cuộc khởi nghĩa nông dân Đàng Ngoài thế kỉ XVIII",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để hoàn thành phiếu học tập",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất giải pháp và đánh giá các giải pháp của bạn",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực lịch sử",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Bước đầu rèn luyện các năng lực lịch sử: tìm hiểu LS; nhận thức và tư duy LS; vận dụng bài học lịch sử vào thực tiễn. Cụ thể:",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Đọc và chỉ ra được thông tin quan trọng trên lược đồ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 9
             },
             {
               "name": "Khai thác và sử dụng được thông tin của một số tư liệu lịch sử trong bài học dưới sự hướng dẫn của giáo viên.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             },
             {
               "name": "Nêu được một số nét chính (bối cảnh lịch sử, diễn biến, kết quả và ý nghĩa) của phong trào nông dân ở Đàng Ngoài thế kỉ XVIII.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "Nêu được tác động của phong trào nông dân ở Đàng Ngoài đối với xã hội Đại Việt thế kỉ XVIII.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 12
             }
           ]
         },
@@ -349,11 +331,11 @@
             },
             {
               "name": "Trình bày trên lược đồ những nét chính các cuộc khởi nghĩa tiêu biểu trong phong trào Cần vương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vẽ trục thời gian và trình bày diễn biến của cuộc khởi nghĩa nông dân Yên Thế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -393,16 +375,14 @@
           "name": "Chủ đề chung 1: Văn minh châu thổ sông Hồng và sông Cửu Long",
           "knowledge": [
             {
-              "name": "Sau chủ đề giúp học sinh:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được quá trình hình thành và phát triển châu thổ; mô tả được chế độ nước của các dòng sông chính.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Trình bày được quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         }
@@ -429,10 +409,6 @@
             {
               "name": "Sử dụng các công cụ học tập địa lí, lịch sử như: bản đồ, biểu đồ, hình ảnh để hình thành kiến thức về vị trí, phạm vi vùng biển và hải đảo Việt Nam.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Có ý thức bảo vệ môi trường biển đảo và bảo vệ chủ quyền của việt nam trên vùng biển đảo.",
-              "cognitiveLevel": null
             }
           ]
         }

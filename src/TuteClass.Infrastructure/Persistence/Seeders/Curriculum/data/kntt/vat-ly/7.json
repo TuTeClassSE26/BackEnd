@@ -16,7 +16,7 @@
             },
             {
               "name": "Tốc độ = Quãng đường đi được : Thời gian đi được quãng đường đó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Liệt kê được một số đơn vị đo tốc độ thường dùng.",
@@ -70,7 +70,7 @@
           "knowledge": [
             {
               "name": "Từ hình ảnh hoặc đồ thị xác định được biên độ và tần số sóng âm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được đơn vị của tần số là Hz.",
@@ -90,20 +90,19 @@
           "name": "Bài 14: Phản xạ âm, chống ô nhiễm tiếng ồn",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được khái niệm tiếng vang, âm phản xạ, vật phản xạ âm tốt, vật phản xạ âm kém.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Lấy được ví dụ về vật phản xạ âm tốt, vặt phản xạ âm kém.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Giải thích được một số hiện tượng đơn giản thường gặp trong thực tế về sóng âm; đề xuất được phương án đơn giản để hạn chế tiếng ồn ảnh hưởng đến sức khỏe.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             }
           ]
         }
@@ -155,7 +154,7 @@
             },
             {
               "name": "Dựng được ảnh của một vật qua gương phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Vận dụng định luật phản xạ ánh sáng trong một số trường hợp đơn giản.",

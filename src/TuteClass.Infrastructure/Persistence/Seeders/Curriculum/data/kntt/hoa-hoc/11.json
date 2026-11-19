@@ -12,27 +12,23 @@
           "knowledge": [
             {
               "name": "Trình bày được khái niệm phản ứng thuận nghịch và trạng thái cân bằng của phản ứng thuận nghịch.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 1
             },
             {
               "name": "Viết được hằng số cân bằng (K C ) của phản ứng thuận nghịch.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Thực hiện thí nghiệm nghiên cứu ảnh hưởng của nhiệt độ tới chuyển dịch cân bằng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "(1) Phản ứng: 2NO 2 ⇌ N 2 O 4",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "(2) Phản ứng thuỷ phân sodium acetate.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Vận dụng được nguyên lí chuyển dịch cân bằng Le Chatelier để giải thích ảnh hưởng của nhiệt độ, nồng độ, áp suất đến cân bằng hoá học.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             }
           ]
         },
@@ -96,15 +92,15 @@
             },
             {
               "name": "Trạng thái tự nhiên; cấu tạo nguyên tử, phân tử của nguyên tố nitrogen.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tính chất vật lý và tính chất hóa học của nitrogen.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ứng dụng của nitrogen trong thực tiễn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -163,7 +159,7 @@
             },
             {
               "name": "Trình bày dược tính oxi hoá, tính khử và ứng dụng của sulfur dioxide.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trình bày được sự hình thành sulfur dioxide do tác động của con người, tự nhiên, tác hại của sulfur dioxide và một số biện pháp làm giảm thiểu lượng sulfur dioxide thải vào không khí.",
@@ -209,7 +205,7 @@
             },
             {
               "name": "Vận dụng kiến thức đã học giải quyết các vấn đề liên quan phát sinh trong thực tiễn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -227,7 +223,7 @@
             },
             {
               "name": "Phân loại được hợp chất hữu cơ (hydrocarbon và dẫn xuất).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được khái niệm nhóm chức và một số loại nhóm chức cơ bản.",
@@ -248,7 +244,7 @@
             },
             {
               "name": "Thực hiện các thí nghiệm về chưng cất thường, chiết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được các phương pháp: chưng cất thường, chiết, kết tinh để tách biệt và tinh chế một số hợp chất hữu cơ trong cuộc sống.",
@@ -282,15 +278,15 @@
             },
             {
               "name": "Nội dung thuyết cấu tạo hóa học trong hóa học hữu cơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Khái niệm chất đồng đẳng và dãy đồng đẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Chất đồng đẳng, chất đồng phân dựa vào công thức cấu tạo cụ thể của các hợp chất hữu cơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được: Hiện tượng đồng phân trong hóa hữu cơ.",
@@ -341,7 +337,7 @@
             },
             {
               "name": "+ Khái niệm về alkane, nguồn alkane trong tự nhiên, công thức chung của alkane.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Quy tắc gọi tên theo danh pháp thay thế; áp dụng gọi được tên cho một số alkane (C1-C10) mạch không phân nhánh và một số alkane mạch nhánh chứa không quá 5 nguyên tử C.",
@@ -349,15 +345,15 @@
             },
             {
               "name": "+ Đặc điểm về liên kết hóa học trong phân tử alkane, hình dạng phân tử của methane, ethane; phản ứng thế, cracking, reforming, phản ứng oxi hóa hoàn toàn, phản ứng oxi hóa không hoàn toàn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Các ứng dụng của alkane trong thực tiễn và cách điều chế alkane trong công nghiệp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Một trong các nguyên nhân gây ô nhiễm không khí là các chất trong khí thải của các phương tiện giao thông.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu và giải thích được đặc điểm về tính chất vật lí của một số alkane.",
@@ -502,51 +498,58 @@
           "knowledge": [
             {
               "name": "Nêu được:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Khái niệm alcohol, công thức tổng quát của alcohol no, đơn chức, mạch hở.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Khái niệm về bậc của alcohol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Đặc điểm liên kết và hình dạng phân tử của methanol, ethanol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Trình bày được:",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Đặc điểm về tính chất vật lí của alcohol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "Tính chất hóa học của alcohol: phản ứng thế nguyên tử H của nhóm –OH ; phản ứng tạo thành alkene hoặc ether; phản ứng oxi hóa alcohol bậc 1, bậc 2 thành aldehyde, ketone bằng CuO; phản ứng cháy.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Ứng dụng của alcohol, tác hại của việc lạm dụng rượu bia và đồ uống có cồn.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phương pháp điều chế ethanol bằng phương pháp hydrate hóa ethylene, lên men tinh bột, điều chế glycerol từ propylene.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Giải thích được:",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 10
             },
             {
               "name": "Ảnh hưởng của liên kết hydrogen đến nhoieetj độ sôi và khả năng hòa tan trong nước của các alcohol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 11
             },
             {
               "name": "Các tính chất hóa học của ancohol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 12
             }
           ]
         },
@@ -580,7 +583,7 @@
           "knowledge": [
             {
               "name": "Củng cố khái niệm, danh pháp, tính chất hóa học và ứng dụng của dẫn xuất halogen, alcohol và phenol.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -598,7 +601,7 @@
             },
             {
               "name": "Gọi được danh pháp thay thế một số carbonyl (C 1 đến C 5 ) và tên thông thường một vài hợp chất carbonyl thường gặp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Mô tả được đặc điểm liên kết của nhóm chức carbonyl, hình dạng phân tử của methanal, ethanal.",
@@ -627,37 +630,40 @@
           "name": "Bài 24: Carboxylic acid",
           "knowledge": [
             {
-              "name": "Học sinh:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được khái niệm về carboxylic acid.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Viết được công thức cấu tạo và gọi tên một số acid theo danh pháp thay thế (C1–C5) và, một vài acid thường gặp theo tên thông thường.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Trình bày được đặc điểm cấu tạo và hình dạng phân tử acetic acid.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Nêu và giải thích được đặc điểm về tính chất vật lí (trạng thái, nhiệt độ sôi, tính tan) của carboxylic acid.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Trình bày được tính chất hoá học cơ bản của carboxylic acid: Thể hiện tính acid (phản ứng với chất chỉ thị; phản ứng với kim loại, oxide kim loại, base, muối) và phản ứng ester hoá.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "Thực hiện được thí nghiệm về phản ứng của acetic acid (hoặc citric acid) với quỳ tím, sodium carbonate (hoặc calcium carbonate), magnesium; điều chế ethyl acetate (hoặc quan sát qua video thí nghiệm); mô tả được các hiện tượng thí nghiệm và giải thích…",
               "requirement": "Thực hiện được thí nghiệm về phản ứng của acetic acid (hoặc citric acid) với quỳ tím, sodium carbonate (hoặc calcium carbonate), magnesium; điều chế ethyl acetate (hoặc quan sát qua video thí nghiệm); mô tả được các hiện tượng thí nghiệm và giải thích được tính chất hoá học của carboxylic acid.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Trình bày được ứng dụng của một số carboxylic acid thông dụng và phương pháp điều chế carboxylic acid (điều chế acetic acid bằng phương pháp lên men giấm và phản ứng oxi hoá alkane).",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 8
             }
           ]
         },

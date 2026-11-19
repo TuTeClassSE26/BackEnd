@@ -9,30 +9,15 @@
       "lessons": [
         {
           "name": "Unit 1 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 1 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 1 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 1 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 1 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 1 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -41,30 +26,15 @@
       "lessons": [
         {
           "name": "Unit 2 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 2 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 2 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 2 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 2 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 2 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -73,30 +43,15 @@
       "lessons": [
         {
           "name": "Unit 3 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 3 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 3 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 3 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 3 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 3 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -105,30 +60,15 @@
       "lessons": [
         {
           "name": "Unit 4 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 4 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 4 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 4 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 4 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 4 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -137,30 +77,15 @@
       "lessons": [
         {
           "name": "Unit 5 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 5 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 5 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 5 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 5 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 5 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -172,7 +97,7 @@
           "knowledge": [
             {
               "name": "Review 1",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -181,7 +106,7 @@
           "knowledge": [
             {
               "name": "Extension activities",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -192,30 +117,15 @@
       "lessons": [
         {
           "name": "Unit 6 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 6 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 6 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 6 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 6 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 6 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -224,30 +134,15 @@
       "lessons": [
         {
           "name": "Unit 7 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 7 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 7 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 7 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 7 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 7 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -256,30 +151,15 @@
       "lessons": [
         {
           "name": "Unit 8 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 8 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 8 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 8 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 8 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 8 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -288,30 +168,15 @@
       "lessons": [
         {
           "name": "Unit 9 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 9 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 9 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 9 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 9 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 9 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -320,30 +185,15 @@
       "lessons": [
         {
           "name": "Unit 10 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 10 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 10 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 10 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 10 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 10 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -355,7 +205,7 @@
           "knowledge": [
             {
               "name": "Review 2",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -364,7 +214,7 @@
           "knowledge": [
             {
               "name": "Extension activities",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -375,30 +225,15 @@
       "lessons": [
         {
           "name": "Unit 11 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 11 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 11 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 11 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 11 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 11 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -407,30 +242,15 @@
       "lessons": [
         {
           "name": "Unit 12 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 12 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 12 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 12 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 12 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 12 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -439,30 +259,15 @@
       "lessons": [
         {
           "name": "Unit 13 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 13 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 13 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 13 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 13 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 13 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -471,30 +276,15 @@
       "lessons": [
         {
           "name": "Unit 14 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 14 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 14 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 14 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 14 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 14 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -503,30 +293,15 @@
       "lessons": [
         {
           "name": "Unit 15 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 15 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 15 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 15 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 15 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 15 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -538,7 +313,7 @@
           "knowledge": [
             {
               "name": "Review 3",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -547,7 +322,7 @@
           "knowledge": [
             {
               "name": "Extension activities",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -558,30 +333,15 @@
       "lessons": [
         {
           "name": "Unit 16 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 16 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 16 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 16 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 16 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 16 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -590,30 +350,15 @@
       "lessons": [
         {
           "name": "Unit 17 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 17 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 17 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 17 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 17 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 17 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -622,30 +367,15 @@
       "lessons": [
         {
           "name": "Unit 18 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 18 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 18 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 18 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 18 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 18 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -654,30 +384,15 @@
       "lessons": [
         {
           "name": "Unit 19 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 19 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 19 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 19 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 19 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 19 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -686,30 +401,15 @@
       "lessons": [
         {
           "name": "Unit 20 Lesson 1",
-          "knowledge": [
-            {
-              "name": "Unit 20 Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 20 Lesson 2",
-          "knowledge": [
-            {
-              "name": "Unit 20 Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Unit 20 Lesson 3",
-          "knowledge": [
-            {
-              "name": "Unit 20 Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -721,7 +421,7 @@
           "knowledge": [
             {
               "name": "Review 4",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -730,7 +430,7 @@
           "knowledge": [
             {
               "name": "Extension activities",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

@@ -273,16 +273,30 @@ public sealed class StudentAnalyticsCalculator
     private static ErrorSignalSummary SummarizeErrorSignals(IReadOnlyList<EssayStepSignal> signals)
     {
         var total = signals.Count;
-        var verified = signals.Where(s => s.IsVerified).ToList();
+        // Prefer per-error taxonomy verificationStatus; IsVerified already set only for TEACHER_* roots.
+        var verified = signals
+            .Where(s => s.IsVerified
+                && (string.IsNullOrWhiteSpace(s.VerificationStatus)
+                    || s.VerificationStatus is "TEACHER_VERIFIED" or "TEACHER_CORRECTED" or "VERIFIED"))
+            .Where(s => string.IsNullOrWhiteSpace(s.RootErrorId))
+            .GroupBy(s => s.ErrorId ?? $"{s.AttemptId}:{s.StepName}:{s.ErrorCode}:{s.Category}")
+            .Select(g => g.First())
+            .ToList();
         var observed = signals
-            .Where(s => s.AiSuggestedErrorKind != null)
-            .GroupBy(s => s.AiSuggestedErrorKind!)
+            .Where(s => s.Category != null || s.AiSuggestedErrorKind != null)
+            .GroupBy(s => s.Category ?? s.AiSuggestedErrorKind!)
             .OrderByDescending(g => g.Count())
             .Take(3)
             .Select(g => g.Key)
             .ToList();
         var verifiedKinds = verified
-            .GroupBy(s => s.AiSuggestedErrorKind ?? "UNKNOWN")
+            .GroupBy(s => s.Category ?? s.AiSuggestedErrorKind ?? "UNKNOWN")
+            .OrderByDescending(g => g.Count())
+            .Select(g => g.Key)
+            .ToList();
+        var verifiedCodes = verified
+            .Where(s => !string.IsNullOrWhiteSpace(s.ErrorCode))
+            .GroupBy(s => s.ErrorCode!)
             .OrderByDescending(g => g.Count())
             .Select(g => g.Key)
             .ToList();
@@ -292,7 +306,8 @@ public sealed class StudentAnalyticsCalculator
             VerifiedErrorCount: verified.Count,
             TopObservedErrorKinds: observed,
             VerifiedErrorKinds: verifiedKinds,
-            HasSufficientEvidence: verified.Count >= 2);
+            HasSufficientEvidence: verified.Count >= 2,
+            VerifiedErrorCodes: verifiedCodes);
     }
 
     private static AttendanceMetric ComputeAttendance(IReadOnlyList<NormalizedAttendance> attendance)

@@ -27,7 +27,9 @@ public sealed record SubmissionAiEvaluationResultDto(
 public sealed record ConfirmGradeAnswerInput(
     decimal FinalScore,
     string? FeedbackComment,
-    string? GradedBy);
+    string? GradedBy,
+    bool ConfirmErrorClassifications = false,
+    string? AiFeedbackJson = null);
 
 public sealed record BatchClassAiGradingResultDto(
     Guid AssignmentId,

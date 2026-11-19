@@ -63,7 +63,7 @@
             },
             {
               "name": "Nhân, chia hai lũy thừa cùng có số và số mũ tự nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -89,11 +89,11 @@
             },
             {
               "name": "+ Tính chia hết của một tổng .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hiểu và biết cách sử dụng các kí hiệu ⋮” , “ ⋮ ̸ ”",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -190,15 +190,15 @@
           "knowledge": [
             {
               "name": "HS củng cố, rèn luyện kĩ năng:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Biểu diễn tập hợp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Thực hiện phép toán cộng, trừ, nhân, chia và lũy thừa với số mũ tự nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Vận dụng tính chất chia hết của một tổng.",
@@ -210,7 +210,7 @@
             },
             {
               "name": "+ Tìm các ước và bội.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Phân tích một số tự nhiên nhỏ thành tích các thừa số nguyên tố theo sơ đồ cây và sơ đồ cột.",
@@ -222,7 +222,7 @@
             },
             {
               "name": "+ Tìm ƯC, BC thông qua ƯCLN, BCNN.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -309,23 +309,23 @@
           "knowledge": [
             {
               "name": "HS củng cố, rèn luyện kĩ năng:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Biểu diễn tập hợp số nguyên, so sánh số nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Thực hiện phép toán cộng, trừ, nhân, chia số nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Các tính chất của phép cộng và phép nhân số nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Khái niệm và cách tìm ước, bội của một số nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -339,12 +339,12 @@
           "knowledge": [
             {
               "name": "Nhận được tam giác đều, hình vuông, lục giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Mô tả một số yếu tố cơ bản( cạnh, góc, đường chéo) của tam giác đều ( ba cạnh bằng nhau, ba góc bằng nhau); hình vuông( bốn cạnh bằng nhau, mỗi góc là góc vuông, hai đường chéo bằng nhau); lục giác đều 9 sáu cạnh bằng nhau, sáu góc bằng nahu, ba đường…",
               "requirement": "Mô tả một số yếu tố cơ bản( cạnh, góc, đường chéo) của tam giác đều ( ba cạnh bằng nhau, ba góc bằng nhau); hình vuông( bốn cạnh bằng nhau, mỗi góc là góc vuông, hai đường chéo bằng nhau); lục giác đều 9 sáu cạnh bằng nhau, sáu góc bằng nahu, ba đường chéo chính bằng nhau).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -353,11 +353,11 @@
           "knowledge": [
             {
               "name": "Nhận dạng các hình trong bài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Mô tả một số yếu tố cơ bản (cạnh, góc, đường chéo) của chữ nhật, hình thoi, hình bình hành, hình thang cân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -366,7 +366,7 @@
           "knowledge": [
             {
               "name": "Hiểu và ghi nhớ được công thức tính chu vi, diện tích của một số hình đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -388,11 +388,7 @@
           "knowledge": [
             {
               "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -431,7 +427,7 @@
             },
             {
               "name": "Đọc và mô tả dữ liệu ở dạng bảng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -440,11 +436,11 @@
           "knowledge": [
             {
               "name": "Đọc và mô tả thành thạo các dữ liệu trên biểu đồ tranh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận ra một số vấn đề đơn giản xuất hiện từ các số liệu trong biểu đồ tranh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -453,7 +449,7 @@
           "knowledge": [
             {
               "name": "Đọc và mô tả thành thạo các dữ liệu trên biểu đồ cột và biểu đồ cột kép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu được mối liên hệ giữa biểu đồ cột và biểu đồ cột kép.",
@@ -470,11 +466,11 @@
           "knowledge": [
             {
               "name": "Tìm hiểu về biến đổi thời tiết của địa phương trong tuần.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tìm hiểu về biến đổi dân số của Hà Nội trong 5 năm gần đây.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -483,7 +479,7 @@
           "knowledge": [
             {
               "name": "Củng cố kiến thức các bài học trong chương.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -579,7 +575,7 @@
           "knowledge": [
             {
               "name": "Biến đổi hỗn số ra phân số và ngược lại",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được các bước so sánh và tính toán với hỗn số",
@@ -596,11 +592,11 @@
           "knowledge": [
             {
               "name": "Ôn tập kiến thức chương 5",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hoàn thành các bài tập cuối chương 5",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -699,11 +695,11 @@
           "knowledge": [
             {
               "name": "Ôn tập kiến thức chương 6",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hoàn thành bài tập cuối chương",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -756,11 +752,11 @@
           "knowledge": [
             {
               "name": "Ôn lại kiến thức chương 7",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hoàn thiện bài tập cuối chương",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -773,20 +769,19 @@
           "name": "Bài 1: Điểm. Đường thẳng",
           "knowledge": [
             {
-              "name": "Sau khi kết thúc bài học, HS cần:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Vẽ và kí hiệu được điểm và đường thẳng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Nói được một điểm thuộc hay không một đường thẳng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Tìm được một số hình ảnh của điểm và đường thẳng trong thực tế",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -794,24 +789,24 @@
           "name": "Bài 2: Ba điểm thẳng hàng. Ba điểm không thẳng hàng",
           "knowledge": [
             {
-              "name": "Sau khi kết thúc bài học, học sinh cần:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Kể ra được các bộ ba điểm thẳng hàng, không thẳng hàng trong hình vẽ cho trước",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nêu được vị trí của các điểm tromg bộ ba điểm thẳng hàng",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Vẽ được các bộ ba điểm thẳng hàng hoặc không thẳng hàng",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Tìm được một số hình ảnh của các bộ ba điểm thẳng hàng (không thẳng hàng) trong thực tế",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -819,20 +814,19 @@
           "name": "Bài 3: Hai đường thẳng cắt nhau, song song. Tia",
           "knowledge": [
             {
-              "name": "Sau khi kết thúc bài học, HS cần đạt được những yêu cầu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Liệt kê được hai trường hợp về quan hệ giữa hai đường thẳng: cắt nhau, song song",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Tìm được các đường thẳng cắt nhau, sonh song với nhau trong một số hình vẽ",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "+ Nêu được khái niệm và vẽ được tia",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -840,24 +834,24 @@
           "name": "Bài 4: Đoạn thẳng. Độ dài đoạn thẳng",
           "knowledge": [
             {
-              "name": "Sau khi kết thúc bài học, HS cần:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Mô tả được định nghĩa đoạn thẳng",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Thực hiện được các thao tác đo và so sánh độ dài các đoạn thẳng",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Đo được độ dài đoạn thẳng và biết cách sử dụng các loại thước khác nhau",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Nêu được một số ứng dụng thực tiễn của độ dài đoạn thẳng",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             }
           ]
         },
@@ -865,20 +859,19 @@
           "name": "Bài 5: Trung điểm của đoạn thẳng",
           "knowledge": [
             {
-              "name": "Sau khi kết thúc bài học, HS cần:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Nêu được thế nào là trung điểm của đoạn thẳng",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Nêu được các cách vẽ trung điểm của đoạn thẳng",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "+ Kể được một số ứng dụng thực tiễn trung điểm của đoạn thẳng",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -887,7 +880,7 @@
           "knowledge": [
             {
               "name": "Thấy được góc xuất hiện ở nhiều nơi trong cuộc sống",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Mô tả được góc, cạnh, đỉnh của góc và góc bẹt",
@@ -899,7 +892,7 @@
             },
             {
               "name": "Xác đingh được điểm trong của góc",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -941,7 +934,7 @@
             },
             {
               "name": "Kết nối các kiến thức trong chương",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng tổng hợp các kiến thức, kĩ năng để giải quyết các bài tập toán và các tình huống thực tiễn",
@@ -963,7 +956,7 @@
             },
             {
               "name": "Kiểm đếm được số lần lặp lại của một số sự kiện khi thực hiện phép thử nghiệm nhiều lần",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -972,7 +965,7 @@
           "knowledge": [
             {
               "name": "Dùng bảng kiểm đếm ghi lại kết quả của phép thử đơn giản",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu và tính được xác suất theo thực nghiệm",
@@ -985,11 +978,11 @@
           "knowledge": [
             {
               "name": "Ôn tập lại kiến thức chương 9",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hoàn thành bài tập sgk",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

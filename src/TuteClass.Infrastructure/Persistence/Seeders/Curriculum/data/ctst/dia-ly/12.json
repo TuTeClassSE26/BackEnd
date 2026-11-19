@@ -264,7 +264,7 @@
           "knowledge": [
             {
               "name": "Khái quát được vai trò của nông nghiệp, lâm nghiệp, thuỷ sản trong quá trình công nghiệp hoá, hiện đại hoá đất nước và xây dựng nông thôn mới.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vẽ được biểu đồ, nhận xét, giải thích về tình hình phát triển và chuyển dịch cơ cấu ngành của các ngành nông nghiệp, lâm nghiệp và thuỷ sản.",
@@ -317,7 +317,7 @@
           "knowledge": [
             {
               "name": "Khái quát được vai trò của ngành dịch vụ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân tích được các nhân tố ảnh hưởng của các ngành dịch vụ.",

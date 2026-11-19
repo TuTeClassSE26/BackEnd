@@ -110,7 +110,7 @@
             },
             {
               "name": "+ Tạo được tệp trình chiếu đơn giản bằng tiếng Việt có chữ hoa, chữ thường và có ảnh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -119,11 +119,11 @@
           "knowledge": [
             {
               "name": "+ Định dạng được các kiểu chữ, màu chữ, cỡ chữ cho văn bản trên trang chiếu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Tạo được tệp trình chiếu có sử dụng công cụ gạch đầu dòng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -145,11 +145,11 @@
             },
             {
               "name": "+ Soạn thảo được văn bản tiếng Việt có chữ hoa, có dấu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Chỉnh sửa văn bản với các thao tác chọn, xoá.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -158,15 +158,15 @@
           "knowledge": [
             {
               "name": "+ Mở được tệp có sẵn, lưu được tệp với tên khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "+ Chỉnh sửa được văn bản với các thao tác sao chép, di chuyển một phần văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Đưa được hình ảnh vào văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -192,7 +192,7 @@
             },
             {
               "name": "+ Nhận thấy được phần mềm có thể giúp tập gõ đúng cách, có thể chọn được bài tập phù hợp bằng hệ thống bảng chọn và các thông báo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -206,7 +206,7 @@
           "knowledge": [
             {
               "name": "+ Nhận ra được chương trình máy tính qua các trò chơi.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -233,7 +233,7 @@
           "knowledge": [
             {
               "name": "+ Tạo được chương trình đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

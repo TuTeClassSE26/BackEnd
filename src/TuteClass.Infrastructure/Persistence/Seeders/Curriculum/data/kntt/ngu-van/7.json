@@ -11,28 +11,29 @@
           "name": "Tri thức ngữ văn trang 10",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được ấn tượng chung về văn bản và những trải nghiệm giúp bạn thân hiểu thêm văn bản.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhận biết được các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật và tính cách nhân vật trong truyện.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Hiểu được tác dụng của việc dùng cụm từ để mở rộng thành phần chính và mở rộng trạng ngữ trong câu.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Biết tóm tắt một văn bản theo những yêu cầu khác nhau về độ dài.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Trình bày được ý kiến về một vấn đề đời sống, tóm tắt được các ý chính do người khác trình bày.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 6
             }
           ]
         },
@@ -40,52 +41,39 @@
           "name": "Bầy chim chìa vôi",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1].",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc xem video bài giảng, đọc tài liệu và hoàn thiện phiếu học tập của giáo viên giao cho trước khi tới lớp [2].",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và tư duy sáng tạo trong thực hành tiếng Việt [3].",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Năng lực đặc thù",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Nhận biết được tri thức Ngữ văn (đề tài và chi tiết, tính cách nhân vật, văn bản tóm tắt, mở rộng thành phần chính và trạng ngữ của câu bằng cụm từ) [4].",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Nêu được ấn tượng chung về nhà văn Nguyễn Quang Thiều và văn bản “Bầy chim chìa vôi” [5].",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
               "name": "Tóm tắt văn bản một cách ngắn gọn [6].",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 9
             },
             {
               "name": "Nhận biết được các chi tiết tiêu biểu trong văn bản “Bầy chim chìa vôi” [7].",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 10
             },
             {
               "name": "Nhận biết và phân tích được các chi tiết nói về nhân vật cũng như tính cách của nhân vật Mên và Mon trong văn bản “Bầy chim chìa vôi” [8].",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "Viết được đoạn văn kể lại sự việc bằng ngôi kể thứ nhất (đóng vai nhân vật trong tác phẩm) [9].",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         },
@@ -93,52 +81,39 @@
           "name": "Thực hành tiếng Việt trang 17",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm [1].",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc xem video bài giảng, đọc tài liệu và hoàn thiện phiếu học tập của giáo viên giao cho trước khi tới lớp [2].",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và tư duy sáng tạo trong thực hành tiếng Việt [3].",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Năng lực đặc thù",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Nhận biết được tri thức Ngữ văn (đề tài và chi tiết, tính cách nhân vật, văn bản tóm tắt, mở rộng thành phần chính và trạng ngữ của câu bằng cụm từ) [4].",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Nêu được ấn tượng chung về nhà văn Nguyễn Quang Thiều và văn bản “Bầy chim chìa vôi” [5].",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
               "name": "Tóm tắt văn bản một cách ngắn gọn [6].",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 9
             },
             {
               "name": "Nhận biết được các chi tiết tiêu biểu trong văn bản “Bầy chim chìa vôi” [7].",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 10
             },
             {
               "name": "Nhận biết và phân tích được các chi tiết nói về nhân vật cũng như tính cách của nhân vật Mên và Mon trong văn bản “Bầy chim chìa vôi” [8].",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "Viết được đoạn văn kể lại sự việc bằng ngôi kể thứ nhất (đóng vai nhân vật trong tác phẩm) [9].",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         },
@@ -146,40 +121,29 @@
           "name": "Đi lấy mật",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được những đặc điểm cơ bản của thể loạitiểu thuyết qua đoạn trích. Nhận biết được các sự việc chính, nhân vật chính trong văn bản",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS phân tích được cảnh sắc thiên nhiên rừng U Minh. Đặc điểm tính cách nhân vật con người Nam bộ được tác giả thể hiện trong văn bản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "HS nhận xét được một số yếu tố về (ngôn ngữ, phong cảnh, tính cách con người, nếp sống sinh hoạt) trong văn bản",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Hướng học sinh trở thành người đọc độc lập với các năng lực giải quyết vấn đề, tự quản bản thân, năng lực giao tiếp, trình bày, thuyết trình, tương tác, hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực văn học: nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, sự kiện trong văn bản",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ: Hiểu ý kiến các bạn, nắm bắt được thông tin từ phần giới thiệu bài",
-              "cognitiveLevel": null
+              "name": "Nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, sự kiện trong văn bản",
+              "cognitiveLevel": "Recognize",
+              "index": 8
             }
           ]
         },
@@ -187,32 +151,24 @@
           "name": "Thực hành tiếng Việt trang 24",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết và phân tích được thành phần chính trong câu;",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Vận dụng làm các dạng bài tập về mở rộng thành phần chính của câu bằng cụm từ",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng biệt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nhận diện và phân tích thành phần chính trong câu",
-              "cognitiveLevel": null
+              "name": "Nhận diện và phân tích thành phần chính trong câu",
+              "cognitiveLevel": "Recognize",
+              "index": 7
             }
           ]
         },
@@ -220,40 +176,29 @@
           "name": "Ngàn sao làm việc",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được những đặc điểm cơ bản của thể loạithơ năm chữ",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS phân tích được khung cảnh làng quê lúc trời chuyển tối và khung cảnh bầu trời đêm qua cái nhìn của nhân vật tôi.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "HS nhận xét được một số yếu tố về (ngôn ngữ, giọng điệu, hình ảnh thơ) trong văn bản.",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Hướng học sinh trở thành người đọc độc lập với các năng lực giải quyết vấn đề, tự quản bản thân, năng lực giao tiếp, trình bày, thuyết trình, tương tác, hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực văn học: nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, hình ảnh, giọng điệu trong văn bản",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ: Hiểu ý kiến các bạn, nắm bắt được thông tin từ phần giới thiệu bài",
-              "cognitiveLevel": null
+              "name": "Nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, hình ảnh, giọng điệu trong văn bản",
+              "cognitiveLevel": "Recognize",
+              "index": 8
             }
           ]
         },
@@ -261,52 +206,24 @@
           "name": "Tóm tắt văn bản theo những yêu cầu khác nhau về độ dài",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS viết được bài văn tóm tắt theo những yêu cầu khác nhau về độ dài",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "HS rèn luyện và phát triển kỹ năng viết bài văn tóm tắt.",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến đề bài ;",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân ;",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận;",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực viết, tạo lập văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Ý thức tự giác, tích cực trong học tập.",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến đề bài",
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         },
@@ -314,40 +231,19 @@
           "name": "Trao đổi về một vấn đề mà em quan tâm",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết cách trình bày ý kiến, trao đổi về một vấn đề mà mình quan tâm sao cho hấp dẫn và thuyết phục, biết lắng nghe các ý kiến nhận xét, phản hồi từ phía người nghe;",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Biết chú ý lắng nghe để nắm đầy đủ, chính xác các ý tưởng của người nói; tham gia trao đổi tích cực về vấn đề được trình bày.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân .",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Ý thức tự giác, tích cực trong học tập.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             }
           ]
         },
@@ -355,28 +251,14 @@
           "name": "Củng cố, mở rộng trang 32",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Chủ đề bầu trời tuổi thơ",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "HS nêu được nội dung cơ bản của văn bản đọc; trình bày được một số yếu tố đặc trưng của văn bản truyện",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             }
           ]
         },
@@ -384,28 +266,14 @@
           "name": "Thực hành đọc: Ngôi nhà trên cây trang 33, 34, 35, 36, 37",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Chủ đề bầu trời tuổi thơ",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "HS nêu được nội dung cơ bản của văn bản đọc; trình bày được một số yếu tố đặc trưng của văn bản truyện",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             }
           ]
         }
@@ -418,52 +286,49 @@
           "name": "Tri thức ngữ văn trang 39",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết chủ đề của bài học",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trình bày được các khái niệm, cách ngắt nhịp, cách gieo vần, đặc điểm thơ bốn chữ",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Vận dụng để phân tích một bài thơ bốn, năm chữ",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Nhận biết và nhận xét được nét độc đáo của bài thơ 4 chữ và 5 chữ thể hiện qua từ ngữ, hình ảnh, vần, nhịp, biên pháp tu từ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Nhận biết được biện pháp tu từ nói giảm, nói tránh và hiểu được tác dụng của việc sử dụng biện pháp tu từ này.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "Bước đầu biết làm một bài thơ 4 chữ hoặc 5 chữ: viết được đoạn văn ghi lại cảm xúc sau khi đọc một bài thơ 4 chữ, năm chữ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Trình bày được ý kiến về một vấn đề đời sống, biết trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt.",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 8
             },
             {
               "name": "Hướng học sinh trở thành người đọc độc lập với các năng lực giải quyết vấn đề, tự quản bản thân, năng lực giao tiếp, trình bày, thuyết trình, tương tác, hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 10
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực văn học: nhận biết xác định thể thơ, biết cách phân tích thơ bốn năm chữ",
-              "cognitiveLevel": null
+              "name": "Nhận biết xác định thể thơ, biết cách phân tích thơ bốn năm chữ",
+              "cognitiveLevel": "Recognize",
+              "index": 12
             }
           ]
         },
@@ -471,40 +336,29 @@
           "name": "Đồng dao mùa xuân",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được ngôn ngữ, hình ảnh, giọng điệu thơ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS phân tích được hình ảnh người lính xuất hiện trong bài thơ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "HS nhận xét được nội dung, ý nghĩa của bài thơ. Hiểu được cách thể hiện tư tưởng, tình cảm của tác giả trong tác phẩm.",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Hướng học sinh trở thành người đọc độc lập với các năng lực giải quyết vấn đề, tự quản bản thân, năng lực giao tiếp, trình bày, thuyết trình, tương tác, hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực văn học: nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, hình ảnh, giọng điệu thơ.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ: Hiểu ý kiến các bạn, nắm bắt được thông tin từ phần giới thiệu bài.",
-              "cognitiveLevel": null
+              "name": "Nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, hình ảnh, giọng điệu thơ",
+              "cognitiveLevel": "Recognize",
+              "index": 8
             }
           ]
         },
@@ -512,32 +366,24 @@
           "name": "Thực hành tiếng Việt trang 42",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết và phân tích giá trị của biện pháp tu từ nói giảm nói tránh",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Vận dụng giải quyết các bài tập tiếng việt, rèn luyện kỹ năng giao tiếp trong ngữ cảnh cụ thể.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng biệt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nhận diện và phân tích được giá trị, cách sử dụng của biện pháp tu từ nói giảm nói tránh",
-              "cognitiveLevel": null
+              "name": "Nhận diện và phân tích được giá trị, cách sử dụng của biện pháp tu từ nói giảm nói tránh",
+              "cognitiveLevel": "Recognize",
+              "index": 7
             }
           ]
         },
@@ -545,52 +391,34 @@
           "name": "Gặp lá cơm nếp",
           "knowledge": [
             {
-              "name": "1. Yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác trong làm việc nhóm và trình bày sản phẩm nhóm",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển khả năng tự chủ, tự học qua việc xem video bài giảng, đọc tài liệu và hoàn thiện phiếu học tập của giáo viên giao cho trước khi tới lớp",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và tư duy sáng tạo trong hoạt động luyện tập",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Năng lực đặc thù",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Đọc diễn cảm bài thơ “ Gặp lá cơm nếp ” [1]",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 8
             },
             {
               "name": "Nhận biết và nhận xét được nét độc đáo của bài thơ bốn chữ và năm chữ thể hiện qua từ ngữ, hình ảnh, vần nhịp, biện pháp tu từ. [2]",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 9
             },
             {
               "name": "Nêu được ấn tượng chung về nhà văn Thanh Thảo và văn bản “ Gặp lá cơm nếp ” [3]",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 10
             },
             {
               "name": "Nhận biết được biện pháp nghệ thuật và tác dụng của biện pháp nghệ thuật trong văn bản “ Gặp lá cơm nếp ” [4]",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             },
             {
               "name": "Phân tích, suy luận được những nội dung ý nghĩa của bài thơ: Tình cảm gia đình gắn với tình yêu quê hương, đất nước. [5]",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         },
@@ -598,36 +426,24 @@
           "name": "Trở gió",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được những đặc điểm cơ bản của thể loại tạp văn",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS phân tích hình ảnh gió chướng và tình cảm, cảm xúc của nhân vật tôi khi gió chướng về",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Hướng học sinh trở thành người đọc độc lập với các năng lực giải quyết vấn đề, tự quản bản thân, năng lực giao tiếp, trình bày, thuyết trình, tương tác, hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực văn học: nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, hình ảnh, giọng điệu trong văn bản",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ: Hiểu ý kiến các bạn, nắm bắt được thông tin từ phần giới thiệu bài",
-              "cognitiveLevel": null
+              "name": "Nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, hình ảnh, giọng điệu trong văn bản",
+              "cognitiveLevel": "Recognize",
+              "index": 7
             }
           ]
         },
@@ -635,32 +451,24 @@
           "name": "Thực hành tiếng Việt trang 47",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết và phân tích giá trị của biện pháp tu từ: điệp từ, điệp ngữ, nhân hóa, so sánh",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Vận dụng giải quyết các bài tập tiếng việt, làm văn và phân tích giá trị biện pháp tu từ trong một văn cụ thể.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng biệt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nhận diện và phân tích được giá trị, cách sử dụng của biện pháp tu từ nói giảm nói tránh",
-              "cognitiveLevel": null
+              "name": "Nhận diện và phân tích được giá trị, cách sử dụng của biện pháp tu từ nói giảm nói tránh",
+              "cognitiveLevel": "Recognize",
+              "index": 7
             }
           ]
         },
@@ -668,52 +476,24 @@
           "name": "Tập làm một bài thơ bốn chữ hoặc năm chữ",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS biết làm một bài thơ bốn chữ, năm chữ theo đúng đặc trưng thể của thể thơ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS rèn luyện và phát triển kỹ năng viết đoạn văn thể hiện cảm xúc về một bài thơ.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến đề bài ;",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân ;",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận;",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực viết, tạo lập văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Ý thức tự giác, tích cực trong học tập.",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến đề bài",
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         },
@@ -730,40 +510,19 @@
           "name": "Trình bày suy nghĩ về một vấn đề đời sống (được gợi ra từ tác phẩm văn học đã đọc)",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết cách trình bày ý kiến, suy nghĩ về một vấn đề đời sống được gợi ra từ một tác phẩm văn học sao cho hấp dẫn và thuyết phục, biết lắng nghe các ý kiến nhận xét, phản hồi từ phía người nghe;",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Biết chú ý lắng nghe để nắm đầy đủ, chính xác các ý tưởng của người nói; tham gia trao đổi tích cực về vấn đề được trình bày.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân .",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Ý thức tự giác, tích cực trong học tập.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             }
           ]
         },
@@ -771,24 +530,14 @@
           "name": "Củng cố, mở rộng trang 55",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "HS nêu đực nội dung cơ bản của văn bản đọc; trình bày được một số yếu tố đặc trưng của văn bản nghị luận và VB thông tin được thể hiện qua VB. Trong bài 8. Khác biệt và gần gũi và bài 9. Trái Đất – ngôi nhà chung.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             }
           ]
         },
@@ -810,48 +559,39 @@
           "name": "Tri thức ngữ văn trang 58",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết chủ đề của bài học",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhận biết được tính cách nhân vật. Nhận biết và nêu được tác dụng của việc thay đổi kiểu người kể chuyện trong một truyện kể.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Nhận biết đặc điểm của số từ, phó từ và hiểu được chức năng của các từ loại này để sử dụng đúng và hiệu quả.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Bước đầu viết được bài văn phân tích đặc điểm nhân vật trong một tác phẩm văn học.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Trình bày được ý kiến về một vấn đề đời sống, biết trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt.",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "Hướng học sinh trở thành người đọc độc lập với các năng lực giải quyết vấn đề, tự quản bản thân, năng lực giao tiếp, trình bày, thuyết trình, tương tác, hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực văn học: nhận biết được tính cách nhân vật. Nhận biết và nêu được tác dụng của việc thay đổi kiểu người kể chuyện trong một truyện kể.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ: nhận biết đặc điểm của số từ, phó từ và hiểu được chức năng của các từ loại này để sử dụng đúng và hiệu quả.",
-              "cognitiveLevel": null
+              "name": "Nhận biết được tính cách nhân vật. Nhận biết và nêu được tác dụng của việc thay đổi kiểu người kể chuyện trong một truyện kể",
+              "cognitiveLevel": "Recognize",
+              "index": 10
             }
           ]
         },
@@ -859,44 +599,34 @@
           "name": "Vừa nhắm mắt vừa mở cửa sổ",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết được tính cách nhân vật. Biết cách nhận xét đánh giá nhân vật trong tác phẩm truyện",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhận biết được chủ đề của văn bản.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Tóm tắt được văn bản một cách ngắn gọn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Phân tích được hình tượng nhân vật tôi và nhân vật người bố",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Hướng học sinh trở thành người đọc độc lập với các năng lực giải quyết vấn đề, tự quản bản thân, năng lực giao tiếp, trình bày, thuyết trình, tương tác, hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực văn học: nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, tính cách nhân vật",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ: Hiểu ý kiến các bạn, nắm bắt được thông tin từ phần giới thiệu bài",
-              "cognitiveLevel": null
+              "name": "Nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, tính cách nhân vật",
+              "cognitiveLevel": "Recognize",
+              "index": 9
             }
           ]
         },
@@ -904,28 +634,19 @@
           "name": "Thực hành tiếng Việt trang 64",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được đặc điểm của số từ và hiểu được chức năng của số từ để sử dụng đúng và hiệu quả trong các hoạt động đọc, viết, nói và nghe.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
-              "name": "b. Năng lực riêng biệt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nhận diện và sử dụng hợp lí từ ngữ tiếng Việt.",
-              "cognitiveLevel": null
+              "name": "Nhận diện và sử dụng hợp lí từ ngữ tiếng Việt",
+              "cognitiveLevel": "Recognize",
+              "index": 6
             }
           ]
         },
@@ -933,37 +654,25 @@
           "name": "Người thầy đầu tiên",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cảm nhận được tình yêu thương của thầy Đuy-sen dành cho học trò và lòng biết ơn của An-tư-nai đối với người thầy đầu tiên. Từ đó, biết trân trọng những tình cảm tốt đẹp mà mình được đón nhận.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Nhận biết đuợc sự thay đổi người kể chuyện trong đoạn trích và bước đầu cảm nhận được tác dụng của sự thay đổi đó; biết khái quát đặc điểm tính cách nhân vật thầy Đuy-sen qua các chi tiết miêu tả ngoại hình, lời nói, cử chỉ, hành động, qua lời kể và cả…",
               "requirement": "Nhận biết đuợc sự thay đổi người kể chuyện trong đoạn trích và bước đầu cảm nhận được tác dụng của sự thay đổi đó; biết khái quát đặc điểm tính cách nhân vật thầy Đuy-sen qua các chi tiết miêu tả ngoại hình, lời nói, cử chỉ, hành động, qua lời kể và cảm xúc, suy nghĩ của nhân vật An- tư-nai, của nhân vật người hoạ sĩ.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Hướng học sinh trở thành người đọc độc lập với các năng lực giải quyết vấn đề, tự quản bản thân, năng lực giao tiếp, trình bày, thuyết trình, tương tác, hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực văn học: nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, tính cách nhân vật",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ: Hiểu ý kiến các bạn, nắm bắt được thông tin từ phần giới thiệu bài",
-              "cognitiveLevel": null
+              "name": "Nhận biết, bước đầu nhận xét, phân tích được ngôn ngữ, tính cách nhân vật",
+              "cognitiveLevel": "Recognize",
+              "index": 7
             }
           ]
         },
@@ -971,24 +680,14 @@
           "name": "Thực hành tiếng Việt trang 72",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực đặc thù:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Nhận biết được đặc điểm của phó từ và hiểu được chức năng của từ loại này để sử dụng đúng và hiệu quả.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             }
           ]
         },
@@ -996,40 +695,29 @@
           "name": "Quê hương",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thấy được vẻ đẹp của con người, cuộc sống nơi làng chài ven biển và tình yêu quê hương chân thành, tha thiết của tác giả",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực đặc thù:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Nhận biết được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ và nhận biết được tình cảm, cảm xúc của người viết thể hiện qua ngôn ngữ văn bản",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "Kết nối với các VB1 và VB2 để làm rõ chủ đề: Cội nguồn yêu thương là gia đình, thầy cô, bạn bè, quê hương xứ sở…",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Bồi đắp tình yêu quê hương, đất nước",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 9
             }
           ]
         },
@@ -1055,16 +743,9 @@
           "name": "Củng cố, mở rộng trang 83",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Chủ điểm 3: Cội nguồn yêu thương.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -1109,7 +790,7 @@
             },
             {
               "name": "Lẽ sống cao đẹp của một con người chân chính",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1195,8 +876,8 @@
           "name": "Củng cố, mở rộng trang 103",
           "knowledge": [
             {
-              "name": "Chủ điểm 4: Giai điệu đất nước",
-              "cognitiveLevel": null
+              "name": "Củng cố, mở rộng",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1205,7 +886,7 @@
           "knowledge": [
             {
               "name": "Bức tranh thiên nhiên núi rừng chiều biên giới",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Cảm nhận được sự thay da đổi thịt của cuộc sống của người dân nơi đây, đồng thời thấy được niềm say mê, tự hào, tình yêu quê hương của tác giả",
@@ -1222,52 +903,49 @@
           "name": "Tri thức ngữ văn trang 106",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết được chất trữ tình, cái tôi tác giả, ngôn ngữ của tùy bút, tản văn và hiểu được chủ đề, thông điệp của văn bản.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhận biết được sự phong phú, đa dạng của ngôn ngữ các vùng miền.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Viết được vă bản tường trình rõ ràng, đầy đủ, đúng quy cách.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Trình bày được ý kiến về một vấn đề đời sống: biết trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Nhận biết chủ đề của bài học",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "Trình bày được các khái niệm về tùy bút, tản văn…",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 7
             },
             {
               "name": "Năm được thể thức văn bản tường trình và ngôn ngữ vùng miền của các dân tộc.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 8
             },
             {
               "name": "Hướng học sinh trở thành người đọc độc lập với các năng lực giải quyết vấn đề, tự quản bản thân, năng lực giao tiếp, trình bày, thuyết trình, tương tác, hợp tác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 10
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực văn học: nhận biết chất trữ tình, cái tôi tác giả, ngôn ngữ của tùy bút, tản văn và hiểu được chủ đề, thông điệp của văn bản.",
-              "cognitiveLevel": null
+              "name": "Nhận biết chất trữ tình, cái tôi tác giả, ngôn ngữ của tùy bút, tản văn và hiểu được chủ đề, thông điệp của văn bản",
+              "cognitiveLevel": "Recognize",
+              "index": 12
             }
           ]
         },
@@ -1370,16 +1048,14 @@
           "name": "Tri thức ngữ văn trang 5",
           "knowledge": [
             {
-              "name": "Chủ đề của bài học, truyện ngụ ngôn, các yếu tố cơ bản trong truyện ngụ ngôn.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Đặc điểm của tục ngữ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Đặc điểm và bài học trong truyện ngụ ngôn được thể hiện trong văn bản “ Đẽo cày giữa đường ”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -1396,16 +1072,14 @@
           "name": "Đẽo cày giữa đường",
           "knowledge": [
             {
-              "name": "Chủ đề của bài học, truyện ngụ ngôn, các yếu tố cơ bản trong truyện ngụ ngôn.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Đặc điểm của tục ngữ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Đặc điểm và bài học trong truyện ngụ ngôn được thể hiện trong văn bản “ Đẽo cày giữa đường ”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -1414,19 +1088,18 @@
           "knowledge": [
             {
               "name": "Tác giả Trang Tử",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Chủ đề của bài học, truyện ngụ ngôn, các yếu tố cơ bản trong truyện ngụ ngôn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Đặc điểm nhân vật, lời thoại",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Đặc điểm và bài học trong truyện ngụ ngôn được thể hiện trong văn bản “ Ếch ngồi đáy giếng ”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -1435,19 +1108,19 @@
           "knowledge": [
             {
               "name": "Tác giả Nam Hương",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Tìm hiểu đặc điểm của truyện ngụ ngôn được viết theo lối văn vần.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đặc điểm nhân vật, lời thoại",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Bài học trong truyện ngụ ngôn được thể hiện trong văn bản “ Con mối và con kiến ”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1455,16 +1128,14 @@
           "name": "Thực hành tiếng Việt trang 10",
           "knowledge": [
             {
-              "name": "1. Mức độ/ yêu cầu cần đạt:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Đặc điểm của thành ngữ (về cấu trúc và ngữ nghĩa), từ đó nhận diện được thành ngữ trong cầu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Chức năng của thành ngữ, tác dụng của thành ngữ trong câu, từ đó, phân tích được giá trị biểu đạt của thành ngữ trong những trường hợp cụ thể.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -1472,52 +1143,49 @@
           "name": "Một số câu tục ngữ Việt Nam",
           "knowledge": [
             {
-              "name": "1. 1 Về kiến thức",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nắm được:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Về hình thức, tục ngữ thường ngắn gọn, cô đúc; phẩn lớn có vần điệu; nhịp nhàng, cần đối; hoàn chỉnh về ngữ pháp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "+ Về nội dung, tục ngữ thường đúc kết kinh nghiệm về tự nhiên, về lao động sản xuất, về ứng xử trong cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "HS hiểu được, mặc dù có quy mô nhỏ, nhưng tục ngữ vẫn tồn tại với tư cách là một loại sáng tác ngôn từ dân gian, thấy được tương quan giữa tục ngữ với các loại sáng tác ngôn từ dân gian khác như ca dao, vè,...",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "1.2 Về năng lực",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Nhận diện tục ngữ và bài học kinh nghiệm qua những câu tục ngữ .",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Có khả năng đọc hiểu những câu tục ngữ lưu truyền trong đời sống, biết vận dụng tục ngữ trong một số tình huống giao tiếp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Hợp tác, trao đổi, thảo luận về nội dung, nghệ thuật của một câu tục ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 9
             },
             {
               "name": "Viết đoạn văn cảm nhận về một câu tục ngữ.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.3 Về phẩm chất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 10
             },
             {
               "name": "Giúp HS phát triển các phẩm chất: yêu tục ngữ, và có ý thức vận dụng tục ngữ trong nói năng và tạo lập văn bản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         },
@@ -1527,7 +1195,7 @@
             {
               "name": "Đặc điểm của biện pháp tu từ nói quá, những cách gọi khac nhau của biện pháp tu từ này (phóng đại, cường điệu, thậm xưng, ngoa dụ,...), các cách thức íhể hiện biện pháp tu từ nói quá, mục đích của việc sử dụng nói quá trong ngôn ngữ sinh hoạt và ngôn n…",
               "requirement": "Đặc điểm của biện pháp tu từ nói quá, những cách gọi khac nhau của biện pháp tu từ này (phóng đại, cường điệu, thậm xưng, ngoa dụ,...), các cách thức íhể hiện biện pháp tu từ nói quá, mục đích của việc sử dụng nói quá trong ngôn ngữ sinh hoạt và ngôn ngữ văn học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1535,52 +1203,34 @@
           "name": "Con hổ có nghĩa",
           "knowledge": [
             {
-              "name": "1.1 Kiến thức :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Hiểu được bước đầu về thể loại truyện truyền kì ( nhân vật, chủ đề, chi tiết, ý nghĩa).",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Đọc hiểu một văn bản liên kết chủ đề với truyện ngụ ngôn thông qua bài học trong truyện Con hổ có nghĩa .",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Hiểu, cảm nhận một số nét chính trong nghệ thuật viết truyện trung đại.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Học sinh hiểu được sự khác nhau giữa hai thể loại truyện truyền kì và truyện ngụ ngôn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
-              "name": "1.2 Năng lực:",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến văn bản Con hổ có nghĩa",
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
-              "name": "Năng lực thu thập thông tin liên quan đến văn bản Con hổ có nghĩa.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân về bài học của truyện.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận về giá trị nội dung, nghệ thuật, ý nghĩa truyện;",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực phân tích, nhận xét các chi tiết nghệ thuật của truyện và phân biệt được sự khác nhau căn bản giữa văn bản truyện ngụ ngôn và văn bản truyện truyền kì.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.3. Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trách nhiệm: Có ý thức trách nhiệm với cộng đồng",
-              "cognitiveLevel": null
+              "name": "Phân tích, nhận xét các chi tiết nghệ thuật của truyện và phân biệt được sự khác nhau căn bản giữa văn bản truyện ngụ ngôn và văn bản truyện truyền kì",
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },
@@ -1589,39 +1239,33 @@
           "knowledge": [
             {
               "name": "HS chọn được vấn đề đời sống có những quan niệm khác nhau, thể hiện rõ ràng, dứt khoát ý kiến tán thành của bản thần trước một quan niệm rất đáng được bàn luận.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 1
             },
             {
               "name": "Ý kiến tán thành phải được trình bày thành một bài văn nghị luận hoàn chỉnh; Bài văn nghị luận trình bày ý kiến, lí lẽ, bằng chứng phải có mối liên hệ chặt chẽ với nhau",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 Năng lực:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Nêu được vấn đề trong đời sống cần bàn luận.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Thể hiện được ý kiến tán thành và thuyết phục của bản thân.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Biết dùng lí lẽ, bằng chứng và hình thức biểu đạt phù hợp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "Bước đầu biết viết bài văn trình bày ý kiếntán thành về một vấn đề trong đời sống.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "3 Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trung thực, thể hiện đúng những suy nghĩ riêng của bản thân; có ý thức trách nhiệm với cộng đồng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 7
             }
           ]
         },
@@ -1638,44 +1282,14 @@
           "name": "Củng cố, mở rộng trang 22",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp học sinh có sự đối sánh giữa hai thể loại chính được học trong bài (truyện ngụ ngôn và tục ngữ)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân về văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến văn bản",
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Đọc-hiểu văn bản truyện ngụ ngôn.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ (đọc – viế t – nói và nghe); năng lực văn học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Hình thành và phát triển ở HS: Trách nhiệm học hỏi cái tốt, nhận ra sự quan trọng trong việc hợp tác, làm việc nhóm hiệu quả.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 7
             }
           ]
         },
@@ -1715,40 +1329,24 @@
           "name": "Thực hành tiếng Việt trang 34",
           "knowledge": [
             {
-              "name": "1 . Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nêu được đặc điểm của mạch lạc và liên kết, hiểu được chức năng của chúng trong VB.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS chỉ ra được các phương diệ ngôn ngữ được dùng để tạo liên kết cho VB.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng biệt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến bài thực hành.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận, hoàn thành các bài tập xác định mạch lạc và liên kết trong văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tiếp thu tri thức tiếng việt để hoàn thành các bài tập, vận dụng thực tiễn.",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến bài thực hành",
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         },
@@ -1756,53 +1354,40 @@
           "name": "Đường vào trung tâm vũ trụ",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nêu đ ược các yếu tố của truyện khoa học viễn tưởng: cốt truyện hoàn toàn tưởng tượng (dựa trên giả thuyết về công nghệ gen); các sự việc li kì diễn ra ở không gian ngoài Trái Đất (Tâm Vũ Trụ), trong thời gian dịch chuyển giữa hiện tại và thời cổ đạ…",
               "requirement": "HS nêu đ ược các yếu tố của truyện khoa học viễn tưởng: cốt truyện hoàn toàn tưởng tượng (dựa trên giả thuyết về công nghệ gen); các sự việc li kì diễn ra ở không gian ngoài Trái Đất (Tâm Vũ Trụ), trong thời gian dịch chuyển giữa hiện tại và thời cổ đại; nhân vât có trí thông minh tuyệt vời và ưa phiêu lưu, khám phá (cô bé và cậu bé Thần Đồng); nhân vật kì ảo (con ngựa có cảnh Thần Thoại và nhiều nhân vật phụ khác trong khu rừng ở Tâm Vũ Trụ).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS tóm tắt văn bản một cách ngắn gọn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "HS hiểu được nội dung của VB, phát huy khả năng tưởng tượng để có thể hòa mình vào thế giới khoa học viễn tưởng, nơi các em có thể phiêu lưu và khám phá những điều kì diệu.",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến văn bản Đường vào trung tâm vũ trụ",
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
-              "name": "Năng lực thu thập thông tin liên quan đến văn bản Đường vào trung tâm vũ trụ.",
-              "cognitiveLevel": null
+              "name": "Đọc hiểu, trình bày suy nghĩ, cảm nhận của cá nhân về văn bản Đường vào trung tâm vũ trụ",
+              "cognitiveLevel": "Understand",
+              "index": 9
             },
             {
-              "name": "Năng lực đọc hiểu, trình bày suy nghĩ, cảm nhận của cá nhân về văn bản Đường vào trung tâm vũ trụ.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận về thành tựu nội dung, nghệ thuật, ý nghĩa văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực phân tích, so sánh đặc điểm nghệ thuật của truyện với các văn bản khác có cùng chủ đề.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
+              "name": "Phân tích, so sánh đặc điểm nghệ thuật của truyện với các văn bản khác có cùng chủ đề",
+              "cognitiveLevel": "Apply",
+              "index": 11
             }
           ]
         },
@@ -1810,36 +1395,24 @@
           "name": "Thực hành tiếng Việt trang 41",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được công dụng của dấu chấm lửng trong văn bản.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS biết vận dụng hiểu biết về dấu chấm lửng để thực hành viết đoạn văn có sử dụng dấu câu này.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng biệt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực dùngdấu câu và tác dụng của chúng.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nhận biết và sử dụng dấu chấm lửng trong viết câu, đoạn văn.",
-              "cognitiveLevel": null
+              "name": "Nhận biết và sử dụng dấu chấm lửng trong viết câu, đoạn văn",
+              "cognitiveLevel": "Recognize",
+              "index": 8
             }
           ]
         },
@@ -1847,48 +1420,29 @@
           "name": "Dấu ấn Hồ Khanh",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS củng cố được những điều đã học về VB thông tin: nhan đề, nội dung cơ bản, vai trò của các chi tiết trong việc thể hiện nội dung đó.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến văn bản Dấu ấn Hồ Khanh",
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
-              "name": "Năng lực thu thập thông tin liên quan đến văn bản Dấu ấn Hồ Khanh.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân về văn bản Dấu ấn Hồ Khanh.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận về thành tựu nội dung, nghệ thuật, ý nghĩa văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực phân tích, so sánh đặc điểm nghệ thuật của truyện với các văn bản khác có cùng chủ đề.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
+              "name": "Phân tích, so sánh đặc điểm nghệ thuật của truyện với các văn bản khác có cùng chủ đề",
+              "cognitiveLevel": "Apply",
+              "index": 9
             },
             {
               "name": "HS biết khát vọng và ước mơ, có ý chí biến khát vọng, ước mơ tốt đẹp thành hiện thực.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 11
             }
           ]
         },
@@ -1896,44 +1450,19 @@
           "name": "Viết bài văn kể lại sự việc có thật liên quan đến một nhân vật lịch sử",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Viết được bài văn kể lại sự việc có thật liên quan đến nhân vật hoặc sự kiện lịch sử, bài viết có sử dụng yếu tố miêu tả.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến bài học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận, hoàn thành các bài tập kể lại một sự việc có thật liên quan đến nhân vật hoặc sự kiện lịch sử.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tiếp thu các yêu cầu khi viết bài văn, đoạn văn.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Hiểu và trân trọng ngôn ngữ tiếng Việt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 10
             }
           ]
         },
@@ -1941,48 +1470,24 @@
           "name": "Thảo luận về vai trò của công nghệ đối với đời sống con người",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được vi trò của công nghệ đối với đời sống cảu cong người, trên cả hai phương diện tích cực và tiêu cực",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS biết cách thảo luận về một vấn đề gây tranh cãi, biết đưa ra ý kiến của mình, biết cách xác định những điểm thống nhất và khác biệt giữa các ý kiến, đồng thời biết lắng nghe và đối thoại với ý kiến của người khác trên tinh thần tôn trọng.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác, năng lực trình bày.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến bài học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận, hoàn thành các bài tập trao đổi về vai trò của công nghệ đối với đời sống con người.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tiếp thu tri thức tiếng việt để hoàn thành các bài tập, vận dụng thực tiễn.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "HS tham gia tích cực vào nội dung bài học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 11
             }
           ]
         },
@@ -1990,48 +1495,19 @@
           "name": "Củng cố, mở rộng trang 50",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giúp học sinh hệ thống hóa tri thức về thể loại truyện khoa học viễn tưởng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
-              "name": "giúp học sinh phát huy năng lực tưởng tượng, phỏng đoán sự việc dựa trên cơ sở hiện thực.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân về văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến văn bản",
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Đọc-hiểu văn bản truyện khoa học viễn tưởng",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ (đọc – viế t – nói và nghe); năng lực văn học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Hình thành và phát triển ở HS: tự tin vào bản thân mình, có ý chí biến khát vọng thành hiện thực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 8
             }
           ]
         },
@@ -2130,15 +1606,11 @@
             },
             {
               "name": "Tình cảm thắm thiết của cha mẹ với con cái. [2].",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Tình yêu và niềm tự hào về vẻ đẹp, sức sống mãnh liệt của quê hương. [3].",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Hình ảnh và cách diễn đạt độc đáo của tác giả trong bài thơ. [4].",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2176,44 +1648,19 @@
           "name": "Củng cố, mở rộng trang 73",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giúp học sinh hệ thống hóa tri thức về thể loại, hiểu rõ và nắm vững đặc trưng của văn bản nghị luận",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân về văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến văn bản",
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Đọc - hiểu văn bản thuộc thể loại nghị luận VH",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ (đọc – viết – nói và nghe); năng lực văn học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Hình thành và phát triển ở HS: tự tin vào bản thân mình, có ý chí biến khát vọng thành hiện thực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 7
             }
           ]
         },
@@ -2239,48 +1686,44 @@
           "name": "Tri thức ngữ văn trang 77",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết được thông tin cơ bản của văn bản thông tin, cách triển khai, vai trò của các chi tiết, tác dụng của các phương tiện phi ngôn ngữ, nêu được trải nghiệm giúp bản thân hiểu hơn văn bản.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nhận biết được đặc điểm văn bản giới thiệu một quy tắc hoặc luật lệ trong trò chơi hay hoạt động, chỉ ra mối quan hệ giữa đặc điểm văn bản với mục đích của nó.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Nhận biết và hiểu được đặc điểm chức năng của cước chú và tài liệu tham khảo trong văn bản thông tin; hiểu được nghĩa của một số yếu tố Hán Việt thông dụng và nghĩa của các từ có yếu tố Hán Việt đó.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Bước đầu biết viết bài văn thuyết minh về một quy tắc hoặc luật lệ trong trò chơi hay hoạt động.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Giải thích được (dưới hình thức nói) quy tắc hoặc luật lệ trong một trò chơi hay hoạt động.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "Biết lựa chọn và trân trọng cách sống hài hòa với tự nhiên.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Biết lắng nghe và có phản hồi tích cực trong giao tiếp; thực hiện được các nhiệm vụ học tập theo nhóm.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 9
             },
             {
               "name": "Biết phân tích, tóm tắt những thông tin liên quan từ nhiều nguồn khác nhau.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 10
             }
           ]
         },
@@ -2288,20 +1731,14 @@
           "name": "Thuỷ tiên tháng Một",
           "knowledge": [
             {
-              "name": "Tri thức Ngữ văn:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Biết thông tin cơ bản của văn bản thông tin",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Cách triển khai ý tưởng và thông tin trong văn bản thông tin; văn bản giới thiệu một quy tắc hoặc luật lệ trò chơi hay hoạt động; cước chú; Biết viết bài văn thuyết minh về một quy tắc hoặc luật lệ trong một trò chơi hay hoạt động.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp học sinh hiểu, biết cách triển khai ý tưởng và thông tin trong văn bản thông tin, thông qua những văn bản cụ thể nói cách sống hài hòa với tự nhiên, về trách nhiệm của chúng ta đối với việc bảo vệ tự nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -2309,40 +1746,24 @@
           "name": "Thực hành tiếng Việt trang 83",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được đặc điểm, chức năng của cước chú và vị trí đặt cước chú.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS nhận biết được ý nghĩa, tác dụng của tài liệu tham khảo và cách sử dụng tài liệu tham khảo trong VB.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng biệt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến bài thực hành.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận, hoàn thành các bài tập xác định cước chú và tài liệu tham khảo.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tiếp thu tri thức tiếng việt để hoàn thành các bài tập, vận dụng thực tiễn.",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến bài thực hành",
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         },
@@ -2350,52 +1771,39 @@
           "name": "Lễ rửa làng của người Lô Lô",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được đặc điểm của VB giới thiệu về một lễ tục với nhiều hoạt động cụ thể được thực hiện theo những quy định chặt chẽ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS nhận biết được tác dụng biểu đạt cảu một kiểu phương tiện phi ngôn ngữ trong VB in.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "HS nêu được những thu hoạch bổ ích về lối sống tôn trọng tự nhiên, hòa điệu với tự nhiên.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến văn bản Lễ rửa làng của người Lô Lô",
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
-              "name": "Năng lực thu thập thông tin liên quan đến văn bản Lễ rửa làng của người Lô Lô.",
-              "cognitiveLevel": null
+              "name": "Đọc hiểu, trình bày suy nghĩ, cảm nhận của cá nhân về văn bản Lễ rửa làng của người Lô Lô",
+              "cognitiveLevel": "Understand",
+              "index": 9
             },
             {
-              "name": "Năng lực đọc hiểu, trình bày suy nghĩ, cảm nhận của cá nhân về văn bản Lễ rửa làng của người Lô Lô.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận về thành tựu nội dung, nghệ thuật, ý nghĩa văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực phân tích, so sánh đặc điểm nghệ thuật của truyện với các văn bản khác có cùng chủ đề.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
+              "name": "Phân tích, so sánh đặc điểm nghệ thuật của truyện với các văn bản khác có cùng chủ đề",
+              "cognitiveLevel": "Apply",
+              "index": 11
             }
           ]
         },
@@ -2403,20 +1811,14 @@
           "name": "Bản tin về hoa anh đào",
           "knowledge": [
             {
-              "name": "Tri thức Ngữ văn:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Biết thông tin cơ bản của văn bản thông tin",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Cách triển khai ý tưởng và thông tin trong văn bản thông tin; văn bản giới thiệu một quy tắc hoặc luật lệ trò chơi hay hoạt động; cước chú; Biết viết bài văn thuyết minh về một quy tắc hoặc luật lệ trong một trò chơi hay hoạt động.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp học sinh hiểu, biết cách triển khai ý tưởng và thông tin trong văn bản thông tin, thông qua những văn bản cụ thể nói cách sống hài hòa với tự nhiên, về trách nhiệm của chúng ta đối với việc bảo vệ tự nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -2424,40 +1826,24 @@
           "name": "Thực hành tiếng Việt trang 90",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS hiểu được nghĩa của một số yếu tố Hán Việt thông dụng",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "HS nắm được cách xác định nhanh nghĩa của những từ có yếu tố Hán Việt thông dụng đó.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
-              "name": "b. Năng lực riêng biệt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến bài thực hành.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận, hoàn thành các bài tập xác định nghĩa của một số yếu tố Hán Việt thông dụng và nghĩa của những từ có yếu tố Hán Việt đó.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tiếp thu tri thức tiếng việt để hoàn thành các bài tập, vận dụng thực tiễn.",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến bài thực hành",
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         },
@@ -2466,7 +1852,7 @@
           "knowledge": [
             {
               "name": "Kiểu bài văn thuyết minh một quy tắc hoặc luật lệ trong trò chơi hay hoạt động.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2483,44 +1869,19 @@
           "name": "Củng cố, mở rộng trang 97",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giúp học sinh hệ thống hóa tri thức về thể loại, hiểu rõ và nắm vững đặc trưng của văn bản thông tin",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
-              "name": "a. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực trình bày suy nghĩ, cảm nhận của cá nhân về văn bản.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực riêng:",
-              "cognitiveLevel": null
+              "name": "Thu thập thông tin liên quan đến văn bản",
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Đọc-hiểu văn bản thuộc thể loại văn bản thông tin",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực ngôn ngữ (đọc – viế t – nói và nghe); năng lực văn học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "2 . Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Hình thành và phát triển ở HS: tự tin vào bản thân mình, có ý chí biến khát vọng thành hiện thực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 7
             }
           ]
         },
@@ -2528,20 +1889,14 @@
           "name": "Thực hành đọc: “Thân thiện với môi trường” trang 98, 99, 100",
           "knowledge": [
             {
-              "name": "Tri thức Ngữ văn:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Biết thông tin cơ bản của văn bản thông tin",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Cách triển khai ý tưởng và thông tin trong văn bản thông tin; văn bản giới thiệu một quy tắc hoặc luật lệ trò chơi hay hoạt động; cước chú; Biết viết bài văn thuyết minh về một quy tắc hoặc luật lệ trong một trò chơi hay hoạt động.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp học sinh hiểu, biết cách triển khai ý tưởng và thông tin trong văn bản thông tin, thông qua những văn bản cụ thể nói cách sống hài hòa với tự nhiên, về trách nhiệm của chúng ta đối với việc bảo vệ tự nhiên.,môi trường.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -2599,48 +1954,34 @@
           "name": "Thách thức thứ hai: Từ ý tưởng đến sản phẩm",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS phát huy năng lực, sở trường của bản thân trong việc lựa chọn 1 trong 3 họat động đã được gợi ý trong SHS và hoàn thành:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "+ Tóm tắt một câu chuyện theo hình thức truyện tranh",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "+ Kể lại câu chuyện đã đọc theo hình thức thơ bốn chữ hoặc thơ năm chữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "+ Viết bài văn phân tích một nhân vật văn học em yêu thích trong cuốn sách đã đọc.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Năng lực giải quyết vấn đề, năng lực tự quản bản thân, năng lực giao tiếp, năng lực hợp tác...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 7
             },
             {
-              "name": "b. Năng lực riêng biệt:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực thu thập thông tin liên quan đến bài học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác khi trao đổi, thảo luận, hoàn thành 1 trong 3 đề bài.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tiếp thu tri thức, kĩ năng tóm tắt câu chuyện, kể lại câu chuyện và viết bài văn phân tích nhân vật.",
-              "cognitiveLevel": null
+              "name": "Tóm tắt câu chuyện, kể lại câu chuyện và viết bài văn phân tích nhân vật",
+              "cognitiveLevel": "Understand",
+              "index": 11
             }
           ]
         },

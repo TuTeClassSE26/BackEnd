@@ -263,16 +263,14 @@
           "name": "Bài 15: Vị trí địa lý, điều kiện tự nhiên, dân cư và xã hội khu vực Tây Nam Á",
           "knowledge": [
             {
-              "name": "Học x\"WebContent/giao-an-dia-li-11/bai-17-thuc-hanh-viet-bao-cao-ve-van-de-dau-mo-kntt.jsp\"ong bài này, em sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Phân tích được ảnh hưởng của vị trí địa lí, một số đặc điểm nổi bật về tự nhiên, dân cư, xã hội đến phát triển kinh tế – xã hội.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Đọc được bản đồ, rút ra nhận xét; phân tích được số liệu, tư liệu.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         }
@@ -353,52 +351,34 @@
           "name": "Bài 20: Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Liên Bang Nga",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực địa lí:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Năng lực nhận thức khoa học địa lí:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết được vị trí địa lí, phạm vi lãnh thổ Liên bang Nga.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Trình bày được đặc điểm tự nhiên, tài nguyên thiên nhiên và phân tích được thuận lợi, khó khăn về tự nhiên đối với sự phát triển kinh tế.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Phân tích được đặc điểm dân cư và ảnh hưởng của chúng tới kinh tế",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
-              "name": "+ Năng lực tìm hiểu địa lí: Phân tích được bản đồ tự nhiên, tháp dân số Liên Bang Nga",
-              "cognitiveLevel": null
+              "name": "Phân tích được bản đồ tự nhiên, tháp dân số Liên Bang Nga",
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
-              "name": "+ Năng lực vận dụng kiến thức, kĩ năng địa lí: Sưu tầm các thành tựu trong lĩnh vực giáo dục, văn hóa và khoa học kĩ thuật của Liên Bang Nga",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Tự chủ và tự học: Thông qua các hoạt động học tập như thu thập thông tin và trình bày báo cáo địa lí; vận dụng kiến thức để giải quyết các vấn đề thực tế.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Giao tiếp và hợp tác: Thông qua thông qua các hoạt động nhóm.",
-              "cognitiveLevel": null
+              "name": "Sưu tầm các thành tựu trong lĩnh vực giáo dục, văn hóa và khoa học kĩ thuật của Liên Bang Nga",
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "+ Giải quyết vấn đề và sáng tạo: Thông qua các hoạt động phát hiện, giải quyết vấn đề thực tiễn liên quan đến khí hậu.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         }
@@ -420,7 +400,7 @@
             },
             {
               "name": "Mở rộng được về mối quan hệ kinh tế giữa Liên Bang Nga và Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -490,7 +470,7 @@
             },
             {
               "name": "Xác định và ghi nhớ một số địa danh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -539,40 +519,39 @@
           "name": "Bài 27: Kinh tế Trung Quốc",
           "knowledge": [
             {
-              "name": "Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1. Năng lực địa lí",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận thức địa lí",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Trình bày được đặc điểm chung phát triển kinh tế, sự phát triển, phân bố của một số ngành kinh tế và vị thế của nền kinh tế Trung Quốc trên thế giới;",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Tìm hiểu địa lí",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Sử dụng được bản đồ, rút ra nhận xét;",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Khai thác được kiến thức trên Internet phân tích được số liệu, tư liệu",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Vận dụng kiến thức đã học để phân tích được nguyên nhân phát triển kinh tế Trung Quốc.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             }
           ]
         }
@@ -639,32 +618,14 @@
           "name": "Bài 31: Kinh tế Cộng hòa Nam Phi",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Giao tiếp và hợp tác: Thông qua thông qua các hoạt động nhóm và báo cáo sản phẩm.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Giải quyết vấn đề và sáng tạo: Thông qua các hoạt động phát hiện, giải quyết vấn đề thực tiễn liên quan.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
-              "name": "Năng lực địa lí:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Năng lực viết báo cáo địa lí.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Năng lực tìm hiểu địa lí thông qua việc khai thác chọn, chọn lọc, thu thập được tư liệu từ các nguồn khác nhau về địa lí Cộng hòa Nam Phi.",
-              "cognitiveLevel": null
+              "name": "Khai thác chọn, chọn lọc, thu thập được tư liệu từ các nguồn khác nhau về địa lí Cộng hòa Nam Phi",
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         }

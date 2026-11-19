@@ -12,11 +12,11 @@
           "knowledge": [
             {
               "name": "Khái niệm Trí tuệ nhân tạo (AI).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Một số ứng dụng điển hình của AI.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -25,15 +25,15 @@
           "knowledge": [
             {
               "name": "AI và sự phát triển của một số lĩnh vực khoa học và đời sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hệ thống AI có tri thức, có khả năng suy luận và khả năng học,...",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Mặt trái của sự phát triển AI.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -56,7 +56,7 @@
           "knowledge": [
             {
               "name": "Hiểu và mô tả sơ lược được được vai trò và chức năng của giao thức mạng nói chung và giao thức TCP/IP nói riêng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -79,15 +79,15 @@
           "knowledge": [
             {
               "name": "Khái niệm không gian mạng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Ưu điểm và nhược điểm của giao tiếp trong không gian mạng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Tính nhân văn trong ứng xử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -100,24 +100,24 @@
           "name": "Bài 7: HTML và cấu trúc trang web",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Khái niệm và chức năng của ngôn ngữ HTML.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Khái niệm thẻ HTML, phần tử HTML.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Cấu trúc trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Phần mềm soạn thảo HTML.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -125,16 +125,14 @@
           "name": "Bài 8: Định dạng văn bản",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cấu trúc khai báo thuộc tính của thẻ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Các thẻ định dạng văn bản: thẻ định dạng tiêu đề, thẻ định dạng đoạn, thẻ định dạng kiểu chữ, phông chữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -142,16 +140,14 @@
           "name": "Bài 9: Tạo danh sách, bảng",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ý nghĩa của danh sách và bảng trong trình bày văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Cách tạo danh sách và bảng trong trang web",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -159,12 +155,9 @@
           "name": "Bài 10: Tạo liên kết",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Khái niệm siêu văn bản, đường dẫn, đường dẫn tương đối và đường dẫn tuyệt đối.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             }
           ]
         },
@@ -172,20 +165,19 @@
           "name": "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Các loại tệp tin đa phương tiện có thể chèn vào trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Cách chèn các tệp tin đa phương tiện vào trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Khái niệm khung nội tuyến và ý nghĩa của việc chèn khung nội tuyến trong trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -193,20 +185,19 @@
           "name": "Bài 12: Tạo biểu mẫu",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ý nghĩa của biểu mẫu trong trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Cách thức hoạt động của biểu mẫu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Các phần tử thường dùng trong biểu mẫu: tên, ý nghĩa, cách sử dụng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -214,24 +205,24 @@
           "name": "Bài 13: Khái niệm, vai trò của CSS",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Khái niệm CSS.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Cấu trúc của các định dạng CSS",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Vai trò của CSS",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Cách thiết lập CSS, ưu và nhược điểm của từng cách.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -239,20 +230,19 @@
           "name": "Bài 14: Định dạng văn bản bằng CSS",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cách khai báo các thuộc tính định dạng phông chữ, màu sắc chữ, dòng văn bản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Tính kế thừa của các mẫu định dạng CSS.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Cách chọn theo thứ tự của các mẫu định dạng CSS.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -260,20 +250,19 @@
           "name": "Bài 15: Tạo màu cho chữ và nền",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cách thiết lập hệ thống màu sắc của CSS.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Các thuộc tính màu sắc của định dạng CSS.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Bộ chọn CSS dạng tổ hợp các phần tử có quan hệ và ý nghĩa của các bộ chọn này.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -281,24 +270,24 @@
           "name": "Bài 16: Định dạng khung",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Phần tử khối và phần tử nội tuyến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Khung của phần tử và các định nghĩa có liên quan.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Các thuộc tính định dạng khung.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Bộ chọn lớp (class selector) và bộ chọn với mã định danh (id selector)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             }
           ]
         },
@@ -307,15 +296,11 @@
           "knowledge": [
             {
               "name": "Bộ chọn lớp giả.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Bộ chọn phần tử giả.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Mức độ ưu tiên của các mẫu định dạng CSS.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -338,23 +323,23 @@
           "knowledge": [
             {
               "name": "Công việc chính của người làm nghề sửa chữa và bảo trì máy tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Kiến thức, kĩ năng mà người làm nghề sửa chữa và bảo trì máy tính cần có.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ngành học có liên quan tới sửa chữa và bảo trì máy tính ở các bậc học tiếp theo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhu cầu về nhân lực của xã hội trong hiện tại và tương lai gần về nghề sửa chữa và bảo trì máy tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thông tin hướng nghiệp về một vài ngành nghề khác trong nhóm nghề dịch vụ thuộc ngành CNTT.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -363,7 +348,7 @@
           "knowledge": [
             {
               "name": "Thông tin hướng nghiệp của nhóm nghề quản trị thuộc ngành CNTT: Quản trị mạng, Bảo mật hệ thống thông tin, Quản trị và bảo trì hệ thống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -372,15 +357,15 @@
           "knowledge": [
             {
               "name": "Tên một số ngành nghề và lĩnh vực có sử dụng nhân lực CNTT.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vai trò và công việc của chuyên viên CNTT trong một số ngành nghề.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Thông tin ngành đào tạo của một số cơ sở đào tạo CNTT.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -394,11 +379,11 @@
           "knowledge": [
             {
               "name": "− Biết được một số các thiết bị mạng thông dụng và tính năng của chúng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "− Biết được chức năng, vai trò của server trong mạng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -407,7 +392,7 @@
           "knowledge": [
             {
               "name": "− Biết được một số đường truyền mạng thông dụng và ứng dụng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -430,7 +415,7 @@
           "knowledge": [
             {
               "name": "Khái niệm Học máy.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Lọc thư rác, phân tích thị trường, nhận dạng tiếng nói và chữ viết.",
@@ -443,11 +428,11 @@
           "knowledge": [
             {
               "name": "Khái niệm, mục tiêu của Khoa học dữ liệu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Thành tựu của Khoa học dữ liệu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -456,11 +441,11 @@
           "knowledge": [
             {
               "name": "Vai trò của máy tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Thuật toán hiệu quả để xử lí dữ liệu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -473,7 +458,7 @@
             },
             {
               "name": "Trích rút thông tin và tri thức từ dữ liệu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -482,11 +467,11 @@
           "knowledge": [
             {
               "name": "Khái niệm và những lợi ích của mô phỏng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Một số lĩnh vực trong đời sống có sử dụng kĩ thuật mô phỏng cũng như một số vấn đề thực tế có thể cần dùng kĩ thuật mô phỏng để giải quyết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -495,15 +480,15 @@
           "knowledge": [
             {
               "name": "Phần mềm mô phỏng trong giáo dục",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Lợi ích của phần mềm mô phỏng trong giáo dục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Cách thức hoạt động của một vài phần mềm mô phỏng trong giáo dục và cách thức tương tác với chúng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -530,16 +515,14 @@
           "name": "Bài 23: Chuẩn bị xây dựng trang web",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cấu trúc của trang web: gồm những thành phần nào, nội dung của từng phần.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Các bước xây dựng trang web",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -547,20 +530,19 @@
           "name": "Bài 24: Xây dựng phần đầu trang web",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giao diện làm việc của Google Sites.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Cách sử dụng Google Sites để thiết kế phần đầu trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Cách tuỳ chỉnh, xem trước và xuất bản trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -568,24 +550,24 @@
           "name": "Bài 25: Xây dựng phần thân và chân trang web",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giao diện tạo phần thân trang web trong Google Sites.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Cách sử dụng Google Sites để thiết kế phần thân trang web: thêm các khối nội dung, thêm các đối tượng đồ hoạ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Cách sử dụng Google Sites để thiết kế phần chân trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Cách tuỳ chỉnh các đối tượng được chèn vào thân trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -593,20 +575,19 @@
           "name": "Bài 26: Liên kết và thanh điều hướng",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Mô hình tổ chức các trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Cách tạo liên kết tới các trang.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Cách thiết lập và tuỳ chỉnh bảng chọn Trang chủ trên thanh điều hướng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -614,16 +595,14 @@
           "name": "Bài 27: Biểu mẫu trên trang web",
           "knowledge": [
             {
-              "name": "Học sinh được học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ý nghĩa của biểu mẫu trên trang web.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Cách tạo và sử dụng biểu mẫu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },

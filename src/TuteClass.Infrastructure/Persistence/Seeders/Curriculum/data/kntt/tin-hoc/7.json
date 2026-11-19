@@ -20,7 +20,7 @@
             },
             {
               "name": "Thực hiện đúng các thao tác với các thiết bị thông dụng của máy tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được ví dụ cụ thể về những thao tác không đúng cách sẽ gây ra lỗi cho thiết bị và hệ thống xử lí thông tin.",
@@ -54,7 +54,7 @@
           "knowledge": [
             {
               "name": "Thao tác thành thạo với tệp và thư mục: tạo, sao chép, di chuyển, đổi tên, xóa tệp và thư mục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết được tệp chương trình cũng là dữ liệu, có thể được lưu trữ trong máy tính.",
@@ -201,7 +201,7 @@
             },
             {
               "name": "Tạo được một số bài trình chiếu có tiêu đề, cấu trúc phân cấp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -210,11 +210,11 @@
           "knowledge": [
             {
               "name": "Sao chép được dữ liệu từ tệp văn bản sang trang trình chiếu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đưa được hình ảnh minh hoạ vào bài trình chiếu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết sử dụng các định dạng cho văn bản, ảnh minh hoạ một cách hợp lí.",
@@ -249,7 +249,7 @@
             },
             {
               "name": "⁃ Biểu diễn và mô phỏng được hoạt động của thuật toán tìm kiếm tuần tự trên một bộ dữ liệu vào có kích thước nhỏ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -262,7 +262,7 @@
             },
             {
               "name": "⁃ Biểu diễn và mô phỏng được hoạt động của thuật toán tìm kiếm nhị phân trên một bộ dữ liệu vào có kích thước nhỏ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "⁃ Giải thích được mối liên quan giữa sắp xếp và tìm kiếm, nêu được ví dụ minh hoạ.",
@@ -279,7 +279,7 @@
             },
             {
               "name": "Biểu diễn và mô phỏng được hoạt động của thuật toán sắp xếp với bộ dữ liệu đầu vào có kích thước nhỏ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn.",

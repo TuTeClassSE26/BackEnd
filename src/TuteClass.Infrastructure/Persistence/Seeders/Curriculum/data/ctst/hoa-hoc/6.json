@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -21,7 +21,7 @@
           "knowledge": [
             {
               "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -44,7 +44,7 @@
           "knowledge": [
             {
               "name": "Bài 8: Sự đa dạng và các thể cơ bản của chất. Tính chất của chất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -53,7 +53,7 @@
           "knowledge": [
             {
               "name": "Ôn tập chủ đề 2",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -67,7 +67,7 @@
           "knowledge": [
             {
               "name": "Bài 9: Oxygen",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -76,7 +76,7 @@
           "knowledge": [
             {
               "name": "Bài 10: Không khí và bảo vệ môi trường không khí",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -85,7 +85,7 @@
           "knowledge": [
             {
               "name": "Ôn tập chủ đề 3",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -99,7 +99,7 @@
           "knowledge": [
             {
               "name": "Bài 11: Một số vật liệu thông dụng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -108,7 +108,7 @@
           "knowledge": [
             {
               "name": "Bài 12: Nhiên liệu và an ninh năng lượng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -117,7 +117,7 @@
           "knowledge": [
             {
               "name": "Bài 13: Một số nguyên liệu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -126,7 +126,7 @@
           "knowledge": [
             {
               "name": "Bài 14: Một số lương thực – thực phẩm",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -135,7 +135,7 @@
           "knowledge": [
             {
               "name": "Ôn tập chủ đề 4",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -149,7 +149,7 @@
           "knowledge": [
             {
               "name": "Bài 15: Chất tinh khiết – Hỗn hợp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -158,7 +158,7 @@
           "knowledge": [
             {
               "name": "Bài 16: Một số phương pháp tách chất ra khỏi hỗn hợp",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -167,7 +167,7 @@
           "knowledge": [
             {
               "name": "Ôn tập chủ đề 5",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }

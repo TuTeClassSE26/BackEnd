@@ -16,19 +16,19 @@
             },
             {
               "name": "Các chất được cấu tạo từ các hạt riêng biệt là phân tử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Các phân tử chuyển động không ngừng. Nhiệt độ của vật càng cao thì tốc độ trung bình của các phân tử càng lớn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Giữa các phân tử có lực liên kết phân tử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Các chất có thể chuyển từ thể này sang thể khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -37,43 +37,48 @@
           "knowledge": [
             {
               "name": "Phát biểu được định nghĩa nội năng trong nhiệt động lực học.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Tổng động năng và thế năng của các phân tử cấu tạo nên vật được gọi là nội năng của vật. Nội năng được kí hiệu bằng chữ U và có đơn vị là jun (J).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Chứng minh được nội năng của một vật phụ thuộc vào nhiệt độ và thể tích.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Có thể làm thay đổi nội năng của vật bằng cách: Thực hiện công, truyền nhiệt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Định luật I của nhiệt động lực học: Độ biến thiên nội năng của vật bằng tổng công vànhiệt lượng vật nhận được: ΔU = A + Q.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Quy ước về dấu của A và Q:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "+ Q > 0: Vật nhận nhiệt lượng từ vật khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "+ Q < 0: Vật truyền nhiệt lượng cho vật khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
               "name": "+ A > 0: Vật nhận công từ vật khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 9
             },
             {
               "name": "+ A < 0: Vật thực hiện công lên vật khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },
@@ -90,7 +95,7 @@
             },
             {
               "name": "Nắm vững cách quy đổi giữa các thang nhiệt độ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -154,7 +159,7 @@
             },
             {
               "name": "Nắm vững các khái niệm và công thức liên quan đến nhiệt học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -244,7 +249,7 @@
             },
             {
               "name": "Hiểu mối quan hệ giữa động năng phân tử và nhiệt độ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vận dụng kiến thức để giải các bài tập liên quan.",
@@ -261,7 +266,7 @@
             },
             {
               "name": "Giải các bài tập liên quan đến định luật Boyle, định luật Charles và phương trình trạng thái của khí lý tưởng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -385,7 +390,7 @@
             },
             {
               "name": "Nắm vững cách tính lực từ tác dụng lên đoạn dây dẫn thẳng mang dòng điện, chiều dòng điện cảm ứng trong khung dây, và tính toán liên quan đến từ thông, suất điện động cảm ứng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -399,15 +404,15 @@
           "knowledge": [
             {
               "name": "Hiểu và nắm vững thí nghiệm tán xạ hạt alpha và mô hình hành tinh nguyên tử của Rutherford.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nắm vững cấu tạo hạt nhân, đồng vị, nguyên tử và hạt nhân nguyên tử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tính toán số hạt nhân nguyên tử, số neutron, số proton có trong một lượng chất hạt nhân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -420,7 +425,7 @@
             },
             {
               "name": "Nắm vững cách tính độ hụt khối, năng lượng liên kết và năng lượng liên kết riêng của hạt nhân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu được ý nghĩa và ứng dụng của năng lượng liên kết trong các phản ứng hạt nhân.",
@@ -437,11 +442,11 @@
             },
             {
               "name": "Nắm vững định luật phóng xạ và các công thức tính liên quan.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu ứng dụng của phóng xạ trong thực tiễn và các biện pháp an toàn phóng xạ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -454,11 +459,11 @@
             },
             {
               "name": "Nắm vững các ứng dụng của năng lượng hạt nhân trong y học, khảo cổ học, công nghệ sinh học, và bảo quản thực phẩm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu ứng dụng của năng lượng hạt nhân trong công nghiệp, nông nghiệp, năng lượng vũ trụ và tàu ngầm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -467,15 +472,15 @@
           "knowledge": [
             {
               "name": "Củng cố và vận dụng kiến thức về hạt nhân và phóng xạ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nắm vững các bài toán liên quan đến năng lượng hạt nhân và định luật phóng xạ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Ứng dụng kiến thức về vật lí hạt nhân vào thực tiễn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

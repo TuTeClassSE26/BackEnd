@@ -25,15 +25,11 @@
             },
             {
               "name": "Nhận ra hình vuông, hình tròn, hình tam giác, hình chữ nhật từ các vật thật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Ghép được các hình đã biết thành hình mới.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -50,11 +46,7 @@
             },
             {
               "name": "Lập được các nhóm đồ vật có số lượng 1, 2, 3.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -71,11 +63,7 @@
             },
             {
               "name": "Lập được các nhóm đồ vật có số lượng 4, 5, 6.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -92,11 +80,7 @@
             },
             {
               "name": "Lập được các nhóm đồ vật có số lượng 7, 8, 9.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -105,19 +89,15 @@
           "knowledge": [
             {
               "name": "Bước đầu hiểu ý nghĩa của số 0.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đọc, viết số 0.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết vị trí số 0 trong dãy các số từ 0 đến 9.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -134,15 +114,11 @@
             },
             {
               "name": "Lập được các nhóm có đến 10 đồ vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết vị trí số 10 trong dãy các số từ 0 đến 10.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -155,15 +131,11 @@
             },
             {
               "name": "Lập được các nhóm có đến 10 đồ vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận dạng và gọi đúng tên hình vuông, hình tròn, hình tam giác, hình chữ nhật.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -177,10 +149,6 @@
             {
               "name": "Biết sử dụng các từ: nhiều hơn, ít hơn, bằng nhau khi so sánh về số lượng.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -194,10 +162,6 @@
             {
               "name": "Thực hành sử dụng các dấu (>, <, =) để so sánh các số trong phạm vi 5.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -207,10 +171,6 @@
             {
               "name": "Biết sử dụng các dấu (>, <, =) để so sánh các số trong phạm vi 10.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -219,7 +179,7 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng đếm, nhận biết số lượng trong phạm vi 10; đọc, viết, so sánhcác số trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Bước đầu biết tách số (7 gồm 2 và 5, 8 gồm 5 và 3, ...).",
@@ -227,11 +187,7 @@
             },
             {
               "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữ nhật.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -244,15 +200,11 @@
             },
             {
               "name": "Làm các số em thích bằng các vật liệu địa phương, biểu diễn các số bằngnhiều cách khác nhau.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữnhật gắn với các biển báo giao thông.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -271,10 +223,6 @@
             {
               "name": "Nhận biết ý nghĩa của phép cộng (với nghĩa gộp) trong một số tình huống gắn với thực tiễn.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -288,10 +236,6 @@
             {
               "name": "Nhận biết ý nghĩa của phép cộng (với nghĩa thêm) trong một số tình huống gắn với thực tiễn.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -305,10 +249,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -322,10 +262,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -334,15 +270,11 @@
           "knowledge": [
             {
               "name": "Cúng cố về bảng cộng và làm tính cộng trong phạm vi 6.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -356,10 +288,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -368,15 +296,11 @@
           "knowledge": [
             {
               "name": "Củng cố về bảng cộng và làm tính cộng trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -390,10 +314,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -402,7 +322,7 @@
           "knowledge": [
             {
               "name": "Củng cố về bảng cộng và làm tính cộng trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
@@ -410,7 +330,7 @@
             },
             {
               "name": "Phát triến các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -419,15 +339,11 @@
           "knowledge": [
             {
               "name": "Có biểu tượng về khối hộp chữ nhật, khối lập phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được các đồ vật trong thực tế có dạng khối hộp chữ nhật, khối lập phương.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -441,10 +357,6 @@
             {
               "name": "Nhận biết ý nghĩa của phép trừ (với nghĩa bớt) trong một số tình huống gắn với thực tiễn.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -461,7 +373,7 @@
             },
             {
               "name": "Phát triến các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -470,15 +382,11 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng làm tính trừ trong phạm vi 6.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép trừ trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -492,10 +400,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép trừ trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -504,15 +408,11 @@
           "knowledge": [
             {
               "name": "Củng cố về bảng trừ và làm tính trừ trong phạm vi 6.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng đuợc kiến thức, kĩ năng về phép trừ trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -530,15 +430,11 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng làm tính trừ trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép trừ trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -552,10 +448,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép trừ trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -564,15 +456,11 @@
           "knowledge": [
             {
               "name": "Củng cố về bảng trừ và làm tính trừ trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Rèn kĩ năng làm tính cộng, trừ và vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -581,11 +469,7 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng làm tính cộng, trừ trong phạm vi 10 và vận dụng vào giải quyết một số tình huống gắn với thực tế.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -598,11 +482,7 @@
             },
             {
               "name": "Củng cố kĩ năng làm tính cộng, trừ trong phạm vi 10 và vận dụng vào giải quyết một số tình huống gắn với thực tế.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -611,15 +491,11 @@
           "knowledge": [
             {
               "name": "Ôn tập tổng hợp về tính cộng, trừ trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -628,19 +504,15 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng đếm, đọc, viết, so sánh các số trong phạm vi 10, nhận biết thứ tự của mỗi số trong dãy số từ 0 đến 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Củng cố kĩ năng về tính cộng, trừ trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -649,19 +521,15 @@
           "knowledge": [
             {
               "name": "Hát và vận động theo nhịp, chơi trò chơi thông qua đó cúng cố kĩ năng cộng, trừ các số trong phạm vi 10.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vẽ tranh biếu diễn phép cộng, phép trừ qua đó hiểu ý nghĩa phép cộng, phép trừ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữ nhật gắn với các hoạt động tạo hình.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -670,11 +538,11 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng đếm, đọc, viết, so sánh các số trong phạm vi 10; kĩ năng làm tính cộng, trừ trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữ nhật, khối hộp chữ nhật, khối lập phương.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một sổ tình huống gắn với thực tế.",
@@ -682,7 +550,7 @@
             },
             {
               "name": "Phát triên các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -696,7 +564,7 @@
           "knowledge": [
             {
               "name": "Đếm, đọc, viết các số từ 11 đến 16.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết thứ tự các số từ 11 đến 16.",
@@ -705,10 +573,6 @@
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -717,7 +581,7 @@
           "knowledge": [
             {
               "name": "Đếm, đọc, viết các số từ 17 đến 20.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết thứ tự các số từ 17 đến 20.",
@@ -726,10 +590,6 @@
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -738,7 +598,7 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng đếm, đọc, viết các số từ 11 đến 20.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết thứ tự các số từ 11 đến 20.",
@@ -747,10 +607,6 @@
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -759,19 +615,15 @@
           "knowledge": [
             {
               "name": "Đếm số lượng bằng cách tạo mười.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc, viết các số 10, 20, 30, 40, 50, 60, 70, 80, 90.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -780,15 +632,11 @@
           "knowledge": [
             {
               "name": "Đếm, đọc, viết các số từ 21 đến 40.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -797,15 +645,11 @@
           "knowledge": [
             {
               "name": "Đếm, đọc, viết các số từ 41 đến 70.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -814,15 +658,11 @@
           "knowledge": [
             {
               "name": "Đếm, đọc, viết các số từ 71 đến 99.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -836,10 +676,6 @@
             {
               "name": "Đếm, đọc, viết số đến 100; Nhận biết được bảng các số từ 1 đến 100.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -861,10 +697,6 @@
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -878,10 +710,6 @@
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -895,10 +723,6 @@
             {
               "name": "Thực hành vận dụng so sánh số trong tình huống thực tiễn.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -912,10 +736,6 @@
             {
               "name": "Thực hành vận dụng so sánh số trong tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -924,15 +744,11 @@
           "knowledge": [
             {
               "name": "Có biếu tượng về “dài hơn”, “ngắn hơn”, “dài nhất” “ngắn nhất”.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Thực hành vận dụng trong giải quyết các tinh huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -946,10 +762,6 @@
             {
               "name": "Thực hành đo chiều dài bảng lớp học, bàn học, lóp học, ...",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -967,10 +779,6 @@
             {
               "name": "Biết dùng thước có vạch chia xăng-ti-mét để đo độ dài đoạn thẳng, vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -983,7 +791,7 @@
             },
             {
               "name": "Phát triền các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -992,7 +800,7 @@
           "knowledge": [
             {
               "name": "Chơi trò chơi, thông qua đó củng cố kĩ năng đọc, viết số có hai chữ số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hành lắp ghép, tạo hình bằng các vật liệu khác nhau phát huy trí tưởng tượng sáng tạo của HS.",
@@ -1001,10 +809,6 @@
             {
               "name": "Thực hành đo độ dài trong thực tế bằng đơn vị đo không tiêu chuẩn.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -1023,10 +827,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng đà học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1040,10 +840,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép trừ đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1061,10 +857,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1078,10 +870,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng, phép trừ đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1095,10 +883,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1112,10 +896,6 @@
             {
               "name": "Vận dụng được kiến thức, kĩ năng về phép cộng đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1133,10 +913,6 @@
             {
               "name": "Thực hành vận dụng tính nhẩm trong tình huống thực tiễn.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1153,7 +929,7 @@
             },
             {
               "name": "Phát triến các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1180,10 +956,6 @@
             {
               "name": "Thực hành vận dụng tính nhẩm trong tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1192,15 +964,11 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng cộng, trừ các số có hai chữ số không nhớ; nhận biết bước đầu về quan hệ giữa phép cộng và phép trừ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1214,10 +982,6 @@
             {
               "name": "Biết đọc thứ, ngày, tháng trên tờ lịch bóc hằng ngày.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1231,10 +995,6 @@
             {
               "name": "Biết xác định và quay kim đồng hồ đúng vị trí tương ứng với giờ; bước đầu nhận biết các thời điểm trong sinh hoạt hằng ngày.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1243,19 +1003,15 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng thực hành tính cộng, trừ các số trong phạm vi 100.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chừ nhật.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được phép tính với số đo độ dài xăng-ti-mét.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1273,10 +1029,6 @@
             {
               "name": "Thực hành thiết kế, trang trí đồng hồ; gấp máy bay và trang trí máy bay; phi máy bay và đo khoảng cách bằng bước chân.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1285,15 +1037,11 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng đếm, nhận biết số lượng trong phạm vi 10; đọc, viết, so sánh các số trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1302,7 +1050,7 @@
           "knowledge": [
             {
               "name": "Ôn tập tông hợp về tính cộng, trừ trong phạm vi 10.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
@@ -1310,7 +1058,7 @@
             },
             {
               "name": "Phát triẻn các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1328,15 +1076,11 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng cộng, trừ (không nhớ) các số trong phạm vi 100.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1345,11 +1089,11 @@
           "knowledge": [
             {
               "name": "Củng cố kĩ năng xem lịch, xem đồng hồ chỉ giờ đúng, nhận biết các thời điểm trong sinh hoạt hàng ngày.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phát triên các NL toán học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1358,7 +1102,7 @@
           "knowledge": [
             {
               "name": "Củng có kĩ năng đọc, viết, so sánh các số trong phạm vi 100.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Củng cô kĩ năng cộng, trừ (không nhớ) các số trong phạm vi 100 và vận dụng để giải quyết vấn đề thực tế.",
@@ -1366,15 +1110,11 @@
             },
             {
               "name": "Củng cô kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữ nhật, khối lập phương, khối hộp chữ nhật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết sử dụng đơn vị đo độ dài xăng-ti-mét đê đo độ dài.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển các NL toán học.",
-              "cognitiveLevel": null
             }
           ]
         }

@@ -11,32 +11,34 @@
           "name": "Tri thức ngữ văn trang 9",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết được một số đặc điểm cơ bản của phong cách cổ điển và lãng mạn qua các tác phẩm thơ trữ tình tiêu biểu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Biết đánh giá, phê bình văn bản dựa trên trải nghiệm và quan điểm của người đọc.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Vận dụng được kiến thức về lịch sử văn học và kĩ năng tra cứu để sắp xếp một số tác phẩm, tác giả lớn theo tiến trình lịch sử văn học; biết đặt tác phẩm trong bối cảnh sáng tác và bối cảnh hiện tại để có đánh giá phù hợp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Phân tích được các đặc điểm cơ bản của ngôn ngữ trang trọng và vận dụng được vào quá trình giao tiếp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Viết được văn bản nghị luận so sánh, đánh giá hai tác phẩm thơ trữ tình.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Nhận biết và bước đầu đánh giá được sự khác biệt về phong cách sáng tác của hai tác phẩm thơ trữ tình",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             }
           ]
         },
@@ -44,16 +46,14 @@
           "name": "Hoàng Hạc lâu",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giúp HS cảm nhận được tâm trạng hoài niệm quá khứ, ngậm ngùi trước hiện tại và tình cảm thương nhớ quê hương của nhà thơ.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Thấy được sự độc đáo của một số bài thơ Đường luật (ngôn từ, hình ảnh thơ, cách bố trí thanh điệu, gieo vần,…)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -61,24 +61,24 @@
           "name": "Tràng giang",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nhận biết được cấu tứ độc đáo của bài thơ gắn với việc xây dựng hai hệ thống hình ảnh chuyển hóa luân phiên từ gần đến xa, từ cụ thể đến trừu tượng từ gợi cảm xúc trần thế đến cảm xúc vũ trụ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS cảm nhận được vẻ đẹp riêng của một bài thơ có yếu tố tượng trưng, chia ra và phân tích được sự hiện diện của các yếu tố ấy trong bài Tràng Giang.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "HS phân tích được những đặc điểm của ngôn ngữ văn học thể hiện qua cách dùng từ ngữ và xây dựng hình ảnh trong bài thơ Tràng giang.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "HS đồng cảm được với tâm trạng, cảm xúc suy nghiệm của nhà thơ về cuộc đời và về các mối tương quan như: Con người – vũ trụ, hữu hạn – vô hạn, hữu hình – vô hình",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 5
             }
           ]
         },
@@ -86,16 +86,9 @@
           "name": "Xuân Diệu",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS nắm được phong cách sáng tác thơ Xuân Diệu và đặc điểm phong cách thơ lãng mạn.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Khơi gợi ý thức cho HS tìm hiểu về trường phái Thơ mới.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             }
           ]
         },
@@ -103,16 +96,14 @@
           "name": "Thực hành tiếng Việt trang 17",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết được đặc điểm ngôn ngữ trang trọng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Phân tích được các đặc điểm cơ bản của ngôn ngữ trang trọng và vận dụng được vào quá trình giao tiếp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -120,20 +111,19 @@
           "name": "Tiếng thu",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS hệ thống hóa kiến thức về đặc trưng của thơ lãng mạn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Cảm nhận được bức tranh thiên nhiên mùa thu và tiếng lòng của tác giả.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "HS củng cố và mở rộng những hiểu biết của mình về phong trào Thơ mới.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },
@@ -141,16 +131,14 @@
           "name": "Viết bài văn nghị luận so sánh, đánh giá hai tác phẩm thơ",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Viết được văn bản nghị luận so sánh, đánh giá hai tác phẩm thơ trữ tình.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Nhận biết và bước đầu đánh giá được sự khác biệt về phong cách của hai tác phẩm thơ trữ tình.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -158,20 +146,19 @@
           "name": "So sánh, đánh giá hai tác phẩm thơ",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS biết cách so sánh, đánh giá hai tác phẩm thơ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Nắm được nội dung chính mà nhóm trao đổi, trình bày lại được các nội dung đó để hiểu sâu hơn về vấn đề và nâng cao khả năng nói.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Biết cách nói và nghe phù hợp: Người nói và người nghe trao đổi, đánh giá để cùng rút kinh nghiệm.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -179,12 +166,9 @@
           "name": "Ôn tập trang 28",
           "knowledge": [
             {
-              "name": "1. Về mức độ/yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ôn tập nội dung kiến thức Bài 1: Những sắc điệu thi ca",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -197,32 +181,34 @@
           "name": "Tri thức ngữ văn trang 29",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết được một số đặc điểm cơ bản của phong cách cổ điển, hiện thực và lãng mạn qua các tác phẩm văn học tiêu biểu đã học.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Phân tích được các chi tiết tiêu biểu, sự kiện, ngôi kể, điểm nhìn, nhân vật và mối quan hệ của chúng trong tính chỉnh thể của truyện; đánh giá được vai trò của những chi tiết quan trọng trong việc thể hiện nội dung văn bản.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 3
             },
             {
               "name": "Phân tích và đánh giá được giá trị nhận thức, giáo dục và thẩm mĩ của tác phẩm; phát hiện được các giá trị văn hóa, triết lí nhân sinh từ văn bản.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             },
             {
               "name": "Nhận biết được lỗi câu mơ hồ và đề xuất được cách sửa phù hợp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Viết được văn bản nghị luận về một vấn đề có liên quan đến tuổi trẻ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Biết thuyết trình về một vấn đề liên quan đến cơ hội và thách thức đối với đất nước; nắm bắt được nội dung và quan điểm của bài thuyết trình; nhận xét, đánh giá được nội dung và cách thức thuyết trình.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 7
             }
           ]
         },
@@ -230,16 +216,14 @@
           "name": "Lão Hạc",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Học sinh nhận biết được một số yếu tố hình thức (cốt truyện, nhân vật, chi tiết, ngôi kể, ngôn ngữ,…) và nội dung (đề tài, chủ đề, ý nghĩa của văn bản, tư tưởng, giá trị, trình cảm, thái độ của tác giả,…) của văn bản Lão Hạc.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "HS nêu được",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -247,17 +231,15 @@
           "name": "Hai đứa trẻ",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS quan sát bức tranh đời sống phố huyện và tâm trạng nhân vật Liên trong cảnh đêm tối và đợi tàu, người đọc cảm nhận được tình cảm xót thương, trân trọng của nhà văn Thạch Lam đối với những con người nhỏ bé sống quẩn quanh, bế tắc trong xã hội, đặc bi…",
               "requirement": "HS quan sát bức tranh đời sống phố huyện và tâm trạng nhân vật Liên trong cảnh đêm tối và đợi tàu, người đọc cảm nhận được tình cảm xót thương, trân trọng của nhà văn Thạch Lam đối với những con người nhỏ bé sống quẩn quanh, bế tắc trong xã hội, đặc biệt là trẻ thơ.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Thấy được một vài nét độc đáo trong bút pháp nghệ thuật Thạch Lam qua truyện ngắn trữ tình Hai đứa trẻ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -265,16 +247,14 @@
           "name": "Lá Diêu Bông",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS cảm nhận được tình cảm của nhân vật trữ tình.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Thấy được những nét độc đáo về nghệ thuật của bài thơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -282,16 +262,14 @@
           "name": "Thực hành tiếng Việt trang 49",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết được các lỗi câu mơ hồ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Phân tích được lỗi câu mơ hồ, cách sửa và vận dụng được vào quá trình giao tiếp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -299,16 +277,14 @@
           "name": "Cuộc gặp gỡ tình cờ",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS cảm nhận được một cái nhìn mới mẻ về cuộc sống con người Nhật Bản vào đầu thế kỉ 20.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Hiểu được thông điệp mà nhà văn muốn truyền tải, thể hiện sự đồng cảm của tác giả đối với số phận bi đát của những người phụ nữ Nhật Bản.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -316,12 +292,9 @@
           "name": "Viết bài văn nghị luận về một vấn đề có liên quan đến tuổi trẻ",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Viết được văn bản nghị luận về một vấn đề có liên quan đến tuổi trẻ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -329,20 +302,19 @@
           "name": "Trao đổi về một vấn đề liên quan đến cơ hội và thách thức đối với đất nước",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "HS biết cách trao đổi về một vấn đề liên quan đến cơ hội và thách thức đối với đất nước.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Nắm được nội dung chính mà nhóm trao đổi, trình bày lại được các nội dung đó để hiểu sâu hơn về vấn đề và nâng cao khả năng nói.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Biết cách nói và nghe phù hợp: người nói và người nghe trao đổi, đánh giá để cùng rút kinh nghiệm.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -350,12 +322,9 @@
           "name": "Ôn tập trang 66",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ôn tập nội dung kiến thức Bài 2: Những ô cửa nhìn ra cuộc sống",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -368,12 +337,8 @@
           "name": "Tri thức ngữ văn trang 67",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc, viết, nói và nghe; năng lực hợp tác thông qua các hoạt động làm việc nhóm, chia sẻ, góp ý cho bài viết, bài nói của bạn.",
-              "cognitiveLevel": null
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -381,12 +346,8 @@
           "name": "Chuyện chức phán sự đền Tản Viên",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…",
-              "cognitiveLevel": null
+              "name": "Chuyện chức phán sự đền Tản Viên",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -394,12 +355,8 @@
           "name": "Văn tế nghĩa sĩ Cần Giuộc",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…",
-              "cognitiveLevel": null
+              "name": "Văn tế nghĩa sĩ Cần Giuộc",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -407,12 +364,8 @@
           "name": "Vịnh Tản Viên sơn",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…",
-              "cognitiveLevel": null
+              "name": "Vịnh Tản Viên sơn",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -420,12 +373,8 @@
           "name": "Thực hành tiếng Việt trang 82",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực giao tiếp, hợp tác: Thể hiện qua hoạt động làm việc cặp đôi và nhóm trong hoạt động Hình thành kiến thức và Luyện tập.…",
-              "cognitiveLevel": null
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -433,12 +382,8 @@
           "name": "Trên đỉnh non Tản",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…",
-              "cognitiveLevel": null
+              "name": "Trên đỉnh non Tản",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -446,16 +391,8 @@
           "name": "Viết bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện, kí hoặc kịch",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Viết bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện, kí hoặc kịch",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -463,16 +400,8 @@
           "name": "Trình bày so sánh, đánh giá hai tác phẩm truyện, kí hoặc kịch",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết lắng nghe và có phản hồi tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập.",
-              "cognitiveLevel": null
+              "name": "Trình bày so sánh, đánh giá hai tác phẩm truyện, kí hoặc kịch",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -480,12 +409,9 @@
           "name": "Ôn tập trang 98",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ôn tập nội dung kiến thức Bài 3: Sông núi linh thiêng (Truyện truyền kì, văn tế)",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -498,12 +424,8 @@
           "name": "Tri thức ngữ văn trang 99",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự nhủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc, viết, nói và nghe; năng lực hợp tác thôn qua các hoạt động làm việc nhóm, chia sẻ, góp ý cho bài viết, bài nói của bạn..",
-              "cognitiveLevel": null
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -511,12 +433,8 @@
           "name": "Con gà thờ",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…",
-              "cognitiveLevel": null
+              "name": "Con gà thờ",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -524,12 +442,8 @@
           "name": "Những chặng đường hành quân",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…",
-              "cognitiveLevel": null
+              "name": "Những chặng đường hành quân",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -537,12 +451,8 @@
           "name": "Ngõ Tràng An",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…",
-              "cognitiveLevel": null
+              "name": "Ngõ Tràng An",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -550,12 +460,8 @@
           "name": "Thực hành tiếng Việt trang 112",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực giao tiếp, hợp tác: Thể hiện qua hoạt động làm việc cặp đôi và nhóm trong hoạt động Hình thành kiến thức và Luyện tập.…",
-              "cognitiveLevel": null
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -563,12 +469,8 @@
           "name": "Cái giá trị làm người",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…",
-              "cognitiveLevel": null
+              "name": "Cái giá trị làm người",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -576,16 +478,8 @@
           "name": "Viết thư trao đổi về một vấn đề đáng quan tâm",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học thông qua việc tự nhận ra và điều chỉnh được những sai sót, hạn chế của bản thân trong quá trình HT.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác thông qua việc sử dụng ngôn ngữ kết hợp với các loại phương tiện phi ngôn ngữ đa dạng để trình bày thông tin, ý tưởng.",
-              "cognitiveLevel": null
+              "name": "Viết thư trao đổi về một vấn đề đáng quan tâm",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -593,16 +487,8 @@
           "name": "Tranh luận một vấn đề có ý kiến trái ngược",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết lắng nghe và có phản hồi tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập.",
-              "cognitiveLevel": null
+              "name": "Tranh luận một vấn đề có ý kiến trái ngược",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -610,12 +496,9 @@
           "name": "Ôn tập trang 124",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ôn tập nội dung kiến thức Bài 4: Sự thật và trang viết.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -628,16 +511,8 @@
           "name": "Tri thức ngữ văn trang 125",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -645,16 +520,8 @@
           "name": "Màn diễu hành - trình diện quan thanh tra",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Màn diễu hành - trình diện quan thanh tra",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -662,16 +529,8 @@
           "name": "Tiền bạc và tình ái",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Tiền bạc và tình ái",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -679,16 +538,8 @@
           "name": "Đối tượng và những khó khăn của hài kịch",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Đối tượng và những khó khăn của hài kịch",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -696,12 +547,8 @@
           "name": "Thực hành tiếng Việt trang 143",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực giao tiếp, hợp tác: Thể hiện qua hoạt động làm việc cặp đôi và nhóm trong hoạt động Hình thành kiến thức và Luyện tập.…",
-              "cognitiveLevel": null
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -709,16 +556,8 @@
           "name": "Thật và giả",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Thật và giả",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -726,16 +565,8 @@
           "name": "Viết thư trao đổi công việc",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Viết thư trao đổi công việc",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -743,16 +574,8 @@
           "name": "Tranh luận một vấn đề xã hội có những ý kiến trái ngược nhau",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết lắng nghe và có phản hồi tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập.",
-              "cognitiveLevel": null
+              "name": "Tranh luận một vấn đề xã hội có những ý kiến trái ngược nhau",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -760,12 +583,9 @@
           "name": "Ôn tập trang 159",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ôn tập nội dung kiến thức Bài 5: Tiếng cười trên sân khấu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -796,10 +616,6 @@
             {
               "name": "Biết thuyết trình về một vấn đề liên quan đến cơ hội và thách thức đối với đất nước; nắm bắt được nội dung và quan điểm của bài thuyết trình; nhận xét, đánh giá được nội dung và cách thức thuyết trình.",
               "cognitiveLevel": "ApplyHigh"
-            },
-            {
-              "name": "Tôn trọng sự khác biệt trong phong cách cá nhân.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -807,16 +623,8 @@
           "name": "Đây thôn Vĩ Dạ",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Đây thôn Vĩ Dạ",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -824,16 +632,8 @@
           "name": "Đàn ghi ta của Lor-ca",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Đàn ghi ta của Lor-ca",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -841,16 +641,8 @@
           "name": "San-va-đo Đa-li và Sự dai dẳng của kí ức",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "San-va-đo Đa-li và Sự dai dẳng của kí ức",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -858,12 +650,8 @@
           "name": "Thực hành tiếng Việt trang 13",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực giao tiếp, hợp tác: Thể hiện qua hoạt động làm việc cặp đôi và nhóm trong hoạt động Hình thành kiến thức và Luyện tập.…",
-              "cognitiveLevel": null
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -871,16 +659,8 @@
           "name": "Tự do",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Tự do",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -888,16 +668,8 @@
           "name": "Viết bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học thông qua việc tự nhận ra và điều chỉnh được những sai sót, hạn chế của bản thân trong quá trình học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác thông qua việc thảo luận, trao đổi ý tưởng, góp ý cho bài viết của bạn.",
-              "cognitiveLevel": null
+              "name": "Viết bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -905,16 +677,8 @@
           "name": "Trao đổi về một vấn đề liên quan đến cơ hội và thách thức đối với đất nước",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết lắng nghe và có phản hồi tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập.",
-              "cognitiveLevel": null
+              "name": "Trao đổi về một vấn đề liên quan đến cơ hội và thách thức đối với đất nước",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -922,12 +686,9 @@
           "name": "Ôn tập trang 22",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ôn tập nội dung kiến thức Bài 6: Trong thế giới của giấc mơ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -965,7 +726,7 @@
             },
             {
               "name": "Có nhận thức đúng đắn về ý nghĩa của các giá trị vật chất và tinh thần để ứng xử phù hợp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -973,16 +734,8 @@
           "name": "Hai quan niệm về gia đình và xã hội",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Hai quan niệm về gia đình và xã hội",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -990,16 +743,8 @@
           "name": "Ở Va-xan",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Ở Va-xan",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1007,16 +752,8 @@
           "name": "Áo dài đầu thế kỉ XX",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Áo dài đầu thế kỉ XX",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1024,12 +761,8 @@
           "name": "Thực hành tiếng Việt trang 42",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực giao tiếp, hợp tác: Thể hiện qua hoạt động làm việc cặp đôi và nhóm trong hoạt động Hình thành kiến thức và Luyện tập.…",
-              "cognitiveLevel": null
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1037,16 +770,8 @@
           "name": "Ngày 30 tết",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Ngày 30 tết",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1054,16 +779,8 @@
           "name": "Viết báo cáo kết quả của bài tập tự án về một vấn đề xã hội",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học thông qua việc tự nhận ra và điều chỉnh được những sai sót, hạn chế của bản thân trong quá trình học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác thông qua việc thảo luận, trao đổi ý tưởng, góp ý cho bài viết của bạn.",
-              "cognitiveLevel": null
+              "name": "Viết báo cáo kết quả của bài tập tự án về một vấn đề xã hội",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1071,16 +788,8 @@
           "name": "Trình bày báo cáo kết quả bài tập sự án về một vấn đề xã hội",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết lắng nghe và có phản hồi tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập.",
-              "cognitiveLevel": null
+              "name": "Trình bày báo cáo kết quả bài tập sự án về một vấn đề xã hội",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1088,12 +797,9 @@
           "name": "Ôn tập trang 57",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ôn tập nội dung kiến thức Bài 7: Trong ánh đèn thành thị.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -1139,16 +845,8 @@
           "name": "Tuyên ngôn độc lập",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Tuyên ngôn độc lập",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1156,16 +854,8 @@
           "name": "Nguyên tiêu",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Nguyên tiêu",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1173,16 +863,8 @@
           "name": "Giá trị của tập truyện và kí (Nguyễn Ái Quốc)",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Giá trị của tập truyện và kí (Nguyễn Ái Quốc)",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1190,12 +872,8 @@
           "name": "Thực hành tiếng Việt trang 73",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực giao tiếp, hợp tác: Thể hiện qua hoạt động làm việc cặp đôi và nhóm trong hoạt động Hình thành kiến thức và Luyện tập.…",
-              "cognitiveLevel": null
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1203,16 +881,8 @@
           "name": "Những trò lố hay là Va-ren và Phan Bội Châu",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Những trò lố hay là Va-ren và Phan Bội Châu",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1220,16 +890,8 @@
           "name": "Cảnh rừng Việt Bắc",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Cảnh rừng Việt Bắc",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1237,16 +899,8 @@
           "name": "Viết bài phát biểu trong lễ phát động một phong trào hoặc một hoạt động xã hội",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học thông qua việc tự nhận ra và điều chỉnh được những sai sót, hạn chế của bản thân trong quá trình học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác thông qua việc thảo luận, trao đổi ý tưởng, góp ý cho bài viết của bạn.",
-              "cognitiveLevel": null
+              "name": "Viết bài phát biểu trong lễ phát động một phong trào hoặc một hoạt động xã hội",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1254,16 +908,8 @@
           "name": "Thuyết trình về một vấn đề liên quan đến cơ hội và thách thức của đất nước",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết lắng nghe và có phản hồi tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập.",
-              "cognitiveLevel": null
+              "name": "Thuyết trình về một vấn đề liên quan đến cơ hội và thách thức của đất nước",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1271,12 +917,9 @@
           "name": "Ôn tập trang 84",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ôn tập nội dung kiến thức Bài 8: Hai tay xây dựng một sơn hà.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -1316,10 +959,6 @@
             {
               "name": "Biết trình bày báo cáo kết quả nghiên cứu, sử dụng các phương tiện hỗ trợ phù hợp; nhận xét, đánh giá được nội dung và cách thức thuyết minh.",
               "cognitiveLevel": "ApplyHigh"
-            },
-            {
-              "name": "Trung thực trong học tập và nghiên cứu.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1327,16 +966,8 @@
           "name": "Khuôn đúc đồng Cổ Loa: \"Nỏ thần\" không chỉ là truyền thuyết",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Khuôn đúc đồng Cổ Loa: \"Nỏ thần\" không chỉ là truyền thuyết",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1344,16 +975,8 @@
           "name": "Sự ô nhiễm nguồn nước trên bề mặt trái đất và hậu quả",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Sự ô nhiễm nguồn nước trên bề mặt trái đất và hậu quả",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1361,16 +984,8 @@
           "name": "Đợi mưa trên đảo Sinh Tồn",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Đợi mưa trên đảo Sinh Tồn",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1378,12 +993,8 @@
           "name": "Thực hành tiếng Việt trang 99",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực giao tiếp, hợp tác: Thể hiện qua hoạt động làm việc cặp đôi và nhóm trong hoạt động Hình thành kiến thức và Luyện tập.…",
-              "cognitiveLevel": null
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1391,16 +1002,8 @@
           "name": "Dòng Mê Kông \"giận dữ\"",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Biết chủ động, tích cực thực hiện những nhiệm vụ của bản thân trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết chủ động đề xuất mục đích hợp tác khi được giao nhiệm vụ.",
-              "cognitiveLevel": null
+              "name": "Dòng Mê Kông \"giận dữ\"",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1408,16 +1011,8 @@
           "name": "Viết báo cáo kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học thông qua việc tự nhận ra và điều chỉnh được những sai sót, hạn chế của bản thân trong quá trình học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác thông qua việc thảo luận, trao đổi ý tưởng, góp ý cho bài viết của bạn.",
-              "cognitiveLevel": null
+              "name": "Viết báo cáo kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1425,16 +1020,8 @@
           "name": "Trình bày báo cáo kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp, hợp tác: Biết lắng nghe và có phản hồi tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập.",
-              "cognitiveLevel": null
+              "name": "Trình bày báo cáo kết quả nghiên cứu về một vấn đề tự nhiên hoặc xã hội",
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1442,27 +1029,15 @@
           "name": "Ôn tập trang 119",
           "knowledge": [
             {
-              "name": "1. Về mức độ/ yêu cầu cần đạt",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ôn tập nội dung kiến thức Bài 9: Khám phá tự nhiên và xã hội.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
         {
           "name": "B. Hệ thống hóa về văn học Việt Nam",
-          "knowledge": [
-            {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tự chủ và tự học, năng lực giải quyết vấn đề và sáng tạo thông qua hoạt động đọc; năng lực hợp tác thông qua các hoạt động làm việc nhóm…",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     }

@@ -28,7 +28,12 @@ public sealed record RawQuestionData(
 public sealed record RawEssayStep(
     string StepName,
     string? AiSuggestedErrorKind,
-    bool IsVerified);
+    bool IsVerified,
+    string? ErrorId = null,
+    string? Category = null,
+    string? ErrorCode = null,
+    string? VerificationStatus = null,
+    string? RootErrorId = null);
 
 public sealed record RawSessionData(
     Guid SessionId,
@@ -96,14 +101,22 @@ public sealed class AssessmentDataNormalizer
 
                 foreach (var step in q.EssaySteps)
                 {
+                    var verificationStatus = !string.IsNullOrWhiteSpace(step.VerificationStatus)
+                        ? step.VerificationStatus!
+                        : step.IsVerified
+                            ? "VERIFIED"
+                            : step.AiSuggestedErrorKind != null ? "AI_SUGGESTED" : "UNKNOWN";
                     essaySignals.Add(new EssayStepSignal(
                         AttemptId: attempt.AttemptId,
                         AssignmentId: attempt.AssignmentId,
                         StepName: step.StepName,
-                        AiSuggestedErrorKind: step.AiSuggestedErrorKind,
+                        AiSuggestedErrorKind: step.Category ?? step.AiSuggestedErrorKind,
                         IsVerified: step.IsVerified,
-                        VerificationStatus: step.IsVerified ? "VERIFIED" :
-                            step.AiSuggestedErrorKind != null ? "AI_SUGGESTED" : "UNKNOWN"));
+                        VerificationStatus: verificationStatus,
+                        ErrorId: step.ErrorId,
+                        Category: step.Category,
+                        ErrorCode: step.ErrorCode,
+                        RootErrorId: step.RootErrorId));
                 }
             }
         }

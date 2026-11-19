@@ -24,7 +24,7 @@
             },
             {
               "name": "Quy đồng được mẫu thức của nhiều phân thức.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính được giá trị của phân thức khi biết giá trị của các biến.",
@@ -46,10 +46,6 @@
             {
               "name": "Hiểu được phân thức đối của một phân thức và sử dụng được phân thức đối chuyển một phép trừ phân thức thành phép cộng với phân thức đối.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Góp phần tạo cơ hội để HS phát triển một số NL toán học như: NL mô hình hóa toán học; NL giải quyết vấn đề toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -67,10 +63,6 @@
             {
               "name": "Tìm được phân thức nghịch đảo của một phân thức, thực hiện được phép chia đối với hai phân thức đại số.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Góp phần tạo cơ hội để HS phát triển một số NL toán học như: NL mô hình hóa toán học; NL giải quyết vấn đề toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -79,15 +71,15 @@
           "knowledge": [
             {
               "name": "Phân thức đại số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phép cộng, phép trừ phân thức đại số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phép nhân, phép chia các phân thức đại số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -127,7 +119,7 @@
             },
             {
               "name": "Lập được kế hoạch chi tiêu của bản thân.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -167,7 +159,7 @@
           "knowledge": [
             {
               "name": "Thiết lập được bảng giá trị của hàm số bậc nhất y = ax + b (a ≠ 0)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Sử dụng hàm số bậc nhất để giải quyết các bài toán thực tế.",
@@ -180,7 +172,7 @@
           "knowledge": [
             {
               "name": "Thiết lập bảng giá trị của hàm số bậc nhất y = ax + b (a ≠ 0).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vẽ được đồ thị của hàm số bậc nhất y = ax + b (a ≠ 0)",
@@ -205,7 +197,7 @@
           "knowledge": [
             {
               "name": "HS ôn tập lại các kiến thức trọng tâm trong bài: Hàm số; Mặt phẳng tọa độ. Đồ thị của hàm số; Hàm số bậc nhất y = ax+b (a ≠ 0) và đồ thị của hàm số bậc nhất y = ax+b (a ≠ 0).",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng, giải quyết một số vấn đề toán học và thực tiễn gắn với các kiến thức có trong chương III.",
@@ -265,15 +257,15 @@
           "knowledge": [
             {
               "name": "Hình chóp tam giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính diện tích xung quanh và thể tích của hình chóp tam giác đều, hình chóp tứ giác đều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -404,7 +396,7 @@
           "knowledge": [
             {
               "name": "HS ôn tập lại các kiến thức trọng tâm trong bài:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng, giải quyết một số vấn đề toán học và thực tiễn gắn với các kiến thức có trong chương V.",
@@ -466,7 +458,7 @@
             },
             {
               "name": "Xác định các kết quả thuận lợi cho một biến cố liên quan tới hành động, thực nghiệm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -489,7 +481,7 @@
             {
               "name": "HS ôn tập lại các kiến thức trọng tâm trong bài: Thu thập và phân loại dữ liệu; Mô tả và biểu diễn dữ liệu trên các bảng, biểu đồ; Phân tích à xử lí dữ liệu thu được ở dạng bảng, biểu đồ; Xác suất của biến cố ngẫu nhiên, xác suất thực nghiệm của biến c…",
               "requirement": "HS ôn tập lại các kiến thức trọng tâm trong bài: Thu thập và phân loại dữ liệu; Mô tả và biểu diễn dữ liệu trên các bảng, biểu đồ; Phân tích à xử lí dữ liệu thu được ở dạng bảng, biểu đồ; Xác suất của biến cố ngẫu nhiên, xác suất thực nghiệm của biến cố trong một số trò chơi đơn giản.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng, giải quyết một số vấn đề toán học và thực tiễn gắn với các kiến thức có trong chương VI.",
@@ -524,7 +516,7 @@
             },
             {
               "name": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc nhất (ví dụ: các bài toán liên quan đến chuyển động trong Vật Lí, các bài toán liên quan đến Hóa học).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -533,7 +525,7 @@
           "knowledge": [
             {
               "name": "Ôn tập kiến thức về: Phương trình bậc nhất một ẩn và Ứng dụng của phương trình bậc nhất để giải các bài toán có tính chất thực tế.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -615,7 +607,7 @@
             },
             {
               "name": "Tính chất của 2 tam giác đồng dạng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết vận dụng kiến thức: Định nghĩa đồng dạng và định lý Thales vào chứng minh đồng dạng.",
@@ -649,7 +641,7 @@
             },
             {
               "name": "Hiểu các bước chứng minh hai tam giác đồng dạng theo trường hợp thứ hai.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Áp dụng trường hợp thứ hai của tam giác vào tam giác vuông.",
@@ -709,23 +701,23 @@
           "knowledge": [
             {
               "name": "HS được củng cố nội dung các kiến thức đã học của chương:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Định lý Thalès",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đường trung bình của tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính chất tia phân giác của góc trong tam giác",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Các trường hợp đồng dạng của tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

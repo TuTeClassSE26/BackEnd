@@ -11,48 +11,34 @@
           "name": "Bài 2: Phản ứng hóa học",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Nêu được khái niệm, đưa ra được ví dụ minh hoạ và phân biệt được biến đổi vật lí, biến đổi hoá học.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "+ Tiến hành được một số thí nghiệm về biến đổi vật lí và biến đổi hoá học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "+ Nêu được khái niệm phản ứng hoá học, chất đầu, sản phẩm và sự sắp xếp khác nhau của các nguyên tử trong phân tử các chất.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "+ Chỉ ra được một số dấu hiệu chứng tỏ có phản ứng hoá học xảy ra.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "+ Nêu được khái niệm, đưa ra được ví dụ minh hoạ về phản ứng toả nhiệt, thu nhiệt và trình bày được các ứng dụng phổ biến của phản ứng toả nhiệt (đốt cháy than, xăng, dầu).",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "b. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Tự chủ và tự học: Chủ động, tích cực nghiên cứu SGK, tài liệu tham khảo …",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 11
             }
           ]
         },
@@ -60,44 +46,29 @@
           "name": "Bài 3: Mol và tỉ khối chất khí",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực khoa học tự nhiên",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được khái niệm mol, tính được khối lượng mol và chuyển đổi được giữa số mol và khối lượng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Nêu được khái niệm tỉ khối, viết được công thức tính tỉ khối của chất khí và so sánh được chất khí này nặng hay nhẹ hơn chất khí khác, công thức tính tỉ khối.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Nêu được khái niệm thể tích mol của chất khí ở áp suất 1 bar và 25 o C.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Sử dụng công thức n (mol) = V ( L ) 24,79 ( m o l / L ) để chuyển đổi giữa số mol và thể tích chất khí ở điều kiện chuẩn: áp suất 1 bar ở 25 o C.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "b. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Tự chủ và tự học: Chủ động, tích cực tìm hiểu lĩnh hội kiến thức.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Giao tiếp và hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },
@@ -118,7 +89,7 @@
             },
             {
               "name": "Tiến hành được thí nghiệm pha một sung dịch theo một nồng độ cho trước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -127,7 +98,7 @@
           "knowledge": [
             {
               "name": "Tiến hành được thí nghiệm để chứng minh: trong phản ứng hóa học khối lượng được bảo toàn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phát biểu được định lật bảo toàn khối lượng.",
@@ -143,7 +114,7 @@
             },
             {
               "name": "Lập được sơ đồ phản ứng hóa học dạng chữ và phương trình hóa học (dùng công thức hóa học) của một số phản ứng hóa học cụ thể.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -177,7 +148,7 @@
             },
             {
               "name": "Tiến hành được thí nghiệm và quan sát thực tiễn:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ So sánh được tốc độ một số phản ứng hóa học.",
@@ -228,7 +199,7 @@
             },
             {
               "name": "Tra được bảng tính tan để biết một hydroxide cụ thể thuộc loại kiềm hoặc base không tan.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được thang pH, sử dụng pH để đánh giá độ acid – base của dung dịch.",
@@ -236,7 +207,7 @@
             },
             {
               "name": "Tiến hành được một số thí nghiệm đo pH (bằng giấy pH) một số loại thực phẩm (đồ uống, hoa quả, …)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Liên hệ được pH trong dạ dày, trong máu, trong nước mưa, đất.",

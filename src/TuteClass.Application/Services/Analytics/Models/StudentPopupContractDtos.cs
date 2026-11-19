@@ -59,7 +59,9 @@ public sealed record StudentOverviewDto(
     IReadOnlyList<OverviewPointDto> Points,
     string AiInputHash,
     OverviewSavedCommentDto? SavedComment,
-    StructuredAIInsightsResult? SavedInsights = null);
+    StructuredAIInsightsResult? SavedInsights = null,
+    StructuredAIInsightsResult? SavedHighlightInsights = null,
+    string? HighlightInputHash = null);
 
 public sealed record AssignmentAnalysisDto(
     Guid AssignmentId,

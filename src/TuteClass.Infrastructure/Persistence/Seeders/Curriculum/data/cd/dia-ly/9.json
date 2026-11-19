@@ -29,11 +29,11 @@
           "knowledge": [
             {
               "name": "Đọc bản đồ dân số Việt Nam để rút ra đặc điểm phân bố dân cư.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trình bày sự khác biệt giữa quần cư thành thị và quần cư nông thôn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -81,7 +81,7 @@
           "knowledge": [
             {
               "name": "Tìm kiếm thông tin, viết báo cáo ngắn về một số mô hình sản xuất nông nghiệp có hiệu quả.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -98,7 +98,7 @@
             },
             {
               "name": "Giải thích tại sao phải phát triển công nghiệp xanh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -166,7 +166,7 @@
             },
             {
               "name": "xã hội của vùng Trung du và miền núi Bắc Bộ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },

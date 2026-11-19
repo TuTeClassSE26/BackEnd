@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Hiểu định nghĩa của sự đồng biến, nghịch biến của hàm số và mối liên hệ giữa khái niệm này với đạo hàm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nắm được quy tắc xét tính đơn điệu của hàm số.",
@@ -61,11 +61,11 @@
             },
             {
               "name": "Phân biệt việc tìm giá trị lớn nhất, giá trị nhỏ nhất với tìm cực trị của hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Dựa vào đồ thị chỉ ra được giá trị lớn nhất, giá trị nhỏ nhất của hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết vận dụng giá trị lớn nhất, giá trị nhỏ nhất vào giải các bài toán thực tế.",
@@ -91,12 +91,12 @@
             },
             {
               "name": "Mô tả được sơ đồ tổng quát để khảo sát hàm số (tìm tập xác định, xét chiều biến thiên, tìm cực trị, tìm tiệm cận, lập bảng biến thiên, vẽ đồ thị).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Khảo sát được tập xác định, chiều biến thiên, cực trị, tiệm cận, bảng biến thiên và vẽ đồ thị của các hàm số: y = ax 3 + bx 2 + cx + d ( a ≠ 0); y = a x + b c x + d ( c ≠ 0, ad – bc ≠ 0); y = a x 2 + b x + c m x + n ( a ≠ 0, m ≠ 1 đa thức tử không chi…",
               "requirement": "Khảo sát được tập xác định, chiều biến thiên, cực trị, tiệm cận, bảng biến thiên và vẽ đồ thị của các hàm số: y = ax 3 + bx 2 + cx + d ( a ≠ 0); y = a x + b c x + d ( c ≠ 0, ad – bc ≠ 0); y = a x 2 + b x + c m x + n ( a ≠ 0, m ≠ 1 đa thức tử không chia hết cho đa thức mẫu).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được tính đối xứng (trục đối xứng, tâm đối xứng) của đồ thị các hàm số trên.",
@@ -109,7 +109,7 @@
           "knowledge": [
             {
               "name": "Ôn tập và củng cố về:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được tính đồng biến, nghịch biến của một hàm số trên một khoảng dựa vào dấu của đạo hàm cấp một của nó. Thể hiện được tính đồng biến, nghịch biến của hàm số trong bảng biến thiên.",
@@ -199,7 +199,7 @@
           "knowledge": [
             {
               "name": "Ôn tập củng cố về:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được vectơ và các phép toán vectơ trong không gian (tổng và hiệu của hai vectơ, tích của một số với một vectơ, tích vô hướng của hai vectơ).",
@@ -279,7 +279,7 @@
           "knowledge": [
             {
               "name": "Ôn tập và củng cố về:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết và đọc được thông tin số liệu của mẫu số liệu ghép nhóm thông qua biểu đồ, bảng biểu.",
@@ -325,11 +325,11 @@
             },
             {
               "name": "Xem xét sự thay đổi hình dạng của đồ thị hàm số bậc ba khi thay đổi các hệ số a, b, c, d trong công thức hàm số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Ôn tập và minh họa các tính chất đã học về hàm số bậc ba.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -372,7 +372,7 @@
             },
             {
               "name": "y = x α ( α ≠ - 1 ) ; y = 1 x ; y = sin x ; y = cos x ; y = 1 cos 2 x ; y = 1 sin 2 x ; y = a x ; y = e x .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tính được nguyên hàm trong những trường hợp đơn giản.",
@@ -410,7 +410,7 @@
             },
             {
               "name": "Hiểu rõ và khắc sâu diện tích hình phẳng, thể tích khối tròn xoay khi quay hình phẳng quanh trục Ox từ đồ thị, từ hàm số cho trước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -419,11 +419,11 @@
           "knowledge": [
             {
               "name": "Ôn tập và củng cố về:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Khái niệm và tính chất cơ bản của nguyên hàm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Xác định nguyên hàm của một số hàm số sơ cấp; tính được nguyên hàm trong những trường hợp đơn giản.",
@@ -458,7 +458,7 @@
             },
             {
               "name": "Thiết lập được điều kiện để hai mặt phẳng song song, vuông góc với nhau.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tính được khoảng cách từ một điểm đến một mặt phẳng bằng phương pháp toạ độ.",
@@ -479,7 +479,7 @@
             },
             {
               "name": "Thiết lập được phương trình của đường thẳng trong hệ trục toạ độ theo một trong hai cách cơ bản: qua một điểm và biết một vectơ chỉ phương, qua hai điểm của đường thẳng trong không gian.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Xác định được điều kiện để hai đường thẳng chéo nhau, cắt nhau, song song hoặc vuông góc với nhau.",
@@ -487,7 +487,7 @@
             },
             {
               "name": "Thiết lập được công thức tính góc giữa hai đường thẳng, giữa đường thẳng và mặt phẳng, giữa hai mặt phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng được kiến thức về phương trình đường thẳng trong không gian để giải một số bài toán liên quan đến thực tiễn.",
@@ -517,7 +517,7 @@
           "knowledge": [
             {
               "name": "Ôn tập củng cố về:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được phương trình mặt phẳng, phương trình đường thẳng trong không gian, phương trình mặt cầu trong không gian.",
@@ -597,7 +597,7 @@
           "knowledge": [
             {
               "name": "Ôn tập và củng cố về:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được khái niệm về xác suất có điều kiện.",
@@ -648,7 +648,7 @@
             },
             {
               "name": "Xem xét, mô phỏng các bài toán tích phân xác định.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Ôn tập và minh họa các khái niệm đã học về tích phân.",
@@ -665,19 +665,19 @@
             },
             {
               "name": "Biểu diễn điểm, vectơ, các phép toán vectơ trong hệ trục tọa độ Oxyz",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vẽ đường thẳng, mặt phẳng, mặt cầu trong hệ trục tọa độ Oxyz",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Xem xét sự thay đổi hình dạng khi thay đổi các yếu tố trong phương trình của chúng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Xem xét, mô phỏng các bài toán tọa độ không gian.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Ôn tập và minh họa các khái niệm của hình học tọa độ.",

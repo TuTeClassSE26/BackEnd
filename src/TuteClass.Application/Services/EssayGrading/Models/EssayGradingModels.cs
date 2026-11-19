@@ -91,6 +91,17 @@ public sealed record EvaluateSingleQuestionInput(
     string? ImageUrl = null,
     string? ImageBase64 = null);
 
+public sealed record StepErrorResultDto(
+    string ErrorId,
+    string ErrorCode,
+    string Category,
+    string Evidence,
+    string? ExpectedCorrection = null,
+    string? RootErrorId = null,
+    decimal? Confidence = null,
+    string VerificationStatus = "AI_DETECTED",
+    string? TeacherNote = null);
+
 public sealed record StepEvaluationResultDto(
     int StepNumber,
     string Description,
@@ -106,7 +117,9 @@ public sealed record StepEvaluationResultDto(
     string? StepName = null,
     string? Evidence = null,
     decimal? Confidence = null,
-    string? VerifierType = null);
+    string? VerifierType = null,
+    IReadOnlyList<StepErrorResultDto>? Errors = null,
+    bool TeacherVerified = false);
 
 public sealed record SingleQuestionEvaluationResultDto(
     Guid? QuestionId,

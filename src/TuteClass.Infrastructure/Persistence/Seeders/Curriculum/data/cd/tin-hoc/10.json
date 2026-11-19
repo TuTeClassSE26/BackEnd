@@ -33,7 +33,7 @@
             },
             {
               "name": "Chuyển đổi được giữa các đơn vị lưu trữ dữ liệu: B, KB, MB,…",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giới thiệu được các thành tựu nổi bật ở một số mốc thời gian để minh họa sự phát triển của ngành tin học.",
@@ -123,7 +123,7 @@
           "knowledge": [
             {
               "name": "Hiểu rõ hơn dịch vụ điện toán đám mây thông qua việc sử dụng một dịch vụ đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Sử dụng một số chức năng xử lí thông tin trên máy tính cá nhân và thiết bị số, dịch tự động văn bản hay tiếng nói.",
@@ -209,7 +209,7 @@
             },
             {
               "name": "Bắt đầu chạy được một vài chương trình tính toán đơn giản trong môi trường Python.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -226,7 +226,7 @@
             },
             {
               "name": "Làm quen được với cửa sổ Code trong Python để soạn thảo, lưu và thực hiện chương trình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -239,7 +239,7 @@
             },
             {
               "name": "Bước đầu nhận thấy được cách báo lỗi của Python.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết được Python dùng màu sắc để hỗ trợ người dùng.",
@@ -277,7 +277,7 @@
           "knowledge": [
             {
               "name": "Viết và thực hiện một vài chương trình Python đơn giản với dữ liệu nhập vào từ bàn phím.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết được một số hàm toán học do Python cung cấp.",
@@ -355,11 +355,11 @@
           "knowledge": [
             {
               "name": "Chạy và kiểm thử được chương trình",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Rèn luyện được kĩ năng viết chương trình có khai báo và gọi hàm",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tìm hiểu và sử dụng được hàm time có trong thư viện",
@@ -389,15 +389,15 @@
           "knowledge": [
             {
               "name": "Tìm và xóa được kí tự trong xâu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tách được xâu con, thay thế được xâu con.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đếm được số lần xuất hiện kí tự cho trước trong xâu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -480,23 +480,23 @@
           "knowledge": [
             {
               "name": "Biết được một số thông tin cơ bản về nhóm nghề thiết kế và lập trình:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Sơ lược về các công việc chính.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Yêu cầu chính về kiến thức và kĩ năng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Các ngành học có liên quan ở các bậc học tiếp theo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Nhu cầu nhân lực hiện tại và tương lai.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -509,11 +509,11 @@
             },
             {
               "name": "Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi thông tin hướng nghiệp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày, giới thiệu về một vài nghề trong nhóm nghề thiết kế và lập trình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -535,7 +535,7 @@
             },
             {
               "name": "Chuyển đổi được số đếm hệ nhị phân sang giá trị thập phân và ngược lại.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết được các phép toán bit là cơ sở để thực hiện các tính toán số học nhị phân.",
@@ -552,7 +552,7 @@
           "knowledge": [
             {
               "name": "Thực hiện các phép toán bit NOT, AND, OR và XOR theo từng bit và cho dãy bit.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được các phép toán cộng và nhân hai số nhị phân.",
@@ -604,11 +604,11 @@
           "knowledge": [
             {
               "name": "Bước đầu quen được với một số thành phần chính trong màn hình làm việc của GIMP.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tạo được tệp ảnh mới, lưu được tệp ảnh với định dạng chuẩn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Bước đầu nhận diện được các lớp ảnh, chọn và đổi được tên lớp ảnh.",
@@ -659,7 +659,7 @@
             },
             {
               "name": "Tạo được các sản phẩm đồ hoạ đơn giản như logo, poster.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

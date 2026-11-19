@@ -132,14 +132,108 @@ public sealed class AssessmentRawDataLoader(
                 return [];
             }
 
-            var result = new List<RawEssayStep>();
+            // Index all errorIds in this question for broken-root detection (K4).
+            var allErrorIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var step in steps.EnumerateArray())
             {
-                var stepName = GetString(step, "stepName") ?? GetString(step, "StepName") ?? "step";
-                var status = GetString(step, "status") ?? GetString(step, "Status");
-                var kind = StudentAssessmentCalculator.MapFirstErrorKind(status);
-                var verified = GetBool(step, "teacherVerified") || GetBool(step, "TeacherVerified");
-                result.Add(new RawEssayStep(stepName, kind, verified));
+                if (!TryGetErrors(step, out var errorsEl))
+                    continue;
+                foreach (var err in errorsEl.EnumerateArray())
+                {
+                    var id = GetString(err, "errorId") ?? GetString(err, "ErrorId") ?? GetString(err, "error_id");
+                    if (!string.IsNullOrWhiteSpace(id))
+                        allErrorIds.Add(id);
+                }
+            }
+
+            var result = new List<RawEssayStep>();
+            var seenErrorIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var emittedTaxonomy = false;
+
+            foreach (var step in steps.EnumerateArray())
+            {
+                var stepName = GetString(step, "stepName")
+                    ?? GetString(step, "StepName")
+                    ?? GetString(step, "description")
+                    ?? "step";
+
+                if (!TryGetErrors(step, out var errorsEl))
+                {
+                    // Legacy coarse step signal when no errors[] on this step.
+                    var status = GetString(step, "status") ?? GetString(step, "Status");
+                    var kind = StudentAssessmentCalculator.MapFirstErrorKind(status);
+                    var verified = GetBool(step, "teacherVerified") || GetBool(step, "TeacherVerified");
+                    result.Add(new RawEssayStep(stepName, kind, verified));
+                    continue;
+                }
+
+                var stepHadTaxonomy = false;
+                foreach (var err in errorsEl.EnumerateArray())
+                {
+                    stepHadTaxonomy = true;
+                    var errorId = GetString(err, "errorId") ?? GetString(err, "ErrorId") ?? GetString(err, "error_id");
+                    var verification = GetString(err, "verificationStatus")
+                        ?? GetString(err, "VerificationStatus")
+                        ?? "AI_DETECTED";
+                    var category = GetString(err, "category") ?? GetString(err, "Category");
+                    var errorCode = GetString(err, "errorCode") ?? GetString(err, "ErrorCode") ?? GetString(err, "error_code");
+                    var rootErrorId = GetString(err, "rootErrorId") ?? GetString(err, "RootErrorId") ?? GetString(err, "root_error_id");
+                    if (string.IsNullOrWhiteSpace(rootErrorId))
+                        rootErrorId = null;
+
+                    var isTeacherVerified = string.Equals(verification, "TEACHER_VERIFIED", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(verification, "TEACHER_CORRECTED", StringComparison.OrdinalIgnoreCase);
+
+                    // Observed (unverified) AI signals — not counted as verified.
+                    if (!isTeacherVerified)
+                    {
+                        if (!string.IsNullOrWhiteSpace(errorId) && seenErrorIds.Add(errorId!))
+                        {
+                            result.Add(new RawEssayStep(
+                                stepName,
+                                category ?? StudentAssessmentCalculator.MapFirstErrorKind(GetString(step, "status")),
+                                IsVerified: false,
+                                ErrorId: errorId,
+                                Category: category,
+                                ErrorCode: errorCode,
+                                VerificationStatus: verification,
+                                RootErrorId: rootErrorId));
+                        }
+                        continue;
+                    }
+
+                    // K4: only root errors; broken rootErrorId does not promote.
+                    if (rootErrorId is not null)
+                    {
+                        if (!allErrorIds.Contains(rootErrorId))
+                            continue; // broken pointer — skip, do not promote
+                        continue; // consequential — not an independent root
+                    }
+
+                    if (string.IsNullOrWhiteSpace(errorId) || !seenErrorIds.Add(errorId!))
+                        continue;
+
+                    emittedTaxonomy = true;
+                    result.Add(new RawEssayStep(
+                        stepName,
+                        category,
+                        IsVerified: true,
+                        ErrorId: errorId,
+                        Category: category,
+                        ErrorCode: errorCode,
+                        VerificationStatus: verification,
+                        RootErrorId: null));
+                }
+
+                // Steps with empty errors[] array: optional coarse fallback only if no taxonomy emitted for answer yet.
+                if (!stepHadTaxonomy || errorsEl.GetArrayLength() == 0)
+                {
+                    var status = GetString(step, "status") ?? GetString(step, "Status");
+                    var kind = StudentAssessmentCalculator.MapFirstErrorKind(status);
+                    var verified = GetBool(step, "teacherVerified") || GetBool(step, "TeacherVerified");
+                    if (!emittedTaxonomy)
+                        result.Add(new RawEssayStep(stepName, kind, verified));
+                }
             }
 
             return result;
@@ -148,6 +242,14 @@ public sealed class AssessmentRawDataLoader(
         {
             return [];
         }
+    }
+
+    private static bool TryGetErrors(JsonElement step, out JsonElement errors)
+    {
+        if (step.TryGetProperty("errors", out errors) || step.TryGetProperty("Errors", out errors))
+            return errors.ValueKind == JsonValueKind.Array;
+        errors = default;
+        return false;
     }
 
     private static bool IsAttempted(AssignmentQuestion question, StudentAnswer? answer)

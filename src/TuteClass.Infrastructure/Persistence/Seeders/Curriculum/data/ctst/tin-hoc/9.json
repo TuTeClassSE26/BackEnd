@@ -107,16 +107,14 @@
           "name": "Bài 6A: Tổ chức dữ liệu cho dự án quản lí tài chính gia đình",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết được mục tiêu, kế hoạch thực hiện dự án quản lí tài chính gia đình.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Sử dụng được công cụ Data Validation để hỗ trợ nhập dữ liệu.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -142,16 +140,14 @@
           "name": "Bài 9A: Tổng hợp, đối chiếu thu, chi",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Tổng hợp thu, chi theo tháng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Sử dụng hàm IF để đối chiếu, hỗ trợ cân đối thu, chi.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -159,16 +155,14 @@
           "name": "Bài 10A: Thực hành trực quan hoá dữ liệu và đánh giá dự án",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thực hiện được trực quan hóa dữ liệu để hỗ trợ phân tích, đánh giá tình hình thu, chi.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Nhận xét, đánh giá được sản phẩm bảng tính của dự án.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 3
             }
           ]
         },
@@ -190,7 +184,7 @@
           "knowledge": [
             {
               "name": "Thêm được hiệu ứng chuyển cảnh, hiệu ứng âm thanh vào video.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },

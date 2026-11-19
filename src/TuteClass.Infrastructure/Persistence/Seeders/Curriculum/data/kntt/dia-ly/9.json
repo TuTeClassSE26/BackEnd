@@ -81,16 +81,14 @@
           "name": "Bài 6: Lâm nghiệp và thuỷ sản",
           "knowledge": [
             {
-              "name": "1. Yêu cầu cần đạt: Sau bài học này, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Phân tích được các nhân tố ảnh hưởng tới sự phát triển và phân bố ngành lâm nghiệp, thủy sản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Trình bày được sự phát triển và phân bố lâm nghiệp, thủy sản.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -98,8 +96,8 @@
           "name": "Bài 7: Thực hành: Viết báo cáo về một mô hình sản xuất nông nghiệp có hiệu quả",
           "knowledge": [
             {
-              "name": "1. Yêu cầu cần đạt: Sau bài học này, HS sẽ: Tìm kiếm thông tin, viết báo cáo ngắn về một số mô hình sản xuất nông nghiệp có hiệu quả.",
-              "cognitiveLevel": null
+              "name": "Thực hành: Viết báo cáo về một mô hình sản xuất nông nghiệp có hiệu quả",
+              "cognitiveLevel": "Apply"
             }
           ]
         },

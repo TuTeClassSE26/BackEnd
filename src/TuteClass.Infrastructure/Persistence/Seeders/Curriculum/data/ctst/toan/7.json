@@ -81,7 +81,7 @@
           "knowledge": [
             {
               "name": "+ Biểu diễn tập hợp các số hữu tỉ, tìm số đối của số hữu tỉ, so sánh hai số hữu tỉ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số hữu tỉ.",
@@ -97,11 +97,7 @@
             },
             {
               "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -128,10 +124,6 @@
             {
               "name": "Tính được giá trị (đúng hoặc gần đúng) căn bậc hai số học của một số nguyên dương bằng máy tính cầm tay.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Thông qua các hoạt động thực tiễn, HS thấy được ý nghĩa của căn bậc hai.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -186,23 +178,18 @@
           "knowledge": [
             {
               "name": "Vận dụng kiến thức về số thập phân và làm tròn số để tính chỉ số BMI.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 1
             },
             {
               "name": "HS trải nghiệm tìm chỉ số cho biết thể trạng",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Có ý thức tự rèn luyện thân thể và bảo vệ sức khỏe.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực tính toán và làm tròn số thực của HS.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đo lường và làm tròn số vào thực tiễn tính chỉ số BMI.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -211,11 +198,11 @@
           "knowledge": [
             {
               "name": "+ Ôn tập khái niệm căn bậc hai số học của một số không âm, số thập phân hữu hạn và số thập phân vô hạn tuần hoàn và thực hiện tính giá trị căn bậc hai số học của một số nguyên dương bằng máy tính cầm tay.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Ôn lại tập hợp số vô tỉ, số thực, tập hợp các số thực, trục số thực và biểu diễn số thực trên trục số trong trường hợp thuận lợi.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Nhận biết thứ tự trong tập hợp các số thực, số đối của một số thực, giá trị tuyệt đối của một số thực.",
@@ -223,15 +210,11 @@
             },
             {
               "name": "+ Thực hiện các ước lượng và tròn số căn cứ vào độ chính xác cho trước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -267,7 +250,7 @@
             },
             {
               "name": "Tạo lập được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -276,7 +259,7 @@
           "knowledge": [
             {
               "name": "Ghi nhớ công thức tính diện tích xung quanh, thể tích của hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -310,11 +293,11 @@
           "knowledge": [
             {
               "name": "Mô tả các đặc điểm về yếu tố: đỉnh, cạnh, góc, đường chéo của hình hộp chữ nhật và hình lập phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Mô tả và tạo lập được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giải quyết được các vấn đề thực tiễn gắn với việc tính thể tích, tính diện tích xung quanh của hình hộp chữ nhật, hình lập phương.",
@@ -404,11 +387,11 @@
           "knowledge": [
             {
               "name": "Luyện tập kĩ năng vẽ góc, đo góc, vẽ hai đường thẳng song song bằng phần mềm Geogebra.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn tập tính chất về góc tạo bởi đường thẳng cắt hai đường thẳng song song thông qua đo đạc.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -433,11 +416,7 @@
             },
             {
               "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -451,7 +430,7 @@
           "knowledge": [
             {
               "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng bảng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lựa chọn và biểu diễn được dữ liệu vào bảng.",
@@ -472,7 +451,7 @@
             },
             {
               "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ hình quạt tròn",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng biểu đồ hình quạt tròn.",
@@ -485,7 +464,7 @@
           "knowledge": [
             {
               "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ đoạn thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng biểu đồ đoạn thẳng.",
@@ -531,11 +510,7 @@
             },
             {
               "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -574,7 +549,7 @@
             },
             {
               "name": "− Giải một số bài toán đơn giản về đại lượng tỉ lệ thuận.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -609,7 +584,7 @@
           "knowledge": [
             {
               "name": "Ôn tập hệ thống các kiến thức đã học: tỉ lệ thức, dãy tỉ số bằng nhau, đại lượng tỉ lệ thuận, đại lượng tỉ lệ nghịch.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -627,11 +602,11 @@
             },
             {
               "name": "− Học sinh biết cách viết gọn một biểu thức đại số.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "− Học sinh biết cách dùng tính chất, quy tắc phép toán trên chữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "− Học sinh tính được giá trị của biểu thức đại số.",
@@ -648,7 +623,7 @@
             },
             {
               "name": "− Xác định được bậc và các hệ số của đa thức một biến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "− Tính được giá trị của đa thức khi biết giá trị của biến.",
@@ -682,11 +657,11 @@
           "knowledge": [
             {
               "name": "− Phép nhân các đa thức một biến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "− Phép chia các đa thức một biến (chia hết và chia có dư).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -699,15 +674,7 @@
             },
             {
               "name": "− HS trải nghiệm tính điểm trung bình môn học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "− Có ý thức tự cố gắng và phát huy trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "− Phát triển năng lực tính toán và làm tròn số thực của HS.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -716,7 +683,7 @@
           "knowledge": [
             {
               "name": "− Hệ thống lại cho học sinh các dạng bài tập của chương 7.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "− Củng cố và vận dụng các dạng bài tập về cộng, trừ, nhân chia đa thức một biến.",
@@ -776,7 +743,7 @@
             },
             {
               "name": "− Nhận ra các tam giác cân trong bài toán và trong thực tế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -819,7 +786,7 @@
             },
             {
               "name": "− Biết cách dùng thước kẻ và compa vẽ ba đường trung trực của tam giác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "− Biết vận dụng kiến thức vừa học vào bài toán thực tế.",
@@ -832,11 +799,11 @@
           "knowledge": [
             {
               "name": "− HS biết được các đường trung tuyến của tam giác",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "− Hs biết được sự đồng quy của ba đường trung tuyến tại trọng tâm của tam giác",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "− Nhận biết tính chất chia tỉ lệ ba trung tuyến của trong tâm thông qua đo lường trực quan",
@@ -882,12 +849,9 @@
           "name": "Bài 10: Hoạt động thực hành và trải nghiệm: Làm giàn hoa tam giác để trang trí lớp học",
           "knowledge": [
             {
-              "name": "− Phát triển năng lực tìm trọng tâm tam giác của học sinh (HS) thông qua nhiệm vụ.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "− Vận dụng các kiến thức đã học về tam giác để làm ra các sản phẩm đẹp mắt vừa giúp trang trí lớp vừa hỗ trợ ôn tập Toán.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -896,11 +860,11 @@
           "knowledge": [
             {
               "name": "− Hệ thống lại cho học sinh các tính chất về cạnh và góc của tam giác, các trường hợp bằng nhau của hai tam giác, tìm hiểu về các đường vuông góc và đường xiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "− Củng cố cho hs các tính chất đồng quy của các đường đặc biệt trong tam giác như: trung tuyến, trung trực, phân giác, đường cao.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "− Vận dụng các kiến thức trong chương để giải quyết được một số vấn đề liên quan đến tam giác trong thực tiễn.",
@@ -918,11 +882,11 @@
           "knowledge": [
             {
               "name": "− Xác định được một biến cố xảy ra hay không xảy ra sau khi biết kết quả của phép thử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "− Xác định được biến cố chắc chắn, biến cố không thể và biến cố ngẫu nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -957,7 +921,7 @@
           "knowledge": [
             {
               "name": "− Hệ thống lại cho học sinh các khái niệm về biến cố ngẫu nhiên và xác suất của biến cố ngẫu nhiên",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "− Ôn tập lại cách tính, so sánh được xác suất của các biến cố trong một số trường hợp đơn giản",

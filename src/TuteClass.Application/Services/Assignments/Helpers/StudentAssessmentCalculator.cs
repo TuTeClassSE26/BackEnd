@@ -702,11 +702,17 @@ public static class StudentAssessmentCalculator
         CognitiveLevel.Apply.ToString()
     ];
 
-    private static string CognitiveInsightName(MasteryGroupResult g) => g.Key switch
+    private static string CognitiveInsightName(MasteryGroupResult g, bool isStrength) => g.Key switch
     {
-        nameof(CognitiveLevel.Recognize) => "Kiến thức nhận biết",
-        nameof(CognitiveLevel.Understand) => "Khả năng thông hiểu",
-        nameof(CognitiveLevel.Apply) => "Khả năng vận dụng",
+        nameof(CognitiveLevel.Recognize) => isStrength
+            ? "Nắm được kiến thức cơ bản"
+            : "Chưa nắm chắc kiến thức cơ bản",
+        nameof(CognitiveLevel.Understand) => isStrength
+            ? "Hiểu bản chất, giải thích và phân tích được vấn đề"
+            : "Chưa hiểu rõ bản chất kiến thức",
+        nameof(CognitiveLevel.Apply) => isStrength
+            ? "Biết áp dụng kiến thức để giải quyết bài tập"
+            : "Còn khó khăn khi vận dụng kiến thức để giải quyết bài tập",
         _ => g.Name
     };
 
@@ -737,7 +743,7 @@ public static class StudentAssessmentCalculator
             }
 
             items.Add(new StrengthWeaknessItem(
-                CognitiveInsightName(level),
+                CognitiveInsightName(level, isStrength: true),
                 "cognitive",
                 level.Label,
                 level.GradedRatioPercent,
@@ -809,7 +815,7 @@ public static class StudentAssessmentCalculator
             }
 
             items.Add(new StrengthWeaknessItem(
-                CognitiveInsightName(level),
+                CognitiveInsightName(level, isStrength: false),
                 "cognitive",
                 level.Label,
                 level.GradedRatioPercent,

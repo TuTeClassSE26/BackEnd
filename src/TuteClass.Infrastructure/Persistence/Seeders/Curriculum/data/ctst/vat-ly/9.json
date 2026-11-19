@@ -32,20 +32,9 @@
           "name": "Bài 3: Công và công suất",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng các nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến công và công suất.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -53,20 +42,9 @@
           "name": "Ôn tập chủ đề 1",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             }
           ]
         }
@@ -79,20 +57,9 @@
           "name": "Bài 4: Khúc xạ ánh sáng",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng các nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến khúc xạ ánh sáng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -100,20 +67,9 @@
           "name": "Bài 5: Tán sắc ánh sáng qua lăng kính. Màu sắc của vật",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến sự tán sắc ánh sáng và màu sắc ánh sáng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -121,20 +77,9 @@
           "name": "Bài 6: Phản xạ toàn phần",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến phản xạ toàn phần.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -142,20 +87,9 @@
           "name": "Bài 7: Thấu kính. Kính lúp",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến thấu kính và kính lúp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -163,20 +97,9 @@
           "name": "Ôn tập chủ đề 2",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             }
           ]
         }
@@ -189,20 +112,9 @@
           "name": "Bài 8: Điện trở. Định luật Ohm",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến ứng dụng của điện trở.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -210,20 +122,14 @@
           "name": "Bài 9: Đoạn mạch nối tiếp",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "‒ Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "‒ Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến đoạn mạch mắc nối tiếp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -231,20 +137,9 @@
           "name": "Bài 10: Đoạn mạch song song",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến đoạn mạch mắc song song.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -252,20 +147,9 @@
           "name": "Bài 11: Năng lượng điện. Công suất điện",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến năng lượng điện và công suất điện.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -273,20 +157,9 @@
           "name": "Ôn tập chủ đề 3",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             }
           ]
         }
@@ -299,20 +172,9 @@
           "name": "Bài 12: Cảm ứng điện từ",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng các nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến điều kiện xuất hiện dòng điện cảm ứng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -320,20 +182,9 @@
           "name": "Bài 13: Dòng điện xoay chiều",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng các nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến dòng điện xoay chiều.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -341,20 +192,9 @@
           "name": "Ôn tập chủ đề 4",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             }
           ]
         }
@@ -367,20 +207,9 @@
           "name": "Bài 14: Năng lượng của Trái Đất. Năng lượng hoá thạch",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng các nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến năng lượng hoá thạch.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -388,20 +217,9 @@
           "name": "Bài 15: Năng lượng tái tạo",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện nhiệm vụ học tập, phát triển khả năng tư duy độc lập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng các nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến năng lượng tái tạo.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -409,20 +227,9 @@
           "name": "Ôn tập chủ đề 5",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về các nội dung ôn tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
             }
           ]
         }

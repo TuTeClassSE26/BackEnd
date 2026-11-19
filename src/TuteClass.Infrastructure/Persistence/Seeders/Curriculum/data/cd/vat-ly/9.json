@@ -84,7 +84,7 @@
             },
             {
               "name": "Thực hiện thí nghiệm để rút ra được điều kiện xảy ra phản xạ toàn phần và xác định được góc tới hạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng kiến thức về sự khúc xạ ánh sáng để giải quyết một số hiện tượng đơn giản thường gặp trong thực tế.",
@@ -101,7 +101,7 @@
             },
             {
               "name": "Thực hiện thí nghiệm với lăng kính tạo được quang phổ của ánh sáng trắng qua lăng kính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được một cách định tính sự tán sắc ánh sáng mặt trời qua lăng kính.",
@@ -134,7 +134,7 @@
             },
             {
               "name": "Tiến hành thí nghiệm rút ra được đường đi một số tia sáng qua thấu kính (tia qua quang tâm, tia song song quang trục chính).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -190,7 +190,7 @@
             },
             {
               "name": "Thực hiện thí nghiệm để xây dựng được định luật Ohm: cường độ dòng điện đi qua một đoạn dây dẫn tỉ lệ thuận với hiệu điện thế giữa hai đầu đoạn dây và tỉ lệ nghịch với điện trở của nó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được (không yêu cầu thành lập): Công thức tính điện trở của một đoạn dây dẫn (theo độ dài, tiết diện, điện trở suất).",
@@ -206,52 +206,44 @@
           "name": "Bài 8: Đoạn mạch nối tiếp",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để hiểu về đoạn mạch nối tiếp và cách đo cường độ dòng điện.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nă ng lực giao tiếp và hợp tác: Thảo luận nhóm để tìm ra các bước đo cường độ dòng điện trong đoạn mạch nối tiếp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Năn g lực giải quyết vấn đề và sáng tạo : Giải quyết vấn đề trong việc xác định cường độ dòng điện và điện trở tương đương của đoạn mạch nối tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực đặc thù:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "N ăng lực nhận biết KHTN:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "+ Lắp được mạch điện và đo được giá trị cường độ dòng điện trong một đoạn mạch điện mắc nối tiếp.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "+ Thực hiện thí nghiệm để rút ra được: Trong đoạn mạch điện mắc nối tiếp, cường độ dòng điện là như nhau tại mọi điểm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 9
             },
             {
               "name": "+ Nêu được ý nghĩa của cường độ dòng điện trong đoạn mạch nối tiếp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 10
             },
             {
               "name": "+ Tính được cường độ dòng điện và điện trở tương đương của đoạn mạch nối tiếp trong các trường hợp đơn giản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 11
             },
             {
               "name": "+ Liệt kê và sử dụng các công thức tính điện trở tương đương của đoạn mạch nối tiếp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 12
             }
           ]
         },
@@ -259,37 +251,15 @@
           "name": "Bài 9: Đoạn mạch song song",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh ảnh để tìm hiểu dụng cụ đo và thao tác thực hiện thí nghiệm đoạn mạch mắc song song.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập, thảo luận rút ra kết luận.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến đoạn mạch mắc song song.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực đặc thù:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nhận biết KHTN: Nhận biếttrong đoạn mạch điện mắc song song, tổng cường độ dòng điện trong các nhánh bằng cường độ dòng điện chạy trong mạch chính.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tìm hiểu tự nhiên: Đề xuất, kiểm tra, dự đoán, thực hiện thí nghiệm để rút ra kết luận trong đoạn mạch điện mắc song song, tổng cường độ dòng điện trong các nhánh bằng cường độ dòng điện chạy trong mạch chính .",
-              "cognitiveLevel": null
+              "name": "Nhận biếttrong đoạn mạch điện mắc song song, tổng cường độ dòng điện trong các nhánh bằng cường độ dòng điện chạy trong mạch chính",
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về cường độ dòng điện và điện trở tương đương trong đoạn mạch điện mắc song song. Tính được cường độ dòng điện và điện trở tương đương của đoạn mạch điện một chiều song song trong một số trường hợp…",
               "requirement": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về cường độ dòng điện và điện trở tương đương trong đoạn mạch điện mắc song song. Tính được cường độ dòng điện và điện trở tương đương của đoạn mạch điện một chiều song song trong một số trường hợp đơn giản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         },
@@ -297,36 +267,24 @@
           "name": "Bài 10: Năng lượng của dòng điện và công suất điện",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ học tập, phát triển khả năng tư duy độc lập của học tập của HS.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẽ ý tưởng của nội dung học tập.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến năng lượng điện và công suất điện.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
-              "name": "1.2. Năng lực đặc thù:",
-              "cognitiveLevel": null
+              "name": "Hiểu được dòng điện có năng lượng, công suất điện, công suất định mức của của dụng cụ điện",
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
-              "name": "Năng lực nhận biết KHTN: Hiểu được dòng điện có năng lượng, công suất điện, công suất định mức của của dụng cụ điện.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tìm hiểu tự nhiên: Thảo luận, phân tích thông tin, hình ảnh để hiểu rõ dòng điện có năng lượng, công suất điện.",
-              "cognitiveLevel": null
+              "name": "Phân tích thông tin, hình ảnh để hiểu rõ dòng điện có năng lượng, công suất điện",
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về năng lượng của dòng điện, công suất, tính được năng lượng của dòng điện và công suất điện trong mốt số trường hợp đơn giản.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             }
           ]
         },
@@ -335,7 +293,7 @@
           "knowledge": [
             {
               "name": "Ôn tập, hệ thống hóa các kiến thức cơ bản trong chủ đề 3 Điện.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng kiến thức để trả lời các câu hỏi và bài tập liên quan.",
@@ -352,40 +310,19 @@
           "name": "Bài 11: Cảm ứng điện từ. Nguyên tắc tạo ra dòng điện xoay chiều",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tìm hiểu thông tin, đọc sách giáo khoa, quan sát thí nghiệm để tìm hiểu vấn đề về sự xuất hiện dòng điện cảm ứng, dòng điện xoay chiều.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giáo tiếp và hợp tác: Thảo luận nhóm để thiết kế thí nghiệm, thực hiện thí nghiệm, hợp tác giải quyết vấn đề về về sự xuất hiện dòng điện cảm ứng, dòng điện xoay chiều.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Giải quyết vấn đề về về sự xuất hiện dòng điện cảm ứng, dòng điện xoay chiều.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực đặc thù:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thực hiện thí nghiệm để rút ra được: Khi số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín biến thiên thì trong cuộn dây đó xuất hiện dòng điện cảm ứng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Thực hiện thí nghiệm để nêu được nguyên tắc tạo ra dòng điện xoay chiều (dòng điện luân phiên đổi chiều).",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
               "name": "Vận dụng được điều kiện xuất hiện dòng điều kiện dòng điện cảm ứng để giải thích vào chuẩn đoán những dự đoán những trường hợp cụ thể, trong đó xuất hiện hay không xuất hiện dòng điện cảm ứng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             }
           ]
         },
@@ -398,7 +335,7 @@
             },
             {
               "name": "Lấy được ví dụ chứng tỏ dòng điện xoay chiều có tác dụng nhiệt, phát sáng, tác dụng từ, tác dụng sinh lí.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -407,11 +344,11 @@
           "knowledge": [
             {
               "name": "Khắc sâu kiến thức về dòng điện cảm ứng và hiện tượng cảm ứng điện từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Khắc sâu các kiến thức về dòng điện xoay chiều: định nghĩa, cách tạo ra dòng điện xoay chiều, các tác dụng của dòng điện xoay chiều.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng các kiến thức đã học để giải được các bài tập đơn giản.",
@@ -428,41 +365,25 @@
           "name": "Bài 13: Sử dụng năng lượng",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Tự học có hướng dẫn của GV để tìm hiểu về vòng năng lượng trên Trái Đất.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Tổ chức hoạt động nhóm hiệu quả; Sử dụng ngôn ngữ khoa học để diễn đạt về sự truyền năng lượng giữa các vật và sự chuyển hoá năng lượng giữa các dạng.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Dự đoán và đưa ra các kết luận về nguồn gốc và đặc điểm của năng lượng hoá thạch; Vận dụng được các kinh nghiệm và hiểu biết trong cuộc sống hằng ngày để nêu ra các biện pháp tiết kiệm năng lượng.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực đặc thù:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Nhận thức khoa học tự nhiên: Nêu được vòng năng lượng trên Trái Đất ví dụ như: Vòng tuần hoàn của nước, vòng tuần hoàn của Carbon",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "Tìm hiểu tự nhiên: Nêu được các tác hại khi đốt cháy nhiên liệu hoá thạch như: sinh ra các chất độc hại, phát thải khí nhà kính quá mức làm trái đất nóng lên, gây biến đổi khí hậu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học: Lấy được ví dụ chứng tỏ việc đốt cháy nhiên liệu hoá thạch có thể gây ô nhiễm môi trường. Lấy được ví dụ chứng tỏ năng lượng có thể chuyển từ dạng này sang dạng khác, từ vật này sang vật khác; nhận biết được phần năn…",
               "requirement": "Vận dụng kiến thức, kĩ năng đã học: Lấy được ví dụ chứng tỏ việc đốt cháy nhiên liệu hoá thạch có thể gây ô nhiễm môi trường. Lấy được ví dụ chứng tỏ năng lượng có thể chuyển từ dạng này sang dạng khác, từ vật này sang vật khác; nhận biết được phần năng lượng nào là có ích, phần năng lượng nào là hao phí trong các trường hợp sử dụng năng lượng; đề xuất được biện pháp để tiết kiệm năng lượng trong các hoạt động hằng ngày.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 9
             }
           ]
         },
@@ -487,40 +408,19 @@
           "name": "Bài tập Chủ đề 5",
           "knowledge": [
             {
-              "name": "1. Năng lực:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tự chủ và tự học: Chủ động, tự giác hoàn thành các nội dung ôn tập chủ đề 5: Năng lượng với cuộc sống.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giao tiếp và hợp tác: Làm việc nhóm, trao đổi với các bạn trong lớp về nội dung năng lượng với cuộc sống.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí, vận dụng các kiến thức đã học thực hiện mô hình “máy sấy nông sản dùng năng lượng mặt trời”.",
-              "cognitiveLevel": "ApplyHigh"
-            },
-            {
-              "name": "1.2. Năng lực đặc thù:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "ApplyHigh",
+              "index": 5
             },
             {
               "name": "Nhận thức khoa học tự nhiên: Hệ thống hoá được kiến thức trọng tâm của chủ đề năng lượng với cuộc sống.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Tìm hiểu tự nhiên : Sử dụng dữ liệu khoa học về chủ đề năng lượng với cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức tổng hợp và các kĩ năng cơ bản về năng lượng tái tạo vào việc giải các bài tập ôn tập, ứng dụng trong cuộc sống.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             }
           ]
         }

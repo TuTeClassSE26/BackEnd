@@ -66,7 +66,7 @@
             },
             {
               "name": "Thực hiện đúng thứ tự các phép tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -177,7 +177,7 @@
             },
             {
               "name": "đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Biết cách chứng minh một số tự nhiên là hợp số căn cứ vào dấu hiệu chia hết.",
@@ -189,7 +189,7 @@
             },
             {
               "name": "ước của một số cho trước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -252,7 +252,7 @@
             },
             {
               "name": "Thấy được mối liên hệ giữa bội chung và bội chung nhỏ nhất của hai số, ba số; biết tìm các bội chung của hai số khi biết bội chung nhỏ nhất của hai số đó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết được trường hợp đặc biệt: bội chung nhỏ nhất của hai số, ba số.",
@@ -277,15 +277,15 @@
           "knowledge": [
             {
               "name": "HS củng cố, rèn luyện kĩ năng:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Biểu diễn tập hợp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Thực hiện phép toán cộng, trừ, nhân, chia và lũy thừa với số mũ tự nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Vận dụng tính chất chia hết của một tổng.",
@@ -297,7 +297,7 @@
             },
             {
               "name": "+ Tìm các ước và bội.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Phân tích một số tự nhiên nhỏ thành tích các thừa số nguyên tố theo sơ đồ cây và sơ đồ cột.",
@@ -309,7 +309,7 @@
             },
             {
               "name": "+ Tìm ƯC, BC thông qua ƯCLN, BCNN.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -365,7 +365,7 @@
             },
             {
               "name": "Thực hiện đúng thứ tự các phép tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -405,31 +405,27 @@
           "knowledge": [
             {
               "name": "HS củng cố, rèn luyện kĩ năng:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Biểu diễn tập hợp số nguyên, so sánh số nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Thực hiện phép toán cộng, trừ, nhân, chia số nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Các tính chất của phép cộng và phép nhân số nguyên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "+ Khái niệm và cách tìm ước, bội của một số nguyên .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -560,11 +556,7 @@
           "knowledge": [
             {
               "name": "Tổng hợp, kết nối kiến thức của các bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giúp HS củng cố, khắc sâu những kiến thức đã học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -604,7 +596,7 @@
             },
             {
               "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ cột đơn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lựa chọn và biểu diễn được dữ liệu vào bảng thống kê, biểu đồ thích hợp.",
@@ -617,11 +609,11 @@
           "knowledge": [
             {
               "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng: biểu đồ cột kép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lựa chọn và biểu diễn dược dữ liệu vào bảng từ biểu đồ cột kép.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -651,20 +643,19 @@
           "name": "Bài tập chương 4",
           "knowledge": [
             {
-              "name": "HS cần nắm được các kiến thức sau:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thu thập, tổ chức, phân loại, biểu diễn, phân tích và xử lí dữ liệu",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Mô hình xác suất trong một số trò chơi và thí nghiệm đơn giản",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Xác suất thực nghiệm một số trò chơi và thí nghiệm đơn giản",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         }
@@ -748,7 +739,7 @@
             },
             {
               "name": "Hiểu rõ mối quan hệ giữa phép trừ phân số và phép cộng với số đối",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết sử dụng quy tắc dấu ngoặc để tính gá trị của biểu thức nhanh và hợp lí.",
@@ -908,10 +899,6 @@
             {
               "name": "Có kĩ năng vận dụng hai quy tắc này để làm toán.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Có ý thức áp dụng hai quy tắc này để giải một số bài toán thực tế.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -920,11 +907,11 @@
           "knowledge": [
             {
               "name": "Ôn tập kiến thức trong chương V",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Chữa bài và làm các bài tập tổng hợp cuối chương V",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -937,20 +924,19 @@
           "name": "Bài ôn tập cuối chương 4",
           "knowledge": [
             {
-              "name": "HS cần nắm được các kiến thức sau:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thu thập, tổ chức, phân loại, biểu diễn, phân tích và xử lí dữ liệu",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Mô hình xác suất trong một số trò chơi và thí nghiệm đơn giản",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Xác suất thực nghiệm một số trò chơi và thí nghiệm đơn giản",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -959,11 +945,11 @@
           "knowledge": [
             {
               "name": "Ôn tập kiến thức trong chương V",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Chữa bài và làm các bài tập tổng hợp cuối chương V",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

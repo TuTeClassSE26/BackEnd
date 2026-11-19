@@ -81,27 +81,23 @@
           "knowledge": [
             {
               "name": "Kiến thức, kĩ năng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 1
             },
             {
               "name": "Đọc đúng các tiếng trong bài. Biết cách đọc đúng lời người kể chuyện trong bài Cây xấu hổ với ngữ điệu phù hợp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Hiểu nội dung bài: nhận biết được đặc điểm của cây xấu hổ qua bài đọc và tranh minh hoạ, nhận biết được các nhân vật, sự việc và các diễn biến trong câu chuyện",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực và phẩm chất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Giúp hình thành và phát triển năng lực văn học: nhận biết các nhân vật, sự việc và diễn biến trong chuyện.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có tinh thần hợp tác làm việc nhóm, có sự tự tin vào chính mình.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 5
             }
           ]
         },
@@ -110,27 +106,28 @@
           "knowledge": [
             {
               "name": "Kiến thức, kĩ năng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 1
             },
             {
               "name": "Đọc đúng rõ ràng câu chuyện Cầu thủ dự bị. Phân biệt lời người kể chuyện với lời của các nhân vật",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trả lời được các câu hỏi của bài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Hiểu nội dung bài: Nhờ kiên trì tập luyện gấu con từ chỗ đá bóng chưa giỏi chỉ được làm cầu thủ dự bị, đã đá bóng giỏi và trở thành cầu thủ chính thức",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực và phẩm chất",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Giúp hình thành và phát triển năng lực văn học: phát triển vốn từ chỉ sự vật(dụng cụ thể thao) tên gọi các trò chơi dân gian, đặt câu nêu hoạt động.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             }
           ]
         }
@@ -318,28 +315,9 @@
           "name": "Bài 23: Rồng rắn lên mây",
           "knowledge": [
             {
-              "name": "Kiến thức, kĩ năng:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển kĩ năng đọc thông qua việc đọc đúng, rõ ràng Rồng rắn lên mây, tốc độ đọc khoảng 50 – 55 tiếng/ phút.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Hiểu cách chơi trò chơi Rồng rắn lên mây.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển phẩm chất và năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Có tinh thần hợp tác; khả năng làm việc nhóm.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Ý thức tập thể trách nhiệm cao (thông qua trò chơi Rồng rắn lên mây).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -347,28 +325,24 @@
           "name": "Bài 24: Nặn đồ chơi",
           "knowledge": [
             {
-              "name": "Kiến thức, kĩ năng:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Đọc đúng các tiếng trong bài. Đọc rõ ràng bài thơ, biết cách ngắt nghỉ, nhấn giọng phù hợp.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Hiểu nội dung bài: (Về một trò chơi quen thuộc của trẻ thơ: nặn đồ chơi)",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực và phẩm chất:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Giúp hình thành và phát triển năng lực sử dụng ngôn ngữ trong việc kể, tả về đặc điểm của các đồ chơi quen thuộc, gần gũi ở xung quanh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Biết chia sẻ khi chơi, biết quan tâm đến người khác bằng những hành động đơn giản.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             }
           ]
         }

@@ -11,15 +11,17 @@ public static class AssessmentV2Projection
         StudentAssessmentProfileV2 assessment,
         string aiInputHash,
         OverviewSavedCommentDto? savedComment,
-        StructuredAIInsightsResult? savedInsights = null)
+        StructuredAIInsightsResult? savedInsights = null,
+        StructuredAIInsightsResult? savedHighlightInsights = null,
+        string? highlightInputHash = null)
     {
         var strengths = assessment.Strengths
-            .Select(h => ResolveHighlightTopic(assessment, h))
+            .Select(h => ResolveHighlightTopic(assessment, h, isStrength: true))
             .Where(t => t is not null)
             .Cast<TopicRateDto>()
             .ToList();
         var weaknesses = assessment.Weaknesses
-            .Select(h => ResolveHighlightTopic(assessment, h))
+            .Select(h => ResolveHighlightTopic(assessment, h, isStrength: false))
             .Where(t => t is not null)
             .Cast<TopicRateDto>()
             .ToList();
@@ -40,7 +42,9 @@ public static class AssessmentV2Projection
                 .ToList(),
             aiInputHash,
             savedComment,
-            savedInsights);
+            savedInsights,
+            savedHighlightInsights,
+            highlightInputHash);
     }
 
     public static AssignmentAnalysisDto? ToAssignmentAnalysis(
@@ -139,7 +143,8 @@ public static class AssessmentV2Projection
 
     private static TopicRateDto? ResolveHighlightTopic(
         StudentAssessmentProfileV2 assessment,
-        HighlightItem highlight)
+        HighlightItem highlight,
+        bool isStrength)
     {
         var item = assessment.FullAssessment
             .FirstOrDefault(a => a.AssessmentId == highlight.AssessmentRef);
@@ -149,7 +154,7 @@ public static class AssessmentV2Projection
         }
 
         return new TopicRateDto(
-            ResolveHighlightName(item),
+            ResolveHighlightName(item, isStrength, assessment.FullAssessment),
             item.AchievementRate.HasValue ? (decimal)item.AchievementRate.Value : null,
             TargetRef: item.TargetRef,
             Dimension: item.Dimension.ToString(),
@@ -158,18 +163,34 @@ public static class AssessmentV2Projection
 
     /// <summary>
     /// Overview cards already group by strength/weakness — omit mastery suffixes like ": Tốt".
+    /// Cognitive rows use descriptive phrases that match the card tone.
+    /// Lesson/knowledge rows include chapter (+ lesson) context.
     /// </summary>
-    private static string ResolveHighlightName(AssessmentItem item)
+    private static string ResolveHighlightName(
+        AssessmentItem item,
+        bool isStrength,
+        IReadOnlyList<AssessmentItem> fullAssessment)
     {
         if (item.Dimension == AssessmentDimension.COGNITIVE)
         {
             return item.TargetRef switch
             {
-                "RECOGNIZE" => "Kiến thức nhận biết",
-                "UNDERSTAND" => "Khả năng thông hiểu",
-                "APPLY" => "Khả năng vận dụng",
+                "RECOGNIZE" => isStrength
+                    ? "Nắm được kiến thức cơ bản"
+                    : "Chưa nắm chắc kiến thức cơ bản",
+                "UNDERSTAND" => isStrength
+                    ? "Hiểu bản chất, giải thích và phân tích được vấn đề"
+                    : "Chưa hiểu rõ bản chất kiến thức",
+                "APPLY" => isStrength
+                    ? "Biết áp dụng kiến thức để giải quyết bài tập"
+                    : "Còn khó khăn khi vận dụng kiến thức để giải quyết bài tập",
                 _ => StripMasterySuffix(item.DisplayLabel) ?? item.TargetRef
             };
+        }
+
+        if (item.Dimension == AssessmentDimension.KNOWLEDGE)
+        {
+            return CurriculumHighlightLabel.ForKnowledgeNode(item, fullAssessment);
         }
 
         return StripMasterySuffix(item.DisplayLabel) ?? item.TargetRef;

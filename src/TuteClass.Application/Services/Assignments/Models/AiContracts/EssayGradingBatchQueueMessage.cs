@@ -60,7 +60,9 @@ public sealed record PythonRubricBreakdownItem(
     [property: JsonPropertyName("matched_method_id")] string? MatchedMethodId = null,
     [property: JsonPropertyName("consequential_error")] bool ConsequentialError = false,
     [property: JsonPropertyName("is_first_meaningful_error")] bool IsFirstMeaningfulError = false,
-    [property: JsonPropertyName("step_name")] string? StepName = null);
+    [property: JsonPropertyName("step_name")] string? StepName = null,
+    [property: JsonPropertyName("errors")] IReadOnlyList<StepErrorDto>? Errors = null,
+    [property: JsonPropertyName("teacher_verified")] bool TeacherVerified = false);
 
 public sealed record SubmissionGradedQuestionItem(
     [property: JsonPropertyName("question_id")] Guid QuestionId,

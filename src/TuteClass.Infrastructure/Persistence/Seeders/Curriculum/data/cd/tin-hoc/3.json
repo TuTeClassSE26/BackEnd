@@ -42,7 +42,7 @@
           "knowledge": [
             {
               "name": "Cầm được chuột đúng cách.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Thực hiện được các thao tác sử dụng chuột cơ bản.",
@@ -55,7 +55,7 @@
           "knowledge": [
             {
               "name": "Khởi động và tắt được máy tính. Kích hoạt và đóng được phẩn mềm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được ví dụ khi thao tác không đúng cách sẽ gây tổn hại cho thiết bị.",
@@ -103,11 +103,11 @@
           "knowledge": [
             {
               "name": "Nhận thấy được có những máy móc tiếp nhận thông tin để quyết định hành động.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận ra được hoạt động xử lí thông tin trong một số tình huống thông thường.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -125,7 +125,7 @@
           "knowledge": [
             {
               "name": "Gọi được tên các hàng phím trong khu vực chính của bàn phím.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -156,7 +156,7 @@
             },
             {
               "name": "Phối hợp được thao tác gõ phím ở các hàng phím để gõ theo nhu cầu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -187,7 +187,7 @@
             },
             {
               "name": "Vì sao em nên xin phép bố, mẹ mỗi khi muốn học hoặc giải trí trên Internet?",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -240,7 +240,7 @@
           "knowledge": [
             {
               "name": "Mô tả sơ lược được vai trò của cấu trúc cây thư mục trong việc lưu trữ các tệp và các thư mục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tìm hiểu được cấu trúc cây của một thư mục để biết nó chứa những thư mục con nào, những tệp nào.",
@@ -276,10 +276,6 @@
             {
               "name": "Biết được việc người xấu có thể lợi dụng thông tin cá nhân và gia đình để gây hại cho em và gia đình.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có ý thức bảo vệ thông tin cá nhân và gia đình khi giao tiếp qua máy tính.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -297,7 +293,7 @@
             },
             {
               "name": "Tạo được tệp trình chiếu, gõ được một vài dòng văn bản đơn giản không dấu. Lưu và đặt được tên cho tệp trình chiếu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -306,7 +302,7 @@
           "knowledge": [
             {
               "name": "Mở được tệp trình chiếu đã lưu. - Thêm được ảnh vào trang trình chiếu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -328,7 +324,7 @@
           "knowledge": [
             {
               "name": "Nhận thấy có thể sử dụng phần mềm để thực hiện luyện tập các thao tác với chuột.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được các thao tác sử dụng nút cuộn chuột.",
@@ -345,23 +341,7 @@
             },
             {
               "name": "Thực hiện luyện tập sử dụng chuột với phần mềm Mouse Skill. 2. Phầm chất, năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhân ái: Yêu quý bạn bè, thầy cô; quan tâm, động viên, khích lệ bạn bè. - Chăm chỉ: Đi học đầy đủ, đúng giờ. Thường xuyên hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trung thực: Không tự tiện lấy đồ vật, tiền bạc của người thân, bạn bè, thầy cô và những người khác. - Trách nhiệm: Có ý thức giữ gìn vệ sinh, rèn luyện thân thể, chăm sóc sức khoẻ. Có ý thức sinh hoạt nền nếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -374,23 +354,7 @@
             },
             {
               "name": "Nhận thấy nhờ có phần mểm máy tính, em đã quan sát được sự phát triển đó. 2. Phầm chất, năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhân ái: Yêu quý bạn bè, thầy cô; quan tâm, động viên, khích lệ bạn bè. - Chăm chỉ: Đi học đầy đủ, đúng giờ. Thường xuyên hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trung thực: Không tự tiện lấy đồ vật, tiền bạc của người thân, bạn bè, thầy cô và những người khác. - Trách nhiệm: Có ý thức giữ gìn vệ sinh, rèn luyện thân thể, chăm sóc sức khoẻ. Có ý thức sinh hoạt nền nếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -399,27 +363,11 @@
           "knowledge": [
             {
               "name": "Nhận thấy nhờ sử dụng máy tính mà con người quan sát và biết thêm được về thế giới tự nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Kể lại được những điều em đã quan sát. 2. Phầm chất, năng lực",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "a. Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhân ái: Yêu quý bạn bè, thầy cô; quan tâm, động viên, khích lệ bạn bè. - Chăm chỉ: Đi học đầy đủ, đúng giờ. Thường xuyên hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trung thực: Không tự tiện lấy đồ vật, tiền bạc của người thân, bạn bè, thầy cô và những người khác. - Trách nhiệm: Có ý thức giữ gìn vệ sinh, rèn luyện thân thể, chăm sóc sức khoẻ. Có ý thức sinh hoạt nền nếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực:",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -437,23 +385,7 @@
             },
             {
               "name": "Nhận thấy được việc chia một nhiệm vụ lớn thành những nhiệm vụ nhỏ hơn là để dễ hiểu và dễ thực hiện hơn. 2. Phầm chất, năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhân ái: Yêu quý bạn bè, thầy cô; quan tâm, động viên, khích lệ bạn bè. - Chăm chỉ: Đi học đầy đủ, đúng giờ. Thường xuyên hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trung thực: Không tự tiện lấy đồ vật, tiền bạc của người thân, bạn bè, thầy cô và những người khác. - Trách nhiệm: Có ý thức giữ gìn vệ sinh, rèn luyện thân thể, chăm sóc sức khoẻ. Có ý thức sinh hoạt nền nếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -466,23 +398,7 @@
             },
             {
               "name": "Thực hiện một việc tuỳ thuộc vào điều kiện. 2. Phầm chất, năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhân ái: Yêu quý bạn bè, thầy cô; quan tâm, động viên, khích lệ bạn bè. - Chăm chỉ: Đi học đầy đủ, đúng giờ. Thường xuyên hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trung thực: Không tự tiện lấy đồ vật, tiền bạc của người thân, bạn bè, thầy cô và những người khác. - Trách nhiệm: Có ý thức giữ gìn vệ sinh, rèn luyện thân thể, chăm sóc sức khoẻ. Có ý thức sinh hoạt nền nếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -491,27 +407,11 @@
           "knowledge": [
             {
               "name": "Chia được một công việc cụ thể thành những việc nhỏ hơn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Chia được một công việc cụ thể thành những việc nhỏ hơn, trong đó có những việc máy tính trợ giúp được cho em. 2. Phầm chất, năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhân ái: Yêu quý bạn bè, thầy cô; quan tâm, động viên, khích lệ bạn bè. - Chăm chỉ: Đi học đầy đủ, đúng giờ. Thường xuyên hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trung thực: Không tự tiện lấy đồ vật, tiền bạc của người thân, bạn bè, thầy cô và những người khác. - Trách nhiệm: Có ý thức giữ gìn vệ sinh, rèn luyện thân thể, chăm sóc sức khoẻ. Có ý thức sinh hoạt nền nếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -525,22 +425,6 @@
             {
               "name": "Tìm được sự trợ giúp của máy tính để làm một số việc nhỏ trong một nhiệm vụ được giao 2. Phầm chất, năng lực",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "a. Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhân ái: Yêu quý bạn bè, thầy cô; quan tâm, động viên, khích lệ bạn bè. - Chăm chỉ: Đi học đầy đủ, đúng giờ. Thường xuyên hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trung thực: Không tự tiện lấy đồ vật, tiền bạc của người thân, bạn bè, thầy cô và những người khác. - Trách nhiệm: Có ý thức giữ gìn vệ sinh, rèn luyện thân thể, chăm sóc sức khoẻ. Có ý thức sinh hoạt nền nếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực:",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -549,27 +433,11 @@
           "knowledge": [
             {
               "name": "Tạo được một sản phẩm số có sự trợ giúp của máy tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận thấy cần phát biểu nhiệm vụ rõ ràng, chia nhiệm vụ thành các bước khi thực hiện chung theo nhóm. 2. Phầm chất, năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Phẩm chất:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Nhân ái: Yêu quý bạn bè, thầy cô; quan tâm, động viên, khích lệ bạn bè. - Chăm chỉ: Đi học đầy đủ, đúng giờ. Thường xuyên hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Trung thực: Không tự tiện lấy đồ vật, tiền bạc của người thân, bạn bè, thầy cô và những người khác. - Trách nhiệm: Có ý thức giữ gìn vệ sinh, rèn luyện thân thể, chăm sóc sức khoẻ. Có ý thức sinh hoạt nền nếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

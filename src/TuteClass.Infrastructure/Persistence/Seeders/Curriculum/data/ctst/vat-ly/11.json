@@ -12,15 +12,15 @@
           "knowledge": [
             {
               "name": "Thí nghiệm đơn giản về dao động, một số ví dụ đơn giản về dao động tự do.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Định nghĩa biên độ, chu kì, tần số, tần số góc, độ lệch pha.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Mô tả dao động điều hoà.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -90,7 +90,7 @@
             },
             {
               "name": "Từ định nghĩa của vận tốc, tần số và bước sóng, rút ra được biểu thức ν = λ f .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện thí nghiệm (hoặc sử dụng tài liệu đa phương tiện), thảo luận để nêu được mối liên hệ các đại lượng đặc trưng của sóng với các đại lượng đặc trưng cho dao động của phần tử môi trường.",
@@ -145,7 +145,7 @@
             },
             {
               "name": "Lập luận để rút ra điều kiện hình thành sóng dừng trên dây trong hai trường hợp: dây có hai đầu cố định và dây có một đầu cố định, một đầu tự do.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -166,7 +166,7 @@
             },
             {
               "name": "Tiến hành thí nghiệm nhanh, chính xác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Xác định được sai số của phép đo.",
@@ -221,7 +221,7 @@
             },
             {
               "name": "Dùng dụng cụ tạo ra (hoặc vẽ) được điện phổ trong một số trường hợp đơn giản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -251,7 +251,7 @@
           "knowledge": [
             {
               "name": "Định nghĩa được điện dung và đơn vị đo điện dung (fara).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Vận dụng được công thức điện dung của bộ tụ điện ghép nối tiếp, ghép song song.",
@@ -264,11 +264,11 @@
           "knowledge": [
             {
               "name": "Thảo luận để xây dựng được biểu thức tính năng lượng tụ điện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Lựa chọn và sử dụng thông tin để xây dựng được báo cáo tìm hiểu một số ứng dụng của tụ điện trong cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -282,7 +282,7 @@
           "knowledge": [
             {
               "name": "Làm thí nghiệm để biết được mối quan hệ giữa cường độ dòng điện và tác dụng mạnh, yếu của dòng điện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hiểu được ý nghĩa của công thức tính cường độ dòng điện và ý nghĩa của đơn vị điện lượng.",
@@ -315,7 +315,7 @@
             },
             {
               "name": "ρ = ρ 0 [ 1 + α ( t – t 0 ) ] .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Làm được các bài tập đơn giản liên quan đến các kiến thức được học trong bài.",
@@ -358,19 +358,19 @@
           "knowledge": [
             {
               "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án đo suất điện động và điện trở trong của nguồn điện một chiều (pin điện hóa hoặc acquy).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Lắp ráp được dụng cụ thí nghiệm để đo suất điện động và điện trở trong của nguồn điện một chiều (pin điện hóa hoặc acquy).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tiến hành thí nghiệm nhanh, chính xác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ước lượng được sai số của phép đo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

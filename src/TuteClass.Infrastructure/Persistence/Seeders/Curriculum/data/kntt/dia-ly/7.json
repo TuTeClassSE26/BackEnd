@@ -85,7 +85,7 @@
             },
             {
               "name": "Xác đinh được vị trí châu Á trên bản đồ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Xác định được trên bản đồ các khu vực địa hình và các khoáng sản chính ở châu Á.",
@@ -144,7 +144,7 @@
             },
             {
               "name": "Rèn luyện kĩ năng viết, trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -213,7 +213,7 @@
             },
             {
               "name": "Rèn luyện kĩ năng viết, trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

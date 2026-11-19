@@ -304,13 +304,13 @@ public sealed class StudentAssessmentCalculatorTests
 
         var profile = StudentAssessmentCalculator.Compute("Toán", [Assignment("A1", now, questions)]);
 
-        Assert.Contains(profile.Strengths, s => s.Text == "Kiến thức nhận biết" && s.Kind == "cognitive");
-        Assert.Contains(profile.Strengths, s => s.Text == "Khả năng thông hiểu" && s.Kind == "cognitive");
-        Assert.DoesNotContain(profile.Strengths, s => s.Text == "Khả năng vận dụng");
+        Assert.Contains(profile.Strengths, s => s.Text == "Nắm được kiến thức cơ bản" && s.Kind == "cognitive");
+        Assert.Contains(profile.Strengths, s => s.Text == "Hiểu bản chất, giải thích và phân tích được vấn đề" && s.Kind == "cognitive");
+        Assert.DoesNotContain(profile.Strengths, s => s.Text == "Biết áp dụng kiến thức để giải quyết bài tập");
 
-        Assert.Contains(profile.Weaknesses, w => w.Text == "Khả năng vận dụng" && w.Kind == "cognitive");
-        Assert.DoesNotContain(profile.Weaknesses, w => w.Text == "Kiến thức nhận biết");
-        Assert.DoesNotContain(profile.Weaknesses, w => w.Text == "Khả năng thông hiểu");
+        Assert.Contains(profile.Weaknesses, w => w.Text == "Còn khó khăn khi vận dụng kiến thức để giải quyết bài tập" && w.Kind == "cognitive");
+        Assert.DoesNotContain(profile.Weaknesses, w => w.Text == "Nắm được kiến thức cơ bản");
+        Assert.DoesNotContain(profile.Weaknesses, w => w.Text == "Hiểu bản chất, giải thích và phân tích được vấn đề");
     }
 
     [Fact]

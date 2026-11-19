@@ -16,7 +16,7 @@
             },
             {
               "name": "địa lí, kinh độ, vĩ độ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Hiểu và phân biệt được sự khác nhau giữa kinh tuyến và vĩ tuyến, giữa kinh độ và",
@@ -24,7 +24,7 @@
             },
             {
               "name": "kinh tuyến, giữa vĩ độ và vĩ tuyến.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nhận biết được một số lưới kinh vĩ tuyến của bản đồ thế giới",
@@ -223,10 +223,6 @@
             {
               "name": "Biết cách sử dụng khi áp kế.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Có ý thức bảo vệ bầu khí quyển và lớp ô-dôn",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -247,7 +243,7 @@
             },
             {
               "name": "Phân biệt thời tiết và khí hậu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Trình bày được khái quát đặc điểm của một đới khí hậu.",
@@ -260,39 +256,23 @@
           "knowledge": [
             {
               "name": "Nêu được một số biểu hiện của biến đổi khí hậu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Trình bày được một số biện pháp phòng tránh thiên tai và ứng phó với biến đổi khí hậu 2. Năng lực",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: biết chủ động tích cực thực hiện nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: biết chủ động đưa ra ý kiến giải pháp khi được giao nhiệm vụ để hoàn thành tốt khi làm việc nhóm.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực Địa Lí",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tìm hiểu địa lí:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học: Biết liên hệ thực tế để giải thích các hiện tượng, các vấn đề liên quan đến bài học; Liên hệ với Việt Nam nếu có",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
-              "name": "Năng lực nhận thức khoa học địa lí: Phân tích mối liên hệ giữa các yếu tố tự nhiên",
-              "cognitiveLevel": null
+              "name": "Phân tích mối liên hệ giữa các yếu tố tự nhiên",
+              "cognitiveLevel": "Apply",
+              "index": 9
             }
           ]
         },
@@ -305,7 +285,7 @@
             },
             {
               "name": "Xác định đưa cục đặc điểm về nhiệt độ và lượng mưa của một số địa điểm trên bản đồ khí hậu thế giới",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -319,7 +299,7 @@
           "knowledge": [
             {
               "name": "Kể tên được các thành phần chủ yếu của thuỷ quyển.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Mô tả được vòng tuần hoàn lớn của nước.",
@@ -328,10 +308,6 @@
             {
               "name": "Nêu được tầm quan trọng của nước ngầm và băng hà",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có ý thức sử dụng hợp lý và bảo vệ tài nguyên nước",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -410,10 +386,6 @@
             {
               "name": "Biết cách tìm hiểu môi trường tự nhiên qua tài liệu và tham quan địa phương.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Yêu thiên nhiên, có ý thức bảo vệ thiên nhiên",
-              "cognitiveLevel": null
             }
           ]
         }

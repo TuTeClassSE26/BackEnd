@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Truyện về các vị thần sáng tạo thế giới",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -21,7 +21,7 @@
           "knowledge": [
             {
               "name": "Tản Viên từ Phán sự lục",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -30,7 +30,7 @@
           "knowledge": [
             {
               "name": "Chữ người tử tù",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -48,7 +48,7 @@
           "knowledge": [
             {
               "name": "Tê-dê",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -62,7 +62,7 @@
           "knowledge": [
             {
               "name": "Chùm thơ hai-cư Nhật Bản",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -71,7 +71,7 @@
           "knowledge": [
             {
               "name": "Thu hứng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -80,7 +80,7 @@
           "knowledge": [
             {
               "name": "Mùa xuân chín",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -89,7 +89,7 @@
           "knowledge": [
             {
               "name": "Bản hòa âm ngôn từ trong Tiếng thu của Lưu Trọng Lư",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -107,7 +107,7 @@
           "knowledge": [
             {
               "name": "Cánh đồng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -121,25 +121,20 @@
           "knowledge": [
             {
               "name": "Hiền tài là nguyên khí của quốc gia",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
         {
           "name": "Yêu và đồng cảm",
-          "knowledge": [
-            {
-              "name": "Yêu và đồng cảm",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Chữ bầu lên nhà thơ",
           "knowledge": [
             {
               "name": "Chữ bầu lên nhà thơ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -148,7 +143,7 @@
           "knowledge": [
             {
               "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -162,7 +157,7 @@
           "knowledge": [
             {
               "name": "Héc-to từ biệt Ăng-đrô-mác",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -171,7 +166,7 @@
           "knowledge": [
             {
               "name": "Đăm Săn đi bắt Nữ Thần Mặt Trời",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -180,7 +175,7 @@
           "knowledge": [
             {
               "name": "Viết báo cáo nghiên cứu về một vấn đề",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -189,7 +184,7 @@
           "knowledge": [
             {
               "name": "Ra-ma buộc tội",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -203,7 +198,7 @@
           "knowledge": [
             {
               "name": "Xúy Vân giả dại",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -212,7 +207,7 @@
           "knowledge": [
             {
               "name": "Huyện đường",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -221,7 +216,7 @@
           "knowledge": [
             {
               "name": "Múa rối nước hiện đại soi bóng tiền nhân",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -235,7 +230,7 @@
           "knowledge": [
             {
               "name": "Ôn tập học kì I",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -249,7 +244,7 @@
           "knowledge": [
             {
               "name": "Tác gia Nguyễn Trãi",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -258,7 +253,7 @@
           "knowledge": [
             {
               "name": "Bình Ngô đại cáo",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -267,7 +262,7 @@
           "knowledge": [
             {
               "name": "Bảo kính cảnh giới",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -276,7 +271,7 @@
           "knowledge": [
             {
               "name": "Dục Thúy sơn",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -285,7 +280,7 @@
           "knowledge": [
             {
               "name": "Ngôn chí",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -294,7 +289,7 @@
           "knowledge": [
             {
               "name": "Bạch Đằng hải khẩu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -303,7 +298,7 @@
           "knowledge": [
             {
               "name": "Viết văn bản nghị luận về một vấn đề xã hội",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -317,7 +312,7 @@
           "knowledge": [
             {
               "name": "Người cầm quyền khôi phục uy quyền",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -326,7 +321,7 @@
           "knowledge": [
             {
               "name": "Dưới bóng hoàng lan",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -335,7 +330,7 @@
           "knowledge": [
             {
               "name": "Một chuyện đùa nho nhỏ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -344,7 +339,7 @@
           "knowledge": [
             {
               "name": "Con khướu sổ lồng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -358,7 +353,7 @@
           "knowledge": [
             {
               "name": "Sự sống và cái chết",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -367,7 +362,7 @@
           "knowledge": [
             {
               "name": "Nghệ thuật truyền thống của người Việt",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -376,7 +371,7 @@
           "knowledge": [
             {
               "name": "Phục hồi tầng ozone: Thành công hiếm hoi của nỗ lực toàn cầu",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -385,7 +380,7 @@
           "knowledge": [
             {
               "name": "Viết một văn bản nội quy hoặc văn bản hướng dẫn nơi công cộng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -399,7 +394,7 @@
           "knowledge": [
             {
               "name": "Con đường không chọn",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -408,7 +403,7 @@
           "knowledge": [
             {
               "name": "Một đời như kẻ tìm đường",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -422,7 +417,7 @@
           "knowledge": [
             {
               "name": "Ôn tập học kì II",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }

@@ -24,7 +24,7 @@
             },
             {
               "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu nội dung bài: Trải nghiệm mùa hè của bạn nhỏ nào cũng đều rất thú vị và đáng nhớ, dù các bạn nhỏ chỉ ở nhà oặc được đi đến những nơi xa, dù ở thành phố hay nông thôn.",
@@ -32,11 +32,7 @@
             },
             {
               "name": "Nói được những điều đáng nhớ trong kì nghỉ hè của mình.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -53,7 +49,7 @@
             },
             {
               "name": "Bước đầu thể hiện cảm xúc qua giọng đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hiểu nội dung bài: Nhận biết được tình cảm, suy nghĩ của bạn nhỏ khi nghỉ hè được về quê thăm bà, nhận biết được những tình cảm của bà – cháu thông qua từ ngữ, hình ảnh miêu tả cử chỉ, hành động, lời nói của nhân vật.",
@@ -61,11 +57,7 @@
             },
             {
               "name": "Viết đúng chữ viết hoa A, Ă, Â cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoa A, Ă, Â.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -109,10 +101,6 @@
             {
               "name": "Hiểu nội dung câu ch uyện; nhận biết được cảm xúc của nh ân vật trước những sự vật mới lạ, người bạn mới gặp. Hiểu được điểu tác giả muốn nói qua câu chuyện: Mỗi chuyến đi chơi, tham quan giúp ta có thêm hiểu biết vể thiên nhiên và con người.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển kĩ năng đọc thông tin qua hình ảnh",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -138,7 +126,7 @@
             },
             {
               "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm và lời nói của nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu nội dung bài: Khi tập luyện để làm bất cứ điều gì, ta không được nản chí và cần cố gắng hết mình, chắc chắn ta sẽ thành công.",
@@ -146,7 +134,7 @@
             },
             {
               "name": "Nói được các nội dung hoạt động và cảm xúc về một buổi luyện tập",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -172,10 +160,6 @@
             {
               "name": "Biết cách tìm đọc thêm các sách dạy nấu ăn.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển kĩ năng đọc thông tin qua hình ảnh",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -205,7 +189,7 @@
             },
             {
               "name": "Kể lại câu chuyện Chó đốm con và mặt trời.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Hiểu được một quy luật đơn giản về địa lí:Mặt trời lặn ở đằng đông, mọc ở đằng tây.",
@@ -217,11 +201,7 @@
             },
             {
               "name": "Hỏi thêm được những thông tin về mặt trời mọc và lặn.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -230,24 +210,19 @@
           "knowledge": [
             {
               "name": "Học sinh đọc đúng tù ngữ, câu, đoạn và toàn bộ bài đọc Tạm biệt mùa hè",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "( bài đọc này thuộc thể loại tự sự, có giọng đọc tâm tình, nhẹ nhàng).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Nhận biết được nội dung bài bài đọc: Tạm biệt mùa hè là dòng suy nghĩ của cô bé Diệu vào đêm trước ngày khai giảng. Diệu nhớ lại những việc mà mình đã làm trong suốt mùa hè vừa qua – một mùa hè không rực rỡ, sôi động mà thiết tha, lắng đọng, nhiều xúc…",
               "requirement": "Nhận biết được nội dung bài bài đọc: Tạm biệt mùa hè là dòng suy nghĩ của cô bé Diệu vào đêm trước ngày khai giảng. Diệu nhớ lại những việc mà mình đã làm trong suốt mùa hè vừa qua – một mùa hè không rực rỡ, sôi động mà thiết tha, lắng đọng, nhiều xúc cảm.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Đọc và nắm được những điểm nổi bật trong văn bản HS tự tìm đọc, biết ghi phiếu đọc sách.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         }
@@ -278,11 +253,11 @@
             },
             {
               "name": "Có thêm hiểu biết về đại văn hào nước Pháp Vich-to Huy-gô",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phat triển năng lực ngôn ngữ",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -308,14 +283,6 @@
             {
               "name": "Biết cách tìm đọc và trao đổi về cách tìm được câu chuyện, bài văn, bài thơ,... về nhà trường, viết được phiếu đọc sách trong phần Đọc mở rộng",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Hình thành và phát triển phẩm chất thật thà, ngay thẳng trong học tập và trong cuộc sống; có trách nhiệm đối với lời nói của mình; có ý thức lao động và có trách nhiệm với công việc gia đình",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển ngôn ngữ",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -341,11 +308,7 @@
             },
             {
               "name": "Nói được ý kiến cá nhân và lắng nghe người khác nói về một giờ học thú vị",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -366,7 +329,7 @@
             },
             {
               "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu nội dung bài: Khi viết việc sử dụng đúng dấu câu nói riêng và đúng chính tả , từ ngữ , ngữ pháp nói chung là rất quan trọng, vì người viết đúng thì người đọc mới hiểu đúng.",
@@ -374,11 +337,7 @@
             },
             {
               "name": "Tìm đọc được câu đố về đồ dùng học tập hoặc đồ vật ở trong lớp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -396,7 +355,7 @@
             },
             {
               "name": "Bước đầu thể hiện ngữ điệu khi đọc lời nói của nhân vật trong câu chuyện, biết nghỉ hơi ở chỗ có dấu câu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được các nhân vật, hành động, việc làm, cảm xúc của nhân vật.",
@@ -409,10 +368,6 @@
             {
               "name": "Kể được câu chuyện Mặt trời mọc đằng … tây!",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -431,10 +386,6 @@
             {
               "name": "Đọc câu mở rộng ( các câu đố về đồ dụng học tập hoặc đồ vật ở trường), ghi phiếu đọc sách, chia sẻ với các bạn về câu đố mà em tìm được.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -471,14 +422,6 @@
             {
               "name": "Nghe hiểu nội dung câu chuyện Sự tích nhà sàn , kể lại được từng đoạn câu chuyện theo tranh ( không bắt buộc kể đúng nguyên văn câu chuyện trong bài đọc).",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Hình thành và phát triển tình cảm yêu quý ngôi nhà của mình, những đồ vật thân quen trong ngôi nhà và những người thân trong gia đình. Biết chia sẻ với người thân về nội dung câu chuyện hoặc đọc cho người thân nghe bài thơ nói về mái ấm gia đình.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -497,10 +440,6 @@
             {
               "name": "Tìm được từ chỉ đặc điểm trong đoan thơ. Nhận biết được câu khiến ( nêu được dấu hiệu nhận biết); đặt được câu khiến trong cá tình huống khác nhau.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -530,11 +469,7 @@
             },
             {
               "name": "Kể về những việc em thích làm cùng với người thân.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -547,7 +482,7 @@
             },
             {
               "name": "Đọc diễn cảm đoạn văn bộc lộ cảm xúc, đọc lời kể của các nhân vật với ngữ điệu phù hợp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu nội dung văn bản đọc: Câu chuyện kể về việc làm yêu thích là đọc sách và trò chuyện của ba mẹ con bạn Thư trước giờ đi ngủ. Qua đó, cảm nhận được tình cảm yêu thương, những buổi tối vui vẻ, dầm ấm của gia đình Thư.",
@@ -556,10 +491,6 @@
             {
               "name": "Đọc được bài về tình cảm của người thân trong gia đình và viết những thông tin về bài đọc vào phiếu đọc sách theo mẫu; chia sẻ về nhân vật yêu thích nhất trong bài đã đọc.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -583,10 +514,6 @@
             {
               "name": "Dựa vào tranh minh hoạ, kể lại được câu chuyện Tia nắng bé nhỏ.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -608,15 +535,11 @@
             },
             {
               "name": "Viết đúng chữ viết hoa I, K cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoa I, K.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc mở rộng theo yêu cầu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -650,11 +573,7 @@
             },
             {
               "name": "Nói rõ ràng, tập trung vào mục đích nói và đề tài được nói tới.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ: có thái độ tự tin và có thói quen nhìn vào người nghe.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -676,10 +595,6 @@
             {
               "name": "Đọc mở rộng vốn từ về những người bạn trong nhà. Viết được những thông tin về bài đọc vào phiếu đọc theo mẫu, chia sẻ về nội dung và chi tiết thú vị, cảm động.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -705,7 +620,7 @@
             },
             {
               "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu nội dung bài: Trong cuộc sống, có những người rất đáng trân trọng vì họ biết sống vì cộng đồng.",
@@ -714,10 +629,6 @@
             {
               "name": "Kể lại được từng câu chuyện “Những bậc đá chạm mây” dựa theo tranh và lời gợi ý.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -742,7 +653,7 @@
             },
             {
               "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu nội dung bài: Trong cuộc sống, có những người rất đáng trân trọng vì họ biết sống vì cộng đồng.",
@@ -750,11 +661,7 @@
             },
             {
               "name": "Viết đúng chữ hoa L cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoa L.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -788,11 +695,7 @@
             },
             {
               "name": "Nói rõ ràng đóng góp ý kiến đúng với yêu cầu, biết đặt câu hỏi với bạn để hiểu đúng ý kiến của bạn",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -809,15 +712,11 @@
             },
             {
               "name": "Bước đầu thể hiện cảm xúc qua giọng đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hiểu nội dung bài: bài thơ viết về nghề nghiệp của chú phi công, chú hải quan, bác lái tàu hỏa, nghề của bố ( nghề xây dựng), của mẹ ( nghề nông) và việc làm hằng ngày của bé ( đi học ).",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -843,15 +742,11 @@
             },
             {
               "name": "Hiểu suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu điều tác giả muốn nói qua câu chuyện: Những người hàng xóm là những người bạn tốt của chúng ta. Chúng ta có thể học hỏi nhiều điều từ họ,đồng thời cùng họ làm những công việc chung để cuộc sống tốt đẹp hơn.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -868,7 +763,7 @@
             },
             {
               "name": "Bước đầu thể hiện cảm xúc qua giọng đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hiểu nội dung bài: Cảm nhận được những khó khăn vất vả và tinh thần lao động quên mình của những người canh giữ hải đăng; nhận biết được những thông tin đáng chú ý trong bài đọc. Tìm nững ý chính của từng đoạntrong bài, nhận biết cách sắp xếp thông tin…",
@@ -877,11 +772,7 @@
             },
             {
               "name": "Viết đúng chữ viết hoa M, N cỡ nhỏ, viết đúng từ ngữ và câu ứng dụng có chữ viết hoaM,N.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -908,11 +799,7 @@
             },
             {
               "name": "Hiểu và có tình cảm trân trọng với nghề nặn tò he cũng như những nghề nghiệp khác nhau trong cuộc sống, biết quan tâm tới những người xung quanh.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -933,7 +820,7 @@
             },
             {
               "name": "Chia sẻ với bạn nội dung bài đọc mở rộng( viết về những người làm việc thàm lặng, có ích cho xã hội). Biết ghi chép nhưng thông tin cơ bản về bài học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Mở rộng vốn từ về thành thị và nông thôn, nhận biết các sự vật được so sánh trong câu văn. Biết đặt câu có hình ảnh so sánh.",
@@ -946,10 +833,6 @@
             {
               "name": "Biết bày tỏ sự cảm mến với những người có hành động cao đẹp, sẵn sàng giúp đỡ người có hoàn cảnh khó khăn.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -971,7 +854,7 @@
             },
             {
               "name": "Tốc độ đọc khoảng 70-80 tiếng/phút. Biết nghỉ hơi ở chõ có dấu câu hoặc chỗ ngắt nhịp thơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hiểu nội dung bài đọc (nhận biết được chi tiết và nội dung chính, nội dung hàm ẩn của văn bản và những suy luận đơn giản), tìm được ý chính của từng đoạn văn, hiểu được điều tác giả muốn nói qua văn bản dựa vào gợi ý.",
@@ -984,10 +867,6 @@
             {
               "name": "Miêu tả, nhận xét được về hình dáng, điệu bộ, hành động của nhân vật qua hình ảnh, tranh minh họa.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -1013,11 +892,7 @@
             },
             {
               "name": "Nói được những hiểu biết, cảm nhận của bản thân về bầu trời.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1038,11 +913,7 @@
             },
             {
               "name": "Ôn lại chữ hoa O, Ô, Ơ cỡ nhỏ, thông qua viết ứng dụng (tên riêng và câu).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học (có khả năng quan sát các sự vật xung quanh); có tình yêu với thiên nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1069,10 +940,6 @@
             {
               "name": "Dựa vào tranh minh họa kể lại được câu chuyện Cóc kiện trời.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1097,11 +964,7 @@
             },
             {
               "name": "Đọc mở rộng theo yêu cầu về hiện tượng tự nhiên và viết phiếu đọc sách theo mẫu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1135,11 +998,7 @@
             },
             {
               "name": "Nói được những hiểu biết về rừng ( Qua phim ảnh, sách, báo)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1168,11 +1027,7 @@
             },
             {
               "name": "Ôn lại chữ viết hoa P,Q thông qua viết ứng dụng.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1199,14 +1054,6 @@
             {
               "name": "Nghe hiểu câu chuyện: “Sự tích hoa mào gà”, kể lại được từng đoạn câu chuyện dựa vào tranh ( không bắt buộc kể đúng nguyên văn theo lời giáo viên kể).",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Bồi dưỡng tình yêu cây cối, sự hứng thú của học sinh khi khám phá thế giới cây cối đa dạng và phong phú.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1227,11 +1074,7 @@
             },
             {
               "name": "Hiểu biết về thế giới thiên nhiên, từ đó biết yêu quý, bảo về các laoif thú, bảo vệ môi trường sống của chúng. Chia sẻ với người thân những hiểu biết về thế giới thiên nhiên.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1253,11 +1096,7 @@
             },
             {
               "name": "Hình thành phẩm chất biết giao tiếp phù hợp với ngữ cảnh.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1275,15 +1114,11 @@
             },
             {
               "name": "Từ câu chuyện Quả hồng của thỏ con, phát triển phẩm chất nhân ái: biết làm những việc tốt, biết yêu thương, giúp đỡ người khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn chữ viết hoa R, S ( thông qua viết tên riêng- Ghềnh Ráng và câu ứng dụng – Về thăm Bình Định quê ta/ Không quên Ghềnh Ráng, Tiên Sa hữu tình.).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1309,7 +1144,7 @@
             },
             {
               "name": "Hiểu việc làm suy nghĩ, cảm xúc của nhân vật dựa vào hành động, việc làm của nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu nội dung bài: Hiểu điều tác giả muốn nói qua câu chuyện: Nếu bạn yêu quý thiên nhiên thì thiên nhiên cũng sẽ yêu quý bạn.",
@@ -1317,11 +1152,7 @@
             },
             {
               "name": "Nói được những điều đáng nhớ về cách ứng xử đối với thiên nhiên, đối với loài vật.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1334,7 +1165,7 @@
             },
             {
               "name": "Bước đầu thể hiện tâm trạng, cảm xúc của nhân vật (tay phải) trong câu chuyện qua giọng đọc, biết nghỉ hơi ở chỗ có dấu câu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết được cảm nghĩ và hành động của nhân vật qua từ ngữ, câu trong bài đọc",
@@ -1347,11 +1178,7 @@
             },
             {
               "name": "Đọc mở rộng theo yêu cầu (đọc câu chuyện, bài thơ về một việc làm tốt và viết vào phiếu đọc sách theo mẫu)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1381,15 +1208,11 @@
             },
             {
               "name": "Nói và nghe theo chủ điểm Cùng vui làm việc, tìm ra những điểm lưu ý khi muốn làm việc nhóm hiệu quả.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Kể với người thân về một việc cùng làm với các bạn và cảm thấy rất vui",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -1398,47 +1221,53 @@
           "knowledge": [
             {
               "name": "Học sinh đọc đúng các âm dễ lẫn do ảnh hưởng của phát âm địa phương",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Đọc đưng từ ngữ, câu, đoạn và toàn bộ câu chuyện Học nghề.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Bước đầu thể hiện tâm trạng, cảm xúc của nhân vật trong câu chuyện qua giọng đọc biết thay đổi giọng đọc trong lời nói của các nhân vật",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Biết nghỉ hơi ở chỗ có dấu câu.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Hiểu suy nghĩ, cảm xúc của nhân vật, nêu được ước mơ của nhân vật những việc cần làm để thực hiện ước mơ đó.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Hiểu nội dung bài: Để thực hiện ước mơ của mình cần làm tốt những việc nhỏ nhất.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "Tự tìm được câu chuyện, bài văn, bài thơ,.. về một người yêu nghề, say mê với công việc hoặc một bài học về cách ứng xử với những người xung quanh.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Ôn lại chữ viết hoa T, U, Ư thông qua viết ứng dụng ( tên riêng và câu)",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 9
             },
             {
               "name": "Hiểu để học nghề, giỏi nghề mình đã lựa chọn thì cần phải làm những gì.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 10
             },
             {
               "name": "Chia sẻ với người thân những ước mơ, mong muốn của mình sau này được làm nghề gì.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 11
             }
           ]
         }
@@ -1469,10 +1298,6 @@
             {
               "name": "Kể lại được từng đoạn của câu chuyện Ngày như thế nào là đẹp?",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1497,11 +1322,7 @@
             },
             {
               "name": "Đọc mở rộng theo yêu cầu(đọc câu chuyện, bài văn, bài thơ...về bài học ứng xử, cách giao tiếp với những người xung quanh)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1528,10 +1349,6 @@
             {
               "name": "Hiểu nội dung bài đọc. Biết bày tỏ suy nghĩ, tình cảm về nhân vật trong tác phẩm.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -1553,7 +1370,7 @@
             },
             {
               "name": "Bước đầu thể hiện cảm xúc của bạn nhỏ ( nhân vật xưng “ con”trong bài thơ) qua giọng đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Dựa vào từ ngữ, hình ảnh thơ và tranh ảnh minh họa, hiểu được ý nghĩa hàm ẩn của câu thơ, khổ thơ, bài thơ với những suy luận đơn giản. Hiểu điều tác giả muốn nói qua bài thơ.",
@@ -1561,11 +1378,7 @@
             },
             {
               "name": "Nói được những hiểu biết và cảm nghĩ của bản thân về cảnh đẹp đất nước Việt Nam dựa vào gợi ý và tranh ảnh. Nói rõ ràng, tập trung vào mục đích nói tới; có thái độ tự tin và có thói quen nhìn vào người nghe khi nói.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1583,10 +1396,6 @@
             {
               "name": "Tự tìm được câu chuyện, bài văn, bài thơ,...về quê hương, đất nước.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -1612,7 +1421,7 @@
             },
             {
               "name": "Hiểu suy nghĩ, cảm xúc, sự gắn bó của tác giả với sông Hương ở những thời điểm khác nhau.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu nội dung bài: Sông Hương là một “đặc ân của thiên nhiên dành cho Huế”, tô điểm thêm vẻ đẹp của xứ Huế.",
@@ -1625,10 +1434,6 @@
             {
               "name": "Nghe kể câu chuyện Sơn Tinh , Thủy Tinh; kể lại được từng đoạn câu chuyện dựa vào tranh và câu hỏi gợi ý ( không bắt buộc kể đúng nguyên văn câu chuyện theo lời kể của GV)",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Bồi dưỡng tình yêu đối với quê hương, đất nước.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1641,7 +1446,7 @@
             },
             {
               "name": "Bước đầu thể hiện tâm trạng, cảm xúc qua giọng đọc",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết nghỉ hơi ở chỗ có dấu câu.",
@@ -1657,11 +1462,7 @@
             },
             {
               "name": "Đọc mở rộng theo yêu cầu( và viết vào phiếu đọc sách một số thông tin: tên sách, tác giả, nhân vật, cảnh vật, sự việc được nói đến,...)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Bồi dưỡng tình yêu đối với tiếng Việt, tình yêu đối với quê hương, đất nước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1683,15 +1484,11 @@
             },
             {
               "name": "Chia sẻ những trải nghiệm, suy nghĩ, cảm nghĩ, cảm xúc có liên quan đến văn bản đọc. Giới thiệu về quê hương của mình với thái độ tự tin, biết kết hợp cử chỉ, điệu bộ thích hợp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu biết về quê hương, có tình cảm gắn bó, yêu quê hương.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1709,19 +1506,11 @@
             },
             {
               "name": "Bước đầu thể hiện cảm xúc qua giọng đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ôn chữ viết hoa Y thông qua viết ứng dụng(tên riêng Nam Yết và câu: Đảo Nam Yết thuộc quần đảo Trường Sa của Việt Nam). Viết 2-3 câu nêu lí do yêu thích nhân vật trong câu chuyện đã đọc, đã nghe.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Bồi dưỡng tình yêu với quê hương, đất nước, giáo dục lòng biết ơn những người có công với đất nước trong lịch sử.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1755,11 +1544,7 @@
             },
             {
               "name": "Nâng cao lòng yêu nước, niềm tự hào về truyền thống dân tộc, tăng cường tinh thần hợp tác trong hoạt động nhóm.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1785,11 +1570,7 @@
             },
             {
               "name": "Đọc mở rộng theo yêu cầu (Đọc và kể với bạn câu chuyện về một vị thần trong kho tàng truyện cổ Việt Nam hoặc về người có công với đất nước).",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1816,10 +1597,6 @@
             {
               "name": "Hiểu nội dung bài: Thể thao có khả năng kết nối con người trên thế giới với nhau, đem lại không khí hoà bình, hữu nghị trên thế giới,...",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1837,10 +1614,6 @@
             {
               "name": "Hiểu được những thông tin quan trọng được nêu trong VB: sự xuất hiện lần đầu tiên của rô-bốt, vai trò của rô-bốt trong cuộc sống, tương lai của rô-bốt,...",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -1871,10 +1644,6 @@
             {
               "name": "Hiểu nội dung bài: Hãy chung tay giữ gìn, bảo vệ Trái Đất.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Hình thành và phát triển phẩm chất có trách nhiệm với môi trường sống",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1900,14 +1669,6 @@
             {
               "name": "Biết ghi chép những thông tin cơ bản vào phiếu đọc sách",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Hình thành và phát triển phẩm chất công dân: trách nhiệm với công việc được giao.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Bồi dưỡng tình yêu đối với tiếng Việt, tình yêu đối với quê hương, đất nước.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -1937,15 +1698,11 @@
             },
             {
               "name": "Nói và nghe về người nổi tiếng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hình thành ý thức về bổn phận, trách nhiệm của người công dân toàn cầu trong ngôi nhà chung Trái Đất.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -1958,7 +1715,7 @@
             },
             {
               "name": "Ngữ điệu phù hợp với cảnh thiên nhiên sinh động.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Biết nghỉ hơi sau mỗi dòng thơ, đoạn thơ.",
@@ -1974,15 +1731,7 @@
             },
             {
               "name": "Ôn lại chữ viếu hoa M,N,V kiểu 2 qua viết ứng dụng.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Hình thành và phát triển năng lực văn học (có khả năng quan sát các sự vật xung quanh); có tình yêu với thiên nhiên đất nước.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

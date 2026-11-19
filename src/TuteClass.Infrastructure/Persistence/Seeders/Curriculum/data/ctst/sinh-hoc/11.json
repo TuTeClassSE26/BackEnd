@@ -94,10 +94,6 @@
             {
               "name": "Thực hiện được các bài thực hành về thủy canh, khí canh.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -139,7 +135,7 @@
           "knowledge": [
             {
               "name": "Thực hiện đúng quy trình tách chiết các sắc tố (diệp lục a, b; carotene và xanthophyll) trong lá cây.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thiết kế và thực hiện được các thí nghiệm về sự hình thành tinh bột, thải khí oxygen trong quá trình quang hợp.",
@@ -202,7 +198,7 @@
             },
             {
               "name": "Xây dựng chế độ ăn uống và các biện pháp dinh dưỡng phù hợp với mọi lứa tuổi và trạng thái cơ thế.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tìm hiểu được các bênh tiêu hóa ở người và các bệnh học đường liên quan đến dinh dưỡng như béo phì, suy dinh dưỡng.",
@@ -210,7 +206,7 @@
             },
             {
               "name": "Phòng được các bệnh về tiêu hóa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -301,11 +297,11 @@
             },
             {
               "name": "Đếm nhịp tim người ở các trạng thái hoạt động khác nhau và giải thích kết quả.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Mổ được tim ếch và tìm hiểu tính tự động của tim.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tìm hiểu được vai trò của dây thân kinh giao cảm và đối giao cảm, tác động của adrenaline đến hoạt động của tim.",
@@ -354,7 +350,7 @@
             },
             {
               "name": "Điều tra việc thực hiện tiêm phòng bệnh, dịch trong trường học hoặc tại địa phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -448,7 +444,7 @@
           "knowledge": [
             {
               "name": "Quan sát được hiện tượng cảm ứng ở một số loại cây",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được thí nghiệm về cảm ứng ở một số loại cây",
@@ -506,7 +502,7 @@
             },
             {
               "name": "Lấy được một số ví dụ minh hoạ các dạng tập tính ở động vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân biệt được tập tính bẩm sinh và tập tính học được Lấy được ví dụ minh hoa.",
@@ -514,7 +510,7 @@
             },
             {
               "name": "Lấy được ví dụ chứng minh pheromone là chất được sử dụng như những tín hiệu hoá học của các cá thể cùng loài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được một số hình thức học tập ở động vật. lấy được ví dụ minh hoa.",
@@ -611,7 +607,7 @@
             },
             {
               "name": "Phân biệt các hình thức phát triển qua biến thái và không qua biến thái.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân tích được ý nghĩa của sự phát triển qua biến thái hoàn toàn đối với đời sống của động vật.",
@@ -639,16 +635,14 @@
           "name": "Bài 22: Thực hành: Quan sát sự sinh trưởng và phát triển ở sinh vật",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thực hành quan sát được tác dụng của bấm ngọn, tỉa cành, phun kích thích tố lên cây, tính tuổi thọ cây.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Thực hành quan sát được quá trình biến thái ở động vật",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -716,16 +710,14 @@
           "name": "Bài 25: Thực hành: Nhân giống vô tính và thụ phấn ở thực vật",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Thực hành được nhân giống cây bằng sinh sản sinh dưỡng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Thực hành thụ phấn cho cây.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },

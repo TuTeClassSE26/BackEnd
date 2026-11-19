@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Nói được với bạn những chuẩn bị của em cho năm học mới.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nêu được phỏng đoán về nội dung bài qua tên bài, hoạt động khởi động và tranh minh hoạ.",
@@ -29,10 +29,6 @@
             {
               "name": "Tìm đọc được một truyện về trường học, viết được Phiếu đọc sách và biết cách chia sẻ với bạn Phiếu đọc sách của em.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -135,11 +131,11 @@
             },
             {
               "name": "Tìm đọc một bài văn về trường học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nghe-viết đúng một đoạn trong bài: Cậu học sinh mới, biết cách viết hoa địa danh Việt Nam, phân biệt ch/tr, ươc/ươt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tìm được từ chỉ sự vật, chỉ đặc điểm.",
@@ -147,11 +143,11 @@
             },
             {
               "name": "Đặt được câu và xác định được các bộ phận của câu nêu đặc điểm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đặt được tên cho bức tranh và nói được về ngôi trường em mơ ước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -160,7 +156,7 @@
           "knowledge": [
             {
               "name": "Nói về những hình ảnh và âm thanh quen thuộc ở trường.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài thơ, ngắt nghỉ đúng nhịp, dấu câu, dòng thơ; đúng logic ngữ nghĩa; hiểu được nội dung bài đọc.",
@@ -180,7 +176,7 @@
             },
             {
               "name": "Nói được với bạn về vườn trường em mơ ước.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -193,16 +189,14 @@
           "name": "Bài 1: Gió sông hương",
           "knowledge": [
             {
-              "name": "Sau bài học, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết giới thiệu bản thân với một người bạn mới quen; nêu được phỏng đoán về nội dung bài qua tên bài, hoạt động khởi động và tranh minh hoạ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa. Hiểu được nội dung bài đọc: Uyên yêu mến và tự hào về quê hương mình. Em mạnh dạn, tự tin giới thiệu về quê hương với cô giáo và những người bạn bằng giọng ngọt ngào, truyền cảm.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -210,17 +204,15 @@
           "name": "Bái 2: Triển lãm Thiếu nhi với 5 điều Bác Hồ dạy",
           "knowledge": [
             {
-              "name": "Sau bài học, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trao đổi được với bạn về một việc làm thể hiện sự quan tâm của Bác Hồ với thiếu nhi; nêu được những phỏng đoán của bản thân về nội dung bài đọc qua tên bài và hình ảnh minh hoạ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; bước đầu thể hiện đúng giọng đọc văn bản thông tin; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Việc Bác Hồ dành phòng khách của Phủ Chủ tịch cho các cháu thiếu…",
               "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; bước đầu thể hiện đúng giọng đọc văn bản thông tin; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Việc Bác Hồ dành phòng khách của Phủ Chủ tịch cho các cháu thiếu nhi tổ chức triển lãm Thiếu nhi với 5 điều Bác Hồ dạy nói lên tình cảm, sự quan tâm đặc biệt của Bác với các em .",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         }
@@ -247,10 +239,6 @@
             {
               "name": "Tìm đọc một văn bản thông tin về thiếu nhi, viết được Phiếu đọc sách và biết cách chia sẻ với bạn cách em tìm bài đã đọc.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -330,19 +318,19 @@
             },
             {
               "name": "Nghe – viết đúng một đoạn trong bài thơ Ngày em vào Đội; luyện tập viết hoa tên địa danh Việt Nam, phân biệt ch/tr hoặc an/ang.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Luyện tập biện pháp tu từ so sánh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đặt được câu có hình ảnh so sánh dựa vào gợi ý.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đóng vai, nói và đáp được lời chúc mừng của chị khi em được kết nạp Đội.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -385,10 +373,6 @@
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, bước đầu đọc lời các nhân vật và lời người dẫn chuyện với giọng phù hợp; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài học. Những chiếc máy mà các bạn nhỏ thể hiện tro…",
               "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, bước đầu đọc lời các nhân vật và lời người dẫn chuyện với giọng phù hợp; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài học. Những chiếc máy mà các bạn nhỏ thể hiện trong tranh là những ý tưởng độc đáo, sáng tạo. Nếu chế tạo được những chiếc máy này, con người sẽ làm việc nhẹ nhàng hơn.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -416,7 +400,7 @@
           "knowledge": [
             {
               "name": "Trao đổi với bạn về nơi ở của các con vật trong những bức ảnh, nếu được phỏng đoán của bản thân về nội dung bài qua tên bài và tranh minh hoạ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc : Cuộc sống đầy màu sắc của thế giới loài vật trong vườn cùng với những ngôi nhà nhỏ xinh đã gọi cho bạn nhỏ ước mơ…",
@@ -502,20 +486,19 @@
           "name": "Bài 1: Chú sẻ và bông hoa bằng lăng",
           "knowledge": [
             {
-              "name": "Năng lực ngôn ngữ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Nói được về tranh minh họa bài đọc; nêu được phỏng đoán về nội dung bài qua tên bài đọc và tranh minh họa.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; bước đầu đọc lời các nhân vật và người dẫn chuyện với giọng đọc phù hợp; trả lời được các câu hỏi tìm hiểu bài.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
-              "name": "Năng lực văn học: Hiểu được nội dung bài đọc: Sẻ non và bằng lăng là những người bạn tốt vì đã biết quan tâm, chia sẻ với bé Thơ khi em bị ốm.",
-              "cognitiveLevel": null
+              "name": "Hiểu được nội dung bài đọc: Sẻ non và bằng lăng là những người bạn tốt vì đã biết quan tâm, chia sẻ với bé Thơ khi em bị ốm",
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -523,24 +506,24 @@
           "name": "Bài 2: Thư thăm bạn",
           "knowledge": [
             {
-              "name": "Năng lực ngôn ngữ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Chia sẻ được với bạn những cách em liên lạc với người thân, bạn bè; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và hình ảnh minh hoạ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "+ Biết cách sử dụng lời xưng hô phù hợp khi viết thư.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
-              "name": "Năng lực văn học: Hiểu được nội dung bài đọc: Bạn Nhã Uyên viết thư cho bạn Thu Vân để hỏi thăm và kể về việc học tập của mình ở trường mới.",
-              "cognitiveLevel": null
+              "name": "Hiểu được nội dung bài đọc: Bạn Nhã Uyên viết thư cho bạn Thu Vân để hỏi thăm và kể về việc học tập của mình ở trường mới",
+              "cognitiveLevel": "Understand",
+              "index": 5
             }
           ]
         }
@@ -559,10 +542,6 @@
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Mưa và gió tuy tính tình khác nhau nhưng lại là đôi bạn thân vì đều có chung một ước mơ: giúp ích cho cuộc sống con người.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Hình thành và phát triển năng lực ngôn ngữ và năng lực văn học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -588,20 +567,19 @@
           "name": "Bài 1: Ông ngoại",
           "knowledge": [
             {
-              "name": "Hình thành cho HS năng lực ngôn ngữ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết đọc và sử dụng ngôn ngữ bản thân nói về thầy giáo, cô giáo đầu tiên của em.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nghĩa từ trong bài.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Hiểu nội dung bài đọc: Ông ngoại là người thương yêu, luôn chăm lo, chỉ bảo mọi điều cho bạn nhỏ những ngày chuẩn bị vào lớp Một.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -609,16 +587,14 @@
           "name": "Bài 2: Vườn Dừa của Ngoại",
           "knowledge": [
             {
-              "name": "Hình thành cho HS năng lực ngôn ngữ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp, dấu câu, đúng ngữ nghĩa; phân biệt được lời của các nhân vật và lời người dẫn chuyện; hiểu nghĩa từ trong bài.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Hiểu nội dung bài đọc: Cây dừa gắn bó với cuộc sống của ngoại và người dân miền Tây",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         }
@@ -641,10 +617,6 @@
             {
               "name": "Tìm đọc một bài văn về gia đình, viết được phiếu đọc sách và biết cách trao đổi với bạn về các từ ngữ dùng hay trong bài.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -662,10 +634,6 @@
             {
               "name": "Tìm được từ ngữ nói lên mong ước của em cho người thân. Nói được câu thể hiện mong ước của em với người thân.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -731,10 +699,6 @@
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng logic ngữ nghĩa. Trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Vẻ tưng bừng náo nhiệt của ngày hội xuân ở trường, niềm vui cùng bạn tham gia hội xuân, niềm vui chuẩn bị đón ngày tết Cổ truyền.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -749,10 +713,6 @@
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ hơi đúng dấu câu, đúng logic ngữ nghĩa, trả lời được các câu hỏi tìm hiểu bài; hiểu được nội dung bài đọc: Không khí tưng bừng của một lễ hội mùa thu ở tỉnh Tuyên Quang với những chiếc đèn Trung thu độc đáo và giàu ý ng…",
               "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ hơi đúng dấu câu, đúng logic ngữ nghĩa, trả lời được các câu hỏi tìm hiểu bài; hiểu được nội dung bài đọc: Không khí tưng bừng của một lễ hội mùa thu ở tỉnh Tuyên Quang với những chiếc đèn Trung thu độc đáo và giàu ý nghĩa.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ, năng lực văn học.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -780,7 +740,7 @@
           "knowledge": [
             {
               "name": "Đặt được tên các tiết mục và nói được câu về một tiết mục biểu diễn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -807,10 +767,6 @@
             {
               "name": "Hiểu được nội dung bài đọc: Ca ngợi đôi bàn tay khéo léo của nghệ nhân Bát Tràng đã làm ra những sản phẩm gốm độc đáo.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -824,10 +780,6 @@
             {
               "name": "Đọc trôi chảy bài, ngắt nghỉ đúng dấu câu , đúng logic ngữ nghĩa; trả lời được câu hỏi tìm hiểu bài; hiểu được nội dung bài đọc: Ca ngợi tiếng đàn trong trẻo , hồn nhiên, đáng yêu, hòa quyện với khung cảnh thiên nhiên tươi đẹp và cuộc sống thanh bình.",
               "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -890,10 +842,6 @@
             {
               "name": "Hiểu nội dung bài: Thể thao có khả năng kết nối con người trên thế giới với nhau, đem lại không khí hoà bình, hữu nghị trên thế giới,...",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         }
@@ -920,11 +868,11 @@
             },
             {
               "name": "Viết đúng kiểu chữ hoa Y, X, tên địa danh và câu ứng dụng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Mở rộng vốn từ về thiên nhiên; đặt được câu nói về vẻ đẹp của thiên nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đọc và nêu được cảm nghĩ về một vài bài vè, đồng dao.",
@@ -937,12 +885,12 @@
           "knowledge": [
             {
               "name": "Nói được về màu sắc của mây trời theo gợi ý; nêu được phỏng đoán về nội dung bài đọc qua tên bài và tranh minh hoạ .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài; hiểu được nội dung bài đọc: Giới thiệu và ca ngợi vẻ đẹp huyền ảo, diệu kì của mây ngũ sắc ở biển Trường…",
               "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài; hiểu được nội dung bài đọc: Giới thiệu và ca ngợi vẻ đẹp huyền ảo, diệu kì của mây ngũ sắc ở biển Trường Sa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -969,10 +917,6 @@
             {
               "name": "Tìm đọc được một bài văn về cây cối, Viết được phiếu đọc sách và chia sẻ với bạn câu có hình ảnh so sánh về cây cối.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1048,10 +992,6 @@
             {
               "name": "HS tìm đọc một bài đọc về quê hương, viết được phiếu đọc sách và chia sẻ những điều em biết thêm với bạn.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -1068,11 +1008,7 @@
             },
             {
               "name": "Nói được câu văn có hình ảnh so sánh dựa vào từ ngữ đã cho.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phát triển năng lực ngôn ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1085,12 +1021,9 @@
           "name": "Bài 1: Hai Bà Trưng",
           "knowledge": [
             {
-              "name": "Tự hào về truyền thồng hào hùng của dân tộc.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Qua bài học, bày tỏ lòng biết ơn, kính trọng của các vị anh hùng dân tộc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -1098,12 +1031,8 @@
           "name": "Bài 2: Một điểm đến thú vị",
           "knowledge": [
             {
-              "name": "Ý thức giữ gìn, bảo vệ và phát huy các cảnh đẹp của đất nước .",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tích cực, tự giác tương tác nhanh cùng bạn trong mọi hoạt động.",
-              "cognitiveLevel": null
+              "name": "Một điểm đến thú vị",
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -1182,7 +1111,7 @@
             },
             {
               "name": "Nói được vài điều về một món bánh quen thuộc của Việt Nam mà em biết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1195,20 +1124,19 @@
           "name": "Bài 3: Một mái nhà chung",
           "knowledge": [
             {
-              "name": "Năng lực ngôn ngữ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Nói được sự thay đổi màu sắc của bầu trời vào các buổi trong ngày hoặc các mùa trong năm; nêu được sự phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh hoạ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa trả lời được các câu hỏi tìm hiểu bài.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
-              "name": "Năng lực văn học: Hiểu được nội dung bài đọc: Mọi người, mọi vật ai cũng có mái nhà của riêng mình và đều sống dưới mái nhà chung là bầu trời cao xanh rực rỡ sắc cầu vồng.",
-              "cognitiveLevel": null
+              "name": "Hiểu được nội dung bài đọc: Mọi người, mọi vật ai cũng có mái nhà của riêng mình và đều sống dưới mái nhà chung là bầu trời cao xanh rực rỡ sắc cầu vồng",
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -1216,20 +1144,19 @@
           "name": "Bài 4: Đi tàu trên sông von-ga",
           "knowledge": [
             {
-              "name": "Năng lực ngôn ngữ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Nói được về cảnh đẹp trong tranh minh hoạ bài đọc, nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh hoạ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, trả lời được các câu hỏi tìm hiểu bài.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
-              "name": "Năng lực văn học: Hiểu được nội dung bài đọc: Chuyến đi bằng tàu thuỷ trên sông Von-ga cùng bà khi còn nhỏ vào những ngày thu vô cùng đẹp đẽ đã để lại ấn tượng sâu sắc trong lòng tác giả.",
-              "cognitiveLevel": null
+              "name": "Hiểu được nội dung bài đọc: Chuyến đi bằng tàu thuỷ trên sông Von-ga cùng bà khi còn nhỏ vào những ngày thu vô cùng đẹp đẽ đã để lại ấn tượng sâu sắc trong lòng tác giả",
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         }
@@ -1265,7 +1192,7 @@
             },
             {
               "name": "Nói được câu thể hiện tình cảm, cảm xúc với những chú chim bồ câu ở quãng trường Đu-ô-mô và những việc cần làm để bảo vệ những chú chim.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

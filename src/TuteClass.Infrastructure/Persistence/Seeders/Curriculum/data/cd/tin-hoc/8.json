@@ -11,12 +11,9 @@
           "name": "Bài 1: Vài nét lịch sử phát triển máy tính",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được sơ lược lịch sử phát triển máy tính.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             }
           ]
         },
@@ -24,16 +21,14 @@
           "name": "Bài 2: Vài nét lịch sử phát triển máy tính (tiếp theo)",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được một số thành tựu phát triển của giao tiếp người – máy tính.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nêu được ví dụ về sự phát triển máy tính đã đem đến những thay đổi lớn lao cho xã hội loài người.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         }
@@ -46,16 +41,14 @@
           "name": "Bài 1: Dữ liệu số trong thời đại thông tin",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được các đặc điểm của thông tin số",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nêu được ví dụ minh họa việc sử dụng công cụ tìm kiếm, xử lí và trao đổi thông tin trong môi trường số",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -63,16 +56,14 @@
           "name": "Bài 2: Khai thác thông tin số trong các hoạt động kinh tế xã hội",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được tầm quan trọng của việc biết khai thác các nguồn thông tin đáng tin cậy.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Nêu được ví dụ minh họa cho việc khai thác các nguồn thông tin đáng tin cậy",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -80,16 +71,14 @@
           "name": "Bài 3: Bài tập nhóm thông tin với giải quyết vấn đề",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết chủ động thực hiện được tìm kiếm thông tin để hoàn thành một nhiệm vụ",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Đánh giá được lợi ích của thông tin trong giải quyết vấn đề và nêu được ví dụ minh họa",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 3
             }
           ]
         }
@@ -102,16 +91,14 @@
           "name": "Bài học: Sử dụng công nghệ kĩ thuật số có đạo đức và văn hóa",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận biết và giải thích được một số biểu hiện vi phạm đạo đức và pháp luật, biểu hiện thiếu văn hóa khi sử dụng công nghệ kĩ thuật số",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Bảo đảm được các sản phẩm số do em tạo ra thể hiện được đạo đức, tính văn hóa và không vi phạm pháp luật",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         }
@@ -124,16 +111,14 @@
           "name": "Bài 1: Lọc dữ liệu",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được cách thiết lập tính năng lọc và sắp xếp dữ liệu cho một bảng dữ liệu",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Biết cách thực hiện lọc được dữ liệu trong bảng theo giá trị hoặc theo điều kiện",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -141,16 +126,14 @@
           "name": "Bài 2: Sắp xếp dữ liệu",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nêu được cách thực hiện sắp xếp dữ liệu trong một bảng dữ liệu",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trình bày được cách sử dụng hộp thoại sắp xếp để sắp xếp trên nhiều cột của bảng",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -158,20 +141,19 @@
           "name": "Bài 3: Biểu đồ trong phần mềm bảng tính",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Biết được ý nghĩa của việc biểu diễn dữ liệu bằng biểu đồ",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Nêu được một số dạng biểu đồ thông dụng",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Nêu được các thành phần chủ yếu trong biểu đồ",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         },

@@ -236,6 +236,12 @@ public sealed class StudentAssessmentProcessor
             ? AssessmentStatus.EVALUATED
             : AssessmentStatus.INSUFFICIENT_DATA;
 
+        var reasonCodes = new List<string>();
+        reasonCodes.AddRange(errors.VerifiedErrorKinds.Take(3).Select(k => $"VERIFIED_CATEGORY:{k}"));
+        reasonCodes.AddRange((errors.VerifiedErrorCodes ?? []).Take(3).Select(c => $"VERIFIED_CODE:{c}"));
+        if (reasonCodes.Count == 0)
+            reasonCodes.AddRange(errors.VerifiedErrorKinds.Take(3).Select(k => $"VERIFIED_ERROR:{k}"));
+
         return new AssessmentItem(
             AssessmentId: "ERROR:ESSAY",
             Dimension: AssessmentDimension.ERROR,
@@ -248,7 +254,7 @@ public sealed class StudentAssessmentProcessor
                 ? $"Phát hiện {errors.VerifiedErrorCount} lỗi đã xác nhận"
                 : "Có tín hiệu lỗi nhưng chưa đủ bằng chứng xác nhận",
             EvidenceRefs: [],
-            ReasonCodes: errors.VerifiedErrorKinds.Take(3).Select(k => $"VERIFIED_ERROR:{k}").ToList(),
+            ReasonCodes: reasonCodes,
             Limitations: errors.HasSufficientEvidence ? [] : ["AI_SUGGESTED_ONLY"]);
     }
 

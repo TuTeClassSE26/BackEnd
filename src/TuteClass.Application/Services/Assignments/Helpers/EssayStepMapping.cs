@@ -14,18 +14,35 @@ public static class EssayStepMapping
             throw new BadRequestException("Essay step awardedScore/maxScore must be a valid pair or both null.");
         return new(step.StepIndex, step.StepName ?? string.Empty, step.MaxScore, step.AwardedScore,
             step.Status, step.Feedback ?? string.Empty, step.ConsequentialError,
-            step.IsFirstMeaningfulError, step.Deduction, step.MatchedKeyStepId, step.MatchedMethodId, step.StepName, step.Evidence, step.Confidence, step.VerifierType);
+            step.IsFirstMeaningfulError, step.Deduction, step.MatchedKeyStepId, step.MatchedMethodId, step.StepName, step.Evidence, step.Confidence, step.VerifierType,
+            MapErrors(step.Errors), step.TeacherVerified);
     }
 
     public static StepEvaluationDto FromBreakdown(PythonRubricBreakdownItem step) =>
         new(step.StepIndex, step.MatchedKeyStepId, step.Status, step.IsFirstMeaningfulError,
             step.ConsequentialError, step.Deduction, step.Feedback, null, null, null,
-            step.AwardedScore, step.MaxScore, step.MatchedMethodId, step.StepName);
+            step.AwardedScore, step.MaxScore, step.MatchedMethodId, step.StepName, step.Errors, step.TeacherVerified);
 
     public static decimal Score(decimal cap, decimal aiScore, IReadOnlyList<StepEvaluationDto>? steps)
     {
         if (steps is not { Count: > 0 }) return Math.Clamp(aiScore, 0m, cap);
         foreach (var step in steps) Map(step);
         return EssayDeductionScoring.Calculate(cap, steps.Select(s => s.Deduction));
+    }
+
+    private static IReadOnlyList<StepErrorResultDto>? MapErrors(IReadOnlyList<StepErrorDto>? errors)
+    {
+        if (errors is null) return null;
+        if (errors.Count == 0) return [];
+        return errors.Select(error => new StepErrorResultDto(
+            error.ErrorId,
+            error.ErrorCode,
+            error.Category,
+            error.Evidence,
+            error.ExpectedCorrection,
+            error.RootErrorId,
+            error.Confidence,
+            string.IsNullOrWhiteSpace(error.VerificationStatus) ? "AI_DETECTED" : error.VerificationStatus,
+            error.TeacherNote)).ToList();
     }
 }

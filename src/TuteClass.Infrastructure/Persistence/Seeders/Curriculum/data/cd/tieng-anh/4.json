@@ -9,66 +9,31 @@
       "lessons": [
         {
           "name": "Lesson 1",
-          "knowledge": [
-            {
-              "name": "Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 2",
-          "knowledge": [
-            {
-              "name": "Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 3",
-          "knowledge": [
-            {
-              "name": "Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 4",
-          "knowledge": [
-            {
-              "name": "Lesson 4",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 5",
-          "knowledge": [
-            {
-              "name": "Lesson 5",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 6",
-          "knowledge": [
-            {
-              "name": "Lesson 6",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 7",
-          "knowledge": [
-            {
-              "name": "Lesson 7",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -77,120 +42,55 @@
       "lessons": [
         {
           "name": "Lesson 1",
-          "knowledge": [
-            {
-              "name": "Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 2",
-          "knowledge": [
-            {
-              "name": "Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 3",
-          "knowledge": [
-            {
-              "name": "Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 4",
-          "knowledge": [
-            {
-              "name": "Lesson 4",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 5",
-          "knowledge": [
-            {
-              "name": "Lesson 5",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 6",
-          "knowledge": [
-            {
-              "name": "Lesson 6",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 7",
-          "knowledge": [
-            {
-              "name": "Lesson 7",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 8",
-          "knowledge": [
-            {
-              "name": "Lesson 8",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 9",
-          "knowledge": [
-            {
-              "name": "Lesson 9",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 10",
-          "knowledge": [
-            {
-              "name": "Lesson 10",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 11",
-          "knowledge": [
-            {
-              "name": "Lesson 11",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 12",
-          "knowledge": [
-            {
-              "name": "Lesson 12",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -199,120 +99,55 @@
       "lessons": [
         {
           "name": "Lesson 1",
-          "knowledge": [
-            {
-              "name": "Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 2",
-          "knowledge": [
-            {
-              "name": "Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 3",
-          "knowledge": [
-            {
-              "name": "Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 4",
-          "knowledge": [
-            {
-              "name": "Lesson 4",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 5",
-          "knowledge": [
-            {
-              "name": "Lesson 5",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 6",
-          "knowledge": [
-            {
-              "name": "Lesson 6",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 7",
-          "knowledge": [
-            {
-              "name": "Lesson 7",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 8",
-          "knowledge": [
-            {
-              "name": "Lesson 8",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 9",
-          "knowledge": [
-            {
-              "name": "Lesson 9",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 10",
-          "knowledge": [
-            {
-              "name": "Lesson 10",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 11",
-          "knowledge": [
-            {
-              "name": "Lesson 11",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 12",
-          "knowledge": [
-            {
-              "name": "Lesson 12",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -324,7 +159,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -338,7 +173,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -352,7 +187,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -363,120 +198,55 @@
       "lessons": [
         {
           "name": "Lesson 1",
-          "knowledge": [
-            {
-              "name": "Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 2",
-          "knowledge": [
-            {
-              "name": "Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 3",
-          "knowledge": [
-            {
-              "name": "Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 4",
-          "knowledge": [
-            {
-              "name": "Lesson 4",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 5",
-          "knowledge": [
-            {
-              "name": "Lesson 5",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 6",
-          "knowledge": [
-            {
-              "name": "Lesson 6",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 7",
-          "knowledge": [
-            {
-              "name": "Lesson 7",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 8",
-          "knowledge": [
-            {
-              "name": "Lesson 8",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 9",
-          "knowledge": [
-            {
-              "name": "Lesson 9",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 10",
-          "knowledge": [
-            {
-              "name": "Lesson 10",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 11",
-          "knowledge": [
-            {
-              "name": "Lesson 11",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 12",
-          "knowledge": [
-            {
-              "name": "Lesson 12",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -485,120 +255,55 @@
       "lessons": [
         {
           "name": "Lesson 1",
-          "knowledge": [
-            {
-              "name": "Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 2",
-          "knowledge": [
-            {
-              "name": "Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 3",
-          "knowledge": [
-            {
-              "name": "Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 4",
-          "knowledge": [
-            {
-              "name": "Lesson 4",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 5",
-          "knowledge": [
-            {
-              "name": "Lesson 5",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 6",
-          "knowledge": [
-            {
-              "name": "Lesson 6",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 7",
-          "knowledge": [
-            {
-              "name": "Lesson 7",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 8",
-          "knowledge": [
-            {
-              "name": "Lesson 8",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 9",
-          "knowledge": [
-            {
-              "name": "Lesson 9",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 10",
-          "knowledge": [
-            {
-              "name": "Lesson 10",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 11",
-          "knowledge": [
-            {
-              "name": "Lesson 11",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 12",
-          "knowledge": [
-            {
-              "name": "Lesson 12",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -610,7 +315,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -624,7 +329,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -638,7 +343,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -652,7 +357,7 @@
           "knowledge": [
             {
               "name": "Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -663,120 +368,55 @@
       "lessons": [
         {
           "name": "Lesson 1",
-          "knowledge": [
-            {
-              "name": "Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 2",
-          "knowledge": [
-            {
-              "name": "Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 3",
-          "knowledge": [
-            {
-              "name": "Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 4",
-          "knowledge": [
-            {
-              "name": "Lesson 4",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 5",
-          "knowledge": [
-            {
-              "name": "Lesson 5",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 6",
-          "knowledge": [
-            {
-              "name": "Lesson 6",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 7",
-          "knowledge": [
-            {
-              "name": "Lesson 7",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 8",
-          "knowledge": [
-            {
-              "name": "Lesson 8",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 9",
-          "knowledge": [
-            {
-              "name": "Lesson 9",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 10",
-          "knowledge": [
-            {
-              "name": "Lesson 10",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 11",
-          "knowledge": [
-            {
-              "name": "Lesson 11",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 12",
-          "knowledge": [
-            {
-              "name": "Lesson 12",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -785,120 +425,55 @@
       "lessons": [
         {
           "name": "Lesson 1",
-          "knowledge": [
-            {
-              "name": "Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 2",
-          "knowledge": [
-            {
-              "name": "Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 3",
-          "knowledge": [
-            {
-              "name": "Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 4",
-          "knowledge": [
-            {
-              "name": "Lesson 4",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 5",
-          "knowledge": [
-            {
-              "name": "Lesson 5",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 6",
-          "knowledge": [
-            {
-              "name": "Lesson 6",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 7",
-          "knowledge": [
-            {
-              "name": "Lesson 7",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 8",
-          "knowledge": [
-            {
-              "name": "Lesson 8",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 9",
-          "knowledge": [
-            {
-              "name": "Lesson 9",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 10",
-          "knowledge": [
-            {
-              "name": "Lesson 10",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 11",
-          "knowledge": [
-            {
-              "name": "Lesson 11",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 12",
-          "knowledge": [
-            {
-              "name": "Lesson 12",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -910,7 +485,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -924,7 +499,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -938,7 +513,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -949,120 +524,55 @@
       "lessons": [
         {
           "name": "Lesson 1",
-          "knowledge": [
-            {
-              "name": "Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 2",
-          "knowledge": [
-            {
-              "name": "Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 3",
-          "knowledge": [
-            {
-              "name": "Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 4",
-          "knowledge": [
-            {
-              "name": "Lesson 4",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 5",
-          "knowledge": [
-            {
-              "name": "Lesson 5",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 6",
-          "knowledge": [
-            {
-              "name": "Lesson 6",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 7",
-          "knowledge": [
-            {
-              "name": "Lesson 7",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 8",
-          "knowledge": [
-            {
-              "name": "Lesson 8",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 9",
-          "knowledge": [
-            {
-              "name": "Lesson 9",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 10",
-          "knowledge": [
-            {
-              "name": "Lesson 10",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 11",
-          "knowledge": [
-            {
-              "name": "Lesson 11",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 12",
-          "knowledge": [
-            {
-              "name": "Lesson 12",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -1071,120 +581,55 @@
       "lessons": [
         {
           "name": "Lesson 1",
-          "knowledge": [
-            {
-              "name": "Lesson 1",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 2",
-          "knowledge": [
-            {
-              "name": "Lesson 2",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 3",
-          "knowledge": [
-            {
-              "name": "Lesson 3",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 4",
-          "knowledge": [
-            {
-              "name": "Lesson 4",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 5",
-          "knowledge": [
-            {
-              "name": "Lesson 5",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 6",
-          "knowledge": [
-            {
-              "name": "Lesson 6",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 7",
-          "knowledge": [
-            {
-              "name": "Lesson 7",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 8",
-          "knowledge": [
-            {
-              "name": "Lesson 8",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 9",
-          "knowledge": [
-            {
-              "name": "Lesson 9",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 10",
-          "knowledge": [
-            {
-              "name": "Lesson 10",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 11",
-          "knowledge": [
-            {
-              "name": "Lesson 11",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Lesson 12",
-          "knowledge": [
-            {
-              "name": "Lesson 12",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         },
         {
           "name": "Value",
-          "knowledge": [
-            {
-              "name": "Value",
-              "cognitiveLevel": null
-            }
-          ]
+          "knowledge": []
         }
       ]
     },
@@ -1196,7 +641,7 @@
           "knowledge": [
             {
               "name": "Project",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1210,7 +655,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1224,7 +669,7 @@
           "knowledge": [
             {
               "name": "Stop and check",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1238,7 +683,7 @@
           "knowledge": [
             {
               "name": "Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1252,7 +697,7 @@
           "knowledge": [
             {
               "name": "Wordlist",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

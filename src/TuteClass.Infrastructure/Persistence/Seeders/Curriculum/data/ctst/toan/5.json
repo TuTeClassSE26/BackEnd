@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Củng cố các kĩ năng liên quan đến số tự nhiên và dãy số tự nhiên: Đọc, viết, so sánh, thứ tự, cấu tạo số, làm tròn số,…",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thực hiện được các phép tính cộng, trừ, nhân, chia các số tự nhiên; vận dụng được tính chất của phép tính để tính giá trị của biểu thức bằng cách thuận tiện; tìm được các thành phần chưa biết trong phép tính.",
@@ -21,10 +21,6 @@
             {
               "name": "Giải quyết được vấn đề gắn với việc giải các bài toán có tới ba bước tính, vấn đề liên quan đến số liệu từ biểu đồ.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -33,15 +29,11 @@
           "knowledge": [
             {
               "name": "Củng cố về phân số: Khái niệm ban đầu về phân số, tử số, mẫu số; đọc viết được phân số; áp dụng tính chất cơ bản của phân số để so sánh hai phân số, tìm hai phân số bằng nhau và rút gọn phân số.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng để giải quyết vấn đề đơn giản liên quan đến kiến thức đã học về phân số.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "HS có cơ hội phát triển các năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -50,7 +42,7 @@
           "knowledge": [
             {
               "name": "Củng cố các kĩ năng tính toán với phân số: Thực hiện được phép cộng, phép trừ các phân số trong trường hợp có một mẫu số chia hết cho các mẫu số còn lại và phép nhân, phép chia phân số.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Bổ sung: Thực hiện được phép cộng, phép trừ hai phân số khác mẫu số bằng cách lấy mẫu số chung là tích của hai mẫu số.",
@@ -63,10 +55,6 @@
             {
               "name": "Giải quyết vấn đề đơn giản liên quan đến các phép tính với phân số.",
               "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "HS có cơ hội phát triển các năng lực tư duy và lập luận toán học, giao tiếp toán học, mô hình hóa toán học, giải quyết các vấn đề toán học.",
-              "cognitiveLevel": null
             }
           ]
         },

@@ -55,7 +55,7 @@
           "knowledge": [
             {
               "name": "HS ôn tập, củng cố các kiến thức cơ bản của chương 1 đạt các yêu cầu sau:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được thành phần của nguyên tử.",
@@ -114,20 +114,19 @@
           "name": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
           "knowledge": [
             {
-              "name": "Học sinh đạt được các yêu cầu sau:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận xét được xu hướng biến đổi thành phần và tính chất acid/ base của các oxide và các hydroxide theo chu kì.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Viết được phương trình hoá học minh hoạ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Giải bài tập hóa học có liên quan.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -173,7 +172,7 @@
             },
             {
               "name": "Giải bài tập hóa học có liên quan.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phát biểu được định luật tuần hoàn.",
@@ -195,15 +194,15 @@
           "knowledge": [
             {
               "name": "Phát biểu được khái niệm về liên kết hóa học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Trình bày được nội dung quy tắc octet.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Vận dụng được quy tắc octet để giải thích sự hình thành liên kết hóa học cho các nguyên tố nhóm A.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -220,7 +219,7 @@
             },
             {
               "name": "Lắp được mô hình tinh thể NaCl (theo mô hình có sẵn).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -253,7 +252,7 @@
             },
             {
               "name": "Lắp ráp được mô hình một số phân tử có liên kết cộng hóa trị.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -279,15 +278,15 @@
           "knowledge": [
             {
               "name": "Phát biểu được khái niệm về liên kết hóa học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được quy tắc octet.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vận dụng quy tắc octet để giải thích sự hình thành liên kết hóa học cho các nguyên tố nhóm A.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được khái niệm và sự hình thành liên kết ion (nêu một số ví dụ điển hình tuân theo quy tắc octet).",
@@ -299,7 +298,7 @@
             },
             {
               "name": "Lắp được mô hình tinh thể NaCl (theo mô hình có sẵn).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Trình bày được khái niệm và lấy được ví dụ về liên kết cộng hóa trị (liên kết đơn, đôi, ba) khi áp dụng quy tắc octet.",
@@ -345,7 +344,7 @@
             },
             {
               "name": "Lập được phương trình hóa học của phản ứng oxi hóa – khử bằng phương pháp thăng bằng electron.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Mô tả được một số phản ứng oxi hóa – khử quan trọng trong cuộc sống.",
@@ -366,7 +365,7 @@
             },
             {
               "name": "Lập được phương trình hóa học của phản ứng oxi hóa – khử bằng phương pháp thăng bằng electron.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Mô tả được một số phản ứng oxi hóa – khử quan trọng trong cuộc sống.",
@@ -383,20 +382,19 @@
           "name": "Bài 17: Biến thiên enthalpy trong các phản ứng hóa học",
           "knowledge": [
             {
-              "name": "Thông qua bài học, học sinh:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được khái niệm phản ứng toả nhiệt, thu nhiệt; điều kiện chuẩn; nhiệt tạo thành và biến thiên enthalpy (nhiệt phản ứng) của phản ứng.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Nêu được ý nghĩa của dấu và giá trị của biến thiên enthalpy chuẩn.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Tính được biến thiên enthalpy chuẩn của một số phản ứng theo năng lượng liên kết, nhiệt tạo thành.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -417,7 +415,7 @@
             },
             {
               "name": "E b ( cd ) , E b ( s p ) là tổng năng lượng liên kết trong phân tử chất đầu và sản phẩm phản ứng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -456,7 +454,7 @@
           "knowledge": [
             {
               "name": "HS củng cố được các kiến thức về tốc độ phản ứng và các yếu tố ảnh hưởng đến tốc độ phản ứng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nắm được biểu thức tốc độ phản ứng Van’t hoff và vận dụng giải quyết bài toán liên quan đến biểu thức.",

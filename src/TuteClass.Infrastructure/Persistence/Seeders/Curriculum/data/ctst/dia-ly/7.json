@@ -33,12 +33,9 @@
           "name": "Bài 3: Phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên châu Âu",
           "knowledge": [
             {
-              "name": "Học sinh học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Lựa chọn và trình bày được một vấn đề bảo vệ môi trường ở châu Âu.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             }
           ]
         },
@@ -94,20 +91,19 @@
           "name": "Bài 7: Bản đó chính trị châu Á, các khu vực của châu Á",
           "knowledge": [
             {
-              "name": "Học sinh học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Xác định được trên bản đồ chính trị các khu vực của châu Á.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trình bày được đặc điểm tự nhiên của một trong các khu vực ở châu Á.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Biết cách sử dụng bản đồ để phân tích các đặc điểm tự nhiên của từng khu vực.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -116,7 +112,7 @@
           "knowledge": [
             {
               "name": "Có hiểu biết về các nền kinh tế lớn và kinh tế mới nổi của châu Á: Trung Quốc, Nhật Bản, Hàn Quốc, Xin – ga - po.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết thu thập, xử lí thông tin, số liệu thống kê, bản đồ, biểu đồ của một quốc gia.",
@@ -124,7 +120,7 @@
             },
             {
               "name": "Rèn luyện kĩ năng viết và trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -168,12 +164,9 @@
           "name": "Bài 12: Thực hành sưu tầm tư liệu về Cộng hoà Nam Phi",
           "knowledge": [
             {
-              "name": "Học sinh học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Sưu tầm được một số tư liệu về sự kiện lịch sử gần đây của Nam Phi",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -212,32 +205,34 @@
           "name": "Bài 15: Phương thức con người khai thác tự nhiên bền vững, một số trung tâm kinh tế của Bắc Mỹ",
           "knowledge": [
             {
-              "name": "Sau bài học này, HS sẽ:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Phương thức khai thác tự nhiên theo hướng bền vững ở Bắc Mỹ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "+ Khai thác tài nguyên đất",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "+ khai thác tài nguyên nước",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "+ Khai thác tài nguyên khoáng sản",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+Khai thác các tài nguyên khác",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Xác định được trên bản đồ mội số trung tầm kinh tế quan trọng ở Bắc Mỹ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             }
           ]
         },
@@ -245,16 +240,14 @@
           "name": "Bài 16: Thiên nhiên Trung và Nam Mỹ",
           "knowledge": [
             {
-              "name": "Yêu cầu cần đạt :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được sự phân hóa tự nhiên theo chiều đông – tây , theo chiều bắc – nam và theo chiều cao (trên dãy An-đét)",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Trình bày được đặc điểm của rừng nhiệt đới A-ma-dôn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -263,7 +256,7 @@
           "knowledge": [
             {
               "name": "Trình bày đặc điểm, nguồn gốc dân cư Trung và Nam Mỹ, vấn đề đô thị hóa, văn hóa Mỹ Latinh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -271,16 +264,14 @@
           "name": "Bài 18: Vấn đề khai thác, sử dụng và bảo vệ rừng A-ma-dôn",
           "knowledge": [
             {
-              "name": "Sau bài học này, HS có thể:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được đặc điếm của rừng nhiệt đới A-ma-dôn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Phân tích được vấn đề khai thác, sử dụng và bảo vệ thiên nhiên thông qua trường hợp rừng A-ma-dôn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         }
@@ -324,7 +315,7 @@
             },
             {
               "name": "Ô xtrây –li-a.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }

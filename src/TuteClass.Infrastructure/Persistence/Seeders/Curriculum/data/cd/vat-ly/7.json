@@ -46,51 +46,28 @@
           "knowledge": [
             {
               "name": "Vận dụng được công thức tính tốc độ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 1
             },
             {
               "name": "Dựa vào công thức tính tốc độ tìm được quãng đường, thời gian chuyển động.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Vẽ được đồ thị quãng đường – thời gian cho chuyển động thẳng.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Từ đồ thị quãng đường – thời gian cho trước, tìm được quãng đường vật đi, tốc độ, thời gian chuyển động của vật.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Chủ động, tích cực thực hiện các nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Phát huy tốt vai trò của bản thân trong các hoạt động thảo luận và nhận xét, tổng kết, đánh giá kết quả làm việc của các nhóm và các bạn trong lớp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: Đề xuất được cách giải hợp lí cho những bài tập đòi hỏi.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực đặc thù",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nhận biết KHTN: Hệ thống hóa được kiến thức về tốc độ .",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tìm hiểu tự nhiên: Biết cách xác định tốc độ.",
-              "cognitiveLevel": null
+              "name": "Hệ thống hóa được kiến thức về tốc độ",
+              "cognitiveLevel": "Apply",
+              "index": 11
             }
           ]
         }
@@ -103,44 +80,24 @@
           "name": "Bài 9: Sự truyền âm",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tìm hiểu thông tin, đọc sách giáo khoa, quan sát tranh ảnh, để tìm hiểu về nguồn âm, âm truyền qua môi trường nào, không truyền qua được môi trường nào.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để thiết kế thí nghiệm, thực hiện thí nghiệm, hợp tác giải quyết các kết quả, tìm hiểu về nguồn âm, chứng minh càng xa nguồn âm, âm càng nhỏ và trong các môi trường khác nhau thì tốc độ truyền âm khác nhau.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.2. Năng lực đặc thù",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực nhận biết KHTN:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Biết được vật phát ra âm đều dao động.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "+ Âm truyền trong các chất rắn, lỏng, khí và không truyền trong chân không.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 8
             },
             {
-              "name": "Năng lực tìm hiểu tự nhiên: Dựa vào quan sát thí nghiệm, so sánh được tốc độ truyền âm qua các môi trường khác nhau.",
-              "cognitiveLevel": null
+              "name": "So sánh được tốc độ truyền âm qua các môi trường khác nhau",
+              "cognitiveLevel": "Understand",
+              "index": 9
             },
             {
               "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về sự truyền âm để nêu được các ví dụ về các môi trường truyền âm trong thực tế và giải thích được một số hiện tượng liên quan đến sự truyền âm.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },
@@ -148,52 +105,34 @@
           "name": "Bài 10: Biên độ, tần số, độ cao và độ to của âm",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tích cực tham gia các hoạt động, chủ động thực hiện các nhiệm vụ được giao, tìm hiểu thông tin, đọc sách giáo khoa, quan sát tranh ảnh, đoạn phim video để tìm hiểu vấn đề về biên độ, tần số, độ to và độ cao của âm.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giáo tiếp và hợp tác:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "+ Thảo luận nhóm để thiết kế thí nghiệm, thực hiện thí nghiệm, hợp tác giải quyết vấn đề về:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "+ Xác định biên độ và tần số sóng âm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "+ Tìm được sự liên quan của độ to của âm với biên độ âm.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "+ Sử dụng nhạc cụ chứng tỏ được độ cao của âm liên quan với tần số của âm.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "+ Đề xuất được phương án thí nghiệm đơn giản để xác định biên độ dao động của âm và sự liên quan của độ to của âm với biên độ âm.",
-              "cognitiveLevel": "ApplyHigh"
+              "cognitiveLevel": "ApplyHigh",
+              "index": 10
             },
             {
               "name": "+ Đề xuất được phương án thí nghiệm đơn giản để xác định tần số sóng âm và sự liên quan của độ cao của âm với tần số âm.",
-              "cognitiveLevel": "ApplyHigh"
-            },
-            {
-              "name": "1.2. Năng lực đặc thù",
-              "cognitiveLevel": null
+              "cognitiveLevel": "ApplyHigh",
+              "index": 11
             }
           ]
         },
@@ -202,7 +141,7 @@
           "knowledge": [
             {
               "name": "Lấy được ví dụ về vật phản xạ âm tốt, vật phản xạ âm kém.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giải thích được một số hiện tượng đơn giản thường gặp trong thực tế về sóng âm; đề xuất được phương án đơn giản để hạn chế tiếng ốn ảnh hưởng đến sức khỏe.",
@@ -231,7 +170,7 @@
             },
             {
               "name": "Đề xuất phương án để hạn chế tiếng ồn ảnh hưởng đến sức khỏe.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -249,7 +188,7 @@
             },
             {
               "name": "Thực hiện thí nghiệm tạo ra được mô hình tia sáng bằng một chùm sáng hẹp song song.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Vẽ được hình biểu diễn vùng tối do nguồn sáng rộng và vùng tối do nguồn sáng hẹp.",
@@ -282,7 +221,7 @@
             },
             {
               "name": "Dựng được ảnh của một vật tạo bởi gương phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -299,7 +238,7 @@
             },
             {
               "name": "Dựng được ảnh của một vật tạo bởi gương phẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -317,11 +256,11 @@
             },
             {
               "name": "+ Sự định hướng của thanh nam châm (kim nam châm).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Tác dụng của nam châm lên các vật liệu khác nhau.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Xác định được cực bắc và cực nam của một thanh nam châm.",
@@ -338,7 +277,7 @@
             },
             {
               "name": "Nêu được khái niệm từ phổ và tạo được từ phổ bằng mạt sắt và nam châm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Nêu được khái niệm về đường sức từ và vẽ được đường sức từ quanh một thanh nam châm.",
@@ -346,7 +285,7 @@
             },
             {
               "name": "Chế tạo được nam châm đơn giản và làm thay đổi được từ trường của nó bằng thay đổi dòng điện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -354,24 +293,8 @@
           "name": "Bài 16: Từ trường Trái Đất",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Tìm kiếm thông tin, đọc sách giáo khoa, quan sát tranh, ảnh để tìm hiểu những vấn đề liên quan đến từ trường và Trái Đất.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Thảo luận nhóm để tìm ra những vấn đề liên quan đến từ trường Trái Đất, la bàn.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo: GQVĐ trong thực hiện sử dụng la bàn xác định hướng địa lí.",
-              "cognitiveLevel": null
+              "name": "Từ trường Trái Đất",
+              "cognitiveLevel": "Apply"
             }
           ]
         },

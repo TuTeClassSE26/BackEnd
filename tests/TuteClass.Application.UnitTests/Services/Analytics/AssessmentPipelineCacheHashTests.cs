@@ -22,10 +22,10 @@ public sealed class AssessmentPipelineCacheHashTests
     {
         var (assessment, analytics) = BuildMinimal();
         var overview = _projector.BuildRequest(assessment, analytics, AIInsightScope.OVERVIEW);
-        var cognitive = _projector.BuildRequest(assessment, analytics, AIInsightScope.COGNITIVE);
+        var knowledge = _projector.BuildRequest(assessment, analytics, AIInsightScope.KNOWLEDGE);
         Assert.NotEqual(
             _projector.ComputeCanonicalHash(overview),
-            _projector.ComputeCanonicalHash(cognitive));
+            _projector.ComputeCanonicalHash(knowledge));
     }
 
     [Fact]
@@ -34,8 +34,8 @@ public sealed class AssessmentPipelineCacheHashTests
         var (assessment, analytics) = BuildMinimal();
         var request = _projector.BuildRequest(assessment, analytics, AIInsightScope.OVERVIEW);
 
-        Assert.Equal("2.4", request.SchemaVersion);
-        Assert.Equal("3.0", request.GenerationConfigVersion);
+        Assert.Equal("2.7", request.SchemaVersion);
+        Assert.Equal("3.7", request.GenerationConfigVersion);
         Assert.DoesNotContain(request.Assessments, a =>
             a.AssessmentId == "PERFORMANCE:OVERALL"
             && (a.DisplayLabel.Contains("(mức", StringComparison.Ordinal)
@@ -66,6 +66,22 @@ public sealed class AssessmentPipelineCacheHashTests
         Assert.True(request.Assessments.Count(a =>
             a.Label == "NEEDS_IMPROVEMENT"
             && !a.AssessmentId.StartsWith("COGNITIVE:", StringComparison.OrdinalIgnoreCase)) <= 2);
+        // UI highlight lists live on HIGHLIGHTS scope, not OVERVIEW.
+        Assert.Null(request.Constraints.UiStrengths);
+        Assert.Null(request.Constraints.UiWeaknesses);
+    }
+
+    [Fact]
+    public void HighlightsScope_ExposesUiStrengthsAndWeaknesses()
+    {
+        var (assessment, analytics) = BuildMinimal();
+        var request = _projector.BuildRequest(assessment, analytics, AIInsightScope.HIGHLIGHTS);
+
+        Assert.NotNull(request.Constraints.UiStrengths);
+        Assert.NotNull(request.Constraints.UiWeaknesses);
+        Assert.Contains(
+            request.Constraints.UiWeaknesses!,
+            h => h.AssessmentId == "KNOWLEDGE:K1" && h.DisplayName.Contains("K1", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -153,29 +169,6 @@ public sealed class AssessmentPipelineCacheHashTests
     }
 
     [Fact]
-    public void AssignmentScope_BuildsDedicatedContext()
-    {
-        var assignmentId = Guid.NewGuid();
-        var scope = new AssessmentScope(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), null, null);
-        var analytics = new StudentAnalyticalProfile(
-            scope, 7m, "Khá",
-            [], [], [],
-            [], false, null,
-            new CompletionMetric(1, 1, 0, 1, 1),
-            [],
-            new ErrorSignalSummary(0, 0, [], [], false),
-            new AttendanceMetric(0, 0, 1, false),
-            [new ScoreSeriesPointRecord(assignmentId, "KT1", DateTime.UtcNow, 7m)]);
-        var assessment = new StudentAssessmentProfileV2(
-            scope, false, [], false, [], [], [], [], "1.0");
-
-        var request = _projector.BuildRequest(
-            assessment, analytics, AIInsightScope.ASSIGNMENT, assignmentId.ToString());
-        Assert.Contains(request.Assessments, a => a.AssessmentId.Contains(assignmentId.ToString()));
-        Assert.Contains("LONG_TERM_TREND_FROM_ONE_ASSIGNMENT", request.Constraints.ForbiddenClaims);
-    }
-
-    [Fact]
     public void KnowledgeScope_IncludesAncestorAndChildNodes()
     {
         var scope = new AssessmentScope(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), null, null);
@@ -208,6 +201,70 @@ public sealed class AssessmentPipelineCacheHashTests
         Assert.Contains(request.Assessments, a => a.AssessmentId == lesson.AssessmentId);
         Assert.Contains(request.Assessments, a => a.AssessmentId == knowledge.AssessmentId);
         Assert.DoesNotContain(request.Assessments, a => a.AssessmentId == other.AssessmentId);
+
+        var target = Assert.Single(request.Assessments, a => a.AssessmentId == lesson.AssessmentId);
+        Assert.Contains("PRIMARY_TARGET", target.ReasonCodes);
+        Assert.Contains("TREE_ROLE:TARGET", target.ReasonCodes);
+        Assert.Contains("TREE_LEVEL:LESSON", target.ReasonCodes);
+
+        var parent = Assert.Single(request.Assessments, a => a.AssessmentId == chapter.AssessmentId);
+        Assert.Contains("TREE_ROLE:PARENT", parent.ReasonCodes);
+        Assert.Contains("VS_TARGET:PARENT", parent.ReasonCodes);
+
+        var child = Assert.Single(request.Assessments, a => a.AssessmentId == knowledge.AssessmentId);
+        Assert.Contains("TREE_ROLE:CHILD", child.ReasonCodes);
+        Assert.Contains(child.ReasonCodes, r => r.StartsWith("VS_TARGET:", StringComparison.Ordinal));
+        Assert.Contains("TREE_NODE_REF:cd.ch01.b01", target.ReasonCodes);
+        Assert.Contains("TREE_NODE_REF:cd.ch01", parent.ReasonCodes);
+        Assert.Contains("TREE_NODE_REF:cd.ch01.b01.k01", child.ReasonCodes);
+        Assert.All(request.Evidence, e =>
+        {
+            Assert.Null(e.AchievementRate);
+            Assert.Null(e.QuestionCount);
+        });
+    }
+
+    [Fact]
+    public void KnowledgeScope_PropagatesSingleAssignment_ToDescendants()
+    {
+        var scope = new AssessmentScope(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), null, null);
+        AssessmentItem Item(string id, string key, string label, string[] lims) => new(
+            id, AssessmentDimension.KNOWLEDGE, key,
+            AssessmentStatus.EVALUATED, MasteryLabel.NEEDS_IMPROVEMENT,
+            null, null, 0.4, 10, label,
+            ["Q:1:A:1"], ["ACHIEVEMENT_RATE:40%"], lims);
+
+        var chapter = Item("CHAPTER:cd.ch01", "cd.ch01", "Chương 1", ["SINGLE_ASSIGNMENT"]);
+        var lesson = Item("LESSON:cd.ch01.b01", "cd.ch01.b01", "Bài 1", []);
+        var leaf = Item("KNOWLEDGE:cd.ch01.b01.k01", "cd.ch01.b01.k01", "Yêu cầu 1", []);
+        var assessment = new StudentAssessmentProfileV2(
+            scope, true, ["LOW_ACADEMIC"], false,
+            [chapter, lesson, leaf],
+            [], [], [], "1.0");
+        var analytics = new StudentAnalyticalProfile(
+            scope, 4m, "Kém",
+            [], [], [], [], false, null,
+            new CompletionMetric(1, 1, 0, 10, 1),
+            [],
+            new ErrorSignalSummary(0, 0, [], [], false),
+            new AttendanceMetric(0, 0, 1, false),
+            []);
+
+        var request = _projector.BuildRequest(
+            assessment, analytics, AIInsightScope.KNOWLEDGE, "cd.ch01");
+        foreach (var mapped in request.Assessments.Where(a => a.Dimension == "KNOWLEDGE"))
+        {
+            Assert.Contains(mapped.Limitations, l =>
+                l.Equals("SINGLE_ASSIGNMENT", StringComparison.OrdinalIgnoreCase));
+            Assert.Contains(mapped.Limitations, l =>
+                l.Equals("LIMITED_EVIDENCE", StringComparison.OrdinalIgnoreCase));
+            Assert.Contains("ENOUGH_DATA:false", mapped.ReasonCodes);
+            Assert.DoesNotContain(mapped.ReasonCodes, r =>
+                r.StartsWith("ACHIEVEMENT_RATE", StringComparison.OrdinalIgnoreCase));
+        }
+        Assert.Contains(
+            request.Constraints.AllowedRecommendationTargets,
+            t => t.Contains("Yêu cầu 1", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -233,8 +290,10 @@ public sealed class AssessmentPipelineCacheHashTests
 
         var request = _projector.BuildRequest(assessment, analytics, AIInsightScope.KNOWLEDGE, "K1");
         var mapped = Assert.Single(request.Assessments);
-        Assert.Contains(mapped.Limitations, l => l.StartsWith("LIMITED_EVIDENCE", StringComparison.Ordinal));
-        Assert.Contains("evidenceConfidence:LIMITED", mapped.Limitations);
+        Assert.Contains(mapped.Limitations, l => l.Equals("LIMITED_EVIDENCE", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(mapped.Limitations, l => l.StartsWith("evidenceConfidence:", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(mapped.ReasonCodes, r => r.StartsWith("ACHIEVEMENT_RATE", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains("PRIMARY_TARGET", mapped.ReasonCodes);
     }
 
     [Fact]
@@ -265,45 +324,7 @@ public sealed class AssessmentPipelineCacheHashTests
         }));
         var (assessment, analytics) = BuildMinimal();
         var request = projector.BuildRequest(assessment, analytics, AIInsightScope.OVERVIEW);
-        Assert.Equal("3.0+gpt-4o-mini", request.GenerationConfigVersion);
-    }
-
-    [Fact]
-    public void CognitiveScope_WiresOnlyPrimaryAssessment_WithSiblingComparisonCodes()
-    {
-        var scope = new AssessmentScope(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), null, null);
-        AssessmentItem Cog(string bucket, string labelVn, MasteryLabel mastery, double rate) => new(
-            $"COGNITIVE:{bucket}", AssessmentDimension.COGNITIVE, bucket,
-            AssessmentStatus.EVALUATED, mastery,
-            null, null, rate, 20, $"{labelVn}: Cần cải thiện",
-            [], [$"ACHIEVEMENT_RATE:{rate:P0}"], []);
-
-        var understand = Cog("UNDERSTAND", "Thông hiểu", MasteryLabel.NEEDS_IMPROVEMENT, 0.14);
-        var recognize = Cog("RECOGNIZE", "Nhận biết", MasteryLabel.NEEDS_IMPROVEMENT, 0.55);
-        var apply = Cog("APPLY", "Vận dụng", MasteryLabel.NEEDS_IMPROVEMENT, 0.20);
-        var assessment = new StudentAssessmentProfileV2(
-            scope, true, ["LOW_ACADEMIC"], false,
-            [understand, recognize, apply],
-            [], [], [], "1.0");
-        var analytics = new StudentAnalyticalProfile(
-            scope, 4m, "Kém",
-            [], [], [], [], false, null,
-            new CompletionMetric(1, 1, 0, 60, 3),
-            [],
-            new ErrorSignalSummary(0, 0, [], [], false),
-            new AttendanceMetric(0, 0, 1, false),
-            []);
-
-        var request = _projector.BuildRequest(
-            assessment, analytics, AIInsightScope.COGNITIVE, "UNDERSTAND");
-
-        Assert.Single(request.Assessments);
-        Assert.Equal("COGNITIVE:UNDERSTAND", request.Assessments[0].AssessmentId);
-        Assert.Contains("PRIMARY_TARGET", request.Assessments[0].ReasonCodes);
-        Assert.Contains(request.Assessments[0].Limitations, l => l.StartsWith("COGNITIVE_SIBLING:", StringComparison.Ordinal));
-        Assert.Contains(request.Assessments[0].Limitations, l => l.StartsWith("COGNITIVE_STRONGEST:", StringComparison.Ordinal));
-        Assert.Equal(["E:COGNITIVE:UNDERSTAND"], request.Constraints.AllowedEvidenceIds);
-        Assert.Equal(["COGNITIVE:UNDERSTAND"], request.Constraints.AllowedAssessmentRefs);
+        Assert.Equal("3.7+gpt-4o-mini", request.GenerationConfigVersion);
     }
 
     private static (StudentAssessmentProfileV2, StudentAnalyticalProfile) BuildMinimal()

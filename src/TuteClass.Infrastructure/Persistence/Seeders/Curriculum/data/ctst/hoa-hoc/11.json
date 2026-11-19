@@ -11,24 +11,8 @@
           "name": "Bài 1: Khái niệm về cân bằng hóa học",
           "knowledge": [
             {
-              "name": "1) Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/ nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Nhận thức được vấn đề, suy nghĩ tìm ra được cách giải quyết vấn đề và giải quyết được vấn đề.",
-              "cognitiveLevel": null
+              "name": "Khái niệm về cân bằng hóa học",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -36,24 +20,8 @@
           "name": "Bài 2: Cân bằng trong dung dịch nước",
           "knowledge": [
             {
-              "name": "1) Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/ nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Nhận thức được vấn đề, suy nghĩ tìm ra được cách giải quyết vấn đề và giải quyết được vấn đề.",
-              "cognitiveLevel": null
+              "name": "Cân bằng trong dung dịch nước",
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -192,24 +160,8 @@
           "name": "Bài 8: Hợp chất hữu cơ và hóa học hữu cơ",
           "knowledge": [
             {
-              "name": "1. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Kĩ năng tìm kiếm thông tin để xác định các khái niệm: hợp chất hữu cơ, hoá học hữu cơ, nhóm chức.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác : Làm việc nhóm trong thực hành và hoàn thiện các phiếu học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Nhận thức được vấn đề, suy nghĩ tìm ra được cách giải quyết vấn đề và giải quyết được vấn đề.",
-              "cognitiveLevel": null
+              "name": "Hợp chất hữu cơ và hóa học hữu cơ",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -234,52 +186,39 @@
           "name": "Bài 10: Công thức phân tử hợp chất hữu cơ",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học: Kỹ năng tìm kiếm thông tin trong sách giáo khoa và tranh ảnh để xác định phân tử khối của hợp chất hữu cơ và công thức phân tử hợp chất hữu cơ.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác: Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực phát hiện và giải quyết vấn đề thông qua thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "b. Năng lực hóa học",
-              "cognitiveLevel": null
+              "name": "Phát hiện và giải quyết vấn đề thông qua thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học",
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Nhận thức hoá học: HS cần đạt được các yêu cầu sau:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 7
             },
             {
               "name": "+ Sử dụng kết quả phổ khối lượng (MS) để xác định phân tử khối của hợp chất hữu cơ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "+ Nêu được khái niệm về công thức phân tử hợp chất hữu cơ.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 9
             },
             {
               "name": "+ Lập được công thức phân tử hợp chất hữu cơ từ dữ liệu phân tích nguyên tố và phân tử khối.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             },
             {
               "name": "Tìm hiểu thế giới tự nhiên dưới góc độ hoá học: Được thực hiện thông qua các hoạt động thảo luận, quan sát quan sát hình ảnh về phổ khối lượng để nêu thông tin về phân tử khối của hợp chất hữu cơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 11
             },
             {
               "name": "Vận dụng kiến thức, kĩ năng đã học để lập công thức phân tử hợp chất hữu cơ từ dữ liệu phân tích nguyên tố và phân tử khối.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         },
@@ -292,15 +231,15 @@
             },
             {
               "name": "Nội dung thuyết cấu tạo hóa học trong hóa học hữu cơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Khái niệm chất đồng đẳng và dãy đồng đẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Chất đồng đẳng, chất đồng phân dựa vào công thức cấu tạo cụ thể của các hợp chất hữu cơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Giải thích được: Hiện tượng đồng phân trong hóa hữu cơ.",
@@ -360,7 +299,7 @@
             },
             {
               "name": "Gọi được tên một số alkene, alkyne đơn giản (C2 – C5), tên thông thường một vài alkene, alkyne thường gặp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được khái niệm và xác định được đồng phân hình học ( cis, trans ) trong một số trường hợp đơn giản.",
@@ -438,7 +377,7 @@
             },
             {
               "name": "Khái niệm dẫn xuất halogen.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Công thức cấu tạo, gọi tên các dẫn xuất halogen.",
@@ -446,11 +385,11 @@
             },
             {
               "name": "Tính chất vật lí và hóa học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Ứng dụng của dẫn xuất halogen.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -459,51 +398,58 @@
           "knowledge": [
             {
               "name": "Nêu được:",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Khái niệm alcohol, công thức tổng quát của alcohol no, đơn chức, mạch hở.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Khái niệm về bậc của alcohol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Đặc điểm liên kết và hình dạng phân tử của mrthanol, ethanol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             },
             {
               "name": "Trình bày được:",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Đặc điểm về tính chất vật lí của alcohol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "Tính chất hóa học của alcohol : phản ứng thế nguyên tử H của nhóm –OH ; phản ứng tạo thành alkene hoặc ether; phản ứng oxi hóa alcohol bậc 1, bậc 2 thành aldehyde, ketone bằng CuO; phản ứng cháy.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 7
             },
             {
               "name": "Ứng dụng của alcohol, tác hại của việc lạm dụng rượu bia và đồ uống có cồn.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Phương pháp điều chế ethanol bằng phương pháp hydrate hóa ethylene, lên men tinh bột, điều chế glycerol từ propylene.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 8
             },
             {
               "name": "Giải thích được:",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 10
             },
             {
               "name": "Ảnh hưởng của liên kết hydrogen đến nhiệt độ sôi và khả năng hòa tan trong nước của các alcohol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 11
             },
             {
               "name": "Các tính chất hóa học của alcohol.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 12
             }
           ]
         },
@@ -546,7 +492,7 @@
             },
             {
               "name": "Gọi được tên một số hợp chất carbonyl đơn giản theo danh pháp thay thế và tên thông thường.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Mô tả được đặc điểm liên kết của nhóm chức carbonyl.",
@@ -571,53 +517,55 @@
           "name": "Bài 19: Carboxylic acid",
           "knowledge": [
             {
-              "name": "1. Năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "a. Năng lực hóa học",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Nhận thức hóa học",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Nêu được khái niệm về carboxylic acid.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Trình bày được đặc điểm cấu tạo và hình dạng phân tử acetic acid",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 5
             },
             {
               "name": "Nêu và giải thích được đặc điểm về tính chất vật lí (trạng thái, nhiệt độ sôi, tính tan) của carboxylic acid.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 6
             },
             {
               "name": "Trình bày được tính chất hoá học cơ bản của carboxylic acid: Thể hiện tính acid (Phản ứng với chất chỉ thị, phản ứng với kim loại, oxide kim loại, base, muối) và phản ứng ester hoá.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 7
             },
             {
               "name": "Tìm hiểu thế giới tự nhiên dưới góc độ hóa học",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 8
             },
             {
               "name": "Viết được công thức cấu tạo và gọi được tên một số acid theo danh pháp thay thế (C1 – C5) và một vài acid thường gặp theo tên thông thường.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 9
             },
             {
               "name": "Xác định được mục đích thí nghiệm, dụng cụ, hoá chất, các bước tiến hành và thực hiện được các thí nghiệm nghiên cứu tính chất hoá học của carboxylic acid.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             },
             {
               "name": "Thực hiện được thí nghiệm về phản ứng của acetic acid (hoặc citric acid) với quỳ tím, sodium carbonate (hoặc calcium carbonate), zinc; điều chế ethyl acetate (quan sát qua video thí nghiệm ); mô tả được các hiện tượng thí nghiệm và giải thích được tính…",
               "requirement": "Thực hiện được thí nghiệm về phản ứng của acetic acid (hoặc citric acid) với quỳ tím, sodium carbonate (hoặc calcium carbonate), zinc; điều chế ethyl acetate (quan sát qua video thí nghiệm ); mô tả được các hiện tượng thí nghiệm và giải thích được tính chất hoá học của carboxylic acid.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 11
             },
             {
               "name": "Trình bày được ứng dụng của một số carboxylic acid thông dụng và phương pháp điều chế carboxylic acid (điều chế acetic acid bằng phương pháp lên men giấm và phản ứng oxi hoá alkane).",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 12
             }
           ]
         }

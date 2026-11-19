@@ -11,45 +11,29 @@
           "name": "Bài 1: Gene và sự tái bản DNA",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực Sinh học",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Dựa vào cấu trúc hóa học của phân tử DNA, trình bày được chức năng của DNA. Nêu được ý nghĩa của các kết cặp đặc hiệu A – T và G – C.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Nêu được khái niệm và cấu trúc gene. Phân biệt được các loại gene dựa vào cấu trúc và chức năng.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             },
             {
               "name": "Phân tích được cơ chế tái bản của DNA là một quá trình tự sao thông tin di truyền từ tế bào mẹ sang tế bào con hay từ thế hệ này sang thế hệ sau.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 5
             },
             {
               "name": "Thực hành tách chiết được DNA.",
-              "cognitiveLevel": "Apply"
-            },
-            {
-              "name": "1.2. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Thông qua các hoạt động tự đọc sách, tóm tắt được nội dung về gene và sự tái bản DNA, tự trả lời các câu hỏi ở mục Dừng lại và suy ngẫm. Nhận ra và điều chỉnh những hạn chế của bản thân, chủ động tìm kiếm sự hỗ trợ của người…",
-              "requirement": "Năng lực tự chủ và tự học : Thông qua các hoạt động tự đọc sách, tóm tắt được nội dung về gene và sự tái bản DNA, tự trả lời các câu hỏi ở mục Dừng lại và suy ngẫm. Nhận ra và điều chỉnh những hạn chế của bản thân, chủ động tìm kiếm sự hỗ trợ của người khác khi gặp khó khăn trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác : Biết lắng nghe và có phản hồi tích cực trong giao tiếp. Hiểu rõ nhiệm vụ của nhóm, chủ động và gương mẫu hoàn thành phần việc được giao khi tìm hiểu về bài học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 6
             },
             {
               "name": "Giải quyết vấn đề và sáng tạo: Vận dụng những kiến thức về gene và sự tái bản DNA để giải thích một số hiện tượng trong thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 10
             }
           ]
         },
@@ -57,53 +41,39 @@
           "name": "Bài 2: Sự biểu hiện thông tin di truyền",
           "knowledge": [
             {
-              "name": "1. Về năng lực",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "1.1. Năng lực Sinh học",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Phân biệt được các loại RNA.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Phân tích được bản chất phiên mã thông tin di truyền là cơ chế tổng hợp RNA dựa trên DNA.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
               "name": "Nêu được khái niệm và ý nghĩa của phiên mã ngược.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 5
             },
             {
               "name": "Nêu được khái niệm và các đặc điểm của mã di truyền.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 6
             },
             {
               "name": "Trình bày được cơ chế dịch mã tổng hợp protein.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 7
             },
             {
               "name": "Vẽ và giải thích được sơ đồ cơ chế truyền thông tin di truyền ở cấp độ phân tử.",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "1.2. Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Chủ động, tích cực thực hiện những công việc của bản thân khi tìm hiểu về sự biểu hiện thông tin di truyền. Nhận ra và điều chỉnh những hạn chế của bản thân, chủ động tìm kiếm sự hỗ trợ của người khác khi gặp khó khăn trong…",
-              "requirement": "Năng lực tự chủ và tự học : Chủ động, tích cực thực hiện những công việc của bản thân khi tìm hiểu về sự biểu hiện thông tin di truyền. Nhận ra và điều chỉnh những hạn chế của bản thân, chủ động tìm kiếm sự hỗ trợ của người khác khi gặp khó khăn trong học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp và hợp tác : Hiểu rõ nhiệm vụ của nhóm, chủ động và gương mẫu hoàn thành phần việc được giao. Biết lắng nghe và có phản hồi tích cực trong giao tiếp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 8
             },
             {
               "name": "Giải quyết vấn đề và sáng tạo: Đặt được các câu hỏi khác nhau về các vấn đề tìm hiểu trong bài học; biết đánh giá các tình huống dưới những góc nhìn khác nhau.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 12
             }
           ]
         },
@@ -334,7 +304,7 @@
             },
             {
               "name": "Tranh luận, phản biện được về việc sản xuất và sử dụng sản phẩm biến đổi gene và đạo đức sinh học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -381,7 +351,7 @@
             },
             {
               "name": "Giải thích một số vấn đề thực tiễn: vấn đề hôn nhân gia đình; vấn đề cho cây tự thụ phấn, động vật giao phối gần giảm năng suất, chất lượng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -415,7 +385,7 @@
             },
             {
               "name": "Củng cố lại kiến thức đã học trong phần Di truyền học về DNA và cơ chế tái bản; bối cảnh ra đời và các thí nghiệm của Mendel và Morgan; cấu trúc, số lượng của NST và các kì của phân bào; di truyền học quần thể và di truyền học người.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -519,7 +489,7 @@
             },
             {
               "name": "Củng cố kiến thức đã học trong phần Tiến hóa về các bằng chứng tiến hóa; quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài và học thuyết tiến hóa tổng hợp; sự phát sinh, phát triển sự sống trên Trái Đất và hình thành loài người.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -545,7 +515,7 @@
             },
             {
               "name": "Lấy được ví dụ về tác động của các nhân tố sinh thái lên đời sống sinh vật và thích nghi của sinh vật với các nhân tố đó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Phân tích được những hoạt động của sinh vật có thể tác động làm thay đổi môi trường sống của chúng.",
@@ -780,7 +750,7 @@
           "knowledge": [
             {
               "name": "Xác định và hệ thống lại được các kiến thức cơ bản và trọng tâm trong phần 7. Sinh thái học và môi trường.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

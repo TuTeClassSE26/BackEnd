@@ -12,11 +12,11 @@
           "knowledge": [
             {
               "name": "Vị trí địa lí và phạm vi lãnh thổ Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đối với sự hình thành đặc điểm địa lí tự nhiên Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -25,11 +25,11 @@
           "knowledge": [
             {
               "name": "Đặc điểm chủ yếu của địa hình Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Đặc điểm của các khu vực địa hình: địa hình đồi núi, địa hình đồng bằng, địa hình bờ biển và thềm lục địa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -38,7 +38,7 @@
           "knowledge": [
             {
               "name": "Ảnh hưởng của địa hình đối với sự phân hoá lãnh thổ tự nhiên.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Ảnh hưởng của địa hình đối với khai thác kinh tế",
@@ -51,11 +51,11 @@
           "knowledge": [
             {
               "name": "Đặc điểm chung của tài nguyên khoáng sản Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vấn đề sử dụng hợp lí tài nguyên khoáng sản.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -64,7 +64,7 @@
           "knowledge": [
             {
               "name": "Đặc điểm phân bố các loại khoáng sản chủ yếu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -78,11 +78,11 @@
           "knowledge": [
             {
               "name": "Đặc điểm khí hậu nhiệt đới ẩm gió mùa của Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Sự phân hoá đa dạng của khí hậu Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -99,20 +99,19 @@
           "name": "Bài 8: Đặc điểm thủy văn",
           "knowledge": [
             {
-              "name": "HS học về",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Đặc điểm sông ngòi Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Một số hệ thống sông lớn của nước ta.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Vai trò của hồ, đầm và nước ngầm đối với sản xuất và sinh hoạt.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -120,16 +119,14 @@
           "name": "Bài 9: Tác động của biến đổi khí hậu đối với khí hậu và thủy văn Việt Nam",
           "knowledge": [
             {
-              "name": "HS học về",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Tác động của biến đổi khí hậu đối với khí hậu và thủy văn Việt Nam.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Giải pháp ứng phó với biến đổi khí hậu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             }
           ]
         },
@@ -137,20 +134,19 @@
           "name": "Bài 10: Vai trò của tài nguyên khí hậu và tài nguyên nước",
           "knowledge": [
             {
-              "name": "HS học về",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Ảnh hưởng của khí hậu đối với sản xuất nông nghiệp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Vai trò của khí hậu đối với sự phát triển du lịch ở một số điểm du lịch nổi tiếng ở nước ta.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Tầm quan trọng của việc sử dụng tổng hợp tài nguyên nước ở một số lưu vực sông.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         }
@@ -163,16 +159,14 @@
           "name": "Bài 11: Đặc điểm chung và sự phân bố của lớp phủ thổ nhưỡng",
           "knowledge": [
             {
-              "name": "HS học về",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Phân bố các nhóm đất chính của nước ta.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -189,7 +183,7 @@
             },
             {
               "name": "Chứng minh tính cấp thiết của vấn đề chống thoái hóa đất.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },

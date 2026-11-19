@@ -38,7 +38,7 @@
           "knowledge": [
             {
               "name": "Nắm vững kiến thức về đơn vị và thứ nguyên trong vật lí.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Biết các loại sai số, cách biểu diễn và cách hạn chế sai số.",
@@ -86,7 +86,7 @@
             },
             {
               "name": "Thiết kế và thực hiện thí nghiệm đo tốc độ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -169,7 +169,7 @@
             },
             {
               "name": "Nắm vững kiến thức về khối lượng riêng, áp suất chất lỏng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -213,7 +213,7 @@
           "knowledge": [
             {
               "name": "HS nắm bắt kiến thức về moment lực, moment ngẫu lực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Biết về các quy tắc moment và điều kiện cân bằng của vật.",
@@ -327,15 +327,15 @@
           "knowledge": [
             {
               "name": "Lực hưởng tâm có phương bán kính, chiều hướng vào tâm quỹ đạo và có độ lớn được xác định bởi biểu thức:",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "F h t = m . a h t = m . v 2 R = m . ω 2 . R",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Một vật chuyển động tròn đều khi chịu tác dụng của một lực hay hợp lực là lực hướng tâm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -349,23 +349,23 @@
           "knowledge": [
             {
               "name": "Vật rắn như lò xo có thể có biến dạng kéo (kích thước vật tăng lên theo phương của lực) hoặc biến dạng nén (kích thước vật giảm xuống theo phương của lực) khi vật chịu tác dụng của ngoại lực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Độ biến dạng của lò xo là hiệu số giữa chiều dài khi bị biến dạng và chiều dài tự nhiên của lò xo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Khi lò xo biến dạng nén: Độ biến dạng của lò xo âm, độ lớn của độ biến dạng được gọi là độ nén.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Khi lò xo biến dạng kéo: Độ biến dạng của lò xo dương, độ lớn của độ biến dạng được gọi là độ dãn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giới hạn đàn hồi của lò xo là giới hạn trong đó lò xo còn giữ được tính đàn hồi của nó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -374,23 +374,23 @@
           "knowledge": [
             {
               "name": "Vật rắn như lò xo có thể có biến dạng kéo (kích thước vật tăng lên theo phương của lực) hoặc biến dạng nén (kích thước vật giảm xuống theo phương của lực) khi vật chịu tác dụng của ngoại lực.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Độ biến dạng của lò xo là hiệu số giữa chiều dài khi bị biến dạng và chiều dài tự nhiên của lò xo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Khi lò xo biến dạng nén: Độ biến dạng của lò xo âm, độ lớn của độ biến dạng được gọi là độ nén.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "+ Khi lò xo biến dạng kéo: Độ biến dạng của lò xo dương, độ lớn của độ biến dạng được gọi là độ dãn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giới hạn đàn hồi của lò xo là giới hạn trong đó lò xo còn giữ được tính đàn hồi của nó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

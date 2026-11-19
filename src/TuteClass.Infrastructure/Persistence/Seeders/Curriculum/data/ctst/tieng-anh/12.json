@@ -12,7 +12,7 @@
           "knowledge": [
             {
               "name": "Introduction A Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -21,7 +21,7 @@
           "knowledge": [
             {
               "name": "Introduction B Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -30,7 +30,7 @@
           "knowledge": [
             {
               "name": "Introduction C Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -39,7 +39,7 @@
           "knowledge": [
             {
               "name": "Introduction D Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -53,7 +53,7 @@
           "knowledge": [
             {
               "name": "Unit 1 A Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -62,7 +62,7 @@
           "knowledge": [
             {
               "name": "Unit 1 B Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -71,7 +71,7 @@
           "knowledge": [
             {
               "name": "Unit 1 C Listening",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -80,7 +80,7 @@
           "knowledge": [
             {
               "name": "Unit 1 D Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -89,7 +89,7 @@
           "knowledge": [
             {
               "name": "Unit 1 E Word skills",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -98,7 +98,7 @@
           "knowledge": [
             {
               "name": "Unit 1 F Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -107,7 +107,7 @@
           "knowledge": [
             {
               "name": "Unit 1 G Speaking",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -116,7 +116,7 @@
           "knowledge": [
             {
               "name": "Unit 1 H Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -125,7 +125,7 @@
           "knowledge": [
             {
               "name": "Unit 1 I Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -134,7 +134,7 @@
           "knowledge": [
             {
               "name": "Unit 1 Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -148,7 +148,7 @@
           "knowledge": [
             {
               "name": "Unit 2 A Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -157,7 +157,7 @@
           "knowledge": [
             {
               "name": "Unit 2 B Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -166,7 +166,7 @@
           "knowledge": [
             {
               "name": "Unit 2 C Listening",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -175,7 +175,7 @@
           "knowledge": [
             {
               "name": "Unit 2 D Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -184,7 +184,7 @@
           "knowledge": [
             {
               "name": "Unit 2 E Word skills",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -193,7 +193,7 @@
           "knowledge": [
             {
               "name": "Unit 2 F Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -202,7 +202,7 @@
           "knowledge": [
             {
               "name": "Unit 2 G Speaking",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -211,7 +211,7 @@
           "knowledge": [
             {
               "name": "Unit 2 H Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -220,7 +220,7 @@
           "knowledge": [
             {
               "name": "Unit 2 I Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -229,7 +229,7 @@
           "knowledge": [
             {
               "name": "Unit 2 Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -243,7 +243,7 @@
           "knowledge": [
             {
               "name": "Unit 3 A Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -252,7 +252,7 @@
           "knowledge": [
             {
               "name": "Unit 3 B Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -261,7 +261,7 @@
           "knowledge": [
             {
               "name": "Unit 3 C Listening",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -270,7 +270,7 @@
           "knowledge": [
             {
               "name": "Unit 3 D Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -279,7 +279,7 @@
           "knowledge": [
             {
               "name": "Unit 3 E Word skills",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -288,7 +288,7 @@
           "knowledge": [
             {
               "name": "Unit 3 F Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -297,7 +297,7 @@
           "knowledge": [
             {
               "name": "Unit 3 G Speaking",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -306,7 +306,7 @@
           "knowledge": [
             {
               "name": "Unit 3 H Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -315,7 +315,7 @@
           "knowledge": [
             {
               "name": "Unit 3 I Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -324,7 +324,7 @@
           "knowledge": [
             {
               "name": "Unit 3 Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -338,7 +338,7 @@
           "knowledge": [
             {
               "name": "Unit 4 A Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -347,7 +347,7 @@
           "knowledge": [
             {
               "name": "Unit 4 B Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -356,7 +356,7 @@
           "knowledge": [
             {
               "name": "Unit 4 C Listening",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -365,7 +365,7 @@
           "knowledge": [
             {
               "name": "Unit 4 D Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -374,7 +374,7 @@
           "knowledge": [
             {
               "name": "Unit 4 E Word skills",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -383,7 +383,7 @@
           "knowledge": [
             {
               "name": "Unit 4 F Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -392,7 +392,7 @@
           "knowledge": [
             {
               "name": "Unit 4 G Speaking",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -401,7 +401,7 @@
           "knowledge": [
             {
               "name": "Unit 4 H Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -410,7 +410,7 @@
           "knowledge": [
             {
               "name": "Unit 4 I Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -419,7 +419,7 @@
           "knowledge": [
             {
               "name": "Unit 4 Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -433,7 +433,7 @@
           "knowledge": [
             {
               "name": "Unit 5 A Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -442,7 +442,7 @@
           "knowledge": [
             {
               "name": "Unit 5 B Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -451,7 +451,7 @@
           "knowledge": [
             {
               "name": "Unit 5 C Listening",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -460,7 +460,7 @@
           "knowledge": [
             {
               "name": "Unit 5 D Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -469,7 +469,7 @@
           "knowledge": [
             {
               "name": "Unit 5 E Word skills",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -478,7 +478,7 @@
           "knowledge": [
             {
               "name": "Unit 5 F Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -487,7 +487,7 @@
           "knowledge": [
             {
               "name": "Unit 5 G Speaking",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -496,7 +496,7 @@
           "knowledge": [
             {
               "name": "Unit 5 H Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -505,7 +505,7 @@
           "knowledge": [
             {
               "name": "Unit 5 I Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -514,7 +514,7 @@
           "knowledge": [
             {
               "name": "Unit 5 Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -528,7 +528,7 @@
           "knowledge": [
             {
               "name": "Unit 6 A Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -537,7 +537,7 @@
           "knowledge": [
             {
               "name": "Unit 6 B Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -546,7 +546,7 @@
           "knowledge": [
             {
               "name": "Unit 6 C Listening",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -555,7 +555,7 @@
           "knowledge": [
             {
               "name": "Unit 6 D Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -564,7 +564,7 @@
           "knowledge": [
             {
               "name": "Unit 6 E Word skills",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -573,7 +573,7 @@
           "knowledge": [
             {
               "name": "Unit 6 F Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -582,7 +582,7 @@
           "knowledge": [
             {
               "name": "Unit 6 G Speaking",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -591,7 +591,7 @@
           "knowledge": [
             {
               "name": "Unit 6 H Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -600,7 +600,7 @@
           "knowledge": [
             {
               "name": "Unit 6 I Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -609,7 +609,7 @@
           "knowledge": [
             {
               "name": "Unit 6 Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -623,7 +623,7 @@
           "knowledge": [
             {
               "name": "Unit 7 A Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -632,7 +632,7 @@
           "knowledge": [
             {
               "name": "Unit 7 B Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -641,7 +641,7 @@
           "knowledge": [
             {
               "name": "Unit 7 C Listening",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -650,7 +650,7 @@
           "knowledge": [
             {
               "name": "Unit 7 D Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -659,7 +659,7 @@
           "knowledge": [
             {
               "name": "Unit 7 E Word skills",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -668,7 +668,7 @@
           "knowledge": [
             {
               "name": "Unit 7 F Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -677,7 +677,7 @@
           "knowledge": [
             {
               "name": "Unit 7 G Speaking",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -686,7 +686,7 @@
           "knowledge": [
             {
               "name": "Unit 7 H Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -695,7 +695,7 @@
           "knowledge": [
             {
               "name": "Unit 7 I Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -704,7 +704,7 @@
           "knowledge": [
             {
               "name": "Unit 7 Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -718,7 +718,7 @@
           "knowledge": [
             {
               "name": "Unit 8 A Vocabulary",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -727,7 +727,7 @@
           "knowledge": [
             {
               "name": "Unit 8 B Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -736,7 +736,7 @@
           "knowledge": [
             {
               "name": "Unit 8 C Listening",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -745,7 +745,7 @@
           "knowledge": [
             {
               "name": "Unit 8 D Grammar",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -754,7 +754,7 @@
           "knowledge": [
             {
               "name": "Unit 8 E Word skills",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -763,7 +763,7 @@
           "knowledge": [
             {
               "name": "Unit 8 F Reading",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -772,7 +772,7 @@
           "knowledge": [
             {
               "name": "Unit 8 G Speaking",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -781,7 +781,7 @@
           "knowledge": [
             {
               "name": "Unit 8 H Writing",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -790,7 +790,7 @@
           "knowledge": [
             {
               "name": "Unit 8 I Culture",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -799,7 +799,7 @@
           "knowledge": [
             {
               "name": "Unit 8 Review",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }

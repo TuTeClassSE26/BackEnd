@@ -11,24 +11,8 @@
           "name": "Bài 1: Ester - Lipid",
           "knowledge": [
             {
-              "name": "1) Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất được một số giải thích về các hiện tượng xảy ra là hiện tượng vật lý hay hiện tượng hóa học.",
-              "cognitiveLevel": null
+              "name": "Ester - Lipid",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -36,24 +20,8 @@
           "name": "Bài 2: Xà phòng và chất giặt rửa",
           "knowledge": [
             {
-              "name": "1) Năng lực chung",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực tự chủ và tự học : Học sinh xác định đúng đắn động cơ, thái độ học tập, tự đánh giá và điều chỉnh được kế hoạch học tập; tự nhận ra được những sai sót và khắc phục.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giao tiếp : Tiếp thu kiến thức, trao đổi học hỏi bạn bè thông qua việc thực hiện nhiệm vụ các hoạt động cặp đôi, nhóm; có thái độ tôn trọng, lắng nghe, có phản ứng tích cực trong giao tiếp.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực hợp tác : Học sinh xác định được nhiệm vụ của tổ/nhóm, trách nhiệm của bản thân, đề xuất được những ý kiến đóng góp, góp phần hoàn thành nhiệm vụ học tập.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực giải quyết vấn đề và sáng tạo : Đề xuất được một số giải thích về các hiện tượng xảy ra là hiện tượng vật lý hay hiện tượng hóa học.",
-              "cognitiveLevel": null
+              "name": "Xà phòng và chất giặt rửa",
+              "cognitiveLevel": "Recognize"
             }
           ]
         },
@@ -66,7 +34,7 @@
             },
             {
               "name": "Hiểu và VDKT về ester – lipid vào thực tiễn sản xuất và cuộc sống",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -171,7 +139,7 @@
             },
             {
               "name": "Hiểu và VDKT về carbohydrate vào thực tiễn sản xuất và cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -301,7 +269,7 @@
             },
             {
               "name": "Hiểu và VDKT về hợp chất chứa nitrogen vào thực tiễn sản xuất và cuộc sống",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -378,7 +346,7 @@
             },
             {
               "name": "Hiểu và VDKT về polymer vào thực tiễn sản xuất và cuộc sống",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -430,7 +398,7 @@
             },
             {
               "name": "Hiểu và VDKT về pin điện và điện phân vào thực tiễn sản xuất và cuộc sống",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -499,10 +467,6 @@
             {
               "name": "Trình bày và giải thích được phương pháp tách kim loại hoạt động mạnh như: sodium, magnesium, aluminium.",
               "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Phương pháp tách kim loại hoạt động trung bình như kẽm (zinc), sắt (iron); Phương pháp tách kim loại kém hoạt động như đồng (copper).",
-              "cognitiveLevel": null
             }
           ]
         },
@@ -565,7 +529,7 @@
             },
             {
               "name": "Hiểu và VDKT về kim loại, hợp kim và sự ăn mòn kim loại vào thực tiễn sản xuất và cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -624,7 +588,7 @@
             },
             {
               "name": "Nêu các đại lượng vật lí cơ bản của kim loại nhóm IIA (bán kính nguyên tử, nhiệt độ nóng chảy, khối lượng riêng).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Giải thích được nguyên nhân tính kim loại tăng dần từ trên xuống dưới trong cùng nhóm của kim loại nhóm IIA (dựa vào bán kính nguyên tử, điện tích hạt nhân).",
@@ -677,7 +641,7 @@
             },
             {
               "name": "Hiểu và VDKT về nguyên tố nhóm IA và nhóm IIA vào thực tiễn sản xuất và cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }
@@ -750,7 +714,7 @@
             },
             {
               "name": "Hiểu và VDKT về dãy kim loại chuyển tiếp thứ nhất và phức chất vào thực tiễn sản xuất và cuộc sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         }

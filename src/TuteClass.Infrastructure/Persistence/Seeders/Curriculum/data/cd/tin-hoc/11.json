@@ -16,7 +16,7 @@
             },
             {
               "name": "Hiểu và g iải thích được vai trò của các mạch logic trong thực hiện các tính toán nhị phân .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được tên, nhận diện được hình dạng, mô tả được chức năng và giải thích được đơn vị đo hiệu năng của các bộ phận chính bên trong máy tính .",
@@ -155,7 +155,7 @@
             },
             {
               "name": "Giao tiếp được trên mạng qua email, chat, mạng xã hội…và trong môi trường số một cách văn minh, phù hợp với văn hóa ứng xử.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -203,7 +203,7 @@
           "knowledge": [
             {
               "name": "Diễn đạt được khái niệm khóa ngoài của một bảng và mối liên kết giữa các bảng",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giải thích được ràng buộc khóa ngoài là gì.",
@@ -220,11 +220,11 @@
           "knowledge": [
             {
               "name": "Diễn đạt được khái niệm biểu mẫu trong các CSDL và ứng CSDL;",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhập dữ liệu trong sự kiểm soát của hệ CSDL, nhằm tránh những sai nhầm do người dùng gây ra",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nắm được chức năng của biểu mẫu",
@@ -236,7 +236,7 @@
             },
             {
               "name": "Tạo được một biểu mẫu đơn giản trong Access",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -245,7 +245,7 @@
           "knowledge": [
             {
               "name": "Diễn đạt được khái niệm truy vấn cơ sở dữ liệu;",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Giải thích được cấu trúc cơ bản SELECT...FORM...WHERE… của câu lệnh SQL ;",
@@ -262,7 +262,7 @@
           "knowledge": [
             {
               "name": "Đưa ra được một vài ví dụ minh họa cho việc dùng truy vấn để tổng hợp, tìm kiếm dữ liệu trên một số bảng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -451,7 +451,7 @@
             },
             {
               "name": "Hiểu và g iải thích được vai trò của các mạch logic trong thực hiện các tính toán nhị phân .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được tên, nhận diện được hình dạng, mô tả được chức năng và giải thích được đơn vị đo hiệu năng của các bộ phận chính bên trong máy tính .",
@@ -503,11 +503,11 @@
           "knowledge": [
             {
               "name": "Tạo được ảnh động với hiệu ứng tự thiết kế",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tạo được ảnh động từ các hiệu ứng có sẵn trong phần mềm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -520,7 +520,7 @@
             },
             {
               "name": "Tạo được đoạn phim, nhập ảnh, video có sẵn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -533,7 +533,7 @@
             },
             {
               "name": "Biên tập được đoạn video phục vụ học tập, giải trí.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -546,7 +546,7 @@
             },
             {
               "name": "Tạo được phim hoạt hình từ ảnh, có hội thoại giữa các nhân vật và có phụ đề.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -591,11 +591,11 @@
             },
             {
               "name": "Tạo được CSDL có nhiều bảng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Thiết lập được quan hệ giữa các bảng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -626,7 +626,7 @@
             },
             {
               "name": "Tìm hiểu thêm một vài chức năng của hệ quản trị CSDL",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },

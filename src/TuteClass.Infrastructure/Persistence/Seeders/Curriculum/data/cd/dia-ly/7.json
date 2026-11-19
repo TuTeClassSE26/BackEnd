@@ -33,36 +33,19 @@
           "name": "Bài 3: Phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên",
           "knowledge": [
             {
-              "name": "Học sinh học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Lựa chọn và trình bày được một vấn đề bảo vệ môi trường ở châu Âu.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
-              "name": "Năng lực Địa lí:",
-              "cognitiveLevel": null
+              "name": "Phân tích các mối liên hệ (tương hỗ, nhân quả) giữa các hiện tượng, quá trình liên quan đến môi trường ở châu Âu",
+              "cognitiveLevel": "Apply",
+              "index": 4
             },
             {
-              "name": "+ Năng lực nhận thức khoa học địa lí: rèn luyện cho học sinh kĩ năng phân tích các mối liên hệ (tương hỗ, nhân quả) giữa các hiện tượng, quá trình liên quan đến môi trường ở châu Âu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Năng lực tìm hiểu địa lí: sử dụng các công cụ của địa lí học như bản đồ, lược đồ, biểu đồ, tranh ảnh,... tìm tòi; tăng cường khai thác Internet trong học tập….",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Năng lực chung:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Năng lực tự chủ và tự học: thu thập thông tin và trình bày báo cáo địa lý về môi trường ở châu Âu.",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "+ Năng lực giao tiếp và hợp tác: thông qua các hoạt động nhóm và phương pháp dạy học thảo luận.",
-              "cognitiveLevel": null
+              "name": "Khai thác Internet trong học tập…",
+              "cognitiveLevel": "Apply",
+              "index": 5
             }
           ]
         },
@@ -75,7 +58,7 @@
             },
             {
               "name": "Kể tên được một số quốc gia thành viên của EU.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             }
           ]
         }
@@ -122,20 +105,19 @@
           "name": "Bài 7: Bản đồ chính trị Châu Á. Các khu vực Châu Á",
           "knowledge": [
             {
-              "name": "Học sinh học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Xác định được trên bản đồ chính trị các khu vực của châu Á.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trình bày được đặc điểm tự nhiên của một trong các khu vực ở châu Á.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Biết cách sử dụng bản đồ để phân tích các đặc điểm tự nhiên của từng khu vực.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 4
             }
           ]
         },
@@ -144,7 +126,7 @@
           "knowledge": [
             {
               "name": "Có hiểu biết về các nền kinh tế lớn và kinh tế mới nổi của châu Á: Trung Quốc, Nhật Bản, Hàn Quốc, Xin – ga - po.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết thu thập, xử lí thông tin, số liệu thống kê, bản đồ, biểu đồ của một quốc gia.",
@@ -152,7 +134,7 @@
             },
             {
               "name": "Rèn luyện kĩ năng viết và trình bày báo cáo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -196,12 +178,9 @@
           "name": "Bài 12: Thực hành: Tìm hiểu khái quát về cộng hòa Nam Phi",
           "knowledge": [
             {
-              "name": "Học sinh học về:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Sưu tầm được một số tư liệu về sự kiện lịch sử gần đây của Nam Phi",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         }
@@ -278,16 +257,14 @@
           "name": "Bài 17: Đặc điểm tự nhiên Trung và Nam Mỹ",
           "knowledge": [
             {
-              "name": "Yêu cầu cần đạt :",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Trình bày được sự phân hóa tự nhiên theo chiều đông – tây , theo chiều bắc – nam và theo chiều cao (trên dãy An-đét)",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Trình bày được đặc điểm của rừng nhiệt đới A-ma-dôn.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             }
           ]
         },
@@ -296,7 +273,7 @@
           "knowledge": [
             {
               "name": "Trình bày đặc điểm, nguồn gốc dân cư Trung và Nam Mỹ, vấn đề đô thị hóa, văn hóa Mỹ Latinh.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -332,11 +309,11 @@
           "knowledge": [
             {
               "name": "Đặc điểm dân cư Ô-xtrây-li-a.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Một số vấn đề về lịch sử và văn hóa độc đáo của Ô-xtrây-li-a",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên ở Ô-xtrây-li-a",

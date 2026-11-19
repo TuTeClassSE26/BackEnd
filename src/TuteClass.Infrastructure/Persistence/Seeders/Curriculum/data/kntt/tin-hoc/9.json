@@ -11,20 +11,19 @@
           "name": "Bài 1: Thế giới kĩ thuật số",
           "knowledge": [
             {
-              "name": "1. Mục tiêu",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Sự xuất hiện phổ biến của các thiết bị có gắn bộ xử lí thông tin.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Khả năng ứng dụng của máy tính trong khoa học kĩ thuật và đời sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 3
             },
             {
               "name": "Tác động của công nghệ thông tin tới xã hội, trong đó có giáo dục.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         }
@@ -51,7 +50,7 @@
           "knowledge": [
             {
               "name": "Tìm kiếm được thông tin để giải quyết vấn đề.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Đánh giá được chất lượng thông tin trong giải quyết vấn đề.",
@@ -130,11 +129,11 @@
             },
             {
               "name": "Tạo được sơ đồ tư duy có đính kèm văn bản, hình ảnh, video và trang tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Tạo được bài trình chiếu có sử dụng hình ảnh, biểu đồ và video hợp lí.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -142,12 +141,9 @@
           "name": "Bài 9a: Sử dụng công cụ xác thực dữ liệu",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Công cụ xác thực dữ liệu (Data Validation) của phần mềm bảng tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -155,12 +151,9 @@
           "name": "Bài 10a: Sử dụng hàm COUNTIF",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Hàm đếm theo điều kiện COUNTIF trong phần mềm bảng tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -168,12 +161,9 @@
           "name": "Bài 11a: Sử dụng hàm SUMIF",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Hàm tính tổng theo điều kiện SUMIF trong phần mềm bảng tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -181,12 +171,9 @@
           "name": "Bài 12a: Sử dụng hàm IF",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Hàm điều kiện IF trong phần mềm bảng tính.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -194,16 +181,14 @@
           "name": "Bài 13a: Hoàn thiện bảng tính quản lí tài chính gia đình",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Dữ liệu tham chiếu trong các trang tính khác.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             },
             {
               "name": "Trực quan hoá dữ liệu bằng biểu đồ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -238,16 +223,14 @@
           "name": "Bài 12b: Hoàn thành việc dựng video",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cách đưa âm thanh vào video.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Các thao tác nâng cao dựng video.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             }
           ]
         },
@@ -255,12 +238,9 @@
           "name": "Bài 13b: Biên tập và xuất video",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Cách biên tập và xuất video.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             }
           ]
         }
@@ -273,12 +253,9 @@
           "name": "Bài 14: Giải quyết vấn đề",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Quy trình giải quyết vấn đề và trình bày giải pháp dưới dạng thuật toán.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -286,12 +263,9 @@
           "name": "Bài 15: Bài toán tin học",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Bài toán tin học và quy trình con người chuyển một phần vấn đề cho máy tính giải quyết thông qua bài toán tin học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -313,20 +287,19 @@
           "name": "Bài 17: Tin học và thế giới nghề nghiệp",
           "knowledge": [
             {
-              "name": "Trong bài học này, HS sẽ tìm hiểu:",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Các nghề và nhóm nghề tin học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Lao động tin học tại các doanh nghiệp, công ty.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 3
             },
             {
               "name": "Bình đẳng giới trong nghề nghiệp tin học.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         }

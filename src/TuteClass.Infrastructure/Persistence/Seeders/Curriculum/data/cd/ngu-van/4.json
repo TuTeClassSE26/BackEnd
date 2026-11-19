@@ -38,7 +38,7 @@
           "knowledge": [
             {
               "name": "Hiểu về cấu tạo của đoạn văn viết về một nhân vật.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Vận dụng quy tắc Bàn tay đã học để xác định những việc cần làm khi viết đoạn văn về một nhân vật.",
@@ -76,7 +76,7 @@
             },
             {
               "name": "Thể hiện giọng đọc diễn cảm phù hợp với người dẫn chuyện và các nhân vật trong câu chuyện.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -85,7 +85,7 @@
           "knowledge": [
             {
               "name": "Hiểu khái niệm danh từ, ý nghĩa của danh từ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết được các danh từ trong câu, trong đoạn.",
@@ -102,11 +102,11 @@
           "knowledge": [
             {
               "name": "Tìm và sắp xếp ý cho đoạn văn viết về một nhân vật trong câu chuyện hoặc bài thơ đã đọc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Có kĩ năng sửa chữa và hoàn thiện dàn ý đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -136,7 +136,7 @@
             },
             {
               "name": "Có kĩ năng sửa chữa và hoàn thiện đoạn văn đã viết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -145,11 +145,11 @@
           "knowledge": [
             {
               "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Chân dung của em, của bạn .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nghe, ghi chép và có ý kiến phản hồi phù hợp về bài nói của các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết cách trình bày và điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe.",
@@ -170,7 +170,7 @@
             },
             {
               "name": "Thể hiện giọng đọc diễn cảm phù hợp với nội dung, ý nghĩa của bài.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -192,11 +192,11 @@
           "knowledge": [
             {
               "name": "Đọc chính xác tên các năm âm lịch và tên con vật tương ứng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nói rõ ràng, truyền cảm về con giáp biểu tượng của năm nay hoặc năm sinh của bản thân; giới thiệu và bình chọn được sản phẩm viết sáng tạo của nhóm (hoặc cá nhân).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Viết được đoạn văn (đoạn thơ) về con giáp yêu thích hoặc con giáp là tuổi của mình.",
@@ -235,7 +235,7 @@
             },
             {
               "name": "Thể hiện giọng đọc diễn cảm phù hợp với người dẫn chuyện và các nhân vật trong câu chuyện Văn hay chữ tốt .",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -253,7 +253,7 @@
           "knowledge": [
             {
               "name": "Hiểu cấu tạo của lá đơn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nêu được một số trường hợp cần viết đơn và xác định được người hoặc cơ quan, tổ chức nhận đơn.",
@@ -321,7 +321,7 @@
             },
             {
               "name": "Có kĩ năng sửa chữa và hoàn thiện đơn đã viết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -364,7 +364,7 @@
             },
             {
               "name": "Trao đổi với các bạn về những việc làm của bản thân (hoặc của người khác) thể hiện đức tính chăm chỉ trong học tập và lao động.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết điều chỉnh bài nói phù hợp với thái độ, phản hồi của người nghe.",
@@ -398,7 +398,7 @@
           "knowledge": [
             {
               "name": "Sắp xếp được danh từ thành các nhóm.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Phân biệt được các danh từ riêng chỉ tên người, tên địa lí.",
@@ -419,7 +419,7 @@
             },
             {
               "name": "Nói (đọc) rõ ràng, truyền cảm khi ra câu đố và giải đố.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết trang trí cây hoa phù hợp với chủ điểm Chăm học, chăm làm .",
@@ -472,7 +472,7 @@
             },
             {
               "name": "Hiểu cấu tạo thường gặp của bài văn tả cây cối, cách tả một loài cây cụ thể theo trình tự nhất định.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -511,7 +511,7 @@
           "knowledge": [
             {
               "name": "Hiểu biện pháp tu từ nhân hóa.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Nhận biết biện pháp nhân hóa trong các bài văn, bài thơ, câu chuyện, vở kịch,…",
@@ -564,7 +564,7 @@
           "knowledge": [
             {
               "name": "Nói mạch lạc, bước đầu biết nói truyền cảm, thuyết phục về chủ điểm Như măng mọc thẳng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết lắng nghe, ghi chép và có ý kiến phản hồi phù hợp về bài nói của các bạn.",
@@ -663,7 +663,7 @@
             },
             {
               "name": "đọc sách.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lắng nghe bạn kể, biết ghi vắn tắt thắc mắc, nhận xét; phát biểu đánh giá lời kể của bạn.",
@@ -783,51 +783,18 @@
           "knowledge": [
             {
               "name": "Kĩ năng viết: dùng từ, viết câu, viết đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 1
             },
             {
               "name": "+ Em cần làm gì để có kiến thức, kĩ năng tốt hơn?",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "................................",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Tiếng Việt lớp 4 Cánh diều năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Xem thêm các bài soạn Giáo án Tiếng Việt lớp 4 Cánh diều chuẩn khác:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Giữa học kì 1 Tiết 1",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Giữa học kì 1 Tiết 2",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Giữa học kì 1 Tiết 3",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Giữa học kì 1 Tiết 4",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Giữa học kì 1 Tiết 5",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Loạt bài Giáo án Tiếng Việt lớp 4 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Tiếng Việt 4 chuẩn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -867,7 +834,7 @@
             },
             {
               "name": "Nghe viết đúng chính tả Nhà bác học Lê Qúy Đôn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -880,7 +847,7 @@
             },
             {
               "name": "Nghe và kể lại câu chuyện Cậu bé trung thực. Hiểu ý nghĩa của câu chuyện: nên sống trung thực, thẳng thắn và tôn trọng luật lệ chung.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -948,7 +915,7 @@
           "knowledge": [
             {
               "name": "Dựa vào nội dung câu chuyện đã học ở Bài đọc 1, thể hiện lại được câu chuyện ở Vương quốc Tương Lai theo theo vai (diễn kịch).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Quan sát và biết nhận xét về màn kịch mà các bạn đã diễn.",
@@ -1180,7 +1147,7 @@
           "knowledge": [
             {
               "name": "Viết đoạn văn ngắn theo yêu cầu của BT. Đoạn văn mắc ít lỗi chính tả, ngữ pháp; sử dụng dấu câu thích hợp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1236,7 +1203,7 @@
             },
             {
               "name": "Bài viết rõ ràng, mắc ít lỗi chính tả, ngữ pháp. Có thể dán hình, vẽ, tô màu, trang trí cho bài viết..",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1245,51 +1212,18 @@
           "knowledge": [
             {
               "name": "Kĩ năng viết: dùng từ, viết câu, viết đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 1
             },
             {
               "name": "+ Em cần làm gì để có kiến thức, kĩ năng tốt hơn?",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "................................",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Tiếng Việt lớp 4 Cánh diều năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Xem thêm các bài soạn Giáo án Tiếng Việt lớp 4 Cánh diều chuẩn khác:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ông Yết Kiêu",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Tự đọc sách báo (trang 102)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Viết đoạn văn về một câu chuyện em thích",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Nói và nghe: Trao đổi: Tài năng con người",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Nhà bác học của đồng ruộng",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Loạt bài Giáo án Tiếng Việt lớp 4 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Tiếng Việt 4 chuẩn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         }
@@ -1325,7 +1259,7 @@
           "knowledge": [
             {
               "name": "Chọn được một câu chuyện yêu thích về những người có tài; giải thích (miệng) được vì sao mình yêu thích câu chuyện đó.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1334,11 +1268,11 @@
           "knowledge": [
             {
               "name": "Nói mạch lạc, truyền cảm, thuyết phục về chủ đề Tài năng con người.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nghe, ghi chép và có ý kiến phản hồi phù hợp về bài nói của các bạn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Biết điều chỉnh bài nói phù hợp với thái độ, phản ứng của người nghe.",
@@ -1377,7 +1311,7 @@
           "knowledge": [
             {
               "name": "Tìm và sắp xếp được các ý để viết đoạn văn về một câu chuyện yêu thích.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1464,51 +1398,18 @@
           "knowledge": [
             {
               "name": "Kĩ năng viết: dùng từ, viết câu, viết đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 1
             },
             {
               "name": "+ Em cần làm gì để có kiến thức, kĩ năng tốt hơn?",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "................................",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Tiếng Việt lớp 4 Cánh diều năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Xem thêm các bài soạn Giáo án Tiếng Việt lớp 4 Cánh diều chuẩn khác:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Đón Thần Mặt Trời",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Tự đọc sách báo (trang 117)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Luyện tập viết đoạn văn về một câu chuyện em thích (trang 117)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Nói và nghe: Kể chuyện: Cứu người trước đã",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Để học tập tốt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Loạt bài Giáo án Tiếng Việt lớp 4 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Tiếng Việt 4 chuẩn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         }
@@ -1554,7 +1455,7 @@
           "knowledge": [
             {
               "name": "Dựa vào tranh, lời kể dưới tranh và lời nói của nhân vật (thể hiện ở các bóng nói), chuyển được nội dung một truyện tranh thành câu chuyện Cứu người trước đã.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Lắng nghe bạn, biết ghi chép, nhận xét, đánh giá lời kể và ý kiến.",
@@ -1627,7 +1528,7 @@
           "knowledge": [
             {
               "name": "Tìm ý và lập được dàn ý của một bức thư; các ý được trình bày rõ ràng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1684,51 +1585,18 @@
           "knowledge": [
             {
               "name": "Kĩ năng viết: dùng từ, viết câu, viết đoạn văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply",
+              "index": 1
             },
             {
               "name": "+ Em cần làm gì để có kiến thức, kĩ năng tốt hơn?",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "................................",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Tiếng Việt lớp 4 Cánh diều năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Xem thêm các bài soạn Giáo án Tiếng Việt lớp 4 Cánh diều chuẩn khác:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Cuối học kì 1 Tiết 1",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Cuối học kì 1 Tiết 2",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Cuối học kì 1 Tiết 3",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Cuối học kì 1 Tiết 4",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Ôn tập Cuối học kì 1 Tiết 5",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Loạt bài Giáo án Tiếng Việt lớp 4 tích hợp năng lực số mới nhất của chúng tôi được biên soạn theo mẫu Kế hoạch bài dạy (KHBD) Tiếng Việt 4 chuẩn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -1741,7 +1609,7 @@
             },
             {
               "name": "Hiểu bài thơ Đồng dao tặng mẹ tặng ba là lời tâm sự của một bạn nhỏ ở nhà gửi ba mẹ để ba mẹ yên tâm làm việc; thể hiện cách hiểu đó bằng một đoạn văn ngắn nêu cảm nghĩ về bạn nhỏ trong bài thơ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Tìm được một số danh từ, động từ, tính từ trong bài thơ..",
@@ -1801,7 +1669,7 @@
             },
             {
               "name": "Ôn luyện về chủ ngữ..",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1814,7 +1682,7 @@
             },
             {
               "name": "Ôn luyện về chủ ngữ..",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1823,11 +1691,11 @@
           "knowledge": [
             {
               "name": "Đánh giá kĩ năng viết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "HS viết bài văn thuộc kiểu đã học: tả cây cối, kể chuyện; ít mắc lỗi chính tả, ngữ pháp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -1864,7 +1732,7 @@
           "knowledge": [
             {
               "name": "Dựa theo dàn ý bức thư đã lập để viết lời chào và đoạn văn mở đầu, lời chúc ở phần cuối bức thư thăm hỏi người thân (thầy cô, bạn bè hoặc người khác). Bài viết mắc ít lỗi diễn đạt, chính tả, ngữ pháp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -1986,7 +1854,7 @@
             },
             {
               "name": "Dự án được viết rõ ràng, mắc ít lỗi chính tả, ngữ pháp. Có thể dán hình, vẽ, tô màu, trang trí cho dự án.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2036,7 +1904,7 @@
           "knowledge": [
             {
               "name": "Nghe và kể lại chuyện Chiếc tẩu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Lắng nghe bạn kể, biết nhận xét, đánh giá lời kể của bạn.",
@@ -2180,48 +2048,19 @@
           "knowledge": [
             {
               "name": "Đọc trôi chảy toàn bài. Phát âm đúng những từ ngữ có âm, vẫn, thanh HS dễ viết sai. Ngắt nghỉ hơi đúng, thể hiện lời nhân vật bằng giọng đọc phù hợp. Tốc độ đọc khoảng 85 – 90 tiếng / phút. Đọc thầm nhanh hơn học kì I.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Biết tra sổ tay từ ngữ (từ điển) để tìm hiểu nghĩa của các từ ngữ trong bài đọc. Trả lời được các CH về nội dung bài đọc. Hiểu nội dung, ý nghĩa bài đọc: Bài đọc khắc hoạ hình ảnh sinh động của đàn bò ăn cỏ sau những cơn mưa phùn mùa xuân, ca ngợi tình…",
               "requirement": "Biết tra sổ tay từ ngữ (từ điển) để tìm hiểu nghĩa của các từ ngữ trong bài đọc. Trả lời được các CH về nội dung bài đọc. Hiểu nội dung, ý nghĩa bài đọc: Bài đọc khắc hoạ hình ảnh sinh động của đàn bò ăn cỏ sau những cơn mưa phùn mùa xuân, ca ngợi tình yêu thương đàn bỏ và sự tận tuy với công việc của anh Nhẫn – một - người chăn bò cần mẫn và yêu công việc của mình..",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "................................",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 2
             },
             {
               "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Tiếng Việt lớp 4 Cánh diều năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Xem thêm các bài soạn Giáo án Tiếng Việt lớp 4 Cánh diều chuẩn khác:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Tự đọc sách báo (trang 35)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Luyện tập tả con vật (trang 36)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Nói và nghe: Kể chuyện: Chuyện của loài chim",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Người giàn khoan",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Luyện từ và câu: Dấu gạch ngang (trang 38)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -2239,7 +2078,7 @@
           "knowledge": [
             {
               "name": "Tìm ý và lập dàn ý cho bài văn tả con vật, các ý được trình bày rõ ràng, mạch lạc.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2398,48 +2237,19 @@
           "knowledge": [
             {
               "name": "Đọc trôi chảy toàn bài. Phát âm đúng các tên riêng và từ ngữ có âm, vần, thanh HS dễ viết sai. Ngắt nghỉ hơi đúng; thể hiện lời nhân vật bằng giọng đọc phù hợp. Tốc độ đọc khoảng 85 – 90 tiếng / phút. Đọc thầm nhanh hơn học kì I.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Hiểu nghĩa các từ ngữ trong bài đọc. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của các từ ngữ khó. Trả lời được các CH trong bài đọc. Hiểu ý nghĩa bài đọc: Ca ngợi công lao to lớn của Ngô Quyền, vị Anh hùng dân tộc (sau này là vị vua đầu tiên của…",
               "requirement": "Hiểu nghĩa các từ ngữ trong bài đọc. Biết tra sổ tay từ ngữ (từ điển) để hiểu nghĩa của các từ ngữ khó. Trả lời được các CH trong bài đọc. Hiểu ý nghĩa bài đọc: Ca ngợi công lao to lớn của Ngô Quyền, vị Anh hùng dân tộc (sau này là vị vua đầu tiên của nhà Ngô trong lịch sử Việt Nam) đã cầm quân đánh bại quân xâm lược Nam Hán trong trận Bạch Đằng, chấm dứt mộng xâm lăng của giặc phương Bắc, mở ra thời kì độc lập lâu dài trong lịch sử nước ta.",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "................................",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Tiếng Việt lớp 4 Cánh diều năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Xem thêm các bài soạn Giáo án Tiếng Việt lớp 4 Cánh diều chuẩn khác:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Tự đọc sách báo (trang 50)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Luyện tập tả con vật (trang 51)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Nói và nghe: Kể chuyện: Danh tướng Lý Thường Kiệt",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Mít tinh mừng độc lập",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Luyện từ và câu: Trạng ngữ",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -2497,7 +2307,7 @@
             },
             {
               "name": "Đặt được câu theo yêu cầu, trong câu có trạng ngữ.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -2631,7 +2441,7 @@
             },
             {
               "name": "Tự đọc (đọc thầm) bài văn miêu tả Trứng bọ ngựa nở. Hình dung được hình ảnh ngộ nghĩnh của những chú bọ ngựa tí hon chào đời, dũng cảm đu xuống cành chanh, qua đó học hỏi cách quan sát và miêu tả của nhà văn.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Nhận biết và giải thích được lí do tác giả sử dụng biện pháp nhân hoá để tả con vật..",
@@ -2652,7 +2462,7 @@
             },
             {
               "name": "Hiểu về tác dụng của dấu gạch ngang(dùng để nối các từ ngữ trong một liên danh) và dấu ngoặc đơn (dùng để dánh dấu phần chú thích) trong bài chính tả.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -2683,7 +2493,7 @@
           "knowledge": [
             {
               "name": "Đánh giá kĩ năng viết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "HS viết được bức thư hoặc ài văn kể chuyện, tả một con vật, ít mắc lỗi chính tả, ngữ pháp.",
@@ -2728,7 +2538,7 @@
           "knowledge": [
             {
               "name": "Dựa vào tranh minh hoạ và câu hỏi gợi ý, kể lại trôi chảy, lưu loát, diễn cảm tửng đoạn và toàn bộ câu chuyện; biết kết hợp lời nói với cử chỉ, điệu bộ, nét mặt,..",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Hiểu được ý nghĩa của câu chuyện: Ngợi ca lòng yêu nước, sẵn sàng hi sinh vì đất nước của Hoài Văn Hầu (Trần Quốc Toản) và quân sĩ.",
@@ -2824,7 +2634,7 @@
             },
             {
               "name": "Đọc diễn cảm trôi chảy toàn bài thơ, biết ngắt nghỉ hơi giữa các dòng thơ, cụm từ, nhấn giọng ở những từ ngữ gợi tả, gợi cảm; đọc diễn cảm bài thơ. Tốc độ đọc khoảng 90 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu được nghĩa của các từ ngữ được chú giải; biết tra từ điển (hoặc sổ tay từ ngữ) để tìm hiểu nghĩa các từ khác (nếu cần); hiểu được ý nghĩa của bài thơ (ngợi ca những đóng góp của các bạn nhỏ trong công cuộc bảo vệ môi trường, xây dựng quê hương, đấ…",
@@ -2854,12 +2664,9 @@
           "name": "Góc sáng tạo: Lập kế hoạch nhỏ",
           "knowledge": [
             {
-              "name": "Phát triển kĩ năng nói kết hợp với kĩ năng nhìn, quan sát.",
-              "cognitiveLevel": null
-            },
-            {
               "name": "Viết được bản kế hoạch nhỏ của chi đội có nội dung đầy đủ, thiết thực, dễ thực hiện, trình bày đẹp, mắc ít lỗi chính tả. Có thể dán hình, vẽ, tô màu, trang trí cho bản kế hoạch nhỏ.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "Apply",
+              "index": 2
             }
           ]
         },
@@ -3055,47 +2862,18 @@
             {
               "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu h…",
               "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. Ngắt nghỉ hơi đúng. Thể hiện được tình cảm, cảm xúc phù hợp với nội dung bài đọc. Tốc độ đọc khoảng 90 tiếng/ phút. Đọc thầm nhanh hơn nửa đầu học kì II.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Hiểu nghĩa của từ ngữ trong bài đọc. Hiểu ý nghĩa của bài đọc ( Trên Trái Đất này, mọi vật sinh ra là vì con người, mọi người sinh ra là vì trẻ em. Hãy biết ơn những người đã góp phần tạo nên cuộc sống văn minh, hạnh phúc hôm nay cho các em .).",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "................................",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 2
             },
             {
               "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Tiếng Việt lớp 4 Cánh diều năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
-              "cognitiveLevel": "Understand"
-            },
-            {
-              "name": "Xem thêm các bài soạn Giáo án Tiếng Việt lớp 4 Cánh diều chuẩn khác:",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Tự đọc sách báo (trang 102)",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Thuật lại một sự việc được chứng kiến hoặc tham gia",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Nói và nghe: Kể chuyện: Lửa thần",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Sáng tạo vì cuộc sống",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Giáo án Tiếng Việt lớp 4 Luyện từ và câu: Mở rộng vốn từ: sáng chế, phát minh",
-              "cognitiveLevel": null
-            },
-            {
-              "name": "Tạo- trộn đề thi miễn phí từ file PDF, Word, Giao bài nhanh chóng, Hoàn toàn Free",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand",
+              "index": 4
             }
           ]
         },
@@ -3114,7 +2892,7 @@
             {
               "name": "Hiểu cách viết bài văn thuật lại một sự việc được chứng kiến hoặc tham gia; biết nói và ghi lại một vài ý chính để chuẩn bị viết bài văn theo 1 trong 2 đề: a) Thuật lại một tiết học hoặc một buổi tham quan của lớp em; b) Thuật lại một cuộc thi thể thao…",
               "requirement": "Hiểu cách viết bài văn thuật lại một sự việc được chứng kiến hoặc tham gia; biết nói và ghi lại một vài ý chính để chuẩn bị viết bài văn theo 1 trong 2 đề: a) Thuật lại một tiết học hoặc một buổi tham quan của lớp em; b) Thuật lại một cuộc thi thể thao hoặc một buổi biểu diễn nghệ thuật mà em được xem.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -3123,7 +2901,7 @@
           "knowledge": [
             {
               "name": "Dựa vào tranh và CH gợi ý, kẻ được câu chuyện Lửa thần.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Lắng nghe bạn kể, biết nhận xét, đánh giá lời kể của bạn.",
@@ -3148,11 +2926,11 @@
             },
             {
               "name": "Hiểu những tiện nghi của con người ngày nay do đâu mà có. Biết nói về một sáng chế được nêu trong bài đọc qua hình ảnh minh hoạ hoặc sáng chế có thực trong đời sống.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Hiểu vì sao mỗi sáng chế lớn nhỏ đều góp phần viết nên lịch sử văn minh của loài người, những ai có thể góp phần viết nên lịch sử văn minh của loài người..",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -3170,7 +2948,7 @@
           "knowledge": [
             {
               "name": "Dựa vào những điều đã học ở Bài viết 1, tìm ý, lập dàn ý để viết bài văn kể chuyện được chứng kiến, tham gia.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3211,7 +2989,7 @@
             },
             {
               "name": "Bước đầu học được cách viết một bản hướng dẫn có lời kèm theo hình vẽ để hướng dẫn người khác sử dụng hoặc làm một sản phẩm..",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3265,7 +3043,7 @@
             },
             {
               "name": "Ca ngợi thành tựu vĩ đại đưa con người bay vào vũ trụ, ca ngợi Ga-ga-rin – phi công vũ trụ đầu tiên của nhân loại.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -3274,7 +3052,7 @@
           "knowledge": [
             {
               "name": "Dựa vào gợi ý và tranh vẽ, hoàn chỉnh được bản hướng dẫn cách làm một sản phẩm (đồ chơi).",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3323,7 +3101,7 @@
           "knowledge": [
             {
               "name": "Dựa vào dàn ý đã lập và các đoạn văn đã tập viết, viết bài thuật lại một sự việc được chứng kiến hoặc tham gia. Bài viết không mắc lỗi về bố cục; nội dung tương đối đầy đủ, phù hợp với thực tế, ít lỗi chính tả, từ ngữ, ngữ pháp.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3332,7 +3110,7 @@
           "knowledge": [
             {
               "name": "Viết một bản hướng dẫn làm đồ chơi rõ ràng, dễ hiểu.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },
@@ -3359,7 +3137,7 @@
             },
             {
               "name": "Hiểu câu chuyện và các hình ảnh trong bài thơ Đánh tam cúc..",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -3433,7 +3211,7 @@
           "knowledge": [
             {
               "name": "Đánh giá kĩ năng viết.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "HS viết được một bài văn tả cây cối hoặc bài văn thuật lại một buổi đi chơi (đi thăm ông bà, họ hàng) không mắc lỗi về bố cục, có nội dung tương đối đầy đủ, có hình ảnh và cảm xúc, ít mắc lỗi chính tả, từ ngữ, ngữ pháp.",

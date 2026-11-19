@@ -45,7 +45,7 @@
             },
             {
               "name": "Quan tâm, yêu thích và tham gia các hoạt động tìm hiểu lịch sử, văn hoa của Việt Nam và thế giới.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         }
@@ -59,19 +59,18 @@
           "knowledge": [
             {
               "name": "Nêu được mối quan hệ giữa Sử học với công tác bảo tồn và phát huy giá trị di sản văn hoa, di sản thiên nhiên.",
-              "cognitiveLevel": "Recognize"
-            },
-            {
-              "name": "Có ý thức vận động các bạn và mọi người ở xung quanh cùng tham gia bảo vệ các di sản văn hoá, di sản thiên nhiên ở địa phương.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize",
+              "index": 1
             },
             {
               "name": "Giải thích được vai trò của lịch sử và văn hoa đối với sự phát triển du lịch.",
-              "cognitiveLevel": "Understand"
+              "cognitiveLevel": "Understand",
+              "index": 3
             },
             {
               "name": "Nêu được tác động của du lịch với công tác bảo tồn di tích lịch sử, văn hoá.",
-              "cognitiveLevel": "Recognize"
+              "cognitiveLevel": "Recognize",
+              "index": 4
             }
           ]
         }
@@ -181,7 +180,7 @@
             },
             {
               "name": "Liên hệ để thấy được sức sống trường tồn và ý nghĩa, vai trò của những thành tựu văn minh đó đối với việc phát triển của quốc gia Việt Nam hiện nay.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             }
           ]
         },

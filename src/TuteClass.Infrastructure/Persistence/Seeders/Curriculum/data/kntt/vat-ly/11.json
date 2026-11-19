@@ -117,11 +117,11 @@
             },
             {
               "name": "Nêu điều kiện để xảy ra hiện tượng cộng hưởng. Nêu ví dụ về tầm quan trọng của hiện tượng cộng hưởng.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Recognize"
             },
             {
               "name": "Giải thích nguyên nhân dao động tắt dần",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -160,7 +160,7 @@
             },
             {
               "name": "Nếu được các đặc trưng của sóng như: biên độ, chu kì, tần số, bước sóng và năng lượng truyền sóng,…",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             }
           ]
         },
@@ -322,7 +322,7 @@
             },
             {
               "name": "Xác định các đặc điểm của véc tơ cường độ điện trường và đơn vị đo.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Understand"
             },
             {
               "name": "Xác định công thức điện trường của 1 điện tích điểm. Phát biểu được nguyên lí chồng chất điện trường.",
@@ -453,7 +453,7 @@
             },
             {
               "name": "Vẽ phác và thảo luận được về đường đặc trưng I - U của vật dẫn kim loại ở nhiệt độ xác định.",
-              "cognitiveLevel": null
+              "cognitiveLevel": "Apply"
             },
             {
               "name": "Mô tả được sơ lược ảnh hưởng của nhiệt độ lên điện trở của đèn sợi đốt, điện trở nhiệt (thermistor).",
