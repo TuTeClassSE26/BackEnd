@@ -205,8 +205,8 @@ internal static class LearningPathMapping
 
     /// <summary>
     /// "Nối câu" for a practice quiz: each question stem on the left, the right column holds the correct option of every
-    /// question, shuffled. A match (questionId, optionId) is graded as that answer. Only when every question is a
-    /// single-answer MCQ, otherwise the game would not make sense.
+    /// question (or the teacher's short <see cref="QuizQuestion.MatchText"/>), shuffled. A match (questionId, optionId)
+    /// is graded as that answer. Only when every question is a single-answer MCQ, otherwise the game would not make sense.
     /// </summary>
     public static (IReadOnlyList<object>? Left, IReadOnlyList<object>? Right) MatchingFromQuiz(QuizContent content, Guid activityId)
     {
@@ -214,13 +214,23 @@ internal static class LearningPathMapping
         if (questions.Count < 2
             || questions.Any(q => !string.Equals(q.Type, "MCQ", StringComparison.OrdinalIgnoreCase) || q.Options.Count(o => o.IsCorrect) != 1))
             return (null, null);
-        var answers = questions.Select(q => q.Options.First(o => o.IsCorrect)).ToList();
+        var answers = questions
+            .Select(q => (Option: q.Options.First(o => o.IsCorrect), Text: MatchTextOf(q)))
+            .ToList();
         // Two questions with the same answer text would make the pairing ambiguous.
-        if (answers.Select(a => a.Content.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).Count() != answers.Count)
+        if (answers.Select(a => a.Text).Distinct(StringComparer.OrdinalIgnoreCase).Count() != answers.Count)
             return (null, null);
         var seed = activityId.ToString("N");
         return (
             questions.Select(q => (object)new { id = q.Id, text = q.Content }).ToList(),
-            answers.OrderBy(a => LearningContentBuilder.StableHash(seed, a.Id)).Select(a => (object)new { id = a.Id, text = a.Content }).ToList());
+            answers.OrderBy(a => LearningContentBuilder.StableHash(seed, a.Option.Id))
+                .Select(a => (object)new { id = a.Option.Id, text = a.Text })
+                .ToList());
     }
+
+    /// <summary>Right-hand text of a question in the matching game.</summary>
+    public static string MatchTextOf(QuizQuestion question) =>
+        string.IsNullOrWhiteSpace(question.MatchText)
+            ? question.Options.First(o => o.IsCorrect).Content.Trim()
+            : question.MatchText.Trim();
 }

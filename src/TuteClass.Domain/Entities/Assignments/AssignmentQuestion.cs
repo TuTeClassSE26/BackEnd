@@ -32,6 +32,12 @@ public class AssignmentQuestion : SoftDeletableEntity
 
     public bool TagConfirmed { get; set; }
 
+    /// <summary>
+    /// Optional short answer shown in the learning-path matching game (question ↔ answer) when the correct option is
+    /// too long to pair. Set from the learning path; not part of the published assignment snapshot.
+    /// </summary>
+    public string? MatchingText { get; set; }
+
     public int? PublishedQuestionVersion { get; set; }
     public string? PublishedSnapshotHash { get; set; }
     public Guid? PublishedVisualOperationId { get; set; }

@@ -110,6 +110,37 @@ public class LearningPathActivityConfiguration : IEntityTypeConfiguration<Learni
     }
 }
 
+public class LearningKnowledgeCardConfiguration : IEntityTypeConfiguration<LearningKnowledgeCard>
+{
+    public void Configure(EntityTypeBuilder<LearningKnowledgeCard> builder)
+    {
+        builder.ToTable("LearningKnowledgeCards");
+        builder.HasKey(c => c.CardId);
+        builder.Property(c => c.CardId).ValueGeneratedNever();
+
+        builder.Property(c => c.Term).HasMaxLength(300).IsRequired();
+        builder.Property(c => c.Definition).HasMaxLength(600).IsRequired();
+        builder.Property(c => c.MatchText).HasMaxLength(200);
+        builder.Property(c => c.BlankKeyword).HasMaxLength(100);
+        builder.Property(c => c.Example).HasMaxLength(600);
+        builder.Property(c => c.CommonMistake).HasMaxLength(600);
+        builder.Property(c => c.Hint).HasMaxLength(300);
+        builder.Property(c => c.Source).HasMaxLength(20).IsRequired();
+
+        builder.HasIndex(c => new { c.TeacherId, c.KnowledgeNodeId })
+            .HasDatabaseName("IX_LearningKnowledgeCards_TeacherId_KnowledgeNodeId");
+
+        builder.HasOne<TeacherProfile>()
+            .WithMany()
+            .HasForeignKey(c => c.TeacherId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<CurriculumNode>()
+            .WithMany()
+            .HasForeignKey(c => c.KnowledgeNodeId)
+            .OnDelete(DeleteBehavior.Restrict);
+    }
+}
+
 public class LearningFlashcardReviewConfiguration : IEntityTypeConfiguration<LearningFlashcardReview>
 {
     public void Configure(EntityTypeBuilder<LearningFlashcardReview> builder)

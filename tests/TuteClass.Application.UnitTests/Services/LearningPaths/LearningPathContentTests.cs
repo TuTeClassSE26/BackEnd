@@ -37,6 +37,53 @@ public sealed class LearningPathContentTests
         matching.Pairs.Should().OnlyContain(p => p.LeftId != p.RightId);
     }
 
+    private static KnowledgeCardCandidate CardOn(PlannerKnowledge k, string term, string definition, string? match = null, string? keyword = null) =>
+        new(Guid.NewGuid(), k.NodeId, term, definition, match, keyword, null, null, null);
+
+    [Fact]
+    public void Cards_come_first_spread_over_knowledge_and_curriculum_fills_the_rest()
+    {
+        var k = Lesson.Knowledge;
+        var cards = new[]
+        {
+            CardOn(k[0], "Δ", "Δ = b² − 4ac", keyword: "B² − 4AC"),
+            CardOn(k[0], "Nghiệm", "x = (−b ± √Δ) / 2a"),
+            CardOn(k[1], "Tổng hai nghiệm", "x₁ + x₂ = −b/a", match: "−b/a")
+        };
+
+        var deck = LearningContentBuilder.BuildFlashcards(Lesson, 3, cards);
+        deck.Cards.Select(c => c.Front).Should().Equal("Δ", "Tổng hai nghiệm", "Nghiệm");
+        deck.Cards[0].Keyword.Should().Be("b² − 4ac", "the keyword keeps the casing of the definition");
+        LearningContentBuilder.UsesCards(deck).Should().BeTrue();
+
+        // Bigger deck: knowledge without a card ("Nhẩm nghiệm") gets its curriculum card.
+        var big = LearningContentBuilder.BuildFlashcards(Lesson, 10, cards);
+        big.Cards.Should().HaveCount(4);
+        big.Cards.Last().Front.Should().Be("Nhẩm nghiệm");
+        big.Cards.Last().SourceCardId.Should().BeNull();
+
+        var matching = LearningContentBuilder.BuildMatching(Lesson, 6, cards);
+        matching.Pairs.Select(p => (p.Left, p.Right)).Should().Equal(
+            ("Δ", "Δ = b² − 4ac"), ("Tổng hai nghiệm", "−b/a"), ("Nghiệm", "x = (−b ± √Δ) / 2a"));
+        LearningContentBuilder.UsesCards(matching).Should().BeTrue();
+
+        LearningContentBuilder.UsesCards(LearningContentBuilder.BuildFlashcards(Lesson, 3)).Should().BeFalse();
+    }
+
+    [Fact]
+    public void Matching_skips_duplicate_right_texts_and_keyword_must_be_inside_the_definition()
+    {
+        var k = Lesson.Knowledge;
+        var cards = new[] { CardOn(k[0], "A", "same", match: "Cùng"), CardOn(k[1], "B", "same", match: "cùng") };
+        LearningContentBuilder.BuildMatching(Lesson, 6, cards).Pairs.Select(p => p.Right)
+            .Should().OnlyHaveUniqueItems().And.HaveCount(2, "the second card is skipped, the curriculum pair of node 2 fills in");
+
+        LearningContentBuilder.KeywordOf("Δ = b² − 4ac", "4ac").Should().Be("4ac");
+        LearningContentBuilder.KeywordOf("Δ = b² − 4ac", "xyz").Should().BeNull();
+        LearningContentBuilder.KeywordOf("abc", "abc").Should().BeNull("nothing would be left around the blank");
+        LearningContentBuilder.KeywordOf("abc", "  ").Should().BeNull();
+    }
+
     [Fact]
     public void Picker_prefers_exact_unseen_then_falls_back_and_counts_missing()
     {

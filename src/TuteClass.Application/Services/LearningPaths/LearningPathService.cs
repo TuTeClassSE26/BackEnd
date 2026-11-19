@@ -145,6 +145,7 @@ public sealed partial class LearningPathService(
         var knowledgeIds = lessons.SelectMany(l => l.Knowledge).Select(k => k.NodeId).Distinct().ToList();
         var candidates = await learningPathRepository.GetBankQuestionCandidatesAsync(
             teacherId, knowledgeIds, studentId, cancellationToken);
+        var cards = await learningPathRepository.GetApprovedKnowledgeCardsAsync(teacherId, knowledgeIds, cancellationToken);
 
         var pathId = Guid.NewGuid();
         var path = new LearningPath
@@ -187,7 +188,7 @@ public sealed partial class LearningPathService(
             CreatedByUserId = currentUser.UserId
         };
 
-        var context = new PlanningContext(lessons, candidates, new HashSet<Guid>(), path.LearningPathId.ToString("N"));
+        var context = new PlanningContext(lessons, candidates, new HashSet<Guid>(), path.LearningPathId.ToString("N"), cards);
         BuildTree(path, plan, context);
         await learningPathRepository.AddAsync(path, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -209,46 +210,6 @@ public sealed partial class LearningPathService(
     public async Task<LearningPathDetailDto> GetForTeacherAsync(Guid learningPathId, CancellationToken cancellationToken = default)
     {
         var path = await LoadForTeacherAsync(learningPathId, cancellationToken);
-        return LearningPathMapping.ToDetail(path, forStudent: false);
-    }
-
-    public async Task<LearningPathDetailDto> PublishAsync(Guid learningPathId, CancellationToken cancellationToken = default)
-    {
-        var path = await LoadForTeacherAsync(learningPathId, cancellationToken);
-        if (path.Status != LearningPathStatuses.Draft)
-            throw new BadRequestException("Chỉ công bố được lộ trình nháp.");
-        var blockers = PublishBlockers(path);
-        if (blockers.Count > 0)
-            throw new BadRequestException(
-                "Chưa công bố được vì " + string.Join("; ", blockers.Take(5))
-                + (blockers.Count > 5 ? $" và {blockers.Count - 5} nhiệm vụ khác" : string.Empty)
-                + ". Bổ sung câu từ kho đề, nhờ AI sinh bù hoặc giảm số câu của nhiệm vụ.");
-
-        var now = DateTime.UtcNow;
-        if (DropEmptyPractice(path, now) > 0)
-            LearningPathAdaptation.Renumber(path);
-        if (LearningProgressEngine.OrderedActivities(path).Count == 0)
-            throw new BadRequestException("Lộ trình chưa có hoạt động nào.");
-
-        path.Status = LearningPathStatuses.Published;
-        path.PublishedAt = now;
-        path.UpdatedAt = now;
-        LearningProgressEngine.Refresh(path, now);
-
-        var studentUserId = await GetStudentUserIdAsync(path, cancellationToken);
-        if (studentUserId is Guid userId)
-        {
-            await NotifyAsync(
-                NotificationEventTypes.LearningPathPublished,
-                $"learning_path.published:{path.LearningPathId:D}",
-                "Lộ trình học mới",
-                $"Thầy/cô đã tạo lộ trình \"{path.Title}\" cho em, bắt đầu từ {path.StartDate:dd/MM/yyyy}.",
-                path,
-                [userId],
-                cancellationToken);
-        }
-
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
@@ -348,10 +309,14 @@ public sealed partial class LearningPathService(
         IReadOnlyList<PlannerLesson> lessons,
         IReadOnlyList<BankQuestionCandidate> candidates,
         HashSet<Guid> used,
-        string seed)
+        string seed,
+        IReadOnlyList<KnowledgeCardCandidate>? cards = null)
     {
         public IReadOnlyDictionary<Guid, PlannerLesson> Lessons { get; } = lessons.ToDictionary(l => l.LessonNodeId);
         public IReadOnlyList<BankQuestionCandidate> Candidates { get; } = candidates;
+
+        /// <summary>The teacher's approved knowledge cards on the path's lessons.</summary>
+        public IReadOnlyList<KnowledgeCardCandidate> Cards { get; } = cards ?? [];
         public HashSet<Guid> Used { get; set; } = used;
         public string Seed { get; } = seed;
 
@@ -447,14 +412,16 @@ public sealed partial class LearningPathService(
         {
             case LearningActivityKinds.Flashcard:
             {
-                var content = LearningContentBuilder.BuildFlashcards(lesson, planned.ItemCount);
-                return (LearningContentJson.Serialize(content), LearningContentSources.Curriculum,
+                var content = LearningContentBuilder.BuildFlashcards(lesson, planned.ItemCount, context.Cards);
+                return (LearningContentJson.Serialize(content),
+                    LearningContentBuilder.UsesCards(content) ? LearningContentSources.KnowledgeCard : LearningContentSources.Curriculum,
                     Math.Max(0, planned.ItemCount - content.Cards.Count));
             }
             case LearningActivityKinds.Matching:
             {
-                var content = LearningContentBuilder.BuildMatching(lesson, planned.ItemCount);
-                return (LearningContentJson.Serialize(content), LearningContentSources.Curriculum,
+                var content = LearningContentBuilder.BuildMatching(lesson, planned.ItemCount, context.Cards);
+                return (LearningContentJson.Serialize(content),
+                    LearningContentBuilder.UsesCards(content) ? LearningContentSources.KnowledgeCard : LearningContentSources.Curriculum,
                     Math.Max(0, planned.ItemCount - content.Pairs.Count));
             }
             default:
@@ -486,7 +453,8 @@ public sealed partial class LearningPathService(
         var knowledgeIds = lessons.SelectMany(l => l.Knowledge).Select(k => k.NodeId).Distinct().ToList();
         var candidates = await learningPathRepository.GetBankQuestionCandidatesAsync(
             path.TeacherId, knowledgeIds, path.StudentId, cancellationToken);
-        return new PlanningContext(lessons, candidates, UsedQuestionIds(path), path.LearningPathId.ToString("N"));
+        var cards = await learningPathRepository.GetApprovedKnowledgeCardsAsync(path.TeacherId, knowledgeIds, cancellationToken);
+        return new PlanningContext(lessons, candidates, UsedQuestionIds(path), path.LearningPathId.ToString("N"), cards);
     }
 
     /// <summary>Resolves chapters / lessons / knowledge ids to lessons with their knowledge children, in curriculum order.</summary>

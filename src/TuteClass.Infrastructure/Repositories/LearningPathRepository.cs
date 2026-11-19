@@ -119,6 +119,7 @@ public sealed class LearningPathRepository(ApplicationDbContext context) : ILear
                 Level = q.CognitiveLevel!.Value,
                 q.QuestionType,
                 q.Content,
+                q.MatchingText,
                 Options = q.Options
                     .Where(o => !o.IsDeleted)
                     .OrderBy(o => o.OrderIndex)
@@ -143,9 +144,56 @@ public sealed class LearningPathRepository(ApplicationDbContext context) : ILear
                 r.QuestionType,
                 r.Content,
                 r.Options.Select(o => new QuizOption(o.OptionId, o.Content, o.IsCorrect)).ToList(),
-                seen.Contains(r.QuestionId)))
+                seen.Contains(r.QuestionId),
+                r.MatchingText))
             .ToList();
     }
+
+    public Task<AssignmentQuestion?> GetTeacherBankQuestionAsync(
+        Guid teacherId, Guid questionId, CancellationToken cancellationToken = default) =>
+        context.AssignmentQuestions
+            .FirstOrDefaultAsync(q => q.QuestionId == questionId
+                                      && !q.Assignment.IsDeleted
+                                      && q.Assignment.CreatedByTeacherId == teacherId, cancellationToken);
+
+    // ── Knowledge cards ─────────────────────────────────────────────────────
+
+    public async Task<IReadOnlyList<KnowledgeCardCandidate>> GetApprovedKnowledgeCardsAsync(
+        Guid teacherId, IReadOnlyCollection<Guid> knowledgeNodeIds, CancellationToken cancellationToken = default)
+    {
+        if (knowledgeNodeIds.Count == 0)
+            return [];
+        var ids = knowledgeNodeIds.ToList();
+        return await context.LearningKnowledgeCards
+            .AsNoTracking()
+            .Where(c => c.TeacherId == teacherId && c.IsApproved && ids.Contains(c.KnowledgeNodeId))
+            .OrderBy(c => c.CreatedAt)
+            .ThenBy(c => c.CardId)
+            .Select(c => new KnowledgeCardCandidate(
+                c.CardId, c.KnowledgeNodeId, c.Term, c.Definition, c.MatchText, c.BlankKeyword,
+                c.Example, c.CommonMistake, c.Hint))
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<LearningKnowledgeCard>> ListKnowledgeCardsAsync(
+        Guid teacherId, IReadOnlyCollection<Guid> knowledgeNodeIds, CancellationToken cancellationToken = default)
+    {
+        if (knowledgeNodeIds.Count == 0)
+            return [];
+        var ids = knowledgeNodeIds.ToList();
+        return await context.LearningKnowledgeCards
+            .AsNoTracking()
+            .Where(c => c.TeacherId == teacherId && ids.Contains(c.KnowledgeNodeId))
+            .OrderBy(c => c.CreatedAt)
+            .ThenBy(c => c.CardId)
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<LearningKnowledgeCard?> GetKnowledgeCardAsync(Guid cardId, CancellationToken cancellationToken = default) =>
+        context.LearningKnowledgeCards.FirstOrDefaultAsync(c => c.CardId == cardId, cancellationToken);
+
+    public Task AddKnowledgeCardsAsync(IEnumerable<LearningKnowledgeCard> cards, CancellationToken cancellationToken = default) =>
+        context.LearningKnowledgeCards.AddRangeAsync(cards, cancellationToken);
 
     private static IQueryable<LearningPath> WithTree(IQueryable<LearningPath> query) =>
         query

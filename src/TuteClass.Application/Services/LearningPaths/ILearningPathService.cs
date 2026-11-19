@@ -59,7 +59,21 @@ public interface ILearningPathService
     Task<LearningPathDetailDto> SetFlashcardsAsync(
         Guid activityId, IReadOnlyList<FlashcardInput> cards, CancellationToken cancellationToken = default);
 
-    Task<LearningPathDetailDto> PublishAsync(Guid learningPathId, CancellationToken cancellationToken = default);
+    /// <summary>
+    /// Fills what is missing (knowledge cards → bank → AI, best effort), drops activities that are still empty and
+    /// publishes. Never refuses because of missing questions: the result lists what went out short.
+    /// </summary>
+    Task<LearningPathPublishResultDto> PublishAsync(Guid learningPathId, CancellationToken cancellationToken = default);
+
+    /// <summary>Rebuilds untouched flashcard / matching activities from the teacher's approved knowledge cards.</summary>
+    Task<KnowledgeCardRefreshResultDto> RefreshCardsAsync(Guid learningPathId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Short answer of a quiz question in the matching game. Saved in the activity and, for bank questions, on the bank
+    /// question so later paths reuse it. Null / empty clears it.
+    /// </summary>
+    Task<LearningPathDetailDto> SetQuestionMatchTextAsync(
+        Guid activityId, Guid questionId, string? matchText, CancellationToken cancellationToken = default);
 
     Task<LearningPathDetailDto> ArchiveAsync(Guid learningPathId, CancellationToken cancellationToken = default);
 
