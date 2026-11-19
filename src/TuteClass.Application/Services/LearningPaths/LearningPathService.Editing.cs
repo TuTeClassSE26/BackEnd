@@ -155,6 +155,56 @@ public sealed partial class LearningPathService
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
+    public const int MaxMatchTextLength = 200;
+
+    public async Task<LearningPathDetailDto> SetQuestionMatchTextAsync(
+        Guid activityId, Guid questionId, string? matchText, CancellationToken cancellationToken = default)
+    {
+        var (path, activity) = await LoadEditableActivityAsync(activityId, cancellationToken);
+        if (!LearningActivityKinds.UsesQuestions(activity.Kind))
+            throw new BadRequestException("Hoạt động này không có câu hỏi.");
+        var content = LearningContentJson.Deserialize<QuizContent>(activity.ContentJson) ?? new QuizContent([]);
+        var question = content.Questions.FirstOrDefault(q => q.Id == questionId)
+                       ?? throw new BadRequestException("Câu hỏi không thuộc hoạt động này.");
+        if (!string.Equals(question.Type, "MCQ", StringComparison.OrdinalIgnoreCase) || question.Options.Count(o => o.IsCorrect) != 1)
+            throw new BadRequestException("Chỉ câu trắc nghiệm một đáp án đúng mới có đáp án ngắn để nối.");
+        var text = string.IsNullOrWhiteSpace(matchText) ? null : matchText.Trim();
+        if (text is { Length: > MaxMatchTextLength })
+            throw new BadRequestException($"Đáp án ngắn tối đa {MaxMatchTextLength} ký tự.");
+
+        // Same bank question elsewhere in the path (e.g. reused by the final test) gets the same text.
+        var fromBank = question.Source != LearningContentSources.Ai;
+        foreach (var other in LearningProgressEngine.OrderedActivities(path)
+                     .Where(a => LearningActivityKinds.UsesQuestions(a.Kind) && (a.ActivityId == activity.ActivityId || IsUntouched(a))))
+        {
+            var otherContent = LearningContentJson.Deserialize<QuizContent>(other.ContentJson) ?? new QuizContent([]);
+            var changed = false;
+            var next = otherContent.Questions.Select(q =>
+            {
+                var same = q.Id == question.Id || (fromBank && q.Source != LearningContentSources.Ai && q.SourceQuestionId == question.SourceQuestionId);
+                if (!same || q.MatchText == text)
+                    return q;
+                changed = true;
+                return q with { MatchText = text };
+            }).ToList();
+            if (!changed)
+                continue;
+            other.ContentJson = LearningContentJson.Serialize(new QuizContent(next));
+            Touch(path, other);
+        }
+
+        if (fromBank)
+        {
+            var bankQuestion = await learningPathRepository.GetTeacherBankQuestionAsync(path.TeacherId, question.SourceQuestionId, cancellationToken);
+            // Only this column: the assignment's own content, version and snapshot stay as published.
+            if (bankQuestion is not null)
+                bankQuestion.MatchingText = text;
+        }
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return LearningPathMapping.ToDetail(path, forStudent: false);
+    }
+
     private async Task<(LearningPath Path, LearningPathActivity Activity)> LoadEditableActivityAsync(
         Guid activityId, CancellationToken cancellationToken)
     {

@@ -222,6 +222,70 @@ public sealed record BankFillResultDto(
     int StillMissing,
     LearningPathDetailDto Path);
 
+// ── Publish ─────────────────────────────────────────────────────────────────
+
+/// <summary>What publishing did on top of going live.</summary>
+/// <param name="CardActivitiesRefreshed">Flashcard / matching activities rebuilt from approved knowledge cards.</param>
+/// <param name="QuestionsFromBank">Missing question slots filled from the bank.</param>
+/// <param name="QuestionsFromAi">Missing question slots filled by the verified AI pipeline.</param>
+/// <param name="AiNote">Why AI could not (fully) fill the gaps, when that happened.</param>
+/// <param name="Warnings">Activities that went out with fewer questions than planned.</param>
+/// <param name="DroppedActivities">Titles of activities removed because they had no content at all.</param>
+public sealed record LearningPathPublishResultDto(
+    LearningPathDetailDto Path,
+    int CardActivitiesRefreshed,
+    int QuestionsFromBank,
+    int QuestionsFromAi,
+    string? AiNote,
+    IReadOnlyList<string> Warnings,
+    IReadOnlyList<string> DroppedActivities);
+
+public sealed record KnowledgeCardRefreshResultDto(int ActivitiesUpdated, LearningPathDetailDto Path);
+
+// ── Knowledge cards ─────────────────────────────────────────────────────────
+
+/// <summary>Create / update a knowledge card. Null optional texts are cleared.</summary>
+public sealed record KnowledgeCardInput(
+    Guid KnowledgeNodeId,
+    string Term,
+    string Definition,
+    string? MatchText,
+    string? BlankKeyword,
+    string? Example,
+    string? CommonMistake,
+    string? Hint,
+    bool IsApproved);
+
+public sealed record KnowledgeCardDto(
+    Guid CardId,
+    Guid KnowledgeNodeId,
+    string Term,
+    string Definition,
+    string? MatchText,
+    string? BlankKeyword,
+    string? Example,
+    string? CommonMistake,
+    string? Hint,
+    string Source,
+    bool IsApproved,
+    DateTime CreatedAt,
+    DateTime? UpdatedAt);
+
+public sealed record KnowledgeCardNodeDto(
+    Guid KnowledgeNodeId,
+    string Name,
+    string? Requirement,
+    IReadOnlyList<KnowledgeCardDto> Cards);
+
+/// <summary>Every knowledge node of a lesson with the teacher's cards on it.</summary>
+public sealed record KnowledgeCardLessonDto(
+    Guid LessonNodeId,
+    string LessonName,
+    string? ChapterName,
+    IReadOnlyList<KnowledgeCardNodeDto> Knowledge);
+
+public sealed record KnowledgeCardDraftResultDto(int Created, KnowledgeCardLessonDto Lesson);
+
 // ── Report ──────────────────────────────────────────────────────────────────
 
 public sealed record StageImprovementDto(

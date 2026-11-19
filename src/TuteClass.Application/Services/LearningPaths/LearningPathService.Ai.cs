@@ -19,6 +19,10 @@ public sealed partial class LearningPathService
     private const int MaxHintQuestionsPerCall = 60;
     private const int MaxGeneratedQuestionsPerCall = 40;
 
+    // AI-Services LearningPathQuestionRequest: slots ≤ 20, targets per slot ≤ 20 (app/schemas/learning_paths.py).
+    private const int MaxAiSlotsPerCall = 20;
+    private const int MaxAiTargetsPerSlot = 20;
+
     /// <summary>Bills one AI call of a learning path to the path's teacher.</summary>
     private Task<T> ChargeAiAsync<T>(Guid teacherId, string feature, int units,
         Func<CancellationToken, Task<T>> call, CancellationToken cancellationToken)
@@ -143,26 +147,60 @@ public sealed partial class LearningPathService
         Guid learningPathId, CancellationToken cancellationToken = default)
     {
         var (path, client, subject, gradeLevel) = await PrepareAiAsync(learningPathId, cancellationToken);
-        if (!ClassGradeLevels.TryParse(gradeLevel, out var grade) || grade is < ClassGradeLevel.Grade1 or > ClassGradeLevel.Grade12)
+        if (AiGrade(gradeLevel) is not int grade)
             throw new BadRequestException("Chỉ sinh câu hỏi bằng AI cho lớp từ khối 1 đến 12.");
         var context = await LoadPlanningContextAsync(path, cancellationToken);
 
+        var (updated, added, rejected) = await TopUpQuestionsWithAiAsync(path, context, client, subject, grade, cancellationToken);
+        if (updated > 0)
+            path.AiEnriched = true;
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        logger.LogInformation(
+            "Learning path AI questions: PathId={PathId}, Added={Added}, Rejected={Rejected}", path.LearningPathId, added, rejected);
+        return new LearningPathAiFillResultDto(updated, added, rejected, LearningPathMapping.ToDetail(path, forStudent: false));
+    }
+
+    /// <summary>Grade 1–12 as a number for the question pipeline; null for other grade levels (University, Other…).</summary>
+    private static int? AiGrade(string gradeLevel) =>
+        ClassGradeLevels.TryParse(gradeLevel, out var grade) && grade is >= ClassGradeLevel.Grade1 and <= ClassGradeLevel.Grade12
+            ? (int)grade
+            : null;
+
+    /// <summary>
+    /// One call to the verified question pipeline for the missing slots of untouched question activities (in path order,
+    /// at most <see cref="MaxGeneratedQuestionsPerCall"/> questions and <see cref="MaxAiSlotsPerCall"/> slots — the
+    /// AI-Services limits). Changes the tracked activities, does not save. Returns (activities updated, added, rejected).
+    /// Activities in <paramref name="attempted"/> are skipped and the ones sent are added to it, so repeated calls move on
+    /// to the next activities instead of asking again for the same ones.
+    /// </summary>
+    private async Task<(int Updated, int Added, int Rejected)> TopUpQuestionsWithAiAsync(
+        LearningPath path, PlanningContext context, Common.Interfaces.ILearningPathAiClient client, string subject, int grade,
+        CancellationToken cancellationToken, ISet<Guid>? attempted = null)
+    {
         var slots = new List<LearningPathAiQuestionSlot>();
         var slotTargets = new Dictionary<string, (LearningPathActivity Activity, CognitiveLevel Level, HashSet<Guid> Nodes)>();
         var budget = MaxGeneratedQuestionsPerCall;
         foreach (var activity in LearningProgressEngine.OrderedActivities(path)
-                     .Where(a => LearningActivityKinds.UsesQuestions(a.Kind) && a.MissingItemCount > 0 && IsUntouched(a)))
+                     .Where(a => LearningActivityKinds.UsesQuestions(a.Kind) && a.MissingItemCount > 0 && IsUntouched(a)
+                                 && attempted?.Contains(a.ActivityId) != true))
         {
+            if (budget <= 0 || slots.Count >= MaxAiSlotsPerCall)
+                break;
             var stage = StageOf(path, activity);
             var lesson = stage.CurriculumNodeId is Guid id && context.Lessons.TryGetValue(id, out var l) ? l : context.AllKnowledge;
             if (lesson.Knowledge.Count == 0)
                 continue;
             var content = LearningContentJson.Deserialize<QuizContent>(activity.ContentJson) ?? new QuizContent([]);
+            var whole = true;
             foreach (var (level, count) in LearningPathAdaptation.MissingByLevel(activity, stage.Strategy, content))
             {
-                var take = Math.Min(count, budget);
-                if (take <= 0)
+                var take = Math.Min(Math.Min(count, budget), MaxAiTargetsPerSlot);
+                if (take <= 0 || slots.Count >= MaxAiSlotsPerCall)
+                {
+                    whole = false;
                     break;
+                }
+                whole &= take == count;
                 budget -= take;
                 // Spread over the knowledge nodes that have the fewest questions in this activity.
                 var perNode = content.Questions.Where(q => q.KnowledgeNodeId.HasValue)
@@ -176,12 +214,16 @@ public sealed partial class LearningPathService
                 slotTargets[key] = (activity, level, lesson.Knowledge.Select(k => k.NodeId).ToHashSet());
                 slots.Add(new LearningPathAiQuestionSlot(key, lesson.Name, lesson.ChapterName, level.ToString(), targets));
             }
+
+            // Asked for everything it lacks: a later call should not ask for it again.
+            if (whole)
+                attempted?.Add(activity.ActivityId);
         }
 
         if (slots.Count == 0)
-            return new LearningPathAiFillResultDto(0, 0, 0, LearningPathMapping.ToDetail(path, forStudent: false));
+            return (0, 0, 0);
 
-        var questionRequest = new LearningPathAiQuestionRequest(subject, (int)grade, slots);
+        var questionRequest = new LearningPathAiQuestionRequest(subject, grade, slots);
         var response = await ChargeAiAsync(path.TeacherId, TuteClass.Application.Services.AiCredits.AiFeatures.LearningPathQuestions,
             slots.Sum(slot => slot.Targets.Count), ct => client.GenerateQuestionsAsync(questionRequest, ct), cancellationToken);
         var added = 0;
@@ -227,12 +269,7 @@ public sealed partial class LearningPathService
             touched.Add(activity);
         }
 
-        if (touched.Count > 0)
-            path.AiEnriched = true;
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-        logger.LogInformation(
-            "Learning path AI questions: PathId={PathId}, Added={Added}, Rejected={Rejected}", path.LearningPathId, added, rejected);
-        return new LearningPathAiFillResultDto(touched.Count, added, rejected, LearningPathMapping.ToDetail(path, forStudent: false));
+        return (touched.Count, added, rejected);
     }
 
     /// <summary>Guardrail for one generated MCQ; null when it must be rejected.</summary>
@@ -350,7 +387,7 @@ public sealed partial class LearningPathService
 
             foreach (var activity in stage.Sessions.Where(s => !s.IsDeleted).SelectMany(s => s.Activities)
                          .Where(a => !a.IsDeleted && a.Kind == LearningActivityKinds.Flashcard && IsUntouched(a)
-                                     && a.ContentSource != LearningContentSources.Teacher))
+                                     && a.ContentSource is not (LearningContentSources.Teacher or LearningContentSources.KnowledgeCard)))
             {
                 var take = cards.Take(activity.RequestedItemCount).ToList();
                 activity.ContentJson = LearningContentJson.Serialize(new FlashcardContent(take));

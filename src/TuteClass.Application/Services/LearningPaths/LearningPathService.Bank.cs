@@ -216,41 +216,4 @@ public sealed partial class LearningPathService
         var stage = StageOf(path, activity);
         return stage.CurriculumNodeId is Guid id && context.Lessons.TryGetValue(id, out var lesson) ? lesson : context.AllKnowledge;
     }
-
-    /// <summary>
-    /// What stops a path from going to the student: tests (pre-test, checkpoints, final test) must be complete and every
-    /// question activity needs at least one question, otherwise the student "passes" an empty test and the report has
-    /// nothing to compare.
-    /// </summary>
-    public static IReadOnlyList<string> PublishBlockers(LearningPath path) =>
-        LearningProgressEngine.OrderedActivities(path)
-            .Where(a => LearningActivityKinds.UsesQuestions(a.Kind))
-            .Select(a => (Activity: a, Count: LearningContentJson.Deserialize<QuizContent>(a.ContentJson)?.Questions.Count ?? 0))
-            .Where(x => x.Count == 0 || (x.Activity.Kind != LearningActivityKinds.Quiz && x.Activity.MissingItemCount > 0))
-            .Select(x => x.Count == 0
-                ? $"\"{x.Activity.Title}\" chưa có câu hỏi"
-                : $"\"{x.Activity.Title}\" còn thiếu {x.Activity.MissingItemCount} câu")
-            .ToList();
-
-    /// <summary>Practice activities with nothing in them (no knowledge to build cards/pairs from) are dropped on publish.</summary>
-    private static int DropEmptyPractice(LearningPath path, DateTime nowUtc)
-    {
-        var dropped = 0;
-        foreach (var activity in LearningProgressEngine.OrderedActivities(path))
-        {
-            var empty = activity.Kind switch
-            {
-                LearningActivityKinds.Flashcard => (LearningContentJson.Deserialize<FlashcardContent>(activity.ContentJson)?.Cards.Count ?? 0) == 0,
-                LearningActivityKinds.Matching => (LearningContentJson.Deserialize<MatchingContent>(activity.ContentJson)?.Pairs.Count ?? 0) == 0,
-                _ => false
-            };
-            if (!empty)
-                continue;
-            activity.IsDeleted = true;
-            activity.DeletedAt = nowUtc;
-            dropped++;
-        }
-
-        return dropped;
-    }
 }

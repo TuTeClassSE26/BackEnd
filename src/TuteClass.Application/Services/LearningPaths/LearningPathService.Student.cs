@@ -46,6 +46,7 @@ public sealed partial class LearningPathService
 
         var grade = LearningActivityGrader.Grade(activity.Kind, activity.ContentJson, submission);
         var now = DateTime.UtcNow;
+        var existingIds = TreeIds(path);
         LearningProgressEngine.RecordAttempt(path, activity, grade.ScorePercent, LearningContentJson.Serialize(grade), now);
         path.UpdatedAt = now;
 
@@ -62,6 +63,11 @@ public sealed partial class LearningPathService
 
         if (changes.Count > 0)
         {
+            // A rebuilt lesson or a remedial session may find no unused bank question (each question is used once per
+            // path): such activities cannot be taken, so they go, like at publish time, instead of blocking the student.
+            var dropped = DropEmptyActivities(path, now, existingIds);
+            if (dropped.Count > 0)
+                changes.Add($"Bỏ qua {dropped.Count} nhiệm vụ mới vì kho chưa còn câu hỏi phù hợp.");
             LearningPathAdaptation.Renumber(path);
             LearningProgressEngine.Refresh(path, now);
         }
