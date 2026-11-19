@@ -38,6 +38,11 @@ public sealed record BatchClassAiGradingResultDto(
 {
     [System.Text.Json.Serialization.JsonIgnore]
     public Guid TrackingJobId { get; init; }
+
+    /// <summary>Essay questions skipped because they have no rubric (teacher must grade manually).</summary>
+    public int SkippedQuestionCount { get; init; }
+
+    public string? WarningMessage { get; init; }
 }
 
 public sealed record TeacherAssignmentGradingDto(
@@ -59,7 +64,8 @@ public sealed record TeacherGradingQuestionDto(
     string Content,
     decimal Score,
     IReadOnlyList<TeacherGradingOptionDto> Options,
-    string? CorrectOptionLabel);
+    string? CorrectOptionLabel,
+    bool HasRubric = true);
 
 public sealed record TeacherGradingOptionDto(
     Guid OptionId,

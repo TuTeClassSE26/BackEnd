@@ -45,6 +45,14 @@ public sealed class EssayRubricInputTests
         Assert.Throws<ServiceUnavailableException>(() => EssayRubricInput.Build(json, Guid.NewGuid(), Guid.NewGuid()));
 
     [Fact]
+    public void BlankRubricSkeleton_TreatedAsMissing()
+    {
+        var payload = EssayRubricInput.Build("""{"rubricId":"","steps":[],"methods":[]}""", Guid.NewGuid(), Guid.NewGuid());
+        Assert.Null(payload.ReferenceMethod);
+        Assert.Null(payload.Rubric);
+    }
+
+    [Fact]
     public void MissingRubric_AllowsAiFallback()
     {
         var payload = EssayRubricInput.Build(null, Guid.NewGuid(), Guid.NewGuid());

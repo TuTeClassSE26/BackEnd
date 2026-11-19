@@ -27,6 +27,9 @@ public static class EssayRubricInput
             var checkpoints = Find(root, "checkpoints") as JsonArray;
             if (checkpoints is { Count: > 0 }) return new(root.ToJsonString(), root.DeepClone());
             var steps = Find(root, "steps") as JsonArray;
+            // Blank skeleton saved by the editor (steps/checkpoints present but empty) means
+            // "no rubric yet", same as null, so AI grading proceeds without a reference method.
+            if (steps is { Count: 0 } && checkpoints is null or { Count: 0 }) return new(null, null);
             if (steps is not { Count: > 0 }) throw new JsonException("Rubric has no grading steps.");
             var reference = new JsonObject { ["checkpoints"] = MapSteps(steps) };
             return new(root.ToJsonString(), reference);

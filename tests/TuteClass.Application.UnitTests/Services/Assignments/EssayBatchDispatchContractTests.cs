@@ -23,8 +23,8 @@ public sealed class EssayBatchDispatchContractTests
         var teacher = new TeacherProfile();
         var classroom = new ClassEntity { TeacherId = teacher.TeacherId };
         var assignment = new Assignment { ClassId = classroom.ClassId };
-        assignment.Questions.Add(new AssignmentQuestion { QuestionType = "ESSAY", Content = "First", Score = 5m });
-        assignment.Questions.Add(new AssignmentQuestion { QuestionType = "ESSAY", Content = "Second", Score = 5m });
+        assignment.Questions.Add(new AssignmentQuestion { Rubric = """{"steps":[{"stepNumber":1,"description":"d","maxScore":5}]}""", QuestionType = "ESSAY", Content = "First", Score = 5m });
+        assignment.Questions.Add(new AssignmentQuestion { Rubric = """{"steps":[{"stepNumber":1,"description":"d","maxScore":5}]}""", QuestionType = "ESSAY", Content = "Second", Score = 5m });
         var attempts = new[] { AttemptStatuses.Submitted, AttemptStatuses.Graded, AttemptStatuses.InProgress }
             .Select(status => new AssignmentAttempt { AssignmentId = assignment.AssignmentId, Status = status }).ToList();
         foreach (var attempt in attempts.Take(2))
@@ -88,5 +88,38 @@ public sealed class EssayBatchDispatchContractTests
         Assert.True(submissionIds.SetEquals(attempts.Take(2).Select(a => a.AttemptId)));
         Assert.Equal(2, EssayBatchJobTracker.Get(result.TrackingJobId)!.TotalCount);
         work.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Batch_SkipsQuestionsWithoutRubric_WithWarning_AndNoAiOrError()
+    {
+        var userId = Guid.NewGuid();
+        var teacher = new TeacherProfile();
+        var classroom = new ClassEntity { TeacherId = teacher.TeacherId };
+        var assignment = new Assignment { ClassId = classroom.ClassId };
+        assignment.Questions.Add(new AssignmentQuestion { QuestionType = "ESSAY", Content = "NoRubric", Score = 5m });
+        var attempt = new AssignmentAttempt { AssignmentId = assignment.AssignmentId, Status = AttemptStatuses.Submitted };
+        var current = new Mock<ICurrentUser>();
+        current.SetupGet(x => x.IsAuthenticated).Returns(true);
+        current.SetupGet(x => x.UserId).Returns(userId);
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>())).ReturnsAsync(teacher);
+        var classes = new Mock<IClassRepository>();
+        classes.Setup(x => x.GetByIdAsync(classroom.ClassId, It.IsAny<CancellationToken>())).ReturnsAsync(classroom);
+        var assignments = new Mock<IAssignmentRepository>();
+        assignments.Setup(x => x.GetAssignmentByIdAsync(assignment.AssignmentId, true, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+        assignments.Setup(x => x.GetAttemptsByAssignmentIdAsync(assignment.AssignmentId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new[] { attempt });
+        var outbox = new Mock<IOutboxRepository>(MockBehavior.Strict);
+        var service = AssignmentServiceFactory.Create(current.Object, users.Object, assignments.Object,
+            classRepository: classes.Object, outboxRepository: outbox.Object,
+            essayGradingAiClient: Mock.Of<IEssayGradingAiClient>(MockBehavior.Strict));
+
+        var result = await service.BatchGradeClassWithAiAsync(assignment.AssignmentId);
+
+        Assert.Equal(0, result.TotalSubmissionsQueued);
+        Assert.Equal(1, result.SkippedQuestionCount);
+        Assert.False(string.IsNullOrWhiteSpace(result.WarningMessage));
     }
 }
