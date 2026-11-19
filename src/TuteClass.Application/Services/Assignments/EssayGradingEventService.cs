@@ -284,8 +284,12 @@ public sealed class EssayGradingEventService(
                                     var rubricDto = BuildRubricDto(item, evt.AssignmentId.Value, qid, question.Score);
                                     if (!string.IsNullOrWhiteSpace(question.Rubric))
                                     {
-                                        var previous = JsonSerializer.Deserialize<RubricDto>(question.Rubric, JsonOptions);
-                                        if (previous is not null) rubricDto = rubricDto with { RubricId = previous.RubricId };
+                                        RubricDto? previous = null;
+                                        try { previous = JsonSerializer.Deserialize<RubricDto>(question.Rubric, JsonOptions); }
+                                        catch (JsonException) { /* malformed skeleton (e.g. empty rubricId): treat as no previous rubric */ }
+                                        // A blank editor skeleton has no real id; keep the freshly generated one.
+                                        if (previous is { RubricId: var previousId } && previousId != Guid.Empty)
+                                            rubricDto = rubricDto with { RubricId = previousId };
                                     }
                                     question.Rubric = JsonSerializer.Serialize(rubricDto, JsonOptions);
                                 }

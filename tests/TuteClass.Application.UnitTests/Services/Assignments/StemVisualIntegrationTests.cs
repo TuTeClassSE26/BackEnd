@@ -74,6 +74,20 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
         QuestionId = op.QuestionId, Content = Mcq().GetProperty("stem").GetString()!, QuestionType = "MCQ",
         Options = [new() { Content = "3", IsCorrect = false, OrderIndex = 1 }, new() { Content = "4", IsCorrect = true, OrderIndex = 2 }]
     }] };
+    private async Task<(Guid QuestionId, string SnapshotHash)> GenerateNeedsReview()
+    {
+        var question = JsonSerializer.SerializeToElement(new
+        {
+            sequence = 8, questionType = "mcq", stem = "Cho tam giác vuông. Tính cạnh?", score = 1,
+            verificationStatus = "needs_review", rejectReasons = new[] { "needs_review" },
+            choices = new[] { new { label = "A", content = "3" }, new { label = "B", content = "4" } },
+            correctLabels = new[] { "B" }, modelAnswer = "A", solution = "Cạnh bằng 4."
+        });
+        await service.PrepareGenerationAsync(job, [question], default); await db.SaveChangesAsync();
+        var identity = await db.Set<ReviewQuestionIdentity>().SingleAsync();
+        var revision = await db.Set<ReviewQuestionRevision>().SingleAsync(x => x.QuestionId == identity.QuestionId && x.QuestionVersion == 1);
+        return (identity.QuestionId, revision.SnapshotHash);
+    }
     private async Task<VisualOperation> Generate()
     {
         await service.PrepareGenerationAsync(job, [Mcq()], default); await db.SaveChangesAsync();
@@ -308,6 +322,35 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
         await Assert.ThrowsAsync<ConflictException>(() => Send("failed", CopyBinding<VisualFailedEvent>(Binding(op)) with { FailedStage = "G9", ErrorCode = "BAD", Attempt = 1 }));
     }
 
+    // MCQ choices without any correct answer: an incomplete question that must be confirmed by the teacher.
+    private static readonly object[] NoCorrectChoices =
+    [
+        new { label = "A", content = "Đáp án A", isCorrect = false },
+        new { label = "B", content = "Đáp án B", isCorrect = false },
+    ];
+
+    [Fact]
+    public async Task CompleteEdit_IsAutoAttestedAndStaysPublishable()
+    {
+        var op = await Generate();
+        var edit = JsonSerializer.SerializeToElement(new
+        {
+            content = "Đề đã sửa đầy đủ", expectedQuestionVersion = 1, expectedSnapshotHash = op.SnapshotHash,
+            choices = new object[]
+            {
+                new { label = "A", content = "Đáp án A", isCorrect = true },
+                new { label = "B", content = "Đáp án B", isCorrect = false },
+            }
+        });
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default);
+        await db.SaveChangesAsync();
+
+        var revision = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 2);
+        var attestation = JsonDocument.Parse(revision.SnapshotJson).RootElement.GetProperty("teacherVerification");
+        attestation.GetProperty("verifiedByUserId").GetGuid().Should().Be(userId);
+        (await service.GetReviewAsync(job.JobId, op.QuestionId, default)).Visual!.CanConfirmQuestion.Should().BeFalse();
+    }
+
     [Fact]
     public async Task EditWhileRenderingCreatesUnverifiedRevision_LateCompletionStaysStale()
     {
@@ -317,19 +360,26 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
         await Send("completed", evt);
         db.Set<VisualCandidate>().Single().Status.Should().Be("STALE");
         var revision = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 2);
-        revision.VerificationStatus.Should().Be("needs_review");
         JsonDocument.Parse(revision.SnapshotJson).RootElement.GetProperty("stem").GetString().Should().Be("Đề đã sửa");
-        await Assert.ThrowsAsync<ConflictException>(() => service.RegenerateAsync(job.JobId, op.QuestionId, new(2, revision.SnapshotHash, "retry-edit"), default));
-        await service.ConfirmQuestionAsync(job.JobId, op.QuestionId, new(2, revision.SnapshotHash), default);
-        var confirmed = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 3);
-        confirmed.VerificationStatus.Should().Be("needs_review");
-        var attestation = JsonDocument.Parse(confirmed.SnapshotJson).RootElement.GetProperty("teacherVerification");
+        // The edited question is complete, so it is attested to the editing teacher automatically.
+        var attestation = JsonDocument.Parse(revision.SnapshotJson).RootElement.GetProperty("teacherVerification");
         attestation.GetProperty("verifiedByUserId").GetGuid().Should().Be(userId);
-        (await service.GetReviewAsync(job.JobId, op.QuestionId, default)).Visual!.CanRegenerate.Should().BeTrue();
         await Assert.ThrowsAsync<ConflictException>(() => service.ConfirmQuestionAsync(job.JobId, op.QuestionId,
             new(2, revision.SnapshotHash), default));
-        (await service.RegenerateAsync(job.JobId, op.QuestionId, new(3, confirmed.SnapshotHash, "retry-confirmed"), default))
+        (await service.RegenerateAsync(job.JobId, op.QuestionId, new(2, revision.SnapshotHash, "retry-edit"), default))
             .Should().NotBe(Guid.Empty);
+    }
+
+    [Fact]
+    public async Task IncompleteEdit_NeedsExplicitFixBeforeRegenerate()
+    {
+        var op = await Generate();
+        var edit = JsonSerializer.SerializeToElement(new { content = "Đề thiếu đáp án", choices = NoCorrectChoices, expectedQuestionVersion = 1, expectedSnapshotHash = op.SnapshotHash });
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default); await db.SaveChangesAsync();
+        var revision = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 2);
+        JsonDocument.Parse(revision.SnapshotJson).RootElement.TryGetProperty("teacherVerification", out _).Should().BeFalse();
+        await Assert.ThrowsAsync<ConflictException>(() => service.RegenerateAsync(job.JobId, op.QuestionId, new(2, revision.SnapshotHash, "retry-incomplete"), default));
+        await Assert.ThrowsAsync<ConflictException>(() => service.ConfirmQuestionAsync(job.JobId, op.QuestionId, new(2, revision.SnapshotHash), default));
     }
 
     [Fact]
@@ -388,12 +438,10 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     [Fact]
     public async Task CannotRegenerateReason_DistinguishesDisabledFeatureFromUnconfirmedQuestion()
     {
-        var op = await Generate();
-        var edit = JsonSerializer.SerializeToElement(new { expectedQuestionVersion = 1, expectedSnapshotHash = op.SnapshotHash, content = "Đề cần xác nhận" });
-        await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default);
-        await db.SaveChangesAsync();
+        // AI flagged the question as needs_review from the start, so the teacher must confirm it.
+        var (questionId, snapshotHash) = await GenerateNeedsReview();
 
-        var review = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+        var review = await service.GetReviewAsync(job.JobId, questionId, default);
         review.Visual!.CanRegenerate.Should().BeFalse();
         review.Visual.CannotRegenerateReason.Should().Be("Xác nhận câu hỏi trước khi tạo hình");
 
@@ -401,13 +449,12 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
             Options.Create(new ObjectStorageOptions { BucketName = "test" }),
             Options.Create(new StemVisualOptions { Enabled = false }),
             current.Object, users.Object, NullLogger<StemVisualService>.Instance);
-        var disabledReview = await disabledService.GetReviewAsync(job.JobId, op.QuestionId, default);
+        var disabledReview = await disabledService.GetReviewAsync(job.JobId, questionId, default);
         disabledReview.Visual!.CanRegenerate.Should().BeFalse();
         disabledReview.Visual.CannotRegenerateReason.Should().Be("Tạo hình chưa được bật trên hệ thống");
 
-        var revision = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 2);
-        await service.ConfirmQuestionAsync(job.JobId, op.QuestionId, new(2, revision.SnapshotHash), default);
-        var confirmedReview = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+        await service.ConfirmQuestionAsync(job.JobId, questionId, new(1, snapshotHash), default);
+        var confirmedReview = await service.GetReviewAsync(job.JobId, questionId, default);
         confirmedReview.Visual!.CanRegenerate.Should().BeTrue();
         confirmedReview.Visual.CannotRegenerateReason.Should().BeNull();
     }
@@ -415,22 +462,15 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     [Fact]
     public async Task ConfirmAndRegenerate_CreatesConfirmedRevisionAndVisualInOneRequest()
     {
-        var original = await Generate();
-        var edit = JsonSerializer.SerializeToElement(new
-        {
-            expectedQuestionVersion = 1, expectedSnapshotHash = original.SnapshotHash,
-            content = "Đề đã sửa cần tạo hình"
-        });
-        await service.InvalidateEditAsync(job.JobId, original.QuestionId, edit, default);
-        await db.SaveChangesAsync();
-        var unconfirmed = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 2);
+        var (questionId, snapshotHash) = await GenerateNeedsReview();
+        var original = new { QuestionId = questionId };
 
         var operationId = await service.ConfirmQuestionAndRegenerateAsync(job.JobId, original.QuestionId,
-            new(2, unconfirmed.SnapshotHash), "confirm-and-generate", default);
+            new(1, snapshotHash), "confirm-and-generate", default);
 
-        var confirmed = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 3);
+        var confirmed = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 2);
         var operation = db.Set<VisualOperation>().Single(x => x.OperationId == operationId);
-        operation.QuestionVersion.Should().Be(3);
+        operation.QuestionVersion.Should().Be(2);
         operation.SnapshotHash.Should().Be(confirmed.SnapshotHash);
         (await service.GetReviewAsync(job.JobId, original.QuestionId, default)).Visual!.ActiveOperationId
             .Should().Be(operationId);
@@ -560,6 +600,24 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
         db.Set<VisualCandidate>().Single().RemovedByUserId.Should().Be(userId);
         config.Policy = "required";
         await Assert.ThrowsAsync<StemVisualValidationException>(() => service.ValidateAndPinPublicationAsync(job, Publication(op), default));
+    }
+
+    [Fact]
+    public async Task EditedTextOnlyQuestionWithoutNewVisualOperationStaysPublishable()
+    {
+        var op = await Generate();
+        await Send("decided", CopyBinding<VisualDecidedEvent>(Binding(op)) with { Status = "NOT_REQUIRED", Necessity = "optional", DecisionReason = "self-contained" });
+        var edit = JsonSerializer.SerializeToElement(new
+        {
+            content = Mcq().GetProperty("stem").GetString(), explanation = "Lời giải đã sửa.",
+            expectedQuestionVersion = 1, expectedSnapshotHash = op.SnapshotHash
+        });
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default); await db.SaveChangesAsync();
+
+        var assignment = Publication(op);
+        await service.ValidateAndPinPublicationAsync(job, assignment, default);
+        assignment.Questions.Single().PublishedQuestionVersion.Should().Be(2);
+        assignment.Questions.Single().PublishedVisualOperationId.Should().BeNull();
     }
 
     [Theory]

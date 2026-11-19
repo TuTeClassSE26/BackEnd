@@ -264,7 +264,14 @@ public sealed class EssayGradingAiClient(
                 "Calling AI Ingest Official Rubric for QuestionId={QuestionId}, IsOfficial={IsOfficial}",
                 request.QuestionId, request.IsOfficial);
 
-            using var response = await httpClient.PostAsJsonAsync(endpoint, request, JsonOptions, cancellationToken);
+            // official_solution and topic are non-nullable strings on the AI side.
+            var payload = request with
+            {
+                OfficialSolution = request.OfficialSolution ?? string.Empty,
+                Topic = string.IsNullOrWhiteSpace(request.Topic) ? "Tổng hợp" : request.Topic,
+            };
+
+            using var response = await httpClient.PostAsJsonAsync(endpoint, payload, JsonOptions, cancellationToken);
             if (!response.IsSuccessStatusCode)
             {
                 var errorBody = await response.Content.ReadAsStringAsync(cancellationToken);

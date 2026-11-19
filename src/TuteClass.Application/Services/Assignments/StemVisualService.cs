@@ -124,9 +124,11 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         }
         // A teacher edit does not carry a verified GeneratedEssay SolutionMethod.
         // Keep the old method in immutable history, not as the reference for edited content.
-        if (edited["questionType"]!.GetValue<string>() == "essay") edited["solutionMethod"] = null;
-        if (edit.TryGetProperty("rubric", out var rubric) && rubric.ValueKind == JsonValueKind.String)
-            edited["teacherReference"] = rubric.GetString();
+        // Only when the teacher really changed the question content: autosaving just the rubric/score
+        // (grading data, kept verbatim in teacherEdit) must not invalidate the AI verification.
+        var contentChanged = !JsonNode.DeepEquals(JsonNode.Parse(old.RawQuestionJson)!["stem"], edited["stem"])
+            || !JsonNode.DeepEquals(JsonNode.Parse(old.RawQuestionJson)!["finalAnswer"], edited["finalAnswer"]);
+        if (edited["questionType"]!.GetValue<string>() == "essay" && contentChanged) edited["solutionMethod"] = null;
         if (edit.TryGetProperty("choices", out var choices) && choices.ValueKind == JsonValueKind.Array)
         {
             var items = choices.EnumerateArray().ToArray();
@@ -151,8 +153,13 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             "teacherReference", "choices", "correctLabels", "statements", "figureSource", "visualRole"];
         if (visualInputs.All(key => JsonNode.DeepEquals(original[key], edited[key]))) return;
         edited["verificationStatus"] = "needs_review";
-        edited["rejectReasons"] = new JsonArray("teacher_edit_requires_reverification");
-        var next = await MakeRevisionAsync(identity, identity.CurrentVersion + 1, JsonSerializer.SerializeToElement(edited), currentUser.UserId, ct);
+        // A complete edit (stem + answer present) is accepted automatically and attested to the editing teacher.
+        // Only incomplete questions (empty stem, missing/empty answer, no correct choice...) need explicit confirmation.
+        var editedElement = JsonSerializer.SerializeToElement(edited);
+        var complete = IsQuestionComplete(editedElement);
+        edited["rejectReasons"] = complete ? new JsonArray() : new JsonArray("teacher_edit_requires_reverification");
+        var next = await MakeRevisionAsync(identity, identity.CurrentVersion + 1, JsonSerializer.SerializeToElement(edited), currentUser.UserId, ct,
+            complete ? DateTime.UtcNow : null);
         repository.Add(next);
         identity.CurrentVersion = next.QuestionVersion;
         identity.ApprovedOperationId = null;
@@ -499,6 +506,30 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             { CurrentBindings = new { identity.QuestionId, questionVersion = identity.CurrentVersion, questionSnapshotHash = revision.SnapshotHash } };
     }
 
+    /// <summary>Question has a non-empty stem and a complete answer (choices + correct label, verdicts, or essay answer).</summary>
+    private static bool IsQuestionComplete(JsonElement question) =>
+        !string.IsNullOrWhiteSpace(StemSnapshotProfile.String(question, "stem")) && IsAnswerReady(question);
+
+    private static bool IsAnswerReady(JsonElement question)
+    {
+        var type = StemSnapshotProfile.String(question, "questionType");
+        return type switch
+        {
+            "mcq" => question.TryGetProperty("choices", out var choices) && choices.ValueKind == JsonValueKind.Array
+                && choices.GetArrayLength() >= 2
+                && choices.EnumerateArray().All(choice => !string.IsNullOrWhiteSpace(StemSnapshotProfile.String(choice, "content")))
+                && question.TryGetProperty("correctLabels", out var labels) && labels.ValueKind == JsonValueKind.Array
+                && labels.GetArrayLength() > 0,
+            "true_false" => question.TryGetProperty("statements", out var statements) && statements.ValueKind == JsonValueKind.Array
+                && statements.GetArrayLength() > 0
+                && statements.EnumerateArray().All(statement => statement.TryGetProperty("isCorrect", out var verdict)
+                    && verdict.ValueKind is JsonValueKind.True or JsonValueKind.False),
+            "essay" => !string.IsNullOrWhiteSpace(StemSnapshotProfile.String(question, "finalAnswer"))
+                || !string.IsNullOrWhiteSpace(StemSnapshotProfile.String(question, "solution")),
+            _ => false
+        };
+    }
+
     private static bool IsEligible(ReviewQuestionRevision revision)
     {
         if (revision.VerificationStatus == "passed") return true;
@@ -547,24 +578,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         using var raw = JsonDocument.Parse(revision.RawQuestionJson);
         if (string.IsNullOrWhiteSpace(StemSnapshotProfile.String(raw.RootElement, "stem")))
             throw Conflict("Nội dung câu hỏi còn trống.");
-        var question = raw.RootElement;
-        var type = StemSnapshotProfile.String(question, "questionType");
-        var answerReady = type switch
-        {
-            "mcq" => question.TryGetProperty("choices", out var choices) && choices.ValueKind == JsonValueKind.Array
-                && choices.GetArrayLength() >= 2
-                && choices.EnumerateArray().All(choice => !string.IsNullOrWhiteSpace(StemSnapshotProfile.String(choice, "content")))
-                && question.TryGetProperty("correctLabels", out var labels) && labels.ValueKind == JsonValueKind.Array
-                && labels.GetArrayLength() > 0,
-            "true_false" => question.TryGetProperty("statements", out var statements) && statements.ValueKind == JsonValueKind.Array
-                && statements.GetArrayLength() > 0
-                && statements.EnumerateArray().All(statement => statement.TryGetProperty("isCorrect", out var verdict)
-                    && verdict.ValueKind is JsonValueKind.True or JsonValueKind.False),
-            "essay" => !string.IsNullOrWhiteSpace(StemSnapshotProfile.String(question, "finalAnswer"))
-                || !string.IsNullOrWhiteSpace(StemSnapshotProfile.String(question, "solution")),
-            _ => false
-        };
-        if (!answerReady) throw Conflict("Đáp án câu hỏi chưa đầy đủ để xác nhận.");
+        if (!IsAnswerReady(raw.RootElement)) throw Conflict("Đáp án câu hỏi chưa đầy đủ để xác nhận.");
         var next = await MakeRevisionAsync(identity, identity.CurrentVersion + 1, raw.RootElement,
             currentUser.UserId, ct, DateTime.UtcNow);
         repository.Add(next);
@@ -779,7 +793,12 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                 var removalValid = removed is not null && Config.Policy != "required"
                     && operations.All(x => x.Policy != "required" && x.Necessity != "required")
                     && operations.Single(x => x.OperationId == removed.OperationId).Necessity == "optional";
-                if (!removalValid && (latest is null || latest.Necessity != "optional" || latest.Policy == "required"
+                // An edited question (new version) has no visual operation of its own. It stays publishable as plain text
+                // as long as no earlier version of it required a visual.
+                var noVisualNeeded = operations.Count == 0
+                    && (await repository.GetOperationsForQuestionAsync(identity.QuestionId, ct))
+                        .All(x => x.Policy != "required" && x.Necessity != "required");
+                if (!removalValid && !noVisualNeeded && (latest is null || latest.Necessity != "optional" || latest.Policy == "required"
                     || latest.Status is not (StemVisualStatus.NotRequired or StemVisualStatus.Disabled)))
                     throw new StemVisualValidationException("VISUAL_NOT_PUBLISHABLE", "Visual required/unresolved/stale/unapproved chặn publish.");
             }
