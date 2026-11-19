@@ -184,6 +184,23 @@ public sealed class EssayGradingContractRegressionTests
     }
 
     [Fact]
+    public async Task RubricCompletion_ReplacesSkeletonWithInvalidRubricId()
+    {
+        var skeleton = "{\"rubricId\":\"\",\"steps\":[],\"totalScore\":0}";
+        question.Rubric = skeleton;
+        var batch = Guid.NewGuid();
+        outbox.Setup(x => x.GetByAggregateAsync("RubricGenerationSnapshot", batch.ToString(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new OutboxMessage { Payload = JsonSerializer.Serialize(new ScopedRubricGenerationSnapshot(null, assignment.AssignmentId,
+                [new(question.QuestionId, question.Content, question.Score, skeleton)])) });
+        await service.HandleRubricBatchCompletedEventAsync(new(Guid.NewGuid(), batch, null, assignment.AssignmentId, "COMPLETED", 1, 1,
+            [new(question.QuestionId.ToString(), Guid.NewGuid().ToString(), true, "Concept", "Answer", [], [],
+                [new("M1", "Method", true, [new(1, "Generated", "Answer", true, 1m, 10m)])])]));
+        var result = JsonSerializer.Deserialize<RubricDto>(question.Rubric!, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        Assert.NotEqual(Guid.Empty, result.RubricId);
+        realtime.Verify(x => x.PublishRubricBatchCompletedAsync(It.IsAny<object>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
     public async Task SubmissionFailure_SavesFailureAndPublishesScopedSignalWithoutFinalizing()
     {
         var answer = new StudentAnswer { QuestionId = question.QuestionId, Question = question };

@@ -246,11 +246,15 @@ public sealed partial class EssayGradingService(
         ValidateSteps(input.Steps, question.Score);
         foreach (var method in input.Methods ?? []) ValidateSteps(method.Steps, question.Score);
         var existing = string.IsNullOrWhiteSpace(question.Rubric) ? null : ParseRubric(question.Rubric);
-        if (input.RubricId.HasValue && (existing is null || existing.RubricId != input.RubricId))
+        // A stored rubric whose id is empty (blank skeleton, or one written before ids were enforced)
+        // has no identity to update, so it is replaced and given a real id instead of conflicting.
+        var existingHasId = existing is not null && existing.RubricId != Guid.Empty;
+        var inputHasId = input.RubricId.HasValue && input.RubricId.Value != Guid.Empty;
+        if (inputHasId && (!existingHasId || existing!.RubricId != input.RubricId))
             throw new NotFoundException("Rubric cập nhật không tồn tại trên câu hỏi này.");
-        if (!input.RubricId.HasValue && existing is not null)
+        if (!inputHasId && existingHasId)
             throw new ConflictException("Câu hỏi đã có rubric. Hãy cập nhật rubric hiện có.");
-        var rubricId = existing?.RubricId ?? Guid.NewGuid();
+        var rubricId = existingHasId ? existing!.RubricId : Guid.NewGuid();
 
         var totalScore = input.Steps.Sum(s => s.MaxScore);
         var rubric = new RubricDto(
@@ -380,6 +384,12 @@ public sealed partial class EssayGradingService(
                 QuestionId: targetQuestion.QuestionId.ToString(),
                 RawProblem: targetQuestion.Content,
                 IsOfficial: true,
+                // The AI service rejects null for these; mirror what publishing sends.
+                OfficialSolution: updatedRubric.FinalAnswer ?? string.Empty,
+                Subject: assignment.Class?.Subject?.SubjectName,
+                Topic: string.IsNullOrWhiteSpace(assignment.Class?.Subject?.SubjectName)
+                    ? "Tổng hợp"
+                    : assignment.Class!.Subject!.SubjectName,
                 Rubric: updatedRubric), cancellationToken);
         if (!ingested) throw new ServiceUnavailableException("Không thể đồng bộ rubric chính thức với AI.");
         targetQuestion.Rubric = JsonSerializer.Serialize(updatedRubric, JsonOptions);
