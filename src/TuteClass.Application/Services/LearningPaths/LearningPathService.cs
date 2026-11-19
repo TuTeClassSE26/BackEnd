@@ -63,6 +63,12 @@ public sealed partial class LearningPathService(
                 .ToList();
         }
 
+        // The wizard opens on the textbook series that holds the weak lessons, so it needs each lesson's series.
+        var seriesOf = lessons.Count == 0
+            ? new Dictionary<Guid, Guid>()
+            : (await curriculumRepository.ListByIdsAsync(lessons.Select(l => l.Id).Distinct().ToList(), cancellationToken))
+                .ToDictionary(n => n.CurriculumNodeId, n => n.TextbookSeriesId);
+
         var result = lessons
             .Select(l =>
             {
@@ -73,7 +79,8 @@ public sealed partial class LearningPathService(
                     m?.Level(CognitiveLevel.Recognize).Percent,
                     m?.Level(CognitiveLevel.Understand).Percent,
                     m?.Level(CognitiveLevel.Apply).Percent,
-                    c.Strategy, LearningPathPlanner.StrategyLabel(c.Strategy), c.Reason);
+                    c.Strategy, LearningPathPlanner.StrategyLabel(c.Strategy), c.Reason,
+                    seriesOf.TryGetValue(l.Id, out var series) ? series : null);
             })
             .ToList();
         if (nodeIds is not { Count: > 0 })
@@ -210,10 +217,19 @@ public sealed partial class LearningPathService(
         var path = await LoadForTeacherAsync(learningPathId, cancellationToken);
         if (path.Status != LearningPathStatuses.Draft)
             throw new BadRequestException("Chỉ công bố được lộ trình nháp.");
+        var blockers = PublishBlockers(path);
+        if (blockers.Count > 0)
+            throw new BadRequestException(
+                "Chưa công bố được vì " + string.Join("; ", blockers.Take(5))
+                + (blockers.Count > 5 ? $" và {blockers.Count - 5} nhiệm vụ khác" : string.Empty)
+                + ". Bổ sung câu từ kho đề, nhờ AI sinh bù hoặc giảm số câu của nhiệm vụ.");
+
+        var now = DateTime.UtcNow;
+        if (DropEmptyPractice(path, now) > 0)
+            LearningPathAdaptation.Renumber(path);
         if (LearningProgressEngine.OrderedActivities(path).Count == 0)
             throw new BadRequestException("Lộ trình chưa có hoạt động nào.");
 
-        var now = DateTime.UtcNow;
         path.Status = LearningPathStatuses.Published;
         path.PublishedAt = now;
         path.UpdatedAt = now;

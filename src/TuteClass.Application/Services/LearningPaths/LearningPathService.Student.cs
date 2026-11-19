@@ -40,6 +40,10 @@ public sealed partial class LearningPathService
         if (activity.Status != LearningActivityStatuses.Available)
             throw new BadRequestException("Hoạt động này chưa mở hoặc đã hoàn thành.");
 
+        if (LearningActivityKinds.UsesQuestions(activity.Kind)
+            && (LearningContentJson.Deserialize<QuizContent>(activity.ContentJson)?.Questions.Count ?? 0) == 0)
+            throw new BadRequestException("Nhiệm vụ này chưa có câu hỏi. Em báo thầy/cô bổ sung rồi làm sau nhé.");
+
         var grade = LearningActivityGrader.Grade(activity.Kind, activity.ContentJson, submission);
         var now = DateTime.UtcNow;
         LearningProgressEngine.RecordAttempt(path, activity, grade.ScorePercent, LearningContentJson.Serialize(grade), now);

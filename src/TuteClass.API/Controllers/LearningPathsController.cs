@@ -93,7 +93,7 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
             activityId,
             new UpdateLearningActivityInput(
                 request.Title, request.Instructions, request.PassThresholdPercent, request.MaxAttempts,
-                request.HintsAllowed, request.EstimatedMinutes),
+                request.HintsAllowed, request.EstimatedMinutes, request.RequestedItemCount),
             cancellationToken));
 
     [HttpPost("learning-paths/activities/{activityId:guid}/questions/replace")]
@@ -103,6 +103,31 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
         Guid activityId, [FromBody] ReplaceQuestionsRequest request, CancellationToken cancellationToken) =>
         Ok(await learningPathService.ReplaceQuestionsAsync(
             activityId, request.QuestionIds, request.Refill ?? true, cancellationToken));
+
+    [HttpGet("learning-paths/activities/{activityId:guid}/bank")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ActivityBankDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ActivityBankDto>> GetActivityBank(Guid activityId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.GetActivityBankAsync(activityId, cancellationToken));
+
+    [HttpPost("learning-paths/activities/{activityId:guid}/questions/add")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> AddBankQuestions(
+        Guid activityId, [FromBody] AddBankQuestionsRequest request, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.AddBankQuestionsAsync(activityId, request.BankQuestionIds ?? [], cancellationToken));
+
+    [HttpPost("learning-paths/activities/{activityId:guid}/questions/fill-from-bank")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(BankFillResultDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<BankFillResultDto>> FillActivityFromBank(Guid activityId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.FillActivityFromBankAsync(activityId, cancellationToken));
+
+    [HttpPost("learning-paths/{learningPathId:guid}/fill-from-bank")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(BankFillResultDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<BankFillResultDto>> FillPathFromBank(Guid learningPathId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.FillPathFromBankAsync(learningPathId, cancellationToken));
 
     [HttpPut("learning-paths/activities/{activityId:guid}/flashcards")]
     [Authorize(Roles = RoleNames.Teacher)]

@@ -99,7 +99,7 @@ public static class LearningContentBuilder
         return (picked, missing);
     }
 
-    private static bool IsUsable(BankQuestionCandidate c) =>
+    public static bool IsUsable(BankQuestionCandidate c) =>
         string.Equals(c.Type, "MCQ", StringComparison.OrdinalIgnoreCase)
             ? c.Options.Count >= 2 && c.Options.Any(o => o.IsCorrect)
             : string.Equals(c.Type, "TRUE_FALSE", StringComparison.OrdinalIgnoreCase) && c.Options.Count >= 1;
@@ -123,7 +123,7 @@ public static class LearningContentBuilder
         }
     }
 
-    private static QuizQuestion ToQuiz(BankQuestionCandidate c, IReadOnlyDictionary<Guid, Guid> lessonOfKnowledge) =>
+    public static QuizQuestion ToQuiz(BankQuestionCandidate c, IReadOnlyDictionary<Guid, Guid> lessonOfKnowledge) =>
         new(
             Guid.NewGuid(),
             c.QuestionId,

@@ -513,8 +513,18 @@ public static class LearningPathPlanner
         var used = mixPercent.Where(kv => kv.Value > 0).OrderBy(kv => kv.Key).ToList();
         var weightedMinutes = used.Sum(kv => MinutesPerQuestion[kv.Key] * kv.Value) / used.Sum(kv => kv.Value);
         var total = Math.Clamp((int)Math.Floor(minutes / weightedMinutes), 3, MaxItemsPerActivity);
+        return Distribute(total, mixPercent);
+    }
 
-        var quotas = used.Select(kv => (Level: kv.Key, Quota: (decimal)total * kv.Value / 100m)).ToList();
+    /// <summary>Splits <paramref name="total"/> questions by level percentages (largest remainder).</summary>
+    public static IReadOnlyDictionary<CognitiveLevel, int> Distribute(
+        int total, IReadOnlyDictionary<CognitiveLevel, int> mixPercent)
+    {
+        var used = mixPercent.Where(kv => kv.Value > 0).OrderBy(kv => kv.Key).ToList();
+        if (total <= 0 || used.Count == 0)
+            return new Dictionary<CognitiveLevel, int>();
+        var sum = used.Sum(kv => kv.Value);
+        var quotas = used.Select(kv => (Level: kv.Key, Quota: (decimal)total * kv.Value / sum)).ToList();
         var counts = quotas.ToDictionary(q => q.Level, q => (int)Math.Floor(q.Quota));
         var left = total - counts.Values.Sum();
         foreach (var q in quotas.OrderByDescending(q => q.Quota - Math.Floor(q.Quota)).ThenBy(q => q.Level).Take(left))
