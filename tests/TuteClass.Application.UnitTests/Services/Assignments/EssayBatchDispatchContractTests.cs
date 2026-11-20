@@ -17,7 +17,7 @@ public sealed class EssayBatchDispatchContractTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task Batch_QueuesValidSubmissionsAndRejectsBlankWorkBeforeSaving(bool blankAnswer)
+    public async Task Batch_QueuesValidSubmissionsAndSkipsBlankWorkWithWarning(bool blankAnswer)
     {
         var userId = Guid.NewGuid();
         var teacher = new TeacherProfile();
@@ -57,9 +57,14 @@ public sealed class EssayBatchDispatchContractTests
 
         if (blankAnswer)
         {
-            await Assert.ThrowsAsync<TuteClass.Application.Common.Exceptions.BadRequestException>(
-                () => service.BatchGradeClassWithAiAsync(assignment.AssignmentId));
-            work.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+            // A blank/unreadable student is skipped and reported; the rest of the class is still queued.
+            var partial = await service.BatchGradeClassWithAiAsync(assignment.AssignmentId);
+            Assert.Single(messages);
+            Assert.Equal(attempts[0].AttemptId.ToString(), messages[0].AggregateId);
+            Assert.Equal(2, partial.SkippedUnreadableAnswers.Count);
+            Assert.All(partial.SkippedUnreadableAnswers, x => Assert.Equal(attempts[1].AttemptId, x.AttemptId));
+            Assert.False(string.IsNullOrEmpty(partial.WarningMessage));
+            work.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
             return;
         }
         var result = await service.BatchGradeClassWithAiAsync(assignment.AssignmentId);
