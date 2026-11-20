@@ -28,22 +28,26 @@ TuteClass.Domain/
   Entities/LearningPaths/LearningPathSession.cs     # 1 buổi, có ngày cụ thể
   Entities/LearningPaths/LearningPathActivity.cs    # 1 hoạt động + tiến độ của học sinh
   Entities/LearningPaths/LearningFlashcardReview.cs # trạng thái Leitner của từng thẻ
+  Entities/LearningPaths/LearningKnowledgeCard.cs   # thẻ kiến thức của GV (kho thẻ), dùng cho flashcard / nối / điền ô trống
+  Entities/Assignments/AssignmentQuestion.cs        # + MatchingText: đáp án ngắn cho trò nối (chỉ đặt từ lộ trình)
   Enums/LearningPathConstants.cs                    # status, goal, tier, strategy, kind, source
   Enums/NotificationEventTypes.cs                   # learning_path.published / needs_support / completed
 
 TuteClass.Application/Services/LearningPaths/
   ILearningPathService.cs
-  LearningPathService.cs              # tạo, công bố, lưu trữ, xoá, báo cáo, dựng cây, PlanningContext, quyền, thông báo
+  LearningPathService.cs              # tạo, lưu trữ, xoá, báo cáo, dựng cây, PlanningContext, quyền, thông báo
+  LearningPathService.Publish.cs      # ★ công bố: thẻ → kho đề → AI, bỏ hoạt động rỗng, cảnh báo; refresh-cards
+  LearningKnowledgeCardService.cs     # kho thẻ kiến thức: CRUD, duyệt, AI soạn thẻ nháp
   LearningPathService.Student.cs      # xem, nộp bài (+ móc điều chỉnh), ôn flashcard
   LearningPathService.Adaptation.cs   # điều chỉnh sau bài đầu vào, buổi bổ sung khi trượt checkpoint
-  LearningPathService.Editing.cs      # GV sửa thông số / đổi câu / sửa thẻ
+  LearningPathService.Editing.cs      # GV sửa thông số / đổi câu / sửa thẻ / đáp án ngắn để nối
   LearningPathService.Ai.cs           # AI: flashcard + text buổi, gợi ý, sinh bù câu; guardrail lớp 2
   LearningPathMapping.cs              # entity → DTO, ẩn đáp án cho học sinh
   Planning/LearningPathPlanner.cs     # ★ LUẬT phân hoá yếu/khá/giỏi, mẫu buổi, PRE_TEST, buổi bổ sung (pure)
   Planning/LearningPathAdaptation.cs  # mastery từ bài làm, Renumber, câu thiếu theo mức, Leitner (pure)
   Planning/LearningMasteryBuilder.cs  # câu đã chấm → tỉ lệ theo bài × mức tư duy
   Planning/LearningProgressEngine.cs  # mở khoá / test-out / hoàn thành (pure)
-  Content/LearningContentBuilder.cs   # flashcard/nối từ chương trình, chọn câu từ kho (pure)
+  Content/LearningContentBuilder.cs   # flashcard/nối từ kho thẻ → chương trình, chọn câu từ kho (pure)
   Content/LearningActivityGrader.cs   # chấm MCQ / TRUE_FALSE / nối / flashcard (pure)
   Content/LearningContentModels.cs    # shape của ContentJson + submission
   Models/LearningPathModels.cs        # input + DTO API
@@ -57,9 +61,9 @@ TuteClass.Infrastructure/
   Repositories/LearningPathRepository.cs
   ExternalServices/Ai/LearningPathAiClient.cs
   Persistence/Configurations/LearningPaths/LearningPathConfigurations.cs   # key: ValueGeneratedNever (xem §10)
-  Persistence/Migrations/*_AddLearningPaths, *_AddLearningPathAdaptation, *_LearningPathClientGeneratedKeys
+  Persistence/Migrations/*_AddLearningPaths, *_AddLearningPathAdaptation, *_LearningPathClientGeneratedKeys, *_AddLearningKnowledgeCards
 
-TuteClass.API/Controllers/LearningPathsController.cs, Contracts/LearningPaths/LearningPathRequests.cs
+TuteClass.API/Controllers/LearningPathsController.cs, LearningKnowledgeCardsController.cs, Contracts/LearningPaths/LearningPathRequests.cs
 
 tests/TuteClass.Application.UnitTests/Services/LearningPaths/
   LearningPathPlannerTests.cs         # phân loại, chia buổi, khác biệt yếu/giỏi
@@ -76,7 +80,7 @@ GV  GET  /api/classes/{c}/students/{s}/learning-paths/suggestion   → tier + ch
 GV  POST /api/classes/{c}/students/{s}/learning-paths              → DRAFT
      signals (StudentAssessmentService) → mastery bài × mức → planner → chọn câu từ kho → lưu
 GV  (tuỳ chọn) POST .../ai-enrich | ai-hints | ai-fill-questions ; PATCH/PUT activity ; questions/replace
-GV  POST /api/learning-paths/{id}/publish                         → PUBLISHED, thông báo HS
+GV  POST /api/learning-paths/{id}/publish                         → bổ sung (thẻ → kho đề → AI) → PUBLISHED, thông báo HS
 HS  GET  /api/student/learning-paths/{id} → POST .../activities/{a}/submit
      ├─ PRE_TEST xong     → đổi chiến lược các bài chưa làm, dựng lại hoạt động (giữ lịch)
      ├─ checkpoint trượt  → chèn 1 "Buổi bổ sung" + báo GV (lần 2: chỉ báo GV)
@@ -145,14 +149,27 @@ Sau mọi thay đổi: `LearningPathAdaptation.Renumber` (đánh lại `OrderInd
 
 | Kind | Shape | Nguồn |
 |---|---|---|
-| `FLASHCARD` | `{ cards: [{ id, knowledgeNodeId, front, back, example?, commonMistake?, hint? }] }` | Chương trình → AI (`ai-enrich`) → GV (`PUT flashcards`) |
-| `MATCHING` | `{ pairs: [{ leftId, rightId, knowledgeNodeId, left, right }] }` | Tên kiến thức ↔ yêu cầu cần đạt (< 2 cặp → rỗng) |
-| `QUIZ` / `CHECKPOINT` / `PRE_TEST` / `FINAL_TEST` | `{ questions: [{ id, sourceQuestionId, knowledgeNodeId, lessonNodeId, level, type, content, options: [{ id, content, isCorrect }], hints, source, explanation }] }` | Kho GV (`source = BANK`), AI (`AI`, có `explanation`) |
+| `FLASHCARD` | `{ cards: [{ id, knowledgeNodeId, front, back, example?, commonMistake?, hint?, keyword?, sourceCardId? }] }` | Kho thẻ (đã duyệt) → chương trình → AI (`ai-enrich`, không đè thẻ kho) → GV (`PUT flashcards`) |
+| `MATCHING` | `{ pairs: [{ leftId, rightId, knowledgeNodeId, left, right, sourceCardId? }] }` | Thuật ngữ ↔ `matchText` (hoặc định nghĩa) của thẻ, rồi tên kiến thức ↔ yêu cầu cần đạt (vế phải không trùng; < 2 cặp → rỗng) |
+| `QUIZ` / `CHECKPOINT` / `PRE_TEST` / `FINAL_TEST` | `{ questions: [{ id, sourceQuestionId, knowledgeNodeId, lessonNodeId, level, type, content, options: [{ id, content, isCorrect }], hints, source, explanation, matchText? }] }` | Kho GV (`source = BANK`), AI (`AI`, có `explanation`) |
 
 **Chọn câu từ kho**: `AssignmentQuestion` MCQ/TRUE_FALSE, `TagConfirmed`, có `CognitiveLevel`, của bài **không phải Draft** do GV tạo.
 Ưu tiên: đúng mức & HS chưa làm → đúng mức → mức kề & chưa làm → mức kề. Xen kẽ giữa các kiến thức. Mỗi câu dùng **một lần
 trong một lộ trình** (riêng FINAL_TEST được dùng lại nếu thiếu). Thiếu → `MissingItemCount`.
-`ContentSource`: `CURRICULUM | BANK | AI | BANK_AI | TEACHER`.
+`ContentSource`: `CURRICULUM | BANK | AI | BANK_AI | TEACHER | KNOWLEDGE_CARD`.
+
+**Kho thẻ kiến thức** (`LearningKnowledgeCard`, theo GV × nút kiến thức): một thẻ = thuật ngữ, định nghĩa, `matchText?` (vế phải
+của trò nối), `blankKeyword?` (phần định nghĩa bị khoét trong trò điền ô trống, phải nằm trong định nghĩa), ví dụ, lỗi hay gặp,
+gợi ý. Chỉ thẻ `IsApproved` vào lộ trình; AI chỉ soạn **nháp** (`Source = AI`). Dựng flashcard: thẻ kho xen kẽ theo kiến thức,
+kiến thức chưa có thẻ dùng thẻ chương trình. `refresh-cards` / lúc công bố: dựng lại FLASHCARD/MATCHING chưa làm, trừ nội dung GV
+tự soạn (`TEACHER`). Trò nối của QUIZ dùng `matchText` của câu (đặt từ lộ trình, lưu cả vào `AssignmentQuestion.MatchingText`
+để lộ trình sau dùng lại) thay cho phương án đúng; chấm vẫn theo id phương án.
+
+**Công bố** (`LearningPathService.Publish.cs`) **không bao giờ từ chối vì thiếu câu**: (1) dựng lại thẻ từ kho thẻ; (2) điền chỗ
+thiếu từ kho đề theo ma trận (như "Bổ sung từ kho"); (3) gọi AI sinh bù, tối đa 3 lượt / 4 phút, mỗi lượt ≤ 20 slot × 20 câu
+(giới hạn AI-Services), lượt sau chuyển sang hoạt động chưa hỏi; AI lỗi / hết điểm / lớp ngoài 1–12 → `aiNote`, vẫn công bố;
+(4) xoá mềm hoạt động **không có nội dung nào** (kể cả PRE_TEST → `HasPreTest = false`), buổi/chặng rỗng theo; (5) trả
+`warnings` cho mọi hoạt động có câu còn thiếu số câu dự kiến.
 
 ## 7. Tiến độ, chấm điểm, ôn tập
 
@@ -178,7 +195,13 @@ trong một lộ trình** (riêng FINAL_TEST được dùng lại nếu thiếu)
 | PATCH | `/api/learning-paths/activities/{activityId}` | Teacher | title, instructions, passThresholdPercent (checkpoint), maxAttempts, hintsAllowed, estimatedMinutes |
 | POST | `/api/learning-paths/activities/{activityId}/questions/replace` | Teacher | `{ questionIds?: [], refill?: true }` |
 | PUT | `/api/learning-paths/activities/{activityId}/flashcards` | Teacher | `{ cards: [...] }` 1–30 thẻ, kiến thức phải thuộc bài |
-| POST | `/api/learning-paths/{id}/publish` · `/archive` · DELETE `/api/learning-paths/{id}` | Teacher | Xoá chỉ DRAFT/ARCHIVED |
+| PUT | `/api/learning-paths/activities/{activityId}/questions/{questionId}/match-text` | Teacher | `{ matchText }` ≤ 200 ký tự, chỉ MCQ một đáp án; null = bỏ |
+| POST | `/api/learning-paths/{id}/refresh-cards` | Teacher | Dựng lại flashcard/nối chưa làm từ kho thẻ → `{ activitiesUpdated, path }` |
+| POST | `/api/learning-paths/{id}/publish` | Teacher | Có thể chạy vài phút (AI). Trả `{ path, cardActivitiesRefreshed, questionsFromBank, questionsFromAi, aiNote, warnings, droppedActivities }` |
+| POST | `/api/learning-paths/{id}/archive` · DELETE `/api/learning-paths/{id}` | Teacher | Xoá chỉ DRAFT/ARCHIVED |
+| GET | `/api/learning-paths/knowledge-cards?lessonNodeId=` | Teacher | Mọi nút kiến thức của bài + thẻ của GV |
+| POST · PUT `{cardId}` · DELETE `{cardId}` | `/api/learning-paths/knowledge-cards` | Teacher | `{ knowledgeNodeId, term, definition, matchText?, blankKeyword?, example?, commonMistake?, hint?, isApproved? (mặc định true) }` |
+| POST | `/api/learning-paths/knowledge-cards/approve` · `/ai-draft` | Teacher | `{ cardIds }` · `{ lessonNodeId }` (AI soạn nháp, bỏ thuật ngữ trùng) |
 | GET | `/api/learning-paths/{id}/report` | Teacher/Student | |
 | GET | `/api/student/learning-paths` · `/api/student/learning-paths/{id}` | Student | Ẩn đáp án; LOCKED → `content = {}` |
 | POST | `/api/student/learning-paths/activities/{activityId}/check` | Student | Chỉ QUIZ/MATCHING: trả đúng/sai + đáp án của **các câu đã gửi**, không ghi lượt làm (`LearningActivityChecker`). Bài kiểm tra/flashcard → 400 |

@@ -26,7 +26,7 @@ namespace TuteClass.Application.UnitTests.Services.Assignments;
 public sealed class StemVisualIntegrationTests : IAsyncLifetime
 {
     private readonly ApplicationDbContext db = new(new DbContextOptionsBuilder<ApplicationDbContext>()
-        .UseInMemoryDatabase(Guid.NewGuid().ToString()).ConfigureWarnings(w => w.Ignore(InMemoryEventId.TransactionIgnoredWarning)).Options);
+        .UseInMemoryDatabase(Guid.NewGuid().ToString()).ConfigureWarnings(w => w.Ignore(InMemoryEventId.TransactionIgnoredWarning, CoreEventId.ManyServiceProvidersCreatedWarning)).Options);
     private readonly Mock<IObjectStorageService> storage = new();
     private readonly Mock<ICurrentUser> current = new();
     private readonly Mock<IUserRepository> users = new();

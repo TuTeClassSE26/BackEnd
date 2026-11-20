@@ -52,4 +52,23 @@ public interface ILearningPathRepository
         IReadOnlyCollection<Guid> knowledgeNodeIds,
         Guid studentId,
         CancellationToken cancellationToken = default);
+
+    /// <summary>Tracked bank question, only when it belongs to an assignment created by <paramref name="teacherId"/>.</summary>
+    Task<AssignmentQuestion?> GetTeacherBankQuestionAsync(
+        Guid teacherId, Guid questionId, CancellationToken cancellationToken = default);
+
+    // ── Knowledge cards ─────────────────────────────────────────────────────
+
+    /// <summary>Approved cards of the teacher on <paramref name="knowledgeNodeIds"/>, oldest first (stable order).</summary>
+    Task<IReadOnlyList<KnowledgeCardCandidate>> GetApprovedKnowledgeCardsAsync(
+        Guid teacherId, IReadOnlyCollection<Guid> knowledgeNodeIds, CancellationToken cancellationToken = default);
+
+    /// <summary>No tracking: every card (approved or not) of the teacher on the nodes, oldest first.</summary>
+    Task<IReadOnlyList<LearningKnowledgeCard>> ListKnowledgeCardsAsync(
+        Guid teacherId, IReadOnlyCollection<Guid> knowledgeNodeIds, CancellationToken cancellationToken = default);
+
+    /// <summary>Tracked.</summary>
+    Task<LearningKnowledgeCard?> GetKnowledgeCardAsync(Guid cardId, CancellationToken cancellationToken = default);
+
+    Task AddKnowledgeCardsAsync(IEnumerable<LearningKnowledgeCard> cards, CancellationToken cancellationToken = default);
 }

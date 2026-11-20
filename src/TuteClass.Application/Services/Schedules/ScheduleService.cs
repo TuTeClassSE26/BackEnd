@@ -832,24 +832,30 @@ public sealed partial class ScheduleService(
             input.Occurrences,
             input.EndDate));
 
-        var sourceDate = session.StartDateTime.Date;
-        var sameDayOccurrence = occurrences.FirstOrDefault(occurrence => occurrence.Date.Date == sourceDate);
-        DateTime sourceStart;
-        DateTime sourceEnd;
-        if (sameDayOccurrence is not null)
+        if (occurrences.Count == 0)
         {
-            sourceStart = sameDayOccurrence.StartDateTime;
-            sourceEnd = sameDayOccurrence.EndDateTime;
-        }
-        else
-        {
-            sourceStart = VietnamDateTime.ToUtc(sourceDate, startTime);
-            sourceEnd = VietnamDateTime.ToUtc(sourceDate, endTime);
-            ScheduleTimeRangeConstraints.EnsureValidTimeRange(sourceStart, sourceEnd);
+            throw new BadRequestException(
+                "Không có buổi học nào phù hợp với ngày học và thời hạn lặp đã chọn.",
+                "Schedule.Pattern.NoOccurrences");
         }
 
+        if (occurrences.Any(occurrence => occurrence.StartDateTime <= dateTime.UtcNow))
+        {
+            throw new ConflictException(
+                "Không thể chuyển buổi học về thời điểm đã qua. Vui lòng chọn ngày và giờ khác.",
+                PastCannotBeScheduledCode);
+        }
+
+        // Buổi gốc trở thành một buổi của lịch lặp: giữ ngày nếu ngày đó thuộc lịch mới,
+        // ngược lại dời sang buổi lặp đầu tiên để không sinh thừa buổi lệch thứ.
+        var sourceLocalDate = LocalSessionDate(session);
+        var sourceOccurrence = occurrences.FirstOrDefault(occurrence => occurrence.Date.Date == sourceLocalDate)
+            ?? occurrences[0];
+        var sourceStart = sourceOccurrence.StartDateTime;
+        var sourceEnd = sourceOccurrence.EndDateTime;
+
         var createOccurrences = occurrences
-            .Where(occurrence => occurrence.Date.Date != sourceDate)
+            .Where(occurrence => !ReferenceEquals(occurrence, sourceOccurrence))
             .ToList();
 
         var pendingSlots = createOccurrences

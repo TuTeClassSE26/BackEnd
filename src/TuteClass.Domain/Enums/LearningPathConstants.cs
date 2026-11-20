@@ -91,4 +91,14 @@ public static class LearningContentSources
     /// <summary>Bank questions topped up with AI-generated ones.</summary>
     public const string BankAndAi = "BANK_AI";
     public const string Teacher = "TEACHER";
+
+    /// <summary>Flashcards / matching pairs taken from the teacher's approved knowledge cards.</summary>
+    public const string KnowledgeCard = "KNOWLEDGE_CARD";
+}
+
+/// <summary>Who wrote a knowledge card.</summary>
+public static class KnowledgeCardSources
+{
+    public const string Teacher = "TEACHER";
+    public const string Ai = "AI";
 }

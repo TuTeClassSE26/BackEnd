@@ -19,6 +19,7 @@ public class AssignmentQuestionConfiguration : IEntityTypeConfiguration<Assignme
         builder.Property(q => q.TagSource).HasConversion<string>().HasMaxLength(20);
         builder.Property(q => q.TagConfidence).HasPrecision(4, 3);
         builder.Property(q => q.TagConfirmed).HasDefaultValue(false);
+        builder.Property(q => q.MatchingText).HasMaxLength(200);
 
         builder.HasOne(q => q.CurriculumNode)
             .WithMany()

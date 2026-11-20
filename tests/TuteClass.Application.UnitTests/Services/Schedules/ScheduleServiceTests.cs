@@ -1984,6 +1984,92 @@ public sealed class ScheduleServiceTests
             s.StartDateTime.Hour == 12 && s.StartDateTime.Minute == 30);
     }
 
+    [Fact]
+    public async Task ConvertToRecurring_SourceWeekdayNotSelected_MovesSourceToFirstOccurrence()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.PatternId = null;
+        session.StartDateTime = Utc(2026, 8, 25, 4, 0); // Tuesday 11:00 VN
+        session.EndDateTime = Utc(2026, 8, 25, 5, 30);
+        var (sut, createdSessions) = CreateConvertSut(userId, session);
+
+        var result = await sut.ConvertToRecurringAsync(
+            session.SessionId,
+            new ConvertToRecurringInput(
+                [DayOfWeek.Wednesday],
+                "11:00",
+                "12:30",
+                new DateTime(2026, 8, 25),
+                "Occurrences",
+                2,
+                null,
+                "Phòng A",
+                null));
+
+        session.StartDateTime.Should().Be(Utc(2026, 8, 26, 4, 0)); // Wednesday 11:00 VN
+        session.EndDateTime.Should().Be(Utc(2026, 8, 26, 5, 30));
+        createdSessions().Should().ContainSingle()
+            .Which.StartDateTime.Should().Be(Utc(2026, 9, 2, 4, 0));
+        result.GeneratedSessionsCount.Should().Be(2);
+    }
+
+    [Fact]
+    public async Task ConvertToRecurring_EarlyMorningVnSession_MatchesSourceDayByLocalDate()
+    {
+        var userId = Guid.NewGuid();
+        var session = CreateSession();
+        session.PatternId = null;
+        session.StartDateTime = Utc(2026, 8, 24, 23, 30); // Tuesday 25/08 06:30 VN
+        session.EndDateTime = Utc(2026, 8, 25, 1, 0);
+        var (sut, createdSessions) = CreateConvertSut(userId, session);
+
+        var result = await sut.ConvertToRecurringAsync(
+            session.SessionId,
+            new ConvertToRecurringInput(
+                [DayOfWeek.Tuesday],
+                "06:30",
+                "08:00",
+                new DateTime(2026, 8, 25),
+                "Occurrences",
+                3,
+                null,
+                null,
+                null));
+
+        session.StartDateTime.Should().Be(Utc(2026, 8, 24, 23, 30));
+        createdSessions().Select(s => s.StartDateTime).Should().Equal(
+            Utc(2026, 8, 31, 23, 30),
+            Utc(2026, 9, 7, 23, 30));
+        result.GeneratedSessionsCount.Should().Be(3);
+    }
+
+    private (ScheduleService Sut, Func<IReadOnlyList<ClassSession>> CreatedSessions) CreateConvertSut(
+        Guid userId,
+        ClassSession session)
+    {
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(session);
+        schedules.Setup(x => x.HasTeacherOverlapAsync(
+                session.Class.TeacherId,
+                session.SessionId,
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+        List<ClassSession> created = [];
+        schedules.Setup(x => x.AddSessions(It.IsAny<IEnumerable<ClassSession>>()))
+            .Callback<IEnumerable<ClassSession>>(items => created = items.ToList());
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            CreateUserRepository(CreateTeacherUser(userId, session.Class.TeacherId)).Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            new Mock<IUnitOfWork>().Object);
+        return (sut, () => created);
+    }
+
     private static ConvertToRecurringInput ConvertInput(
         DateTime startDate,
         int occurrences = 4,
