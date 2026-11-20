@@ -42,8 +42,13 @@ public sealed record BatchClassAiGradingResultDto(
     /// <summary>Essay questions skipped because they have no rubric (teacher must grade manually).</summary>
     public int SkippedQuestionCount { get; init; }
 
+    /// <summary>Answers (empty or OCR-unreadable) left out of the batch; graded manually per student.</summary>
+    public IReadOnlyList<SkippedUnreadableAnswerDto> SkippedUnreadableAnswers { get; init; } = [];
+
     public string? WarningMessage { get; init; }
 }
+
+public sealed record SkippedUnreadableAnswerDto(Guid AttemptId, Guid QuestionId);
 
 public sealed record TeacherAssignmentGradingDto(
     Guid AssignmentId,

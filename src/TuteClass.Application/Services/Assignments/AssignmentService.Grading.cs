@@ -347,33 +347,67 @@ public sealed partial class AssignmentService
             };
         }
 
+        // Resolve every answer first (OCR for images). An empty or unreadable answer is that student's own
+        // problem: skip just that question, keep grading everyone else, and report it afterwards.
+        var resolvedAnswers = new Dictionary<(Guid AttemptId, Guid QuestionId), string>();
+        var skippedUnreadable = new List<SkippedUnreadableAnswerDto>();
+        using var ocrUsage = AiUsageScope.Begin();
+        foreach (var attempt in targetAttempts)
+        {
+            foreach (var essayQ in essayQuestions)
+            {
+                var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
+                try
+                {
+                    resolvedAnswers[(attempt.AttemptId, essayQ.QuestionId)] =
+                        await ResolveEssayGradingTextAsync(studentAnswer, cancellationToken);
+                }
+                catch (Exception ex) when (ex is BadRequestException or ServiceUnavailableException)
+                {
+                    logger.LogWarning(
+                        "[BatchGrade] Skipping unreadable answer: AttemptId={AttemptId}, QuestionId={QuestionId}, Reason={Reason}",
+                        attempt.AttemptId, essayQ.QuestionId, ex.Message);
+                    skippedUnreadable.Add(new SkippedUnreadableAnswerDto(attempt.AttemptId, essayQ.QuestionId));
+                }
+            }
+        }
+        ocrUsage.Dispose();
+
+        var gradableAttempts = targetAttempts
+            .Where(at => essayQuestions.Any(q => resolvedAnswers.ContainsKey((at.AttemptId, q.QuestionId))))
+            .ToList();
+        var unreadableWarning = skippedUnreadable.Count == 0
+            ? null
+            : $"Bỏ qua {skippedUnreadable.Count} câu có bài làm trống hoặc chưa nhận diện được nội dung; cần chấm thủ công.";
+        var combinedWarning = string.Join(" ", new[] { skipWarning, unreadableWarning }.Where(w => !string.IsNullOrEmpty(w)));
+        if (combinedWarning.Length == 0) combinedWarning = null!;
+
         // Hold credits for every submission job up front: holds commit immediately, so they must not
         // interleave with the outbox rows added below. Each job settles from its own terminal event.
         await using var creditHolds = new AiCreditHoldGroup();
         var outboxIds = new Dictionary<Guid, Guid>();
-        foreach (var attempt in targetAttempts)
+        foreach (var attempt in gradableAttempts)
         {
             var outboxId = Guid.NewGuid();
             outboxIds[attempt.AttemptId] = outboxId;
+            var gradableCount = essayQuestions.Count(q => resolvedAnswers.ContainsKey((attempt.AttemptId, q.QuestionId)));
             creditHolds.Add(await HoldAiCreditsAsync(
-                teacher.TeacherId, AiFeatures.EssayGrading, essayQuestions.Count, outboxId, cancellationToken));
+                teacher.TeacherId, AiFeatures.EssayGrading, gradableCount, outboxId, cancellationToken));
         }
 
-        using var ocrUsage = AiUsageScope.Begin();
         var now = DateTime.UtcNow;
         var totalMessages = 0;
         var totalEssayQuestionsQueued = 0;
 
         var expected = new Dictionary<Guid, HashSet<Guid>>();
         var childJobs = new Dictionary<Guid, Guid>();
-        foreach (var attempt in targetAttempts)
+        foreach (var attempt in gradableAttempts)
         {
             var questionItems = new List<SubmissionEssayGradingQuestionItem>();
 
             foreach (var essayQ in essayQuestions)
             {
-                var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
-                var answerText = await ResolveEssayGradingTextAsync(studentAnswer, cancellationToken);
+                if (!resolvedAnswers.TryGetValue((attempt.AttemptId, essayQ.QuestionId), out var answerText)) continue;
                 var steps = new List<EssayGradingStudentWorkStep>
                 {
                     new(1, answerText, answerText, 1.0m)
@@ -438,7 +472,6 @@ public sealed partial class AssignmentService
         }
 
         creditHolds.KeepAll();
-        ocrUsage.Dispose();
         await ChargeCapturedAiUsageAsync(teacher.TeacherId, AiFeatures.EssayOcr, ocrUsage);
 
         logger.LogInformation(
@@ -449,7 +482,8 @@ public sealed partial class AssignmentService
         {
             TrackingJobId = trackingJobId,
             SkippedQuestionCount = skippedNoRubric.Count,
-            WarningMessage = skipWarning
+            SkippedUnreadableAnswers = skippedUnreadable,
+            WarningMessage = combinedWarning
         };
     }
 
