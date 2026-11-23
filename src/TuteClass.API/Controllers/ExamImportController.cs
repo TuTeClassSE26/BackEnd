@@ -205,7 +205,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             CognitiveLevel: q.CognitiveLevel,
             TagSource: q.TagSource,
             TagConfidence: q.TagConfidence,
-            TagConfirmed: q.TagConfirmed)).ToList();
+            TagConfirmed: q.TagConfirmed,
+            ContentRevision: q.ContentRevision)).ToList();
 
         var globalIssues = review.ReviewIssues.Select(i => new ExamImportReviewIssueResponse(
             Code: i.Code,
@@ -291,7 +292,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             UpdateTags: request.UpdateTags,
             CurriculumNodeId: request.CurriculumNodeId,
             CognitiveLevel: request.CognitiveLevel,
-            TagConfirmed: request.TagConfirmed);
+            TagConfirmed: request.TagConfirmed,
+            ExpectedContentRevision: request.ExpectedContentRevision);
 
         var updated = await assignmentService.UpdateQuestionAsync(jobId, questionId, input, cancellationToken);
 
@@ -329,7 +331,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             CognitiveLevel: updated.CognitiveLevel,
             TagSource: updated.TagSource,
             TagConfidence: updated.TagConfidence,
-            TagConfirmed: updated.TagConfirmed));
+            TagConfirmed: updated.TagConfirmed,
+            ContentRevision: updated.ContentRevision));
     }
 
     [HttpPut("{jobId:guid}/question-scores")]

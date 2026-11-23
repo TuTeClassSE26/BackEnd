@@ -42,7 +42,8 @@ public sealed record ExamImportReviewQuestionResponse(
     string? CognitiveLevel = null,
     string? TagSource = null,
     decimal? TagConfidence = null,
-    bool TagConfirmed = false);
+    bool TagConfirmed = false,
+    string? ContentRevision = null);
 
 public sealed record ExamImportReviewChoiceResponse(
     Guid OptionId,
@@ -70,7 +71,8 @@ public sealed record UpdateExamImportQuestionRequest(
     bool UpdateTags = false,
     Guid? CurriculumNodeId = null,
     string? CognitiveLevel = null,
-    bool TagConfirmed = false);
+    bool TagConfirmed = false,
+    string? ExpectedContentRevision = null);
 
 public sealed record UpdateExamImportChoiceRequest(
     Guid? OptionId,

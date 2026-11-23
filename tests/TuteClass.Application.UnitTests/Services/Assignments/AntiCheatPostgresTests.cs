@@ -116,6 +116,25 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture)
         review.Questions![0].CorrectOptionIds.Should().Contain(scenario.OptionId);
     }
 
+    // Regression: syncing an import review into an already linked draft returned 409 ConcurrentUpdate as soon as a
+    // teacher added an answer option (observed against the running API). New options are now registered as explicit INSERTs.
+    [PostgresFact]
+    public async Task NewOptionOfTrackedQuestion_AddedThroughRepository_IsInserted()
+    {
+        var scenario = await Seed(start: false);
+        await using var db = fixture.Context();
+        var question = await db.AssignmentQuestions.Include(q => q.Options).SingleAsync(q => q.QuestionId == scenario.QuestionId);
+        var newId = Guid.NewGuid();
+
+        new AssignmentRepository(db).AddQuestionOption(new AssignmentQuestionOption
+        { OptionId = newId, QuestionId = question.QuestionId, Content = "Added", IsCorrect = false, OrderIndex = 2 });
+        await db.SaveChangesAsync();
+
+        await using var verify = fixture.Context();
+        (await verify.AssignmentQuestionOptions.CountAsync(o => o.QuestionId == scenario.QuestionId && !o.IsDeleted)).Should().Be(2);
+        (await verify.AssignmentQuestionOptions.AnyAsync(o => o.OptionId == newId)).Should().BeTrue();
+    }
+
     private static ReportViolationInput Report(string type = ExamViolationTypes.TabSwitch, Guid? incident = null, Guid? key = null)
         => new(type, incident ?? Guid.NewGuid(), key ?? Guid.NewGuid());
 

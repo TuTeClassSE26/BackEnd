@@ -517,6 +517,8 @@ public sealed partial class AssignmentRepository(ApplicationDbContext context) :
         await context.StudentAnswers.AddAsync(answer, cancellationToken);
     }
 
+    public void AddQuestionOption(AssignmentQuestionOption option) => context.AssignmentQuestionOptions.Add(option);
+
     public void UpdateStudentAnswer(StudentAnswer answer)
     {
         AttachIfDetached(answer);

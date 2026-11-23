@@ -137,7 +137,7 @@ public sealed partial class AssignmentService
             SessionId: job.SessionId,
             PreviewUrl: previewUrl,
             PreviewReference: job.PreviewKey,
-            Questions: mergedQuestions,
+            Questions: mergedQuestions.Select(ExamImportQuestionRevision.WithRevision).ToList(),
             ReviewIssues: globalIssues,
             DurationMinutes: parsedResult.DurationMinutes is > 0
                 ? parsedResult.DurationMinutes
@@ -198,6 +198,17 @@ public sealed partial class AssignmentService
         if (originalQuestion is null)
         {
             throw new NotFoundException("Câu hỏi không thuộc kết quả nhập đề thi này.");
+        }
+
+        // Saving from an outdated copy (another tab/device, an AI batch result) must not silently overwrite a newer one.
+        var currentRevision = ExamImportQuestionRevision.Of(originalQuestion);
+        if (input.ExpectedContentRevision is not null
+            && !string.Equals(input.ExpectedContentRevision, currentRevision, StringComparison.Ordinal))
+        {
+            throw new ConflictException(
+                "Câu hỏi này vừa được cập nhật từ nơi khác (tab hoặc thiết bị khác). Hãy xem bản mới nhất trước khi lưu.",
+                "QUESTION_REVISION_CONFLICT")
+            { CurrentBindings = new { questionId, contentRevision = currentRevision } };
         }
 
         if (input.Score is { } requestedScore && requestedScore != originalQuestion.Score)
@@ -283,8 +294,23 @@ public sealed partial class AssignmentService
             || JsonSerializer.Serialize(sanitizedChoices, JsonOptions) != JsonSerializer.Serialize(originalQuestion.Choices, JsonOptions)
             || !string.IsNullOrWhiteSpace(input.Rubric) && input.Rubric != originalQuestion.Rubric;
         if (stemVisualService is not null && materialChange)
+        {
+            // The editor re-sends every field on each autosave, and the teacher-facing explanation/content can
+            // differ from the generated source (e.g. the sample answer is rebuilt from barem checkpoints).
+            // Only fields the teacher actually changed may reach the visual invalidation, otherwise a plain
+            // save (barem, score...) would stale the AI illustration and drop the verified solution method.
+            var edit = System.Text.Json.JsonSerializer.SerializeToNode(input, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
+            if (edit is System.Text.Json.Nodes.JsonObject editObject)
+            {
+                if (patch.Content == originalQuestion.Content) editObject.Remove("content");
+                if (explanation == originalQuestion.Explanation) editObject.Remove("explanation");
+                if (JsonSerializer.Serialize(sanitizedChoices, JsonOptions) == JsonSerializer.Serialize(originalQuestion.Choices, JsonOptions))
+                    editObject.Remove("choices");
+                if (questionType == originalQuestion.QuestionType) editObject.Remove("questionType");
+            }
             await stemVisualService.InvalidateEditAsync(jobId, questionId,
-                System.Text.Json.JsonSerializer.SerializeToElement(input, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)), cancellationToken);
+                System.Text.Json.JsonSerializer.SerializeToElement(edit, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)), cancellationToken);
+        }
 
         try
         {
@@ -324,8 +350,16 @@ public sealed partial class AssignmentService
             TagConfidence: tags.Confidence,
             TagConfirmed: tags.Confirmed);
         var taggedQuestion = (await AttachTagNamesAsync(job, [updatedQuestion], cancellationToken)).Single();
-        return stemVisualService is null ? taggedQuestion
+        var enrichedQuestion = stemVisualService is null ? taggedQuestion
             : (await stemVisualService.EnrichReviewAsync(jobId, [taggedQuestion], cancellationToken)).Single();
+
+        // The revision is computed from the stored state (same merge the review uses), so the client can send it
+        // back on its next save without false conflicts.
+        var savedCorrections = await examImportJobRepository.GetCorrectionsByJobIdAsync(jobId, cancellationToken);
+        var savedQuestion = ExamImportResultLoader.MergeQuestionsWithCorrections(
+                jobId, parsedResult.Questions ?? [], savedCorrections, logger, blocks: parsedResult.Blocks)
+            .FirstOrDefault(question => question.QuestionId == questionId);
+        return savedQuestion is null ? enrichedQuestion : enrichedQuestion with { ContentRevision = ExamImportQuestionRevision.Of(savedQuestion) };
     }
 
     public async Task<ExamImportQuestionScoresDto> UpdateQuestionScoresAsync(

@@ -41,7 +41,8 @@ public sealed record ExamImportReviewQuestionDto(
     string? CognitiveLevel = null,
     string? TagSource = null,
     decimal? TagConfidence = null,
-    bool TagConfirmed = false);
+    bool TagConfirmed = false,
+    string? ContentRevision = null);
 
 public sealed record ExamImportReviewChoiceDto(
     Guid OptionId,

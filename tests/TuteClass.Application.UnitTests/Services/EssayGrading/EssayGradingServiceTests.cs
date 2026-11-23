@@ -815,6 +815,54 @@ public sealed class EssayGradingServiceTests
     }
 
     [Fact]
+    public async Task SaveRubric_MethodsWithoutIds_GetStableIdsAndExactlyOnePrimary()
+    {
+        var assignment = SetupEssayAssignment();
+        var question = assignment.Questions.Single();
+        RubricMethodDto[] methods =
+        [
+            new(null, "Cách 1", false, [new(1, "A", 10m)]),
+            new("", "Cách 2", false, [new(1, "B", 10m)]),
+            new("M01", "Cách 3", true, [new(1, "C", 10m)]),
+        ];
+
+        var saved = await _sut.SaveRubricAsync(new(null, assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "A", 10m)], Methods: methods));
+
+        saved.Methods!.Select(m => m.MethodId).Should().OnlyHaveUniqueItems().And.OnlyContain(id => !string.IsNullOrWhiteSpace(id));
+        saved.Methods!.Count(m => m.IsPrimary).Should().Be(1);
+        saved.Methods!.Single(m => m.IsPrimary).MethodName.Should().Be("Cách 3");
+    }
+
+    [Fact]
+    public async Task SaveRubric_RetainsAnswerSourceAndMethodName()
+    {
+        var assignment = SetupEssayAssignment();
+        var question = assignment.Questions.Single();
+
+        var saved = await _sut.SaveRubricAsync(new(null, assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "Step", 10m)], FinalAnswer: "x = 1", FinalAnswerSource: "teacher", SolutionMethodName: "Phân tích"));
+
+        saved.FinalAnswerSource.Should().Be("TEACHER");
+        saved.SolutionMethodName.Should().Be("Phân tích");
+        var reread = await _sut.GetRubricAsync(assignment.AssignmentId, question.QuestionId);
+        reread!.FinalAnswerSource.Should().Be("TEACHER");
+    }
+
+    [Fact]
+    public async Task SaveRubric_MethodWithoutSteps_IsRejected()
+    {
+        var assignment = SetupEssayAssignment();
+        var question = assignment.Questions.Single();
+        RubricMethodDto[] methods = [new(null, "Trống", false, [])];
+
+        await FluentActions.Invoking(() => _sut.SaveRubricAsync(new(null, assignment.AssignmentId, question.QuestionId, false, null,
+                [new(1, "Step", 10m)], Methods: methods)))
+            .Should().ThrowAsync<BadRequestException>();
+        question.Rubric.Should().BeNull();
+    }
+
+    [Fact]
     public async Task SaveRubric_UpdateOfficial_InvalidatesConfirmationAndPreservesId()
     {
         var assignment = SetupEssayAssignment();

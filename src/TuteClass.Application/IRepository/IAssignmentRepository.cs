@@ -107,6 +107,12 @@ public interface IAssignmentRepository
 
     void UpdateStudentAnswer(StudentAnswer answer);
 
+    /// <summary>
+    /// Registers a brand-new option of an already tracked question as an explicit INSERT. Adding it only to the
+    /// question's navigation made the import-draft sync and publish fail with ConcurrentUpdate (HTTP 409).
+    /// </summary>
+    void AddQuestionOption(AssignmentQuestionOption option);
+
     Task AddStudentAnswerAttachmentAsync(
         StudentAnswerAttachment attachment,
         CancellationToken cancellationToken = default);

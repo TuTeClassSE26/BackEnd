@@ -25,10 +25,14 @@ public static class EssayStepMapping
 
     public static decimal Score(decimal cap, decimal aiScore, IReadOnlyList<StepEvaluationDto>? steps)
     {
-        if (steps is not { Count: > 0 }) return Math.Clamp(aiScore, 0m, cap);
+        if (steps is not { Count: > 0 }) return RoundWithin(Math.Clamp(aiScore, 0m, cap), cap);
         foreach (var step in steps) Map(step);
-        return EssayDeductionScoring.Calculate(cap, steps.Select(s => s.Deduction));
+        return RoundWithin(EssayDeductionScoring.Calculate(cap, steps.Select(s => s.Deduction)), cap);
     }
+
+    // Two decimals, halves rounded up, never above the question's own maximum.
+    private static decimal RoundWithin(decimal value, decimal cap) =>
+        Math.Min(Math.Round(value, 2, MidpointRounding.AwayFromZero), cap);
 
     private static IReadOnlyList<StepErrorResultDto>? MapErrors(IReadOnlyList<StepErrorDto>? errors)
     {

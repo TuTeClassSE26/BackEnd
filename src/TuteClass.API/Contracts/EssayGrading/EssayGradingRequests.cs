@@ -28,9 +28,11 @@ public sealed record SaveRubricRequest(
     string? FinalAnswer = null,
     IReadOnlyList<string>? StrategySteps = null,
     IReadOnlyList<string>? CommonPitfalls = null,
-    IReadOnlyList<RubricMethodDto>? Methods = null)
+    IReadOnlyList<RubricMethodDto>? Methods = null,
+    string? FinalAnswerSource = null,
+    string? SolutionMethodName = null)
 {
-    public SaveRubricInput ToInput() => new(RubricId, AssignmentId, QuestionId, IsOfficial, SessionInfo, Steps, CoreConcept, FinalAnswer, StrategySteps, CommonPitfalls, Methods);
+    public SaveRubricInput ToInput() => new(RubricId, AssignmentId, QuestionId, IsOfficial, SessionInfo, Steps, CoreConcept, FinalAnswer, StrategySteps, CommonPitfalls, Methods, FinalAnswerSource, SolutionMethodName);
 }
 
 public sealed record ConfirmRubricRequest(bool ApplyRegrade = false);

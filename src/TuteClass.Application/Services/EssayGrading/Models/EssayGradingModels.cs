@@ -18,7 +18,7 @@ public sealed record SessionInfoDto(
     string? LearningObjectives = null);
 
 public sealed record RubricMethodDto(
-    string MethodId,
+    string? MethodId,
     string MethodName,
     bool IsPrimary,
     IReadOnlyList<RubricStepDto> Steps);
@@ -36,7 +36,9 @@ public sealed record RubricDto(
     string? FinalAnswer = null,
     IReadOnlyList<string>? StrategySteps = null,
     IReadOnlyList<string>? CommonPitfalls = null,
-    IReadOnlyList<RubricMethodDto>? Methods = null);
+    IReadOnlyList<RubricMethodDto>? Methods = null,
+    string? FinalAnswerSource = null,
+    string? SolutionMethodName = null);
 
 public sealed record GenerateRubricInput(
     string QuestionContent,
@@ -61,7 +63,9 @@ public sealed record SaveRubricInput(
     string? FinalAnswer = null,
     IReadOnlyList<string>? StrategySteps = null,
     IReadOnlyList<string>? CommonPitfalls = null,
-    IReadOnlyList<RubricMethodDto>? Methods = null);
+    IReadOnlyList<RubricMethodDto>? Methods = null,
+    string? FinalAnswerSource = null,
+    string? SolutionMethodName = null);
 
 public sealed record ConfirmRubricInput(
     Guid RubricId,
