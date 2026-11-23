@@ -127,4 +127,36 @@ public sealed class EssayBatchDispatchContractTests
         Assert.Equal(1, result.SkippedQuestionCount);
         Assert.False(string.IsNullOrWhiteSpace(result.WarningMessage));
     }
+
+    [Fact]
+    public async Task Batch_IgnoresDeletedEssayQuestions_NoAiNoWarning()
+    {
+        var userId = Guid.NewGuid();
+        var teacher = new TeacherProfile();
+        var classroom = new ClassEntity { TeacherId = teacher.TeacherId };
+        var assignment = new Assignment { ClassId = classroom.ClassId };
+        assignment.Questions.Add(new AssignmentQuestion { QuestionType = "ESSAY", Content = "Removed", Score = 5m, IsDeleted = true });
+        var attempt = new AssignmentAttempt { AssignmentId = assignment.AssignmentId, Status = AttemptStatuses.Submitted };
+        var current = new Mock<ICurrentUser>();
+        current.SetupGet(x => x.IsAuthenticated).Returns(true);
+        current.SetupGet(x => x.UserId).Returns(userId);
+        var users = new Mock<IUserRepository>();
+        users.Setup(x => x.GetTeacherProfileByUserIdAsync(userId, It.IsAny<CancellationToken>())).ReturnsAsync(teacher);
+        var classes = new Mock<IClassRepository>();
+        classes.Setup(x => x.GetByIdAsync(classroom.ClassId, It.IsAny<CancellationToken>())).ReturnsAsync(classroom);
+        var assignments = new Mock<IAssignmentRepository>();
+        assignments.Setup(x => x.GetAssignmentByIdAsync(assignment.AssignmentId, true, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+        assignments.Setup(x => x.GetAttemptsByAssignmentIdAsync(assignment.AssignmentId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new[] { attempt });
+        var service = AssignmentServiceFactory.Create(current.Object, users.Object, assignments.Object,
+            classRepository: classes.Object, outboxRepository: new Mock<IOutboxRepository>(MockBehavior.Strict).Object,
+            essayGradingAiClient: Mock.Of<IEssayGradingAiClient>(MockBehavior.Strict));
+
+        var result = await service.BatchGradeClassWithAiAsync(assignment.AssignmentId);
+
+        Assert.Equal(0, result.TotalSubmissionsQueued);
+        Assert.Equal(0, result.SkippedQuestionCount);
+        Assert.True(string.IsNullOrWhiteSpace(result.WarningMessage));
+    }
 }

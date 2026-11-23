@@ -1304,7 +1304,16 @@ Request:
   "finalAnswer": "x = -1 hoặc x = 1",
   "strategySteps": ["Phân tích nhân tử"],
   "commonPitfalls": ["Thiếu nghiệm âm"],
-  "methods": []
+  "finalAnswerSource": "TEACHER",
+  "solutionMethodName": "Phân tích nhân tử",
+  "methods": [
+    {
+      "methodId": null,
+      "methodName": "Cách 2",
+      "isPrimary": false,
+      "steps": [{ "stepNumber": 1, "description": "Giải trực tiếp", "maxScore": 4 }]
+    }
+  ]
 }
 ```
 
@@ -1318,6 +1327,9 @@ Persistence and validation (current implementation):
 - The question must be an active ESSAY question belonging to the assignment. Omit `questionId` only when exactly one active question exists; the response resolves its canonical ID. Unknown question or ambiguous omission returns 400.
 - Primary `steps` and each supplied alternate method's steps must be non-empty, have unique positive step numbers, non-empty descriptions, non-negative decimal scores and a positive total. When question score is positive, each method/primary total must equal that score exactly. Display rounding must not alter payload scores.
 - `sessionInfo`, solution/criteria, methods, `coreConcept`, `finalAnswer`, `strategySteps` and `commonPitfalls` are retained in the saved DTO.
+- `finalAnswerSource` (`AI` or `TEACHER`, case-insensitive; empty is allowed) and `solutionMethodName` are retained, so a teacher-written answer is not shown as AI-generated after reload. Any other `finalAnswerSource` value is rejected with 400 `ValidationFailed`.
+- `methods[].methodId` is optional. A method with a missing, blank or duplicate ID receives a stable ID (`M01`, `M02`, ...) on save, and exactly one method is stored as `isPrimary` (the first flagged one, otherwise the first method). Clients must read IDs from the response.
+- Files attached to the answer, a method or a step are referenced from rubric text as `teacher-reference-{attachmentId}.{ext}`. Upload them with the teacher-reference attachment endpoints first and replace browser-local markers (`teacher-reference-local-*`) with the returned attachment IDs before saving; local markers are never valid persisted content.
 - Every save sets `isOfficial=false`, even if the body says true or the previous rubric was official. An update preserves the persisted ID and requires confirmation again. Save does not ingest to AI or queue regrade.
 - Missing assignment/update target returns 404; wrong ownership returns 403; malformed stored rubric JSON returns 503. Keep dirty state on all failed saves.
 
@@ -1339,7 +1351,7 @@ Response `200`: `RubricDto`.
 
 Response `404`: no rubric found in the requested scope. By-ID lookup resolves the exact JSON `rubricId` across active assignments, including drafts; it does not interpret that ID as an assignment ID.
 
-- By assignment/question, an absent assignment or rubric returns 404. Omit question ID only for a single-question assignment; an ambiguous multi-question lookup may return 404 rather than selecting an arbitrary question.
+- By assignment/question, an absent assignment or rubric returns 404. Soft-deleted questions are ignored. Omit question ID only for a single active-question assignment; an ambiguous multi-question lookup may return 404 rather than selecting an arbitrary question.
 - A found assignment is checked for teacher ownership before returning its rubric. 403 is an access failure.
 - Invalid stored rubric JSON in assignment/question lookup is a 503 data/service failure, not rubric absence. The by-ID candidate lookup skips JSON it cannot identify, so 404 from that route does not establish overall storage integrity.
 - Controller absence responses contain a message, not `RubricDto`. Never put a 404 body into the rubric cache.

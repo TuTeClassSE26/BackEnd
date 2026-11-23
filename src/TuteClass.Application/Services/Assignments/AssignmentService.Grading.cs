@@ -71,7 +71,7 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Chức năng AI soi câu chỉ áp dụng cho câu hỏi tự luận (ESSAY).", "NOT_ESSAY_QUESTION");
         }
 
-        var rubricPayload = EssayRubricInput.Build(question.Rubric, attempt.AssignmentId, question.QuestionId);
+        var rubricPayload = BuildRubricOrEmpty(question, attempt.AssignmentId);
         if (rubricPayload.ReferenceMethod is null)
         {
             // No rubric: not an error. Skip AI (no credits used) and ask the teacher to grade manually.
@@ -118,7 +118,7 @@ public sealed partial class AssignmentService
         {
             studentAnswer.AiSuggestedScore = suggestedScore;
             studentAnswer.AiFeedbackJson = aiFeedbackJson;
-            if (studentAnswer.GradingStatus != GradingStatuses.TeacherConfirmed)
+            if (EssayAnswerGuards.CanMarkAiSuggested(studentAnswer))
                 studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
 
             assignmentRepository.UpdateStudentAnswer(studentAnswer);
@@ -188,7 +188,7 @@ public sealed partial class AssignmentService
         var noRubricResults = new List<SingleQuestionAiEvaluationResultDto>();
         foreach (var q in essayQuestions)
         {
-            var qRubric = EssayRubricInput.Build(q.Rubric, attempt.AssignmentId, q.QuestionId);
+            var qRubric = BuildRubricOrEmpty(q, attempt.AssignmentId);
             if (qRubric.ReferenceMethod is null)
             {
                 noRubricResults.Add(NoRubricResult(attemptId, q));
@@ -255,7 +255,7 @@ public sealed partial class AssignmentService
             {
                 studentAnswer.AiSuggestedScore = suggestedScore;
                 studentAnswer.AiFeedbackJson = aiFeedbackJson;
-                if (studentAnswer.GradingStatus != GradingStatuses.TeacherConfirmed)
+                if (EssayAnswerGuards.CanMarkAiSuggested(studentAnswer))
                     studentAnswer.GradingStatus = GradingStatuses.AiSuggested;
 
                 assignmentRepository.UpdateStudentAnswer(studentAnswer);
@@ -325,12 +325,16 @@ public sealed partial class AssignmentService
             .ToList();
 
         var essayQuestions = assignment.Questions
-            .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            .Where(q => !q.IsDeleted && string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
             .ToList();
 
         // Questions without a rubric are not an error: skip them and warn the teacher to grade manually.
-        var rubricInputs = essayQuestions.ToDictionary(
-            q => q.QuestionId, q => EssayRubricInput.Build(q.Rubric, assignmentId, q.QuestionId));
+        // A malformed rubric on one question must not break grading of the others: treat it as "no rubric".
+        var rubricInputs = new Dictionary<Guid, EssayRubricInput.Payload>();
+        foreach (var q in essayQuestions)
+        {
+            rubricInputs[q.QuestionId] = BuildRubricOrEmpty(q, assignmentId);
+        }
         var skippedNoRubric = essayQuestions.Where(q => rubricInputs[q.QuestionId].ReferenceMethod is null).ToList();
         essayQuestions = essayQuestions.Except(skippedNoRubric).ToList();
         var skipWarning = skippedNoRubric.Count == 0 ? null : NoRubricBatchWarning(skippedNoRubric.Count);
@@ -487,6 +491,17 @@ public sealed partial class AssignmentService
         };
     }
 
+    /// <summary>A malformed rubric on one question must not abort grading of the others: treat it as "no rubric".</summary>
+    private EssayRubricInput.Payload BuildRubricOrEmpty(AssignmentQuestion question, Guid assignmentId)
+    {
+        try { return EssayRubricInput.Build(question.Rubric, assignmentId, question.QuestionId); }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Rubric of question {QuestionId} is unusable; treating it as missing", question.QuestionId);
+            return EssayRubricInput.Build(null, assignmentId, question.QuestionId);
+        }
+    }
+
     public async Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(
         Guid attemptId,
         Guid questionId,
@@ -516,7 +531,7 @@ public sealed partial class AssignmentService
             throw new ForbiddenException("Bạn không có quyền chấm bài thi này.");
         }
 
-        var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId);
+        var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId && !q.IsDeleted);
         if (question is null)
         {
             throw new NotFoundException("Câu hỏi không thuộc bài thi này.");
@@ -552,7 +567,10 @@ public sealed partial class AssignmentService
             answer.Score = input.FinalScore;
             answer.Feedback = input.FeedbackComment;
             answer.GradingStatus = GradingStatuses.TeacherConfirmed;
-            answer.GradedBy = input.GradedBy ?? (answer.AiSuggestedScore == input.FinalScore ? GradedByTypes.AiAssistedApproved : GradedByTypes.AiOverridden);
+            // No AI score on record means the teacher graded by hand; only compare when AI actually scored.
+            answer.GradedBy = input.GradedBy ?? (answer.AiSuggestedScore is null
+                ? GradedByTypes.TeacherManual
+                : answer.AiSuggestedScore == input.FinalScore ? GradedByTypes.AiAssistedApproved : GradedByTypes.AiOverridden);
 
             if (McqErrorCauseWriter.IsMcq(question))
             {
@@ -633,7 +651,8 @@ public sealed partial class AssignmentService
             }
         }
 
-        var totalScore = attempt.StudentAnswers.Sum(a => a.Score ?? 0m);
+        var liveQuestionIds = attempt.Assignment.Questions.Where(q => !q.IsDeleted).Select(q => q.QuestionId).ToHashSet();
+        var totalScore = attempt.StudentAnswers.Where(a => !a.IsDeleted && liveQuestionIds.Contains(a.QuestionId)).Sum(a => a.Score ?? 0m);
         var now = DateTime.UtcNow;
 
         attempt.CompleteGrading(totalScore);

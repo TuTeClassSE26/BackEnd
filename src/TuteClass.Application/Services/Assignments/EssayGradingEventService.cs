@@ -74,7 +74,22 @@ public sealed class EssayGradingEventService(
                 await transaction.CommitAsync(cancellationToken);
                 return;
             }
-            if (!attempt.Assignment.Questions.Any(q => q.QuestionId == evt.QuestionId && !q.IsDeleted && q.QuestionType == "ESSAY"))
+            // Soft-deleted questions are filtered out of Assignment.Questions, so "missing" means the teacher removed
+            // the question while the AI was grading. Drop the result (and finish the tracker) instead of retrying forever.
+            var gradedQuestion = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == evt.QuestionId);
+            if (gradedQuestion is null || gradedQuestion.IsDeleted)
+            {
+                logger.LogWarning("Ignoring AI grading result for removed question {QuestionId}", evt.QuestionId);
+                await processedEventRepository.AddAsync(new ProcessedEvent
+                {
+                    EventId = eventIdText, EventType = "ESSAY_GRADING_COMPLETED", ProcessedAt = DateTime.UtcNow
+                }, cancellationToken);
+                await unitOfWork.SaveChangesAsync(cancellationToken);
+                await transaction.CommitAsync(cancellationToken);
+                EssayBatchJobTracker.Record(evt.JobId, evt.AttemptId, [evt.QuestionId]);
+                return;
+            }
+            if (gradedQuestion.QuestionType != "ESSAY")
                 throw new BadRequestException("AI result question does not belong to this essay attempt.");
             var answer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == evt.QuestionId);
             var now = DateTime.UtcNow;
@@ -127,7 +142,8 @@ public sealed class EssayGradingEventService(
                 // Do not overwrite AnswerText if it exists
                 answer.AiSuggestedScore = score;
                 answer.AiFeedbackJson = aiFeedbackJson;
-                if (answer.GradingStatus != GradingStatuses.TeacherConfirmed)
+                // A score the teacher typed by hand (not yet confirmed) must not be replaced by the AI suggestion.
+                if (EssayAnswerGuards.CanMarkAiSuggested(answer))
                     answer.GradingStatus = GradingStatuses.AiSuggested;
             }
 
@@ -531,7 +547,13 @@ public sealed class EssayGradingEventService(
                     var answer = attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == item.QuestionId);
                     var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == item.QuestionId);
 
-                    if (question is null || question.IsDeleted || question.QuestionType != "ESSAY")
+                    if (question is null || question.IsDeleted)
+                    {
+                        // Removed while the AI was grading (soft-deleted rows are filtered out): skip it, keep the rest.
+                        logger.LogWarning("Ignoring AI grading result for removed question {QuestionId}", item.QuestionId);
+                        continue;
+                    }
+                    if (question.QuestionType != "ESSAY")
                         throw new BadRequestException("AI question does not belong to this essay submission.");
 
                     var alignment = !string.IsNullOrWhiteSpace(item.StepAlignmentDetails)
@@ -585,7 +607,8 @@ public sealed class EssayGradingEventService(
                     {
                         answer.AiSuggestedScore = score;
                         answer.AiFeedbackJson = aiFeedbackJson;
-                        if (answer.GradingStatus != GradingStatuses.TeacherConfirmed)
+                        // A score the teacher typed by hand (not yet confirmed) must not be replaced by the AI suggestion.
+                        if (EssayAnswerGuards.CanMarkAiSuggested(answer))
                             answer.GradingStatus = GradingStatuses.AiSuggested;
                     }
                 }

@@ -13,6 +13,6 @@ public sealed class VisualRegenerateValidator : AbstractValidator<VisualRegenera
         RuleFor(x => x.SourceVisualId).NotEqual(Guid.Empty).When(x => x.SourceVisualId.HasValue);
         RuleFor(x => x.SourceVisualVersion).GreaterThan(0).When(x => x.SourceVisualVersion.HasValue);
         RuleFor(x => x.SourceVisualVersion).Must((input, _) => input.SourceVisualId.HasValue == input.SourceVisualVersion.HasValue)
-            .WithMessage("Source visual c?n c? ID v? version.");
+            .WithMessage("Source visual cần có ID và version.");
     }
 }

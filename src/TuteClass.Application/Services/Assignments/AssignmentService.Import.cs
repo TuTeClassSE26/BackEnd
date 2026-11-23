@@ -705,7 +705,7 @@ public sealed partial class AssignmentService
                 existingQuestion.OrderIndex = mq.OrderIndex;
                 existingQuestion.QuestionType = mq.QuestionType;
 
-                if (string.IsNullOrWhiteSpace(existingQuestion.Rubric))
+                if (ImportRubricSync.ShouldReplaceRubric(existingQuestion, corrections.FirstOrDefault(c => c.QuestionId == mq.QuestionId), mq.Rubric))
                 {
                     existingQuestion.Rubric = mq.Rubric;
                 }
@@ -734,7 +734,7 @@ public sealed partial class AssignmentService
                         }
                         else
                         {
-                            existingQuestion.Options.Add(new AssignmentQuestionOption
+                            assignmentRepository.AddQuestionOption(new AssignmentQuestionOption
                             {
                                 OptionId = opt.OptionId != Guid.Empty ? opt.OptionId : Guid.NewGuid(),
                                 QuestionId = canonicalQuestionId,

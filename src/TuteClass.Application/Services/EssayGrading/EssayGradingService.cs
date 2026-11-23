@@ -256,6 +256,10 @@ public sealed partial class EssayGradingService(
             throw new ConflictException("Câu hỏi đã có rubric. Hãy cập nhật rubric hiện có.");
         var rubricId = existingHasId ? existing!.RubricId : Guid.NewGuid();
 
+        var methods = NormalizeMethods(input.Methods);
+        var finalAnswerSource = string.Equals(input.FinalAnswerSource, "TEACHER", StringComparison.OrdinalIgnoreCase) ? "TEACHER"
+            : string.Equals(input.FinalAnswerSource, "AI", StringComparison.OrdinalIgnoreCase) ? "AI"
+            : null;
         var totalScore = input.Steps.Sum(s => s.MaxScore);
         var rubric = new RubricDto(
             RubricId: rubricId,
@@ -270,7 +274,9 @@ public sealed partial class EssayGradingService(
             FinalAnswer: input.FinalAnswer,
             StrategySteps: input.StrategySteps,
             CommonPitfalls: input.CommonPitfalls,
-            Methods: input.Methods);
+            Methods: methods,
+            FinalAnswerSource: finalAnswerSource,
+            SolutionMethodName: input.SolutionMethodName);
 
         question.Rubric = JsonSerializer.Serialize(rubric, JsonOptions);
 
@@ -304,15 +310,16 @@ public sealed partial class EssayGradingService(
         string? rawRubricJson = null;
         if (questionId.HasValue && questionId.Value != Guid.Empty && assignment.Questions != null)
         {
-            var question = assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId.Value);
+            var question = assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId.Value && !q.IsDeleted);
             if (question != null && !string.IsNullOrWhiteSpace(question.Rubric))
             {
                 rawRubricJson = question.Rubric;
             }
         }
-        else if (assignment.Questions != null && assignment.Questions.Count == 1)
+        else if (assignment.Questions != null)
         {
-            rawRubricJson = assignment.Questions.First().Rubric;
+            var active = assignment.Questions.Where(q => !q.IsDeleted).ToList();
+            if (active.Count == 1) rawRubricJson = active[0].Rubric;
         }
 
         if (string.IsNullOrWhiteSpace(rawRubricJson))
@@ -471,7 +478,7 @@ public sealed partial class EssayGradingService(
             throw new ServiceUnavailableException("Không thể nhận diện chữ viết tay/OCR từ hình ảnh bài làm của học sinh.");
         }
 
-        throw new ServiceUnavailableException("OCR kh?ng nh?n di?n ???c n?i dung b?i l?m.");
+        throw new ServiceUnavailableException("OCR không nhận diện được nội dung bài làm.");
     }
 
     public async Task<StudentSubmissionResultDto> SubmitStudentAnswerAsync(StudentSubmissionInput input, CancellationToken cancellationToken = default)
@@ -909,7 +916,7 @@ public sealed partial class EssayGradingService(
 
         // Find essay questions
         var essayQuestions = assignment.Questions
-            .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            .Where(q => !q.IsDeleted && string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
             .OrderBy(q => q.OrderIndex)
             .ToList();
 
@@ -1144,6 +1151,28 @@ public sealed partial class EssayGradingService(
         try { return JsonSerializer.Deserialize<RubricDto>(json, JsonOptions)
             ?? throw new ServiceUnavailableException("Rubric lưu trữ không hợp lệ."); }
         catch (JsonException) { throw new ServiceUnavailableException("Rubric lưu trữ không hợp lệ."); }
+    }
+
+    // Methods arrive from the editor without ids (new methods) and possibly without a primary flag.
+    // Give each a stable id and guarantee exactly one primary so grading never sees an ambiguous barem.
+    private static IReadOnlyList<RubricMethodDto>? NormalizeMethods(IReadOnlyList<RubricMethodDto>? methods)
+    {
+        if (methods is null || methods.Count == 0) return methods;
+        var primaryIndex = methods.ToList().FindIndex(m => m.IsPrimary);
+        if (primaryIndex < 0) primaryIndex = 0;
+        var usedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var result = new List<RubricMethodDto>(methods.Count);
+        for (var i = 0; i < methods.Count; i++)
+        {
+            var id = methods[i].MethodId?.Trim();
+            if (string.IsNullOrEmpty(id) || !usedIds.Add(id))
+            {
+                var n = i + 1;
+                do { id = $"M{n++:D2}"; } while (!usedIds.Add(id));
+            }
+            result.Add(methods[i] with { MethodId = id, IsPrimary = i == primaryIndex });
+        }
+        return result;
     }
 
     private static void ValidateSteps(IReadOnlyList<RubricStepDto> steps, decimal questionScore)

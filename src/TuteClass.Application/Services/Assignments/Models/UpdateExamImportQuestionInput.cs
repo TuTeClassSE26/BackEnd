@@ -13,7 +13,8 @@ public sealed record UpdateExamImportQuestionInput(
     bool UpdateTags = false,
     Guid? CurriculumNodeId = null,
     string? CognitiveLevel = null,
-    bool TagConfirmed = false);
+    bool TagConfirmed = false,
+    string? ExpectedContentRevision = null);
 
 public sealed record UpdateExamImportChoiceInput(
     Guid? OptionId,

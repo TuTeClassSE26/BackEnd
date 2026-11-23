@@ -103,13 +103,6 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         var identity = await repository.FindIdentityAsync(jobId, questionId, ct);
         if (identity is null) return; // Legacy/import jobs have no generated snapshot.
         var old = await RevisionAsync(identity, ct);
-        if (Config.Enabled)
-        {
-            if (!edit.TryGetProperty("expectedQuestionVersion", out var expectedVersion) || !expectedVersion.TryGetInt32(out var version)
-                || StemSnapshotProfile.String(edit, "expectedSnapshotHash") is not { } expectedHash)
-                throw Conflict("Sửa câu có visual cần expectedQuestionVersion và expectedSnapshotHash.");
-            Expected(identity, old, version, expectedHash);
-        }
         var edited = JsonNode.Parse(old.RawQuestionJson)!.AsObject();
         // Store the exact edit as unverified provenance; do not invent an AI reference from normalized answers.
         edited["teacherEdit"] = JsonNode.Parse(edit.GetRawText());
@@ -121,6 +114,15 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             var text = explanation.ValueKind == JsonValueKind.String ? explanation.GetString() : "";
             if (edited["questionType"]!.GetValue<string>() == "essay") edited["finalAnswer"] = text;
             else edited["solution"] = text;
+        }
+        // The editor rewrites math delimiters (\( \) -> $ $), newlines and spacing on load. That is a
+        // representation change, not a teacher edit, so keep the verified original text in that case.
+        foreach (var key in new[] { "stem", "finalAnswer", "solution" })
+        {
+            if (edited[key] is JsonValue editedValue && editedValue.TryGetValue<string>(out var editedText)
+                && JsonNode.Parse(old.RawQuestionJson)![key] is JsonValue originalValue && originalValue.TryGetValue<string>(out var originalText)
+                && NormalizeText(editedText) == NormalizeText(originalText))
+                edited[key] = JsonValue.Create(originalText);
         }
         // A teacher edit does not carry a verified GeneratedEssay SolutionMethod.
         // Keep the old method in immutable history, not as the reference for edited content.
@@ -152,6 +154,15 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         string[] visualInputs = ["stem", "questionType", "finalAnswer", "solution", "solutionMethod",
             "teacherReference", "choices", "correctLabels", "statements", "figureSource", "visualRole"];
         if (visualInputs.All(key => JsonNode.DeepEquals(original[key], edited[key]))) return;
+        // Only a save that really changes the question must carry the version the editor saw. A save that
+        // changes nothing (barem, score, repeated autosave) never conflicts, even with a stale local version.
+        if (Config.Enabled)
+        {
+            if (!edit.TryGetProperty("expectedQuestionVersion", out var expectedVersion) || !expectedVersion.TryGetInt32(out var version)
+                || StemSnapshotProfile.String(edit, "expectedSnapshotHash") is not { } expectedHash)
+                throw Conflict("Sửa câu có visual cần expectedQuestionVersion và expectedSnapshotHash.");
+            Expected(identity, old, version, expectedHash);
+        }
         edited["verificationStatus"] = "needs_review";
         // A complete edit (stem + answer present) is accepted automatically and attested to the editing teacher.
         // Only incomplete questions (empty stem, missing/empty answer, no correct choice...) need explicit confirmation.
@@ -162,11 +173,14 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             complete ? DateTime.UtcNow : null);
         repository.Add(next);
         identity.CurrentVersion = next.QuestionVersion;
-        identity.ApprovedOperationId = null;
+        // The approved visual is deliberately kept: a visual stays approved until the teacher explicitly
+        // regenerates or removes it. Editing the question text never invalidates it on its own.
         Touch(identity);
-        var candidates = await repository.GetCandidatesForQuestionAsync(questionId, ct);
-        foreach (var candidate in candidates) candidate.Status = StemVisualStatus.Stale;
     }
+
+    private static string NormalizeText(string? text) => Regex.Replace(
+        (text ?? string.Empty).Replace("\r\n", "\n").Replace("\\(", "$").Replace("\\)", "$").Replace("\\[", "$$").Replace("\\]", "$$"),
+        @"\s+", " ", RegexOptions.CultureInvariant).Trim();
 
     private async Task<VisualOperation> ReserveAsync(Guid teacherId, ReviewQuestionIdentity identity, ReviewQuestionRevision revision,
         string key, SourceVisualIdentity? source, CancellationToken ct, string? policyOverride = null)
@@ -265,8 +279,9 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                     if (completed.Necessity is not ("optional" or "required")) throw new ExamImportEventContractException("Completed necessity unresolved.");
                     if (operation.Policy == "required" && completed.Necessity != "required") throw Conflict("REQUIRED policy cannot be downgraded.");
                     await ValidateManifestAsync(operation, completed, ct);
-                    var current = identity.CurrentVersion == operation.QuestionVersion
-                        && operation.VisualVersion == identity.NextVisualVersion - 1
+                    // A regenerate the teacher asked for still applies when the question text was edited meanwhile:
+                    // edits never invalidate visuals, so only the newest, uncancelled, in-time request counts.
+                    var current = operation.VisualVersion == identity.NextVisualVersion - 1
                         && operation.CancelledAt is null && DateTime.UtcNow <= operation.DeadlineAt;
                     var ownerUserId = current
                         ? await repository.GetTeacherUserIdAsync((await repository.GetJobAsync(operation.AssignmentJobId, ct)).TeacherId, ct)
@@ -651,7 +666,10 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         var current = result.Where(x => x.QuestionVersion == identity.CurrentVersion && x.SnapshotHash == revision.SnapshotHash).ToArray();
         var active = operations.Where(x => x.QuestionVersion == identity.CurrentVersion).OrderByDescending(x => x.VisualVersion).FirstOrDefault();
         var selected = current.LastOrDefault(x => x.OutputHash is not null && x.Status is StemVisualStatus.ReviewRequired or StemVisualStatus.Approved);
-        var approved = current.SingleOrDefault(x => x.OperationId == identity.ApprovedOperationId && x.Status == StemVisualStatus.Approved);
+        // An approval survives question edits, so the approved visual may belong to an older question version.
+        var approved = result.SingleOrDefault(x => x.OperationId == identity.ApprovedOperationId && x.Status == StemVisualStatus.Approved);
+        var approvedIsCurrent = approved is not null && approved.QuestionVersion == identity.CurrentVersion && approved.SnapshotHash == revision.SnapshotHash;
+        selected ??= approved;
         var job = await repository.GetJobAsync(jobId, ct);
         var reviewable = job.Status is ExamImportStatus.ReviewRequired or ExamImportStatus.Verified;
         var verified = IsEligible(revision);
@@ -673,6 +691,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             active?.OperationId, selected, approved, reviewable && verified && selected?.Status == StemVisualStatus.ReviewRequired,
             canRegenerate,
             job.Status == ExamImportStatus.Verified && verified && (approved ?? selected)?.Necessity == "optional"
+                && (approved is null || approvedIsCurrent)
                 && Config.Policy != "required" && operations.All(o => o.QuestionVersion != identity.CurrentVersion || o.Policy != "required" && o.Necessity != "required"), issues,
             reviewable && revision.VerificationStatus == "needs_review" && !verified,
             cannotRegenerateReason);
@@ -781,10 +800,14 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         {
             var revision = await RevisionAsync(identity, ct);
             var operations = await repository.GetOperationsForRevisionAsync(identity.CurrentVersion, identity.QuestionId, ct);
-            if (!Config.Enabled && operations.Count == 0 && Config.Policy != "required") continue; // v1 OFF regression.
+            // The approval survives question edits, so the approved operation may belong to an older question version.
+            var selected = identity.ApprovedOperationId.HasValue
+                ? operations.SingleOrDefault(x => x.OperationId == identity.ApprovedOperationId)
+                    ?? await repository.GetOperationAsync(identity.ApprovedOperationId.Value, ct)
+                : null;
+            if (!Config.Enabled && operations.Count == 0 && selected is null && Config.Policy != "required") continue; // v1 OFF regression.
             if (!IsEligible(revision)) throw new StemVisualValidationException("QUESTION_REVERIFICATION_REQUIRED", "Câu hỏi sửa chưa được giáo viên xác nhận.");
-            if (Config.Policy == "required" && operations.Count == 0) throw new StemVisualValidationException("VISUAL_REQUIRED", "Required visual chưa được tạo.");
-            var selected = identity.ApprovedOperationId.HasValue ? operations.SingleOrDefault(x => x.OperationId == identity.ApprovedOperationId) : null;
+            if (Config.Policy == "required" && operations.Count == 0 && selected is null) throw new StemVisualValidationException("VISUAL_REQUIRED", "Required visual chưa được tạo.");
             if (selected is null)
             {
                 if (Config.Policy == "required") throw new StemVisualValidationException("VISUAL_REQUIRED", "Required policy cần exact approved visual.");
@@ -795,17 +818,27 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                     && operations.Single(x => x.OperationId == removed.OperationId).Necessity == "optional";
                 // An edited question (new version) has no visual operation of its own. It stays publishable as plain text
                 // as long as no earlier version of it required a visual.
+                var allOperations = await repository.GetOperationsForQuestionAsync(identity.QuestionId, ct);
                 var noVisualNeeded = operations.Count == 0
-                    && (await repository.GetOperationsForQuestionAsync(identity.QuestionId, ct))
-                        .All(x => x.Policy != "required" && x.Necessity != "required");
-                if (!removalValid && !noVisualNeeded && (latest is null || latest.Necessity != "optional" || latest.Policy == "required"
+                    && allOperations.All(x => x.Policy != "required" && x.Necessity != "required");
+                // The teacher deleted the image on purpose (the newest visual was rejected/removed by them): the question
+                // is published as plain text, even though that visual was generated with a "required" request.
+                var storedCandidates = await repository.GetCandidatesForOperationsAsync(allOperations.Select(o => o.OperationId).ToArray(), ct);
+                var newestOperation = allOperations.OrderByDescending(x => x.VisualVersion).FirstOrDefault();
+                var teacherRemoved = Config.Policy != "required" && newestOperation is not null
+                    && storedCandidates.Any(c => c.OperationId == newestOperation.OperationId
+                        && (c.Status == StemVisualStatus.Rejected && c.RejectedByUserId != null
+                            || c.Status == StemVisualStatus.Removed && c.RemovedByUserId != null));
+                if (!removalValid && !noVisualNeeded && !teacherRemoved && (latest is null || latest.Necessity != "optional" || latest.Policy == "required"
                     || latest.Status is not (StemVisualStatus.NotRequired or StemVisualStatus.Disabled)))
                     throw new StemVisualValidationException("VISUAL_NOT_PUBLISHABLE", "Visual required/unresolved/stale/unapproved chặn publish.");
             }
             var question = assignment.Questions.SingleOrDefault(x => !x.IsDeleted && x.QuestionId == identity.QuestionId)
                 ?? throw Conflict("Published question không khớp review identity.");
             using var snapshot = JsonDocument.Parse(revision.SnapshotJson);
-            if (question.Content != snapshot.RootElement.GetProperty("stem").GetString()
+            // Whitespace/math-delimiter rewrites by the editor are not edits (see InvalidateEditAsync), so the
+            // published text is compared in the same normalized form as the verified snapshot.
+            if (NormalizeText(question.Content) != NormalizeText(snapshot.RootElement.GetProperty("stem").GetString())
                 || question.QuestionType.ToLowerInvariant() != snapshot.RootElement.GetProperty("questionType").GetString())
                 throw Conflict("Published content không khớp exact snapshot revision.");
             var options = question.Options.Where(x => !x.IsDeleted).OrderBy(x => x.OrderIndex).ToArray();
@@ -814,17 +847,19 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             {
                 var items = snapshot.RootElement.GetProperty(kind == "mcq" ? "choices" : "statements").EnumerateArray().ToArray();
                 var correctLabels = snapshot.RootElement.GetProperty("correctLabels").EnumerateArray().Select(x => x.GetString()).ToHashSet();
-                if (items.Length != options.Length || items.Where((item, i) => options[i].Content != item.GetProperty("content").GetString()
+                if (items.Length != options.Length || items.Where((item, i) => NormalizeText(options[i].Content) != NormalizeText(item.GetProperty("content").GetString())
                     || options[i].IsCorrect != (kind == "mcq" ? correctLabels.Contains(item.GetProperty("label").GetString()) : item.GetProperty("isCorrect").GetBoolean())).Any())
                     throw Conflict("Published choices/statements không khớp exact snapshot revision.");
             }
-            question.PublishedQuestionVersion = identity.CurrentVersion;
-            question.PublishedSnapshotHash = revision.SnapshotHash;
+            // The published binding follows the approved visual's own question version/hash, which may be older
+            // than the current text because approvals are never dropped by edits.
+            question.PublishedQuestionVersion = selected?.QuestionVersion ?? identity.CurrentVersion;
+            question.PublishedSnapshotHash = selected?.SnapshotHash ?? revision.SnapshotHash;
             question.PublishedVisualOperationId = selected?.OperationId;
             if (selected is not null)
             {
                 var candidate = await repository.GetCandidateAsync(selected.OperationId, ct);
-                if (candidate.Status != StemVisualStatus.Approved || candidate.ApprovedByUserId is null || selected.SnapshotHash != revision.SnapshotHash)
+                if (candidate.Status != StemVisualStatus.Approved || candidate.ApprovedByUserId is null)
                     throw Conflict("Approved visual không khớp snapshot.");
                 await CheckCandidateAsync(selected, candidate, ct);
             }
@@ -858,7 +893,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         }
         catch (Exception ex) when (ex is ExamImportEventContractException or JsonException)
         {
-            throw new StemVisualValidationException("VISUAL_ARTIFACT_INVALID", "H?nh kh?ng ?? ?i?u ki?n duy?t ho?c ph?t h?nh. Vui l?ng t?o l?i.");
+            throw new StemVisualValidationException("VISUAL_ARTIFACT_INVALID", "Hình không đủ điều kiện duyệt hoặc phát hành. Vui lòng tạo lại.");
         }
     }
     private static IReadOnlyList<VisualIssueDto> VerificationSummary(VisualCandidate candidate)
@@ -905,7 +940,12 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             ?? throw Conflict("Không có exact visual reservation.");
         var candidate = await repository.GetCandidateAsync(op.OperationId, ct);
         var currentRevision = await RevisionAsync(identity, ct);
-        if (candidate.Status == StemVisualStatus.Stale && op.QuestionVersion < identity.CurrentVersion)
+        if (candidate.Status == StemVisualStatus.Approved && op.QuestionVersion < identity.CurrentVersion
+            && identity.ApprovedOperationId == op.OperationId)
+        {
+            // The approved visual carried over from an older question version: the teacher may always remove it.
+        }
+        else if (candidate.Status == StemVisualStatus.Stale && op.QuestionVersion < identity.CurrentVersion)
         {
             var archivedRevision = await repository.GetRevisionAsync(op.QuestionVersion, questionId, ct);
             var currentSnapshot = JsonDocument.Parse(currentRevision.SnapshotJson).RootElement;

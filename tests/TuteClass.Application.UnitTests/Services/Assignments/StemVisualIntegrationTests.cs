@@ -352,13 +352,14 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task EditWhileRenderingCreatesUnverifiedRevision_LateCompletionStaysStale()
+    public async Task EditWhileRenderingCreatesUnverifiedRevision_LateCompletionStillApplies()
     {
         var op = await Generate(); var evt = await Completed(op);
         var edit = JsonSerializer.SerializeToElement(new { content = "Đề đã sửa", expectedQuestionVersion = 1, expectedSnapshotHash = op.SnapshotHash });
         await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default); await db.SaveChangesAsync();
         await Send("completed", evt);
-        db.Set<VisualCandidate>().Single().Status.Should().Be("STALE");
+        // Edits never invalidate visuals: the newest regenerate request still lands as the approved image.
+        db.Set<VisualCandidate>().Single().Status.Should().Be("APPROVED");
         var revision = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 2);
         JsonDocument.Parse(revision.SnapshotJson).RootElement.GetProperty("stem").GetString().Should().Be("Đề đã sửa");
         // The edited question is complete, so it is attested to the editing teacher automatically.
@@ -407,7 +408,54 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task ChangedAnswerKeepsSameStemArchivedImageVisibleWithoutSelectingIt()
+    public async Task EditorRewritingWhitespaceOrMathDelimitersKeepsVisualAndQuestionRevision()
+    {
+        var op = await Generate();
+        await Send("completed", await Completed(op));
+        var initialSelection = db.Set<ReviewQuestionIdentity>().Single(x => x.QuestionId == op.QuestionId).ApprovedOperationId;
+        // Same words, different representation: CRLF, doubled spaces and a trailing newline are not a teacher edit.
+        var stem = Mcq().GetProperty("stem").GetString()!;
+        var rewritten = stem.Replace(" ", "  ").Replace("\n", "\r\n") + "\n";
+        var edit = JsonSerializer.SerializeToElement(new
+        {
+            content = rewritten,
+            expectedQuestionVersion = op.QuestionVersion,
+            expectedSnapshotHash = op.SnapshotHash
+        });
+
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default);
+        await db.SaveChangesAsync();
+
+        db.Set<ReviewQuestionIdentity>().Single(x => x.QuestionId == op.QuestionId).CurrentVersion.Should().Be(1);
+        db.Set<ReviewQuestionIdentity>().Single(x => x.QuestionId == op.QuestionId).ApprovedOperationId.Should().Be(initialSelection);
+        db.Set<ReviewQuestionRevision>().Count(x => x.QuestionId == op.QuestionId).Should().Be(1);
+    }
+
+    [Fact]
+    public async Task PublishAcceptsQuestionTextThatOnlyDiffersInWhitespaceFromTheVerifiedSnapshot()
+    {
+        var op = await Generate();
+        await Send("completed", await Completed(op));
+        var stem = Mcq().GetProperty("stem").GetString()!;
+        var rewritten = stem.Replace(" ", "  ") + "\n";
+        var edit = JsonSerializer.SerializeToElement(new
+        {
+            content = rewritten, expectedQuestionVersion = op.QuestionVersion, expectedSnapshotHash = op.SnapshotHash
+        });
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default);
+        await db.SaveChangesAsync();
+
+        // The published question stores the text the teacher saw; the verified snapshot keeps the original text.
+        var assignment = Publication(op);
+        assignment.Questions.Single().Content = rewritten;
+
+        await service.ValidateAndPinPublicationAsync(job, assignment, default);
+
+        assignment.Questions.Single().PublishedVisualOperationId.Should().Be(op.OperationId);
+    }
+
+    [Fact]
+    public async Task ChangedAnswerKeepsApprovedImageApprovedAndPublishable()
     {
         var op = await Generate();
         await Send("completed", await Completed(op));
@@ -423,16 +471,85 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
 
         var review = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
         review.QuestionVersion.Should().Be(2);
-        review.Candidates.Single(x => x.OperationId == op.OperationId).Status.Should().Be(StemVisualStatus.Stale);
+        review.Candidates.Single(x => x.OperationId == op.OperationId).Status.Should().Be(StemVisualStatus.Approved);
         review.Candidates.Single(x => x.OperationId == op.OperationId).OutputUrl.Should().NotBeNull();
-        review.Visual!.ApprovedCandidate.Should().BeNull();
+        review.Visual!.ApprovedCandidate.Should().NotBeNull();
+        review.Visual.CanRemove.Should().BeFalse("an older-version approval is removed through reject");
+
+        var assignment = Publication(op);
+        await service.ValidateAndPinPublicationAsync(job, assignment, default);
+        var published = assignment.Questions.Single();
+        published.PublishedVisualOperationId.Should().Be(op.OperationId);
+        published.PublishedQuestionVersion.Should().Be(op.QuestionVersion);
 
         await service.RejectAsync(job.JobId, op.QuestionId,
             new(op.QuestionVersion, op.SnapshotHash, op.VisualId, op.VisualVersion,
                 review.Candidates.Single(x => x.OperationId == op.OperationId).OutputHash), default);
         var afterDelete = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
         afterDelete.Candidates.Single(x => x.OperationId == op.OperationId).Status.Should().Be(StemVisualStatus.Rejected);
-        afterDelete.Candidates.Should().NotContain(x => x.Status == StemVisualStatus.Stale && x.OutputUrl != null);
+        afterDelete.Visual!.ApprovedCandidate.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task ApprovedImageSurvivesTwoEditsAndStaysReadableForStudents()
+    {
+        var op = await Generate();
+        await Send("completed", await Completed(op));
+        for (var version = 1; version <= 2; version++)
+        {
+            var current = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == version);
+            var edit = JsonSerializer.SerializeToElement(new
+            {
+                content = Mcq().GetProperty("stem").GetString(), explanation = $"Lời giải lần {version}",
+                expectedQuestionVersion = version, expectedSnapshotHash = current.SnapshotHash
+            });
+            await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default);
+            await db.SaveChangesAsync();
+        }
+        var review = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+        review.QuestionVersion.Should().Be(3);
+        review.Visual!.ApprovedCandidate!.OperationId.Should().Be(op.OperationId);
+
+        var assignment = Publication(op);
+        await service.ValidateAndPinPublicationAsync(job, assignment, default);
+        var published = await service.GetPublishedAsync(assignment.Questions.Single(), default);
+        published.Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task DeletingCarriedImageLetsTheQuestionPublishAsPlainText()
+    {
+        var op = await Generate();
+        await Send("completed", await Completed(op));
+        var edit = JsonSerializer.SerializeToElement(new
+        {
+            content = Mcq().GetProperty("stem").GetString(), explanation = "Lời giải mới",
+            expectedQuestionVersion = op.QuestionVersion, expectedSnapshotHash = op.SnapshotHash
+        });
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default);
+        await db.SaveChangesAsync();
+        var review = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+        await service.RejectAsync(job.JobId, op.QuestionId,
+            new(op.QuestionVersion, op.SnapshotHash, op.VisualId, op.VisualVersion,
+                review.Candidates.Single(x => x.OperationId == op.OperationId).OutputHash), default);
+
+        var assignment = Publication(op);
+        await service.ValidateAndPinPublicationAsync(job, assignment, default);
+        assignment.Questions.Single().PublishedVisualOperationId.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task SaveThatChangesNothingNeverConflictsOnStaleVersion()
+    {
+        var op = await Generate();
+        await Send("completed", await Completed(op));
+        var edit = JsonSerializer.SerializeToElement(new
+        {
+            content = Mcq().GetProperty("stem").GetString(),
+            expectedQuestionVersion = 999, expectedSnapshotHash = "stale"
+        });
+        var act = () => service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default);
+        await act.Should().NotThrowAsync();
     }
 
     [Fact]
