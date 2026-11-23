@@ -227,10 +227,7 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Bài thi chưa được nộp.", "ATTEMPT_NOT_SUBMITTED");
         }
 
-        var allSubmitted = await assignmentRepository.HaveAllStudentsSubmittedAsync(
-            attempt.Assignment.AssignmentId, attempt.Assignment.ClassId, cancellationToken);
-        var canView = allSubmitted || attempt.Assignment.Deadline is { } deadline && deadline <= DateTime.UtcNow;
-        if (!canView)
+        if (!IsScoreReleased(attempt))
         {
             throw new ForbiddenException("Bài làm chưa được mở để xem.");
         }

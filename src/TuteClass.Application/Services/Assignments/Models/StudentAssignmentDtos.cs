@@ -129,7 +129,8 @@ public sealed record StudentQuestionResultDto(
     decimal? EarnedScore, IReadOnlyList<Guid>? CorrectOptionIds, bool? IsCorrect,
     string? Feedback = null,
     IReadOnlyList<StudentEssayStepResultDto>? Steps = null,
-    IReadOnlyList<StudentReviewFileDto>? Files = null);
+    IReadOnlyList<StudentReviewFileDto>? Files = null,
+    PublishedVisualDto? Visual = null);
 
 public sealed record StudentReviewFileDto(
     Guid AttachmentId,

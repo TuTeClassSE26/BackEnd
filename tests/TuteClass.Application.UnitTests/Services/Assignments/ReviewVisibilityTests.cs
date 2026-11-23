@@ -13,11 +13,11 @@ public class ReviewVisibilityTests
 {
     [Theory]
     [InlineData(false, false, "Graded", false, false)]
-    [InlineData(true, false, "Graded", true, true)]
-    [InlineData(true, false, "Submitted", true, false)]
+    [InlineData(true, false, "Graded", false, false)]
     [InlineData(false, true, "Graded", true, true)]
     [InlineData(false, true, "Submitted", true, false)]
-    public async Task Result_EnforcesClassSubmissionOrDeadlineAndGrading(bool completed, bool expired, string status, bool review, bool answersVisible)
+    [InlineData(true, true, "Graded", true, true)]
+    public async Task Result_RequiresTeacherPublishedGradesAndGradedStatus(bool completed, bool published, string status, bool review, bool answersVisible)
     {
         var userId = Guid.NewGuid();
         var student = new StudentProfile { StudentId = Guid.NewGuid(), UserId = userId };
@@ -26,9 +26,9 @@ public class ReviewVisibilityTests
         var question = new AssignmentQuestion { QuestionId = Guid.NewGuid(), QuestionType = "SINGLE_CHOICE", Content = "Question", Score = 1 };
         var correct = new AssignmentQuestionOption { OptionId = Guid.NewGuid(), IsCorrect = true, Content = "Correct" };
         question.Options.Add(correct);
-        var assignment = new Assignment { AssignmentId = Guid.NewGuid(), Deadline = expired ? DateTime.UtcNow.AddMinutes(-1) : DateTime.UtcNow.AddHours(2), Questions = [question], TotalScore = 1, DurationMinutes = 60 };
+        var assignment = new Assignment { AssignmentId = Guid.NewGuid(), Deadline = DateTime.UtcNow.AddMinutes(-1), Questions = [question], TotalScore = 1, DurationMinutes = 60 };
         var attempt = new AssignmentAttempt { AttemptId = Guid.NewGuid(), Assignment = assignment, AssignmentId = assignment.AssignmentId,
-            StudentId = student.StudentId, Status = status, Score = 1, StartedAt = DateTime.UtcNow.AddMinutes(-5), SubmittedAt = DateTime.UtcNow,
+            StudentId = student.StudentId, Status = status, Score = 1, GradesPublishedAt = published ? DateTime.UtcNow : null, StartedAt = DateTime.UtcNow.AddMinutes(-5), SubmittedAt = DateTime.UtcNow,
             StudentAnswers = [new StudentAnswer { QuestionId = question.QuestionId, SelectedOptionId = correct.OptionId, Score = 1 }] };
         var repository = new Mock<IAssignmentRepository>();
         repository.Setup(x => x.GetAttemptByIdAsync(attempt.AttemptId, true, false, It.IsAny<CancellationToken>())).ReturnsAsync(attempt);
@@ -49,7 +49,7 @@ public class ReviewVisibilityTests
             result.TeacherFeedback.Should().BeNull();
             result.Questions!.All(q => q.CorrectOptionIds == null && q.EarnedScore == null && q.IsCorrect == null && q.Feedback == null && q.Steps == null).Should().BeTrue();
         }
-        if (!completed && !expired)
+        if (!published)
         {
             var detail = await service.GetAttemptQuestionsAsync(attempt.AttemptId);
             detail.Questions.Should().BeEmpty();
@@ -83,6 +83,7 @@ public class ReviewVisibilityTests
             StudentId = student.StudentId,
             Status = status,
             Score = 1,
+            GradesPublishedAt = DateTime.UtcNow,
             StartedAt = DateTime.UtcNow.AddMinutes(-5),
             SubmittedAt = DateTime.UtcNow,
             TeacherFeedback = "  Xem lại bước đặt ẩn.  ",
@@ -167,6 +168,7 @@ public class ReviewVisibilityTests
             StudentId = student.StudentId,
             Status = AttemptStatuses.Graded,
             Score = 1,
+            GradesPublishedAt = DateTime.UtcNow,
             StartedAt = DateTime.UtcNow.AddMinutes(-5),
             SubmittedAt = DateTime.UtcNow,
             StudentAnswers =

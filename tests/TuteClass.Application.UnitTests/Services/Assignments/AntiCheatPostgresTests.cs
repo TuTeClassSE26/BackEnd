@@ -91,7 +91,7 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture)
             new UserRepository(db), new AssignmentRepository(db), unitOfWork: db, gradingService: grading);
 
     [PostgresFact]
-    public async Task ReviewVisibility_ReleasesAnswersWhenEveryActiveStudentHasSubmitted()
+    public async Task ReviewVisibility_ReleasesAnswersOnlyAfterTeacherPublishesGrades()
     {
         var scenario = await Seed();
         await using var db = fixture.Context();
@@ -108,6 +108,12 @@ public sealed class AntiCheatPostgresTests(AntiCheatPostgresFixture fixture)
         first.Score.Should().BeNull();
         db.AssignmentAttempts.Add(new AssignmentAttempt { AssignmentId = assignment.AssignmentId, StudentId = other.StudentId,
             Status = AttemptStatuses.Submitted, StartedAt = DateTime.UtcNow.AddMinutes(-1), SubmittedAt = DateTime.UtcNow, ExpiresAt = DateTime.UtcNow.AddMinutes(20) });
+        await db.SaveChangesAsync();
+        var hidden = await service.GetAttemptResultAsync(scenario.AttemptId);
+        hidden.AllStudentsCompleted.Should().BeTrue();
+        hidden.Questions.Should().BeEmpty();
+        hidden.Score.Should().BeNull();
+        (await db.AssignmentAttempts.SingleAsync(a => a.AttemptId == scenario.AttemptId)).GradesPublishedAt = DateTime.UtcNow;
         await db.SaveChangesAsync();
         var review = await service.GetAttemptResultAsync(scenario.AttemptId);
         review.AllStudentsCompleted.Should().BeTrue();

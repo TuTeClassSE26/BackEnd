@@ -944,9 +944,32 @@ public sealed class EssayGradingServiceTests
         var submission = new AssignmentSubmission { Status = "AI_SUGGESTED" };
         _assignmentRepositoryMock.Setup(x => x.GetAttemptsByAssignmentAsync(assignment.AssignmentId, true, It.IsAny<CancellationToken>())).ReturnsAsync([confirmed, suggested]);
         _assignmentRepositoryMock.Setup(x => x.GetSubmissionsByAssignmentAsync(assignment.AssignmentId, It.IsAny<CancellationToken>())).ReturnsAsync([submission]);
-        (await _sut.PublishGradesAsync(new(assignment.AssignmentId))).PublishedCount.Should().Be(1);
-        confirmed.GradesPublishedAt.Should().NotBeNull();
+        var essayId = assignment.Questions.Single().QuestionId;
+        var unscored = new AssignmentAttempt { Status = AttemptStatuses.Submitted,
+            StudentAnswers = [new StudentAnswer { QuestionId = essayId }] };
+        var aiOnly = new AssignmentAttempt { Status = AttemptStatuses.Submitted,
+            StudentAnswers = [new StudentAnswer { QuestionId = essayId, AiSuggestedScore = 7m, GradingStatus = GradingStatuses.AiSuggested }] };
+
+        // A submitted attempt with no teacher or AI score blocks publishing and nothing is written.
+        _assignmentRepositoryMock.Setup(x => x.GetAttemptsByAssignmentAsync(assignment.AssignmentId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([confirmed, suggested, unscored]);
+        var blocked = await Assert.ThrowsAsync<ConflictException>(() => _sut.PublishGradesAsync(new(assignment.AssignmentId)));
+        blocked.Code.Should().Be("GRADES_NOT_COMPLETE");
+        confirmed.GradesPublishedAt.Should().BeNull();
         suggested.GradesPublishedAt.Should().BeNull();
+
+        // Unsubmitted students never block; AI-only suggestions are accepted as the teacher's confirmed grade.
+        _assignmentRepositoryMock.Setup(x => x.GetAttemptsByAssignmentAsync(assignment.AssignmentId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([confirmed, suggested, aiOnly, new AssignmentAttempt { Status = AttemptStatuses.InProgress }]);
+        (await _sut.PublishGradesAsync(new(assignment.AssignmentId))).PublishedCount.Should().Be(3);
+        confirmed.GradesPublishedAt.Should().NotBeNull();
+        suggested.GradesPublishedAt.Should().NotBeNull();
+        suggested.StudentAnswers.Single().GradingStatus.Should().Be(GradingStatuses.TeacherConfirmed);
+        aiOnly.GradesPublishedAt.Should().NotBeNull();
+        aiOnly.Status.Should().Be(AttemptStatuses.Graded);
+        aiOnly.Score.Should().Be(7m);
+        aiOnly.StudentAnswers.Single().Score.Should().Be(7m);
+        aiOnly.StudentAnswers.Single().GradedBy.Should().Be(GradedByTypes.AiAssistedApproved);
         submission.Status.Should().Be("AI_SUGGESTED");
         (await _sut.PublishGradesAsync(new(assignment.AssignmentId))).PublishedCount.Should().Be(0);
     }

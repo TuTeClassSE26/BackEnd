@@ -74,8 +74,6 @@ public sealed partial class AssignmentService
                         cancellationToken);
                     await unitOfWork.SaveChangesAsync(cancellationToken);
                 }
-
-                await TryNotifyGradingCompletedAsync(assignment.AssignmentId, cancellationToken);
             }
             catch (Exception exception) when (exception is not OperationCanceledException)
             {
@@ -97,12 +95,6 @@ public sealed partial class AssignmentService
             asNoTracking: true,
             cancellationToken);
         if (assignment is null || assignment.IsDeleted || assignment.Status != AssignmentStatuses.Published)
-        {
-            return;
-        }
-
-        if (!await AreScoresReleasableAsync(assignment, cancellationToken) ||
-            await assignmentRepository.HasAttemptsAwaitingGradingAsync(assignmentId, cancellationToken))
         {
             return;
         }
@@ -147,11 +139,8 @@ public sealed partial class AssignmentService
         }
     }
 
-    private async Task<bool> AreScoresReleasableAsync(
-        TuteClass.Domain.Entities.Assignments.Assignment assignment,
-        CancellationToken cancellationToken)
-        => assignment.Deadline is { } deadline && deadline <= DateTime.UtcNow
-           || await assignmentRepository.HaveAllStudentsSubmittedAsync(assignment.AssignmentId, assignment.ClassId, cancellationToken);
+    /// <summary>Students see scores and graded work only after the teacher published grades for the attempt.</summary>
+    private static bool IsScoreReleased(AssignmentAttempt attempt) => attempt.GradesPublishedAt.HasValue;
 
     private async Task FinalizeExpiredAttemptsAsync(Guid assignmentId, CancellationToken cancellationToken)
     {

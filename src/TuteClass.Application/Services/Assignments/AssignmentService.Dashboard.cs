@@ -68,7 +68,7 @@ public sealed partial class AssignmentService
                 continue;
             if (assignment.TotalScore is not decimal total || total <= 0)
                 continue;
-            if (!await AreScoresReleasableAsync(assignment, cancellationToken))
+            if (!IsScoreReleased(latest))
                 continue;
 
             var scoredAt = latest.GradesPublishedAt ?? latest.SubmittedAt ?? assignment.Deadline;

@@ -70,7 +70,8 @@ public sealed record TeacherGradingQuestionDto(
     decimal Score,
     IReadOnlyList<TeacherGradingOptionDto> Options,
     string? CorrectOptionLabel,
-    bool HasRubric = true);
+    bool HasRubric = true,
+    PublishedVisualDto? Visual = null);
 
 public sealed record TeacherGradingOptionDto(
     Guid OptionId,
@@ -94,7 +95,8 @@ public sealed record TeacherGradingStudentDto(
     decimal EssayEarned = 0,
     decimal EssayMax = 0,
     int PendingEssayCount = 0,
-    Guid Version = default);
+    Guid Version = default,
+    DateTime? GradesPublishedAt = null);
 
 public sealed record TeacherGradingAnswerDto(
     Guid QuestionId,
