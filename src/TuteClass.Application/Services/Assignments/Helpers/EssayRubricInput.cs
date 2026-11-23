@@ -27,6 +27,13 @@ public static class EssayRubricInput
             var checkpoints = Find(root, "checkpoints") as JsonArray;
             if (checkpoints is { Count: > 0 }) return new(root.ToJsonString(), root.DeepClone());
             var steps = Find(root, "steps") as JsonArray;
+            // Rubrics that keep their steps only inside methods (imported/AI shapes) grade by the primary method.
+            if (steps is null or { Count: 0 } && checkpoints is null or { Count: 0 } && PrimaryMethod(root) is { } primary)
+            {
+                if (Find(primary, "checkpoints") is JsonArray { Count: > 0 } methodCheckpoints)
+                    return new(root.ToJsonString(), new JsonObject { ["checkpoints"] = methodCheckpoints.DeepClone() });
+                steps = Find(primary, "steps") as JsonArray;
+            }
             // Blank skeleton saved by the editor (steps/checkpoints present but empty) means
             // "no rubric yet", same as null, so AI grading proceeds without a reference method.
             if (steps is { Count: 0 } && checkpoints is null or { Count: 0 }) return new(null, null);
@@ -42,6 +49,18 @@ public static class EssayRubricInput
 
     private static JsonNode? Find(JsonObject obj, string name) =>
         obj.FirstOrDefault(p => string.Equals(p.Key, name, StringComparison.OrdinalIgnoreCase)).Value;
+
+    private static JsonObject? PrimaryMethod(JsonObject root)
+    {
+        if (Find(root, "methods") is not JsonArray methods) return null;
+        var withSteps = methods.OfType<JsonObject>()
+            .Where(m => Find(m, "steps") is JsonArray { Count: > 0 } || Find(m, "checkpoints") is JsonArray { Count: > 0 })
+            .ToList();
+        return withSteps.FirstOrDefault(m =>
+                   (Find(m, "isPrimary") ?? Find(m, "is_primary")) is JsonValue v
+                   && v.TryGetValue<bool>(out var isPrimary) && isPrimary)
+               ?? withSteps.FirstOrDefault();
+    }
 
     private static JsonArray MapSteps(JsonArray steps)
     {
