@@ -447,7 +447,11 @@ public sealed partial class AssignmentService
             {
                 existing.Score = newScore;
                 if (string.Equals(question.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
-                    existing.Rubric = EssayRubricScoreNormalizer.AlignToQuestionScore(existing.Rubric, newScore);
+                {
+                    var aligned = EssayRubricScoreNormalizer.AlignToQuestionScore(existing.Rubric, newScore);
+                    // A rescaled barem is a new edit, so it must win over the old-score copy on the next sync.
+                    existing.Rubric = aligned == existing.Rubric ? aligned : ImportRubricSync.Touch(aligned, now);
+                }
 
                 examImportJobRepository.UpdateCorrection(existing);
                 continue;

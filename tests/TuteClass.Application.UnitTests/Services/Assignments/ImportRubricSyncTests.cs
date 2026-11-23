@@ -40,6 +40,43 @@ public sealed class ImportRubricSyncTests
         => ImportRubricSync.ShouldReplaceRubric(Question("{\"teacher\":1}", T0), null, "{\"generated\":1}").Should().BeFalse();
 
     [Fact]
+    public void StaleCorrectionRowTouchedByAnUnrelatedAutosave_DoesNotOverwriteANewerSavedBarem()
+    {
+        const string saved = """{"updatedAt":"2026-11-20T10:05:00Z","steps":[{"description":"a","maxScore":1}]}""";
+        const string stale = """{"updatedAt":"2026-11-20T10:00:00Z","steps":[]}""";
+        ImportRubricSync.ShouldReplaceRubric(Question(saved, T0.AddMinutes(5)), Correction(stale, T0.AddMinutes(30)), stale)
+            .Should().BeFalse();
+    }
+
+    [Fact]
+    public void CorrectionRubricEditedLater_WinsByItsOwnTimestamp()
+    {
+        const string older = """{"updatedAt":"2026-11-20T10:00:00Z","steps":[{"description":"a","maxScore":1}]}""";
+        const string newer = """{"updatedAt":"2026-11-20T10:05:00Z","steps":[{"description":"b","maxScore":1}]}""";
+        ImportRubricSync.ShouldReplaceRubric(Question(older, T0.AddHours(1)), Correction(newer, T0), newer)
+            .Should().BeTrue();
+    }
+
+    [Fact]
+    public void SameEditStamp_FallsBackToRowTimestamps()
+    {
+        const string direct = """{"updatedAt":"2026-11-20T10:00:00Z","steps":[{"description":"a","maxScore":1}]}""";
+        const string rescaled = """{"updatedAt":"2026-11-20T10:00:00Z","steps":[{"description":"a","maxScore":2}]}""";
+        ImportRubricSync.ShouldReplaceRubric(Question(direct, T0), Correction(rescaled, T0.AddMinutes(5)), rescaled)
+            .Should().BeTrue();
+    }
+
+    [Fact]
+    public void RescaledBaremTouched_WinsOverTheOldScoreCopy()
+    {
+        const string direct = """{"updatedAt":"2026-11-20T10:00:00Z","steps":[{"description":"a","maxScore":1}]}""";
+        var rescaled = ImportRubricSync.Touch("""{"UpdatedAt":"2026-11-20T10:00:00Z","steps":[{"description":"a","maxScore":2}]}""", T0.AddMinutes(5))!;
+        rescaled.Should().NotContain("UpdatedAt\"");
+        ImportRubricSync.ShouldReplaceRubric(Question(direct, T0.AddHours(1)), Correction(rescaled, T0), rescaled)
+            .Should().BeTrue();
+    }
+
+    [Fact]
     public void ClearedBarem_IsAnEditToo()
         => ImportRubricSync.ShouldReplaceRubric(Question("{\"steps\":[1]}", T0), Correction("{\"steps\":[]}", T0.AddMinutes(1)), "{\"steps\":[]}").Should().BeTrue();
 }

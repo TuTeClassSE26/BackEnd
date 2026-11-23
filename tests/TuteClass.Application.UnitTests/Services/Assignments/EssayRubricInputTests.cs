@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
 
@@ -50,6 +51,16 @@ public sealed class EssayRubricInputTests
         var payload = EssayRubricInput.Build("""{"rubricId":"","steps":[],"methods":[]}""", Guid.NewGuid(), Guid.NewGuid());
         Assert.Null(payload.ReferenceMethod);
         Assert.Null(payload.Rubric);
+    }
+
+    [Fact]
+    public void StepsOnlyInsideMethods_UsesThePrimaryMethod()
+    {
+        var payload = EssayRubricInput.Build(
+            """{"steps":[],"methods":[{"isPrimary":false,"steps":[{"stepNumber":1,"description":"other","maxScore":1}]},{"isPrimary":true,"steps":[{"stepNumber":1,"description":"main","maxScore":2}]}]}""",
+            Guid.NewGuid(), Guid.NewGuid());
+        var checkpoint = Assert.Single(Assert.IsType<JsonArray>(((JsonObject)payload.ReferenceMethod!)["checkpoints"]));
+        Assert.Equal("main", checkpoint!["name"]!.GetValue<string>());
     }
 
     [Fact]
