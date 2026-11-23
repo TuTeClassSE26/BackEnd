@@ -1,5 +1,6 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Storage;
 using TuteClass.Domain.Entities.Messaging;
 using TuteClass.Domain.Enums;
@@ -162,6 +163,9 @@ public sealed class OutboxRepositoryTests
         InMemoryDatabaseRoot databaseRoot)
         => new DbContextOptionsBuilder<ApplicationDbContext>()
             .UseInMemoryDatabase(databaseName, databaseRoot)
+            // Every test owns its InMemoryDatabaseRoot, so each context builds its own EF service provider. EF's
+            // process-wide cache turns the "more than 20 providers" warning into an error depending on test order.
+            .ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.ManyServiceProvidersCreatedWarning))
             .Options;
 
     private static OutboxMessage CreateMessage(
