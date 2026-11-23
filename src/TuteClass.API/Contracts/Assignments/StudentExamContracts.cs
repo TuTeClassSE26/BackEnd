@@ -68,7 +68,8 @@ public sealed record StudentQuestionResponse(
     string QuestionType,
     string Content,
     decimal Score,
-    IReadOnlyList<StudentChoiceResponse> Choices);
+    IReadOnlyList<StudentChoiceResponse> Choices,
+    TuteClass.Application.Services.Assignments.Models.PublishedVisualDto? Visual = null);
 
 public sealed record StudentChoiceResponse(
     Guid OptionId,

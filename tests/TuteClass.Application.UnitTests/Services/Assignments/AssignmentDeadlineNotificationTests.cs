@@ -89,10 +89,10 @@ public sealed class AssignmentDeadlineNotificationTests
     }
 
     [Fact]
-    public async Task GradingCompleted_SkipsWhileAttemptsAwaitGrading()
+    public async Task GradingCompleted_NoPublishedRecipients_NotifiesNobody()
     {
-        var assignment = PublishedAssignment(DateTime.UtcNow.AddHours(-1));
-        SetupGrading(assignment, awaitingGrading: true, allSubmitted: true, [new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid())]);
+        var assignment = PublishedAssignment(DateTime.UtcNow.AddDays(1));
+        SetupGrading(assignment, awaitingGrading: true, allSubmitted: false, []);
 
         await CreateService().TryNotifyGradingCompletedAsync(assignment.AssignmentId);
 
@@ -100,14 +100,14 @@ public sealed class AssignmentDeadlineNotificationTests
     }
 
     [Fact]
-    public async Task GradingCompleted_SkipsBeforeDeadlineUnlessAllSubmitted()
+    public async Task GradingCompleted_NotifiesPublishedRecipientsBeforeDeadline()
     {
         var assignment = PublishedAssignment(DateTime.UtcNow.AddDays(1));
-        SetupGrading(assignment, awaitingGrading: false, allSubmitted: false, [new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid())]);
+        SetupGrading(assignment, awaitingGrading: true, allSubmitted: false, [new GradedAttemptRecipient(Guid.NewGuid(), Guid.NewGuid())]);
 
         await CreateService().TryNotifyGradingCompletedAsync(assignment.AssignmentId);
 
-        _enqueued.Should().BeEmpty();
+        _enqueued.Where(x => x.EventType == NotificationEventTypes.AssignmentGraded).Should().ContainSingle();
     }
 
     [Fact]

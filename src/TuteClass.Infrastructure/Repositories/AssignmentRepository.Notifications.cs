@@ -83,6 +83,7 @@ public sealed partial class AssignmentRepository
             .Where(at => at.AssignmentId == assignmentId &&
                          !at.IsDeleted &&
                          at.Status == AttemptStatuses.Graded &&
+                         at.GradesPublishedAt != null &&
                          activeStudentIds.Contains(at.StudentId))
             .Select(at => new { at.AttemptId, at.StudentId, at.Student.UserId, at.SubmittedAt, at.StartedAt })
             .ToListAsync(cancellationToken);

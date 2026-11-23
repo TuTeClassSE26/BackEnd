@@ -1390,7 +1390,7 @@ Lượt làm bài có chấm theo câu hỏi (chủ yếu khi `IsExam = true`).
 | Status | varchar(30) | InProgress, Submitted, Graded, Expired, Failed |
 | ConcurrencyToken | uuid | Optimistic concurrency khi lưu đáp án / nộp / hết giờ |
 | TeacherFeedback | text null | Nhận xét chung của GV khi chấm attempt |
-| GradesPublishedAt | timestamptz null | Attempt grade publication timestamp; null before publication |
+| GradesPublishedAt | timestamptz null | Attempt grade publication timestamp; null before publication. Students see score/answers only when set |
 | IsDeleted | boolean | Xóa mềm |
 | DeletedAt | timestamptz null | Thời điểm xóa |
 | DeletedByUserId | uuid null | Người xóa |
@@ -3400,7 +3400,7 @@ Chi tiết API và vận hành: [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).
 
 Rubrics are stored on `AssignmentQuestions.Rubric`, not `Assignments.Rubric` (MoveRubricToAssignmentQuestion/RemoveRubricFromAssignmentsTable migrations). Import review stores them on `ExamImportQuestionCorrections.Rubric`. Dispatch normalizes scope from the containing entities; it does not repair historical JSON.
 
-`AssignmentAttempts.GradesPublishedAt` is introduced by `20261002173131_AddAttemptGradesPublishedAt`; deploy must apply this migration. AI fields on StudentAnswers have earlier migrations. The text/OCR correction adds no columns, tables or seed data and requires no seed-version bump.
+`AssignmentAttempts.GradesPublishedAt` is introduced by `20261002173131_AddAttemptGradesPublishedAt`; deploy must apply this migration. `20261123134416_BackfillGradesPublishedAtForReleasedAttempts` is data-only (no schema change): it stamps `GradesPublishedAt` on Graded attempts of assignments past their deadline, because `GradesPublishedAt` is now the only student-visibility gate. AI fields on StudentAnswers have earlier migrations. The text/OCR correction adds no columns, tables or seed data and requires no seed-version bump.
 
 Existing `AnswerText` preserves authored content; non-deleted StudentAnswerAttachments preserve source images. Grading combines real text with image OCR and ignores the legacy missing-answer placeholder. `AiFeedbackJson` stores the latest suggestion, not all prior batch/HTTP payloads. AI suggestions, teacher confirmation and grade publication are separate. See [essay grading contract](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md).
 

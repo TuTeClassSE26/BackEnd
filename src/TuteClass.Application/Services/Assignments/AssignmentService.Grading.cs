@@ -691,6 +691,24 @@ public sealed partial class AssignmentService
         var importJob = await examImportJobRepository.GetByAssignmentIdAsync(assignment.AssignmentId, cancellationToken);
         var questions = assignment.Questions.OrderBy(question => question.OrderIndex).ToList();
         var questionDtos = questions.Select(MapTeacherGradingQuestion).ToList();
+        if (stemVisualService is not null)
+        {
+            for (var index = 0; index < questions.Count; index++)
+            {
+                try
+                {
+                    questionDtos[index] = questionDtos[index] with
+                    {
+                        Visual = await stemVisualService.GetPublishedAsync(questions[index], cancellationToken)
+                    };
+                }
+                catch (Exception exception) when (exception is not OperationCanceledException)
+                {
+                    logger.LogWarning(exception,
+                        "Could not load published stem visual for grading. QuestionId={QuestionId}", questions[index].QuestionId);
+                }
+            }
+        }
         var expiry = TimeSpan.FromMinutes(30);
         var bucket = importJob?.ResultBucket ?? storageOptions.Value.BucketName;
 
@@ -1036,7 +1054,8 @@ public sealed partial class AssignmentService
             EssayEarned: summary.EssayEarned,
             EssayMax: summary.EssayMax,
             PendingEssayCount: summary.PendingEssayCount,
-            Version: attempt.ConcurrencyToken);
+            Version: attempt.ConcurrencyToken,
+            GradesPublishedAt: attempt.GradesPublishedAt);
     }
 
     private static IReadOnlyList<TeacherGradingAttachmentDto> MapTeacherGradingAttachments(

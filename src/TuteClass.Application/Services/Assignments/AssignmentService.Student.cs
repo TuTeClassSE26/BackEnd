@@ -58,8 +58,8 @@ public sealed partial class AssignmentService
         {
             var completed = await assignmentRepository.HaveAllStudentsSubmittedAsync(
                 assignment.AssignmentId, assignment.ClassId, cancellationToken);
-            var canViewScore = completed || assignment.Deadline is { } deadline && deadline <= DateTime.UtcNow;
             var latest = assignment.Attempts.OrderByDescending(at => at.StartedAt).FirstOrDefault();
+            var canViewScore = latest is not null && IsScoreReleased(latest);
             summaries.Add(new StudentExamSummaryDto(assignment.AssignmentId, assignment.Title, assignment.Description,
                 assignment.Class?.ClassName ?? string.Empty, assignment.Class?.Subject?.SubjectName ?? string.Empty,
                 assignment.Questions.Count, assignment.DurationMinutes, assignment.TotalScore, assignment.CreatedAt,
@@ -317,7 +317,7 @@ public sealed partial class AssignmentService
         }
 
         if (attempt.Status != AttemptStatuses.InProgress &&
-            !await AreScoresReleasableAsync(attempt.Assignment, cancellationToken))
+            !IsScoreReleased(attempt))
         {
             return new StudentAttemptDto(attempt.AttemptId, attempt.AssignmentId, attempt.Assignment.Title,
                 attempt.StartedAt, expiresAt, durationMinutes, attempt.Status, [], [],

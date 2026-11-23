@@ -21,7 +21,7 @@ public sealed partial class AssignmentService
     {
         var allSubmitted = await assignmentRepository.HaveAllStudentsSubmittedAsync(
             attempt.Assignment.AssignmentId, attempt.Assignment.ClassId, cancellationToken);
-        var canViewScore = allSubmitted || attempt.Assignment.Deadline is { } deadline && deadline <= DateTime.UtcNow;
+        var canViewScore = IsScoreReleased(attempt);
         var showScores = canViewScore && attempt.Status == AttemptStatuses.Graded;
         var result = BuildResultDto(attempt);
         var answers = attempt.StudentAnswers.ToDictionary(a => a.QuestionId);
@@ -63,7 +63,8 @@ public sealed partial class AssignmentService
                     correctIds is not null && answer?.SelectedOptionId is Guid selected ? correctIds.Contains(selected) : null,
                     showScores ? BlankToNull(answer?.Feedback) : null,
                     steps,
-                    files));
+                    files,
+                    stemVisualService is null ? null : await stemVisualService.GetPublishedAsync(q, cancellationToken)));
             }
         }
         return result with

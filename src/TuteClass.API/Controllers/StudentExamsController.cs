@@ -153,7 +153,8 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             Choices: q.Choices.Select(c => new StudentChoiceResponse(
                 OptionId: c.OptionId,
                 Content: c.Content,
-                OrderIndex: c.OrderIndex)).ToList())).ToList();
+                OrderIndex: c.OrderIndex)).ToList(),
+            Visual: q.Visual)).ToList();
 
         var savedAnswers = attempt.SavedAnswers.Select(a => new StudentSavedAnswerResponse(
             QuestionId: a.QuestionId,

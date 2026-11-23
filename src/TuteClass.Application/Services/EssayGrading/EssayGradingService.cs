@@ -1027,6 +1027,26 @@ public sealed partial class EssayGradingService(
         await RequireOwnedAssignmentAsync(assignment, cancellationToken);
         var submissions = await assignmentRepository.GetSubmissionsByAssignmentAsync(input.AssignmentId, cancellationToken);
         var attempts = await assignmentRepository.GetAttemptsByAssignmentAsync(input.AssignmentId, true, cancellationToken);
+        var liveQuestions = assignment.Questions.Where(q => !q.IsDeleted).ToList();
+        var essayQuestionIds = liveQuestions
+            .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
+            .Select(q => q.QuestionId)
+            .ToList();
+        // Unsubmitted students never block; only attempts that were submitted and not yet published are in scope.
+        var pendingAttempts = attempts
+            .Where(a => !a.IsDeleted && a.GradesPublishedAt is null
+                && (a.Status == AttemptStatuses.Submitted || a.Status == AttemptStatuses.Graded))
+            .ToList();
+
+        // An essay is ready when it already has a score, or the teacher accepts the AI suggestion by publishing.
+        static StudentAnswer? EssayAnswer(AssignmentAttempt attempt, Guid questionId)
+            => attempt.StudentAnswers.FirstOrDefault(a => a.QuestionId == questionId && !a.IsDeleted);
+        static decimal? EffectiveScore(StudentAnswer? answer) => answer?.Score ?? answer?.AiSuggestedScore;
+
+        var incomplete = pendingAttempts.Count(a => essayQuestionIds.Any(id => EffectiveScore(EssayAnswer(a, id)) is null));
+        if (incomplete > 0)
+            throw new ConflictException($"Còn {incomplete} bài đã nộp chưa chấm xong, chưa thể công bố điểm.", "GRADES_NOT_COMPLETE");
+
         var publishedAt = DateTime.UtcNow;
         var count = 0;
         foreach (var sub in submissions.Where(s => !s.IsDeleted && string.Equals(s.Status, "Graded", StringComparison.OrdinalIgnoreCase)))
@@ -1036,11 +1056,34 @@ public sealed partial class EssayGradingService(
             assignmentRepository.UpdateSubmission(sub);
             count++;
         }
-        foreach (var att in attempts.Where(a => !a.IsDeleted && a.Status == AttemptStatuses.Graded && a.Score.HasValue && a.GradesPublishedAt is null))
+        var liveIds = liveQuestions.Select(q => q.QuestionId).ToHashSet();
+        foreach (var att in pendingAttempts)
         {
-            var essayQuestions = assignment.Questions.Where(q => !q.IsDeleted && q.QuestionType == "ESSAY");
-            if (!essayQuestions.All(q => att.StudentAnswers.Any(a => a.QuestionId == q.QuestionId
-                    && a.Score.HasValue && a.GradingStatus == GradingStatuses.TeacherConfirmed))) continue;
+            // Accept the remaining AI suggestions as the teacher's confirmed grade.
+            foreach (var questionId in essayQuestionIds)
+            {
+                var answer = EssayAnswer(att, questionId)!;
+                if (answer.Score.HasValue && answer.GradingStatus == GradingStatuses.TeacherConfirmed) continue;
+                var finalScore = EffectiveScore(answer)!.Value;
+                answer.GradedBy = answer.AiSuggestedScore is null
+                    ? GradedByTypes.TeacherManual
+                    : answer.AiSuggestedScore == finalScore ? GradedByTypes.AiAssistedApproved : GradedByTypes.AiOverridden;
+                answer.Score = finalScore;
+                answer.GradingStatus = GradingStatuses.TeacherConfirmed;
+                assignmentRepository.UpdateStudentAnswer(answer);
+            }
+
+            foreach (var question in liveQuestions.Where(McqErrorCauseWriter.IsMcq))
+            {
+                var mcqAnswer = att.StudentAnswers.FirstOrDefault(a => a.QuestionId == question.QuestionId);
+                if (mcqAnswer is null) continue;
+                var written = McqErrorCauseWriter.EnsureWrongAnswerUnknownCause(question, mcqAnswer);
+                if (string.Equals(written, mcqAnswer.AiFeedbackJson, StringComparison.Ordinal)) continue;
+                mcqAnswer.AiFeedbackJson = written;
+                assignmentRepository.UpdateStudentAnswer(mcqAnswer);
+            }
+
+            att.CompleteGrading(att.StudentAnswers.Where(a => !a.IsDeleted && liveIds.Contains(a.QuestionId)).Sum(a => a.Score ?? 0m));
             att.GradesPublishedAt = publishedAt;
 
             assignmentRepository.UpdateAttempt(att);
@@ -1048,6 +1091,15 @@ public sealed partial class EssayGradingService(
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        try
+        {
+            await assignmentService.TryNotifyGradingCompletedAsync(input.AssignmentId, cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.LogError(exception, "[PublishGrades] Notification failed. AssignmentId={AssignmentId}", input.AssignmentId);
+        }
 
         logger.LogInformation(
             "[PublishGrades] DONE — AssignmentId={AssignmentId}, PublishedCount={Count}",
