@@ -1,0 +1,303 @@
+{
+ "code": "kntt.toan.9.ch11.b02",
+ "number": 32,
+ "name": "Bài 32: Hình cầu",
+ "chapter": "Chương 10: Một số hình khối trong thực tiễn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch11.b02.k01",
+   "name": "Mô tả tâm, bán kính của hình cầu, mặt cầu.",
+   "level": "Understand"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b02.k02",
+   "name": "Tạo lập được hình cầu, mặt cầu. Nhận biết được phần chung của mặt phẳng và hình cầu.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b02.k03",
+   "name": "Tính diện tích mặt cầu, thể tích hình cầu.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b02.k04",
+   "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính diện tích mặt cầu, thể tích hình cầu.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Hình cầu tâm $O$ bán kính $R$ được tạo ra khi quay",
+   "options": [
+    {
+     "label": "A",
+     "content": "tam giác vuông quanh cạnh góc vuông.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "hình chữ nhật quanh một cạnh của nó.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "nửa đường tròn tâm $O$ bán kính $R$ quanh đường kính của nó.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "nửa hình tròn tâm $O$ bán kính $R$ quanh đường kính của nó.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+   "explanation": "Đáp án: D\nHình cầu tâm $O$ bán kính $R$ được tạo ra khi quay nửa hình tròn tâm $O$ bán kính $R$ quanh đường kính của nó.\n\nDo đó ta chọn phương án D.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khi cắt hình cầu tâm $O$ bán kính $R$ bởi một mặt phẳng bất kỳ thì mặt cắt thu được luôn là một",
+   "options": [
+    {
+     "label": "A",
+     "content": "hình vuông.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "hình chữ nhật.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "hình tam giác.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "hình tròn.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+   "explanation": "Đáp án: D\nNếu cắt một hình cầu bởi một mặt phẳng thì phần chung giữa chúng là một hình tròn (như hình vẽ).\n\nDo đó ta chọn phương án D.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Mặt cầu bán kính $R$ có diện tích là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$S=\\frac{4}{3}\\pi {R}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$S=4\\pi {R}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$S=4\\pi {R}^{2}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$S=\\pi {R}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+   "explanation": "Đáp án: C\nMặt cầu tâm $O$ bán kính $R$ có diện tích là: $S=4\\pi {R}^{2}.$\nDo đó ta chọn phương án C."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Hình cầu bán kính $R$ có thể tích bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$V=\\frac{4}{3}\\pi {R}^{3}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$V=4\\pi {R}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$V=4\\pi {R}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$V=\\pi {R}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+   "explanation": "Đáp án: A\nThể tích hình cầu đã cho là: $V=\\frac{4}{3}\\pi {R}^{3}.$\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Hình cầu tâm $O$ bán kính $R$ có diện tích bề mặt bằng $4\\pi {\\text{ m}}^{2}$ thì có bán kính $R$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$R=3\\text{ m}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$R=2\\text{ m}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$R=1\\text{ m}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$R=4\\text{ m}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+   "explanation": "Đáp án: C\nCông thức diện tích bề mặt của hình cầu là $S=4\\pi {R}^{2}.$\nSuy ra ${R}^{2}=\\frac{S}{4\\pi }=\\frac{4\\pi }{4\\pi }=1.$ Do đó $R=1\\text{ m}.$\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một mặt cầu có đường kính $d=30\\text{ cm}.$ Diện tích mặt cầu đó bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$225{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$225\\pi {\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$900{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$900\\pi {\\text{ cm}}^{2}.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+   "explanation": "Đáp án: D\nBán kính của mặt cầu đó là: $R=\\frac{d}{2}=\\frac{30}{2}=15\\text{ (cm).}$\nDiện tích mặt cầu đó là: $S=4\\pi {R}^{2}=4\\pi \\cdot {15}^{2}=900\\pi {\\text{ (cm}}^{2}\\text{).}$\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình cầu có đường kính của đường tròn lớn là $50\\text{ dm}.$ Thể tích hình cầu đó bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$15 625\\pi {\\text{ dm}}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{15 625\\pi }{3}{\\text{ dm}}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$62 500\\pi {\\text{ dm}}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{62 500\\pi }{3}{\\text{ dm}}^{3}.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+   "explanation": "Đáp án: D\nBán kính của hình cầu đó là: $R=\\frac{50}{2}=25\\text{ (dm).}$\nThể tích của hình cầu đó là:\n$V=\\frac{4}{3}\\pi {R}^{3}=\\frac{4}{3}\\pi \\cdot {25}^{3}=\\frac{62 500\\pi }{3}{\\text{ (dm}}^{3}\\text{).}$\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một quả bóng bi-a có dạng hình cầu, biết đường kính của nó bằng $61\\text{ mm}.$ Độ dài đường tròn lớn của quả bóng bi-a (lấy $\\pi \\approx 3,14$) khoảng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$191,54\\text{ mm}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$95,77\\text{ mm}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$182,65\\text{ mm}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$150,68\\text{ mm}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+   "explanation": "Đáp án: A\nĐộ dài đường tròn lớn của quả bóng bi-a hình cầu là chu vi hình tròn có đường kính bằng đường kính của quả bóng bi-a hình cầu.\nSuy ra độ dài đường tròn lớn của quả bóng bi-a là:\n$C=\\pi d=61\\pi \\approx 61\\cdot 3,14=191,54 \\left(\\text{mm}\\right)$.\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Một tháp nước có bể chứa là một hình cầu, bán kính phía trong đo được là $6\\text{ m}.$ Người ta dự tínhlượng nước đựng đầy trong tháp đó đủ dùng cho một khu dân cư trong một ngày. Cho biết khu dân cư đócó $6 520$ người. Hỏi người ta đã dự tính mức bình quân mỗi người dùng bao nhiêu lít nước trong một ngày (lấy $\\pi \\approx 3,14)?$",
+   "options": [
+    {
+     "label": "A",
+     "content": "140 lít.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "139 lít.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "138 lít.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "141lít.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-32-hinh-cau.jsp",
+   "explanation": "Đáp án: B\nDung tích của bể chứa là:\n$V=\\frac{4}{3}\\pi {R}^{3}\\approx \\frac{4}{3}\\cdot 3,14\\cdot {6}^{3}=904,320{\\text{ (m}}^{3}\\text{)}=904 320{\\text{ (dm}}^{3}\\text{)}=904 320 (l).$\nSố lít nước người ta đã dự tính mức bình quân mỗi người dùng trong một ngày là:\n$904 320:6 520\\approx 139\\text{ (}l\\text{).}$\nDo đó người ta đã dự tính mức bình quân mỗi người dùng 139lít nước trong một ngày.\nVậy ta chọn phương án B."
+  }
+ ]
+}

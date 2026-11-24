@@ -559,6 +559,7 @@ public static class DependencyInjection
         services.AddScoped<IDataSeeder, AssignmentSeeder>();
         services.AddScoped<IDataSeeder, StudentAssessmentDemoSeeder>();
         services.AddScoped<IDataSeeder, StudentAssessmentTaxonomySeeder>();
+        services.AddScoped<IDataSeeder, LearningBankSeeder>();
         services.AddScoped<DbSeeder>();
 
         return services;

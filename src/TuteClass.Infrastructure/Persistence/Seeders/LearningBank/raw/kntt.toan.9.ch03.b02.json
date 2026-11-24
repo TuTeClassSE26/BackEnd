@@ -1,0 +1,359 @@
+{
+ "code": "kntt.toan.9.ch03.b02",
+ "number": 8,
+ "name": "Bài 8: Khai căn bậc hai với phép nhân và phép chia",
+ "chapter": "Chương 3: Căn bậc hai và căn bậc ba",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch03.b02.k01",
+   "name": "Nhận biết cách khai căn bậc hai của một tích, một thương.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b02.k02",
+   "name": "Nhận biết cách nhân và chia các căn bậc hai.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b02.k03",
+   "name": "Vận dụng tính toán đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một tích, một thương).",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Với hai số thực $a, b$ không âm thì $\\sqrt{a\\cdot b}$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$ab$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\sqrt{a}\\cdot b$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\sqrt{a}\\cdot \\sqrt{b}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$a\\sqrt{b}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: C\nTính chất liên hệ giữa khai căn bậc hai và phép nhân:\nVới hai số thực $a, b$ không âm thì $\\sqrt{a\\cdot b}=\\sqrt{a}\\cdot \\sqrt{b}$."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Biểu thức $\\sqrt{3}\\cdot \\sqrt{16}\\cdot \\sqrt{14}$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sqrt{3}\\cdot 16\\cdot \\sqrt{14}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\sqrt{3}\\cdot \\sqrt{4}\\cdot \\sqrt{14}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\sqrt{3\\cdot 16\\cdot 14}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$-\\sqrt{3}\\cdot 16\\cdot \\sqrt{14}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: C\nTa có $\\sqrt{3}\\cdot \\sqrt{16}\\cdot \\sqrt{14}=\\sqrt{3\\cdot 16\\cdot 14}$."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Với số thực a không âm và số thực b dương thì $\\sqrt{\\frac{a}{b}}$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{a}{b}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{\\sqrt{a}}{b}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{a}{\\sqrt{b}}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{\\sqrt{a}}{\\sqrt{b}}$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: D\nTheo tính chất căn thức bậc hai của một thương:\nVới số thực a không âm và số thực b dương, ta có $\\sqrt{\\frac{a}{b}}=\\frac{\\sqrt{a}}{\\sqrt{b}}$."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Biểu thức $\\frac{\\sqrt{3}}{\\sqrt{7}}$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sqrt{\\frac{3}{7}}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{3}{\\sqrt{7}}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{\\sqrt{3}}{7}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{3}{7}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: A\nTheo tính chất liên hệ giữa phép khai căn bậc hai và phép chia, ta có $\\frac{\\sqrt{3}}{\\sqrt{7}}=\\sqrt{\\frac{3}{7}}$."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Biểu thức $\\sqrt{\\frac{x+1}{x+2}}$ với $x\\ge 0$ bằng với biểu thức nào sau đây?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$-\\frac{x+1}{\\sqrt{x+2}}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{\\sqrt{x+1}}{x+2}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{x+1}{\\sqrt{x+2}}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{\\sqrt{x+1}}{\\sqrt{x+2}}$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: D\nVới $x\\ge 0$, áp dụng tính chất căn bậc hai của một thương, ta có:\n$\\sqrt{\\frac{x+1}{x+2}}=\\frac{\\sqrt{x+1}}{\\sqrt{x+2}}$."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giá trị của biểu thức $M=\\left(\\sqrt{\\frac{2}{3}}+\\sqrt{\\frac{50}{3}}-\\sqrt{24}\\right)\\cdot \\sqrt{6}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "–1.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "0.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "1.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "2.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: B\nCách 1. $M=\\left(\\sqrt{\\frac{2}{3}}+\\sqrt{\\frac{50}{3}}-\\sqrt{24}\\right)\\cdot \\sqrt{6}$\n$=\\sqrt{\\frac{2}{3}}\\cdot \\sqrt{6}+\\sqrt{\\frac{50}{3}}\\cdot \\sqrt{6}-\\sqrt{24}\\cdot \\sqrt{6}$\n$=\\sqrt{\\frac{2}{3}\\cdot 6}+\\sqrt{\\frac{50}{3}\\cdot 6}-\\sqrt{24\\cdot 6}$\n$=\\sqrt{4}+\\sqrt{100}-\\sqrt{144}$\n$=2+10-12=0.$\nCách 2. Gõ bằng MTCT, ta thực hiện như sau:\n\nMàn hình hiện lên kết quả: 0 Nghĩa là, M =0",
+   "explanationHasImage": true,
+   "flag": "key B but explanation ends on A"
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giá trị biểu thức $\\sqrt{3-\\sqrt{5}}\\cdot \\sqrt{8}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sqrt{5}-1$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$1-\\sqrt{5}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$2\\sqrt{5}-2$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$2-2\\sqrt{5}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: C\nCách 1. $\\sqrt{3-\\sqrt{5}}\\cdot \\sqrt{8}=\\sqrt{\\left(3-\\sqrt{5}\\right)\\cdot 8}$\n$=\\sqrt{24-8\\sqrt{5}}=\\sqrt{{\\left(2\\sqrt{5}\\right)}^{2}-2\\cdot 2\\sqrt{5}\\cdot 2+{4}^{2}}$\n$=\\sqrt{{\\left(2\\sqrt{5}-2\\right)}^{2}}=2\\sqrt{5}-2$.\nCách 2. Sử dụng MTCT, ta thực hiện như sau:\n\nMàn hình hiện lên kết quả: $2\\sqrt{5}-2$ Nghĩa là, $\\sqrt{3-\\sqrt{5}}\\cdot \\sqrt{8}=2\\sqrt{5}-2.$",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giá trị biểu thức $\\frac{\\sqrt{10}-\\sqrt{15}}{\\sqrt{8}-\\sqrt{12}}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{\\sqrt{5}}{2}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{2}{\\sqrt{5}}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\sqrt{5}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "2.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: A\n$\\frac{\\sqrt{10}-\\sqrt{15}}{\\sqrt{8}-\\sqrt{12}}=\\frac{\\sqrt{5\\cdot 2}-\\sqrt{5\\cdot 3}}{\\sqrt{4\\cdot 2}-\\sqrt{4\\cdot 3}}$\n$=\\frac{\\sqrt{5}\\left(\\sqrt{2}-\\sqrt{3}\\right)}{\\sqrt{4}\\left(\\sqrt{2}-\\sqrt{3}\\right)}=\\frac{\\sqrt{5}}{\\sqrt{4}}=\\frac{\\sqrt{5}}{2}$."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giá trị của biểu thức $\\left(1+\\sqrt{\\frac{3}{5}}\\right)\\left(1-\\sqrt{\\frac{3}{5}}\\right)$ là $\\frac{a}{b}$. Khi đó tích ab bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "10.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "15.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "20.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "25.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: A\nTa có $\\left(1+\\sqrt{\\frac{3}{5}}\\right)\\left(1-\\sqrt{\\frac{3}{5}}\\right)={1}^{2}-{\\left(\\sqrt{\\frac{3}{5}}\\right)}^{2}=1-\\frac{3}{5}=\\frac{2}{5}$.\nSuy ra $a=2,b=5$.\nVậy $ab=2.5=10$."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Khi một quả bóng rổ được thả xuống, nó sẽ nảy trở lại, nhưng do tiêu hao năng lượng nên nó không đạt được chiều cao như lúc bắt đầu. Hệ số phục hồi của quả bóng rổ được tính theo công thức\n${C}_{R}=\\sqrt{\\frac{h}{H}}$.\nTrong đó H là độ cao mà quả bóng được thả rơi;\nh là độ cao mà quả bóng bật lại.\nMột quả bóng rổ rơi từ độ cao 3, 24 m và bật lại độ cao 2,25m. Hệ số phục hồi của quả bóng là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{3}{4}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{4}{5}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{5}{6}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{6}{7}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "Đáp án: C\nThay $H=3,24\\text{ m}$ và $h=2,25\\text{ m,}$ ta được:\n${C}_{R}=\\sqrt{\\frac{h}{H}}=\\sqrt{\\frac{2,25}{3,24}}=\\sqrt{\\frac{225}{324}}=\\frac{\\sqrt{225}}{\\sqrt{324}}=\\frac{15}{18}=\\frac{5}{6}$.\nVậy hệ số phục hồi của quả bóng là ${C}_{R}=\\frac{5}{6}$."
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho ${u}_{1}=\\sqrt{4-\\sqrt{7}}$ và ${u}_{2}=\\sqrt{4+\\sqrt{7}}$. Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "${u}_{1}\\cdot {u}_{2}=9$",
+     "correct": false
+    },
+    {
+     "label": "b",
+     "content": "${u}_{1}^{2}+{u}_{2}^{2}=8$",
+     "correct": true
+    },
+    {
+     "label": "c",
+     "content": "${\\left({u}_{1}-{u}_{2}\\right)}^{2}=-10$",
+     "correct": false
+    },
+    {
+     "label": "d",
+     "content": "${u}_{1}^{3}+{u}_{2}^{3}=5\\sqrt{14}$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+   "explanation": "a) Sai.\nTa có: ${u}_{1}{u}_{2}=\\sqrt{4-\\sqrt{7}}.\\sqrt{4+\\sqrt{7}}=$ $\\sqrt{\\left(4-\\sqrt{7}\\right).\\left(4+\\sqrt{7}\\right)}=$ $\\sqrt{16-7}=\\sqrt{9}=3$.\nb) Đúng.\n${u}_{1}^{2}+{u}_{2}^{2}={\\left(\\sqrt{4-\\sqrt{7}}\\right)}^{2}+{\\left(\\sqrt{4+\\sqrt{7}}\\right)}^{2}$ $=4-\\sqrt{7}+4+\\sqrt{7}=8$.\nc) Sai.\n${\\left({u}_{1}-{u}_{2}\\right)}^{2}={u}_{1}^{2}-2{u}_{1}{u}_{2}+{u}_{2}^{2}$ = 8 - 2.3 = 2\nd) Đúng.\nTa có: ${\\left({u}_{1}+{u}_{2}\\right)}^{2}={u}_{1}^{2}+2{u}_{1}{u}_{2}+{u}_{2}^{2}$ = 8 + 2.3 = 14\n${u}_{1}^{3}+{u}_{2}^{3}=\\left({u}_{1}+{u}_{2}\\right)\\left({u}_{1}^{2}-{u}_{1}{u}_{2}+{u}_{2}^{2}\\right)$ $=\\sqrt{14}.\\left(8-3\\right)=5\\sqrt{14}$"
+  }
+ ]
+}

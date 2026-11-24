@@ -167,12 +167,16 @@ internal static class LearningPathMapping
             {
                 var content = LearningContentJson.Deserialize<MatchingContent>(activity.ContentJson) ?? new MatchingContent([]);
                 var seed = activity.ActivityId.ToString("N");
+                var rounds = LearningContentBuilder.MatchingRounds(content.Pairs.Count);
+                var paired = content.Pairs.Select((p, i) => (Pair: p, Round: rounds[i])).ToList();
                 return new
                 {
-                    left = content.Pairs.Select(p => new { id = p.LeftId, text = p.Left }).ToList(),
-                    right = content.Pairs
-                        .OrderBy(p => LearningContentBuilder.StableHash(seed, p.RightId))
-                        .Select(p => new { id = p.RightId, text = p.Right })
+                    left = paired.Select(x => new { id = x.Pair.LeftId, text = x.Pair.Left, round = x.Round }).ToList(),
+                    // Shuffled inside each round only, so a round shows exactly its own answers.
+                    right = paired
+                        .OrderBy(x => x.Round)
+                        .ThenBy(x => LearningContentBuilder.StableHash(seed, x.Pair.RightId))
+                        .Select(x => new { id = x.Pair.RightId, text = x.Pair.Right, round = x.Round })
                         .ToList()
                 };
             }
@@ -205,7 +209,7 @@ internal static class LearningPathMapping
 
     /// <summary>
     /// "Nối câu" for a practice quiz: each question stem on the left, the right column holds the correct option of every
-    /// question (or the teacher's short <see cref="QuizQuestion.MatchText"/>), shuffled. A match (questionId, optionId)
+    /// question (or the teacher's short <see cref="QuizQuestion.MatchText"/>), shuffled inside each round of at most 6 pairs. A match (questionId, optionId)
     /// is graded as that answer. Only when every question is a single-answer MCQ, otherwise the game would not make sense.
     /// </summary>
     public static (IReadOnlyList<object>? Left, IReadOnlyList<object>? Right) MatchingFromQuiz(QuizContent content, Guid activityId)
@@ -221,10 +225,13 @@ internal static class LearningPathMapping
         if (answers.Select(a => a.Text).Distinct(StringComparer.OrdinalIgnoreCase).Count() != answers.Count)
             return (null, null);
         var seed = activityId.ToString("N");
+        var rounds = LearningContentBuilder.MatchingRounds(questions.Count);
         return (
-            questions.Select(q => (object)new { id = q.Id, text = q.Content }).ToList(),
-            answers.OrderBy(a => LearningContentBuilder.StableHash(seed, a.Option.Id))
-                .Select(a => (object)new { id = a.Option.Id, text = a.Text })
+            questions.Select((q, i) => (object)new { id = q.Id, text = q.Content, round = rounds[i] }).ToList(),
+            answers.Select((a, i) => (Answer: a, Round: rounds[i]))
+                .OrderBy(x => x.Round)
+                .ThenBy(x => LearningContentBuilder.StableHash(seed, x.Answer.Option.Id))
+                .Select(x => (object)new { id = x.Answer.Option.Id, text = x.Answer.Text, round = x.Round })
                 .ToList());
     }
 

@@ -221,6 +221,33 @@ public static class LearningContentBuilder
             LearningContentSources.Bank,
             MatchText: string.IsNullOrWhiteSpace(c.MatchText) ? null : c.MatchText.Trim());
 
+    /// <summary>Most pairs shown at once in the matching game.</summary>
+    public const int MaxPairsPerMatchingRound = 6;
+
+    /// <summary>
+    /// Round (1-based) of each of <paramref name="count"/> matching pairs, in order: as few rounds as possible with at
+    /// most <see cref="MaxPairsPerMatchingRound"/> pairs each, sizes as even as possible and the smaller rounds first
+    /// (11 → 5 + 6, 7 → 3 + 4, never 6 + 1).
+    /// </summary>
+    public static int[] MatchingRounds(int count)
+    {
+        if (count <= 0)
+            return [];
+        var rounds = (count + MaxPairsPerMatchingRound - 1) / MaxPairsPerMatchingRound;
+        var size = count / rounds;
+        var bigger = count % rounds;
+        var result = new int[count];
+        var index = 0;
+        for (var round = 1; round <= rounds; round++)
+        {
+            var take = size + (round > rounds - bigger ? 1 : 0);
+            for (var i = 0; i < take; i++)
+                result[index++] = round;
+        }
+
+        return result;
+    }
+
     public static string StableHash(string seed, Guid id)
     {
         var bytes = SHA256.HashData(Encoding.UTF8.GetBytes($"{seed}:{id:N}"));

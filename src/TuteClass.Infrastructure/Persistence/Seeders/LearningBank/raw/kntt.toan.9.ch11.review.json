@@ -1,0 +1,312 @@
+{
+ "code": "kntt.toan.9.ch11.review",
+ "name": "Trắc nghiệm tổng hợp Chương 10: Một số hình khối trong thực tiễn",
+ "chapter": "Chương 10: Một số hình khối trong thực tiễn",
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch11.b03.k01",
+   "name": "Luyện tập chung: Củng cố và rèn luyện các kĩ năng:",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b03.k02",
+   "name": "Luyện tập chung: Tính diện tích xung quanh, thể tích hình trụ, hình nón.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b03.k03",
+   "name": "Luyện tập chung: Tính diện tích mặt cầu, thể tích hình cầu.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b04.k01",
+   "name": "Bài tập cuối chương 10: Ôn tập các kiến thức trong chương X: Hình trụ và hình nón, hình cầu.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b04.k02",
+   "name": "Bài tập cuối chương 10: Ôn tập các công thức tính diện tích xung quanh của hình trụ và hình nón, diện tích mặt cầu và thể tích mặt cầu.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b04.k03",
+   "name": "Bài tập cuối chương 10: Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn.",
+   "level": "Apply"
+  }
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Gọi $l,h,R$ lần lượt là độ dài đường sinh, chiều cao và bán kính của hình trụ. Đẳng thức luôn đúng là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$R=h.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$l=h.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "${l}^{2}={h}^{2}+{R}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${R}^{2}={h}^{2}+{l}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "explanation": "Đáp án: B\nTrong hình trụ, ta có độ dài đường sinh luôn bằng chiều cao của hình trụ.\nTức là, $l=h.$\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khi quay một tam giác vuông quanh đường thẳng cố định chứa một cạnh góc vuông của tam giác vuông đó thì ta được",
+   "options": [
+    {
+     "label": "A",
+     "content": "hình lập phương.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "hình cầu.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "hình trụ.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "hình nón.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "explanation": "Đáp án: D\nKhi quay một tam giác vuông quanh đường thẳng cố định chứa một cạnh góc vuông của tam giác vuông đó thì ta được một hình nón.\n\nDo đó ta chọn phương án D.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho hình nón có bán kính đáy $r=\\sqrt{3}\\text{ cm},$ độ dài đường sinh $l=4\\text{ cm}.$ Diện tích xung quanh của hình nón đó bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$4\\pi \\sqrt{3}{\\text{ cm}}^{2}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\pi \\sqrt{39}{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$8\\pi \\sqrt{3}{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$12\\pi {\\text{ cm}}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "explanation": "Đáp án: A\nDiện tích xung quanh của hình nón đó là: ${S}_{xq}=\\pi rl=\\pi \\cdot \\sqrt{3}\\cdot 4=4\\pi \\sqrt{3}{\\text{ (cm}}^{2}\\text{).}$\n\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Nếu cắt một hình cầu bởi một mặt phẳng không đi qua tâm hình cầu thì phần chung giữa chúng là một",
+   "options": [
+    {
+     "label": "A",
+     "content": "hình chữ nhật.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "đường tròn.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "đường tròn lớn.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "hình tròn.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "explanation": "Đáp án: D\nNếu cắt một hình cầu bởi một mặt phẳng không đi qua tâm hình cầu thì phần chung giữa chúng là một hình tròn.\n\nDo đó ta chọn phương án D.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình trụ có đường kính đáy $10\\text{ cm},$ chiều cao $4\\text{ cm}$ Diện tích xung quanh của hình trụ này là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$80\\pi {\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$20\\pi {\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$90\\pi {\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$40\\pi {\\text{ cm}}^{2}.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "explanation": "Đáp án: D\nBán kính đáy của hình trụ đó là: $r=\\frac{10}{2}=5\\text{ (cm).}$\nDiện tích xung quanh của hình trụ đó là: ${S}_{xq}=2\\pi rh=2\\pi \\cdot 5\\cdot 4=40\\pi {\\text{ (cm}}^{2}\\text{).}$\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một hình trụ có chiều cao bằng $a$ và chu vi đường tròn đáy bằng $4\\pi a.$ Thể tích của khối trụ này bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$2\\pi {a}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{4}{3}\\pi {a}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$4\\pi {a}^{3}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$16\\pi {a}^{3}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "explanation": "Đáp án: C\nBán kính đáy của hình trụ đó là: $r=\\frac{C}{2\\pi }=\\frac{4\\pi a}{2\\pi }=2a.$\nThể tích của khối trụ đó là: $V=\\pi {r}^{2}h=\\pi \\cdot {\\left(2a\\right)}^{2}\\cdot a=4\\pi {a}^{3}.$\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình nón có chiều cao bằng $a$ và đường kính đường tròn đáy bằng $2a$ Thể tích của hình nón bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{\\pi {a}^{3}}{3}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{4\\pi {a}^{3}}{3}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$4\\pi {a}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\pi {a}^{3}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "explanation": "Đáp án: A\nBán kính đường tròn đáy là: $r=\\frac{2a}{2}=a.$\nThể tích của hình nón là: $V=\\frac{1}{3}\\pi {r}^{2}h=\\frac{1}{3}\\pi \\cdot {a}^{2}\\cdot a=\\frac{\\pi {a}^{3}}{3}.$\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một hình nón có độ dài đường sinh là $9\\text{ dm}$ và diện tích xung quanh bằng $54\\pi {\\text{ dm}}^{2}.$ Bán kính đáy của hình nón đó bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$12\\text{ dm}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$9\\text{ dm}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$6\\text{ dm}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$3\\text{ dm}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "explanation": "Đáp án: C\nGọi $r\\text{ (dm)}$ là bán kính đáy của hình nón.\nCông thức tính diện tích xung quanh của hình nón là: ${S}_{xq}=\\pi rl{\\text{ (dm}}^{2}\\text{).}$\nTheo bài, ta có: $\\pi rl=54\\pi$\nSuy ra $\\pi r\\cdot 9=54\\pi$\nDo đó $r=\\frac{54\\pi }{9\\pi }=6\\text{ (dm).}$\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Một bồn chứa xăng hình trụ có đường kính đáy $2,2\\text{ m}$ và chiều cao $3,5\\text{ m}.$ Biết rằng, cứ $1 kg$ sơn thì sơn được $8{\\text{ m}}^{2}.$ Giả sử bềdày thành bồn chứa xăng không đáng kể và lấy $\\pi \\approx 3,14.$ Hỏi để sơn bề mặt ngoài của bồn chứa xăng hết bao nhiêu ki-lô-gam sơn (kết quả làm tròn đến hàng đơn vị)?",
+   "options": [
+    {
+     "label": "A",
+     "content": "1kg sơn.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "2kg sơn.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "3kg sơn.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "4kg sơn.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "explanation": "Đáp án: D\nBán kính đáy của bồn chứa xăng là: $r=\\frac{2,2}{2}=1,1\\text{ (m).}$\nDiện tích toàn phần của bồn chứa xăng là:\n${S}_{tp}=2\\pi r\\left(h+r\\right)=2\\pi \\cdot 1,1\\cdot \\left(3,5+1,1\\right)=10,12\\pi {\\text{ (m}}^{2}\\text{).}$\nSố ki-lô-gam sơn cần dùng để sơn bề mặt ngoài của bồn chứa xăng là:\n$\\frac{10,12\\pi }{8}\\approx \\frac{10,12\\cdot 3,14}{8}\\approx 4 \\left(kg\\right)\\text{.}$\nVậy ta chọn phương án D."
+  }
+ ]
+}

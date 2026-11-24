@@ -1,0 +1,347 @@
+{
+ "code": "kntt.toan.9.ch07.b05",
+ "number": 21,
+ "name": "Bài 21: Giải bài toán bằng cách lập phương trình",
+ "chapter": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch07.b05.k01",
+   "name": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Chiều dài của mảnh đất hình chữ nhật tính theo là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x+14$ (m).",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$x-14$ (m).",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$14.x$ (m).",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$x:14$ (m).",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: A\nGọi chiều rộng của mảnh đất là $x$ (m) với $x>0.$\nVì chiều dài hơn chiều rộng 14m nên ta có chiều dài là $x+14$ (m)."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Nếu gọi mảnh đất hình chữ nhật với các đỉnh là $A, B, C, D,$ thì biểu thức nào sau đây biểu diễn độ dài đường chéo của hình chữ nhật?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$B{D}^{2}=A{C}^{2}+A{B}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$B{D}^{2}=A{D}^{2}+A{B}^{2}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$B{D}^{2}=A{D}^{2}+A{C}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$B{D}^{2}=A{C}^{2}-A{B}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: B\nÁp dụng định lý Pythagore trong tam giác vuông $ABD$ vuông tại $A$ ta có:\n$B{D}^{2}=A{D}^{2}+A{B}^{2}.$"
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Dựa vào biểu thức biểu diễn độ dài đường chéo ở Câu 2, hãy lập phương trình cho bài toán",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}^{2}+{\\left(x-14\\right)}^{2}={26}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}^{2}-{\\left(x+14\\right)}^{2}={26}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}^{2}+{\\left(x+14\\right)}^{2}={26}^{2}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "${\\left(x+7\\right)}^{2}-{x}^{2}={26}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: C\nDựa vào biểu thức biểu diễn độ dài đường chéo ở Câu 2, ta lập được phương trình cho bài toán ${x}^{2}+{\\left(x+14\\right)}^{2}={26}^{2}.$"
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Giải phương trình ở Câu 3, và kết luận về độ dài của chiều dài và rộng của mảnh đất hình chữ nhật.",
+   "options": [
+    {
+     "label": "A",
+     "content": "Chiều dài: 24m; chiều rộng: 24 m.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Chiều dài: 34m; chiều rộng: 10 m.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Chiều dài: 14 m; chiều rộng:7 m.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Chiều dài: 24m; chiều rộng:10 m.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: D\nTa có ${x}^{2}+{\\left(x+14\\right)}^{2}={26}^{2}.$\n${x}^{2}+{x}^{2}+28x+196=676$\n$2{x}^{2}+28x-480=0$\n${x}^{2}+14x-240=0$\nTa có: ${\\Delta }^{'}={7}^{2}-1.\\left(-240\\right)=289$\nPhương trình có hai nghiệm phân biệt ${x}_{1}=\\frac{-7-\\sqrt{289}}{1}=-24$ (không thỏa mãn điều kiện); ${x}_{2}=\\frac{-7+\\sqrt{289}}{1}=10$ (thỏa mãn điều kiện);\nVậy chiều rộng của mảnh đất hình chữ nhật là 10 m và chiều dài của mảnh đất hình chữ nhật là $10+14=24 \\left(\\text{m}\\right).$"
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Giải một bài toán bằng cách lập phương trình có bao nhiêu bước?",
+   "options": [
+    {
+     "label": "A",
+     "content": "4",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "5",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "3",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "5",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: B\nCác bước giải một bài toán bằng cách lập phương trình:\nBước 1. Lập phương trình:\n− Chọn ẩn số và đặt điều kiện thích hợp cho ẩn số.\n− Biểu diễn các đại lượng chưa biết theo ẩn và các đại lượng đã biết.\n− Lập phương trình biểu thị mối quan hệ giữa các đại lượng.\nBước 2. Giải phương trình\nBước 3. Trả lời: Kiểm tra xem trong các nghiệm của phương trình, nghiệm nào thỏa mãn điều kiện của ẩn, nghiệm nào không, rồi kết luận.\nVậy có 3 bước giải một bài toán bằng cách lập phương trình."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Hai vòi nước cùng chảy vào bể thì 6 giờ đầy bể. Nếu mỗi vòi chảy một mình cho đây bể thì vòi thứ hai cần nhiều hơn vòi thứ nhất 3 giờ. Nếu gọi thời gian vòi thứ nhất chảy một mình đầy bể là $x$ (giờ) với $x>6.$ Phương trình của bài toán này là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{1}{x}+\\frac{1}{x+3}=\\frac{1}{6}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{1}{x}+\\frac{1}{x-3}=\\frac{1}{6}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{1}{x}-\\frac{1}{x+3}=\\frac{1}{6}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{1}{x}-\\frac{1}{x-3}=\\frac{1}{6}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: A\nGọi thời gian vòi thứ nhất chảy một mình đầy bể là $x$ (giờ) với $x>6.$\nVì nều mỗi vòi chảy một mình cho đây bể thì vòi thứ hai cần nhiều hơn vòi thứ nhất 3 giờ nên thời gian vòi thứ hai chảy một mình đầy bể là $x-3$ (giờ)\nTrong 1 giờ, vòi thứ nhất chảy được $\\frac{1}{x}$ (bể)\nTrong 1 giờ, vòi thứ nhất chảy được $\\frac{1}{x-3}$ (bể)\nTrong 1 giờ, cả hai vòi chảy được $\\frac{1}{6}$ (bể)\nPhương trình của bài toán là: $\\frac{1}{x}+\\frac{1}{x+3}=\\frac{1}{6}.$"
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một đội xe cần phải chuyên chở 150 tấn hàng. Hôm làm việc có 5 xe được điều đi làm việc khác nên mỗi xe còn lại phải chở thêm 5 tấn. Nếu gọi số xe ban đầu là $x$. Phương trình của bài toán này là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{150}{x+5}-\\frac{150}{x}=5$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{150}{x-5}-\\frac{150}{x}=5$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{150}{x-5}+\\frac{150}{x}=5$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{150}{x+5}+\\frac{150}{x}=5$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: B\nGọi số xe ban đầu là $x$ (xe) $\\left(x>0, x\\in {ℕ}^{*}\\right)$.\nTrong thực tế, số xe là $x-5$ (xe)\nTrong dự định, số hàng mỗi xe chở là $\\frac{150}{x}$ (tấn)\nTrong thực tế, mỗi xe chờ được số tấn hàng là $\\frac{150}{x-5}$ (tấn)\nVì trong thực tế, mỗi xe còn lại phải chở thêm tấn nên ta có phương trình: $\\frac{150}{x-5}-\\frac{150}{x}=5$"
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một phòng họp có 360 ghế ngồi được xếp thành từng dãy và số ghế của từng dãy đều như nhau. Nếu tăng số dãy thêm 1 và số ghế của mỗi dãy tăng thêm 1 thì trong phòng có 400ghế. Nếu gọi số dãy ghế là $x$ (dãy) với $x\\in {ℕ}^{*}.$ Biết số dãy ghế ít hơn, lập phương trình của bài toán là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\left(x-1\\right)\\left(\\frac{360}{x}+1\\right)=400$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\left(x-1\\right)\\left(\\frac{360}{x}+1\\right)=400$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$\\left(x-1\\right)\\left(\\frac{360}{x}+1\\right)=400$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\left(x-1\\right)\\left(\\frac{360}{x}+1\\right)=400$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: B\nGọi số dãy ghế là $x$ (dãy) với $x\\in {ℕ}^{*}.$\nSố dãy ghế lúc sau là $x-1$ (dãy)\nSố ghế mỗi dãy lúc đầu là $\\frac{360}{x}$ (ghế)\nSố ghế mỗi dãy lúc sau là $\\frac{360}{x}+1$ (ghế)\nPhương trình của bài toán là $\\left(x-1\\right)\\left(\\frac{360}{x}+1\\right)=400$."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Tìm hai số tự nhiên liên tiếp có tổng các bình phương của nó là 85",
+   "options": [
+    {
+     "label": "A",
+     "content": "4 và 5",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "8 và 9",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "6 và 7",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "7 và 8",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: A\nGọi số bé là $\\left(x\\in ℕ\\right)$.\nSố tự nhiên liền kề sau là $x+1.$\nVì tổng các bình phương của nó là 85 nên ta có phương trình\n${x}^{2}+{\\left(x+1\\right)}^{2}=85$\n${x}^{2}+{x}^{2}+2x+1=85$\n$2{x}^{2}+2x-84=0$\n${x}^{2}+x-42=0$\nTa có: $\\Delta ={1}^{2}-4.1.\\left(-42\\right)=169>0$\nPhương trình có hai nghiệm ${x}_{1}=\\frac{-1+13}{2}=6$ (thỏa mãn điều kiện) và ${x}_{1}=\\frac{-1-13}{2}=-7$ (loại).\nVậy hai số cần tìm là 6 và 7",
+   "flag": "key A but explanation ends on C"
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Bác An đi xe máy từ nhà đến nơi làm việc cách nhau km với vận tốc dự định trước. Sau khi đi được $\\frac{1}{3}$ quãng đưỡng, do điều kiện thời tiết không thuận lợi nên trên quãng đường còn lại bác An phải đi với vận tốc ít hơn so với vận tốc dự định ban đầu 10 km/h. Vận tốc dự định của bác An khi đi từ nhà đến nơi làm việc là bao nhiêu? Biết bác An đến nơi làm việc muộn hơn dự định 20 phút.",
+   "options": [
+    {
+     "label": "A",
+     "content": "70 km/h.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "60 km/h.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "40 km/h.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "30 km/h.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án: C\nĐổi 20 phút = $\\frac{1}{3}$ (giờ).\nGọi vận tốc dự định của bác An đi từ nhà đến nơi làm việc là $x$ (km/h) $\\left(x>10\\right)$\nThời gian bác An dự định đi từ nhà đến nơi làm việc là $\\frac{60}{x}$ (giờ).\nThời gian bác An đi trong $\\frac{1}{3}$ quãng đường đầu là $\\frac{20}{x}$ (giờ).\nThời gian bác An đi $\\frac{2}{3}$ quãng đường còn lại là $\\frac{40}{x-10}$ (giờ).\nTheo bài ra ta có phương trình:\n$\\frac{20}{x}+\\frac{40}{x-10}=\\frac{60}{x}+\\frac{1}{3}$\n$\\frac{40}{x-10}=\\frac{40}{x}+\\frac{1}{3}$\n$40x\\cdot 3=40\\cdot 3\\cdot \\left(x-10\\right)+x\\left(x-10\\right)$\n$120x=120x-1200+{x}^{2}-10x$\n${x}^{2}-10x-1200=0$\nTa có ${\\Delta }^{'}={\\left(-5\\right)}^{2}-1\\cdot \\left(-1 200\\right)=1 225$\nSuy ra phương trình có hai nghiệm phân biệt:\n${x}_{1}=\\frac{5+\\sqrt{1225}}{1}=40$ (thỏa mãn điều kiện); ${x}_{1}=\\frac{5-\\sqrt{1225}}{1}=-30$ (không thỏa mãn điều kiện)\nVậy vận tốc dự định của bác An khi đi từ nhà đến nơi làm việc là 40 km/h."
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Một mảnh đất hình chữ nhật có độ dài đường chéo là 26 m, chiều dài hơn chiều rộng 14 m. Nếu gọi chiều rộng của mảnh đất là x (m) với x > 0. Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Chiều dài của mảnh đất hình chữ nhật tính theo x là x + 14 (m) .",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Phương trình biểu diễn bài toán là (x + 14)2 - x2 = 262.",
+     "correct": false
+    },
+    {
+     "label": "c",
+     "content": "Chiều rộng của mảnh đất là 10 m.",
+     "correct": true
+    },
+    {
+     "label": "d",
+     "content": "Diện tích của mảnh đất lớn hơn 250 (m2) .",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "explanation": "Đáp án đúng là: a) Đúng. b) Sai. c) Đúng. d) Sai.\na) Đúng.\nVì chiều dài hơn chiều rộng 14 m nên ta có chiều dài là x + 14 (m).\nb) Sai.\nĐể biểu diễn phương trình bài toán, ta sử dụng định lí Pythagore trong tam giác vuông có các cạnh x + 14 (m), x (m), 26 m, được: x2 + (x + 14)2 = 262.\nc) Đúng.\nGiải phương trình, được: x2 + (x + 14)2 = 262\nx2 + x2 + 28x + 196 = 676\n2x2 + 28x - 480 = 0\nx2 + 14x - 240 = 0\nTa có: $\\Delta '$ = 72 - 1.(-240) = 289\nPhương trình có hai nghiệm phân biệt ${x}_{1}=\\frac{-7-\\sqrt{289}}{1}=-24$ (không thỏa mãn điều kiện); ${x}_{2}=\\frac{-7+\\sqrt{289}}{1}=10$ (thỏa mãn điều kiện);\nVậy chiều rộng của mảnh đất hình chữ nhật là 10 m và chiều dài của mảnh đất hình chữ nhật là 10 + 14 = 24 (m).\nd) Sai.\nDiện tích của mảnh đất là: 10.24 = 240 (m2)."
+  }
+ ]
+}

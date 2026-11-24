@@ -1,0 +1,171 @@
+{
+ "code": "kntt.toan.9.ch08.b01",
+ "number": 22,
+ "name": "Bài 22: Bảng tần số và biểu đồ tần số",
+ "chapter": "Chương 7: Tần số và tần số tương đối",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch08.b01.k01",
+   "name": "Thiết lập được bảng tần số, biểu đồ tần số.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch08.b01.k02",
+   "name": "Giải thích được ý nghĩa, vai trò của tần số trong thực tiễn.",
+   "level": "Understand"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-22-bang-tan-so-va-bieu-do-tan-so.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cỡ mẫu là",
+   "options": [
+    {
+     "label": "A",
+     "content": "số giá trị của mẫu dữ liệu.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "dãy dữ liệu.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "số lần xuất hiện một giá trị trong mẫu dữ liệu.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "số lần xuất hiện một số giá trị trong mẫu dữ liệu.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-22-bang-tan-so-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: A\nSố giá trị của mẫu dữ liệu được gọi là cỡ mẫu.\nDo đó ta chọn phương án A."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Bảng thống kê cho biết tần số của các giá trị trong mẫu dữ liệu được gọi là",
+   "options": [
+    {
+     "label": "A",
+     "content": "tần số.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "mẫu dữ liệu.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "bảng tần số.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "biểu đồ tần số.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-22-bang-tan-so-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: C\nBảng tần số là bảng thống kê cho biết tần số của các giá trị trong mẫu dữ liệu.\nDo đó ta chọn phương án C."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Tần số của một giá trị là",
+   "options": [
+    {
+     "label": "A",
+     "content": "biểu đồ biểu diễn bảng tần số.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "số lần xuất hiện giá trị đó trong mẫu dữ liệu.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "số giá trị của mẫu dữ liệu.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "bảng thống kê cho biết tần số của các giá trị trong mẫu dữ liệu.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-22-bang-tan-so-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: B\nTần số của một giá trị là số lần xuất hiện giá trị đó trong mẫu dữ liệu.\nDo đó ta chọn phương án B."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khẳng định nào sau đây là đúng?\nBiểu đồ tần số thường gặp là",
+   "options": [
+    {
+     "label": "A",
+     "content": "biểu đồ tần số dạng cột.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "biểu đồ tần số dạng đoạn thẳng.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "biểu đồ tần số dạng cột và biểu đồ tần số dạng đoạn thẳng.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "đa giác tần số (frequency polygon).",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-22-bang-tan-so-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: C\nBiểu đồ tần số thường gặp là biểu đồ tần số dạng cột và biểu đồ tần số dạng đoạn thẳng.\nDo đó ta chọn phương án C."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Biểu đồ tần số dạng cột là",
+   "options": [
+    {
+     "label": "A",
+     "content": "biểu đồ đoạn thẳng với trục ngang biểu diễn tần số.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "biểu đồ cột với trục ngang biểu diễn tần số.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "biểu đồ đoạn thẳng với trục đứng biểu diễn tần số.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "biểu đồ cột với trục đứng biểu diễn tần số.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-22-bang-tan-so-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: D\nBiểu đồ tần số dạng cột chính là biểu đồ cột với trục đứng biểu diễn tần số.\nDo đó ta chọn phương án D."
+  }
+ ]
+}

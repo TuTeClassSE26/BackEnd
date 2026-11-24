@@ -1,0 +1,327 @@
+{
+ "code": "kntt.toan.9.ch09.b01",
+ "number": 25,
+ "name": "Bài 25: Phép thử ngẫu nhiên và không gian mẫu",
+ "chapter": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch09.b01.k01",
+   "name": "Nhận biết phép thử ngẫu nhiên và không gian mẫu của phép thử.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch09.b01.k02",
+   "name": "Mô tả được không gian mẫu của phép thử và tính được số phần tử của không gian mẫu.",
+   "level": "Understand"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Phát biểu đúng nhất trong các phát biểu sau là",
+   "options": [
+    {
+     "label": "A",
+     "content": "Tập hợp tất cả các kết quả có thể xảy ra của một phép thử được gọi là không gian mẫu của phép thử đó.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "Tập hợp tất cả các kết quả không thể xảy ra của một phép thử được gọi là không gian mẫu của phép thử đó.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Tập hợp các kết quả có thể xảy ra của một phép thử với khả năng xuất hiện như nhau được gọi là không gian mẫu của phép thử đó.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Tập hợp tất cả các kết quả không thể xảy ra của một phép thử với khả năng xuất hiện như nhau được gọi là không gian mẫu của phép thử đó.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án: A\nTập hợp các kết quả có thể xảy ra của một phép thử được gọi là không gian mẫu của phép thử đó."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Ký hiệu không gian mẫu của phép thử là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\alpha$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\beta$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$℧$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$Ω$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án: D\nKhông gian mẫu của phép thử được ký hiệu là $Ω$."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trong các thí nghiệm sau, thí nghiệm nào không phải là phép thử ngẫu nhiên?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Gieo đồng xu xem đồng xu đó xuất hiện mặt ngửa hay mặt sấp.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Gieo hai đồng xu và xem có mấy đồng tiền lật ngửa.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Chọn bất kì 1 học sinh trong lớp và xem là nam hay nữ.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Bỏ hai viên bi xanh và ba viên bi đỏ trong một chiếc hộp, sau đó lấy từng viên một để đếm xem có tất cả bao nhiêu viên bi.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án: D\nTheo định nghĩa, ta có phép thử ngẫu nhiên là những phép thử mà ta không thể đoán trước kết quả của nó, mặc dù đã biết được tập hợp tất cả các kết quả của phép thử đó.\nĐáp án D không phải là phép thử vì ta biết chắc chắn kết quả chỉ có thể là một số cụ thể số bi xanh và số bi đỏ."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Gieo một con xúc xắc cân đối và đồng chất. Không gian mẫu của phép thử có số phần tử là",
+   "options": [
+    {
+     "label": "A",
+     "content": "3.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "4.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "5.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "6.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án: D\nKhông gian mẫu của phép thử là\nVậy không gian mẫu của phép thử có 6 phần tử.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Bạn An lấy ngẫu nhiên một số tự nhiên có 1 chữ số. Số phần tử của không gian mẫu của phép thử là",
+   "options": [
+    {
+     "label": "A",
+     "content": "4.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "8.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "9.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "10.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án: D\nKhông gian mẫu của phép thử là\nVậy không gian mẫu của phép thử có 10 phần tử.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Mỗi đồng xu có 2 mặt sấp (S) và ngửa (N). Gieo ngẫu nhiên 2 đồng xu thì không gian mẫu của phép thử có số phần tử là",
+   "options": [
+    {
+     "label": "A",
+     "content": "2.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "4.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "6.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "10.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án: B\nBảng kết quả có thể xảy ra của phép thử gieo 2 đồng xu:\n\nKhông gian mẫu của phép thử là\nVậy không gian mẫu của phép thử có 4 phần tử.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Xét phép thử tung con xúc xắc 6 mặt hai lần. Số phần tử của không gian mẫu là",
+   "options": [
+    {
+     "label": "A",
+     "content": "36.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "40.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "38.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "35.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án: A\nBảng kết quả có thể xảy ra của phép thử gieo 2 con xúc xắc:\n\nKhông gian mẫu của phép thử là tập hợp các ô trong bảng.\nKhông gian mẫu của phép thử là\nVậy không gian mẫu của phép thử có 36 phần tử.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Không gian mẫu của phép thử “Bạn An liệt kê các số có 2 chữ số chia hết cho 5” có bao nhiêu phần tử?",
+   "options": [
+    {
+     "label": "A",
+     "content": "17 phần tử.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "18 phần tử.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "19 phần tử.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "20 phần tử.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án: B\nKhông gian mẫu của phép thử là\nKích thước không gian mẫu của phép thử là $\\frac{95-10}{5}+1=18$ (phần tử).\nVậy không gian mẫu của phép thử có 18 phần tử.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Một hộp chứa 1 quả bóng màu đỏ, 1 quả bóng màu trắng và 1 quả bóng màu xanh. Lấy ngẫu nhiên một quả bóng trong hộp, ghi lại màu của quả bóng, sau đó lấy tiếp một quả bóng trong hộp rồi lại ghi lại màu quả bóng. Không gian mẫu của phép thử có bao nhiêu phần tử?",
+   "options": [
+    {
+     "label": "A",
+     "content": "3 phần tử.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "6 phần tử.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "9 phần tử.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "12 phần tử.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án: B\nTa liệt kê được tất cả các kết quả có thể của phép thử bằng cách lập bảng sau:\n\nVì màu của quả bóng trong hai lần lấy ra không trùng nhau nên các kết quả bị gạch đi trong bảng không thuộc không gian mẫu của phép thử.\nKhông gian mẫu của phép thử có 6 phần tử gồm các ô không bị gạch trong bảng.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Chọn ngẫu nhiên một gia đình có hai con và quan sát giới tính của hai người con đó. Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Phép thử là chọn ngẫu nhiên một gia đình có hai con.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Kết quả của phép thử là giới tính của hai người con đó: trai hoặc gái.",
+     "correct": true
+    },
+    {
+     "label": "c",
+     "content": "Không gian mẫu của phép thử gồm 3 phần tử.",
+     "correct": false
+    },
+    {
+     "label": "d",
+     "content": "Các phần tử của không gian mẫu trong phép thử trên là: {trai; trai}; {gái; gái}; {gái; trai}.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+   "explanation": "Đáp án đúng là: a) Đúng. b) Đúng. c) Sai. d) Sai.\na) Đúng.\nPhép thử là chọn ngẫu nhiên một gia đình có hai con.\nb) Đúng.\nKết quả của phép thử là giới tính của hai người con đó: trai hoặc gái.\nc) Sai.\nCác phần tử của không gian mẫu là: {trai; gái}; {gái; trai}; {trai; trai}; {gái ; gái}.\nDo đó, không gian mẫu có 4 phần tử.\nd) Sai.\nCác phần tử của không gian mẫu là: {trai; gái}; {gái; trai}; {trai; trai}; {gái ; gái}."
+  }
+ ]
+}

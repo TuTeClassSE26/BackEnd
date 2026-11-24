@@ -1,0 +1,360 @@
+{
+ "code": "kntt.toan.9.ch02.review",
+ "name": "Trắc nghiệm tổng hợp Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+ "chapter": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch02.b03.k01",
+   "name": "Luyện tập chung: Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch02.b03.k02",
+   "name": "Luyện tập chung: Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch02.b05.k01",
+   "name": "Bài tập cuối chương 2: Ôn tập kĩ năng giải phương trình và bất phương trình bậc nhất một ẩn, các phương trình quy về phương trình bậc nhất một ẩn.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch02.b05.k02",
+   "name": "Bài tập cuối chương 2: Ôn tập kĩ năng áp dụng cách giải phương trình và bất phương trình bậc nhất một ẩn để giải quyết các bài toán thực tế liên quan.",
+   "level": "Apply"
+  }
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Điều kiện xác định của phương trình $\\frac{1}{{x}^{2}+4}=\\frac{1}{x-2}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x\\ne 2.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$x\\ne -2$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$x\\ne 2; x\\ne -2.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$x\\ne -4$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: A\nTa có: ${x}^{2}+4>0$ với mọi $x\\in \\mathbb{R}.$\nDo đó điều kiện xác định của phương trình đã cho là $x-2\\ne 0,$ hay $x\\ne 2.$"
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Phương trình $\\left(ax+b\\right)\\left(cx+d\\right)=0 \\left(a\\ne 0, c\\ne 0\\right)$ có nhiều nhất bao nhiêu nghiệm?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Vô nghiệm.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "1 nghiệm.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "2 nghiệm.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "3 nghiệm.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: C\nGiải phương trình $\\left(ax+b\\right)\\left(cx+d\\right)=0 \\left(a\\ne 0, c\\ne 0\\right)$ ta được nhiều nhất là hai nghiệm, đó là $x=-\\frac{b}{a}$ và $x=-\\frac{d}{c}$ nếu $\\frac{d}{c}\\ne \\frac{b}{a}.$"
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho a > b và các khẳng định sau:\n(I) a - 5 > b - 5.\n(II) a - 5 > b.\n(III) a + 3 > b + 2.\nCó bao nhiêu khẳng định đúng trong các khẳng định sau:",
+   "options": [
+    {
+     "label": "A",
+     "content": "0",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "1",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "2",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "3",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: C\n⦁ Vì a > b nên a - 5 > b - 5. Do đó (I) đúng.\n⦁ Ta có a - 5 > b - 5, mà b > b - 5 nên ta chưa đủ dữ kiện để kết luận a - 5 > b.\nDo đó (II) sai.\n⦁ Vì a > b nên a + 2 > b + 2.\nMà a + 3 > a + 2 (do $a+3=a+2+1>a+2).$\nSuy ra a + 3 > b + 2.\nDo đó (III) đúng.\nVì vậy có hai khẳng định đúng là (I) và (III).\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khi nhân cả hai vế của bất đẳng thức $-5x\\le 45$ với $\\frac{-2}{5},$ ta được bất đẳng thức nào sau đây?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$2x\\le 18.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "2x > 18.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$2x\\le -18.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$2x\\ge -18.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: D\nKhi nhân cả hai vế của bất đẳng thức $-5x\\le 45$ với $\\frac{-2}{5}$ (là một số âm), thì bất đẳng thức đổi chiều, ta được\n$-5x\\cdot \\left(\\frac{-2}{5}\\right)\\ge 45\\cdot \\left(\\frac{-2}{5}\\right)$\n\nTức là, $2x\\ge -18.$\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Giả sử a là số tiết học của học sinh trong một ngày. Dùng kí hiệu để viết bất đẳng thức trong trường hợp: “Trong một ngày, học sinh có thể học tối đa 8 tiết học” ta được",
+   "options": [
+    {
+     "label": "A",
+     "content": "$a\\ge 8.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$a\\le 8.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$a\\ne 8.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "a > 8.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: B\nVì trong một ngày, học sinh có thể học tối đa 8 tiết học nên ta có $a\\le 8.$\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Tổng các nghiệm của phương trình $\\left(\\frac{1}{3}x-3\\right)\\left(x+8\\right)=0$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "5.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "1.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "- 5.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "- 1.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: B\nGiải phương trình:\n$\\left(\\frac{1}{3}x-3\\right)\\left(x+8\\right)=0$\n\n$\\frac{1}{3}x-3=0$ hoặc x + 8 = 0\nx = 9 hoặc x = - 8.\nDo đó phương trình đã cho có hai nghiệm là x = 9 và x = - 8.\nVậy tổng các nghiệm của phương trình đó là: 9 + ( - 8) = 1"
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Số nghiệm của phương trình $\\frac{1}{x-1}-\\frac{7}{x-2}=\\frac{1}{\\left(x-1\\right)\\left(2-x\\right)}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "0.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "1.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "2.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "3.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: A\nĐiều kiện xác định: $x\\ne 1; x\\ne 2.$\n$\\frac{1}{x-1}-\\frac{7}{x-2}=\\frac{1}{\\left(x-1\\right)\\left(2-x\\right)}$\n$\\frac{1\\cdot \\left(x-2\\right)}{\\left(x-1\\right)\\left(x-2\\right)}-\\frac{7\\cdot \\left(x-1\\right)}{\\left(x-1\\right)\\left(x-2\\right)}=\\frac{-1}{\\left(x-1\\right)\\left(x-2\\right)}$\n$1\\cdot \\left(x-2\\right)-7\\cdot \\left(x-1\\right)=-1$\nx - 2 - 7x + 7 = - 1\n- 6x = - 6\nx = 1 (không thỏa mãn điều kiện).\nVậy phương trình vô nghiệm. Ta chọn phương án A."
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Nếu m < n thì",
+   "options": [
+    {
+     "label": "A",
+     "content": "2 - m < 2 - n.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "-7m < - 7n.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "3m - 2 > 3n - 2.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "- 2m + 4 > - 2n + 4.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: D\n⦁ Vì m < n nên - m > - n.\nSuy ra 2 - m > 2 - n.\nDo đó phương án A là sai.\n⦁ Vì m < n nên -7m < - 7n.\nDo đó phương án B là sai.\n⦁ Vì m < n nên 3m < 3n.\nSuy ra 3m - 2 < 3n - 2.\nDo đó phương án C là sai.\n⦁ Vì m < n nên -2m > - 2n.\nSuy ra - 2m + 4 > - 2n + 4.\nDo đó phương án D là đúng.\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Với giá trị nào của thì biểu thức 10 x - 12 là số dương?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x>\\frac{5}{6}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$x>\\frac{6}{5}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$x<\\frac{6}{5}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$x=\\frac{6}{5}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: B\nTa có biểu thức 10x - 12 là số dương, tức là 10x - 12 > 0.\nGiải phương trình:\n10x - 12 > 0\n10x > 12\n$x>\\frac{12}{10}$\n$x>\\frac{6}{5}.$\nVậy $x>\\frac{6}{5}$ thỏa mãn yêu cầu bài toán.\nDo đó ta chọn phương án B."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho phương trình $\\frac{1}{x+1}-\\frac{2{x}^{2}-m}{{x}^{3}+1}=\\frac{4}{{x}^{2}-x+1}.$ Biết x = 0 là một nghiệm của phương trình. Nghiệm còn lại là",
+   "options": [
+    {
+     "label": "A",
+     "content": "x = - 5.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "x = 5.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "x = 2.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "x = -1.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "Đáp án đúng là: A\nVới x = 0 ta có:\n$\\frac{1}{0+1}-\\frac{2\\cdot {0}^{2}-m}{{0}^{3}+1}=\\frac{4}{{0}^{2}-0+1}.$\n1 - ( - m) = 4\n1 + m = 4\nm = 3\nVới m = 3 ta có phương trình: $\\frac{1}{x+1}-\\frac{2{x}^{2}-3}{{x}^{3}+1}=\\frac{4}{{x}^{2}-x+1}$ (1)\nĐiều kiện xác định: $x\\ne -1.$\nTừ (1), ta có:\n$\\frac{1}{x+1}-\\frac{2{x}^{2}-3}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}=\\frac{4}{{x}^{2}-x+1}$\n$\\frac{{x}^{2}-x+1}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}-\\frac{2{x}^{2}-3}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}=\\frac{4\\left(x+1\\right)}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}$\n${x}^{2}-x+1-\\left(2{x}^{2}-3\\right)=4\\left(x+1\\right)$\n${x}^{2}-x+1-2{x}^{2}+3=4x+4$\n$-{x}^{2}-5x=0$\nx = 0 hoặc x + 5 = 0\nx = 0 hoặc x = - 5\nDo đó phương trình (2) có hai nghiệm là x = 0 và x = - 5.\nTa thấy, hai nghiệm x = 0 và x = - 5 đều thỏa mãn điều kiện của phương trình (1).\nVậy nghiệm còn lại của phương trình đã cho là x = - 5\nDo đó ta chọn phương án A."
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho hai số a, b cho a + 11 > 12 và b - 15 < -16. Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "a là số dương.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "b là số dương.",
+     "correct": false
+    },
+    {
+     "label": "c",
+     "content": "a > b.",
+     "correct": true
+    },
+    {
+     "label": "d",
+     "content": "a + 5 > b + 4.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "explanation": "a) Đúng.\nVì a + 11 > 12 nên a + 11 + (-11) > 12 + (-11) hay a >1.\nVậy a là số dương\nb) Sai.\nCó b -15 < -16 nên b - 15 + 15 < -16 + 15 hay b < -1.\nDo đó b là số âm\nc) Đúng.\nVì a > 1 và b < -1 nên b< -1 < 1 < a và b < a.\nd) Đúng.\nVì b < a nên a + 5 > b + 5 > b + 4. Do đó a + 5 > b + 4."
+  }
+ ]
+}

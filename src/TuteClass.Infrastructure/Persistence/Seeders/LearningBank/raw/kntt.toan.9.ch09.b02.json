@@ -1,0 +1,352 @@
+{
+ "code": "kntt.toan.9.ch09.b02",
+ "number": 26,
+ "name": "Bài 26: Xác suất của biến cố liên quan tới phép thử",
+ "chapter": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch09.b02.k01",
+   "name": "Biết tính xác suất của biến cố liên quan đến phép thử gồm một hoặc hai hành động, thực nghiệm đơn giản tiến hành liên tiếp hay đồng thời.",
+   "level": "Recognize"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho phép thử $T$, xét biến cố $E$. Kết quả của phép thử $T$ làm cho biến cố $E$ xảy ra được gọi là",
+   "options": [
+    {
+     "label": "A",
+     "content": "Kết quả đúng với $E$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Kết quả phù hợp với $E$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Kết quả của $E$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Kết quả thuận lợi cho $E$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: D\nKết quả của phép thử $T$ làm cho biến cố $E$ xảy ra được gọi là kết quả thuận lợi cho $E$."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Giả sử các kết quả có thể của phép thử T là đồng khả năng xảy ra. Khi đó xác suất của biến cố $E$ có liên quan tới T được ký hiệu là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$A\\left(E\\right)$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$P\\left(E\\right)$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$Q\\left(E\\right)$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$n\\left(E\\right)$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: B\nXác suất của biến cố $E$ có liên quan tới T được ký hiệu là $P\\left(E\\right)$."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trong các phép thử sau, phép thử mà các kết quả không có cùng khả năng xảy ra là",
+   "options": [
+    {
+     "label": "A",
+     "content": "Gieo một đồng xu cân đối và đồng chất.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Lấy ngẫu nhiên 1 viên bi từ một hộp có 10 viên bi giống nhau được đánh số từ 1 đến 10.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Lấy ngẫu nhiên 1 tấm thẻ từ một hộp chứa 2 tấm thẻ ghi số 5 và 5 tấm thẻ ghi số 2 và xem số của nó.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "Các kết quả của các phép thử trên đều có cùng khả năng xảy ra.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: C\n+ Các kết quả của phép thử A có cùng khả năng xảy ra vì khả năng gieo ra mặt sấp và ngửa là như nhau.\n+ Các kết quả của phép thử B có cùng khả năng xảy ra vì các viên bi giống nhau nên khả năng được lựa chọn của các viên bi là như nhau.\n+ Các kết quả của phép thử C không cùng khả năng xảy ra vì không thể khẳng định các thẻ lấy ra có cùng khối lượng, kích thước."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Xét một phép thử có không gian mẫu $Ω$ và $A$ là một biến cố của phép thử đó. Xác suất của biến cố $A$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$P\\left(A\\right)=\\frac{n\\left(A\\right)}{n\\left(Ω\\right)}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$P\\left(A\\right)=\\frac{n\\left(Ω\\right)}{n\\left(A\\right)}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$P\\left(A\\right)=n\\left(A\\right).n\\left(Ω\\right)$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$n\\left(A\\right)=n\\left(Ω\\right)$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: A\nXác suất của biến cố $A$ bằng tỉ số giữa số kết quả thuận lợi cho $A$ và số phần tử của tập hợp $Ω$.\nXác suất của biến cố $A$ bằng $P\\left(A\\right)=\\frac{n\\left(A\\right)}{n\\left(Ω\\right)}$."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Chọn ngẫu nhiên một số tự nhiên từ 1 đến 10. Xác suất của biến cố $A$: “Số được chọn là 10” là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{4}{10}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{3}{10}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{2}{10}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{1}{10}$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: D\nKhông gian mẫu của phép thử là\nKhả năng được chọn của các số là như nhau nên các kết quả của phép thử có cùng khả năng xảy ra.\nCó 1 kết quả thuận lợi cho biến cố C là: 10.\nVậy xác suất xảy ra biến cố $A$ là $P\\left(A\\right)=\\frac{1}{10}.$",
+   "explanationHasImage": true
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một đĩa tròn bằng bìa cứng được chia làm 12 phần bằng nhau và ghi các số $1 ; 2 ; 3 ; ... ; 12.$ Chiếc kim được gắn cố định vào trục quay ở tâm của đĩa. Xét phép thử “Quay đĩa tròn một lần”. Xác suất của biến cố $D$: “Chiếc kim chỉ vào hình quạt ghi số nguyên tố” là:",
+   "options": [
+    {
+     "label": "A",
+     "content": "$P\\left(D\\right)=\\frac{3}{12}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$P\\left(D\\right)=\\frac{5}{12}$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$P\\left(D\\right)=\\frac{7}{12}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$P\\left(D\\right)=\\frac{9}{12}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: B\nKhông gian mẫu của phép thử là\nKhả năng quay vào các số là như nhau nên các kết quả của phép thử có cùng khả năng xảy ra.\nCác kết quả thuận lợi cho biến cố $D$ là: $2 ; 3 ; 5 ; 7 ; 11.$\nVậy xác suất xảy ra biến cố $D$ là $P\\left(D\\right)=\\frac{5}{12}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một hộp có 20 viên bi với kích thước và khối lượng như nhau. Bạn Ngân viết lên các viên bi đó các số $1 ; 2 ; 3 ; ... ; 20;$ hai viên bi khác nhau thì viết hai số khác nhau. Xét phép thử “Lấy ngẫu nhiên một viên bi trong hộp”. Xác suất của biến cố $D$: “Số xuất hiện trên viên bi được lấy ra chia 7 dư 1” là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{3}{20}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{5}{20}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{7}{20}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{9}{20}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: A\nKhông gian mẫu của phép thử là . Không gian mẫu của phép thử có 20 phần tử.\nKhả năng bạn Ngân lấy các viên bi là như nhau nên các kết quả của phép thử có cùng khả năng xảy ra.\nCó 3 kết quả thuận lợi là: $1 ; 8 ; 15.$\nVậy xác suất xảy ra biến cố $D$ là $P\\left(D\\right)=\\frac{3}{20}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Viết ngẫu nhiên một số tự nhiên lớn hơn 499 và nhỏ hơn 1000 Số kết quả có thể xảy ra của phép thử là",
+   "options": [
+    {
+     "label": "A",
+     "content": "300.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "400.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "500.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "501.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: C\nTập hợp các số tự nhiên lớn hơn 499 và nhỏ hơn\nSố kết quả có thể xảy ra của phép thử là:\n$\\left(999-500\\right):1+1=500$ (kết quả).\nVậy số kết quả có thể xảy ra của phép thử là 500 kết quả.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một hộp có 52 chiếc thẻ cùng loại, mỗi thẻ được ghi một trong các số $1 , 2 , 3 , ... , 52;$ hai thẻ khác nhau thì ghi số khác nhau. Rút ngẫu nhiên một thẻ trong hộp. Xác suất các biến cố “Số xuất hiện trên thẻ được rút ra là số lớn hơn 19 và nhỏ hơn 51” là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{1}{2}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{1}{3}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{31}{52}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{37}{52}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: C\nKhông gian mẫu của phép thử là . Không gian mẫu của phép thử có 52 phần tử.\nKhả năng được rút của các thẻ là như nhau nên các kết quả của phép thử có cùng khả năng xảy ra.\nKết quả thuận lợi cho biến cố là những số từ 20 đến 50.\nSố kết quả thuận lợi cho biến cố là:\n$\\left(50-20\\right):1+1=31$ (kết quả)\nVậy xác suất xảy ra biến cố “Số xuất hiện trên thẻ được rút ra là số lớn hơn 19 và nhỏ hơn 51” là $\\frac{31}{52}$",
+   "explanationHasImage": true
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Gieo một đồng xu cân đối và đồng chất 3 lần. Xác suất để cả ba lần đều xuất hiện mặt sấp là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{4}{8}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{2}{8}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{1}{8}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{6}{8}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án: C\nMỗi đồng xu có thể xuất hiện 2 mặt là S hoặc N.\nBảng kết quả có thể xảy ra của phép thử gieo một đồng xu trong 2 lần:\n\nBảng kết quả có thể xảy ra của phép thử gieo 3 đồng xu:\n\nVậy không gian mẫu của phép thử là\nKhả năng xuất hiện của các mặt là như nhau nên các kết quả của phép thử có cùng khả năng xảy ra.\nCó 1 kết quả thuận lợi cho biến cố là SSS.\nVậy xác suất để cả ba lần đều xuất hiện mặt sấp là: $P=\\frac{1}{16}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Chọn ngẫu nhiên một số tự nhiên có 3 chữ số. Gọi A là biến cố “Số tự nhiên được chọn gồm 3 chữ số 3; 4; 5”, khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Không gian mẫu của phép thử có 900 phần tử.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Các kết quả thuận lợi cho biến cố A là {345; 354; 435; 453; 543; 534; 333; 444; 555}.",
+     "correct": false
+    },
+    {
+     "label": "c",
+     "content": "Các phần tử của biến cố A đều là các số chia hết cho 3.",
+     "correct": true
+    },
+    {
+     "label": "d",
+     "content": "Xác suất của biến cố A bằng $\\frac{2}{300}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+   "explanation": "Đáp án đúng là: a) Đúng. b) Sai. c) Đúng. d) Đúng.\na) Đúng.\nKhông gian mẫu của phép thử là $Ω=\\left(100;101;102;...;999\\right)$.\nKhông gian mẫu của phép thử có $\\frac{999-100}{1}+1=900$ (phần tử).\nb) Sai.\nKhả năng được chọn của các số là như nhau nên các kết quả của phép thử là đồng khả năng.\nSố kết quả thuận lợi cho biến cố A là số các số tự nhiên có 3 chữ số khác nhau được tạo thành từ 3 chữ số 3; 4; 5.\nCó 6 kết quả thuận lợi cho biến cố A là 345; 354; 435; 453; 543; 534.\nc) Đúng.\nNhận thấy, 3 + 4 + 5 = 12, do đó các phần tử trong biến cố A đều chia hết cho 3.\nc) Đúng.\nVậy xác suất xảy ra biến cố A là: P(A) = $\\frac{6}{900}=\\frac{2}{300}.$"
+  }
+ ]
+}

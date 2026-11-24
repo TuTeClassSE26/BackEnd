@@ -1,0 +1,323 @@
+{
+ "code": "kntt.toan.9.ch07.b04",
+ "number": 20,
+ "name": "Bài 20: Định lí Viète và ứng dụng",
+ "chapter": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch07.b04.k01",
+   "name": "Giải thích định lí Viète.",
+   "level": "Understand"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b04.k02",
+   "name": "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+ "questions": [
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$ Nếu $a+b+c=0$ thì nghiệm của phương trình là",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}_{1}=1; {x}_{2}=\\frac{-c}{a}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}_{1}=1; {x}_{2}=\\frac{c}{a}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "${x}_{1}=-1; {x}_{2}=\\frac{c}{a}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}_{1}=-1; {x}_{2}=\\frac{-c}{a}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án: B\nXét phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$.\nNếu $a+b+c=0$ thì phương trình có một nghiệm là ${x}_{1}=1$, còn nghiệm kia là ${x}_{2}=\\frac{c}{a}.$"
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$ Nếu $a-b+c=0$ thì nghiệm của phương trình là",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}_{1}=1; {x}_{2}=\\frac{-c}{a}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}_{1}=-1; {x}_{2}=\\frac{c}{a}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}_{1}=-1; {x}_{2}=\\frac{-c}{a}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "${x}_{1}=1; {x}_{2}=\\frac{c}{a}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án: C\nXét phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$.\nNếu $a-b+c=0$ thì phương trình có một nghiệm là ${x}_{1}=-1$, còn nghiệm kia là ${x}_{2}=-\\frac{c}{a}.$"
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Hai số ${x}_{1}; {x}_{2}$ có tổng là $S$ và tích là $P$ (điều kiện ${S}^{2}-4P\\ge 0$). Khi đó ${x}_{1}; {x}_{2}$ là nghiệm của phương trình nào sau đây?",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}^{2}+Sx+P=0.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}^{2}-Sx+P=0.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "${x}^{2}+Sx-P=0.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}^{2}-Sx-P=0.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án: B\nNếu hai số có tổng bằng $S$ và tích bằng $P$ thì hai số đó là hai nghiệm của phương trình bậc hai ${x}^{2}-Sx+P=0.$\nĐiều kiện để có hai số đó là ${S}^{2}-4P\\ge 0$"
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Gọi ${x}_{1}; {x}_{2}$ là hai nghiệm của phương trình ${x}^{2}-3x+2=0$ khi đó ta có",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}_{1}+{x}_{2}=3; {x}_{1}{x}_{2}=2.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "${x}_{1}+{x}_{2}=-3; {x}_{1}{x}_{2}=2.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}_{1}+{x}_{2}=3; {x}_{1}{x}_{2}=-2.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}_{1}+{x}_{2}=-3; {x}_{1}{x}_{2}=-2.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án: A\nTheo định lí Viète, ta có: ${x}_{1}+{x}_{2}=3; {x}_{1}{x}_{2}=2.$"
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Nghiệm của phương trình ${x}^{2}-3x+2=0$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}_{1}=1; {x}_{2}=2.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "${x}_{1}=-1; {x}_{2}=2.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}_{1}=1; {x}_{2}=-2.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}_{1}=-1; {x}_{2}=-2.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án: A\nPhương trình ${x}^{2}-3x+2=0$ có $a=1 ; b=-3 ; c=2$.\nTa có $a+b+c=1+\\left(-3\\right)+2=0$ nên phương trình đã cho có hai nghiệm: ${x}_{1}=1; {x}_{2}=2.$"
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Phương trình $\\sqrt{2}{x}^{2}+x-\\sqrt{2}+1=0$ có nghiệm là bao nhiêu?",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}_{1}=-1; {x}_{2}=\\frac{\\sqrt{2}-1}{\\sqrt{2}}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "${x}_{1}=1; {x}_{2}=\\frac{-\\sqrt{2}-1}{\\sqrt{2}}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}_{1}=-1; {x}_{2}=\\frac{-\\sqrt{2}+1}{\\sqrt{2}}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}_{1}=1; {x}_{2}=\\frac{\\sqrt{2}+1}{\\sqrt{2}}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án: A\nPhương trình $\\sqrt{2}{x}^{2}+x-\\sqrt{2}+1=0$ có $a=\\sqrt{2} ; b=1 ; c=-\\sqrt{2}+1$.\nTa có $a-b+c=\\sqrt{2}-1+\\left(-\\sqrt{2}+1\\right)=0$ nên phương trình có hai nghiệm: ${x}_{1}=-1; {x}_{2}=\\frac{\\sqrt{2}-1}{\\sqrt{2}}.$"
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Hai số có $S={x}_{1}+{x}_{2}=-6; P={x}_{1}{x}_{2}=-8$ là nghiệm của phương trình nào?",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}^{2}+6x-8=0.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "${x}^{2}-6x-8=0.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}^{2}+6x+8=0.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$-{x}^{2}+6x-8=0.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án: A\nXét điều kiện để có hai số đó là ${\\left(-6\\right)}^{2}-4\\cdot \\left(-8\\right)=78>0$ (thỏa mãn).\nVậy hai số có $S={x}_{1}+{x}_{2}=-6; P={x}_{1}{x}_{2}=-8$ là nghiệm của phương trình ${x}^{2}+6x-8=0.$"
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Phương trình nào đưới đây có hai nghiệm $3+\\sqrt{2}$ và $3-\\sqrt{2}$",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}^{2}+6x+7=0.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}^{2}-6x+7=0.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "${x}^{2}-7x+6=0.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}^{2}+7x+6=0.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án: B\nTổng của hai nghiệm là $3+\\sqrt{2}+3-\\sqrt{2}=6$ và tích của hai nghiệm là $\\left(3+\\sqrt{2}\\right)\\left(3-\\sqrt{2}\\right)=9-2=7.$\nDo đó $3+\\sqrt{2}$ và $3-\\sqrt{2}$ là nghiệm của phương trình ${x}^{2}-6x+7=0.$"
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "để phương trình ${x}^{2}+2x+m=0$ có hai nghiệm ${x}_{1}; {x}_{2}$ thỏa mãn $3x+12{x}_{2}=1$ thì giá trị $m$ là bao nhiêu?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$m=-35.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$m=35.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$m=\\frac{3}{5}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$m=-\\frac{3}{5}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án: C\nPhương trình ${x}^{2}+2x+m=0$ có $a=1\\ne 0$ và $\\Delta =4-4.1.m=4-4m.$\nĐể phương tình có hai nghiệm phân biệt thì $\\Delta >0$ hay $4-4m>0$ hay $m<1.$\nTheo định lí Viète,ta có\nTheo đề bài ta có $3x+12{x}_{2}=1 \\left(3\\right)$\nTừ (1) và (3) ta có hệ phương trình\nThay ${x}_{1}=5$ và ${x}_{2}=-7$ vào phương trình (2)ta được $m=5.\\left(-7\\right)=-35$\nVậy $m=-35$ thì phương trình ${x}^{2}+2x+m=0$ có hai nghiệm ${x}_{1}; {x}_{2}$ thỏa mãn $3x+12{x}_{2}=1$.",
+   "explanationHasImage": true,
+   "flag": "key C but explanation ends on A"
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho phương trình x2 - 2(m + 1)x + 4m - 1 = 0 (1) với m là tham số. Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Phương trình luôn có hai nghiệm phân biệt với mọi m.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Theo định lí Viète, có: $\\left\\{\\begin{array}{l}{x}_{1}+{x}_{2}=-2(m+1)\\\\{x}_{1}{x}_{2}=4m-1\\end{array}\\right.$.",
+     "correct": false
+    },
+    {
+     "label": "c",
+     "content": "Chỉ với m = 1 thì phương trình (1) có hai nghiệm x1; x2 thỏa mãn ${x}_{1}^{2}+{x}_{2}^{2}=10$.",
+     "correct": false
+    },
+    {
+     "label": "d",
+     "content": "Hệ thức liên hệ giữa x1; x2 không phụ thuộc vào m là 2x1 + 2x2 - x1x2 = 5.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "explanation": "Đáp án đúng là: a) Đúng. b) Sai. c) Sai. d) Đúng.\na) Đúng.\nNhận thấy phương trình (1) có biệt thức là $\\Delta '={[-(m+1)]}^{2}-4m+1={m}^{2}-2m+2$.\nTa có: $\\Delta '={m}^{2}-2m+2={(m-1)}^{2}+1\\ge 1$ với mọi m.\nVậy phương trình luôn có hai nghiệm phân biệt với mọi m.\nb) Sai.\nÁp dụng định lí Viète, ta có: $\\left\\{\\begin{array}{l}{x}_{1}+{x}_{2}=2(m+1)\\\\{x}_{1}{x}_{2}=4m-1\\end{array}\\right.$.\nc) Sai.\nTheo đề, ta có: ${x}_{1}^{2}+{x}_{2}^{2}=10$\n${x}_{1}^{2}+{x}_{2}^{2}+2{x}_{1}{x}_{2}-2{x}_{1}{x}_{2}=10$\n(x1 + x2)2 - 2x1x2 = 10\n4(m + 1)2 - 2(4m - 1) = 10\n4m2 + 8m + 4 - 8m + 2 - 10 = 0\n4m2 - 4 = 0\nm2 = 1\nm = 1 hoặc m = -1 (thỏa mãn).\nVậy m = 1 và m = -1 là giá trị cần tìm.\nd) Đúng.\nTừ hệ thức Viète ta được: $\\left\\{\\begin{array}{l}{x}_{1}+{x}_{2}=2(m+1)\\\\{x}_{1}{x}_{2}=4m-1\\end{array}\\right.$\nTa có: x1 + x2 = 2(m + 1) hay x1 + x2 = 2m + 2 suy ra 2m = x1 + x2 - 2 (*)\nThay (*) vào x1x2 = 4m -1, ta được: x1x2 = 2(x1 + x2 - 2) - 1 suy ra 2x1 + 2x2 - x1x2 = 5.\nVậy biểu thức 2x1 + 2x2 - x1x2 = 5 luôn đúng với mọi m."
+  }
+ ]
+}

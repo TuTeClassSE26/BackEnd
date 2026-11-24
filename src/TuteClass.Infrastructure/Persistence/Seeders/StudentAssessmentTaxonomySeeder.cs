@@ -104,7 +104,7 @@ public sealed class StudentAssessmentTaxonomySeeder(ILogger<StudentAssessmentTax
             if (question is null)
                 continue;
 
-            var nodeId = CurriculumSeeder.IdFromCode(code);
+            var nodeId = CurriculumSeeder.IdFromCode(DemoCurriculumMap.ToKntt(code));
             if (question.TagConfirmed
                 && question.CurriculumNodeId == nodeId
                 && question.QuestionType == "ESSAY")
@@ -137,7 +137,7 @@ public sealed class StudentAssessmentTaxonomySeeder(ILogger<StudentAssessmentTax
             Content = content,
             Score = score,
             OrderIndex = qIndex,
-            CurriculumNodeId = CurriculumSeeder.IdFromCode(knowledgeCode),
+            CurriculumNodeId = CurriculumSeeder.IdFromCode(DemoCurriculumMap.ToKntt(knowledgeCode)),
             CognitiveLevel = CognitiveLevel.Apply,
             TagSource = QuestionTagSource.Teacher,
             TagConfirmed = true,
