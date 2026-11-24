@@ -73,14 +73,20 @@ public sealed class LearningBankSeeder(ILogger<LearningBankSeeder> logger) : IDa
         var now = DateTime.UtcNow;
         int added = 0, updated = 0, removed = 0, missingNodes = 0;
 
+        // One query for every bank assignment and one save at the end: this runs before the API starts listening,
+        // so it must stay fast (the deploy health check gives the container a few minutes only).
+        var assignmentIds = file.Sources.Select(s => Id($"assignment:{s.Code}")).ToList();
+        var existing = await db.Assignments.IgnoreQueryFilters()
+            .Where(a => assignmentIds.Contains(a.AssignmentId))
+            .Include(a => a.Questions).ThenInclude(q => q.Options)
+            .AsSplitQuery()
+            .ToDictionaryAsync(a => a.AssignmentId, cancellationToken);
+
         for (var index = 0; index < file.Sources.Count; index++)
         {
             var source = file.Sources[index];
-            var assignmentId = Id($"assignment:{source.Code}");
-            var assignment = await db.Assignments.IgnoreQueryFilters()
-                .Include(a => a.Questions).ThenInclude(q => q.Options)
-                .SingleOrDefaultAsync(a => a.AssignmentId == assignmentId, cancellationToken);
-            if (assignment is null)
+            var assignmentId = assignmentIds[index];
+            if (!existing.TryGetValue(assignmentId, out var assignment))
             {
                 assignment = new Assignment
                 {
@@ -170,8 +176,9 @@ public sealed class LearningBankSeeder(ILogger<LearningBankSeeder> logger) : IDa
             }
 
             assignment.TotalScore = keep.Count;
-            await db.SaveChangesAsync(cancellationToken);
         }
+
+        await db.SaveChangesAsync(cancellationToken);
 
         if (missingNodes > 0)
             logger.LogWarning("LearningBankSeeder: {Count} questions skipped, knowledge node not in the curriculum.", missingNodes);
